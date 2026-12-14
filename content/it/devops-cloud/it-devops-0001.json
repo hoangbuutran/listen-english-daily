@@ -1,0 +1,270 @@
+{
+ "id": "it-devops-0001",
+ "area": "it",
+ "group": "devops-cloud",
+ "order": 1,
+ "level": "intermediate",
+ "topic": "devops-cloud",
+ "title": "A failed deployment",
+ "titleVi": "Một lần deploy thất bại",
+ "scenario": "A DevOps engineer tells the backend team lead that a production deploy is failing health checks; they roll back, a developer joins, and the logs point to a missing environment variable.",
+ "tags": [
+  "deployment",
+  "rollback",
+  "kubernetes",
+  "health check",
+  "environment variable",
+  "post-mortem"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "DevOps engineer",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Backend team lead (British)",
+   "voice": "kokoro:bf_emma"
+  },
+  "C": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Sarah, heads-up. The checkout service deploy to production is failing health checks. I've opened incident four eighty-two.",
+   "vi": "Chị Sarah, em báo chị một chuyện. Bản deploy checkout service lên production đang fail health check. Em đã mở incident số 482 rồi."
+  },
+  {
+   "s": "B",
+   "en": "How bad is it? Are customers affected?",
+   "vi": "Nghiêm trọng cỡ nào? Khách hàng có bị ảnh hưởng không em?"
+  },
+  {
+   "s": "A",
+   "en": "Not yet. The old pods are still serving traffic, because the new ones never became ready. The rollout is just stuck.",
+   "vi": "Chưa chị. Mấy pod cũ vẫn đang nhận traffic, vì các pod mới không lên được trạng thái ready. Rollout chỉ đang bị kẹt thôi."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Let's not debug this in production. Let's roll back first and investigate afterwards.",
+   "vi": "Được rồi. Mình đừng debug trên production. Rollback trước đã, rồi điều tra sau."
+  },
+  {
+   "s": "A",
+   "en": "Rolling back now... Done. We're back on version two point three, and all six pods are healthy.",
+   "vi": "Em đang rollback đây... Xong rồi chị. Đã quay về version 2.3, cả sáu pod đều healthy."
+  },
+  {
+   "s": "C",
+   "en": "Hi, sorry, I just saw the alert. That release had my changes in it. What do the logs say?",
+   "vi": "Chào mọi người, xin lỗi, em mới thấy alert. Bản release đó có thay đổi của em. Log báo gì vậy anh?"
+  },
+  {
+   "s": "A",
+   "en": "The app crashes right at startup. The error says the payment API key is not set.",
+   "vi": "App bị crash ngay lúc khởi động. Lỗi báo là payment API key chưa được set."
+  },
+  {
+   "s": "C",
+   "en": "Oh no. I added a new environment variable for the payment gateway last week. I guess nobody added it to production.",
+   "vi": "Chết rồi. Tuần trước em có thêm một environment variable mới cho payment gateway. Chắc là chưa ai thêm nó vào production."
+  },
+  {
+   "s": "B",
+   "en": "That explains it. Linh, don't worry, this isn't about blaming anyone. The real question is why our pipeline didn't catch it.",
+   "vi": "Vậy là rõ rồi. Linh, em đừng lo, chuyện này không phải để đổ lỗi cho ai cả. Vấn đề thật sự là tại sao pipeline của mình không phát hiện ra."
+  },
+  {
+   "s": "A",
+   "en": "Right. Staging and production configs are managed separately, so nothing checks that they have the same variables.",
+   "vi": "Đúng vậy chị. Config của staging và production được quản lý riêng, nên không có bước nào kiểm tra xem hai bên có đủ các biến giống nhau không."
+  },
+  {
+   "s": "C",
+   "en": "Could we add a pipeline step that compares them before deploying? It would fail the build if a variable is missing.",
+   "vi": "Mình thêm một bước vào pipeline để so sánh hai bên trước khi deploy được không ạ? Nếu thiếu biến nào thì build sẽ fail luôn."
+  },
+  {
+   "s": "B",
+   "en": "Good idea. For today, let's add the key to production and redeploy this afternoon. Tuan, can you pair with Linh on that?",
+   "vi": "Ý hay đấy. Còn hôm nay thì mình thêm key đó vào production rồi deploy lại chiều nay. Tuấn, em làm cùng Linh việc đó được không?"
+  },
+  {
+   "s": "A",
+   "en": "Sure. I'll put it in the secrets manager, not in the plain config, and we'll watch the rollout together.",
+   "vi": "Được chị. Em sẽ để nó trong secrets manager chứ không để trong config thường, rồi hai anh em sẽ cùng theo dõi rollout."
+  },
+  {
+   "s": "B",
+   "en": "Great. I'll write up the post-mortem and schedule a review for Thursday. Let's list the action items, each with an owner.",
+   "vi": "Tốt. Chị sẽ viết post-mortem và lên lịch họp review vào thứ Năm. Mình liệt kê các action item, mỗi việc có một người phụ trách nhé."
+  },
+  {
+   "s": "C",
+   "en": "Thanks, Sarah. I'll take the pipeline check. I can have a pull request ready by Wednesday.",
+   "vi": "Em cảm ơn chị Sarah. Em nhận phần kiểm tra trong pipeline. Chậm nhất thứ Tư em sẽ có pull request."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "health check",
+   "pos": "noun phrase",
+   "ipa": "/ˈhelθ tʃek/",
+   "vi": "kiểm tra tình trạng hoạt động (của service/pod)",
+   "explain": "Hệ thống định kỳ gọi vào ứng dụng để xem nó còn chạy và sẵn sàng nhận request hay không.",
+   "example": "The load balancer stopped sending traffic to the server after three failed health checks.",
+   "exampleVi": "Load balancer ngừng gửi traffic tới server sau ba lần health check thất bại.",
+   "collocations": [
+    "fail a health check",
+    "pass a health check",
+    "health check endpoint"
+   ]
+  },
+  {
+   "w": "rollout",
+   "pos": "noun",
+   "ipa": "/ˈroʊlaʊt/",
+   "vi": "quá trình triển khai dần phiên bản mới",
+   "explain": "Rollout là việc thay thế dần các bản cũ bằng bản mới, thường từng nhóm nhỏ một.",
+   "example": "We paused the rollout when the error rate started to climb.",
+   "exampleVi": "Chúng tôi tạm dừng rollout khi tỉ lệ lỗi bắt đầu tăng.",
+   "collocations": [
+    "a gradual rollout",
+    "pause the rollout",
+    "the rollout is stuck"
+   ]
+  },
+  {
+   "w": "roll back",
+   "pos": "phrasal verb",
+   "ipa": "/ˌroʊl ˈbæk/",
+   "vi": "quay về phiên bản trước (rollback)",
+   "explain": "Khi bản mới gặp lỗi, ta đưa hệ thống trở lại phiên bản ổn định gần nhất.",
+   "example": "If the migration fails, we can roll back to last night's release in two minutes.",
+   "exampleVi": "Nếu migration lỗi, mình có thể rollback về bản release tối qua trong hai phút.",
+   "collocations": [
+    "roll back a release",
+    "roll back to the previous version",
+    "roll back the change"
+   ]
+  },
+  {
+   "w": "crash",
+   "pos": "verb",
+   "ipa": "/kræʃ/",
+   "vi": "bị sập, dừng đột ngột",
+   "explain": "Chương trình gặp lỗi nghiêm trọng và tự dừng chạy.",
+   "example": "The mobile app crashes whenever the user uploads a very large photo.",
+   "exampleVi": "App mobile bị crash mỗi khi người dùng tải lên một tấm ảnh quá lớn.",
+   "collocations": [
+    "crash at startup",
+    "crash on launch",
+    "keep crashing"
+   ]
+  },
+  {
+   "w": "environment variable",
+   "pos": "noun phrase",
+   "ipa": "/ɪnˈvaɪrənmənt ˈveriəbəl/",
+   "vi": "biến môi trường",
+   "explain": "Giá trị cấu hình được truyền vào ứng dụng từ bên ngoài code, khác nhau theo từng môi trường.",
+   "example": "Store the database password in an environment variable instead of hard-coding it.",
+   "exampleVi": "Hãy lưu mật khẩu database trong biến môi trường thay vì viết cứng trong code.",
+   "collocations": [
+    "set an environment variable",
+    "read an environment variable",
+    "a missing environment variable"
+   ]
+  },
+  {
+   "w": "pipeline",
+   "pos": "noun",
+   "ipa": "/ˈpaɪplaɪn/",
+   "vi": "chuỗi các bước build, test, deploy tự động (CI/CD pipeline)",
+   "explain": "Pipeline tự động chạy các bước kiểm tra và triển khai mỗi khi có code mới.",
+   "example": "Our pipeline runs the unit tests and a security scan before every deploy.",
+   "exampleVi": "Pipeline của tụi mình chạy unit test và quét bảo mật trước mỗi lần deploy.",
+   "collocations": [
+    "CI/CD pipeline",
+    "break the pipeline",
+    "add a step to the pipeline"
+   ]
+  },
+  {
+   "w": "catch",
+   "pos": "verb",
+   "ipa": "/kætʃ/",
+   "vi": "phát hiện ra (lỗi) kịp thời",
+   "explain": "Nói về việc một bước kiểm tra phát hiện được lỗi trước khi nó gây hại.",
+   "example": "Good integration tests catch this kind of bug before customers ever see it.",
+   "exampleVi": "Integration test tốt sẽ phát hiện loại bug này trước khi khách hàng kịp thấy nó.",
+   "collocations": [
+    "catch a bug",
+    "catch an error early",
+    "catch it in review"
+   ]
+  },
+  {
+   "w": "post-mortem",
+   "pos": "noun",
+   "ipa": "/ˌpoʊstˈmɔːrtəm/",
+   "vi": "báo cáo phân tích sau sự cố",
+   "explain": "Tài liệu phân tích nguyên nhân sự cố và việc cần làm để nó không lặp lại, không nhằm đổ lỗi cá nhân.",
+   "example": "The post-mortem showed that the alert had been firing for an hour before anyone noticed.",
+   "exampleVi": "Bản post-mortem cho thấy alert đã kêu suốt một tiếng trước khi có người để ý.",
+   "collocations": [
+    "write a post-mortem",
+    "a blameless post-mortem",
+    "post-mortem review"
+   ]
+  },
+  {
+   "w": "action item",
+   "pos": "noun phrase",
+   "ipa": "/ˈækʃən ˌaɪtəm/",
+   "vi": "đầu việc cần làm (sau cuộc họp)",
+   "explain": "Một việc cụ thể được giao cho một người, thường có hạn chót.",
+   "example": "Each action item from the retro needs an owner and a due date.",
+   "exampleVi": "Mỗi action item từ buổi retro cần có người phụ trách và hạn hoàn thành.",
+   "collocations": [
+    "assign an action item",
+    "follow up on action items",
+    "open action items"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Deployments — Kubernetes documentation",
+   "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+   "license": "CC BY 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "The Twelve-Factor App — III. Config",
+   "url": "https://12factor.net/config",
+   "license": "© Salesforce, Inc. All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Site Reliability Engineering, Chapter 15: Postmortem Culture — Learning from Failure",
+   "url": "https://sre.google/sre-book/postmortem-culture/",
+   "license": "CC BY-NC-ND 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — pilot batch 1",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

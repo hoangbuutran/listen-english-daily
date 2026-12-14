@@ -1,0 +1,268 @@
+{
+ "id": "it-interview-0001",
+ "area": "it",
+ "group": "job-interview",
+ "order": 1,
+ "level": "intermediate",
+ "topic": "job-interview",
+ "title": "Backend developer interview",
+ "titleVi": "Phỏng vấn vị trí backend developer",
+ "scenario": "An engineering manager interviews a backend developer about her experience, REST API design, database choice and a production incident she handled.",
+ "tags": [
+  "interview",
+  "rest api",
+  "http status codes",
+  "postgresql",
+  "database index"
+ ],
+ "speakers": {
+  "A": {
+   "name": "David",
+   "gender": "male",
+   "role": "Engineering manager (interviewer)",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Hà",
+   "gender": "female",
+   "role": "Backend developer (candidate)",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Thanks for coming in, Ha. To start, could you tell me a bit about your current role?",
+   "vi": "Cảm ơn em đã đến, Hà. Để bắt đầu, em kể anh nghe một chút về công việc hiện tại nhé?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. I'm a backend developer at an e-commerce company. I've spent three years building order and payment services with Spring Boot.",
+   "vi": "Dạ vâng. Em là backend developer ở một công ty thương mại điện tử. Ba năm nay em làm các service đơn hàng và thanh toán bằng Spring Boot."
+  },
+  {
+   "s": "A",
+   "en": "Nice. Let's say you need to design an API for orders. How would you structure the endpoints?",
+   "vi": "Tốt. Giả sử em cần thiết kế một API cho đơn hàng. Em sẽ tổ chức các endpoint thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "I'd use nouns for resources, like a collection called orders. The HTTP methods describe the action, like POST to create an order.",
+   "vi": "Em sẽ dùng danh từ cho resource, ví dụ một collection tên là orders. Còn hành động thì do HTTP method thể hiện, ví dụ POST để tạo đơn hàng."
+  },
+  {
+   "s": "A",
+   "en": "And what status code would you return when an order is created successfully?",
+   "vi": "Vậy khi tạo đơn hàng thành công thì em trả về status code nào?"
+  },
+  {
+   "s": "B",
+   "en": "Two oh one, Created, with the new order in the body. For invalid input, a four hundred with a clear error message.",
+   "vi": "Dạ, 201 Created, kèm đơn hàng mới trong body. Còn nếu input không hợp lệ thì trả về 400, kèm thông báo lỗi rõ ràng."
+  },
+  {
+   "s": "A",
+   "en": "Good. What about the database? For orders, why would you choose a relational database like PostgreSQL over something like MongoDB?",
+   "vi": "Tốt. Còn database thì sao? Với đơn hàng, tại sao em lại chọn một database quan hệ như PostgreSQL thay vì MongoDB chẳng hạn?"
+  },
+  {
+   "s": "B",
+   "en": "Orders, customers and payments are closely related, so we need joins and transactions. If a payment fails, the order mustn't be half-saved.",
+   "vi": "Đơn hàng, khách hàng và thanh toán liên quan chặt chẽ với nhau, nên bọn em cần join và transaction. Nếu thanh toán thất bại thì đơn hàng không được lưu dở dang."
+  },
+  {
+   "s": "A",
+   "en": "Makes sense. Tell me about a difficult production issue you had to deal with.",
+   "vi": "Hợp lý. Em kể về một sự cố production khó mà em từng phải xử lý đi."
+  },
+  {
+   "s": "B",
+   "en": "During last year's big sale, the order history page got very slow. Response times jumped from two hundred milliseconds to eight seconds.",
+   "vi": "Trong đợt sale lớn năm ngoái, trang lịch sử đơn hàng bị chậm hẳn. Response time nhảy từ 200 mili giây lên 8 giây."
+  },
+  {
+   "s": "A",
+   "en": "What did you do?",
+   "vi": "Lúc đó em đã làm gì?"
+  },
+  {
+   "s": "B",
+   "en": "The slow query log pointed to a query doing a full table scan on forty million rows. Customer ID had no index.",
+   "vi": "Slow query log chỉ ra một query bị full table scan trên bốn mươi triệu dòng. Cột customer ID không có index."
+  },
+  {
+   "s": "A",
+   "en": "Adding an index to such a big table during a sale sounds risky. Weren't you worried about locking it?",
+   "vi": "Thêm index vào một bảng lớn như vậy giữa đợt sale nghe có vẻ rủi ro. Em không lo bị lock bảng à?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, so I built it concurrently. Slower, but it didn't block new orders. Then we added slow query checks to code review.",
+   "vi": "Dạ có ạ, nên em tạo index theo kiểu concurrently (CREATE INDEX CONCURRENTLY). Chậm hơn nhưng không chặn đơn hàng mới. Sau đó team em thêm bước kiểm tra query chậm vào code review."
+  },
+  {
+   "s": "A",
+   "en": "Good answer. We have about five minutes left. Do you have any questions for us?",
+   "vi": "Câu trả lời tốt đấy. Mình còn khoảng năm phút. Em có câu hỏi nào cho bên anh không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, two. How does on-call work on your team? And what does a new developer's first month look like?",
+   "vi": "Dạ có, hai câu ạ. Team mình làm on-call như thế nào ạ? Và tháng đầu tiên của một developer mới thường sẽ ra sao ạ?"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "endpoint",
+   "pos": "noun",
+   "ipa": "/ˈendpɔɪnt/",
+   "vi": "địa chỉ API mà client gọi tới",
+   "explain": "Mỗi endpoint là một đường dẫn cụ thể của API, nhận request và trả về response.",
+   "example": "The mobile team needs a new endpoint to upload profile pictures.",
+   "exampleVi": "Team mobile cần một endpoint mới để tải ảnh đại diện lên.",
+   "collocations": [
+    "call an endpoint",
+    "expose an endpoint",
+    "a new endpoint"
+   ]
+  },
+  {
+   "w": "resource",
+   "pos": "noun",
+   "ipa": "/ˈriːsɔːrs/",
+   "vi": "tài nguyên (đối tượng dữ liệu mà REST API quản lý)",
+   "explain": "Trong REST, resource là thứ API cung cấp, như đơn hàng hay khách hàng, thường đặt tên bằng danh từ.",
+   "example": "Each customer is a resource with its own unique URL.",
+   "exampleVi": "Mỗi khách hàng là một resource có URL riêng.",
+   "collocations": [
+    "REST resource",
+    "create a resource",
+    "resource name"
+   ]
+  },
+  {
+   "w": "status code",
+   "pos": "noun phrase",
+   "ipa": "/ˈsteɪtəs koʊd/",
+   "vi": "mã trạng thái HTTP",
+   "explain": "Con số server trả về để cho biết request thành công hay gặp lỗi gì.",
+   "example": "The client should check the status code before reading the response.",
+   "exampleVi": "Client nên kiểm tra status code trước khi đọc response.",
+   "collocations": [
+    "return a status code",
+    "HTTP status code",
+    "error status code"
+   ]
+  },
+  {
+   "w": "transaction",
+   "pos": "noun",
+   "ipa": "/trænˈzækʃən/",
+   "vi": "giao dịch (nhóm thao tác database thành công hoặc thất bại cùng nhau)",
+   "explain": "Nhiều thao tác được gộp lại: hoặc tất cả cùng được lưu, hoặc không thao tác nào được lưu.",
+   "example": "Wrap both updates in a transaction so the balance is never wrong.",
+   "exampleVi": "Gói cả hai lệnh update vào một transaction để số dư không bao giờ bị sai.",
+   "collocations": [
+    "open a transaction",
+    "commit a transaction",
+    "roll back a transaction"
+   ]
+  },
+  {
+   "w": "deal with",
+   "pos": "phrasal verb",
+   "ipa": "/ˈdiːl wɪð/",
+   "vi": "xử lý, giải quyết",
+   "explain": "Đối mặt và xử lý một vấn đề hoặc tình huống.",
+   "example": "Our support team has to deal with angry customers whenever payments fail.",
+   "exampleVi": "Team support phải xử lý những khách hàng bực bội mỗi khi thanh toán bị lỗi.",
+   "collocations": [
+    "deal with an issue",
+    "deal with an incident",
+    "deal with a lot of traffic"
+   ]
+  },
+  {
+   "w": "response time",
+   "pos": "noun phrase",
+   "ipa": "/rɪˈspɑːns taɪm/",
+   "vi": "thời gian phản hồi",
+   "explain": "Khoảng thời gian từ lúc gửi request đến lúc nhận được response.",
+   "example": "After we added caching, the average response time dropped by half.",
+   "exampleVi": "Sau khi thêm cache, response time trung bình giảm một nửa.",
+   "collocations": [
+    "average response time",
+    "improve response time",
+    "slow response times"
+   ]
+  },
+  {
+   "w": "full table scan",
+   "pos": "noun phrase",
+   "ipa": "/ˌfʊl ˈteɪbəl skæn/",
+   "vi": "quét toàn bộ bảng",
+   "explain": "Database phải đọc từng dòng trong bảng để tìm dữ liệu, thường vì thiếu index phù hợp.",
+   "example": "The query plan showed a full table scan, so we knew an index was missing.",
+   "exampleVi": "Query plan cho thấy full table scan, nên tụi mình biết là đang thiếu index.",
+   "collocations": [
+    "do a full table scan",
+    "avoid a full table scan",
+    "cause a full table scan"
+   ]
+  },
+  {
+   "w": "index",
+   "pos": "noun",
+   "ipa": "/ˈɪndeks/",
+   "vi": "chỉ mục (giúp database tìm dữ liệu nhanh)",
+   "explain": "Cấu trúc dữ liệu giúp tìm dòng cần thiết mà không phải đọc cả bảng, đổi lại ghi dữ liệu sẽ chậm hơn một chút.",
+   "example": "We added an index on the email column to speed up login.",
+   "exampleVi": "Tụi mình thêm index cho cột email để đăng nhập nhanh hơn.",
+   "collocations": [
+    "add an index",
+    "create an index concurrently",
+    "missing index"
+   ]
+  },
+  {
+   "w": "on-call",
+   "pos": "noun",
+   "ipa": "/ˈɑːn kɔːl/",
+   "vi": "trực sự cố ngoài giờ",
+   "explain": "Chế độ trực luân phiên, người trực phải xử lý sự cố khi hệ thống gặp vấn đề, kể cả ban đêm.",
+   "example": "The on-call engineer got an alert at three in the morning.",
+   "exampleVi": "Kỹ sư trực on-call nhận được alert lúc ba giờ sáng.",
+   "collocations": [
+    "be on call",
+    "on-call rotation",
+    "on-call engineer"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Web API Design Best Practices — Azure Architecture Center",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design",
+   "license": "© Microsoft — reference only (no license stated on page)",
+   "usage": "reference"
+  },
+  {
+   "title": "HTTP response status codes — MDN Web Docs",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+   "license": "CC BY-SA 2.5",
+   "usage": "reference"
+  },
+  {
+   "title": "PostgreSQL Documentation — 11.1. Indexes: Introduction",
+   "url": "https://www.postgresql.org/docs/current/indexes-intro.html",
+   "license": "© The PostgreSQL Global Development Group — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — pilot batch 1",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

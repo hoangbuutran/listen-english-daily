@@ -1,0 +1,294 @@
+{
+ "id": "it-product-0001",
+ "area": "it",
+ "group": "product-business",
+ "order": 1,
+ "level": "upper-intermediate",
+ "topic": "product-business",
+ "title": "Gathering requirements from a client",
+ "titleVi": "Thu thập requirement từ khách hàng",
+ "scenario": "A business analyst and a developer ask a British logistics client clarifying questions about a new dispatch portal: user roles, priorities, deadline, acceptance criteria and a late feature request.",
+ "tags": [
+  "requirements",
+  "user roles",
+  "prioritization",
+  "acceptance criteria",
+  "scope",
+  "user stories"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Business analyst",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Oliver",
+   "gender": "male",
+   "role": "Client, operations director at a logistics company (British)",
+   "voice": "kokoro:bm_george"
+  },
+  "C": {
+   "name": "Nam",
+   "gender": "male",
+   "role": "Senior developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Thanks for making time, Oliver. We'd like to go through the dispatch portal in more detail, so we're all on the same page before estimating.",
+   "vi": "Cảm ơn anh Oliver đã dành thời gian. Chúng tôi muốn đi kỹ hơn về dispatch portal, để mọi người hiểu giống nhau trước khi estimate."
+  },
+  {
+   "s": "B",
+   "en": "Of course. To be honest, the brief we sent you was fairly high-level, so ask whatever you need.",
+   "vi": "Tất nhiên rồi. Thật ra bản brief chúng tôi gửi khá chung chung, nên chị cứ hỏi những gì cần nhé."
+  },
+  {
+   "s": "A",
+   "en": "Let's start with the users. From the brief, I can see dispatchers and drivers. Are there any other roles, say, managers who only need to view reports?",
+   "vi": "Mình bắt đầu với người dùng nhé. Theo bản brief, tôi thấy có dispatcher và tài xế. Còn vai trò nào khác không, ví dụ như quản lý chỉ cần xem báo cáo?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, regional managers. They shouldn't be able to edit anything, but they'll want to see every route in their region.",
+   "vi": "Có, các quản lý khu vực. Họ không được sửa gì cả, nhưng họ sẽ muốn xem mọi tuyến giao hàng trong khu vực của mình."
+  },
+  {
+   "s": "C",
+   "en": "Just to clarify, should a manager in the north see only the northern routes, or the whole country if they need to?",
+   "vi": "Cho tôi hỏi rõ thêm, quản lý miền Bắc chỉ thấy các tuyến miền Bắc thôi, hay khi cần thì họ xem được cả nước?"
+  },
+  {
+   "s": "B",
+   "en": "Only their own region. That's actually quite important for us, for data privacy reasons.",
+   "vi": "Chỉ khu vực của họ thôi. Thật ra điểm này khá quan trọng với chúng tôi, vì lý do bảo mật dữ liệu."
+  },
+  {
+   "s": "A",
+   "en": "Noted. Now, you've listed eleven features. If only some of them fit into the first release, which are absolute must-haves, and which are nice-to-haves?",
+   "vi": "Tôi ghi lại rồi. Tiếp theo, anh có liệt kê mười một tính năng. Nếu bản release đầu tiên chỉ làm được một phần trong số đó, thì tính năng nào là must-have thật sự, còn tính năng nào chỉ là nice-to-have?"
+  },
+  {
+   "s": "B",
+   "en": "Live tracking on the map and reassigning deliveries are must-haves. The fuel reports and the driver chat could wait, I suppose.",
+   "vi": "Theo dõi trực tiếp trên bản đồ và phân công lại đơn giao hàng là must-have. Báo cáo nhiên liệu và chat với tài xế thì chắc có thể để sau."
+  },
+  {
+   "s": "C",
+   "en": "How live does live tracking need to be? Every thirty seconds is very different from every two seconds, both for server cost and for the drivers' batteries.",
+   "vi": "Live tracking cần \"live\" đến mức nào ạ? Ba mươi giây cập nhật một lần khác rất xa so với hai giây một lần, cả về chi phí server lẫn pin điện thoại của tài xế.",
+   "say": "How live does live-tracking need to be? Every thirty seconds is very different from every two seconds, both for server cost and for the drivers' batteries."
+  },
+  {
+   "s": "B",
+   "en": "Thirty seconds is fine. Dispatchers just need to know roughly where everyone is.",
+   "vi": "Ba mươi giây là ổn. Dispatcher chỉ cần biết đại khái mọi người đang ở đâu."
+  },
+  {
+   "s": "A",
+   "en": "Great. And on the deadline, you mentioned the end of March. Is that a hard date, or is there some flexibility?",
+   "vi": "Tốt quá. Còn về deadline, anh có nhắc tới cuối tháng Ba. Đó là mốc cố định hay có thể linh hoạt một chút?"
+  },
+  {
+   "s": "B",
+   "en": "It's fairly fixed. We're opening a new warehouse in April. Oh, could the system also text customers when their parcel is nearby? Shouldn't be much work.",
+   "vi": "Khá là cố định. Tháng Tư chúng tôi mở một kho hàng mới. À, hệ thống có thể nhắn tin cho khách khi bưu kiện của họ sắp tới không? Chắc không tốn nhiều công lắm."
+  },
+  {
+   "s": "C",
+   "en": "It's a good idea, and it's definitely doable. But it means integrating an SMS provider and storing customers' phone numbers, so it isn't a small change.",
+   "vi": "Ý tưởng hay, và chắc chắn là làm được. Nhưng như vậy là phải tích hợp một nhà cung cấp SMS và lưu số điện thoại của khách hàng, nên không phải thay đổi nhỏ đâu ạ."
+  },
+  {
+   "s": "A",
+   "en": "I'd suggest logging it as a change request for phase two. If it really must be in March, we'd have to take something else out of scope.",
+   "vi": "Tôi đề xuất mình ghi nhận nó thành một change request cho phase hai. Nếu thật sự phải có trong tháng Ba, thì mình phải đưa một tính năng khác ra khỏi scope."
+  },
+  {
+   "s": "B",
+   "en": "That's reasonable. Let's leave it for phase two. I'd rather have the core features done properly.",
+   "vi": "Hợp lý đấy. Cứ để nó sang phase hai. Tôi thà làm chỉn chu các tính năng cốt lõi còn hơn."
+  },
+  {
+   "s": "C",
+   "en": "One last question. How will you decide that a feature is done? For reassigning deliveries, for example, what would you check during acceptance testing?",
+   "vi": "Câu hỏi cuối ạ. Bên anh sẽ dựa vào đâu để xác định một tính năng là xong? Ví dụ với chức năng phân công lại đơn, khi nghiệm thu anh sẽ kiểm tra những gì?"
+  },
+  {
+   "s": "B",
+   "en": "A dispatcher moves a delivery to another driver. That driver sees it on their phone within a minute, and it shows up in the history.",
+   "vi": "Dispatcher chuyển một đơn sang tài xế khác. Tài xế đó thấy đơn trên điện thoại trong vòng một phút, và thay đổi đó hiện trong lịch sử."
+  },
+  {
+   "s": "A",
+   "en": "Perfect, those are clear acceptance criteria. I'll write each feature up as a user story and send them over by Thursday for you to review.",
+   "vi": "Tuyệt vời, đó là những acceptance criteria rất rõ ràng. Tôi sẽ viết mỗi tính năng thành một user story và gửi anh chậm nhất là thứ Năm để anh review."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "on the same page",
+   "pos": "idiom",
+   "ipa": "/ɑːn ðə seɪm peɪdʒ/",
+   "vi": "hiểu giống nhau, thống nhất với nhau",
+   "explain": "Mọi người có cùng cách hiểu về một vấn đề trước khi làm tiếp.",
+   "example": "Let's have a quick call so the frontend and backend teams are on the same page about the API.",
+   "exampleVi": "Mình gọi nhanh một cuộc để team frontend và backend thống nhất về API nhé.",
+   "collocations": [
+    "be on the same page",
+    "get everyone on the same page",
+    "make sure we're on the same page"
+   ]
+  },
+  {
+   "w": "high-level",
+   "pos": "adjective",
+   "ipa": "/ˌhaɪ ˈlevəl/",
+   "vi": "tổng quát, chưa đi vào chi tiết",
+   "explain": "Chỉ mô tả bức tranh chung, chưa có chi tiết kỹ thuật hay nghiệp vụ.",
+   "example": "Can you give me a high-level overview of the system before we look at the code?",
+   "exampleVi": "Anh có thể tóm tắt tổng quan hệ thống trước khi mình xem code không?",
+   "collocations": [
+    "high-level overview",
+    "high-level design",
+    "high-level requirements"
+   ]
+  },
+  {
+   "w": "clarify",
+   "pos": "verb",
+   "ipa": "/ˈklerəfaɪ/",
+   "vi": "làm rõ",
+   "explain": "Hỏi thêm để hiểu chính xác ý của người khác, tránh hiểu sai requirement.",
+   "example": "Could you clarify what you mean by real time in this report?",
+   "exampleVi": "Anh làm rõ giúp em \"real time\" trong báo cáo này nghĩa là gì được không?",
+   "collocations": [
+    "just to clarify",
+    "clarify the requirements",
+    "ask someone to clarify"
+   ]
+  },
+  {
+   "w": "must-have",
+   "pos": "noun",
+   "ipa": "/ˈmʌst hæv/",
+   "vi": "tính năng bắt buộc phải có",
+   "explain": "Tính năng mà nếu thiếu thì bản release không thể đưa vào sử dụng.",
+   "example": "Login with the company account is a must-have for the first version.",
+   "exampleVi": "Đăng nhập bằng tài khoản công ty là must-have cho phiên bản đầu tiên.",
+   "collocations": [
+    "an absolute must-have",
+    "must-have features",
+    "must-have versus nice-to-have"
+   ]
+  },
+  {
+   "w": "nice-to-have",
+   "pos": "noun",
+   "ipa": "/ˌnaɪs tə ˈhæv/",
+   "vi": "tính năng có thì tốt, không bắt buộc",
+   "explain": "Tính năng giúp sản phẩm tốt hơn nhưng có thể dời sang bản sau nếu thiếu thời gian.",
+   "example": "Dark mode is a nice-to-have, so we'll move it to the next sprint.",
+   "exampleVi": "Dark mode chỉ là nice-to-have, nên tụi mình dời nó sang sprint sau.",
+   "collocations": [
+    "just a nice-to-have",
+    "nice-to-have features",
+    "a list of nice-to-haves"
+   ]
+  },
+  {
+   "w": "doable",
+   "pos": "adjective",
+   "ipa": "/ˈduːəbəl/",
+   "vi": "làm được, khả thi",
+   "explain": "Dùng để nói một việc có thể thực hiện được trong điều kiện hiện tại.",
+   "example": "Two weeks is tight, but it's doable if we drop the export feature.",
+   "exampleVi": "Hai tuần thì gấp, nhưng làm được nếu mình bỏ tính năng export.",
+   "collocations": [
+    "definitely doable",
+    "doable but tight",
+    "doable within the budget"
+   ]
+  },
+  {
+   "w": "change request",
+   "pos": "noun phrase",
+   "ipa": "/ˈtʃeɪndʒ rɪˌkwest/",
+   "vi": "yêu cầu thay đổi (so với phạm vi đã thống nhất)",
+   "explain": "Yêu cầu bổ sung hoặc sửa đổi phạm vi dự án, cần được đánh giá chi phí và thời gian trước khi nhận.",
+   "example": "The client sent a change request to add a second language to the app.",
+   "exampleVi": "Khách hàng gửi một change request để thêm ngôn ngữ thứ hai vào app.",
+   "collocations": [
+    "raise a change request",
+    "log a change request",
+    "approve a change request"
+   ]
+  },
+  {
+   "w": "out of scope",
+   "pos": "idiom",
+   "ipa": "/ˌaʊt əv ˈskoʊp/",
+   "vi": "nằm ngoài phạm vi dự án",
+   "explain": "Những việc không thuộc phần đã cam kết làm trong giai đoạn hiện tại.",
+   "example": "Mobile support is out of scope for this phase, but we can quote it separately.",
+   "exampleVi": "Hỗ trợ mobile nằm ngoài scope của giai đoạn này, nhưng bên em có thể báo giá riêng.",
+   "collocations": [
+    "out of scope for this release",
+    "take something out of scope",
+    "in scope and out of scope"
+   ]
+  },
+  {
+   "w": "acceptance criteria",
+   "pos": "noun phrase",
+   "ipa": "/əkˈseptəns kraɪˌtɪriə/",
+   "vi": "tiêu chí nghiệm thu",
+   "explain": "Những điều kiện cụ thể, kiểm tra được, để xác nhận một tính năng đã làm xong đúng yêu cầu.",
+   "example": "Each story needs acceptance criteria before the team can estimate it.",
+   "exampleVi": "Mỗi story cần có acceptance criteria trước khi team có thể estimate.",
+   "collocations": [
+    "write acceptance criteria",
+    "meet the acceptance criteria",
+    "clear acceptance criteria"
+   ]
+  },
+  {
+   "w": "user story",
+   "pos": "noun phrase",
+   "ipa": "/ˈjuːzər ˌstɔːri/",
+   "vi": "user story — mô tả tính năng từ góc nhìn người dùng",
+   "explain": "Một câu ngắn mô tả ai cần gì và để làm gì, dùng để lập kế hoạch trong Agile.",
+   "example": "Each user story should be small enough to finish in one sprint.",
+   "exampleVi": "Mỗi user story nên đủ nhỏ để làm xong trong một sprint.",
+   "collocations": [
+    "write a user story",
+    "split a user story",
+    "estimate user stories"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "The Scrum Guide (2020)",
+   "url": "https://scrumguides.org/scrum-guide.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "MoSCoW method — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/MoSCoW_method",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — pilot batch 1",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

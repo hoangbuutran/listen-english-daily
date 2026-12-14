@@ -1,0 +1,292 @@
+{
+ "id": "it-devops-0002",
+ "area": "it",
+ "group": "devops-cloud",
+ "order": 2,
+ "level": "advanced",
+ "topic": "devops-cloud",
+ "title": "Designing AWS infrastructure",
+ "titleVi": "Thiết kế hạ tầng AWS",
+ "scenario": "Two cloud architects plan the AWS infrastructure for a new loyalty service, weighing availability against cost before writing Terraform.",
+ "tags": [
+  "aws",
+  "vpc",
+  "auto scaling",
+  "rds",
+  "high availability",
+  "terraform"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Priya",
+   "gender": "female",
+   "role": "Principal solutions architect",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Senior cloud engineer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "So, Khoa, before anyone writes a line of Terraform, I'd like us to agree on the overall shape of the loyalty service. The business is asking for ninety-nine point nine percent availability.",
+   "vi": "Khoa này, trước khi ai viết dòng Terraform nào, chị muốn hai chị em thống nhất kiến trúc tổng thể của loyalty service. Bên business đang yêu cầu availability 99,9%."
+  },
+  {
+   "s": "B",
+   "en": "Right. Then I'd start with a dedicated VPC, with public and private subnets spread across three availability zones. Only the load balancer and the NAT gateways would sit in the public subnets.",
+   "vi": "Vâng. Vậy em sẽ bắt đầu với một VPC riêng, có public subnet và private subnet trải đều trên ba availability zone. Chỉ có load balancer và NAT gateway nằm ở public subnet thôi."
+  },
+  {
+   "s": "A",
+   "en": "Three zones rather than two? That's a fair amount of extra cost, especially with a NAT gateway in each one.",
+   "vi": "Ba zone chứ không phải hai à? Như vậy tốn thêm kha khá chi phí đấy, nhất là khi mỗi zone có một NAT gateway."
+  },
+  {
+   "s": "B",
+   "en": "It is. But with two zones, losing one means the other must suddenly absorb all the traffic. With three, we only lose a third of our capacity.",
+   "vi": "Đúng là tốn hơn ạ. Nhưng nếu chỉ có hai zone, mất một zone là zone còn lại phải gánh toàn bộ traffic ngay lập tức. Có ba zone thì mình chỉ mất một phần ba capacity."
+  },
+  {
+   "s": "A",
+   "en": "And the NAT gateways? Couldn't we just share one between the zones?",
+   "vi": "Còn NAT gateway thì sao? Mình không dùng chung một cái cho các zone được à?"
+  },
+  {
+   "s": "B",
+   "en": "We could, but then that one gateway becomes a single point of failure. We'd also pay for traffic crossing between zones.",
+   "vi": "Được chị, nhưng khi đó cái gateway đó sẽ thành single point of failure. Mình còn phải trả thêm phí cho traffic đi qua lại giữa các zone nữa."
+  },
+  {
+   "s": "A",
+   "en": "Fair enough. What about the compute layer? Are we going with containers, or plain EC2?",
+   "vi": "Hợp lý. Còn tầng compute thì sao? Mình chạy container hay EC2 thuần?"
+  },
+  {
+   "s": "B",
+   "en": "For now, EC2 in an Auto Scaling group behind an Application Load Balancer. Three instances minimum, one per zone. We'd scale out to twelve based on requests per target.",
+   "vi": "Trước mắt thì là EC2 trong một Auto Scaling group, đặt sau Application Load Balancer. Tối thiểu ba instance, mỗi zone một cái. Mình sẽ scale out tối đa lên mười hai, dựa trên số request trên mỗi target."
+  },
+  {
+   "s": "A",
+   "en": "And I assume the group will use the load balancer's health checks, so unhealthy instances actually get replaced instead of just being taken out of rotation?",
+   "vi": "Và chắc là Auto Scaling group sẽ dùng health check của load balancer, để instance nào unhealthy thì được thay thế hẳn, chứ không chỉ bị loại khỏi vòng nhận traffic, đúng không?"
+  },
+  {
+   "s": "B",
+   "en": "Exactly. Now, the database is where I'd really like your opinion. I'm proposing RDS for PostgreSQL with Multi-AZ.",
+   "vi": "Chính xác. Giờ tới database, phần này em rất muốn nghe ý kiến của chị. Em đề xuất dùng RDS for PostgreSQL với Multi-AZ."
+  },
+  {
+   "s": "A",
+   "en": "I'm on board with Multi-AZ for production. Just bear in mind that the standby can't serve reads. If reporting needs heavy queries, we'd need a read replica as well.",
+   "vi": "Chị đồng ý dùng Multi-AZ cho production. Chỉ lưu ý là con standby không phục vụ read được. Nếu bên reporting cần chạy query nặng thì mình phải thêm một read replica nữa.",
+   "say": "I'm on board with Multi-AZ for production. Just bear in mind that the standby can't serve reads. If reporting needs heavy queries, we'd need a read-replica as well."
+  },
+  {
+   "s": "B",
+   "en": "Good point. That pushes the database bill up quite a bit, though. Multi-AZ on its own roughly doubles the instance cost.",
+   "vi": "Ý hay ạ. Nhưng như vậy hóa đơn database sẽ tăng khá nhiều. Riêng Multi-AZ đã gần như gấp đôi chi phí instance rồi."
+  },
+  {
+   "s": "A",
+   "en": "Then let's push back a little. Does reporting really need live data? A nightly export to S3 might be enough, and it would be far cheaper.",
+   "vi": "Vậy mình phản biện lại họ một chút. Bên reporting có thật sự cần dữ liệu real-time không? Mỗi đêm export sang S3 có khi là đủ, mà lại rẻ hơn nhiều."
+  },
+  {
+   "s": "B",
+   "en": "I'll check with them. And for dev and staging, I'd go single-AZ with smaller instance types. There's no point paying for high availability that nobody relies on.",
+   "vi": "Em sẽ hỏi lại họ. Còn dev và staging thì em dùng single-AZ với loại instance nhỏ hơn. Chẳng có lý do gì phải trả tiền cho high availability mà không ai cần đến.",
+   "say": "I'll check with them. And for dev and staging, I'd go single AZ with smaller instance types. There's no point paying for high availability that nobody relies on."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. How do you want to handle failover testing? I don't want our first real failover to happen in the middle of a sales campaign.",
+   "vi": "Đồng ý. Em định test failover thế nào? Chị không muốn lần failover thật đầu tiên lại xảy ra ngay giữa một đợt khuyến mãi."
+  },
+  {
+   "s": "B",
+   "en": "Before go-live, with no real traffic, we can reboot the production database with failover, time how long the app takes to reconnect, and check that the connection pool retries properly.",
+   "vi": "Trước khi go-live, lúc chưa có traffic thật, mình có thể reboot database production với tùy chọn failover, đo xem app mất bao lâu để kết nối lại, và kiểm tra connection pool có retry đúng không."
+  },
+  {
+   "s": "A",
+   "en": "Good. And everything goes through Terraform. No manual changes in the console. Every change should show up as a plan in the pull request.",
+   "vi": "Tốt. Và mọi thứ đều phải đi qua Terraform. Không chỉnh tay trên console. Mỗi thay đổi phải có plan hiển thị trong pull request."
+  },
+  {
+   "s": "B",
+   "en": "That's what I had in mind. I'll split it into three modules, network, compute and database, and keep the state in S3 with locking, so two people can't apply changes at the same time.",
+   "vi": "Đúng ý em. Em sẽ tách thành ba module là network, compute và database, rồi lưu state trên S3 có bật locking, để hai người không thể apply thay đổi cùng lúc."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Could you put together a cost estimate for both options, with and without the read replica, before Friday's architecture review?",
+   "vi": "Tuyệt. Em làm giúp chị bản ước tính chi phí cho cả hai phương án, có và không có read replica, trước buổi architecture review thứ Sáu được không?",
+   "say": "Perfect. Could you put together a cost estimate for both options, with and without the read-replica, before Friday's architecture review?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. I'll run the numbers in the AWS Pricing Calculator and share them along with the architecture diagram.",
+   "vi": "Dạ được. Em sẽ tính bằng AWS Pricing Calculator rồi gửi các con số kèm sơ đồ kiến trúc."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "availability zone",
+   "pos": "noun phrase",
+   "ipa": "/əˌveɪləˈbɪləti zoʊn/",
+   "vi": "vùng sẵn sàng (một hoặc nhiều data center tách biệt trong một region)",
+   "explain": "Mỗi region của AWS có nhiều availability zone độc lập, nên chạy trên nhiều zone giúp hệ thống sống sót khi một zone gặp sự cố.",
+   "example": "The outage only affected one availability zone, so our service stayed online.",
+   "exampleVi": "Sự cố chỉ ảnh hưởng một availability zone, nên service của tụi mình vẫn chạy.",
+   "collocations": [
+    "spread across availability zones",
+    "lose an availability zone",
+    "a single availability zone"
+   ]
+  },
+  {
+   "w": "subnet",
+   "pos": "noun",
+   "ipa": "/ˈsʌbnet/",
+   "vi": "mạng con trong VPC",
+   "explain": "Một dải địa chỉ IP nhỏ hơn bên trong VPC; public subnet có đường ra Internet trực tiếp, private subnet thì không.",
+   "example": "We keep the application servers in a private subnet so they can't be reached from the Internet.",
+   "exampleVi": "Tụi mình đặt các application server trong private subnet để không ai truy cập trực tiếp từ Internet được.",
+   "collocations": [
+    "public subnet",
+    "private subnet",
+    "launch into a subnet"
+   ]
+  },
+  {
+   "w": "single point of failure",
+   "pos": "noun phrase",
+   "ipa": "/ˈsɪŋɡəl pɔɪnt əv ˈfeɪljər/",
+   "vi": "điểm lỗi duy nhất",
+   "explain": "Một thành phần mà nếu nó hỏng thì cả hệ thống ngừng hoạt động.",
+   "example": "Our only Redis node became a single point of failure, so we added a replica.",
+   "exampleVi": "Node Redis duy nhất của tụi mình đã trở thành single point of failure, nên tụi mình thêm một replica.",
+   "collocations": [
+    "remove a single point of failure",
+    "become a single point of failure",
+    "avoid a single point of failure"
+   ]
+  },
+  {
+   "w": "scale out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌskeɪl ˈaʊt/",
+   "vi": "mở rộng bằng cách thêm máy/instance",
+   "explain": "Tăng năng lực xử lý bằng cách thêm nhiều instance thay vì nâng cấp một máy lớn hơn.",
+   "example": "We set the web tier to scale out when CPU usage stays above seventy percent.",
+   "exampleVi": "Tụi mình cấu hình tầng web tự scale out khi mức dùng CPU duy trì trên bảy mươi phần trăm.",
+   "collocations": [
+    "scale out automatically",
+    "scale out to ten instances",
+    "scale out and scale in"
+   ]
+  },
+  {
+   "w": "out of rotation",
+   "pos": "idiom",
+   "ipa": "/ˌaʊt əv roʊˈteɪʃən/",
+   "vi": "bị tạm loại khỏi nhóm nhận traffic",
+   "explain": "Một server bị tạm ngừng nhận request từ load balancer nhưng vẫn còn tồn tại.",
+   "example": "We took two servers out of rotation to patch them without any downtime.",
+   "exampleVi": "Tụi mình tạm loại hai server khỏi vòng nhận traffic để vá lỗi mà không bị downtime.",
+   "collocations": [
+    "take a server out of rotation",
+    "put it back into rotation",
+    "out of rotation for maintenance"
+   ]
+  },
+  {
+   "w": "Multi-AZ",
+   "pos": "adjective",
+   "ipa": "/ˌmʌlti ˌeɪˈziː/",
+   "vi": "triển khai trên nhiều availability zone",
+   "explain": "Với RDS, Multi-AZ nghĩa là có một bản standby ở zone khác được đồng bộ dữ liệu và tự động thay thế khi bản chính lỗi.",
+   "example": "We enabled Multi-AZ on the billing database after last year's outage.",
+   "exampleVi": "Tụi mình đã bật Multi-AZ cho database billing sau sự cố năm ngoái.",
+   "collocations": [
+    "Multi-AZ deployment",
+    "enable Multi-AZ",
+    "Multi-AZ database"
+   ]
+  },
+  {
+   "w": "read replica",
+   "pos": "noun phrase",
+   "ipa": "/ˈriːd ˌreplɪkə/",
+   "vi": "bản sao chỉ đọc của database",
+   "explain": "Một bản sao database dùng để chia tải các truy vấn đọc, giúp database chính đỡ nặng.",
+   "example": "We pointed the analytics dashboard at a read replica to protect the main database.",
+   "exampleVi": "Tụi mình cho dashboard analytics đọc từ read replica để bảo vệ database chính.",
+   "collocations": [
+    "add a read replica",
+    "replication lag on a read replica",
+    "promote a read replica"
+   ]
+  },
+  {
+   "w": "failover",
+   "pos": "noun",
+   "ipa": "/ˈfeɪloʊvər/",
+   "vi": "chuyển đổi dự phòng",
+   "explain": "Khi thành phần chính gặp sự cố, hệ thống tự chuyển sang thành phần dự phòng.",
+   "example": "The failover took about a minute, and users only saw a few errors.",
+   "exampleVi": "Quá trình failover mất khoảng một phút và người dùng chỉ gặp vài lỗi.",
+   "collocations": [
+    "automatic failover",
+    "test a failover",
+    "trigger a failover"
+   ]
+  },
+  {
+   "w": "push back",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpʊʃ ˈbæk/",
+   "vi": "phản biện, không đồng ý ngay (một cách lịch sự)",
+   "explain": "Đặt câu hỏi hoặc phản đối một yêu cầu để xem nó có thật sự cần thiết không.",
+   "example": "It's fine to push back if the deadline isn't realistic.",
+   "exampleVi": "Bạn cứ phản biện nếu deadline không thực tế.",
+   "collocations": [
+    "push back on a request",
+    "push back a little",
+    "push back politely"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Multi-AZ DB instance deployments for Amazon RDS — Amazon RDS User Guide",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Use Elastic Load Balancing to distribute incoming application traffic in your Auto Scaling group — Amazon EC2 Auto Scaling User Guide",
+   "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Pricing for NAT gateways — Amazon VPC User Guide",
+   "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — pilot batch 1",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

@@ -1,0 +1,300 @@
+{
+ "id": "it-backend-0002",
+ "area": "it",
+ "group": "database-backend",
+ "order": 2,
+ "level": "advanced",
+ "topic": "database-backend",
+ "title": "Optimizing a slow database query",
+ "titleVi": "Tối ưu một câu query database chậm",
+ "scenario": "A database lead and a backend developer read an EXPLAIN ANALYZE plan for a slow PostgreSQL query and plan a composite index, weighing write overhead and how to build it without locking the orders table.",
+ "tags": [
+  "postgresql",
+  "indexing",
+  "query-optimization",
+  "explain",
+  "migrations"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Database lead",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Ken",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Ken, I had a look at the slow query you flagged for the merchant reports. It's taking around nine seconds, and it runs every time a merchant opens the reports page.",
+   "vi": "Ken, chị đã xem câu query chậm mà em báo ở phần báo cáo cho merchant rồi. Nó mất khoảng chín giây, mà lần nào merchant mở trang báo cáo cũng chạy."
+  },
+  {
+   "s": "B",
+   "en": "Yeah, that's the one. It filters orders by merchant and status, sorts them by creation date, and takes the latest fifty. I assumed the index on merchant ID would cover it.",
+   "vi": "Dạ đúng nó đó chị. Query lọc order theo merchant và status, sắp xếp theo ngày tạo, rồi lấy năm mươi dòng mới nhất. Em cứ tưởng index trên merchant ID là đủ rồi."
+  },
+  {
+   "s": "A",
+   "en": "So did I, until I ran EXPLAIN ANALYZE on a replica. For big merchants, the planner ignores it and walks the created-at index backwards instead.",
+   "say": "So did I, until I ran explain analyze on a replica. For big merchants, the planner ignores it and walks the created-at index backwards instead.",
+   "vi": "Chị cũng tưởng vậy, cho tới khi chạy EXPLAIN ANALYZE trên replica. Với các merchant lớn, planner bỏ qua index đó và đi ngược theo index created at."
+  },
+  {
+   "s": "B",
+   "en": "So it's not a sequential scan, just a bad index choice? Why would the planner pick that?",
+   "vi": "Vậy không phải sequential scan, mà là chọn nhầm index hả chị? Sao planner lại chọn như vậy?"
+  },
+  {
+   "s": "A",
+   "en": "It expected to find matches early. Instead, it threw away about four million rows first. The estimated and actual row counts are miles apart. That's always my first check.",
+   "vi": "Nó kỳ vọng sẽ gặp dòng khớp từ sớm. Nhưng thực tế nó phải loại bỏ khoảng bốn triệu dòng trước đã. Số dòng ước tính và thực tế chênh nhau một trời một vực. Đó luôn là thứ chị kiểm tra đầu tiên."
+  },
+  {
+   "s": "B",
+   "en": "So what would you suggest? A composite index on merchant ID, status, and created at?",
+   "vi": "Vậy chị đề xuất sao ạ? Một composite index trên merchant ID, status và created at?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, and column order matters here. Equality filters first, merchant and status, then the sort column. Postgres can jump straight to the right slice, read rows already in order, and stop at fifty.",
+   "vi": "Đúng vậy, và thứ tự cột ở đây rất quan trọng. Các điều kiện so sánh bằng đặt trước, là merchant và status, rồi mới tới cột dùng để sort. Postgres có thể nhảy thẳng tới đúng đoạn cần đọc, đọc các dòng đã sắp xếp sẵn, và dừng ở năm mươi dòng."
+  },
+  {
+   "s": "B",
+   "en": "Makes sense. But couldn't we put created at first instead? Then the same index would also help other queries that only filter by date.",
+   "vi": "Hợp lý ạ. Nhưng mình đặt created at lên đầu được không chị? Vậy thì cùng một index cũng giúp luôn các query khác chỉ lọc theo ngày."
+  },
+  {
+   "s": "A",
+   "en": "It would, but merchant and status would no longer narrow the range, so we'd scan far more entries. Date-only queries already have their own index.",
+   "vi": "Được thì được, nhưng khi đó merchant và status không còn thu hẹp phạm vi quét nữa, nên mình sẽ phải quét nhiều entry hơn hẳn. Còn query chỉ lọc theo ngày thì đã có index riêng rồi."
+  },
+  {
+   "s": "B",
+   "en": "Fair point. What's the cost, though? Orders is one of our busiest tables for writes.",
+   "vi": "Cũng đúng ạ. Nhưng cái giá phải trả là gì chị? Bảng orders là một trong những bảng bị ghi nhiều nhất của mình."
+  },
+  {
+   "s": "A",
+   "en": "That's the trade-off. Every insert updates one more index, and since status is in the key, every status change updates it too. With orders moving from pending to paid to shipped, that adds up.",
+   "vi": "Đó chính là trade-off. Mỗi lần insert phải cập nhật thêm một index, và vì status nằm trong key nên mỗi lần đổi status cũng phải cập nhật nó. Order liên tục chuyển từ pending sang paid rồi shipped thì cộng dồn lại cũng đáng kể."
+  },
+  {
+   "s": "B",
+   "en": "Do we have any numbers on that?",
+   "vi": "Mình có số liệu cụ thể chưa chị?"
+  },
+  {
+   "s": "A",
+   "en": "We peak around three hundred writes per second, so expect a small but measurable cost. Still, merchant ID is the new index's leading column, so the old index is redundant and can go.",
+   "vi": "Giờ cao điểm mình khoảng ba trăm lượt ghi mỗi giây, nên sẽ tốn thêm một chút, nhỏ nhưng đo được. Nhưng bù lại, merchant ID là cột đứng đầu của index mới, nên index cũ trở nên dư thừa và có thể drop được."
+  },
+  {
+   "s": "B",
+   "en": "Nice, that should soften the blow. But how do we build it without downtime? A normal create index on eighty million rows would lock the table, right?",
+   "vi": "Hay quá, vậy đỡ hơn nhiều. Nhưng làm sao build index mà không bị downtime ạ? Create index bình thường trên tám mươi triệu dòng sẽ khóa bảng đúng không chị?"
+  },
+  {
+   "s": "A",
+   "en": "It would block writes, not reads, but for checkout that's just as bad. So we'll build it concurrently. It's slower and scans the table twice, but writes keep flowing.",
+   "vi": "Nó sẽ chặn ghi, không chặn đọc, nhưng với checkout thì vậy cũng tệ như nhau. Nên mình sẽ build theo kiểu concurrently. Cách này chậm hơn và phải quét bảng hai lần, nhưng việc ghi vẫn chạy bình thường."
+  },
+  {
+   "s": "B",
+   "en": "I remember there's a catch with our migration tool, though. Doesn't it wrap every migration in a transaction?",
+   "vi": "Mà em nhớ migration tool của mình có một vấn đề. Nó bọc mỗi migration trong một transaction phải không chị?"
+  },
+  {
+   "s": "A",
+   "en": "It does, and concurrent builds can't run inside a transaction block, so we'll turn that off for this migration.",
+   "vi": "Đúng rồi, mà build concurrently thì không chạy được trong transaction block, nên mình sẽ tắt cái đó cho riêng migration này."
+  },
+  {
+   "s": "B",
+   "en": "Got it. And if the build fails halfway, it leaves an invalid index behind, right? I'll write the migration, test it on staging, and schedule it for Thursday night.",
+   "vi": "Em hiểu rồi. Mà nếu build lỗi giữa chừng thì nó sẽ để lại một index invalid đúng không chị? Em sẽ viết migration, test trên staging, rồi lên lịch chạy vào tối thứ Năm."
+  },
+  {
+   "s": "A",
+   "en": "Right, and an invalid index still slows down writes, so we'd drop it and retry. Once it's live, let's rerun EXPLAIN ANALYZE to confirm the planner picks it.",
+   "say": "Right, and an invalid index still slows down writes, so we'd drop it and retry. Once it's live, let's rerun explain analyze to confirm the planner picks it.",
+   "vi": "Đúng vậy, mà index invalid vẫn làm chậm việc ghi, nên mình sẽ drop nó rồi chạy lại. Khi lên production rồi thì mình chạy lại EXPLAIN ANALYZE để chắc chắn planner chọn index mới nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "planner",
+   "pos": "noun",
+   "ipa": "/ˈplænər/",
+   "vi": "query planner, bộ lập kế hoạch thực thi query",
+   "explain": "Thành phần của database tự chọn cách chạy query, ví dụ dùng index nào, dựa trên ước tính chi phí.",
+   "example": "After we updated the table statistics, the planner finally chose a better join order.",
+   "exampleVi": "Sau khi cập nhật thống kê của bảng, planner cuối cùng cũng chọn thứ tự join tốt hơn.",
+   "collocations": [
+    "query planner",
+    "the planner chooses",
+    "planner estimates",
+    "trick the planner"
+   ]
+  },
+  {
+   "w": "sequential scan",
+   "pos": "noun phrase",
+   "ipa": "/sɪˈkwenʃəl skæn/",
+   "vi": "quét tuần tự toàn bảng",
+   "explain": "Cách database đọc lần lượt mọi dòng trong bảng thay vì dùng index.",
+   "example": "For a small lookup table, a sequential scan is often faster than using an index.",
+   "exampleVi": "Với một bảng tra cứu nhỏ, quét tuần tự thường nhanh hơn dùng index.",
+   "collocations": [
+    "do a sequential scan",
+    "avoid a sequential scan",
+    "full sequential scan"
+   ]
+  },
+  {
+   "w": "composite index",
+   "pos": "noun phrase",
+   "ipa": "/kəmˈpɑːzət ˈɪndeks/",
+   "vi": "index kết hợp nhiều cột",
+   "explain": "Index được tạo trên nhiều cột cùng lúc, và thứ tự các cột ảnh hưởng tới query nào dùng được nó.",
+   "example": "A composite index on user ID and created date speeds up the activity feed.",
+   "exampleVi": "Một composite index trên user ID và ngày tạo giúp activity feed chạy nhanh hơn.",
+   "collocations": [
+    "create a composite index",
+    "composite index on",
+    "column order in a composite index"
+   ]
+  },
+  {
+   "w": "leading column",
+   "pos": "noun phrase",
+   "ipa": "/ˈliːdɪŋ ˈkɑːləm/",
+   "vi": "cột đứng đầu của index",
+   "explain": "Cột đầu tiên trong index nhiều cột; query lọc theo cột này sẽ tận dụng index hiệu quả nhất.",
+   "example": "The query doesn't filter on the leading column, so the index barely helps.",
+   "exampleVi": "Query không lọc theo cột đứng đầu, nên index gần như không giúp được gì.",
+   "collocations": [
+    "the leading column of the index",
+    "filter on the leading column"
+   ]
+  },
+  {
+   "w": "trade-off",
+   "pos": "noun",
+   "ipa": "/ˈtreɪd ɔːf/",
+   "vi": "sự đánh đổi",
+   "explain": "Được lợi ở mặt này thì phải chịu thiệt ở mặt khác, ví dụ đọc nhanh hơn nhưng ghi chậm hơn.",
+   "example": "Denormalizing the data is a trade-off between read speed and consistency.",
+   "exampleVi": "Phi chuẩn hóa dữ liệu là sự đánh đổi giữa tốc độ đọc và tính nhất quán.",
+   "collocations": [
+    "make a trade-off",
+    "the real trade-off",
+    "a trade-off between X and Y"
+   ]
+  },
+  {
+   "w": "redundant",
+   "pos": "adjective",
+   "ipa": "/rɪˈdʌndənt/",
+   "vi": "dư thừa",
+   "explain": "Không còn cần thiết vì đã có thứ khác làm được cùng việc đó.",
+   "example": "Once the new service is live, the old cron job becomes redundant.",
+   "exampleVi": "Khi service mới chạy rồi thì cron job cũ trở nên dư thừa.",
+   "collocations": [
+    "redundant index",
+    "become redundant",
+    "redundant check"
+   ]
+  },
+  {
+   "w": "soften the blow",
+   "pos": "idiom",
+   "ipa": "/ˈsɔːfən ðə bloʊ/",
+   "vi": "làm giảm bớt tác động xấu",
+   "explain": "Làm cho một điều bất lợi bớt nặng nề hơn.",
+   "example": "The extra storage costs money, but lower CPU usage should soften the blow.",
+   "exampleVi": "Dung lượng lưu trữ thêm thì tốn tiền, nhưng CPU dùng ít hơn sẽ bù lại phần nào.",
+   "collocations": [
+    "help soften the blow",
+    "soften the blow of",
+    "to soften the blow"
+   ]
+  },
+  {
+   "w": "block writes",
+   "pos": "verb phrase",
+   "ipa": "/blɑːk raɪts/",
+   "vi": "chặn thao tác ghi",
+   "explain": "Khóa bảng khiến các lệnh insert, update, delete phải chờ cho tới khi khóa được nhả.",
+   "example": "Adding a column with a default value used to block writes on older database versions.",
+   "exampleVi": "Thêm cột có giá trị mặc định từng chặn thao tác ghi trên các phiên bản database cũ.",
+   "collocations": [
+    "block writes to a table",
+    "block writes but not reads",
+    "avoid blocking writes"
+   ]
+  },
+  {
+   "w": "concurrently",
+   "pos": "adverb",
+   "ipa": "/kənˈkɝːəntli/",
+   "vi": "song song, không chặn các thao tác khác",
+   "explain": "Ở đây là cách tạo index trong PostgreSQL mà vẫn cho phép ghi dữ liệu trong lúc build, đổi lại chạy lâu hơn.",
+   "example": "We rebuilt the bloated index concurrently, so users never noticed.",
+   "exampleVi": "Tụi mình build lại index bị phình theo kiểu concurrently, nên người dùng không hề nhận ra.",
+   "collocations": [
+    "create an index concurrently",
+    "run concurrently",
+    "build it concurrently"
+   ]
+  },
+  {
+   "w": "migration",
+   "pos": "noun",
+   "ipa": "/maɪˈɡreɪʃən/",
+   "vi": "migration, script thay đổi cấu trúc database",
+   "explain": "Một file script có phiên bản dùng để thay đổi schema database một cách có kiểm soát.",
+   "example": "The deploy failed because one migration tried to add a column that already existed.",
+   "exampleVi": "Deploy bị lỗi vì một migration cố thêm một cột đã tồn tại.",
+   "collocations": [
+    "write a migration",
+    "run a migration",
+    "roll back a migration",
+    "migration tool"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "PostgreSQL Documentation: Using EXPLAIN",
+   "url": "https://www.postgresql.org/docs/current/using-explain.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  },
+  {
+   "title": "PostgreSQL Documentation: Multicolumn Indexes",
+   "url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  },
+  {
+   "title": "PostgreSQL Documentation: CREATE INDEX (Building Indexes Concurrently)",
+   "url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — pilot batch 1",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

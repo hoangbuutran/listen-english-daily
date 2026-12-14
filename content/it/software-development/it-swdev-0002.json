@@ -1,0 +1,268 @@
+{
+ "id": "it-swdev-0002",
+ "area": "it",
+ "group": "software-development",
+ "order": 2,
+ "level": "upper-intermediate",
+ "topic": "software-development",
+ "title": "Code review on a pull request",
+ "titleVi": "Code review cho một pull request",
+ "scenario": "A senior engineer walks a junior developer through his review of her pull request for invoice reminder emails, covering naming, missing tests, idempotency and a hard-coded value.",
+ "tags": [
+  "code-review",
+  "pull-request",
+  "testing",
+  "naming",
+  "github"
+ ],
+ "speakers": {
+  "A": {
+   "name": "David",
+   "gender": "male",
+   "role": "Senior software engineer",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Junior developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi Phuong, thanks for opening the PR for the invoice reminders. I had to request changes, but I thought it'd be quicker to talk them through.",
+   "vi": "Chào Phương, cảm ơn em đã mở PR cho phần nhắc thanh toán hóa đơn. Anh có request changes, nhưng anh nghĩ hai anh em nói chuyện trực tiếp sẽ nhanh hơn."
+  },
+  {
+   "s": "B",
+   "en": "Sure, thanks. Is it anything major?",
+   "vi": "Dạ vâng, em cảm ơn anh. Có gì nghiêm trọng không anh?"
+  },
+  {
+   "s": "A",
+   "en": "Not really, don't worry. The overall approach is solid, and I like that you kept the PR small. Most of my comments are about naming and tests.",
+   "vi": "Không hẳn đâu, em đừng lo. Hướng làm tổng thể ổn, và anh thích việc em giữ PR nhỏ gọn. Phần lớn comment của anh là về cách đặt tên và test."
+  },
+  {
+   "s": "B",
+   "en": "OK. What's the issue with the naming?",
+   "vi": "Dạ. Cách đặt tên có vấn đề ở đâu vậy anh?"
+  },
+  {
+   "s": "A",
+   "en": "The main function is called process data. I can't tell what it does without opening it. A name like send overdue invoice reminders would be clearer.",
+   "vi": "Hàm chính đang tên là process data. Anh không biết nó làm gì nếu không mở ra xem. Một cái tên như send overdue invoice reminders sẽ rõ hơn."
+  },
+  {
+   "s": "B",
+   "en": "That makes sense. I wasn't sure about that name either. There's also a variable called flag, right? I guess that's the same problem.",
+   "vi": "Hợp lý ạ. Em cũng không chắc lắm về cái tên đó. Còn một biến tên là flag nữa đúng không anh? Chắc cũng cùng vấn đề."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. If it means the reminder has already been sent, just call it reminder already sent. Long names are fine, as long as they're descriptive.",
+   "vi": "Đúng vậy. Nếu nó có nghĩa là đã gửi nhắc rồi thì cứ đặt là reminder already sent. Tên dài cũng không sao, miễn là nó nói rõ ý nghĩa."
+  },
+  {
+   "s": "B",
+   "en": "Got it. What about the tests? I added unit tests for the main flow.",
+   "vi": "Em hiểu rồi. Còn test thì sao anh? Em đã thêm unit test cho luồng chính."
+  },
+  {
+   "s": "A",
+   "en": "They're good, but they only cover the happy path. What about edge cases? Like a customer with no email, or the job running twice in one day?",
+   "vi": "Test ổn, nhưng mới chỉ cover happy path thôi. Còn các edge case thì sao? Ví dụ khách hàng không có email, hoặc job chạy hai lần trong một ngày?"
+  },
+  {
+   "s": "B",
+   "en": "Hmm, if it runs twice... I think they'd get two emails. I didn't think about that.",
+   "vi": "Hmm, nếu chạy hai lần... chắc khách sẽ nhận hai email. Em chưa nghĩ tới trường hợp đó."
+  },
+  {
+   "s": "A",
+   "en": "Right, and that does happen. Our queue will retry a job after a timeout. So I'd like the job to be idempotent, plus a test that proves it.",
+   "vi": "Đúng rồi, mà chuyện đó có xảy ra thật. Queue của mình sẽ tự retry job khi bị timeout. Nên anh muốn job này phải idempotent, kèm một test chứng minh điều đó."
+  },
+  {
+   "s": "B",
+   "en": "OK. I could save the date of the last reminder and check it before sending. Would that work?",
+   "vi": "Dạ. Em có thể lưu ngày gửi nhắc gần nhất rồi kiểm tra trước khi gửi. Vậy được không anh?"
+  },
+  {
+   "s": "A",
+   "en": "That would work. Also, the three-day grace period is hard-coded. Could you move it into the config, so billing can change it without a deploy?",
+   "vi": "Vậy là được. Thêm nữa, thời gian gia hạn ba ngày đang bị hard-code. Em chuyển nó vào config được không, để bên billing tự đổi được mà không cần deploy?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. And the email template refactor, could that be a separate PR? It touches lots of files, and I'd like to keep this one focused.",
+   "vi": "Dạ được ạ. Còn phần refactor template email, em tách ra một PR riêng được không anh? Nó đụng tới nhiều file quá, em muốn PR này chỉ tập trung vào một việc."
+  },
+  {
+   "s": "A",
+   "en": "Yes, that's reasonable. Just create a ticket for it so we don't forget. And anything I marked as a nit is optional, so use your own judgment.",
+   "vi": "Ừ, vậy cũng hợp lý. Em tạo một ticket cho nó để mình khỏi quên nhé. Còn chỗ nào anh đánh dấu là nit thì không bắt buộc, em tự cân nhắc."
+  },
+  {
+   "s": "B",
+   "en": "Will do. I'll push the changes this afternoon and re-request your review.",
+   "vi": "Dạ em sẽ làm. Chiều nay em push các thay đổi rồi nhờ anh review lại nhé."
+  },
+  {
+   "s": "A",
+   "en": "Sounds good. Nice work overall, Phuong. Ping me on Slack when it's ready.",
+   "vi": "Ok em. Nhìn chung em làm tốt lắm, Phương. Xong thì ping anh trên Slack nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "request changes",
+   "pos": "verb phrase",
+   "ipa": "/rɪˈkwest ˈtʃeɪndʒɪz/",
+   "vi": "yêu cầu sửa (trạng thái review)",
+   "explain": "Khi review PR, reviewer chọn trạng thái này để báo rằng cần sửa trước khi được merge.",
+   "example": "If the migration has no rollback step, I'll request changes on the PR.",
+   "exampleVi": "Nếu migration không có bước rollback thì anh sẽ request changes cho PR đó.",
+   "collocations": [
+    "request changes on a PR",
+    "changes requested",
+    "approve or request changes"
+   ]
+  },
+  {
+   "w": "descriptive",
+   "pos": "adjective",
+   "ipa": "/dɪˈskrɪptɪv/",
+   "vi": "mang tính mô tả, nói rõ ý nghĩa",
+   "explain": "Tên biến hoặc hàm đọc vào là hiểu ngay nó chứa gì hoặc làm gì.",
+   "example": "Use a descriptive name like retry count instead of just n.",
+   "exampleVi": "Hãy dùng tên rõ nghĩa như retry count thay vì chỉ đặt là n.",
+   "collocations": [
+    "descriptive name",
+    "descriptive commit message",
+    "more descriptive"
+   ]
+  },
+  {
+   "w": "happy path",
+   "pos": "noun phrase",
+   "ipa": "/ˈhæpi pæθ/",
+   "vi": "luồng chạy bình thường, không có lỗi",
+   "explain": "Kịch bản mọi thứ đều diễn ra suôn sẻ, dữ liệu hợp lệ và không có lỗi nào.",
+   "example": "The demo only showed the happy path, so we still need to test invalid input.",
+   "exampleVi": "Buổi demo chỉ cho thấy happy path, nên mình vẫn cần test dữ liệu đầu vào không hợp lệ.",
+   "collocations": [
+    "test the happy path",
+    "only the happy path",
+    "beyond the happy path"
+   ]
+  },
+  {
+   "w": "edge case",
+   "pos": "noun phrase",
+   "ipa": "/ˈedʒ keɪs/",
+   "vi": "trường hợp biên, trường hợp đặc biệt",
+   "explain": "Tình huống hiếm hoặc ở giới hạn, như dữ liệu rỗng hay giá trị cực lớn, dễ làm code lỗi.",
+   "example": "An empty shopping cart is an edge case that we forgot to handle.",
+   "exampleVi": "Giỏ hàng rỗng là một edge case mà tụi mình quên xử lý.",
+   "collocations": [
+    "handle edge cases",
+    "cover edge cases",
+    "an obvious edge case"
+   ]
+  },
+  {
+   "w": "retry",
+   "pos": "verb",
+   "ipa": "/riːˈtraɪ/",
+   "vi": "thử lại, chạy lại",
+   "explain": "Tự động chạy lại một thao tác bị lỗi, ví dụ sau khi bị timeout.",
+   "example": "The client will retry the request three times before it shows an error.",
+   "exampleVi": "Client sẽ thử gửi lại request ba lần trước khi báo lỗi.",
+   "collocations": [
+    "retry a request",
+    "retry after a timeout",
+    "automatic retry",
+    "retry logic"
+   ]
+  },
+  {
+   "w": "idempotent",
+   "pos": "adjective",
+   "ipa": "/ˌaɪdəmˈpoʊtənt/",
+   "vi": "idempotent, chạy nhiều lần vẫn cho cùng kết quả",
+   "explain": "Thao tác dù chạy một lần hay nhiều lần thì kết quả cuối cùng vẫn như nhau.",
+   "example": "Because the payment API is idempotent, sending the same request twice won't charge the customer twice.",
+   "exampleVi": "Vì API thanh toán là idempotent nên gửi cùng một request hai lần cũng không trừ tiền khách hai lần.",
+   "collocations": [
+    "make it idempotent",
+    "idempotent operation",
+    "idempotent request"
+   ]
+  },
+  {
+   "w": "hard-coded",
+   "pos": "adjective",
+   "ipa": "/ˌhɑːrdˈkoʊdɪd/",
+   "vi": "bị gán cứng trong code",
+   "explain": "Giá trị được viết thẳng vào code, muốn đổi thì phải sửa code và deploy lại.",
+   "example": "The timeout is hard-coded to thirty seconds, which is too short for large uploads.",
+   "exampleVi": "Timeout đang bị gán cứng ba mươi giây, quá ngắn cho các file upload lớn.",
+   "collocations": [
+    "hard-coded value",
+    "hard-coded password",
+    "avoid hard-coded settings"
+   ]
+  },
+  {
+   "w": "nit",
+   "pos": "noun",
+   "ipa": "/nɪt/",
+   "vi": "góp ý nhỏ, không bắt buộc",
+   "explain": "Góp ý rất nhỏ trong code review như format hay chính tả, sửa hay không cũng được.",
+   "example": "Just a nit: there's an extra blank line at the end of this function.",
+   "exampleVi": "Góp ý nhỏ thôi: cuối hàm này dư một dòng trống.",
+   "collocations": [
+    "just a nit",
+    "mark as a nit",
+    "nit comment"
+   ]
+  },
+  {
+   "w": "ping",
+   "pos": "verb",
+   "ipa": "/pɪŋ/",
+   "vi": "nhắn nhanh cho ai đó",
+   "explain": "Gửi một tin nhắn ngắn để nhắc hoặc báo cho ai đó, thường qua Slack hoặc Teams.",
+   "example": "I'll ping the designer to check if the new icons are ready.",
+   "exampleVi": "Để mình nhắn designer hỏi xem icon mới xong chưa.",
+   "collocations": [
+    "ping someone on Slack",
+    "ping me when",
+    "give someone a ping"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Google Engineering Practices: What to look for in a code review",
+   "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+   "license": "CC BY 3.0",
+   "usage": "reference"
+  },
+  {
+   "title": "GitHub Docs: About pull request reviews",
+   "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews",
+   "license": "CC BY 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — pilot batch 1",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

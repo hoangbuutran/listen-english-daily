@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Listen English Daily</title>
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Nghe hội thoại tiếng Anh mỗi ngày, offline, không quảng cáo">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <!-- HOME -->
+  <section id="home" class="view">
+    <header class="top">
+      <h1>Listen English Daily</h1>
+      <button class="icon-btn gear" data-open-settings aria-label="Cài đặt">⚙</button>
+    </header>
+    <nav id="areaTabs" class="tabs area-tabs hidden"></nav>
+    <nav id="levelTabs" class="tabs"></nav>
+    <div class="level-bar">
+      <span id="levelInfo"></span>
+      <span class="level-actions">
+        <button id="dlLevel" class="chip">⬇ Tải level</button>
+        <button class="chip dl-cancel hidden">✕ Hủy</button>
+        <button id="rmLevel" class="chip hidden">🗑 Xóa</button>
+      </span>
+    </div>
+    <ul id="lessonList" class="lessons"></ul>
+    <p class="foot muted">Hội thoại tự soạn · giọng đọc AI · không quảng cáo</p>
+  </section>
+
+  <!-- PLAYER / TRANSCRIPT -->
+  <section id="player" class="view hidden">
+    <header class="top">
+      <button id="back" class="icon-btn" aria-label="Quay lại">‹</button>
+      <div class="title-wrap">
+        <h2 id="pTitle"></h2>
+        <div id="pSub" class="muted small"></div>
+      </div>
+      <button class="icon-btn gear" data-open-settings aria-label="Cài đặt">⚙</button>
+    </header>
+    <div class="toolbar">
+      <label class="toggle"><input type="checkbox" id="optVi"> Hiện nghĩa</label>
+      <label class="toggle"><input type="checkbox" id="optHideEn"> Ẩn chữ</label>
+      <label class="toggle"><input type="checkbox" id="optFollow" checked> Tự cuộn</label>
+    </div>
+    <ol id="transcript" class="transcript"></ol>
+    <details id="vocabBox" class="vocab">
+      <summary>Từ vựng</summary>
+      <ul id="vocab"></ul>
+    </details>
+  </section>
+
+  <!-- SETTINGS SHEET -->
+  <div id="settings" class="sheet-wrap hidden">
+    <div class="sheet" role="dialog" aria-label="Cài đặt">
+      <div class="sheet-head"><b>Cài đặt</b><button id="closeSettings" class="icon-btn" aria-label="Đóng">✕</button></div>
+
+      <div class="group">
+        <div class="label">Giao diện</div>
+        <div class="seg" id="themeSeg">
+          <button data-theme="auto">Tự động</button><button data-theme="light">Sáng</button><button data-theme="dark">Tối</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="label">Cỡ chữ hội thoại</div>
+        <div class="font-row">
+          <button id="fontDown" class="chip big">A−</button>
+          <span id="fontVal">17</span>
+          <button id="fontUp" class="chip big">A+</button>
+        </div>
+        <div class="font-sample">How are you today? <span>→ Hôm nay bạn thế nào?</span></div>
+      </div>
+
+      <div class="group">
+        <div class="label">Nghe offline</div>
+        <div id="offlineInfo" class="small"></div>
+        <div class="row-btns">
+          <button id="dlAll" class="chip">⬇ Tải tất cả</button>
+          <button class="chip dl-cancel hidden">✕ Hủy tải</button>
+          <button id="rmAll" class="chip danger">🗑 Xóa toàn bộ audio</button>
+          <button id="restoreDl" class="chip hidden"></button>
+        </div>
+        <div id="updBox" class="upd hidden">
+          <span id="updInfo" class="small"></span>
+          <button id="updNow" class="chip">↻ Cập nhật ngay</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="label">Dữ liệu học tập</div>
+        <div class="small muted">Sao lưu cài đặt, vị trí nghe, danh sách bài đã tải (không gồm audio) ra file để khôi phục khi đổi máy hoặc cài lại.</div>
+        <div class="row-btns">
+          <button id="backupBtn" class="chip">💾 Sao lưu</button>
+          <button id="restoreBtn" class="chip">📂 Khôi phục</button>
+          <input id="restoreFile" type="file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="label">Nhật ký phát <span class="muted small">(để kiểm tra chạy nền / khóa màn hình)</span></div>
+        <div class="row-btns">
+          <button id="logCopy" class="chip">Sao chép</button>
+          <button id="logClear" class="chip">Xóa nhật ký</button>
+        </div>
+        <pre id="logView" class="log"></pre>
+      </div>
+      <p class="muted small center">Phiên bản: <span id="appVer"></span></p>
+    </div>
+  </div>
+
+  <!-- PLAYER BAR (bottom, one-hand) -->
+  <footer id="bar" class="bar hidden">
+    <div class="bar-info" id="barInfo">
+      <div id="barTitle" class="bar-title"></div>
+      <div class="bar-time"><span id="tCur">0:00</span> / <span id="tDur">0:00</span></div>
+    </div>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Tua">
+    <div class="controls">
+      <button id="btnPrev" class="ctl" aria-label="Bài trước">⏮</button>
+      <button id="btnPrevLine" class="ctl" aria-label="Câu trước">↶<small>câu</small></button>
+      <button id="btnPlay" class="ctl play" aria-label="Phát / Dừng">▶</button>
+      <button id="btnNextLine" class="ctl" aria-label="Câu sau">↷<small>câu</small></button>
+      <button id="btnNext" class="ctl" aria-label="Bài sau">⏭</button>
+    </div>
+    <div class="controls2">
+      <button id="btnRepLesson" class="tog" aria-pressed="false"><span>🔂 Lặp bài</span><b class="st">TẮT</b></button>
+      <button id="btnRepLine" class="tog" aria-pressed="false"><span>↺ Lặp câu</span><b class="st">TẮT</b></button>
+      <label class="tog speed"><span>⏱ Tốc độ</span>
+        <select id="selSpeed" aria-label="Tốc độ phát"></select>
+      </label>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="build-info.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

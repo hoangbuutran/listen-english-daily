@@ -1,0 +1,253 @@
+{
+ "id": "it-daily-0001",
+ "area": "it",
+ "group": "daily-communication",
+ "order": 1,
+ "level": "beginner",
+ "topic": "daily-communication",
+ "title": "Daily stand-up meeting",
+ "titleVi": "Họp stand-up hằng ngày",
+ "scenario": "A British scrum master runs a short morning stand-up with two Vietnamese developers, who report progress, plans and one blocker.",
+ "tags": [
+  "scrum",
+  "agile",
+  "stand-up",
+  "sprint",
+  "code-review"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Emma",
+   "gender": "female",
+   "role": "Scrum master",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Developer",
+   "voice": "kokoro:am_michael"
+  },
+  "C": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Good morning, everyone. Let's start the stand-up. Minh, can you go first?",
+   "vi": "Chào mọi người. Mình bắt đầu stand-up nhé. Minh nói trước nha em?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. Yesterday I finished the login page. Today I'll write unit tests.",
+   "vi": "Dạ được. Hôm qua em làm xong trang login rồi. Hôm nay em sẽ viết unit test."
+  },
+  {
+   "s": "A",
+   "en": "Great. Any blockers?",
+   "vi": "Tốt quá. Có blocker gì không em?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, one. I still don't have access to the test server.",
+   "vi": "Có một cái ạ. Em vẫn chưa có quyền truy cập vào server test."
+  },
+  {
+   "s": "A",
+   "en": "Did you ask the IT team?",
+   "vi": "Em đã hỏi team IT chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, on Monday. But they haven't answered yet.",
+   "vi": "Dạ rồi, từ hôm thứ Hai. Nhưng bên đó vẫn chưa trả lời."
+  },
+  {
+   "s": "A",
+   "en": "OK, I'll follow up after the meeting. Trang, how about you?",
+   "vi": "Ừ, chị sẽ follow up với bên đó sau buổi họp. Còn Trang thì sao?"
+  },
+  {
+   "s": "C",
+   "en": "Yesterday I fixed the search filter bug, ticket four fifty-one.",
+   "vi": "Hôm qua em đã fix bug ở bộ lọc tìm kiếm, ticket 451."
+  },
+  {
+   "s": "A",
+   "en": "Nice work. Is it in code review?",
+   "vi": "Tốt lắm. Đang code review rồi hả em?"
+  },
+  {
+   "s": "C",
+   "en": "Yes. Minh is reviewing it. Minh, can you check it before lunch?",
+   "vi": "Dạ rồi. Minh đang review. Minh ơi, Minh xem giúp mình trước giờ trưa nha?"
+  },
+  {
+   "s": "B",
+   "en": "No problem. I'll check it this morning.",
+   "vi": "Ok luôn. Sáng nay mình xem nha."
+  },
+  {
+   "s": "C",
+   "en": "Thanks. Today I'll start the new profile page. No blockers.",
+   "vi": "Cảm ơn Minh nha. Hôm nay em bắt đầu làm trang profile mới. Em không có blocker nào ạ."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. We're on track for Friday's sprint demo. Thanks, everyone!",
+   "vi": "Tuyệt. Mình đang đúng tiến độ cho buổi demo cuối sprint vào thứ Sáu. Cảm ơn mọi người!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "stand-up",
+   "pos": "noun",
+   "ipa": "/ˈstænd ʌp/",
+   "vi": "cuộc họp stand-up (họp ngắn hằng ngày)",
+   "explain": "Buổi họp ngắn mỗi sáng, thường khoảng 15 phút, để cả team cập nhật tiến độ và vướng mắc.",
+   "example": "Our stand-up starts at nine fifteen, so please don't be late.",
+   "exampleVi": "Buổi stand-up của tụi mình bắt đầu lúc chín giờ mười lăm, nên đừng đến trễ nhé.",
+   "collocations": [
+    "daily stand-up",
+    "run the stand-up",
+    "join the stand-up",
+    "stand-up meeting"
+   ]
+  },
+  {
+   "w": "blocker",
+   "pos": "noun",
+   "ipa": "/ˈblɑːkər/",
+   "vi": "vướng mắc, thứ đang cản trở công việc",
+   "explain": "Vấn đề khiến bạn không thể tiếp tục làm task nếu không có người khác giúp.",
+   "example": "My only blocker is the missing API key from the payment provider.",
+   "exampleVi": "Blocker duy nhất của em là chưa có API key từ bên cổng thanh toán.",
+   "collocations": [
+    "have a blocker",
+    "raise a blocker",
+    "remove a blocker",
+    "no blockers"
+   ]
+  },
+  {
+   "w": "access",
+   "pos": "noun",
+   "ipa": "/ˈækses/",
+   "vi": "quyền truy cập",
+   "explain": "Quyền được vào và sử dụng một hệ thống, server hoặc tài liệu.",
+   "example": "New developers usually get access to GitHub on their first day.",
+   "exampleVi": "Developer mới thường được cấp quyền truy cập GitHub ngay ngày đầu tiên.",
+   "collocations": [
+    "have access to",
+    "get access to",
+    "request access",
+    "grant access"
+   ]
+  },
+  {
+   "w": "follow up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌfɑːloʊ ˈʌp/",
+   "vi": "theo dõi tiếp, hỏi lại để xử lý cho xong",
+   "explain": "Liên hệ lại với ai đó sau đó để kiểm tra hoặc thúc đẩy một việc chưa xong.",
+   "example": "I sent the request yesterday, but I'll follow up with the DevOps team today.",
+   "exampleVi": "Hôm qua mình đã gửi yêu cầu rồi, nhưng hôm nay mình sẽ hỏi lại team DevOps.",
+   "collocations": [
+    "follow up with someone",
+    "follow up on a request",
+    "follow up by email"
+   ]
+  },
+  {
+   "w": "unit test",
+   "pos": "noun phrase",
+   "ipa": "/ˈjuːnɪt test/",
+   "vi": "kiểm thử đơn vị",
+   "explain": "Đoạn test tự động kiểm tra một phần nhỏ của code, ví dụ một hàm, có chạy đúng không.",
+   "example": "Please add a unit test for the new password rule.",
+   "exampleVi": "Bạn thêm giúp một unit test cho quy tắc mật khẩu mới nhé.",
+   "collocations": [
+    "write unit tests",
+    "run unit tests",
+    "unit tests pass",
+    "unit test coverage"
+   ]
+  },
+  {
+   "w": "ticket",
+   "pos": "noun",
+   "ipa": "/ˈtɪkɪt/",
+   "vi": "ticket, phiếu công việc",
+   "explain": "Một mục công việc hoặc bug được ghi trong công cụ quản lý như Jira, có mã số riêng.",
+   "example": "Can you create a ticket for this issue so we don't forget it?",
+   "exampleVi": "Bạn tạo một ticket cho vấn đề này để mình khỏi quên nhé?",
+   "collocations": [
+    "create a ticket",
+    "close a ticket",
+    "assign a ticket",
+    "ticket number"
+   ]
+  },
+  {
+   "w": "code review",
+   "pos": "noun phrase",
+   "ipa": "/ˈkoʊd rɪˌvjuː/",
+   "vi": "review code, xem xét code",
+   "explain": "Bước đồng nghiệp đọc và góp ý code của bạn trước khi code được merge.",
+   "example": "The feature is done, but it's still waiting for code review.",
+   "exampleVi": "Tính năng đã làm xong, nhưng vẫn đang chờ code review.",
+   "collocations": [
+    "in code review",
+    "pass code review",
+    "ask for a code review"
+   ]
+  },
+  {
+   "w": "on track",
+   "pos": "idiom",
+   "ipa": "/ɑːn træk/",
+   "vi": "đúng tiến độ",
+   "explain": "Công việc đang diễn ra đúng kế hoạch, không bị trễ.",
+   "example": "If we finish the API today, we'll be on track for the release.",
+   "exampleVi": "Nếu hôm nay làm xong API thì mình sẽ kịp tiến độ cho đợt release.",
+   "collocations": [
+    "be on track",
+    "stay on track",
+    "get back on track"
+   ]
+  },
+  {
+   "w": "sprint",
+   "pos": "noun",
+   "ipa": "/sprɪnt/",
+   "vi": "sprint, một chu kỳ làm việc",
+   "explain": "Khoảng thời gian cố định, thường một đến hai tuần, mà team cam kết hoàn thành một nhóm việc.",
+   "example": "We'll plan the next sprint on Monday afternoon.",
+   "exampleVi": "Chiều thứ Hai tụi mình sẽ lên kế hoạch cho sprint tiếp theo.",
+   "collocations": [
+    "sprint demo",
+    "sprint planning",
+    "next sprint",
+    "sprint goal"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "The Scrum Guide (Daily Scrum)",
+   "url": "https://scrumguides.org/scrum-guide.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — pilot batch 1",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

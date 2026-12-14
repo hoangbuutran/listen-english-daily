@@ -1,0 +1,268 @@
+{
+ "id": "it-swdev-0001",
+ "area": "it",
+ "group": "software-development",
+ "order": 1,
+ "level": "intermediate",
+ "topic": "software-development",
+ "title": "Discussing a bug",
+ "titleVi": "Thảo luận về một bug",
+ "scenario": "Two developers reproduce a bug where some orders show the wrong date and narrow it down to a time zone problem introduced by a recent refactor.",
+ "tags": [
+  "debugging",
+  "time-zones",
+  "utc",
+  "api",
+  "git"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Priya",
+   "gender": "female",
+   "role": "Frontend developer",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hey Priya, do you have a minute? I'm looking at that bug about wrong order dates, ticket three twelve.",
+   "vi": "Priya ơi, rảnh một chút không? Mình đang xem cái bug ngày đơn hàng bị sai, ticket 312."
+  },
+  {
+   "s": "B",
+   "en": "Sure. I saw it this morning, but I couldn't reproduce it. All my test orders showed the right date.",
+   "vi": "Được chứ. Sáng nay mình có thấy rồi, nhưng không reproduce được. Đơn test nào của mình cũng hiện đúng ngày."
+  },
+  {
+   "s": "A",
+   "en": "Same here at first. But the customer's order was placed at six fifteen a.m., and the app shows the day before.",
+   "say": "Same here at first. But the customer's order was placed at six fifteen AM, and the app shows the day before.",
+   "vi": "Lúc đầu mình cũng vậy. Nhưng đơn của khách được đặt lúc sáu giờ mười lăm sáng, mà app lại hiện thành ngày hôm trước."
+  },
+  {
+   "s": "B",
+   "en": "Interesting. That helps us narrow down the problem. Maybe it only happens with early orders? What time did you place yours?",
+   "vi": "Hay nhỉ. Cái này giúp khoanh vùng vấn đề nè. Có khi nào lỗi chỉ xảy ra với đơn đặt sáng sớm không? Tuấn đặt đơn lúc mấy giờ?"
+  },
+  {
+   "s": "A",
+   "en": "Around ten. So I made a test order on staging and changed its timestamp to six a.m. Same problem.",
+   "say": "Around ten. So I made a test order on staging and changed its timestamp to six AM. Same problem.",
+   "vi": "Khoảng mười giờ. Nên mình tạo một đơn test trên staging rồi sửa timestamp thành sáu giờ sáng. Cũng bị y chang."
+  },
+  {
+   "s": "B",
+   "en": "Ah, I think I see it. Vietnam is UTC plus seven. Six a.m. here is eleven p.m. the day before in UTC.",
+   "say": "Ah, I think I see it. Vietnam is UTC plus seven. Six AM here is eleven PM the day before in UTC.",
+   "vi": "À, hình như mình hiểu rồi. Việt Nam là UTC+7. Sáu giờ sáng ở đây là mười một giờ đêm hôm trước theo giờ UTC."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Any order placed before seven a.m. local time falls on the previous day in UTC.",
+   "say": "Exactly. Any order placed before seven AM local time falls on the previous day in UTC.",
+   "vi": "Chính xác. Đơn nào đặt trước bảy giờ sáng giờ địa phương thì tính theo UTC đều rơi vào ngày hôm trước."
+  },
+  {
+   "s": "B",
+   "en": "OK, but we store everything in UTC on purpose. That part is correct. So where does the conversion go wrong?",
+   "say": "OK, but we store everything in UTC on purpose. That part is correct. So where does the conversion go wrong?",
+   "vi": "Ừ, nhưng tụi mình cố ý lưu mọi thứ theo UTC mà. Phần đó đúng. Vậy chuyển đổi bị sai ở đâu?"
+  },
+  {
+   "s": "A",
+   "en": "Let me check the API response. Hmm, the order history endpoint only returns the date. The time is cut off.",
+   "vi": "Để mình xem response của API. Hmm, endpoint lịch sử đơn hàng chỉ trả về ngày thôi. Phần giờ bị cắt mất."
+  },
+  {
+   "s": "B",
+   "en": "So the server picks the UTC date, and the app can't convert it to local time. Has it always been like that?",
+   "say": "So the server picks the UTC date, and the app can't convert it to local time. Has it always been like that?",
+   "vi": "Vậy là server lấy ngày theo UTC, còn app thì không đổi sang giờ địa phương được. Trước giờ vẫn vậy à?"
+  },
+  {
+   "s": "A",
+   "en": "I don't think so. Let me check the git history. Here it is. Last week's refactor changed the serializer.",
+   "vi": "Mình nghĩ là không. Để mình xem git history. Đây rồi. Đợt refactor tuần trước đã sửa serializer."
+  },
+  {
+   "s": "B",
+   "en": "That explains why the complaints started on Monday. Did it return the full timestamp before?",
+   "vi": "Thảo nào khách bắt đầu phàn nàn từ thứ Hai. Trước đó API trả về timestamp đầy đủ đúng không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, with the time zone. So the fix is to return the full timestamp again and let the app format it locally.",
+   "vi": "Đúng, có cả múi giờ. Vậy cách fix là trả lại timestamp đầy đủ như cũ rồi để app tự format theo giờ địa phương."
+  },
+  {
+   "s": "B",
+   "en": "Makes sense. Can you also add a test for an order placed at six a.m.?",
+   "say": "Makes sense. Can you also add a test for an order placed at six AM?",
+   "vi": "Hợp lý. Tuấn thêm giúp một test với đơn đặt lúc sáu giờ sáng luôn nhé?"
+  },
+  {
+   "s": "A",
+   "en": "Definitely. I'll also update the ticket with the root cause and send you the PR after lunch.",
+   "vi": "Chắc chắn rồi. Mình cũng sẽ ghi root cause vào ticket và gửi PR cho Priya sau giờ trưa."
+  },
+  {
+   "s": "B",
+   "en": "Great. I'll check the other screens that show dates, in case the refactor broke them too.",
+   "vi": "Tuyệt. Mình sẽ kiểm tra mấy màn hình khác có hiển thị ngày, phòng khi đợt refactor đó cũng làm hỏng luôn."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "reproduce",
+   "pos": "verb",
+   "ipa": "/ˌriːprəˈduːs/",
+   "vi": "tái hiện (lỗi)",
+   "explain": "Làm lại đúng các bước để lỗi xuất hiện lần nữa, giúp tìm ra nguyên nhân.",
+   "example": "QA can reproduce the crash every time they rotate the phone.",
+   "exampleVi": "QA tái hiện được lỗi crash mỗi lần xoay điện thoại.",
+   "collocations": [
+    "reproduce a bug",
+    "can't reproduce",
+    "steps to reproduce",
+    "reproduce locally"
+   ]
+  },
+  {
+   "w": "narrow down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌnæroʊ ˈdaʊn/",
+   "vi": "khoanh vùng, thu hẹp phạm vi",
+   "explain": "Loại bớt các khả năng để tìm ra chính xác chỗ gây lỗi.",
+   "example": "The logs helped us narrow down the problem to one service.",
+   "exampleVi": "Log giúp tụi mình khoanh vùng vấn đề về đúng một service.",
+   "collocations": [
+    "narrow down the problem",
+    "narrow down the cause",
+    "narrow it down to"
+   ]
+  },
+  {
+   "w": "staging",
+   "pos": "noun",
+   "ipa": "/ˈsteɪdʒɪŋ/",
+   "vi": "môi trường staging",
+   "explain": "Môi trường giống production dùng để kiểm tra trước khi release thật.",
+   "example": "Let's deploy the fix to staging first and ask QA to check it.",
+   "exampleVi": "Mình deploy bản fix lên staging trước rồi nhờ QA kiểm tra nhé.",
+   "collocations": [
+    "on staging",
+    "deploy to staging",
+    "staging environment",
+    "staging server"
+   ]
+  },
+  {
+   "w": "timestamp",
+   "pos": "noun",
+   "ipa": "/ˈtaɪmstæmp/",
+   "vi": "mốc thời gian (ngày và giờ chính xác)",
+   "explain": "Giá trị ghi lại chính xác thời điểm một sự kiện xảy ra, gồm cả ngày và giờ.",
+   "example": "Every log entry has a timestamp, so we can see the exact order of events.",
+   "exampleVi": "Mỗi dòng log đều có timestamp, nên mình thấy được chính xác thứ tự sự kiện.",
+   "collocations": [
+    "full timestamp",
+    "UTC timestamp",
+    "store a timestamp",
+    "timestamp column"
+   ]
+  },
+  {
+   "w": "time zone",
+   "pos": "noun",
+   "ipa": "/ˈtaɪm zoʊn/",
+   "vi": "múi giờ",
+   "explain": "Khu vực dùng chung một giờ chuẩn, ví dụ Việt Nam là UTC+7.",
+   "example": "The meeting time is shown in each user's own time zone.",
+   "exampleVi": "Giờ họp được hiển thị theo múi giờ riêng của từng người dùng.",
+   "collocations": [
+    "local time zone",
+    "time zone offset",
+    "convert between time zones"
+   ]
+  },
+  {
+   "w": "endpoint",
+   "pos": "noun",
+   "ipa": "/ˈendpɔɪnt/",
+   "vi": "endpoint, một địa chỉ API cụ thể",
+   "explain": "Một đường dẫn cụ thể của API mà client gọi tới để lấy hoặc gửi dữ liệu.",
+   "example": "The mobile app calls a different endpoint to load the user profile.",
+   "exampleVi": "App mobile gọi một endpoint khác để tải profile người dùng.",
+   "collocations": [
+    "call an endpoint",
+    "API endpoint",
+    "new endpoint",
+    "endpoint returns"
+   ]
+  },
+  {
+   "w": "refactor",
+   "pos": "noun",
+   "ipa": "/ˈriːfæktər/",
+   "vi": "đợt refactor, việc tái cấu trúc code",
+   "explain": "Việc sắp xếp lại code cho gọn và dễ bảo trì hơn mà không định thay đổi hành vi.",
+   "example": "After the refactor, the payment module is much easier to test.",
+   "exampleVi": "Sau đợt refactor, module thanh toán dễ test hơn nhiều.",
+   "collocations": [
+    "a big refactor",
+    "do a refactor",
+    "after the refactor",
+    "safe refactor"
+   ]
+  },
+  {
+   "w": "serializer",
+   "pos": "noun",
+   "ipa": "/ˈsɪriəlaɪzər/",
+   "vi": "serializer, bộ chuyển dữ liệu sang JSON",
+   "explain": "Phần code chuyển object trong chương trình thành định dạng như JSON để gửi qua API.",
+   "example": "The serializer hides the password field before sending user data.",
+   "exampleVi": "Serializer ẩn trường password trước khi gửi dữ liệu người dùng đi.",
+   "collocations": [
+    "update the serializer",
+    "JSON serializer",
+    "custom serializer"
+   ]
+  },
+  {
+   "w": "root cause",
+   "pos": "noun phrase",
+   "ipa": "/ˈruːt kɔːz/",
+   "vi": "nguyên nhân gốc",
+   "explain": "Lý do sâu xa thật sự gây ra lỗi, không chỉ là triệu chứng bên ngoài.",
+   "example": "Restarting the server helped, but we still don't know the root cause.",
+   "exampleVi": "Restart server thì đỡ, nhưng tụi mình vẫn chưa biết nguyên nhân gốc.",
+   "collocations": [
+    "find the root cause",
+    "root cause analysis",
+    "the root cause of the issue"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "MDN Web Docs: Date (JavaScript reference)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date",
+   "license": "CC BY-SA 2.5",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — pilot batch 1",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

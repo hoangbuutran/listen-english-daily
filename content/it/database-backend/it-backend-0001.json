@@ -1,0 +1,299 @@
+{
+ "id": "it-backend-0001",
+ "area": "it",
+ "group": "database-backend",
+ "order": 1,
+ "level": "upper-intermediate",
+ "topic": "database-backend",
+ "title": "API performance problem",
+ "titleVi": "Vấn đề hiệu năng API",
+ "scenario": "An SRE, a backend developer and a tech lead investigate a P95 latency jump on the orders endpoint and find an N plus one query problem and missing pagination.",
+ "tags": [
+  "performance",
+  "latency",
+  "orm",
+  "pagination",
+  "caching",
+  "redis"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Site reliability engineer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "C": {
+   "name": "Marco",
+   "gender": "male",
+   "role": "Tech lead",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Morning, guys. Have you seen the alert on the orders endpoint? P95 latency has jumped from about three hundred milliseconds to over two seconds since Tuesday.",
+   "say": "Morning, guys. Have you seen the alert on the orders endpoint? P ninety-five latency has jumped from about three hundred milliseconds to over two seconds since Tuesday.",
+   "vi": "Chào mọi người. Mọi người thấy cái alert ở endpoint orders chưa? Latency P95 tăng từ khoảng ba trăm mili giây lên hơn hai giây kể từ thứ Ba."
+  },
+  {
+   "s": "B",
+   "en": "Yeah, I saw it. The average still looks OK, which is why nobody noticed at first. It's mostly the big merchants who are affected.",
+   "vi": "Ừ, mình thấy rồi. Latency trung bình vẫn ổn, nên lúc đầu không ai để ý. Chủ yếu là các merchant lớn bị ảnh hưởng."
+  },
+  {
+   "s": "C",
+   "en": "Did anything change on Tuesday? A deploy, a traffic spike?",
+   "vi": "Thứ Ba có gì thay đổi không? Có deploy gì không, hay traffic tăng đột biến?"
+  },
+  {
+   "s": "A",
+   "en": "No traffic spike. But we did release the new admin dashboard that day, and it calls the orders endpoint on every page load.",
+   "vi": "Traffic không tăng đột biến. Nhưng hôm đó tụi mình có release dashboard admin mới, và mỗi lần load trang là nó gọi endpoint orders."
+  },
+  {
+   "s": "B",
+   "en": "I pulled a trace from the profiler for one of the slow requests. It made more than two hundred database queries for a single API call.",
+   "vi": "Mình đã lấy trace của một request chậm từ profiler. Một lần gọi API mà chạy hơn hai trăm query xuống database."
+  },
+  {
+   "s": "C",
+   "en": "Two hundred? That sounds like a classic N plus one problem.",
+   "vi": "Hai trăm á? Nghe giống lỗi N+1 kinh điển rồi."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. We load the orders, and then the ORM runs a separate query for each order's customer. Two hundred orders means two hundred and one queries.",
+   "vi": "Đúng nó luôn anh. Tụi mình load danh sách order, rồi ORM lại chạy một query riêng để lấy customer của từng order. Hai trăm order là hai trăm lẻ một query."
+  },
+  {
+   "s": "A",
+   "en": "Can we fix that quickly, or do we need a bigger change?",
+   "vi": "Có fix nhanh được không, hay phải thay đổi lớn?"
+  },
+  {
+   "s": "B",
+   "en": "The quick fix is eager loading. The ORM fetches all the customers in one extra query, so it's two queries instead of two hundred and one.",
+   "vi": "Cách fix nhanh là eager loading. ORM sẽ lấy hết customer trong một query bổ sung, vậy là chỉ còn hai query thay vì hai trăm lẻ một."
+  },
+  {
+   "s": "C",
+   "en": "OK, but why does one request load two hundred orders anyway? The dashboard only shows twenty rows at a time.",
+   "vi": "Ừ, nhưng sao một request lại load tới hai trăm order? Dashboard mỗi lần chỉ hiện hai mươi dòng thôi mà."
+  },
+  {
+   "s": "B",
+   "en": "Good question. There's actually no pagination at all, so we return every order from the last thirty days. For our biggest merchant, that's almost four megabytes of JSON.",
+   "vi": "Câu hỏi hay đó anh. Thật ra hoàn toàn không có pagination, nên tụi mình trả về mọi order trong ba mươi ngày gần nhất. Với merchant lớn nhất thì response gần bốn megabyte JSON."
+  },
+  {
+   "s": "A",
+   "en": "So even with fewer queries, we're still serializing and sending way more data than we need.",
+   "vi": "Vậy là dù có giảm số query, tụi mình vẫn serialize và gửi đi nhiều dữ liệu hơn mức cần thiết rất nhiều."
+  },
+  {
+   "s": "C",
+   "en": "Right. Let's add pagination, with a default page size of twenty to match the dashboard. And maybe we should cache the response in Redis as well?",
+   "vi": "Đúng. Thêm pagination đi, page size mặc định là hai mươi cho khớp với dashboard. Mà có nên cache luôn response vào Redis không?"
+  },
+  {
+   "s": "B",
+   "en": "I'd hold off on caching for now, if that's OK. Order data changes all the time, so invalidation gets tricky and we risk stale results.",
+   "vi": "Nếu được thì em nghĩ khoan hãy cache. Dữ liệu order thay đổi liên tục, nên invalidation sẽ rắc rối và dễ trả về kết quả bị stale."
+  },
+  {
+   "s": "C",
+   "en": "Fair enough. So fix the queries and pagination first, measure again, and revisit caching if the numbers are still bad.",
+   "vi": "Cũng hợp lý. Vậy sửa query với pagination trước, đo lại, rồi nếu số liệu vẫn tệ thì mình tính lại chuyện cache."
+  },
+  {
+   "s": "A",
+   "en": "Sounds like a plan. Khoa, can you run a load test on staging before we release, so we can compare the P95 with last week?",
+   "say": "Sounds like a plan. Khoa, can you run a load test on staging before we release, so we can compare the P ninety-five with last week?",
+   "vi": "Nghe ổn đó. Khoa ơi, trước khi release Khoa chạy load test trên staging giúp nhé, để so P95 với tuần trước."
+  },
+  {
+   "s": "B",
+   "en": "Sure. I'll have the fix ready by tomorrow, and I'll share the before and after numbers in the team channel.",
+   "vi": "Ok. Mai mình sẽ có bản fix, và mình sẽ gửi số liệu trước và sau khi sửa lên channel của team."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "latency",
+   "pos": "noun",
+   "ipa": "/ˈleɪtənsi/",
+   "vi": "độ trễ, thời gian phản hồi",
+   "explain": "Khoảng thời gian từ lúc gửi request đến lúc nhận được response; P95 là mức mà 95% request nhanh hơn.",
+   "example": "After we moved the server closer to our users, latency dropped by half.",
+   "exampleVi": "Sau khi chuyển server lại gần người dùng hơn, độ trễ giảm một nửa.",
+   "collocations": [
+    "high latency",
+    "P95 latency",
+    "reduce latency",
+    "latency spike"
+   ]
+  },
+  {
+   "w": "traffic spike",
+   "pos": "noun phrase",
+   "ipa": "/ˈtræfɪk spaɪk/",
+   "vi": "lưu lượng truy cập tăng đột biến",
+   "explain": "Số lượng request tăng mạnh trong thời gian ngắn, ví dụ khi có khuyến mãi.",
+   "example": "We expect a traffic spike when the flash sale starts at midnight.",
+   "exampleVi": "Tụi mình dự đoán traffic sẽ tăng đột biến khi flash sale bắt đầu lúc nửa đêm.",
+   "collocations": [
+    "handle a traffic spike",
+    "sudden traffic spike",
+    "survive a traffic spike"
+   ]
+  },
+  {
+   "w": "trace",
+   "pos": "noun",
+   "ipa": "/treɪs/",
+   "vi": "trace, bản ghi chi tiết đường đi của một request",
+   "explain": "Bản ghi cho thấy một request đi qua những bước nào và mỗi bước mất bao lâu.",
+   "example": "The trace showed that most of the time was spent waiting for the payment service.",
+   "exampleVi": "Trace cho thấy phần lớn thời gian là chờ service thanh toán.",
+   "collocations": [
+    "pull a trace",
+    "look at the trace",
+    "distributed trace"
+   ]
+  },
+  {
+   "w": "N plus one problem",
+   "pos": "noun phrase",
+   "ipa": "/en plʌs wʌn ˈprɑːbləm/",
+   "vi": "lỗi N+1 query",
+   "explain": "Lỗi hiệu năng khi code chạy một query lấy danh sách, rồi thêm một query riêng cho từng phần tử.",
+   "example": "The N plus one problem only became visible when the product list grew to thousands of items.",
+   "exampleVi": "Lỗi N+1 chỉ lộ ra khi danh sách sản phẩm tăng lên hàng nghìn mục.",
+   "collocations": [
+    "fix an N plus one problem",
+    "classic N plus one problem",
+    "detect N plus one queries"
+   ]
+  },
+  {
+   "w": "eager loading",
+   "pos": "noun phrase",
+   "ipa": "/ˈiːɡər ˈloʊdɪŋ/",
+   "vi": "eager loading, tải trước dữ liệu liên quan",
+   "explain": "Kỹ thuật bảo ORM tải sẵn dữ liệu liên quan trong ít query, thay vì tải từng cái một.",
+   "example": "With eager loading, the page loads the authors of all posts in a single query.",
+   "exampleVi": "Với eager loading, trang tải tác giả của tất cả bài viết chỉ trong một query.",
+   "collocations": [
+    "use eager loading",
+    "eager loading of associations",
+    "add eager loading"
+   ]
+  },
+  {
+   "w": "pagination",
+   "pos": "noun",
+   "ipa": "/ˌpædʒɪˈneɪʃən/",
+   "vi": "phân trang",
+   "explain": "Chia kết quả thành nhiều trang nhỏ để mỗi lần chỉ trả về một phần dữ liệu.",
+   "example": "Without pagination, the search API would return every matching product at once.",
+   "exampleVi": "Nếu không có phân trang, API tìm kiếm sẽ trả về mọi sản phẩm khớp cùng một lúc.",
+   "collocations": [
+    "add pagination",
+    "cursor-based pagination",
+    "page size",
+    "pagination parameters"
+   ]
+  },
+  {
+   "w": "invalidation",
+   "pos": "noun",
+   "ipa": "/ɪnˌvælɪˈdeɪʃən/",
+   "vi": "việc làm mất hiệu lực cache",
+   "explain": "Việc xóa hoặc cập nhật dữ liệu trong cache khi dữ liệu gốc thay đổi, để không trả về dữ liệu cũ.",
+   "example": "Cache invalidation is easy for product photos but hard for stock levels.",
+   "exampleVi": "Invalidate cache thì dễ với ảnh sản phẩm nhưng khó với số lượng tồn kho.",
+   "collocations": [
+    "cache invalidation",
+    "handle invalidation",
+    "invalidation strategy"
+   ]
+  },
+  {
+   "w": "stale",
+   "pos": "adjective",
+   "ipa": "/steɪl/",
+   "vi": "cũ, không còn cập nhật",
+   "explain": "Dữ liệu đã lỗi thời so với dữ liệu thật trong database.",
+   "example": "Users saw stale prices for ten minutes because the cache wasn't cleared.",
+   "exampleVi": "Người dùng thấy giá cũ suốt mười phút vì cache chưa được xóa.",
+   "collocations": [
+    "stale data",
+    "stale cache",
+    "become stale",
+    "serve stale results"
+   ]
+  },
+  {
+   "w": "hold off on",
+   "pos": "phrasal verb",
+   "ipa": "/ˌhoʊld ˈɔːf ɑːn/",
+   "vi": "khoan, tạm hoãn",
+   "explain": "Chưa làm việc gì đó ngay mà đợi đến thời điểm phù hợp hơn.",
+   "example": "Let's hold off on the upgrade until the holiday sale is over.",
+   "exampleVi": "Mình khoan nâng cấp cho tới khi đợt sale lễ kết thúc nhé.",
+   "collocations": [
+    "hold off on a decision",
+    "hold off on deploying",
+    "hold off for now"
+   ]
+  },
+  {
+   "w": "load test",
+   "pos": "noun phrase",
+   "ipa": "/ˈloʊd test/",
+   "vi": "kiểm thử tải",
+   "explain": "Bài test mô phỏng nhiều người dùng cùng lúc để đo hệ thống chịu tải ra sao.",
+   "example": "The load test showed that the service starts failing at about two thousand requests per second.",
+   "exampleVi": "Load test cho thấy service bắt đầu lỗi ở khoảng hai nghìn request mỗi giây.",
+   "collocations": [
+    "run a load test",
+    "load test results",
+    "load test on staging"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Rails Guides: Active Record Query Interface (N + 1 queries problem, eager loading)",
+   "url": "https://guides.rubyonrails.org/active_record_querying.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Amazon ElastiCache: Caching strategies (lazy loading, write-through, TTL)",
+   "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Site Reliability Engineering (Google): Service Level Objectives",
+   "url": "https://sre.google/sre-book/service-level-objectives/",
+   "license": "CC BY-NC-ND 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — pilot batch 1",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}
