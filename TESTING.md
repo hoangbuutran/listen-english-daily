@@ -60,7 +60,7 @@ Hai nút bật/tắt riêng và một ô chọn tốc độ (0.5x, 0.75x, 1.0x, 
 | B3 sửa: bỏ so cứng "60 bài", so với số bài của catalog build | ✅ |
 | Build lại không đổi: `70 reused, 0 built, 0 sentences synthesized`; 60 bài cũ luôn `reused` | ✅ (chạy thật) |
 | Whisper 165 câu IT: TB 0,992, 0 câu < 0,85 | ✅ (ASR, **không phải tai người**) |
-| Nghe thử giọng và phát âm bằng tai | ⬜ chưa: cần người nghe (xem PILOT_REPORT.md mục 7) |
+| Nghe thử giọng và phát âm bằng tai | ⬜ chưa: cần người nghe |
 | Vùng IT trên điện thoại thật | ⬜ chưa |
 
 ## Giai đoạn 0 (v3): test mới

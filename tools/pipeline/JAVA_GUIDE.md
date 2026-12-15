@@ -3,7 +3,7 @@
 Read `tools/pipeline/WRITING_GUIDE.md` first; everything there applies unless this file says otherwise.
 
 ## Assignment
-- Plan: `tools/pipeline/batch3_java_plan.json`. Each lesson has:
+- Plan: the batch plan file you are given (batch 3 is done; its plan is in git history). Each lesson has:
   - `id` (`it-java-NNN`), `group: "java-backend"`, `area: "it"`, `order`, `level`;
   - `title` (keep it, or improve it slightly);
   - `existingSimilar`: existing IT lessons on a related topic. Read them and do NOT repeat their situation, lines or examples;

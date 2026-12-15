@@ -1,11 +1,11 @@
 # Listen English Daily (PWA)
 
 Nghe hội thoại tiếng Anh theo level: chạy nền, nghe offline, không quảng cáo.
-Hiện có 60 hội thoại General English (4 level × 15 bài). Khu vực IT English đang được xây dựng (xem [AUDIT_PLAN.md](AUDIT_PLAN.md)).
+Hiện có 300 bài (khoảng 8,3 giờ audio): 160 bài General English (Beginner → Upper-intermediate) và 140 bài IT English (8 chủ đề + 100 bài Java Backend).
 
 - **Triển khai, cập nhật, rollback, cài lên điện thoại:** [DEPLOY.md](DEPLOY.md)
 - **Checklist kiểm thử (đã / chưa kiểm):** [TESTING.md](TESTING.md)
-- **Audit & kế hoạch nâng cấp:** [AUDIT_PLAN.md](AUDIT_PLAN.md)
+- **Hướng dẫn viết bài mới:** [tools/pipeline/WRITING_GUIDE.md](tools/pipeline/WRITING_GUIDE.md), [tools/pipeline/JAVA_GUIDE.md](tools/pipeline/JAVA_GUIDE.md)
 
 ## Kiến trúc (v3)
 
@@ -17,8 +17,9 @@ content/
 tools/
   build.py                         kiểm schema → TTS (chỉ câu mới) → ghép audio (chỉ bài đổi) → xuất public/
   verify_audio.py                  kiểm audio ↔ chữ bằng Whisper
-  e2e_test.mjs                     62 test trình duyệt (31 hồi quy + 31 giai đoạn 0)
-  migrate_v3.py                    chuyển dữ liệu v2 → v3 (đã chạy, chỉ chạy 1 lần)
+  lint.py                          kiểm biên tập, trùng lặp toàn kho, phát âm Kokoro
+  e2e_test.mjs                     84 test trình duyệt
+  pipeline/                        hướng dẫn viết bài + lexicon phát âm Kokoro
 public/                            app tĩnh — deploy nguyên thư mục này
   index.html, app.css, sw.js
   build-info.js                    (tự sinh) version app + danh sách file cho service worker
@@ -39,7 +40,7 @@ public/                            app tĩnh — deploy nguyên thư mục này
 - Giọng đọc lưu trong file bài (`speakers.X.voice`), nên thêm bài không làm đổi audio bài khác.
 - Bài đã tải giữ bản chụp transcript khớp với audio của nó. Bản mới chỉ thay thế khi đã tải xong.
 - Cache `audio-v1` (bài đã tải) và `data-v1` không bao giờ bị service worker tự xóa.
-- Nội dung tự soạn: giấy phép **CC BY 4.0** (`license.text`). Audio có giấy phép riêng (`license.audio`): 60 bài hiện có dùng edge-tts nên **không** thuộc CC BY 4.0. Bài mới (IT) không ghi `license.audio` bằng tay: `build.py` tự suy ra từ engine TTS (Kokoro-82M, Apache-2.0). `sources` (tài liệu tham khảo bên thứ ba) ghi giấy phép riêng của từng nguồn, không gộp vào CC BY 4.0.
+- Nội dung tự soạn: giấy phép **CC BY 4.0** (`license.text`). Audio có giấy phép riêng (`license.audio`): 60 bài General đầu tiên (id `1-01` … `4-15`) dùng edge-tts nên **không** thuộc CC BY 4.0. Các bài khác (Kokoro) không ghi `license.audio` bằng tay: `build.py` tự suy ra từ engine TTS (Kokoro-82M, Apache-2.0). `sources` (tài liệu tham khảo bên thứ ba) ghi giấy phép riêng của từng nguồn, không gộp vào CC BY 4.0.
 
 ## Build
 ```

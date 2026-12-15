@@ -5,7 +5,7 @@ Audience: Vietnamese learners who **listen while walking or exercising**. The di
 ## Files and format
 - One JSON file per lesson. Schema: `content/schema/lesson.schema.json`. Model to copy: `content/it/ai-technology/it-ai-0001.json`.
 - General lessons: `content/general/<level>/<id>.json`, with `"area": "general"`, and `"group"` set to the level id (`beginner`, `elementary`, `intermediate` or `upper-intermediate`). IT lessons: `content/it/<group>/<id>.json`, with `"area": "it"`.
-- Use the `id`, `group`, `level` and `order` given in `tools/pipeline/batch2_plan.json`. The file name must be `<id>.json`.
+- Use the `id`, `group`, `level` and `order` given in the batch plan you are assigned (batch 2 is done; its plan is in git history). The file name must be `<id>.json`.
 - Required fields:
   - `id`, `area`, `group`, `order`, `level`, `topic`, `title` (English), `titleVi`, `scenario` (one English sentence), `tags`;
   - `speakers`, `lines`, `vocab`;
