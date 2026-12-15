@@ -29,6 +29,12 @@ Lệnh: `node tools/e2e_test.mjs <thư-mục-kết-quả>`. Test tự bật/tắ
 | Whisper 23 bài sau khi sinh lại (264 câu): TB 0,993, 2 câu < 0,85 (câu không đổi, ASR ghi số) | ✅ (ASR) |
 | B1 migrate v2: bài không đổi nội dung được chuyển sang v3; bài đã đổi giữ nguyên audio v2 cũ, không xóa | ✅ (test sửa theo nội dung thật, không còn giả định 15/15) |
 | e2e bản sau khi sửa | ✅ 84/84 |
+| Kéo dài 60 bài cũ lên chuẩn mới: thêm 254 câu (Beginner 14–16, Elementary 15, Intermediate 16–18, Upper 16–18); kiểm bằng máy: mọi câu cũ còn nguyên và đúng thứ tự, câu mới trong giới hạn số từ, người nói/giọng không đổi | ✅ |
+| Review độc lập câu mới (2 reviewer; `build_cache/reviews/legacy-extend-*.json`): 54/60 bài đạt, 6 bài sửa 7 câu mới | ✅ |
+| Build: 254 câu Edge TTS mới, 60 bài ghép lại, 240 bài khác `reused`; lint 300 bài 0 lỗi | ✅ (chạy thật) |
+| Whisper 60 bài sau khi kéo dài (942 câu): TB 0,992, 10 câu < 0,85 (đều do ASR ghi số/viết tắt khác) | ✅ (ASR) |
+| e2e: test migrate v2 không còn giả định bài v2 chưa đổi; phát offline sau nâng cấp dùng bài offline có thật | ✅ 84/84 |
+| Vị trí "nghe tới câu" đã lưu của bài bị chèn câu ở giữa có thể lệch vài câu (bài vẫn đúng) | ⚠️ hạn chế đã biết |
 
 ## Nút điều khiển: Lặp bài / Lặp câu / Tốc độ (B11)
 

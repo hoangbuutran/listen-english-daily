@@ -130,9 +130,10 @@ check('Migrate: cài đặt đánh dấu schema 3, giữ bản sao vị trí cũ
 check('Migrate: cache shell v2 đã dọn, cache audio giữ nguyên', await ev(`caches.keys().then(k => !k.includes('shell-v2') && k.includes('audio-v1'))`), await ev(`caches.keys().then(k=>k.join(','))`));
 await stopServer();
 await nav();
-const migratedId = await ev(`legacyIn('beginner').map(l => l.id).find(id => __app.offline.records.has(id))`);
-await ev(`P.loadLesson('${migratedId}', {autoplay:true})`);
-check('Migrate: tắt server, bài tải từ v2 vẫn phát offline', await waitFor(`!audio.paused && audio.currentTime > 2`, 8000), `src=${await ev('audio.src.split("/").pop()')}`);
+// a lesson migrated from v2 if any is still unchanged, otherwise any lesson that is offline after the upgrade
+const migratedId = await ev(`legacyIn('beginner').map(l => l.id).find(id => __app.offline.records.has(id)) || [...__app.offline.records.keys()][0] || ''`);
+if (migratedId) await ev(`P.loadLesson('${migratedId}', {autoplay:true})`);
+check('Migrate: tắt server, bài offline sau nâng cấp (từ v2 nếu còn bài không đổi) vẫn phát', !!migratedId && await waitFor(`!audio.paused && audio.currentTime > 2`, 8000), `${migratedId || 'không có bài offline'} src=${await ev('audio.src.split("/").pop()')}`);
 await ev(`audio.pause()`);
 await startServer();
 
