@@ -3,7 +3,20 @@
 Ký hiệu: ✅ đã kiểm thử tự động, đạt · ⬜ **chưa kiểm thử được**, cần làm trên điện thoại thật · ⚠️ hạn chế đã biết
 
 Lệnh: `node tools/e2e_test.mjs <thư-mục-kết-quả>`. Test tự bật/tắt web server riêng, tự đổi bản build được phục vụ, tự làm chậm hoặc ẩn file.
-**Lần chạy gần nhất (2026-12-14, sau khi tách nút Lặp bài / Lặp câu / ô Tốc độ): 84/84 đạt, chạy 2 lần liên tiếp đều đạt.** Môi trường: Edge headless trên Windows, màn hình giả lập 390×844. **Không phải điện thoại thật.**
+**Lần chạy gần nhất (2026-12-15, bản 300 bài gồm 100 bài Java Backend): 84/84 đạt.** Môi trường: Edge headless trên Windows, màn hình giả lập 390×844. **Không phải điện thoại thật.**
+
+## Đợt 2 (130 bài) và đợt 3 (100 bài Java Backend)
+
+| Test | Kết quả |
+|---|---|
+| Lint toàn thư viện 300 bài (trùng lặp/độ giống toàn kho, số câu, từ vựng, IPA, phát âm Kokoro) | ✅ 0 lỗi, 40 cảnh báo (đều thuộc bài cũ) |
+| Build: `200 reused, 100 built`; 70 audio gốc và 130 audio đợt 2 không đổi (git không ghi nhận sửa/xóa file mp3 nào) | ✅ (chạy thật) |
+| 100 bài Java: 14–22 câu, đủ bản dịch, từ vựng có IPA, file audio tồn tại, mốc t0/t1 tăng dần, thời lượng khớp catalog | ✅ 0 lỗi |
+| e2e bản 200 bài (đợt 2) và bản 300 bài (đợt 3), gồm tải offline và tắt server | ✅ 84/84 mỗi bản |
+| Whisper đợt 2, phần 2 (68 bài, 1227 câu): TB 0,991, 7 câu < 0,85 | ✅ (ASR, **không phải tai người**) |
+| Whisper đợt 2, phần 1 (62 bài): chỉ còn điểm TB từng bài (thấp nhất 0,938), mất chi tiết từng câu do bị ngắt | ⚠️ |
+| Whisper 100 bài Java (1985 câu): TB 0,982, 18 câu < 0,85 (phần lớn do ASR tách tên lớp như LongAdder, ConcurrentHashMap) | ✅ (ASR) |
+| Nghe bằng tai các câu điểm thấp, ví dụ "Sure, Linh" ở it-daily-0005 | ⬜ chưa |
 
 ## Nút điều khiển: Lặp bài / Lặp câu / Tốc độ (B11)
 
