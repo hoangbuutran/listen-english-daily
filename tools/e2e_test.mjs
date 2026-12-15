@@ -117,15 +117,21 @@ await nav(); await sleep(1500); await nav();
 await waitFor(`__app.offline.records.size >= 15`, 10000);
 check('Migrate: vị trí nghe v2 {lv,ls} → id bài, đúng câu',
   await ev(`player.id === '3-05' && player.line === 6`), await ev(`player.id + ' câu ' + (player.line + 1)`));
-check('Migrate: 15 bài offline của v2 thành bản tải v3 (không tải lại)',
-  await ev(`legacyIn('beginner').length === 15 && legacyIn('beginner').every(l => __app.offline.records.has(l.id))`), `${await ev('__app.offline.records.size')} bài`);
-check('Migrate: không còn khóa cache kiểu v2 (?v=)', await ev(`caches.open('audio-v1').then(c=>c.keys()).then(k=>k.filter(r=>/\\.mp3\\?v=/.test(r.url)).length===0)`));
+// v2 keys left after migration = lessons whose text (and so audio) changed since v2; those must be kept, not migrated
+const v2left = await ev(`caches.open('audio-v1').then(c=>c.keys()).then(k=>k.map(r=>/\\/audio\\/([a-z0-9-]+)\\.mp3\\?v=([0-9a-f]{8})$/.exec(r.url)).filter(Boolean).map(m=>[m[1],m[2]]))`);
+const changedIds = v2left.map(([id]) => id);
+check('Migrate: 15 bài offline của v2 → bài không đổi nội dung thành bản tải v3 (không tải lại)',
+  await ev(`legacyIn('beginner').length === 15 && legacyIn('beginner').filter(l => !${JSON.stringify(changedIds)}.includes(l.id)).every(l => __app.offline.records.has(l.id))`),
+  `${await ev('__app.offline.records.size')} bài migrate, ${changedIds.length} bài đã đổi nội dung: ${changedIds.join(' ') || '-'}`);
+check('Migrate: khóa cache v2 (?v=) chỉ còn ở bài đã đổi nội dung (giữ, không xóa)',
+  await ev(`${JSON.stringify(v2left)}.every(([id,h]) => __app.content.byId.get(id).audio !== 'audio/' + id + '.' + h + '.mp3')`), changedIds.join(' ') || 'không còn');
 check('Migrate: nhật ký v2 chuyển sang IndexedDB', await ev(`__app.db.count('log').then(n => n >= ${v2log})`), `${await ev(`__app.db.count('log')`)} dòng`);
 check('Migrate: cài đặt đánh dấu schema 3, giữ bản sao vị trí cũ', await ev(`__app.store.get('schema')===3 && !!__app.store.get('migrated.pos.v2')`));
 check('Migrate: cache shell v2 đã dọn, cache audio giữ nguyên', await ev(`caches.keys().then(k => !k.includes('shell-v2') && k.includes('audio-v1'))`), await ev(`caches.keys().then(k=>k.join(','))`));
 await stopServer();
 await nav();
-await ev(`P.loadLesson('1-08', {autoplay:true})`);
+const migratedId = await ev(`legacyIn('beginner').map(l => l.id).find(id => __app.offline.records.has(id))`);
+await ev(`P.loadLesson('${migratedId}', {autoplay:true})`);
 check('Migrate: tắt server, bài tải từ v2 vẫn phát offline', await waitFor(`!audio.paused && audio.currentTime > 2`, 8000), `src=${await ev('audio.src.split("/").pop()')}`);
 await ev(`audio.pause()`);
 await startServer();

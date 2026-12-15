@@ -18,6 +18,18 @@ Lệnh: `node tools/e2e_test.mjs <thư-mục-kết-quả>`. Test tự bật/tắ
 | Whisper 100 bài Java (1985 câu): TB 0,982, 18 câu < 0,85 (phần lớn do ASR tách tên lớp như LongAdder, ConcurrentHashMap) | ✅ (ASR) |
 | Nghe bằng tai các câu điểm thấp, ví dụ "Sure, Linh" ở it-daily-0005 | ⬜ chưa |
 
+## Rà soát 60 bài General đời đầu (2026-12-15)
+
+| Test | Kết quả |
+|---|---|
+| Review nội dung 60 bài (4 reviewer, mỗi người một level; chi tiết trong `build_cache/reviews/legacy-*.json`) | ✅ 31 bài 5/5, 26 bài 4/5, 3 bài 3/5; 5 lỗi thật, 51 lỗi nhỏ |
+| Sửa 63 chỗ ở 34 bài (5 lỗi thật + các lỗi logic, diễn đạt, xưng hô, IPA); không sửa mục từ vựng sang dạng chia động từ | ✅ |
+| Build: chỉ 23 bài có câu tiếng Anh đổi được sinh lại audio (27 câu Edge TTS); 277 bài còn lại `reused` | ✅ (chạy thật) |
+| Whisper 60 bài trước khi sửa (686 câu): TB 0,989, 8 câu < 0,85 (đều do ASR ghi số/viết tắt khác) | ✅ (ASR) |
+| Whisper 23 bài sau khi sinh lại (264 câu): TB 0,993, 2 câu < 0,85 (câu không đổi, ASR ghi số) | ✅ (ASR) |
+| B1 migrate v2: bài không đổi nội dung được chuyển sang v3; bài đã đổi giữ nguyên audio v2 cũ, không xóa | ✅ (test sửa theo nội dung thật, không còn giả định 15/15) |
+| e2e bản sau khi sửa | ✅ 84/84 |
+
 ## Nút điều khiển: Lặp bài / Lặp câu / Tốc độ (B11)
 
 Hai nút bật/tắt riêng và một ô chọn tốc độ (0.5x, 0.75x, 1.0x, 1.1x, 1.25x, 1.5x). Khi cả hai nút cùng bật, lặp câu được ưu tiên. Cả hai tắt thì app tự chuyển sang bài kế tiếp, như mặc định cũ. Chế độ cũ "dừng khi hết bài" không còn nút; nếu máy đang lưu chế độ đó, app chuyển nó thành phát liên tục.
