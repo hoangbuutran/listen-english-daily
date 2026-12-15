@@ -1,0 +1,243 @@
+{
+ "id": "gen-021",
+ "area": "general",
+ "group": "beginner",
+ "order": 121,
+ "level": "beginner",
+ "topic": "shopping",
+ "title": "The supermarket is closed",
+ "titleVi": "Siêu thị đóng cửa rồi",
+ "scenario": "Two roommates get to the supermarket on Sunday night just after it closes, think about the late-night shop, and decide to make egg sandwiches at home.",
+ "tags": [
+  "shopping",
+  "opening hours",
+  "roommates",
+  "food"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Emily",
+   "gender": "female",
+   "role": "Roommate",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Jake",
+   "gender": "male",
+   "role": "Roommate",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Jake, the lights are off. Is the supermarket closed?",
+   "vi": "Jake ơi, đèn tắt hết rồi. Siêu thị đóng cửa rồi à?"
+  },
+  {
+   "s": "B",
+   "en": "Oh no. Wait, there's a sign on the door.",
+   "vi": "Ôi không. Khoan, có tấm biển trên cửa kìa."
+  },
+  {
+   "s": "A",
+   "en": "What does it say?",
+   "vi": "Biển ghi gì vậy?"
+  },
+  {
+   "s": "B",
+   "en": "It closes at nine on Sundays.",
+   "vi": "Chủ nhật siêu thị đóng cửa lúc chín giờ."
+  },
+  {
+   "s": "A",
+   "en": "Nine? It's nine fifteen now!",
+   "vi": "Chín giờ? Giờ là chín giờ mười lăm rồi!"
+  },
+  {
+   "s": "B",
+   "en": "We're too late. Sorry, it's my fault.",
+   "vi": "Tụi mình tới trễ rồi. Xin lỗi, tại mình."
+  },
+  {
+   "s": "A",
+   "en": "It's okay. But we have no food at home.",
+   "vi": "Không sao đâu. Nhưng ở nhà hết đồ ăn rồi."
+  },
+  {
+   "s": "B",
+   "en": "Really? Nothing at all?",
+   "vi": "Thật à? Không còn gì luôn hả?"
+  },
+  {
+   "s": "A",
+   "en": "Just some eggs and half a loaf of bread.",
+   "vi": "Chỉ còn mấy quả trứng với nửa ổ bánh mì."
+  },
+  {
+   "s": "B",
+   "en": "Hmm. Is there another store we can try?",
+   "vi": "Hừm. Còn cửa hàng nào khác mình thử được không?"
+  },
+  {
+   "s": "A",
+   "en": "There's a small shop by the gas station. It's open late.",
+   "vi": "Có một tiệm nhỏ cạnh trạm xăng. Tiệm đó mở tới khuya."
+  },
+  {
+   "s": "B",
+   "en": "But it's expensive, and it's a long walk.",
+   "vi": "Nhưng ở đó đắt lắm, mà đi bộ cũng xa nữa."
+  },
+  {
+   "s": "A",
+   "en": "Then let's make egg sandwiches tonight.",
+   "vi": "Vậy tối nay mình làm bánh mì kẹp trứng đi."
+  },
+  {
+   "s": "B",
+   "en": "Good idea. And we'll go shopping early tomorrow.",
+   "vi": "Ý hay đó. Rồi mai mình đi mua đồ sớm."
+  },
+  {
+   "s": "A",
+   "en": "Deal. Come on, I'm so hungry!",
+   "vi": "Chốt. Về thôi, mình đói quá rồi!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "closed",
+   "pos": "adjective",
+   "ipa": "/kloʊzd/",
+   "vi": "đóng cửa",
+   "explain": "Không còn mở cửa bán hàng hay phục vụ.",
+   "example": "The bank is closed on public holidays.",
+   "exampleVi": "Ngân hàng đóng cửa vào các ngày lễ.",
+   "collocations": [
+    "closed for the day",
+    "closed on Sundays",
+    "already closed"
+   ]
+  },
+  {
+   "w": "sign",
+   "pos": "noun",
+   "ipa": "/saɪn/",
+   "vi": "tấm biển, bảng thông báo",
+   "explain": "Tấm bảng có chữ hoặc hình để báo thông tin cho mọi người.",
+   "example": "The sign says no parking after six.",
+   "exampleVi": "Tấm biển ghi không được đậu xe sau sáu giờ.",
+   "collocations": [
+    "read the sign",
+    "a sign on the door",
+    "follow the signs"
+   ]
+  },
+  {
+   "w": "closes at",
+   "pos": "verb phrase",
+   "ipa": "/ˈkloʊzɪz æt/",
+   "vi": "đóng cửa lúc",
+   "explain": "Dùng để nói giờ một nơi ngừng mở cửa.",
+   "example": "The library closes at eight on weekdays.",
+   "exampleVi": "Thư viện đóng cửa lúc tám giờ vào ngày thường.",
+   "collocations": [
+    "closes at nine",
+    "opens at",
+    "closes early"
+   ]
+  },
+  {
+   "w": "too late",
+   "pos": "phrase",
+   "ipa": "/tuː leɪt/",
+   "vi": "quá trễ",
+   "explain": "Đến hoặc làm gì đó sau thời điểm có thể làm được.",
+   "example": "We got to the station too late and missed the train.",
+   "exampleVi": "Chúng tôi tới ga quá trễ và lỡ chuyến tàu.",
+   "collocations": [
+    "too late for dinner",
+    "it's too late",
+    "never too late"
+   ]
+  },
+  {
+   "w": "it's my fault",
+   "pos": "expression",
+   "ipa": "/ɪts maɪ fɔːlt/",
+   "vi": "lỗi tại tôi",
+   "explain": "Câu nhận lỗi khi một việc không tốt xảy ra vì mình.",
+   "example": "Don't blame him, it's my fault. I forgot the tickets.",
+   "exampleVi": "Đừng trách anh ấy, lỗi tại tôi. Tôi quên vé.",
+   "collocations": [
+    "it's not your fault",
+    "whose fault is it",
+    "my fault, sorry"
+   ]
+  },
+  {
+   "w": "at all",
+   "pos": "phrase",
+   "ipa": "/æt ɔːl/",
+   "vi": "chút nào, gì cả",
+   "explain": "Dùng để nhấn mạnh trong câu phủ định hoặc câu hỏi.",
+   "example": "I didn't sleep at all last night.",
+   "exampleVi": "Tối qua tôi không ngủ được chút nào.",
+   "collocations": [
+    "not at all",
+    "nothing at all",
+    "no money at all"
+   ]
+  },
+  {
+   "w": "open late",
+   "pos": "phrase",
+   "ipa": "/ˈoʊpən leɪt/",
+   "vi": "mở cửa đến khuya",
+   "explain": "Mở cửa đến tối muộn, sau giờ đóng cửa thông thường.",
+   "example": "The pharmacy near my house is open late on Fridays.",
+   "exampleVi": "Hiệu thuốc gần nhà tôi mở cửa đến khuya vào thứ Sáu.",
+   "collocations": [
+    "stay open late",
+    "open late on weekends",
+    "a café that's open late"
+   ]
+  },
+  {
+   "w": "a long walk",
+   "pos": "noun phrase",
+   "ipa": "/ə lɔːŋ wɔːk/",
+   "vi": "đi bộ xa",
+   "explain": "Quãng đường đi bộ mất nhiều thời gian.",
+   "example": "The beach is a long walk from our hotel, so let's take a taxi.",
+   "exampleVi": "Bãi biển cách khách sạn khá xa nếu đi bộ, nên mình đi taxi đi.",
+   "collocations": [
+    "a long walk home",
+    "a short walk",
+    "go for a long walk"
+   ]
+  },
+  {
+   "w": "go shopping",
+   "pos": "verb phrase",
+   "ipa": "/ɡoʊ ˈʃɑːpɪŋ/",
+   "vi": "đi mua sắm, đi mua đồ",
+   "explain": "Đi đến cửa hàng để mua đồ.",
+   "example": "My mom and I go shopping every Saturday morning.",
+   "exampleVi": "Mẹ tôi và tôi đi mua đồ mỗi sáng thứ Bảy.",
+   "collocations": [
+    "go shopping for food",
+    "go grocery shopping",
+    "go shopping together"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

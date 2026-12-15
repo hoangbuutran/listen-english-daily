@@ -1,0 +1,289 @@
+{
+ "id": "it-devops-0004",
+ "area": "it",
+ "group": "devops-cloud",
+ "order": 4,
+ "level": "upper-intermediate",
+ "topic": "devops-cloud",
+ "title": "A pod stuck in CrashLoopBackOff",
+ "titleVi": "Pod bị kẹt ở CrashLoopBackOff",
+ "scenario": "After a release, the reporting service keeps restarting without any error in its logs; an SRE shows a backend developer that the pods are OOMKilled, and they agree on a short-term fix and a proper one.",
+ "tags": [
+  "Kubernetes",
+  "CrashLoopBackOff",
+  "OOMKilled",
+  "memory limit",
+  "kubectl",
+  "JVM"
+ ],
+ "speakers": {
+  "A": {
+   "name": "James",
+   "gender": "male",
+   "role": "Site reliability engineer (British)",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "James, the reporting service is in CrashLoopBackOff on production. All three pods keep restarting.",
+   "vi": "Anh James ơi, reporting service đang bị CrashLoopBackOff trên production. Cả ba pod cứ restart liên tục.",
+   "say": "James, the reporting service is in crash loop back off on production. All three pods keep restarting."
+  },
+  {
+   "s": "A",
+   "en": "OK, let's take a look. What do the logs say?",
+   "vi": "Được, để anh xem nào. Log báo gì?"
+  },
+  {
+   "s": "B",
+   "en": "That's the weird part. Nothing. The app starts normally, handles a few requests, and then the logs just stop. No error, no stack trace.",
+   "vi": "Đó mới là chỗ lạ. Chẳng có gì cả. App khởi động bình thường, xử lý vài request, rồi log tự dưng dừng. Không có lỗi, không có stack trace."
+  },
+  {
+   "s": "A",
+   "en": "Did you check the logs of the previous container? The current one might have only just started.",
+   "vi": "Em đã xem log của container trước đó chưa? Container hiện tại có thể vừa mới khởi động thôi."
+  },
+  {
+   "s": "B",
+   "en": "Yes, I used the previous flag. Same thing. It just ends in the middle of a request.",
+   "vi": "Rồi ạ, em đã dùng flag previous. Vẫn vậy. Nó cứ thế dừng giữa chừng một request."
+  },
+  {
+   "s": "A",
+   "en": "When a container dies without a word, something usually killed it from the outside. Run kubectl describe on the pod and look at the last state.",
+   "vi": "Khi container chết mà không để lại dòng log nào, thường là có thứ gì đó từ bên ngoài đã kill nó. Em chạy kubectl describe cho pod đó rồi xem last state."
+  },
+  {
+   "s": "B",
+   "en": "Here it is. Last state, terminated. Reason, OOMKilled. Exit code one thirty-seven.",
+   "vi": "Đây rồi. Last state là terminated. Reason là OOMKilled. Exit code 137.",
+   "say": "Here it is. Last state, terminated. Reason, O O M killed. Exit code one thirty-seven."
+  },
+  {
+   "s": "A",
+   "en": "There you go. It went over its memory limit, so it was killed instantly. That's why the app had no chance to log anything.",
+   "vi": "Đấy. Nó vượt quá memory limit nên bị kill ngay lập tức. Vì vậy app không kịp ghi log gì cả."
+  },
+  {
+   "s": "B",
+   "en": "But the limit is five hundred and twelve megabytes, and memory usage has always been around three hundred.",
+   "vi": "Nhưng limit là năm trăm mười hai megabyte, mà lượng memory dùng trước giờ chỉ khoảng ba trăm thôi."
+  },
+  {
+   "s": "A",
+   "en": "Did anything change in this release?",
+   "vi": "Bản release này có thay đổi gì không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, my export feature. Oh no. It builds the whole Excel file in memory before sending it. A big customer probably asked for a year of data.",
+   "vi": "Có ạ, tính năng export của em. Chết rồi. Nó dựng toàn bộ file Excel trong memory rồi mới gửi đi. Chắc có khách lớn nào đó yêu cầu dữ liệu cả năm."
+  },
+  {
+   "s": "A",
+   "en": "That would do it. It also explains why the restarts are getting slower. Kubernetes waits longer each time, ten seconds, then twenty, then forty, up to five minutes.",
+   "vi": "Vậy là đúng rồi. Nó cũng giải thích tại sao các lần restart ngày càng chậm. Kubernetes chờ lâu hơn sau mỗi lần, mười giây, rồi hai mươi, rồi bốn mươi, tối đa năm phút."
+  },
+  {
+   "s": "B",
+   "en": "So every time someone retries the export, another pod crashes. What should we do right now?",
+   "vi": "Vậy mỗi lần có người thử export lại là thêm một pod bị crash. Bây giờ mình nên làm gì anh?"
+  },
+  {
+   "s": "A",
+   "en": "Short term, raise the limit to one gigabyte so the service stays up, and turn off the export button with the feature flag.",
+   "vi": "Trước mắt, tăng limit lên một gigabyte để service không bị sập, và tắt nút export bằng feature flag."
+  },
+  {
+   "s": "B",
+   "en": "And the real fix is to stream the file in chunks instead of building it all in memory. I'll also cap the date range at three months.",
+   "vi": "Còn cách sửa triệt để là stream file theo từng phần thay vì dựng hết trong memory. Em cũng sẽ giới hạn khoảng thời gian tối đa là ba tháng."
+  },
+  {
+   "s": "A",
+   "en": "Good. Also check the JVM settings. If the heap can grow close to the limit, there's no room left for anything else.",
+   "vi": "Tốt. Em kiểm tra cả cấu hình JVM nữa. Nếu heap được phép phình gần tới limit thì không còn chỗ cho những thứ khác."
+  },
+  {
+   "s": "B",
+   "en": "Right now it's allowed to use ninety percent of the container's memory. I'll bring that down to around seventy.",
+   "vi": "Hiện giờ nó được dùng tới chín mươi phần trăm memory của container. Em sẽ giảm xuống khoảng bảy mươi."
+  },
+  {
+   "s": "A",
+   "en": "Sounds sensible. And let's alert when memory goes above eighty percent of the limit, so we hear about it before the pods start dying.",
+   "vi": "Nghe hợp lý đấy. Và mình đặt alert khi memory vượt tám mươi phần trăm limit, để biết sớm trước khi các pod bắt đầu chết."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "stack trace",
+   "pos": "noun phrase",
+   "ipa": "/ˈstæk treɪs/",
+   "vi": "stack trace (dấu vết lời gọi hàm khi lỗi)",
+   "explain": "Danh sách các hàm đang được gọi tại thời điểm xảy ra lỗi, giúp tìm chỗ hỏng.",
+   "example": "Please paste the full stack trace into the ticket.",
+   "exampleVi": "Bạn dán toàn bộ stack trace vào ticket giúp mình nhé.",
+   "collocations": [
+    "print a stack trace",
+    "the full stack trace",
+    "read the stack trace"
+   ]
+  },
+  {
+   "w": "without a word",
+   "pos": "adverb phrase",
+   "ipa": "/wɪˈðaʊt ə ˈwɜːrd/",
+   "vi": "không một lời, lặng lẽ",
+   "explain": "Xảy ra mà không có bất kỳ thông báo hay giải thích nào.",
+   "example": "The batch job stopped without a word, so nobody noticed for days.",
+   "exampleVi": "Batch job dừng lại lặng lẽ, nên mấy ngày liền không ai để ý.",
+   "collocations": [
+    "leave without a word",
+    "fail without a word",
+    "disappear without a word"
+   ]
+  },
+  {
+   "w": "there you go",
+   "pos": "expression",
+   "ipa": "/ˌðer juː ˈɡoʊ/",
+   "vi": "đấy, thấy chưa",
+   "explain": "Dùng khi vừa tìm ra hoặc chỉ ra được câu trả lời.",
+   "example": "There you go, the config file still points to the old database.",
+   "exampleVi": "Đấy, file config vẫn trỏ tới database cũ.",
+   "collocations": [
+    "there you go, that's it",
+    "and there you go",
+    "there you go again"
+   ]
+  },
+  {
+   "w": "memory limit",
+   "pos": "noun phrase",
+   "ipa": "/ˈmeməri ˌlɪmɪt/",
+   "vi": "giới hạn bộ nhớ",
+   "explain": "Mức bộ nhớ tối đa mà một container được phép dùng.",
+   "example": "We set a memory limit on every container to protect the node.",
+   "exampleVi": "Tụi mình đặt giới hạn bộ nhớ cho mọi container để bảo vệ node.",
+   "collocations": [
+    "set a memory limit",
+    "hit the memory limit",
+    "raise the memory limit"
+   ]
+  },
+  {
+   "w": "that would do it",
+   "pos": "expression",
+   "ipa": "/ðæt wʊd ˈduː ɪt/",
+   "vi": "vậy là ra nguyên nhân rồi",
+   "explain": "Câu nói khi nhận ra một điều đủ để giải thích vấn đề.",
+   "example": "You deployed on a Friday night with no tests? That would do it.",
+   "exampleVi": "Bạn deploy tối thứ Sáu mà không có test à? Vậy là ra nguyên nhân rồi.",
+   "collocations": [
+    "yeah, that would do it",
+    "that'll do it",
+    "that would explain it"
+   ]
+  },
+  {
+   "w": "short term",
+   "pos": "adverb phrase",
+   "ipa": "/ˌʃɔːrt ˈtɜːrm/",
+   "vi": "trước mắt, trong ngắn hạn",
+   "explain": "Trong khoảng thời gian gần, trước khi có giải pháp lâu dài.",
+   "example": "Short term, we can add more servers, but we still need to fix the query.",
+   "exampleVi": "Trước mắt mình có thể thêm server, nhưng vẫn cần sửa câu query.",
+   "collocations": [
+    "in the short term",
+    "a short-term fix",
+    "short term and long term"
+   ]
+  },
+  {
+   "w": "stays up",
+   "pos": "phrasal verb",
+   "ipa": "/steɪz ˈʌp/",
+   "vi": "vẫn chạy, không bị sập",
+   "explain": "Hệ thống tiếp tục hoạt động bình thường.",
+   "example": "We need to make sure the website stays up during the sale.",
+   "exampleVi": "Tụi mình cần đảm bảo website không bị sập trong đợt sale.",
+   "collocations": [
+    "stay up during",
+    "keep the service up",
+    "stay up and running"
+   ]
+  },
+  {
+   "w": "feature flag",
+   "pos": "noun phrase",
+   "ipa": "/ˈfiːtʃər flæɡ/",
+   "vi": "cờ bật/tắt tính năng",
+   "explain": "Công tắc trong cấu hình cho phép bật hoặc tắt một tính năng mà không cần deploy lại.",
+   "example": "The new checkout is hidden behind a feature flag until Monday.",
+   "exampleVi": "Trang checkout mới được ẩn sau một feature flag cho tới thứ Hai.",
+   "collocations": [
+    "behind a feature flag",
+    "turn on a feature flag",
+    "remove the feature flag"
+   ]
+  },
+  {
+   "w": "in chunks",
+   "pos": "adverb phrase",
+   "ipa": "/ɪn ˈtʃʌŋks/",
+   "vi": "theo từng phần, từng khúc",
+   "explain": "Chia dữ liệu lớn thành nhiều phần nhỏ để xử lý dần.",
+   "example": "The app uploads large videos in chunks, so a bad connection is less of a problem.",
+   "exampleVi": "App tải video lớn lên theo từng phần, nên mạng yếu cũng ít gây vấn đề hơn.",
+   "collocations": [
+    "read in chunks",
+    "send in chunks",
+    "split into chunks"
+   ]
+  },
+  {
+   "w": "cap",
+   "pos": "verb",
+   "ipa": "/kæp/",
+   "vi": "giới hạn tối đa",
+   "explain": "Đặt một mức trần không được vượt qua.",
+   "example": "We cap each search at one hundred results.",
+   "exampleVi": "Tụi mình giới hạn mỗi lần tìm kiếm tối đa một trăm kết quả.",
+   "collocations": [
+    "cap the size",
+    "cap the number of",
+    "capped at"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Pod Lifecycle — Kubernetes documentation",
+   "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+   "license": "CC BY 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Assign Memory Resources to Containers and Pods — Kubernetes documentation",
+   "url": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/",
+   "license": "CC BY 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

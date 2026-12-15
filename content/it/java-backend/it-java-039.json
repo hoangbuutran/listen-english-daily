@@ -1,0 +1,288 @@
+{
+ "id": "it-java-039",
+ "area": "it",
+ "group": "java-backend",
+ "order": 39,
+ "level": "advanced",
+ "topic": "database",
+ "title": "Database Deadlocks",
+ "titleVi": "Deadlock trong database",
+ "scenario": "An on-call SRE and a backend developer investigate three hundred deadlock errors in a wallet service, where nightly payouts and refunds lock the same two account rows in opposite orders, and agree on ordered row locking, a single retry and a deadlock alert.",
+ "tags": [
+  "postgresql",
+  "deadlock",
+  "row-locking",
+  "incident",
+  "payments"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Chris",
+   "gender": "male",
+   "role": "On-call SRE",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Kate",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Kate, the wallet service threw about three hundred deadlock errors between two and three this morning. The scheduler retried them, but forty merchant payouts missed the morning bank cut-off.",
+   "vi": "Kate, service wallet đã ném ra khoảng ba trăm lỗi deadlock trong khoảng từ hai tới ba giờ sáng nay. Scheduler có retry lại, nhưng bốn mươi khoản payout cho merchant đã lỡ mốc chốt giờ của ngân hàng buổi sáng."
+  },
+  {
+   "s": "B",
+   "en": "Deadlock detected, SQL state 40P01? Do the Postgres logs show which statements were involved?",
+   "vi": "Deadlock detected, SQL state 40P01 hả? Log Postgres có cho thấy những câu lệnh nào liên quan không?",
+   "say": "Deadlock detected, SQL state forty P zero one? Do the Postgres logs show which statements were involved?"
+  },
+  {
+   "s": "A",
+   "en": "They do. One process waited for a transaction while holding a row in accounts, and the other waited for the reverse. Both were the same update on the accounts table.",
+   "vi": "Có. Một process chờ một transaction trong khi đang giữ một dòng trong bảng accounts, còn process kia thì chờ theo chiều ngược lại. Cả hai đều là cùng một câu update trên bảng accounts."
+  },
+  {
+   "s": "B",
+   "en": "The same statement in both? Then it's the transfer code. We debit the payer and credit the payee, in that order.",
+   "vi": "Cùng một câu lệnh ở cả hai à? Vậy là code chuyển tiền rồi. Tụi mình trừ tiền bên trả rồi cộng tiền bên nhận, theo đúng thứ tự đó."
+  },
+  {
+   "s": "A",
+   "en": "Why would that deadlock, though? Every transfer follows the same order.",
+   "vi": "Nhưng sao lại bị deadlock được? Giao dịch nào cũng theo cùng một thứ tự mà."
+  },
+  {
+   "s": "B",
+   "en": "The same order of roles, not of rows. At two AM, the payout batch moves money from the platform account to merchants, while refunds move money from merchants back to the platform.",
+   "vi": "Cùng thứ tự vai trò, chứ không phải thứ tự dòng. Lúc hai giờ sáng, batch payout chuyển tiền từ tài khoản platform sang merchant, trong khi refund lại chuyển tiền từ merchant về platform."
+  },
+  {
+   "s": "A",
+   "en": "So one transaction locks the platform row and waits for a merchant, and the other locks that merchant and waits for the platform.",
+   "vi": "Vậy một transaction khóa dòng platform rồi chờ một merchant, còn transaction kia khóa đúng merchant đó rồi chờ platform."
+  },
+  {
+   "s": "B",
+   "en": "Exactly, a cycle. Postgres checks for one after the deadlock timeout, one second by default, and aborts one of the transactions so the other can finish.",
+   "vi": "Chính xác, một vòng lặp chờ nhau. Postgres kiểm tra vòng lặp sau khoảng deadlock timeout, mặc định là một giây, rồi hủy một trong hai transaction để cái còn lại chạy xong."
+  },
+  {
+   "s": "A",
+   "en": "Can't we just retry automatically and move on? The retries did work in the end.",
+   "vi": "Mình không thể cứ tự động retry rồi cho qua được sao? Cuối cùng thì retry cũng thành công mà."
+  },
+  {
+   "s": "B",
+   "en": "We should retry, but on its own that's a band-aid. Under heavier load we'd get more deadlocks, and each one costs at least a second of waiting while locks are held.",
+   "vi": "Retry thì nên có, nhưng chỉ retry thôi thì là chữa cháy. Tải nặng hơn thì deadlock sẽ nhiều hơn, mà mỗi cái tốn ít nhất một giây chờ trong lúc các lock vẫn đang bị giữ."
+  },
+  {
+   "s": "A",
+   "en": "Fair enough. So how do we break the cycle itself?",
+   "vi": "Cũng đúng. Vậy làm sao phá được chính cái vòng lặp đó?"
+  },
+  {
+   "s": "B",
+   "en": "Lock rows in a consistent order. Before updating, sort the two account IDs and lock the lower one first, no matter who's paying whom.",
+   "vi": "Khóa các dòng theo một thứ tự nhất quán. Trước khi update, sắp xếp hai account ID và khóa cái nhỏ hơn trước, bất kể ai trả cho ai."
+  },
+  {
+   "s": "A",
+   "en": "And how do you guarantee that order? Just send the two updates sorted?",
+   "vi": "Thế làm sao đảm bảo được thứ tự đó? Chỉ cần gửi hai câu update theo thứ tự đã sắp xếp à?"
+  },
+  {
+   "s": "B",
+   "en": "That works, but I'd rather make it obvious: one SELECT FOR UPDATE on both accounts, ordered by ID. After that, both updates are safe, because everyone queues on the lower ID first.",
+   "vi": "Cách đó được, nhưng mình muốn làm cho rõ ràng: một câu SELECT FOR UPDATE trên cả hai tài khoản, sắp xếp theo ID. Sau đó cả hai câu update đều an toàn, vì ai cũng xếp hàng ở ID nhỏ hơn trước.",
+   "say": "That works, but I'd rather make it obvious: one select for update on both accounts, ordered by ID. After that, both updates are safe, because everyone queues on the lower ID first."
+  },
+  {
+   "s": "A",
+   "en": "What about the platform account? Every payout touches it. Won't that row be a hotspot anyway?",
+   "vi": "Còn tài khoản platform thì sao? Khoản payout nào cũng đụng tới nó. Dòng đó đằng nào cũng thành điểm nóng chứ?"
+  },
+  {
+   "s": "B",
+   "en": "It is, and that's our next problem. Later we could split it into a few sub-accounts. For now, consistent ordering removes the deadlocks, and the waits stay short.",
+   "vi": "Đúng vậy, và đó là vấn đề tiếp theo của mình. Sau này có thể tách nó thành vài tài khoản con. Còn bây giờ, khóa theo thứ tự nhất quán sẽ loại bỏ deadlock, và thời gian chờ vẫn ngắn."
+  },
+  {
+   "s": "A",
+   "en": "OK. I'd also like an alert. The database stats view has a deadlocks counter, so we can page someone if it starts climbing.",
+   "vi": "Được. Mình cũng muốn có alert. View thống kê của database có bộ đếm deadlocks, nên mình có thể page người trực nếu nó bắt đầu tăng."
+  },
+  {
+   "s": "B",
+   "en": "Good idea. And I'll keep a single retry with a short random delay, triggered by Spring's pessimistic locking failure exception.",
+   "vi": "Ý hay. Và mình sẽ giữ một lần retry với độ trễ ngẫu nhiên ngắn, kích hoạt khi gặp pessimistic locking failure exception của Spring."
+  },
+  {
+   "s": "A",
+   "en": "Can you reproduce it before the fix, so we know the test really catches it?",
+   "vi": "Bạn tái hiện được lỗi trước khi sửa không, để mình biết test thực sự bắt được nó?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. Two threads making opposite transfers, with a latch so they start together. It should deadlock without the fix and pass with it.",
+   "vi": "Được. Hai thread thực hiện hai giao dịch ngược chiều nhau, dùng một latch để chúng bắt đầu cùng lúc. Không có bản sửa thì nó phải deadlock, có bản sửa thì phải pass."
+  },
+  {
+   "s": "A",
+   "en": "Great. I'll write up the incident timeline and link your PR once it's ready.",
+   "vi": "Tuyệt. Mình sẽ viết lại timeline của sự cố và gắn link PR của bạn khi nó sẵn sàng."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "cut-off",
+   "pos": "noun",
+   "ipa": "/ˈkʌt ɑːf/",
+   "vi": "mốc chốt, hạn chót",
+   "explain": "Thời điểm cuối cùng mà sau đó yêu cầu không còn được xử lý trong ngày.",
+   "example": "Transfers submitted after the four o'clock cut-off are processed the next day.",
+   "exampleVi": "Các lệnh chuyển tiền gửi sau mốc chốt bốn giờ sẽ được xử lý vào ngày hôm sau.",
+   "collocations": [
+    "miss the cut-off",
+    "daily cut-off",
+    "before the cut-off"
+   ]
+  },
+  {
+   "w": "the reverse",
+   "pos": "noun phrase",
+   "ipa": "/ðə rɪˈvɝːs/",
+   "vi": "chiều ngược lại",
+   "explain": "Điều ngược hoàn toàn với điều vừa nói.",
+   "example": "I expected the cache to reduce load, but the reverse happened after the deploy.",
+   "exampleVi": "Mình tưởng cache sẽ giảm tải, nhưng sau khi deploy thì điều ngược lại đã xảy ra.",
+   "collocations": [
+    "the reverse is true",
+    "do the reverse",
+    "in reverse"
+   ]
+  },
+  {
+   "w": "cycle",
+   "pos": "noun",
+   "ipa": "/ˈsaɪkəl/",
+   "vi": "vòng lặp chờ nhau",
+   "explain": "Ở đây là chuỗi các transaction chờ nhau thành vòng tròn, không ai đi tiếp được.",
+   "example": "The lock graph showed a cycle between the order service and the stock job.",
+   "exampleVi": "Đồ thị lock cho thấy một vòng chờ nhau giữa order service và job tồn kho.",
+   "collocations": [
+    "break the cycle",
+    "a lock cycle",
+    "detect a cycle"
+   ]
+  },
+  {
+   "w": "band-aid",
+   "pos": "noun",
+   "ipa": "/ˈbænd eɪd/",
+   "vi": "giải pháp chữa cháy",
+   "explain": "Cách sửa tạm thời che đi triệu chứng chứ không giải quyết nguyên nhân gốc.",
+   "example": "Restarting the pod every night is a band-aid, not a fix for the memory leak.",
+   "exampleVi": "Restart pod mỗi đêm chỉ là chữa cháy, không phải cách sửa memory leak.",
+   "collocations": [
+    "just a band-aid",
+    "a band-aid fix",
+    "put a band-aid on"
+   ]
+  },
+  {
+   "w": "consistent order",
+   "pos": "noun phrase",
+   "ipa": "/kənˈsɪstənt ˈɔːrdər/",
+   "vi": "thứ tự nhất quán",
+   "explain": "Mọi nơi trong code đều thực hiện các bước theo cùng một thứ tự.",
+   "example": "Acquire the locks in a consistent order and this whole class of bugs goes away.",
+   "exampleVi": "Lấy lock theo một thứ tự nhất quán thì cả loại bug này sẽ biến mất.",
+   "collocations": [
+    "in a consistent order",
+    "keep a consistent order"
+   ]
+  },
+  {
+   "w": "hotspot",
+   "pos": "noun",
+   "ipa": "/ˈhɑːtspɑːt/",
+   "vi": "điểm nóng",
+   "explain": "Một dòng, bảng hoặc node bị truy cập dồn dập hơn hẳn phần còn lại.",
+   "example": "The global counter became a hotspot as soon as traffic doubled.",
+   "exampleVi": "Bộ đếm toàn cục trở thành điểm nóng ngay khi lượng truy cập tăng gấp đôi.",
+   "collocations": [
+    "become a hotspot",
+    "write hotspot",
+    "avoid hotspots"
+   ]
+  },
+  {
+   "w": "page someone",
+   "pos": "verb phrase",
+   "ipa": "/peɪdʒ ˈsʌmwʌn/",
+   "vi": "gọi người trực",
+   "explain": "Gửi cảnh báo khẩn để đánh thức hoặc gọi người đang on-call.",
+   "example": "We only page someone when customers are actually affected.",
+   "exampleVi": "Tụi mình chỉ gọi người trực khi khách hàng thực sự bị ảnh hưởng.",
+   "collocations": [
+    "page the on-call",
+    "get paged",
+    "page someone at night"
+   ]
+  },
+  {
+   "w": "reproduce",
+   "pos": "verb",
+   "ipa": "/ˌriːprəˈduːs/",
+   "vi": "tái hiện lỗi",
+   "explain": "Làm cho lỗi xảy ra lại một cách có chủ đích để kiểm tra và sửa.",
+   "example": "We couldn't reproduce the bug until we used production-sized data.",
+   "exampleVi": "Tụi mình không tái hiện được bug cho tới khi dùng dữ liệu cỡ production.",
+   "collocations": [
+    "reproduce the bug",
+    "hard to reproduce",
+    "reproduce it locally"
+   ]
+  },
+  {
+   "w": "latch",
+   "pos": "noun",
+   "ipa": "/lætʃ/",
+   "vi": "latch, chốt đồng bộ",
+   "explain": "Ở đây là CountDownLatch trong Java, giúp nhiều thread cùng chờ rồi bắt đầu một lúc.",
+   "example": "The test uses a latch so all ten threads hit the endpoint at the same moment.",
+   "exampleVi": "Test dùng một latch để cả mười thread cùng gọi endpoint đúng một lúc.",
+   "collocations": [
+    "count down a latch",
+    "wait on a latch",
+    "use a latch"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "PostgreSQL Documentation: Explicit Locking (Deadlocks)",
+   "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  },
+  {
+   "title": "PostgreSQL Documentation: The Cumulative Statistics System (pg_stat_database)",
+   "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

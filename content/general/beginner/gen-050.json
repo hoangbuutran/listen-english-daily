@@ -1,0 +1,243 @@
+{
+ "id": "gen-050",
+ "area": "general",
+ "group": "beginner",
+ "order": 150,
+ "level": "beginner",
+ "topic": "student-life",
+ "title": "Student ticket, please",
+ "titleVi": "Cho tôi một vé sinh viên",
+ "scenario": "A history student buys a half-price ticket at a museum, finds she left her student card at home, and the cashier accepts a photo on her phone.",
+ "tags": [
+  "student",
+  "museum",
+  "tickets",
+  "discount"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Paul",
+   "gender": "male",
+   "role": "Museum cashier",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Anna",
+   "gender": "female",
+   "role": "University student",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hello. How can I help you?",
+   "vi": "Xin chào. Tôi giúp gì được cho chị?"
+  },
+  {
+   "s": "B",
+   "en": "One ticket, please. I'm a student.",
+   "vi": "Cho tôi một vé. Tôi là sinh viên."
+  },
+  {
+   "s": "A",
+   "en": "Great. Student tickets are half price.",
+   "vi": "Tốt quá. Vé sinh viên được giảm nửa giá."
+  },
+  {
+   "s": "B",
+   "en": "Oh, nice. So how much is it?",
+   "vi": "Ồ, hay quá. Vậy bao nhiêu tiền?"
+  },
+  {
+   "s": "A",
+   "en": "Six dollars. Can I see your student card?",
+   "vi": "Sáu đô. Chị cho tôi xem thẻ sinh viên được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. It's in my bag. Just a second.",
+   "vi": "Được chứ. Để trong túi tôi. Chờ tôi chút nhé."
+  },
+  {
+   "s": "A",
+   "en": "Take your time.",
+   "vi": "Chị cứ từ từ."
+  },
+  {
+   "s": "B",
+   "en": "Oh no. I think I left it at home.",
+   "vi": "Ôi không. Hình như tôi để quên ở nhà rồi."
+  },
+  {
+   "s": "A",
+   "en": "I'm sorry, but I need to see a card.",
+   "vi": "Tôi xin lỗi, nhưng tôi cần xem thẻ."
+  },
+  {
+   "s": "B",
+   "en": "I have a photo of it on my phone. Is that okay?",
+   "vi": "Tôi có ảnh chụp thẻ trong điện thoại. Vậy được không anh?"
+  },
+  {
+   "s": "A",
+   "en": "Let me see. Which university do you go to?",
+   "vi": "Để tôi xem. Chị học trường đại học nào?"
+  },
+  {
+   "s": "B",
+   "en": "City University. I study history. I'm in my second year.",
+   "vi": "Đại học Thành phố. Tôi học ngành lịch sử, đang năm hai."
+  },
+  {
+   "s": "A",
+   "en": "History! Then you'll love this museum. Okay, the photo is fine.",
+   "vi": "Lịch sử à! Vậy chị sẽ mê bảo tàng này lắm. Thôi được, ảnh cũng được."
+  },
+  {
+   "s": "B",
+   "en": "Thank you so much!",
+   "vi": "Cảm ơn anh nhiều lắm!"
+  },
+  {
+   "s": "A",
+   "en": "Here's your ticket. Enjoy your visit.",
+   "vi": "Vé của chị đây. Chúc chị tham quan vui vẻ."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "half price",
+   "pos": "phrase",
+   "ipa": "/ˌhæf ˈpraɪs/",
+   "vi": "nửa giá",
+   "explain": "Chỉ phải trả một nửa số tiền bình thường.",
+   "example": "Children under twelve eat half price on Sundays.",
+   "exampleVi": "Trẻ em dưới mười hai tuổi ăn nửa giá vào Chủ nhật.",
+   "collocations": [
+    "half price",
+    "at half price",
+    "a half-price ticket"
+   ]
+  },
+  {
+   "w": "student card",
+   "pos": "noun phrase",
+   "ipa": "/ˈstuːdənt kɑːrd/",
+   "vi": "thẻ sinh viên",
+   "explain": "Thẻ có ảnh, chứng minh bạn là sinh viên của một trường.",
+   "example": "Show your student card at the door and get ten percent off.",
+   "exampleVi": "Xuất trình thẻ sinh viên ở cửa để được giảm mười phần trăm.",
+   "collocations": [
+    "show your student card",
+    "a valid student card",
+    "lose your student card"
+   ]
+  },
+  {
+   "w": "Just a second",
+   "pos": "phrase",
+   "ipa": "/dʒʌst ə ˈsekənd/",
+   "vi": "chờ một chút",
+   "explain": "Câu nhờ người khác đợi trong chốc lát.",
+   "example": "Just a second, I'm looking for my keys.",
+   "exampleVi": "Chờ chút, mình đang tìm chìa khóa.",
+   "collocations": [
+    "just a second",
+    "one second",
+    "wait a second"
+   ]
+  },
+  {
+   "w": "Take your time",
+   "pos": "phrase",
+   "ipa": "/teɪk jɔːr ˈtaɪm/",
+   "vi": "cứ từ từ",
+   "explain": "Câu nói cho người khác biết họ không cần vội.",
+   "example": "There's no rush. Take your time.",
+   "exampleVi": "Không có gì gấp đâu. Bạn cứ từ từ.",
+   "collocations": [
+    "take your time",
+    "no rush",
+    "there's no hurry"
+   ]
+  },
+  {
+   "w": "left it at home",
+   "pos": "phrase",
+   "ipa": "/left ɪt ət hoʊm/",
+   "vi": "để quên ở nhà",
+   "explain": "Leave something at home: quên mang một thứ theo, nó vẫn còn ở nhà.",
+   "example": "Where's your umbrella? — I left it at home.",
+   "exampleVi": "Ô của bạn đâu? — Mình để quên ở nhà rồi.",
+   "collocations": [
+    "leave something at home",
+    "left my phone at home",
+    "forget to bring"
+   ]
+  },
+  {
+   "w": "Is that okay",
+   "pos": "phrase",
+   "ipa": "/ɪz ðæt oʊˈkeɪ/",
+   "vi": "như vậy được không",
+   "explain": "Câu hỏi xem người kia có đồng ý hay chấp nhận không.",
+   "example": "I can come at three instead of two. Is that okay?",
+   "exampleVi": "Mình đến lúc ba giờ thay vì hai giờ. Vậy được không?",
+   "collocations": [
+    "Is that okay?",
+    "Is that all right?",
+    "That's okay."
+   ]
+  },
+  {
+   "w": "Which university",
+   "pos": "phrase",
+   "ipa": "/wɪtʃ ˌjuːnɪˈvɝːsəti/",
+   "vi": "trường đại học nào",
+   "explain": "Câu hỏi về nơi một người đang học đại học.",
+   "example": "Which university did your brother choose?",
+   "exampleVi": "Anh trai bạn chọn trường đại học nào?",
+   "collocations": [
+    "which university",
+    "go to university",
+    "a university student"
+   ]
+  },
+  {
+   "w": "second year",
+   "pos": "noun phrase",
+   "ipa": "/ˈsekənd jɪr/",
+   "vi": "năm thứ hai",
+   "explain": "Năm học thứ hai ở trường đại học.",
+   "example": "My cousin is in her second year at university in Hanoi.",
+   "exampleVi": "Em họ mình đang học năm hai đại học ở Hà Nội.",
+   "collocations": [
+    "in my second year",
+    "first year",
+    "final year"
+   ]
+  },
+  {
+   "w": "Enjoy your visit",
+   "pos": "phrase",
+   "ipa": "/ɪnˈdʒɔɪ jɔːr ˈvɪzɪt/",
+   "vi": "chúc tham quan vui vẻ",
+   "explain": "Lời chúc của nhân viên dành cho khách đến thăm một nơi.",
+   "example": "Here's a map of the zoo. Enjoy your visit!",
+   "exampleVi": "Đây là bản đồ sở thú. Chúc anh chị tham quan vui vẻ!",
+   "collocations": [
+    "enjoy your visit",
+    "enjoy your stay",
+    "enjoy your meal"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

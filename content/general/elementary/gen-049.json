@@ -1,0 +1,248 @@
+{
+ "id": "gen-049",
+ "area": "general",
+ "group": "elementary",
+ "order": 149,
+ "level": "elementary",
+ "topic": "travel",
+ "title": "Picking up a friend at the station",
+ "titleVi": "Đón bạn ở ga tàu",
+ "scenario": "Trang drives to the train station to pick up her friend Chris and guides him by phone from the platform exit to her car in the busy parking lot.",
+ "tags": [
+  "pick up",
+  "train station",
+  "phone call",
+  "car"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Chris",
+   "gender": "male",
+   "role": "Friend arriving by train",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Friend picking him up",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi Trang! My train just got in. Where are you?",
+   "vi": "Chào Trang! Tàu của mình vừa tới. Bạn đang ở đâu?"
+  },
+  {
+   "s": "B",
+   "en": "Welcome back! I'm in the parking lot, but it's really busy.",
+   "vi": "Chào mừng bạn về! Mình đang ở bãi đỗ xe, mà đông lắm."
+  },
+  {
+   "s": "A",
+   "en": "No worries. Should I come to you?",
+   "vi": "Không sao. Để mình ra chỗ bạn nhé?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, please. Do you have a lot of luggage?",
+   "vi": "Ừ, ra đi. Bạn có nhiều hành lý không?"
+  },
+  {
+   "s": "A",
+   "en": "Just one suitcase and a backpack. Which exit should I use?",
+   "vi": "Chỉ một vali với một ba lô thôi. Mình nên đi cửa ra nào?"
+  },
+  {
+   "s": "B",
+   "en": "Use the north exit, the one near the coffee shop.",
+   "vi": "Bạn đi cửa bắc nhé, cái gần quán cà phê ấy."
+  },
+  {
+   "s": "A",
+   "en": "Okay, I can see it. And then?",
+   "vi": "Rồi, mình thấy rồi. Rồi sao nữa?"
+  },
+  {
+   "s": "B",
+   "en": "Go outside and look for a small white car with its lights on.",
+   "vi": "Ra ngoài rồi tìm một chiếc xe nhỏ màu trắng đang bật đèn."
+  },
+  {
+   "s": "A",
+   "en": "There are about ten small white cars here!",
+   "vi": "Ở đây có cả chục chiếc xe nhỏ màu trắng luôn đó!"
+  },
+  {
+   "s": "B",
+   "en": "Ha, true. I'll honk twice. Listen.",
+   "vi": "Ha, cũng đúng. Mình bấm còi hai lần nhé. Nghe nè."
+  },
+  {
+   "s": "A",
+   "en": "Oh, I hear you! I'm waving. Can you see me?",
+   "vi": "À, nghe rồi! Mình đang vẫy tay đây. Bạn thấy mình không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes! Green jacket, right? Stay there, I'll pull up next to you.",
+   "vi": "Thấy rồi! Áo khoác xanh lá phải không? Đứng yên đó, mình chạy xe tới sát chỗ bạn."
+  },
+  {
+   "s": "A",
+   "en": "Great. Can I put my suitcase in the trunk?",
+   "vi": "Tuyệt. Mình bỏ vali vào cốp xe được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure, it's open. Hop in! How was the trip?",
+   "vi": "Được chứ, cốp mở sẵn rồi. Lên xe đi! Chuyến đi thế nào?"
+  },
+  {
+   "s": "A",
+   "en": "Long, but fine. I'm starving, though.",
+   "vi": "Dài, nhưng ổn. Có điều mình đói muốn xỉu."
+  },
+  {
+   "s": "B",
+   "en": "Me too. Let's grab some dinner on the way home.",
+   "vi": "Mình cũng vậy. Mình ghé ăn tối trên đường về nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "got in",
+   "pos": "phrasal verb",
+   "ipa": "/ɡɑːt ɪn/",
+   "vi": "(tàu, xe, máy bay) đến nơi",
+   "explain": "Nói về tàu, xe hay máy bay đã đến ga hoặc sân bay.",
+   "example": "Her plane got in an hour late because of the storm.",
+   "exampleVi": "Máy bay của cô ấy đến trễ một tiếng vì bão.",
+   "collocations": [
+    "the train got in late",
+    "get in at noon",
+    "the bus gets in at six"
+   ]
+  },
+  {
+   "w": "luggage",
+   "pos": "noun",
+   "ipa": "/ˈlʌɡɪdʒ/",
+   "vi": "hành lý",
+   "explain": "Vali, túi xách mà bạn mang theo khi đi du lịch.",
+   "example": "We had so much luggage that it didn't fit in the taxi.",
+   "exampleVi": "Chúng tôi có nhiều hành lý đến mức taxi không chứa hết.",
+   "collocations": [
+    "carry luggage",
+    "a lot of luggage",
+    "hand luggage"
+   ]
+  },
+  {
+   "w": "exit",
+   "pos": "noun",
+   "ipa": "/ˈeɡzɪt/",
+   "vi": "lối ra, cửa ra",
+   "explain": "Cửa hoặc lối để đi ra khỏi một tòa nhà, nhà ga.",
+   "example": "Meet me at the main exit of the shopping mall.",
+   "exampleVi": "Gặp mình ở cửa ra chính của trung tâm thương mại nhé.",
+   "collocations": [
+    "the main exit",
+    "take the north exit",
+    "emergency exit"
+   ]
+  },
+  {
+   "w": "honk",
+   "pos": "verb",
+   "ipa": "/hɑːŋk/",
+   "vi": "bấm còi (xe)",
+   "explain": "Bấm còi ô tô hay xe máy để ra hiệu.",
+   "example": "Please don't honk outside the hospital.",
+   "exampleVi": "Làm ơn đừng bấm còi trước cổng bệnh viện.",
+   "collocations": [
+    "honk the horn",
+    "honk twice",
+    "honk at someone"
+   ]
+  },
+  {
+   "w": "waving",
+   "pos": "verb",
+   "ipa": "/ˈweɪvɪŋ/",
+   "vi": "vẫy tay",
+   "explain": "Đưa tay qua lại để chào hoặc ra hiệu cho ai đó thấy mình.",
+   "example": "The kids were waving at us from the window.",
+   "exampleVi": "Bọn trẻ đang vẫy tay với chúng tôi từ cửa sổ.",
+   "collocations": [
+    "wave goodbye",
+    "wave at someone",
+    "wave your hand"
+   ]
+  },
+  {
+   "w": "pull up",
+   "pos": "phrasal verb",
+   "ipa": "/pʊl ʌp/",
+   "vi": "tấp xe vào, dừng xe lại",
+   "explain": "Lái xe tới một chỗ rồi dừng lại.",
+   "example": "Can you pull up in front of the hotel, please?",
+   "exampleVi": "Anh tấp vào trước cửa khách sạn giúp tôi nhé?",
+   "collocations": [
+    "pull up outside",
+    "pull up next to",
+    "pull up at the door"
+   ]
+  },
+  {
+   "w": "trunk",
+   "pos": "noun",
+   "ipa": "/trʌŋk/",
+   "vi": "cốp xe",
+   "explain": "Khoang chứa đồ ở phía sau ô tô (tiếng Anh-Anh gọi là boot).",
+   "example": "The groceries are in the trunk of my car.",
+   "exampleVi": "Đồ đi chợ để trong cốp xe của tôi.",
+   "collocations": [
+    "open the trunk",
+    "put it in the trunk",
+    "a big trunk"
+   ]
+  },
+  {
+   "w": "Hop in",
+   "pos": "phrasal verb",
+   "ipa": "/hɑːp ɪn/",
+   "vi": "lên xe đi",
+   "explain": "Cách nói thân mật để mời ai đó lên xe nhanh.",
+   "example": "Hop in, I'll give you a ride to the station.",
+   "exampleVi": "Lên xe đi, mình chở bạn ra ga.",
+   "collocations": [
+    "hop in the car",
+    "hop in the back",
+    "hop on the bus"
+   ]
+  },
+  {
+   "w": "starving",
+   "pos": "adjective",
+   "ipa": "/ˈstɑːrvɪŋ/",
+   "vi": "đói lả, rất đói",
+   "explain": "Cách nói thân mật để diễn tả rất đói.",
+   "example": "I skipped lunch, so I'm starving now.",
+   "exampleVi": "Tôi bỏ bữa trưa nên giờ đói lả.",
+   "collocations": [
+    "I'm starving",
+    "absolutely starving",
+    "starving kids after school"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

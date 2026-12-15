@@ -1,0 +1,277 @@
+{
+ "id": "it-java-033",
+ "area": "it",
+ "group": "java-backend",
+ "order": 33,
+ "level": "advanced",
+ "topic": "database",
+ "title": "Analyzing an EXPLAIN Execution Plan",
+ "titleVi": "Phân tích execution plan với EXPLAIN",
+ "scenario": "A database engineer walks a tech lead through an EXPLAIN ANALYZE plan for a nightly reconciliation job that went from forty seconds to eleven minutes after a bulk import; per-loop timings, buffer reads and stale statistics explain a nested loop that should have been a hash join.",
+ "tags": [
+  "postgresql",
+  "explain-analyze",
+  "query-plan",
+  "statistics",
+  "batch-job"
+ ],
+ "speakers": {
+  "A": {
+   "name": "George",
+   "gender": "male",
+   "role": "Database engineer",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "George, thanks for jumping on this. The nightly reconciliation job used to finish in forty seconds. Last night it ran for eleven minutes and held up the settlement export.",
+   "vi": "George, cảm ơn bạn đã nhảy vào xử lý. Job đối soát hằng đêm trước giờ chạy xong trong bốn mươi giây. Đêm qua nó chạy mười một phút và làm kẹt luôn bước export quyết toán."
+  },
+  {
+   "s": "A",
+   "en": "I restored a copy of the database to ten past one last night, right after the import, and ran EXPLAIN ANALYZE with buffers there. The plan has changed.",
+   "vi": "Mình đã restore một bản sao database về thời điểm một giờ mười đêm qua, ngay sau đợt import, rồi chạy EXPLAIN ANALYZE kèm buffers trên đó. Plan đã thay đổi.",
+   "say": "I restored a copy of the database to ten past one last night, right after the import, and ran explain analyze with buffers there. The plan has changed."
+  },
+  {
+   "s": "B",
+   "en": "What does the top node say? Eleven minutes in total?",
+   "vi": "Node trên cùng nói gì? Tổng cộng mười một phút hả?"
+  },
+  {
+   "s": "A",
+   "en": "Roughly. The interesting part is further down: a nested loop, where the inner index scan shows about four milliseconds, with loops equal to a hundred and sixty thousand.",
+   "vi": "Đại khái vậy. Phần đáng chú ý nằm ở dưới: một nested loop, trong đó index scan bên trong hiện khoảng bốn mili giây, với loops bằng một trăm sáu mươi nghìn."
+  },
+  {
+   "s": "B",
+   "en": "Four milliseconds doesn't sound terrible.",
+   "vi": "Bốn mili giây nghe đâu có tệ lắm."
+  },
+  {
+   "s": "A",
+   "en": "That's per loop, though. Multiply it by a hundred and sixty thousand and you get almost the whole eleven minutes. People misread that line all the time.",
+   "vi": "Nhưng đó là cho mỗi vòng lặp. Nhân với một trăm sáu mươi nghìn là ra gần trọn mười một phút. Người ta đọc nhầm dòng đó suốt."
+  },
+  {
+   "s": "B",
+   "en": "OK, so why a nested loop at all? With that many rows I'd expect a hash join.",
+   "vi": "Được, vậy sao lại là nested loop? Nhiều dòng như vậy thì mình nghĩ phải là hash join chứ."
+  },
+  {
+   "s": "A",
+   "en": "Because the planner expected the outer side to return about two hundred rows. It got a hundred and sixty thousand. For two hundred, a nested loop would have been perfect.",
+   "vi": "Vì planner tưởng phía bên ngoài chỉ trả về khoảng hai trăm dòng. Thực tế là một trăm sáu mươi nghìn. Nếu chỉ hai trăm dòng thì nested loop là lựa chọn hoàn hảo."
+  },
+  {
+   "s": "B",
+   "en": "Where did it get two hundred from?",
+   "vi": "Nó lấy con số hai trăm ở đâu ra vậy?"
+  },
+  {
+   "s": "A",
+   "en": "From table statistics. The partner team bulk-loaded yesterday's card transactions at one in the morning, and our job started at one fifteen. The automatic analyze simply hadn't run yet.",
+   "vi": "Từ table statistics. Team đối tác bulk-load giao dịch thẻ của ngày hôm qua lúc một giờ sáng, còn job của mình bắt đầu lúc một giờ mười lăm. Đơn giản là analyze tự động chưa kịp chạy."
+  },
+  {
+   "s": "B",
+   "en": "So the planner was working from a picture of the table that was a day old.",
+   "vi": "Vậy là planner đang làm việc dựa trên một bức tranh về cái bảng đã cũ một ngày."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. And the buffers confirm the pain: most pages came from disk rather than shared buffers, because every loop jumped to a different part of the index.",
+   "vi": "Chính xác. Và phần buffers xác nhận điều đó: phần lớn các page được đọc từ đĩa chứ không phải từ shared buffers, vì mỗi vòng lặp lại nhảy tới một chỗ khác trong index."
+  },
+  {
+   "s": "B",
+   "en": "Could we just turn off nested loops for that session? I've seen people set enable_nestloop to off.",
+   "vi": "Mình tắt nested loop cho session đó luôn được không? Mình từng thấy người ta set enable_nestloop thành off.",
+   "say": "Could we just turn off nested loops for that session? I've seen people set enable nest loop to off."
+  },
+  {
+   "s": "A",
+   "en": "I'd push back on that. It's a debugging switch, not a fix. It hides the real cause, and next month it might force a terrible plan on another query in the same job.",
+   "vi": "Cái đó mình không đồng ý. Đó là công tắc để debug, không phải cách sửa. Nó che mất nguyên nhân thật, và tháng sau có khi nó ép một query khác trong cùng job chạy một plan tệ hại."
+  },
+  {
+   "s": "B",
+   "en": "Fair. So what's the real fix?",
+   "vi": "Cũng phải. Vậy cách sửa thật là gì?"
+  },
+  {
+   "s": "A",
+   "en": "Run ANALYZE on the transactions table as the last step of the import. I tried it on the restored copy: the planner switches to a hash join and finishes in thirty-five seconds.",
+   "vi": "Chạy ANALYZE trên bảng transactions ở bước cuối cùng của đợt import. Mình đã thử trên bản restore: planner chuyển sang hash join và chạy xong trong ba mươi lăm giây.",
+   "say": "Run analyze on the transactions table as the last step of the import. I tried it on the restored copy: the planner switches to a hash join and finishes in thirty-five seconds."
+  },
+  {
+   "s": "B",
+   "en": "Even faster than before. Should we also make the automatic analyze kick in sooner for that table?",
+   "vi": "Còn nhanh hơn cả trước đây. Mình có nên chỉnh để analyze tự động chạy sớm hơn cho bảng đó không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, lower its analyze scale factor, but treat that as a safety net. The import knows exactly when the data changes, so it should own the analyze step.",
+   "vi": "Có, giảm analyze scale factor của bảng đó, nhưng coi đó là lưới an toàn thôi. Đợt import biết chính xác lúc nào dữ liệu thay đổi, nên nó phải chịu trách nhiệm bước analyze."
+  },
+  {
+   "s": "B",
+   "en": "Agreed. One more thing: you also ran EXPLAIN ANALYZE on the cleanup delete. Doesn't that actually delete the rows?",
+   "vi": "Đồng ý. Thêm một chuyện: bạn cũng chạy EXPLAIN ANALYZE cho câu delete dọn dẹp. Như vậy chẳng phải nó xóa dòng thật sao?",
+   "say": "Agreed. One more thing: you also ran explain analyze on the cleanup delete. Doesn't that actually delete the rows?"
+  },
+  {
+   "s": "A",
+   "en": "It does, so I wrapped it in a transaction and rolled it back. Always do that with statements that change data, even on a restored copy.",
+   "vi": "Có chứ, nên mình bọc nó trong một transaction rồi rollback. Với câu lệnh làm thay đổi dữ liệu thì lúc nào cũng làm vậy, kể cả trên bản restore."
+  },
+  {
+   "s": "B",
+   "en": "Good. I'll add the analyze step to the import pipeline today, and let's watch tonight's run together.",
+   "vi": "Tốt. Hôm nay mình sẽ thêm bước analyze vào pipeline import, rồi tối nay mình cùng theo dõi lần chạy nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "nested loop",
+   "pos": "noun phrase",
+   "ipa": "/ˈnestɪd luːp/",
+   "vi": "nested loop, phép join lồng vòng lặp",
+   "explain": "Cách join mà với mỗi dòng bên ngoài, database lại tìm các dòng khớp ở bên trong; rất nhanh khi bên ngoài ít dòng.",
+   "example": "The nested loop was fine in testing because the outer table had only ten rows.",
+   "exampleVi": "Nested loop chạy ổn lúc test vì bảng bên ngoài chỉ có mười dòng.",
+   "collocations": [
+    "choose a nested loop",
+    "nested loop join",
+    "inner side of a nested loop"
+   ]
+  },
+  {
+   "w": "hash join",
+   "pos": "noun phrase",
+   "ipa": "/hæʃ dʒɔɪn/",
+   "vi": "phép join dùng bảng băm",
+   "explain": "Cách join dựng một bảng băm trong bộ nhớ từ một phía rồi dò phía còn lại; hợp với lượng dữ liệu lớn.",
+   "example": "Once the statistics were fresh, the planner picked a hash join for the big report.",
+   "exampleVi": "Khi thống kê được cập nhật, planner chọn hash join cho báo cáo lớn.",
+   "collocations": [
+    "switch to a hash join",
+    "hash join on",
+    "build the hash table"
+   ]
+  },
+  {
+   "w": "misread",
+   "pos": "verb",
+   "ipa": "/ˌmɪsˈriːd/",
+   "vi": "đọc nhầm, hiểu sai",
+   "explain": "Đọc hoặc diễn giải một thông tin không đúng.",
+   "example": "It's easy to misread a graph when the axis doesn't start at zero.",
+   "exampleVi": "Rất dễ đọc nhầm biểu đồ khi trục không bắt đầu từ số không.",
+   "collocations": [
+    "misread a plan",
+    "easy to misread",
+    "misread the numbers"
+   ]
+  },
+  {
+   "w": "table statistics",
+   "pos": "noun phrase",
+   "ipa": "/ˈteɪbəl stəˈtɪstɪks/",
+   "vi": "thống kê của bảng",
+   "explain": "Dữ liệu mẫu về số dòng và phân bố giá trị mà planner dùng để ước tính chi phí.",
+   "example": "Outdated table statistics made the planner think the archive table was almost empty.",
+   "exampleVi": "Thống kê của bảng bị cũ khiến planner tưởng bảng archive gần như trống.",
+   "collocations": [
+    "update table statistics",
+    "stale table statistics",
+    "rely on table statistics"
+   ]
+  },
+  {
+   "w": "bulk-loaded",
+   "pos": "verb",
+   "ipa": "/ˈbʌlk ˌloʊdɪd/",
+   "vi": "nạp hàng loạt dữ liệu",
+   "explain": "Đưa một lượng lớn dữ liệu vào bảng trong một lần, ví dụ bằng COPY.",
+   "example": "We bulk-loaded three years of history into the new table over the weekend.",
+   "exampleVi": "Tụi mình đã nạp hàng loạt dữ liệu ba năm lịch sử vào bảng mới trong cuối tuần.",
+   "collocations": [
+    "bulk-loaded data",
+    "be bulk-loaded overnight",
+    "bulk load"
+   ]
+  },
+  {
+   "w": "push back on",
+   "pos": "phrasal verb",
+   "ipa": "/pʊʃ bæk ɑːn/",
+   "vi": "phản đối, không đồng ý với",
+   "explain": "Lịch sự bày tỏ ý kiến trái chiều với một đề xuất.",
+   "example": "The DBA will push back on any plan to add a trigger to every table.",
+   "exampleVi": "DBA sẽ phản đối bất kỳ kế hoạch nào thêm trigger cho mọi bảng.",
+   "collocations": [
+    "push back on a proposal",
+    "I'd push back on that",
+    "push back hard"
+   ]
+  },
+  {
+   "w": "kick in",
+   "pos": "phrasal verb",
+   "ipa": "/kɪk ɪn/",
+   "vi": "bắt đầu có tác dụng",
+   "explain": "Một cơ chế tự động bắt đầu hoạt động khi điều kiện được thỏa mãn.",
+   "example": "The autoscaler should kick in when CPU stays above seventy percent.",
+   "exampleVi": "Autoscaler sẽ bắt đầu hoạt động khi CPU nằm trên bảy mươi phần trăm.",
+   "collocations": [
+    "kick in automatically",
+    "kick in sooner",
+    "before the limit kicks in"
+   ]
+  },
+  {
+   "w": "safety net",
+   "pos": "noun phrase",
+   "ipa": "/ˈseɪfti net/",
+   "vi": "lưới an toàn",
+   "explain": "Biện pháp dự phòng để đỡ lỗi khi cách chính không hoạt động.",
+   "example": "The nightly backup is our safety net if a migration goes wrong.",
+   "exampleVi": "Bản backup hằng đêm là lưới an toàn nếu migration gặp sự cố.",
+   "collocations": [
+    "act as a safety net",
+    "a safety net for",
+    "without a safety net"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "PostgreSQL Documentation: Using EXPLAIN",
+   "url": "https://www.postgresql.org/docs/current/using-explain.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  },
+  {
+   "title": "PostgreSQL Documentation: Statistics Used by the Planner",
+   "url": "https://www.postgresql.org/docs/current/planner-stats.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

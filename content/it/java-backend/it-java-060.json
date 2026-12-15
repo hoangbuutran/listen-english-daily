@@ -1,0 +1,280 @@
+{
+ "id": "it-java-060",
+ "area": "it",
+ "group": "java-backend",
+ "order": 60,
+ "level": "advanced",
+ "topic": "messaging",
+ "title": "Building Reliable Event Consumers",
+ "titleVi": "Xây dựng event consumer đáng tin cậy",
+ "scenario": "A senior developer walks a junior through review comments on an account deletion consumer: a thread pool handoff that commits offsets too early, a swallowed exception, idempotent deletes, poll size versus poll interval, and graceful shutdown.",
+ "tags": [
+  "kafka",
+  "spring-kafka",
+  "consumers",
+  "offsets",
+  "code-review"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "Senior backend developer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Junior backend developer",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Trang, I left a few comments on the account deletion consumer, but it's easier to talk them through. Got ten minutes?",
+   "vi": "Trang, anh có để vài comment trong consumer xóa tài khoản, nhưng nói trực tiếp thì dễ hơn. Em có mười phút không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. The first one surprised me, actually. You said the executor could lose messages?",
+   "vi": "Dạ được anh. Thật ra comment đầu tiên làm em bất ngờ. Anh nói executor có thể làm mất message ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Yeah. Your listener takes the record, submits it to a thread pool and returns right away. What does the container do when the listener returns?",
+   "vi": "Ừ. Listener của em nhận record, đẩy vào thread pool rồi trả về ngay. Khi listener trả về thì container làm gì?"
+  },
+  {
+   "s": "B",
+   "en": "It moves on, and commits the offset once the whole batch is done, because that's the default.",
+   "vi": "Nó đi tiếp, và commit offset khi xử lý xong cả batch, vì mặc định là vậy."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. So the offset is committed while the deletion is still running on another thread. If the pod restarts at that moment, the work is gone, and Kafka thinks it's done.",
+   "vi": "Đúng. Nên offset đã được commit trong khi việc xóa vẫn đang chạy trên thread khác. Nếu pod khởi động lại đúng lúc đó, việc đó mất luôn, mà Kafka lại nghĩ là đã xong."
+  },
+  {
+   "s": "B",
+   "en": "Hmm. I added the executor because each record calls three systems, and that can take a few seconds. I was worried about throughput.",
+   "vi": "Hmm. Em thêm executor vì mỗi record gọi ba hệ thống, có thể mất vài giây. Em lo về throughput."
+  },
+  {
+   "s": "A",
+   "en": "Understandable. But the topic has six partitions, so plain listener concurrency gives you six consumers in parallel, and each one still commits after processing.",
+   "vi": "Cũng dễ hiểu. Nhưng topic có sáu partition, nên chỉ cần set concurrency cho listener là có sáu consumer chạy song song, mà consumer nào cũng vẫn commit sau khi xử lý xong."
+  },
+  {
+   "s": "B",
+   "en": "Okay, I'll drop the executor and set concurrency to six. What about the catch block? I log the error so one bad record doesn't stop everything.",
+   "vi": "Dạ, em bỏ executor và set concurrency là sáu. Còn khối catch thì sao anh? Em log lỗi để một record hỏng không làm dừng mọi thứ."
+  },
+  {
+   "s": "A",
+   "en": "That's my second comment. If you swallow the exception, the container thinks it succeeded. A timeout from the identity service would just disappear into the logs.",
+   "vi": "Đó là comment thứ hai của anh. Nếu em nuốt exception, container sẽ tưởng là đã thành công. Một lần timeout từ identity service sẽ biến mất trong đống log."
+  },
+  {
+   "s": "B",
+   "en": "So I should rethrow it, and let the error handler retry and then send it to the dead letter topic?",
+   "vi": "Vậy em nên ném lại exception, để error handler retry rồi gửi sang dead letter topic ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Right. Which brings up the third thing: retries mean the same record can be processed twice. Is every step safe to repeat?",
+   "vi": "Đúng. Điều đó dẫn tới ý thứ ba: retry nghĩa là cùng một record có thể bị xử lý hai lần. Mọi bước có an toàn khi chạy lại không?"
+  },
+  {
+   "s": "B",
+   "en": "Deleting a user that's already gone returns not found in two of the systems. The mailing service returns an error, though.",
+   "vi": "Xóa một user đã bị xóa thì hai hệ thống trả về not found. Nhưng mailing service lại trả lỗi."
+  },
+  {
+   "s": "A",
+   "en": "Then treat not found as success everywhere, including there. A deletion is naturally idempotent if you let it be.",
+   "vi": "Vậy coi not found là thành công ở mọi nơi, kể cả chỗ đó. Việc xóa vốn dĩ đã idempotent nếu em để nó như vậy."
+  },
+  {
+   "s": "B",
+   "en": "Got it. Anything about timing I should know? Some of these calls have a ten-second timeout.",
+   "vi": "Em hiểu rồi. Về thời gian thì có gì em cần biết không anh? Vài lời gọi có timeout mười giây."
+  },
+  {
+   "s": "A",
+   "en": "Yes. Max poll records defaults to five hundred. If a poll returns that many and some hit the timeout, you blow past the five-minute poll interval and drop out of the group.",
+   "vi": "Có. Max poll records mặc định là năm trăm. Nếu một lần poll trả về chừng đó mà vài cái dính timeout, em sẽ vượt quá poll interval năm phút và bị rớt khỏi group."
+  },
+  {
+   "s": "B",
+   "en": "And then there's a rebalance, and somebody processes the batch again. So I lower max poll records?",
+   "vi": "Rồi sẽ có rebalance, và ai đó lại xử lý lại batch đó. Vậy em giảm max poll records xuống ạ?"
+  },
+  {
+   "s": "A",
+   "en": "To something like twenty. And think about shutdown: by default, the container finishes every record from the last poll before it stops, so the pod needs enough grace period.",
+   "vi": "Xuống khoảng hai mươi. Và nghĩ tới lúc tắt nữa: mặc định container sẽ xử lý hết mọi record của lần poll cuối rồi mới dừng, nên pod cần đủ thời gian grace period."
+  },
+  {
+   "s": "B",
+   "en": "Then the default thirty seconds is too tight. I'll raise the grace period and keep the batch small, so a shutdown never cuts a deletion in half.",
+   "vi": "Vậy ba mươi giây mặc định là quá sát. Em sẽ tăng grace period và giữ batch nhỏ, để lúc tắt không bao giờ cắt ngang một lần xóa."
+  },
+  {
+   "s": "A",
+   "en": "Sounds right. Last one: add a Testcontainers test that kills the consumer mid-batch and checks every account still gets deleted.",
+   "vi": "Nghe hợp lý. Ý cuối: thêm một test dùng Testcontainers kill consumer giữa batch và kiểm tra mọi tài khoản vẫn được xóa."
+  },
+  {
+   "s": "B",
+   "en": "Okay. I'll push the changes tomorrow and re-request your review.",
+   "vi": "Dạ. Mai em push thay đổi rồi nhờ anh review lại."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "talk them through",
+   "pos": "phrasal verb",
+   "ipa": "/tɔːk ðem θruː/",
+   "vi": "trao đổi từng điểm một",
+   "explain": "Giải thích và bàn bạc lần lượt từng vấn đề bằng lời thay vì chỉ viết comment.",
+   "example": "The review had twenty comments, so we met to talk them through.",
+   "exampleVi": "Bài review có hai mươi comment, nên tụi mình gặp nhau để trao đổi từng cái.",
+   "collocations": [
+    "talk it through",
+    "talk someone through"
+   ]
+  },
+  {
+   "w": "right away",
+   "pos": "adverb",
+   "ipa": "/raɪt əˈweɪ/",
+   "vi": "ngay lập tức",
+   "explain": "Xảy ra ngay, không có độ trễ.",
+   "example": "The endpoint returns right away and finishes the work in the background.",
+   "exampleVi": "Endpoint trả về ngay lập tức và hoàn tất công việc ở chạy nền.",
+   "collocations": [
+    "reply right away",
+    "fail right away"
+   ]
+  },
+  {
+   "w": "throughput",
+   "pos": "noun",
+   "ipa": "/ˈθruːpʊt/",
+   "vi": "thông lượng",
+   "explain": "Lượng công việc hệ thống xử lý được trong một đơn vị thời gian.",
+   "example": "Batching the inserts doubled our throughput without new hardware.",
+   "exampleVi": "Gom insert thành batch đã tăng gấp đôi thông lượng mà không cần thêm phần cứng.",
+   "collocations": [
+    "increase throughput",
+    "high throughput",
+    "throughput per partition"
+   ]
+  },
+  {
+   "w": "swallow the exception",
+   "pos": "verb phrase",
+   "ipa": "/ˈswɑːloʊ ðiː ɪkˈsepʃən/",
+   "vi": "nuốt exception, bắt lỗi mà không xử lý",
+   "explain": "Bắt exception rồi bỏ qua, khiến lỗi không được báo lên và không được xử lý lại.",
+   "example": "Never swallow the exception in a scheduled job; nobody will know it failed.",
+   "exampleVi": "Đừng bao giờ nuốt exception trong scheduled job, không ai biết là nó đã lỗi.",
+   "collocations": [
+    "swallow an exception",
+    "silently swallow errors"
+   ]
+  },
+  {
+   "w": "rethrow",
+   "pos": "verb",
+   "ipa": "/ˌriːˈθroʊ/",
+   "vi": "ném lại exception",
+   "explain": "Bắt exception để ghi log hoặc bổ sung thông tin rồi ném tiếp ra ngoài.",
+   "example": "Log the order ID, then rethrow so the caller can decide what to do.",
+   "exampleVi": "Ghi log order ID rồi ném lại để phía gọi tự quyết định làm gì.",
+   "collocations": [
+    "rethrow the exception",
+    "catch and rethrow"
+   ]
+  },
+  {
+   "w": "safe to repeat",
+   "pos": "adjective phrase",
+   "ipa": "/seɪf tuː rɪˈpiːt/",
+   "vi": "an toàn khi chạy lại",
+   "explain": "Chạy lại nhiều lần vẫn cho cùng một kết quả, không gây hậu quả thêm.",
+   "example": "Make the migration safe to repeat in case it fails halfway.",
+   "exampleVi": "Làm cho migration an toàn khi chạy lại phòng khi nó lỗi giữa chừng.",
+   "collocations": [
+    "safe to retry",
+    "safe to run twice"
+   ]
+  },
+  {
+   "w": "blow past",
+   "pos": "phrasal verb",
+   "ipa": "/bloʊ pæst/",
+   "vi": "vượt quá (giới hạn) rất nhanh",
+   "explain": "Vượt qua một ngưỡng hoặc giới hạn, thường là ngoài dự tính.",
+   "example": "One slow query can blow past the request timeout and fail the whole page.",
+   "exampleVi": "Một query chậm có thể vượt quá timeout và làm hỏng cả trang.",
+   "collocations": [
+    "blow past the limit",
+    "blow past a deadline"
+   ]
+  },
+  {
+   "w": "grace period",
+   "pos": "noun phrase",
+   "ipa": "/ɡreɪs ˈpɪriəd/",
+   "vi": "thời gian ân hạn trước khi bị dừng hẳn",
+   "explain": "Khoảng thời gian cho ứng dụng hoàn tất việc đang làm trước khi bị tắt cưỡng bức.",
+   "example": "Kubernetes sends a signal first and kills the container after the grace period.",
+   "exampleVi": "Kubernetes gửi tín hiệu trước và kill container sau khi hết grace period.",
+   "collocations": [
+    "termination grace period",
+    "extend the grace period"
+   ]
+  },
+  {
+   "w": "too tight",
+   "pos": "adjective phrase",
+   "ipa": "/tuː taɪt/",
+   "vi": "quá sát, quá ít",
+   "explain": "Một giới hạn thời gian hoặc tài nguyên không đủ dư.",
+   "example": "A one-second timeout is too tight for a call that crosses regions.",
+   "exampleVi": "Timeout một giây là quá sát cho một lời gọi giữa hai region.",
+   "collocations": [
+    "a tight deadline",
+    "too tight a limit"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring for Apache Kafka Reference: Message Listener Containers",
+   "url": "https://docs.spring.io/spring-kafka/reference/kafka/receiving-messages/message-listener-container.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring for Apache Kafka Reference: Listener Container Properties",
+   "url": "https://docs.spring.io/spring-kafka/reference/kafka/container-props.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Apache Kafka 4.2 Documentation: Consumer Configs",
+   "url": "https://kafka.apache.org/42/configuration/consumer-configs/",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

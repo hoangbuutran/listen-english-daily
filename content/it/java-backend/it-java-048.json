@@ -1,0 +1,261 @@
+{
+ "id": "it-java-048",
+ "area": "it",
+ "group": "java-backend",
+ "order": 48,
+ "level": "upper-intermediate",
+ "topic": "microservices",
+ "title": "Handling Duplicate Messages",
+ "titleVi": "Xử lý message bị trùng",
+ "scenario": "Customers get double loyalty points after slow batches push a Kafka consumer past its poll interval during a deploy; an SRE and a developer trace the rebalance and agree on a processed-events table in the same transaction plus smaller batches.",
+ "tags": [
+  "kafka",
+  "duplicates",
+  "idempotent-consumer",
+  "rebalance",
+  "incident"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Laura",
+   "gender": "female",
+   "role": "SRE, on-call",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Khoa, support has forty tickets this morning. Customers got double loyalty points for orders placed between ten and ten thirty last night.",
+   "vi": "Khoa, sáng nay support nhận bốn mươi ticket. Khách được cộng điểm loyalty gấp đôi cho các đơn đặt từ mười giờ tới mười giờ rưỡi tối qua."
+  },
+  {
+   "s": "B",
+   "en": "That's exactly when we deployed the points consumer. According to the logs, about eleven hundred order events were processed twice.",
+   "vi": "Đúng lúc tụi mình deploy consumer cộng điểm. Theo log thì khoảng một nghìn một trăm event đơn hàng bị xử lý hai lần."
+  },
+  {
+   "s": "A",
+   "en": "A rolling deploy shouldn't replay that many events, though. What triggered it?",
+   "vi": "Nhưng một lần rolling deploy đâu đến mức replay nhiều event như vậy. Cái gì gây ra?"
+  },
+  {
+   "s": "B",
+   "en": "Two things together. Each pod pulls up to five hundred records per poll, and with the partner API being slow, one batch took over five minutes.",
+   "vi": "Hai chuyện cộng lại. Mỗi pod kéo tối đa năm trăm record mỗi lần poll, mà partner API lại đang chậm, nên một batch mất hơn năm phút."
+  },
+  {
+   "s": "A",
+   "en": "Which is longer than the max poll interval, so that consumer was treated as stuck and removed from the group.",
+   "vi": "Tức là lâu hơn max poll interval, nên consumer đó bị coi là treo và bị loại khỏi group."
+  },
+  {
+   "s": "B",
+   "en": "Right. That triggered a rebalance before its offsets were committed, so another pod picked up the same batch from the last committed offset.",
+   "vi": "Đúng. Việc đó kích hoạt rebalance trước khi offset kịp commit, nên một pod khác nhận lại đúng batch đó từ offset đã commit gần nhất."
+  },
+  {
+   "s": "A",
+   "en": "And the deploy piled more rebalances on top. Okay, so the duplicates are expected behavior, not a Kafka bug.",
+   "vi": "Rồi đợt deploy còn chồng thêm mấy lần rebalance nữa. Okay, vậy chuyện trùng lặp là hành vi bình thường, không phải bug của Kafka."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. With at-least-once delivery, duplicates will happen sooner or later. Our consumer just assumed every message was new.",
+   "vi": "Chính xác. Với at-least-once delivery thì sớm muộn gì cũng có trùng. Consumer của mình lại mặc định message nào cũng là mới."
+  },
+  {
+   "s": "A",
+   "en": "Can't we switch on exactly-once in the config and be done with it?",
+   "vi": "Mình không bật exactly-once trong config cho xong chuyện được à?"
+  },
+  {
+   "s": "B",
+   "en": "Unfortunately not. That only covers reads and writes inside Kafka. Our side effect is a row in Postgres, and Kafka can't roll that back.",
+   "vi": "Tiếc là không. Cái đó chỉ áp dụng cho việc đọc ghi bên trong Kafka. Tác động của mình là một dòng trong Postgres, mà Kafka đâu rollback được cái đó."
+  },
+  {
+   "s": "A",
+   "en": "Fair. Then the fix lives on our side. What's your idea? A Redis set of processed IDs?",
+   "vi": "Hợp lý. Vậy phải sửa ở phía mình. Ý tưởng của bạn là gì? Một set trong Redis lưu các ID đã xử lý?"
+  },
+  {
+   "s": "B",
+   "en": "I considered that, but Redis and Postgres would be two separate writes. If we crash in between, we either lose points or credit them twice.",
+   "vi": "Mình có tính rồi, nhưng Redis và Postgres là hai lần ghi tách biệt. Crash ở giữa là hoặc mất điểm, hoặc cộng hai lần."
+  },
+  {
+   "s": "A",
+   "en": "So it has to live in the same database.",
+   "vi": "Vậy là nó phải nằm chung database."
+  },
+  {
+   "s": "B",
+   "en": "Yes. A processed-events table with a unique key on consumer name and event ID, inserted in the same transaction as the points.",
+   "vi": "Đúng. Một bảng processed events với unique key trên tên consumer và event ID, được insert trong cùng transaction với phần cộng điểm."
+  },
+  {
+   "s": "A",
+   "en": "And if the insert hits the unique constraint, it's a duplicate, so you roll back, skip it and commit the offset.",
+   "vi": "Và nếu lệnh insert vướng unique constraint thì đó là bản trùng, bạn rollback, bỏ qua nó rồi commit offset."
+  },
+  {
+   "s": "B",
+   "en": "Right. I'll also lower max poll records to fifty, so a batch never gets near the five-minute limit, even when the partner is slow.",
+   "vi": "Đúng vậy. Mình cũng sẽ giảm max poll records xuống năm mươi, để một batch không bao giờ chạm mốc năm phút, kể cả khi partner chậm."
+  },
+  {
+   "s": "A",
+   "en": "Good. What about the eleven hundred double credits that are already out there?",
+   "vi": "Tốt. Còn một nghìn một trăm lần cộng điểm đôi đã lỡ xảy ra thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "I'll write a one-off script to find them by order ID and reverse the extra points. Product wants to send those customers an apology email too.",
+   "vi": "Mình sẽ viết một script chạy một lần để tìm chúng theo order ID và trừ lại phần điểm thừa. Team product cũng muốn gửi email xin lỗi những khách đó."
+  },
+  {
+   "s": "A",
+   "en": "Alright. Let's add an alert on the rebalance rate and get the fix reviewed before tonight's deploy.",
+   "vi": "Được rồi. Mình thêm cảnh báo cho tần suất rebalance và review bản sửa trước đợt deploy tối nay nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "rolling deploy",
+   "pos": "noun phrase",
+   "ipa": "/ˈroʊlɪŋ dɪˈplɔɪ/",
+   "vi": "rolling deploy, deploy cuốn chiếu",
+   "explain": "Thay dần từng instance sang phiên bản mới thay vì dừng tất cả cùng lúc.",
+   "example": "During a rolling deploy, old and new pods serve traffic side by side for a few minutes.",
+   "exampleVi": "Trong lúc rolling deploy, pod cũ và pod mới cùng phục vụ traffic vài phút.",
+   "collocations": [
+    "do a rolling deploy",
+    "rolling deploy strategy",
+    "during a rolling deploy"
+   ]
+  },
+  {
+   "w": "rebalance",
+   "pos": "noun",
+   "ipa": "/ˌriːˈbæləns/",
+   "vi": "rebalance (chia lại partition trong consumer group)",
+   "explain": "Khi consumer vào hoặc rời group, Kafka chia lại các partition cho các consumer còn lại.",
+   "example": "Every rebalance pauses consumption for a few seconds on the affected partitions.",
+   "exampleVi": "Mỗi lần rebalance làm việc consume trên các partition liên quan dừng lại vài giây.",
+   "collocations": [
+    "trigger a rebalance",
+    "frequent rebalances",
+    "rebalance storm"
+   ]
+  },
+  {
+   "w": "at-least-once delivery",
+   "pos": "noun phrase",
+   "ipa": "/ət ˌliːst ˈwʌns dɪˈlɪvəri/",
+   "vi": "giao ít nhất một lần",
+   "explain": "Cam kết message không bị mất, nhưng có thể được giao nhiều hơn một lần.",
+   "example": "Our queue offers at-least-once delivery, so every handler must tolerate repeats.",
+   "exampleVi": "Hàng đợi của tụi mình đảm bảo giao ít nhất một lần, nên mọi handler phải chịu được việc lặp lại.",
+   "collocations": [
+    "guarantee at-least-once delivery",
+    "at-least-once delivery semantics"
+   ]
+  },
+  {
+   "w": "be done with it",
+   "pos": "expression",
+   "ipa": "/bi ˈdʌn wɪð ɪt/",
+   "vi": "cho xong chuyện",
+   "explain": "Làm một việc đơn giản để giải quyết dứt điểm, thường là quá đơn giản hóa.",
+   "example": "Why don't we just restart the cluster and be done with it?",
+   "exampleVi": "Sao mình không khởi động lại cluster cho xong chuyện?",
+   "collocations": [
+    "just be done with it",
+    "and be done with it"
+   ]
+  },
+  {
+   "w": "side effect",
+   "pos": "noun",
+   "ipa": "/ˈsaɪd ɪˌfekt/",
+   "vi": "tác động bên ngoài, hiệu ứng phụ",
+   "explain": "Việc một thao tác làm thay đổi thứ gì đó bên ngoài nó, như ghi database hay gửi email.",
+   "example": "Sending an SMS is a side effect that no retry can undo.",
+   "exampleVi": "Gửi SMS là một tác động bên ngoài mà không lần retry nào hoàn tác được.",
+   "collocations": [
+    "external side effect",
+    "have a side effect",
+    "side-effect free"
+   ]
+  },
+  {
+   "w": "in between",
+   "pos": "adverb",
+   "ipa": "/ˌɪn bɪˈtwiːn/",
+   "vi": "ở giữa (hai bước)",
+   "explain": "Khoảng thời gian giữa hai việc, nơi có thể xảy ra lỗi.",
+   "example": "The service saved the file and updated the index, but crashed in between.",
+   "exampleVi": "Service đã lưu file và cập nhật index, nhưng bị crash ở giữa hai bước đó.",
+   "collocations": [
+    "crash in between",
+    "fail in between",
+    "right in between"
+   ]
+  },
+  {
+   "w": "unique constraint",
+   "pos": "noun phrase",
+   "ipa": "/juːˈniːk kənˈstreɪnt/",
+   "vi": "ràng buộc unique",
+   "explain": "Quy tắc trong database không cho phép hai dòng có cùng giá trị ở một hoặc nhiều cột.",
+   "example": "A unique constraint on the email column stops duplicate sign-ups.",
+   "exampleVi": "Ràng buộc unique trên cột email ngăn việc đăng ký trùng.",
+   "collocations": [
+    "add a unique constraint",
+    "violate a unique constraint",
+    "hit the unique constraint"
+   ]
+  },
+  {
+   "w": "one-off script",
+   "pos": "noun phrase",
+   "ipa": "/ˌwʌnˈɑːf skrɪpt/",
+   "vi": "script chạy một lần",
+   "explain": "Script viết để xử lý một tình huống cụ thể rồi không dùng lại nữa.",
+   "example": "We ran a one-off script to backfill the missing country codes.",
+   "exampleVi": "Tụi mình chạy một script một lần để điền bù các mã quốc gia bị thiếu.",
+   "collocations": [
+    "write a one-off script",
+    "run a one-off script",
+    "a one-off fix"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Microservices.io: Pattern: Idempotent Consumer",
+   "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Microservices.io: Pattern: Transactional outbox",
+   "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

@@ -1,0 +1,297 @@
+{
+ "id": "it-interview-0002",
+ "area": "it",
+ "group": "job-interview",
+ "order": 2,
+ "level": "advanced",
+ "topic": "job-interview",
+ "title": "Designing a URL shortener in an interview",
+ "titleVi": "Thiết kế dịch vụ rút gọn link trong buổi phỏng vấn",
+ "scenario": "In a system design interview, a candidate designs a link shortener: she clarifies requirements, compares hashing with base sixty-two IDs, chooses storage and caching, and explains 301 versus 302 redirects, click analytics and abuse.",
+ "tags": [
+  "job interview",
+  "system design",
+  "url shortener",
+  "caching",
+  "http redirects"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Chris",
+   "gender": "male",
+   "role": "Interviewer, senior engineer",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Candidate, backend engineer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Okay, Trang, for the design part, let's build a URL shortener. You paste in a long link and get a short one back. Where would you like to start?",
+   "vi": "Được rồi Trang, phần thiết kế mình sẽ làm một dịch vụ rút gọn URL. Dán một link dài vào và nhận lại link ngắn. Chị muốn bắt đầu từ đâu?"
+  },
+  {
+   "s": "B",
+   "en": "With requirements. Are we only shortening and redirecting, or do users also need custom aliases, expiry dates and click statistics?",
+   "vi": "Từ yêu cầu. Mình chỉ rút gọn và chuyển hướng thôi, hay người dùng còn cần alias tự đặt, ngày hết hạn và thống kê lượt click?"
+  },
+  {
+   "s": "A",
+   "en": "Custom aliases and click counts, yes. Expiry is nice to have. Assume about a hundred million new links a month.",
+   "vi": "Có alias tự đặt và đếm lượt click. Hết hạn thì có cũng được. Giả sử khoảng một trăm triệu link mới mỗi tháng."
+  },
+  {
+   "s": "B",
+   "en": "Okay. I'd also assume reads hugely outnumber writes, maybe a hundred redirects for every new link. So the redirect path is what really has to be fast.",
+   "vi": "Ok. Tôi cũng giả định lượt đọc nhiều hơn hẳn lượt ghi, có thể một trăm lần chuyển hướng cho mỗi link mới. Vậy luồng chuyển hướng mới là chỗ thật sự phải nhanh."
+  },
+  {
+   "s": "A",
+   "en": "Good assumption. How would you generate the short codes?",
+   "vi": "Giả định tốt. Chị sẽ tạo mã ngắn như thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "One option is hashing the long URL and taking the first seven characters. But then I'd have to detect collisions and retry, which gets messy at scale.",
+   "vi": "Một cách là hash URL dài rồi lấy bảy ký tự đầu. Nhưng như vậy tôi phải phát hiện trùng lặp và thử lại, mà ở quy mô lớn thì khá rối."
+  },
+  {
+   "s": "A",
+   "en": "And the other option?",
+   "vi": "Còn cách kia?"
+  },
+  {
+   "s": "B",
+   "en": "Give each link a unique numeric ID and encode it in base sixty-two: lowercase, uppercase and digits. Seven characters give us over three trillion combinations.",
+   "vi": "Gán cho mỗi link một ID số duy nhất rồi mã hóa sang base sixty-two: chữ thường, chữ hoa và chữ số. Bảy ký tự cho mình hơn ba nghìn tỷ tổ hợp."
+  },
+  {
+   "s": "A",
+   "en": "That's plenty. But if the IDs are sequential, can't people just walk through everyone's links?",
+   "vi": "Vậy là quá đủ. Nhưng nếu ID tăng dần thì người ta chẳng phải cứ thế dò qua link của mọi người sao?"
+  },
+  {
+   "s": "B",
+   "en": "True, and some links point to private documents. So I'd give each server its own ID range and scramble the number before encoding, so neighbouring codes look unrelated.",
+   "vi": "Đúng, mà có những link trỏ tới tài liệu riêng tư. Nên tôi sẽ chia cho mỗi server một dải ID riêng và xáo trộn con số trước khi mã hóa, để các mã kế nhau trông không liên quan."
+  },
+  {
+   "s": "A",
+   "en": "Okay. What does the storage look like?",
+   "vi": "Được. Phần lưu trữ trông thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "The core is a simple mapping from code to long URL, so a key-value store fits well. It scales horizontally, and we never need joins on the hot path.",
+   "vi": "Cốt lõi chỉ là ánh xạ từ mã sang URL dài, nên kho key-value rất hợp. Nó scale theo chiều ngang, và trên luồng chính mình không bao giờ cần join."
+  },
+  {
+   "s": "A",
+   "en": "And the read path?",
+   "vi": "Còn luồng đọc?"
+  },
+  {
+   "s": "B",
+   "en": "I'd put a cache like Redis in front. A small share of links gets most of the traffic, so the hit rate should be very high.",
+   "vi": "Tôi sẽ đặt một lớp cache như Redis ở phía trước. Một phần nhỏ link chiếm phần lớn traffic, nên tỷ lệ hit sẽ rất cao."
+  },
+  {
+   "s": "A",
+   "en": "Now, the redirect itself. Which status code would you return?",
+   "vi": "Giờ đến bản thân việc chuyển hướng. Chị sẽ trả về status code nào?"
+  },
+  {
+   "s": "B",
+   "en": "That depends on the click statistics. A 301 is permanent, so browsers can cache it and later clicks may never reach us. A 302 keeps every click visible.",
+   "vi": "Cái đó tùy vào thống kê click. 301 là chuyển hướng vĩnh viễn, nên trình duyệt có thể cache lại và các lần click sau có khi không tới server mình. 302 thì giữ được mọi lượt click.",
+   "say": "That depends on the click statistics. A three oh one is permanent, so browsers can cache it and later clicks may never reach us. A three oh two keeps every click visible."
+  },
+  {
+   "s": "A",
+   "en": "Interesting trade-off. And how would you record clicks without slowing down the redirect?",
+   "vi": "Đánh đổi thú vị đấy. Vậy chị ghi nhận lượt click thế nào mà không làm chậm việc chuyển hướng?"
+  },
+  {
+   "s": "B",
+   "en": "I'd publish a click event to a queue and return the redirect immediately. A separate consumer aggregates the counts, so the statistics might lag a few seconds.",
+   "vi": "Tôi sẽ đẩy một sự kiện click vào hàng đợi và trả về chuyển hướng ngay. Một consumer riêng sẽ cộng dồn số liệu, nên thống kê có thể trễ vài giây."
+  },
+  {
+   "s": "A",
+   "en": "Last question. What worries you about abuse?",
+   "vi": "Câu cuối. Chị lo ngại gì về việc bị lạm dụng?"
+  },
+  {
+   "s": "B",
+   "en": "Spammers using us to hide phishing links. I'd limit how many links each account can create, and check new URLs against a malware blocklist before activating them.",
+   "vi": "Kẻ gửi spam dùng dịch vụ để giấu link lừa đảo. Tôi sẽ giới hạn số link mỗi tài khoản được tạo, và đối chiếu URL mới với danh sách chặn mã độc trước khi kích hoạt."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "outnumber",
+   "pos": "verb",
+   "ipa": "/ˌaʊtˈnʌmbər/",
+   "vi": "nhiều hơn về số lượng",
+   "explain": "Có số lượng lớn hơn một nhóm khác.",
+   "example": "On our news site, readers outnumber writers by a thousand to one.",
+   "exampleVi": "Trên trang tin của chúng tôi, người đọc nhiều gấp nghìn lần người viết.",
+   "collocations": [
+    "reads outnumber writes",
+    "hugely outnumber",
+    "be outnumbered by"
+   ]
+  },
+  {
+   "w": "collision",
+   "pos": "noun",
+   "ipa": "/kəˈlɪʒən/",
+   "vi": "va chạm, trùng (giá trị băm)",
+   "explain": "Khi hai dữ liệu khác nhau cho ra cùng một giá trị hash hoặc cùng một mã.",
+   "example": "With only four characters, a collision becomes very likely.",
+   "exampleVi": "Chỉ với bốn ký tự thì khả năng trùng mã là rất cao.",
+   "collocations": [
+    "hash collision",
+    "detect a collision",
+    "avoid collisions"
+   ]
+  },
+  {
+   "w": "at scale",
+   "pos": "phrase",
+   "ipa": "/æt skeɪl/",
+   "vi": "ở quy mô lớn",
+   "explain": "Khi hệ thống phải xử lý lượng dữ liệu hoặc người dùng rất lớn.",
+   "example": "Simple solutions often break down at scale.",
+   "exampleVi": "Các giải pháp đơn giản thường đổ vỡ khi ở quy mô lớn.",
+   "collocations": [
+    "work at scale",
+    "operate at scale",
+    "problems at scale"
+   ]
+  },
+  {
+   "w": "walk through",
+   "pos": "phrasal verb",
+   "ipa": "/wɑːk ˈθruː/",
+   "vi": "duyệt lần lượt qua",
+   "explain": "Ở đây: đi lần lượt qua từng giá trị, ví dụ thử từng ID một.",
+   "example": "The script will walk through every folder and delete old logs.",
+   "exampleVi": "Script sẽ đi lần lượt qua từng thư mục và xóa log cũ.",
+   "collocations": [
+    "walk through the list",
+    "walk through all the IDs",
+    "walk someone through something"
+   ]
+  },
+  {
+   "w": "key-value store",
+   "pos": "noun phrase",
+   "ipa": "/ˌkiː ˈvæljuː stɔːr/",
+   "vi": "kho lưu trữ dạng key-value",
+   "explain": "Loại cơ sở dữ liệu lưu mỗi giá trị theo một khóa, đọc ghi rất nhanh.",
+   "example": "We keep user sessions in a key-value store.",
+   "exampleVi": "Chúng tôi lưu session người dùng trong một kho key-value.",
+   "collocations": [
+    "use a key-value store",
+    "a distributed key-value store",
+    "an in-memory key-value store"
+   ]
+  },
+  {
+   "w": "horizontally",
+   "pos": "adverb",
+   "ipa": "/ˌhɔːrɪˈzɑːntəli/",
+   "vi": "theo chiều ngang",
+   "explain": "Scale theo chiều ngang nghĩa là thêm nhiều máy hơn thay vì nâng cấp một máy.",
+   "example": "Stateless web servers are easy to scale horizontally.",
+   "exampleVi": "Web server không lưu trạng thái rất dễ scale theo chiều ngang.",
+   "collocations": [
+    "scale horizontally",
+    "grow horizontally",
+    "horizontally scalable"
+   ]
+  },
+  {
+   "w": "hit rate",
+   "pos": "noun phrase",
+   "ipa": "/ˈhɪt reɪt/",
+   "vi": "tỷ lệ trúng cache",
+   "explain": "Phần trăm request được trả lời ngay từ cache mà không cần hỏi database.",
+   "example": "After we cached the product pages, the hit rate went up to ninety percent.",
+   "exampleVi": "Sau khi cache các trang sản phẩm, tỷ lệ trúng cache tăng lên chín mươi phần trăm.",
+   "collocations": [
+    "cache hit rate",
+    "a high hit rate",
+    "improve the hit rate"
+   ]
+  },
+  {
+   "w": "trade-off",
+   "pos": "noun",
+   "ipa": "/ˈtreɪd ɑːf/",
+   "vi": "sự đánh đổi",
+   "explain": "Được cái này thì phải chịu mất cái kia.",
+   "example": "Every design has a trade-off between speed and cost.",
+   "exampleVi": "Thiết kế nào cũng có sự đánh đổi giữa tốc độ và chi phí.",
+   "collocations": [
+    "a trade-off between",
+    "make a trade-off",
+    "an interesting trade-off"
+   ]
+  },
+  {
+   "w": "lag",
+   "pos": "verb",
+   "ipa": "/læɡ/",
+   "vi": "bị trễ",
+   "explain": "Chậm hơn so với thời gian thực hoặc so với thứ khác.",
+   "example": "The replica can lag a few seconds behind the primary database.",
+   "exampleVi": "Bản sao có thể trễ vài giây so với database chính.",
+   "collocations": [
+    "lag behind",
+    "lag a few seconds",
+    "replication lag"
+   ]
+  },
+  {
+   "w": "blocklist",
+   "pos": "noun",
+   "ipa": "/ˈblɑːklɪst/",
+   "vi": "danh sách chặn",
+   "explain": "Danh sách các địa chỉ, tên miền hoặc giá trị bị cấm.",
+   "example": "Add that domain to the blocklist so nobody can link to it.",
+   "exampleVi": "Thêm tên miền đó vào danh sách chặn để không ai link tới được.",
+   "collocations": [
+    "add to the blocklist",
+    "a malware blocklist",
+    "check against a blocklist"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Redirections in HTTP — MDN Web Docs",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections",
+   "license": "CC BY-SA 2.5",
+   "usage": "reference"
+  },
+  {
+   "title": "RFC 9110: HTTP Semantics (15.4.2 301 Moved Permanently) — IETF",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+   "license": "IETF Trust Legal Provisions — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

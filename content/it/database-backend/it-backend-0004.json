@@ -1,0 +1,278 @@
+{
+ "id": "it-backend-0004",
+ "area": "it",
+ "group": "database-backend",
+ "order": 4,
+ "level": "intermediate",
+ "topic": "database-backend",
+ "title": "A report with the wrong numbers",
+ "titleVi": "Báo cáo bị sai số liệu",
+ "scenario": "A product owner tells a backend developer that the monthly customer report is missing customers and doubling some totals; she traces it to a LEFT JOIN filtered in the WHERE clause and a join that duplicates rows.",
+ "tags": [
+  "SQL",
+  "JOIN",
+  "left join",
+  "duplicate rows",
+  "subquery",
+  "reporting"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "Product owner, finance tools (British)",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Trang, the monthly customer report looks off. Finance says it lists eight hundred customers, but we have over a thousand.",
+   "vi": "Trang ơi, báo cáo khách hàng hằng tháng có vẻ sai sai. Bên tài chính nói nó chỉ có tám trăm khách, trong khi mình có hơn một nghìn."
+  },
+  {
+   "s": "B",
+   "en": "Hmm. Is it missing the customers who didn't order anything last month?",
+   "vi": "Ừm. Có phải nó thiếu những khách hàng tháng trước không đặt đơn nào không anh?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, that's exactly who's missing. But the report is supposed to show them with zero sales.",
+   "vi": "Đúng, thiếu chính những người đó. Mà báo cáo lẽ ra vẫn phải hiện họ, với doanh số bằng 0."
+  },
+  {
+   "s": "B",
+   "en": "Let me look at the query. OK, it uses a LEFT JOIN from customers to orders, which should keep every customer.",
+   "vi": "Để em xem câu query. À, nó dùng LEFT JOIN từ bảng customers sang orders, đáng lẽ phải giữ lại mọi khách hàng.",
+   "say": "Let me look at the query. OK, it uses a left join from customers to orders, which should keep every customer."
+  },
+  {
+   "s": "A",
+   "en": "So why doesn't it?",
+   "vi": "Thế sao nó lại không giữ?"
+  },
+  {
+   "s": "B",
+   "en": "Because the date filter is in the WHERE clause. Customers without orders have no date, so those rows get filtered out.",
+   "vi": "Vì điều kiện lọc theo ngày đặt hàng nằm trong mệnh đề WHERE. Khách không có đơn thì ngày là null, nên các dòng đó bị lọc mất.",
+   "say": "Because the date filter is in the where clause. Customers without orders have no date, so those rows get filtered out."
+  },
+  {
+   "s": "A",
+   "en": "So the WHERE clause basically turns it back into an inner join?",
+   "vi": "Vậy là mệnh đề WHERE về cơ bản biến nó trở lại thành inner join?",
+   "say": "So the where clause basically turns it back into an inner join?"
+  },
+  {
+   "s": "B",
+   "en": "Exactly. If I move the date condition into the ON clause, customers with no orders stay in the result.",
+   "vi": "Chính xác. Nếu em chuyển điều kiện ngày vào mệnh đề ON, khách không có đơn sẽ vẫn nằm trong kết quả.",
+   "say": "Exactly. If I move the date condition into the on clause, customers with no orders stay in the result."
+  },
+  {
+   "s": "A",
+   "en": "Great. While you're at it, there's a second problem. Some customers' totals are about twice as high as they should be.",
+   "vi": "Tốt. Nhân tiện thì còn vấn đề thứ hai. Tổng tiền của vài khách cao gần gấp đôi so với thực tế."
+  },
+  {
+   "s": "B",
+   "en": "Twice as high... Let me guess. Are those customers who paid for an order in two parts?",
+   "vi": "Gấp đôi à... Để em đoán nhé. Có phải đó là những khách trả tiền một đơn hàng làm hai lần không?"
+  },
+  {
+   "s": "A",
+   "en": "Possibly. Since last month, people can split a payment between a card and a voucher.",
+   "vi": "Có thể lắm. Từ tháng trước, khách có thể chia thanh toán ra, một phần bằng thẻ và một phần bằng voucher."
+  },
+  {
+   "s": "B",
+   "en": "That's it. The query also joins payments. An order with two payments appears twice, so its amount is counted twice.",
+   "vi": "Đúng rồi. Câu query còn join với bảng payments. Một đơn có hai lần thanh toán sẽ xuất hiện hai lần, nên số tiền bị cộng hai lần."
+  },
+  {
+   "s": "A",
+   "en": "Ah, so the join multiplies the rows. How do you fix that?",
+   "vi": "À, vậy là phép join nhân số dòng lên. Em sửa thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "I'll add up the payments for each order in a subquery first, then join that. One row per order, no duplicates.",
+   "vi": "Em sẽ cộng tổng các khoản thanh toán của từng đơn trong một subquery trước, rồi mới join. Mỗi đơn một dòng, không bị trùng.",
+   "say": "I'll add up the payments for each order in a sub-query first, then join that. One row per order, no duplicates."
+  },
+  {
+   "s": "A",
+   "en": "Makes sense. How can we be sure the numbers are right this time?",
+   "vi": "Hợp lý. Làm sao mình chắc lần này số liệu đúng?"
+  },
+  {
+   "s": "B",
+   "en": "I'll check a few customers by hand, and add a test with a split payment and a customer with no orders.",
+   "vi": "Em sẽ tự tính tay cho vài khách hàng, và thêm một test có đơn thanh toán làm hai phần và một khách không có đơn nào."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Finance needs the corrected report by Friday. Can you rerun last month's numbers as well?",
+   "vi": "Tuyệt. Bên tài chính cần báo cáo đã sửa trước thứ Sáu. Em chạy lại số liệu tháng trước luôn được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. I'll send you both versions, so they can see exactly what changed.",
+   "vi": "Dạ được. Em sẽ gửi anh cả hai bản để họ thấy rõ cái gì đã thay đổi."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "looks off",
+   "pos": "verb phrase",
+   "ipa": "/lʊks ˈɔːf/",
+   "vi": "trông sai sai, có gì đó không ổn",
+   "explain": "Cách nói thân mật khi thấy số liệu hay kết quả có vẻ không đúng.",
+   "example": "The chart looks off, because sales can't be negative.",
+   "exampleVi": "Biểu đồ trông sai sai, vì doanh số không thể âm được.",
+   "collocations": [
+    "something looks off",
+    "the numbers look off",
+    "it looks a bit off"
+   ]
+  },
+  {
+   "w": "filtered out",
+   "pos": "phrasal verb (past participle)",
+   "ipa": "/ˈfɪltərd aʊt/",
+   "vi": "bị lọc bỏ",
+   "explain": "Bị loại khỏi kết quả vì không thỏa điều kiện.",
+   "example": "Test accounts are filtered out before we calculate the totals.",
+   "exampleVi": "Các tài khoản test được lọc bỏ trước khi tụi mình tính tổng.",
+   "collocations": [
+    "get filtered out",
+    "filter out duplicates",
+    "filtered out by mistake"
+   ]
+  },
+  {
+   "w": "inner join",
+   "pos": "noun phrase",
+   "ipa": "/ˈɪnər dʒɔɪn/",
+   "vi": "inner join (chỉ lấy các dòng khớp ở cả hai bảng)",
+   "explain": "Kiểu join chỉ trả về các dòng có dữ liệu khớp ở cả hai bảng.",
+   "example": "An inner join drops every product that has never been sold.",
+   "exampleVi": "Một inner join sẽ bỏ mất mọi sản phẩm chưa từng được bán.",
+   "collocations": [
+    "use an inner join",
+    "an inner join on user ID",
+    "switch to an inner join"
+   ]
+  },
+  {
+   "w": "while you're at it",
+   "pos": "expression",
+   "ipa": "/waɪl jʊr ˈæt ɪt/",
+   "vi": "nhân tiện, tiện thể",
+   "explain": "Dùng khi nhờ ai làm thêm một việc liên quan trong lúc họ đang làm việc khác.",
+   "example": "While you're at it, could you also update the README?",
+   "exampleVi": "Nhân tiện, bạn cập nhật luôn file README được không?",
+   "collocations": [
+    "while you're at it, could you...",
+    "and while I'm at it",
+    "fix it while you're at it"
+   ]
+  },
+  {
+   "w": "multiplies",
+   "pos": "verb",
+   "ipa": "/ˈmʌltɪplaɪz/",
+   "vi": "nhân lên, làm tăng gấp nhiều lần",
+   "explain": "Làm số lượng tăng lên nhiều lần.",
+   "example": "Each extra retry multiplies the load on the payment service.",
+   "exampleVi": "Mỗi lần retry thêm lại nhân tải lên dịch vụ thanh toán.",
+   "collocations": [
+    "multiply the rows",
+    "multiply the cost",
+    "multiply by two"
+   ]
+  },
+  {
+   "w": "add up",
+   "pos": "phrasal verb",
+   "ipa": "/æd ˈʌp/",
+   "vi": "cộng lại",
+   "explain": "Cộng các con số lại với nhau để ra tổng.",
+   "example": "Can you add up the hours we spent on this bug?",
+   "exampleVi": "Bạn cộng lại số giờ tụi mình đã bỏ ra cho bug này được không?",
+   "collocations": [
+    "add up the numbers",
+    "add up the costs",
+    "it doesn't add up"
+   ]
+  },
+  {
+   "w": "subquery",
+   "pos": "noun",
+   "ipa": "/ˈsʌbkwɪri/",
+   "vi": "truy vấn con",
+   "explain": "Một câu query nằm bên trong một câu query khác.",
+   "example": "The subquery finds the latest login for each user.",
+   "exampleVi": "Subquery đó tìm lần đăng nhập gần nhất của từng người dùng.",
+   "collocations": [
+    "write a subquery",
+    "join a subquery",
+    "a correlated subquery"
+   ]
+  },
+  {
+   "w": "duplicates",
+   "pos": "noun (plural)",
+   "ipa": "/ˈduːplɪkəts/",
+   "vi": "các bản trùng lặp",
+   "explain": "Những dòng hoặc mục giống hệt nhau xuất hiện nhiều lần.",
+   "example": "The import created duplicates, so some users got two emails.",
+   "exampleVi": "Lần import đó tạo ra bản trùng, nên vài người dùng nhận hai email.",
+   "collocations": [
+    "remove duplicates",
+    "check for duplicates",
+    "no duplicates"
+   ]
+  },
+  {
+   "w": "by hand",
+   "pos": "adverb phrase",
+   "ipa": "/baɪ ˈhænd/",
+   "vi": "bằng tay, thủ công",
+   "explain": "Tự làm trực tiếp, không dùng công cụ tự động.",
+   "example": "We used to deploy by hand, but now the pipeline does it.",
+   "exampleVi": "Trước đây tụi mình deploy bằng tay, giờ thì pipeline làm việc đó.",
+   "collocations": [
+    "check by hand",
+    "do it by hand",
+    "calculated by hand"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "PostgreSQL documentation — 2.6 Joins Between Tables",
+   "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  },
+  {
+   "title": "PostgreSQL documentation — 7.2 Table Expressions (joined tables)",
+   "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

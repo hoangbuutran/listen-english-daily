@@ -1,0 +1,288 @@
+{
+ "id": "it-java-095",
+ "area": "it",
+ "group": "java-backend",
+ "order": 95,
+ "level": "upper-intermediate",
+ "topic": "system-design",
+ "title": "Designing a URL Shortener for SMS Campaigns",
+ "titleVi": "Thiết kế dịch vụ rút gọn link cho chiến dịch SMS",
+ "scenario": "A tech lead reviews a developer's design for an in-house link shortener that creates twenty million personal links per SMS campaign: block-allocated sequence IDs, mixed codes, monthly partitions for expiry, and cache warming to survive replica lag.",
+ "tags": [
+  "system-design",
+  "url-shortener",
+  "postgresql",
+  "sequences",
+  "partitioning",
+  "caching"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Chris",
+   "gender": "male",
+   "role": "Tech lead",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Trang, I read your draft for the link shortener. Before the details, remind me why the campaign team can't just use a public shortening service.",
+   "vi": "Trang, anh đọc bản nháp thiết kế dịch vụ rút gọn link của em rồi. Trước khi vào chi tiết, nhắc lại giúp anh vì sao team campaign không dùng luôn một dịch vụ rút gọn link công khai."
+  },
+  {
+   "s": "B",
+   "en": "Two reasons. Legal wants our own domain in every SMS, and each recipient gets a personal link, so we know exactly who clicked.",
+   "vi": "Có hai lý do anh ạ. Bên pháp chế muốn mọi tin SMS đều dùng domain của mình, và mỗi người nhận có một link riêng, để mình biết chính xác ai đã bấm."
+  },
+  {
+   "s": "A",
+   "en": "A personal link per recipient? How many are we talking about?",
+   "vi": "Mỗi người nhận một link riêng à? Vậy là bao nhiêu link?"
+  },
+  {
+   "s": "B",
+   "en": "The biggest campaign goes to about twenty million phone numbers. All the links are created in one batch, about an hour before sending.",
+   "vi": "Chiến dịch lớn nhất gửi tới khoảng hai mươi triệu số điện thoại. Toàn bộ link được tạo trong một batch, khoảng một tiếng trước khi gửi."
+  },
+  {
+   "s": "A",
+   "en": "So unlike most shorteners, this one is write-heavy, in bursts. Twenty million inserts in under an hour.",
+   "vi": "Vậy khác với đa số dịch vụ rút gọn link, cái này ghi rất nhiều, theo từng đợt dồn dập. Hai mươi triệu lệnh insert trong chưa tới một tiếng."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. That's why I don't want to hash the long URL. Every recipient's URL is unique anyway, so hashing just adds work.",
+   "vi": "Đúng vậy. Vì thế em không muốn hash URL dài. Đằng nào URL của mỗi người nhận cũng khác nhau, nên hash chỉ thêm việc."
+  },
+  {
+   "s": "A",
+   "en": "So what generates the codes?",
+   "vi": "Vậy cái gì sinh ra mã?"
+  },
+  {
+   "s": "B",
+   "en": "A Postgres sequence that steps by a thousand. Each instance grabs a block and hands them out from memory, so the database sees one call per thousand links.",
+   "vi": "Một sequence trong Postgres tăng mỗi lần một nghìn. Mỗi instance của app lấy một khối số rồi cấp phát dần từ bộ nhớ, nên database chỉ nhận một lần gọi cho mỗi nghìn link."
+  },
+  {
+   "s": "A",
+   "en": "And if an instance crashes halfway through a block?",
+   "vi": "Thế nếu một instance bị crash khi đang dùng dở một khối thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "We lose a few hundred numbers. Gaps don't matter here; the only rule is that every code is unique.",
+   "vi": "Thì mình mất vài trăm số thôi. Ở đây có lỗ hổng trong dãy số cũng không sao; quy tắc duy nhất là mọi mã phải là duy nhất."
+  },
+  {
+   "s": "A",
+   "en": "Fine. But sequential codes are easy to guess. Someone could change one character and land on another customer's offer.",
+   "vi": "Được. Nhưng mã tăng dần thì rất dễ đoán. Ai đó có thể đổi một ký tự rồi mở được ưu đãi của khách hàng khác."
+  },
+  {
+   "s": "B",
+   "en": "I've covered that. Each ID goes through a keyed, reversible mixing function before encoding, so neighboring codes look random, and they're long enough that guesses almost never hit.",
+   "vi": "Em đã tính tới rồi. Mỗi ID đi qua một hàm xáo trộn có khóa bí mật và đảo ngược được trước khi mã hóa, nên các mã gần nhau trông ngẫu nhiên, và mã đủ dài để đoán bừa gần như không bao giờ trúng."
+  },
+  {
+   "s": "A",
+   "en": "Okay. What about storage growth? Twenty million rows per campaign, several campaigns a month.",
+   "vi": "Được. Còn chuyện dung lượng tăng thì sao? Mỗi chiến dịch hai mươi triệu dòng, mỗi tháng mấy chiến dịch."
+  },
+  {
+   "s": "B",
+   "en": "Links expire after ninety days. I'd partition the table by month, then drop whole partitions instead of running huge deletes.",
+   "vi": "Link hết hạn sau chín mươi ngày. Em sẽ partition bảng theo tháng, rồi drop nguyên partition thay vì chạy những lệnh delete khổng lồ."
+  },
+  {
+   "s": "A",
+   "en": "Nice, that saves a lot of vacuum work, though the primary key will need the month in it. And the redirect side? Clicks spike right after sending.",
+   "vi": "Hay đấy, đỡ được rất nhiều việc vacuum, có điều primary key sẽ phải chứa cả cột tháng. Còn phía redirect thì sao? Lượt click sẽ tăng vọt ngay sau khi gửi tin."
+  },
+  {
+   "s": "B",
+   "en": "The redirect service checks Redis first, then a read replica. A cache miss costs a few milliseconds, which is fine for someone tapping a link on a phone.",
+   "vi": "Service redirect sẽ kiểm tra Redis trước, rồi tới read replica. Cache miss tốn thêm vài mili giây, với người bấm link trên điện thoại thì vậy là ổn."
+  },
+  {
+   "s": "A",
+   "en": "Replica lag could bite you, though. If the batch finishes and the messages go out immediately, a fresh link might not be on the replica yet.",
+   "vi": "Nhưng độ trễ của replica có thể gây rắc rối đấy. Nếu batch vừa xong mà tin nhắn được gửi ngay, link mới tạo có thể chưa kịp có trên replica."
+  },
+  {
+   "s": "B",
+   "en": "Good catch. On a miss, we fall back to the primary before returning not found. And we'll warm the cache with the campaign's links before sending.",
+   "vi": "Anh tinh ý thật. Khi không tìm thấy, mình sẽ quay về đọc từ primary trước khi trả về not found. Và mình sẽ làm nóng cache bằng các link của chiến dịch trước khi gửi."
+  },
+  {
+   "s": "A",
+   "en": "Great. So: sequence blocks, mixed codes, monthly partitions and a warm cache. Can you load-test twenty million inserts on staging this week?",
+   "vi": "Tốt. Vậy chốt: cấp số theo khối từ sequence, mã được xáo trộn, partition theo tháng và cache được làm nóng sẵn. Tuần này em load test hai mươi triệu lệnh insert trên staging được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. I'll share the numbers on Friday.",
+   "vi": "Dạ được. Thứ Sáu em gửi số liệu cho anh."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "write-heavy",
+   "pos": "adjective",
+   "ipa": "/ˈraɪt ˌhevi/",
+   "vi": "ghi nhiều hơn đọc",
+   "explain": "Mô tả hệ thống hoặc workload có lượng ghi lớn, thường cần tối ưu khác với hệ thống đọc nhiều.",
+   "example": "Logging pipelines are write-heavy, so we avoid extra indexes on those tables.",
+   "exampleVi": "Pipeline ghi log là loại ghi nhiều, nên tụi mình tránh thêm index trên các bảng đó.",
+   "collocations": [
+    "write-heavy workload",
+    "write-heavy tables"
+   ]
+  },
+  {
+   "w": "in bursts",
+   "pos": "phrase",
+   "ipa": "/ɪn bɝːsts/",
+   "vi": "theo từng đợt dồn dập",
+   "explain": "Xảy ra thành từng đợt ngắn với cường độ cao, thay vì đều đặn.",
+   "example": "Traffic arrives in bursts every time a newsletter goes out.",
+   "exampleVi": "Traffic tới theo từng đợt dồn dập mỗi khi bản tin được gửi đi.",
+   "collocations": [
+    "arrive in bursts",
+    "traffic in bursts"
+   ]
+  },
+  {
+   "w": "hands them out",
+   "pos": "phrasal verb",
+   "ipa": "/hændz ðəm aʊt/",
+   "vi": "cấp phát, phân phát dần",
+   "explain": "Đưa từng thứ cho người hay nơi cần; ở đây là cấp từng ID từ một khối đã giữ sẵn.",
+   "example": "The ticket service reserves a batch of seat numbers and hands them out to each booking.",
+   "exampleVi": "Service bán vé giữ trước một loạt số ghế rồi cấp dần cho từng lượt đặt.",
+   "collocations": [
+    "hand out IDs",
+    "hand them out from memory"
+   ]
+  },
+  {
+   "w": "halfway through",
+   "pos": "phrase",
+   "ipa": "/ˌhæfweɪ ˈθruː/",
+   "vi": "giữa chừng",
+   "explain": "Khi một việc mới làm được một phần, chưa xong.",
+   "example": "The migration stopped halfway through, so some rows had the new format and some didn't.",
+   "exampleVi": "Migration dừng giữa chừng, nên có dòng có định dạng mới, có dòng thì chưa.",
+   "collocations": [
+    "fail halfway through",
+    "stop halfway through"
+   ]
+  },
+  {
+   "w": "reversible",
+   "pos": "adjective",
+   "ipa": "/rɪˈvɝːsəbəl/",
+   "vi": "có thể đảo ngược",
+   "explain": "Có thể biến đổi trở lại trạng thái ban đầu; ở đây là từ mã có thể tính ngược ra ID.",
+   "example": "Base64 is reversible, so it should never be used to hide passwords.",
+   "exampleVi": "Base64 có thể giải ngược, nên tuyệt đối không dùng để giấu mật khẩu.",
+   "collocations": [
+    "reversible function",
+    "reversible change",
+    "fully reversible"
+   ]
+  },
+  {
+   "w": "partition the table",
+   "pos": "verb phrase",
+   "ipa": "/pɑːrˈtɪʃən ðə ˈteɪbəl/",
+   "vi": "chia bảng thành các partition",
+   "explain": "Chia một bảng lớn thành nhiều phần nhỏ theo một khóa, ví dụ theo tháng, để quản lý và xóa dữ liệu dễ hơn.",
+   "example": "If we partition the table by region, each country's data can be archived separately.",
+   "exampleVi": "Nếu chia bảng theo khu vực, dữ liệu của từng nước có thể được lưu trữ riêng.",
+   "collocations": [
+    "partition the table by month",
+    "range partitioning"
+   ]
+  },
+  {
+   "w": "replica lag",
+   "pos": "noun phrase",
+   "ipa": "/ˈreplɪkə læɡ/",
+   "vi": "độ trễ của replica",
+   "explain": "Khoảng thời gian dữ liệu trên replica chậm hơn so với primary.",
+   "example": "Users saw old profile photos because of replica lag after the upload.",
+   "exampleVi": "Người dùng thấy ảnh đại diện cũ vì độ trễ replica sau khi upload.",
+   "collocations": [
+    "replica lag spikes",
+    "monitor replica lag"
+   ]
+  },
+  {
+   "w": "bite you",
+   "pos": "idiom",
+   "ipa": "/baɪt juː/",
+   "vi": "gây rắc rối cho bạn (sau này)",
+   "explain": "Một vấn đề tưởng nhỏ nhưng sau này sẽ gây hậu quả.",
+   "example": "Hard-coded time zones will bite you as soon as you launch in a second country.",
+   "exampleVi": "Time zone viết cứng sẽ gây rắc rối ngay khi bạn ra mắt ở nước thứ hai.",
+   "collocations": [
+    "come back to bite you",
+    "could bite you"
+   ]
+  },
+  {
+   "w": "fall back to",
+   "pos": "phrasal verb",
+   "ipa": "/fɑːl bæk tuː/",
+   "vi": "chuyển sang dùng phương án dự phòng",
+   "explain": "Dùng một lựa chọn khác khi lựa chọn chính không có sẵn hoặc thất bại.",
+   "example": "If the recommendation service is down, the page can fall back to best-sellers.",
+   "exampleVi": "Nếu service gợi ý bị sập, trang có thể chuyển sang hiển thị sản phẩm bán chạy.",
+   "collocations": [
+    "fall back to the primary",
+    "fall back to defaults"
+   ]
+  },
+  {
+   "w": "warm the cache",
+   "pos": "verb phrase",
+   "ipa": "/wɔːrm ðə kæʃ/",
+   "vi": "làm nóng cache",
+   "explain": "Nạp trước dữ liệu vào cache để những request đầu tiên không bị chậm.",
+   "example": "After each deploy, a script runs to warm the cache with the top products.",
+   "exampleVi": "Sau mỗi lần deploy, một script chạy để làm nóng cache bằng các sản phẩm hàng đầu.",
+   "collocations": [
+    "warm the cache before launch",
+    "cache warming"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "PostgreSQL Documentation: CREATE SEQUENCE",
+   "url": "https://www.postgresql.org/docs/current/sql-createsequence.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  },
+  {
+   "title": "PostgreSQL Documentation: Table Partitioning",
+   "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

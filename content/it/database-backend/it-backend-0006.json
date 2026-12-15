@@ -1,0 +1,289 @@
+{
+ "id": "it-backend-0006",
+ "area": "it",
+ "group": "database-backend",
+ "order": 6,
+ "level": "upper-intermediate",
+ "topic": "database-backend",
+ "title": "The cache that never expired",
+ "titleVi": "Cache không bao giờ hết hạn",
+ "scenario": "A tech lead asks why the product page still shows an old price; a backend developer finds that a nightly warm-up job rewrites Redis keys without a TTL, and they add invalidation on update and a TTL with jitter.",
+ "tags": [
+  "Redis",
+  "cache",
+  "TTL",
+  "cache invalidation",
+  "stale data",
+  "jitter"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sophie",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Khoa, marketing changed the price of the summer bundle two hours ago, but the product page still shows the old one. Any idea why?",
+   "vi": "Khoa ơi, marketing đổi giá gói combo mùa hè từ hai tiếng trước, mà trang sản phẩm vẫn hiện giá cũ. Em có biết tại sao không?"
+  },
+  {
+   "s": "B",
+   "en": "Probably the cache. Product details are stored in Redis, and the page always reads from there first.",
+   "vi": "Chắc là do cache chị ạ. Thông tin sản phẩm được lưu trong Redis, và trang luôn đọc từ đó trước."
+  },
+  {
+   "s": "A",
+   "en": "But I thought we gave those keys a one-hour TTL. They should have expired by now.",
+   "vi": "Nhưng chị tưởng mình đặt TTL một tiếng cho các key đó. Lẽ ra giờ chúng phải hết hạn rồi chứ."
+  },
+  {
+   "s": "B",
+   "en": "That's what I thought too. Let me check the key. Hmm, the TTL command returns minus one, so it has no expiry at all.",
+   "vi": "Em cũng nghĩ vậy. Để em kiểm tra key. Ừm, lệnh TTL trả về âm một, tức là nó hoàn toàn không có thời hạn."
+  },
+  {
+   "s": "A",
+   "en": "Minus one? So it would have stayed there forever?",
+   "vi": "Âm một à? Vậy là nó sẽ nằm đó mãi mãi?"
+  },
+  {
+   "s": "B",
+   "en": "Looks like it. Ah, I see. We set the expiry when a key is first created, but the nightly warm-up job rewrites every key with a plain SET.",
+   "vi": "Có vẻ vậy. À, em hiểu rồi. Mình đặt thời hạn khi key được tạo lần đầu, nhưng job warm-up mỗi đêm lại ghi đè mọi key bằng một lệnh SET thường.",
+   "say": "Looks like it. Ah, I see. We set the expiry when a key is first created, but the nightly warm-up job rewrites every key with a plain set."
+  },
+  {
+   "s": "A",
+   "en": "And a plain SET wipes out the existing timeout?",
+   "vi": "Và một lệnh SET thường sẽ xóa mất thời hạn đang có à?",
+   "say": "And a plain set wipes out the existing timeout?"
+  },
+  {
+   "s": "B",
+   "en": "Exactly. Overwriting a key clears its TTL unless you pass the expiry again. So after the first night, nothing ever expired.",
+   "vi": "Đúng vậy. Ghi đè một key sẽ xóa TTL của nó, trừ khi mình truyền lại thời hạn. Nên sau đêm đầu tiên, chẳng có key nào hết hạn nữa."
+  },
+  {
+   "s": "A",
+   "en": "OK, that explains it. But even with a working TTL, customers could see a wrong price for up to an hour. Are we fine with that?",
+   "vi": "Được, vậy là rõ. Nhưng kể cả khi TTL hoạt động đúng, khách vẫn có thể thấy giá sai tới một tiếng. Mình chấp nhận được không?"
+  },
+  {
+   "s": "B",
+   "en": "Not for prices, no. I'd delete the key whenever a product is updated, so the next read goes to the database and caches the fresh value.",
+   "vi": "Với giá thì không ạ. Em sẽ xóa key mỗi khi sản phẩm được cập nhật, để lần đọc tiếp theo đi thẳng vào database và cache lại giá trị mới."
+  },
+  {
+   "s": "A",
+   "en": "So the TTL just becomes a safety net, in case we miss an update somewhere?",
+   "vi": "Vậy TTL chỉ còn là lưới an toàn, phòng khi mình bỏ sót một lần cập nhật ở đâu đó?"
+  },
+  {
+   "s": "B",
+   "en": "Right. Bulk imports, for example, sometimes bypass the normal update code, and the TTL catches those.",
+   "vi": "Đúng ạ. Ví dụ như import hàng loạt đôi khi đi vòng qua code cập nhật thông thường, và TTL sẽ hứng giúp mấy trường hợp đó."
+  },
+  {
+   "s": "A",
+   "en": "Makes sense. And the warm-up job? If it sets forty thousand keys at the same moment, won't they all expire together?",
+   "vi": "Hợp lý. Còn job warm-up thì sao? Nếu nó set bốn mươi nghìn key cùng một lúc, chẳng phải chúng sẽ hết hạn cùng lúc sao?"
+  },
+  {
+   "s": "B",
+   "en": "Good catch. That would send a wave of requests to the database at once. I'll add a random jitter of a few minutes to each TTL.",
+   "vi": "Chị tinh thật. Như vậy sẽ dồn một đợt request vào database cùng lúc. Em sẽ cộng thêm một khoảng jitter ngẫu nhiên vài phút vào mỗi TTL."
+  },
+  {
+   "s": "A",
+   "en": "Nice. How do we make sure this doesn't come back?",
+   "vi": "Hay đấy. Làm sao để chắc chuyện này không lặp lại?"
+  },
+  {
+   "s": "B",
+   "en": "I'll add a test that checks the TTL after the warm-up job runs, and an alert if too many keys have no expiry.",
+   "vi": "Em sẽ thêm một test kiểm tra TTL sau khi job warm-up chạy, và một alert nếu có quá nhiều key không có thời hạn."
+  },
+  {
+   "s": "A",
+   "en": "Great. For now, can you flush the product keys, so customers see the new price straight away?",
+   "vi": "Tốt. Trước mắt, em xóa hết các key sản phẩm được không, để khách thấy giá mới ngay?"
+  },
+  {
+   "s": "B",
+   "en": "Already on it. I'll only delete keys with the product prefix, not the whole cache, so user sessions stay untouched.",
+   "vi": "Em đang làm đây ạ. Em chỉ xóa các key có tiền tố product, không xóa cả cache, để session của người dùng không bị ảnh hưởng."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "expired",
+   "pos": "verb (past participle)",
+   "ipa": "/ɪkˈspaɪərd/",
+   "vi": "đã hết hạn",
+   "explain": "Đã quá thời gian cho phép nên không còn hiệu lực.",
+   "example": "Your session has expired, so please log in again.",
+   "exampleVi": "Phiên đăng nhập của bạn đã hết hạn, vui lòng đăng nhập lại.",
+   "collocations": [
+    "has expired",
+    "an expired key",
+    "expired tokens"
+   ]
+  },
+  {
+   "w": "wipes out",
+   "pos": "phrasal verb",
+   "ipa": "/waɪps ˈaʊt/",
+   "vi": "xóa sạch, xóa mất",
+   "explain": "Làm mất hoàn toàn một thứ gì đó.",
+   "example": "Restoring the old backup wipes out all changes from today.",
+   "exampleVi": "Khôi phục bản backup cũ sẽ xóa sạch mọi thay đổi của hôm nay.",
+   "collocations": [
+    "wipe out the data",
+    "wipe out the cache",
+    "completely wiped out"
+   ]
+  },
+  {
+   "w": "warm-up job",
+   "pos": "noun phrase",
+   "ipa": "/ˈwɔːrm ʌp dʒɑːb/",
+   "vi": "job làm nóng cache",
+   "explain": "Tác vụ chạy trước để nạp sẵn dữ liệu vào cache, giúp người dùng không phải chờ.",
+   "example": "The warm-up job loads the most popular products before the sale starts.",
+   "exampleVi": "Job warm-up nạp sẵn các sản phẩm phổ biến nhất trước khi đợt sale bắt đầu.",
+   "collocations": [
+    "run a warm-up job",
+    "a nightly warm-up job",
+    "cache warm-up"
+   ]
+  },
+  {
+   "w": "safety net",
+   "pos": "noun phrase",
+   "ipa": "/ˈseɪfti net/",
+   "vi": "lưới an toàn, phương án dự phòng",
+   "explain": "Thứ bảo vệ mình khi cách chính không hoạt động.",
+   "example": "Automated backups are our safety net if something goes wrong.",
+   "exampleVi": "Backup tự động là lưới an toàn của tụi mình nếu có gì trục trặc.",
+   "collocations": [
+    "act as a safety net",
+    "a safety net for",
+    "without a safety net"
+   ]
+  },
+  {
+   "w": "bypass",
+   "pos": "verb",
+   "ipa": "/ˈbaɪpæs/",
+   "vi": "đi vòng qua, bỏ qua",
+   "explain": "Đi đường khác để không phải qua một bước hoặc cơ chế thông thường.",
+   "example": "Admin scripts should never bypass the validation rules.",
+   "exampleVi": "Script của admin không bao giờ được bỏ qua các quy tắc kiểm tra dữ liệu.",
+   "collocations": [
+    "bypass the cache",
+    "bypass a check",
+    "bypass the normal flow"
+   ]
+  },
+  {
+   "w": "good catch",
+   "pos": "expression",
+   "ipa": "/ɡʊd ˈkætʃ/",
+   "vi": "phát hiện hay đấy, tinh mắt đấy",
+   "explain": "Câu khen khi ai đó phát hiện ra một vấn đề người khác bỏ sót.",
+   "example": "Good catch! That variable is never reset after the loop.",
+   "exampleVi": "Tinh mắt đấy! Biến đó không bao giờ được reset sau vòng lặp.",
+   "collocations": [
+    "good catch on that",
+    "that's a good catch",
+    "nice catch"
+   ]
+  },
+  {
+   "w": "jitter",
+   "pos": "noun",
+   "ipa": "/ˈdʒɪtər/",
+   "vi": "độ lệch ngẫu nhiên",
+   "explain": "Một khoảng thời gian ngẫu nhiên thêm vào để các tác vụ không xảy ra cùng một lúc.",
+   "example": "Adding jitter to the retry delay stops all clients from retrying together.",
+   "exampleVi": "Thêm jitter vào thời gian chờ retry giúp các client không retry cùng một lúc.",
+   "collocations": [
+    "add jitter",
+    "random jitter",
+    "backoff with jitter"
+   ]
+  },
+  {
+   "w": "flush",
+   "pos": "verb",
+   "ipa": "/flʌʃ/",
+   "vi": "xóa sạch (cache), đẩy ra",
+   "explain": "Xóa toàn bộ hoặc một phần dữ liệu trong cache.",
+   "example": "After the deploy, we flush the CDN so users get the new files.",
+   "exampleVi": "Sau khi deploy, tụi mình xóa cache CDN để người dùng nhận file mới.",
+   "collocations": [
+    "flush the cache",
+    "flush the keys",
+    "flush the buffer"
+   ]
+  },
+  {
+   "w": "straight away",
+   "pos": "adverb",
+   "ipa": "/ˌstreɪt əˈweɪ/",
+   "vi": "ngay lập tức",
+   "explain": "Làm ngay, không chậm trễ.",
+   "example": "If the build breaks, please fix it straight away.",
+   "exampleVi": "Nếu build bị hỏng, bạn sửa ngay lập tức nhé.",
+   "collocations": [
+    "start straight away",
+    "reply straight away",
+    "notice straight away"
+   ]
+  },
+  {
+   "w": "untouched",
+   "pos": "adjective",
+   "ipa": "/ʌnˈtʌtʃt/",
+   "vi": "không bị động tới, giữ nguyên",
+   "explain": "Không bị thay đổi hay ảnh hưởng gì.",
+   "example": "The script only updates new records and leaves old ones untouched.",
+   "exampleVi": "Script chỉ cập nhật bản ghi mới và giữ nguyên các bản ghi cũ.",
+   "collocations": [
+    "leave untouched",
+    "stay untouched",
+    "remain untouched"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Redis documentation — EXPIRE",
+   "url": "https://redis.io/docs/latest/commands/expire/",
+   "license": "All rights reserved — reference only (no license stated on page)",
+   "usage": "reference"
+  },
+  {
+   "title": "Caching strategies — Amazon ElastiCache documentation",
+   "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

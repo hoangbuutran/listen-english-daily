@@ -1,0 +1,289 @@
+{
+ "id": "it-daily-0003",
+ "area": "it",
+ "group": "daily-communication",
+ "order": 3,
+ "level": "upper-intermediate",
+ "topic": "daily-communication",
+ "title": "Sprint retrospective: slow code reviews",
+ "titleVi": "Họp retro: code review quá chậm",
+ "scenario": "A scrum master runs a blameless retrospective where the team admits a missed action item, celebrates a new staging environment, finds that slow code reviews are the bottleneck, and agrees on two small experiments with owners.",
+ "tags": [
+  "retrospective",
+  "scrum",
+  "code review",
+  "action items",
+  "continuous improvement"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Olivia",
+   "gender": "female",
+   "role": "Scrum master (British)",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  },
+  "C": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Frontend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Right, let's get started. As always, this is about the process, not about blaming anyone. First, let's look back at last retro's action items.",
+   "vi": "Rồi, mình bắt đầu nhé. Như mọi khi, buổi này là về quy trình, không phải để đổ lỗi cho ai. Trước tiên, xem lại các action item từ buổi retro trước."
+  },
+  {
+   "s": "B",
+   "en": "I'll be honest, mine didn't happen. I was supposed to update the on-call runbook, but the release ate up the whole second week.",
+   "vi": "Nói thật, phần của mình chưa làm. Mình phải cập nhật runbook cho on-call, nhưng đợt release ngốn hết cả tuần thứ hai.",
+   "say": "I'll be honest, mine didn't happen. I was supposed to update the on-call run book, but the release ate up the whole second week."
+  },
+  {
+   "s": "A",
+   "en": "Thanks for saying so. Do we still think it's worth doing, or should we drop it?",
+   "vi": "Cảm ơn bạn đã nói thẳng. Mọi người còn thấy việc đó đáng làm không, hay bỏ luôn?"
+  },
+  {
+   "s": "C",
+   "en": "It's definitely worth it. Last Saturday I got paged and spent twenty minutes looking for the restart steps.",
+   "vi": "Chắc chắn là đáng. Thứ Bảy vừa rồi mình bị gọi trực sự cố và mất hai mươi phút chỉ để tìm các bước restart."
+  },
+  {
+   "s": "B",
+   "en": "Fair enough. Let's carry it over, and I'll block out two hours on Monday morning so it doesn't slip again.",
+   "vi": "Cũng phải. Mình chuyển nó sang sprint này, và mình sẽ dành riêng hai tiếng sáng thứ Hai để nó không bị trễ nữa."
+  },
+  {
+   "s": "A",
+   "en": "Great. Now, what went well this sprint? I'll start: the new staging environment seems to have saved everyone a lot of time.",
+   "vi": "Tốt. Giờ thì sprint này có gì tốt? Mình nói trước: môi trường staging mới có vẻ giúp mọi người tiết kiệm rất nhiều thời gian."
+  },
+  {
+   "s": "C",
+   "en": "Totally. And pairing with Minh on the export feature worked really well. We caught two tricky bugs before they reached testing.",
+   "vi": "Đúng vậy. Với lại pair với Minh làm tính năng export rất hiệu quả. Tụi mình bắt được hai bug khó trước khi tới khâu test."
+  },
+  {
+   "s": "A",
+   "en": "Love that. And what didn't go so well? I can see several sticky notes about code reviews.",
+   "vi": "Hay quá. Còn điều gì chưa tốt? Mình thấy có mấy tờ giấy note về code review."
+  },
+  {
+   "s": "B",
+   "en": "Yeah, that's the big one for me. Some of my pull requests sat in review for three or four days, and by then I'd lost all the context.",
+   "vi": "Ừ, với mình đó là chuyện lớn nhất. Có mấy pull request của mình nằm chờ review ba bốn ngày, tới lúc đó mình quên sạch ngữ cảnh rồi."
+  },
+  {
+   "s": "C",
+   "en": "Same here. And because everything got merged at the end, QA had a huge pile of tickets in the last two days.",
+   "vi": "Mình cũng vậy. Mà vì mọi thứ dồn lại merge vào cuối, nên QA có cả đống ticket trong hai ngày cuối."
+  },
+  {
+   "s": "A",
+   "en": "So the bottleneck isn't writing code, it's getting it reviewed. Why do you think reviews are waiting so long?",
+   "vi": "Vậy điểm nghẽn không phải là viết code, mà là được review. Theo các bạn vì sao review phải chờ lâu vậy?"
+  },
+  {
+   "s": "B",
+   "en": "Honestly, everyone's heads-down on their own tickets, and reviewing feels like an interruption. Nobody really owns it.",
+   "vi": "Thật lòng mà nói, ai cũng cắm đầu vào ticket của mình, và review thì giống như bị cắt ngang. Không ai thật sự chịu trách nhiệm chuyện đó."
+  },
+  {
+   "s": "C",
+   "en": "Plus, some pull requests are just too big. Nobody wants to start reviewing forty changed files at four in the afternoon.",
+   "vi": "Thêm nữa, có mấy pull request quá to. Bốn giờ chiều chẳng ai muốn bắt đầu review bốn mươi file bị sửa."
+  },
+  {
+   "s": "A",
+   "en": "That makes sense. So what could we try next sprint? Let's keep it small and measurable.",
+   "vi": "Hợp lý. Vậy sprint tới mình thử gì đây? Giữ cho nó nhỏ và đo được nhé."
+  },
+  {
+   "s": "B",
+   "en": "What if every pull request gets a first review within one working day? We can track it on the board.",
+   "vi": "Hay là mỗi pull request phải được review lần đầu trong vòng một ngày làm việc? Mình theo dõi trên board được."
+  },
+  {
+   "s": "C",
+   "en": "And we try to keep pull requests under about four hundred lines. If one's bigger, split it, or at least warn people up front.",
+   "vi": "Và mình cố giữ pull request dưới khoảng bốn trăm dòng. Cái nào to hơn thì tách ra, hoặc ít nhất báo trước cho mọi người."
+  },
+  {
+   "s": "A",
+   "en": "I like both. Shall we take both on, or is that too much for one sprint?",
+   "vi": "Mình thích cả hai. Mình làm cả hai luôn, hay vậy là nhiều quá cho một sprint?"
+  },
+  {
+   "s": "B",
+   "en": "Both, I think. Smaller pull requests will make the one-day target much easier to hit.",
+   "vi": "Mình nghĩ cả hai. Pull request nhỏ hơn thì mục tiêu một ngày sẽ dễ đạt hơn nhiều."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. Minh, could you own the review target, and Phuong, the size guideline? We'll check how it went at the next retro.",
+   "vi": "Đồng ý. Minh phụ trách mục tiêu review, còn Phương phụ trách quy định về kích thước nhé? Buổi retro sau mình xem kết quả."
+  },
+  {
+   "s": "C",
+   "en": "Sure. I'll write it up on the team wiki today, so everyone sees it before planning.",
+   "vi": "Được. Hôm nay mình sẽ ghi lên wiki của team, để mọi người đọc trước buổi planning."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "carry it over",
+   "pos": "phrasal verb",
+   "ipa": "/ˈkæri ɪt ˈoʊvər/",
+   "vi": "chuyển (việc) sang kỳ sau",
+   "explain": "Đưa một việc chưa xong sang sprint hoặc giai đoạn tiếp theo.",
+   "example": "We didn't finish the search story, so we'll carry it over to the next sprint.",
+   "exampleVi": "Tụi mình chưa xong story tìm kiếm, nên sẽ chuyển nó sang sprint sau.",
+   "collocations": [
+    "carry over a task",
+    "carry it over to next sprint",
+    "carried-over work"
+   ]
+  },
+  {
+   "w": "block out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌblɑːk ˈaʊt/",
+   "vi": "dành riêng (thời gian), chặn lịch",
+   "explain": "Đánh dấu một khoảng thời gian trong lịch để chỉ làm một việc, không họp.",
+   "example": "I block out every Friday afternoon for documentation.",
+   "exampleVi": "Chiều thứ Sáu nào mình cũng chặn lịch để viết tài liệu.",
+   "collocations": [
+    "block out time",
+    "block out two hours",
+    "block out your calendar"
+   ]
+  },
+  {
+   "w": "slip",
+   "pos": "verb",
+   "ipa": "/slɪp/",
+   "vi": "bị trễ, bị lùi lại",
+   "explain": "Một việc hoặc deadline bị trễ dần mà không ai để ý.",
+   "example": "If the design isn't ready, the release date will slip again.",
+   "exampleVi": "Nếu design chưa xong, ngày release sẽ lại bị lùi.",
+   "collocations": [
+    "the deadline slipped",
+    "let it slip",
+    "slip by a week"
+   ]
+  },
+  {
+   "w": "got paged",
+   "pos": "phrase",
+   "ipa": "/ɡɑːt ˈpeɪdʒd/",
+   "vi": "bị gọi (khi trực sự cố)",
+   "explain": "Nhận cảnh báo khẩn từ hệ thống on-call, thường phải xử lý sự cố ngay.",
+   "example": "I got paged at three in the morning because the database was down.",
+   "exampleVi": "Mình bị gọi lúc ba giờ sáng vì database bị sập.",
+   "collocations": [
+    "get paged",
+    "page the on-call engineer",
+    "paged for an alert"
+   ]
+  },
+  {
+   "w": "bottleneck",
+   "pos": "noun",
+   "ipa": "/ˈbɑːtlnek/",
+   "vi": "điểm nghẽn, nút thắt cổ chai",
+   "explain": "Khâu chậm nhất, làm cả quy trình bị chậm theo.",
+   "example": "Manual testing has become the bottleneck in our release process.",
+   "exampleVi": "Test thủ công đã trở thành điểm nghẽn trong quy trình release của tụi mình.",
+   "collocations": [
+    "become a bottleneck",
+    "remove the bottleneck",
+    "a performance bottleneck"
+   ]
+  },
+  {
+   "w": "heads-down",
+   "pos": "adjective",
+   "ipa": "/ˌhedz ˈdaʊn/",
+   "vi": "đang tập trung cao độ, cắm đầu làm",
+   "explain": "Đang tập trung làm việc của mình, không để ý chuyện khác.",
+   "example": "I'll be heads-down on the migration all afternoon, so message me if it's urgent.",
+   "exampleVi": "Cả chiều mình sẽ tập trung làm migration, có gì gấp thì nhắn mình nhé.",
+   "collocations": [
+    "be heads-down on something",
+    "heads-down time",
+    "go heads-down"
+   ]
+  },
+  {
+   "w": "interruption",
+   "pos": "noun",
+   "ipa": "/ˌɪntəˈrʌpʃən/",
+   "vi": "sự gián đoạn, bị cắt ngang",
+   "explain": "Việc làm bạn phải dừng việc đang làm giữa chừng.",
+   "example": "Too many interruptions make it hard to focus on complex code.",
+   "exampleVi": "Bị cắt ngang quá nhiều thì rất khó tập trung vào code phức tạp.",
+   "collocations": [
+    "constant interruptions",
+    "without interruption",
+    "an unexpected interruption"
+   ]
+  },
+  {
+   "w": "measurable",
+   "pos": "adjective",
+   "ipa": "/ˈmeʒərəbəl/",
+   "vi": "có thể đo lường được",
+   "explain": "Có thể đo bằng con số để biết đã đạt hay chưa.",
+   "example": "Let's set a measurable goal, like fewer than five open bugs.",
+   "exampleVi": "Mình đặt một mục tiêu đo được đi, như dưới năm bug còn mở.",
+   "collocations": [
+    "measurable goal",
+    "measurable results",
+    "clear and measurable"
+   ]
+  },
+  {
+   "w": "up front",
+   "pos": "adverb",
+   "ipa": "/ˌʌp ˈfrʌnt/",
+   "vi": "trước, ngay từ đầu",
+   "explain": "Làm hoặc nói trước khi bắt đầu, để người khác chuẩn bị.",
+   "example": "Tell the client up front that the report will take two weeks.",
+   "exampleVi": "Hãy nói trước với khách hàng là bản báo cáo sẽ mất hai tuần.",
+   "collocations": [
+    "say it up front",
+    "pay up front",
+    "be clear up front"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "The 2020 Scrum Guide — Scrum Guides",
+   "url": "https://scrumguides.org/scrum-guide.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Speed of Code Reviews — Google Engineering Practices",
+   "url": "https://google.github.io/eng-practices/review/reviewer/speed.html",
+   "license": "CC BY 3.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

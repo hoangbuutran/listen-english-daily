@@ -1,0 +1,243 @@
+{
+ "id": "gen-012",
+ "area": "general",
+ "group": "beginner",
+ "order": 112,
+ "level": "beginner",
+ "topic": null,
+ "title": "Do You Have Enough Money?",
+ "titleVi": "Bạn có đủ tiền không?",
+ "scenario": "At a bookstore, Lucy and Tuan want to share the cost of a birthday present, but Tuan is a little short of money.",
+ "tags": [
+  "money",
+  "shopping",
+  "friends",
+  "gifts"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Lucy",
+   "gender": "female",
+   "role": "Friend",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Tuan",
+   "gender": "male",
+   "role": "Friend",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Tuan, look! This book is perfect for Anna's birthday.",
+   "vi": "Tuan ơi, nhìn nè! Cuốn sách này tặng sinh nhật Anna là hợp lắm."
+  },
+  {
+   "s": "B",
+   "en": "Oh, she'll love it. How much is it?",
+   "vi": "Ồ, Anna chắc thích lắm. Bao nhiêu tiền vậy?"
+  },
+  {
+   "s": "A",
+   "en": "Twenty-four dollars. That's a bit expensive.",
+   "vi": "Hai mươi bốn đô. Hơi đắt nhỉ."
+  },
+  {
+   "s": "B",
+   "en": "Let's pay half each. That's twelve dollars each.",
+   "vi": "Mình chia đôi đi. Mỗi người mười hai đô."
+  },
+  {
+   "s": "A",
+   "en": "Good idea. Do you have enough money?",
+   "vi": "Ý hay đấy. Bạn có đủ tiền không?"
+  },
+  {
+   "s": "B",
+   "en": "Let me check my wallet. I have ten dollars.",
+   "vi": "Để mình xem ví. Mình có mười đô."
+  },
+  {
+   "s": "A",
+   "en": "Only ten? Can you pay by card?",
+   "vi": "Có mười thôi à? Bạn trả bằng thẻ được không?"
+  },
+  {
+   "s": "B",
+   "en": "No, I left my card at home. Sorry.",
+   "vi": "Không, mình để quên thẻ ở nhà rồi. Xin lỗi nhé."
+  },
+  {
+   "s": "A",
+   "en": "That's okay. I can lend you two dollars.",
+   "vi": "Không sao. Mình cho bạn mượn hai đô."
+  },
+  {
+   "s": "B",
+   "en": "Thanks! I'll pay you back tomorrow.",
+   "vi": "Cảm ơn nhé! Mai mình trả lại bạn."
+  },
+  {
+   "s": "A",
+   "en": "Wait, we need a birthday card too. They're three dollars.",
+   "vi": "Khoan, mình cũng cần một tấm thiệp nữa. Ba đô một tấm."
+  },
+  {
+   "s": "B",
+   "en": "Oh no. Now I'm really short.",
+   "vi": "Thôi xong. Giờ thì mình thiếu tiền thật rồi."
+  },
+  {
+   "s": "A",
+   "en": "Don't worry. I'll pay for the card. You write the message.",
+   "vi": "Đừng lo. Mình trả tiền thiệp. Bạn viết lời chúc nhé."
+  },
+  {
+   "s": "B",
+   "en": "Okay! My handwriting is better anyway.",
+   "vi": "Được luôn! Dù sao chữ mình cũng đẹp hơn mà."
+  },
+  {
+   "s": "A",
+   "en": "Ha! True. Let's go and pay.",
+   "vi": "Ha! Công nhận. Đi tính tiền thôi."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "enough money",
+   "pos": "noun phrase",
+   "ipa": "/ɪˈnʌf ˈmʌni/",
+   "vi": "đủ tiền",
+   "explain": "Có số tiền bằng hoặc nhiều hơn số tiền cần trả.",
+   "example": "I don't have enough money for a new phone.",
+   "exampleVi": "Mình không đủ tiền mua điện thoại mới.",
+   "collocations": [
+    "have enough money",
+    "not enough money",
+    "save enough money"
+   ]
+  },
+  {
+   "w": "a bit expensive",
+   "pos": "phrase",
+   "ipa": "/ə bɪt ɪkˈspensɪv/",
+   "vi": "hơi đắt",
+   "explain": "Cách nói nhẹ nhàng rằng giá hơi cao.",
+   "example": "This jacket is nice, but it's a bit expensive.",
+   "exampleVi": "Cái áo khoác này đẹp, nhưng hơi đắt.",
+   "collocations": [
+    "a bit expensive",
+    "too expensive",
+    "quite cheap"
+   ]
+  },
+  {
+   "w": "half each",
+   "pos": "phrase",
+   "ipa": "/hæf iːtʃ/",
+   "vi": "mỗi người một nửa",
+   "explain": "Mỗi người trả hoặc lấy một nửa.",
+   "example": "The taxi was thirty dollars, so we paid half each.",
+   "exampleVi": "Taxi hết ba mươi đô nên tụi mình mỗi người trả một nửa.",
+   "collocations": [
+    "pay half each",
+    "split it in half",
+    "half and half"
+   ]
+  },
+  {
+   "w": "wallet",
+   "pos": "noun",
+   "ipa": "/ˈwɑːlɪt/",
+   "vi": "cái ví",
+   "explain": "Ví nhỏ để đựng tiền và thẻ.",
+   "example": "I keep my ID card in my wallet.",
+   "exampleVi": "Mình để căn cước trong ví.",
+   "collocations": [
+    "check my wallet",
+    "lose my wallet",
+    "an empty wallet"
+   ]
+  },
+  {
+   "w": "pay by card",
+   "pos": "verb phrase",
+   "ipa": "/peɪ baɪ kɑːrd/",
+   "vi": "trả bằng thẻ",
+   "explain": "Thanh toán bằng thẻ ngân hàng thay vì tiền mặt.",
+   "example": "Can I pay by card here, or is it cash only?",
+   "exampleVi": "Ở đây trả bằng thẻ được không, hay chỉ nhận tiền mặt?",
+   "collocations": [
+    "pay by card",
+    "pay in cash",
+    "pay by phone"
+   ]
+  },
+  {
+   "w": "lend",
+   "pos": "verb",
+   "ipa": "/lend/",
+   "vi": "cho mượn",
+   "explain": "Đưa cho ai đó tiền hoặc đồ vật để họ dùng rồi trả lại.",
+   "example": "Can you lend me your pen for a minute?",
+   "exampleVi": "Bạn cho mình mượn cây bút một chút được không?",
+   "collocations": [
+    "lend someone money",
+    "lend a hand",
+    "lend me your pen"
+   ]
+  },
+  {
+   "w": "pay you back",
+   "pos": "phrasal verb",
+   "ipa": "/peɪ juː bæk/",
+   "vi": "trả lại tiền cho bạn",
+   "explain": "Trả lại số tiền đã mượn của ai đó.",
+   "example": "Thanks for lunch. I'll pay you back on Friday.",
+   "exampleVi": "Cảm ơn bữa trưa nhé. Thứ Sáu mình trả lại bạn.",
+   "collocations": [
+    "pay you back",
+    "pay me back",
+    "pay back a loan"
+   ]
+  },
+  {
+   "w": "short",
+   "pos": "adjective",
+   "ipa": "/ʃɔːrt/",
+   "vi": "thiếu (tiền)",
+   "explain": "Không có đủ số tiền cần thiết.",
+   "example": "I'm five dollars short. Can you help me?",
+   "exampleVi": "Mình thiếu năm đô. Bạn giúp mình được không?",
+   "collocations": [
+    "a few dollars short",
+    "short of money",
+    "short of time"
+   ]
+  },
+  {
+   "w": "handwriting",
+   "pos": "noun",
+   "ipa": "/ˈhændraɪtɪŋ/",
+   "vi": "chữ viết tay",
+   "explain": "Cách một người viết chữ bằng tay.",
+   "example": "Her handwriting is so neat and beautiful.",
+   "exampleVi": "Chữ viết tay của cô ấy rất gọn gàng và đẹp.",
+   "collocations": [
+    "neat handwriting",
+    "messy handwriting",
+    "nice handwriting"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

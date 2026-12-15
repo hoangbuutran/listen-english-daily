@@ -1,0 +1,287 @@
+{
+ "id": "it-java-005",
+ "area": "it",
+ "group": "java-backend",
+ "order": 5,
+ "level": "advanced",
+ "topic": "core-java-jvm",
+ "title": "Choosing the Right Garbage Collector",
+ "titleVi": "Chọn Garbage Collector phù hợp",
+ "scenario": "In a design meeting, an architect, a tech lead and an SRE weigh G1 against Generational ZGC for a latency-critical quote service on Java 21, pick the Parallel collector for a nightly batch job, and agree on a load test to decide.",
+ "tags": [
+  "jvm",
+  "garbage-collection",
+  "zgc",
+  "g1",
+  "latency",
+  "design-meeting"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Software architect",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Phuong",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_bella"
+  },
+  "C": {
+   "name": "Ryan",
+   "gender": "male",
+   "role": "Site reliability engineer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Okay, last item: the garbage collector for the new quote service. The trading desk wants p99.9 under ten milliseconds, and we're planning a twelve gig heap.",
+   "vi": "Rồi, mục cuối: chọn garbage collector cho quote service mới. Bên trading desk muốn p99.9 dưới mười mili giây, và mình đang định dùng heap mười hai gig.",
+   "say": "Okay, last item: the garbage collector for the new quote service. The trading desk wants P ninety-nine point nine under ten milliseconds, and we're planning a twelve gig heap."
+  },
+  {
+   "s": "B",
+   "en": "In the prototype, G1 gave us young pauses of eight to twelve milliseconds. So we're right on the edge, and that's before any real load.",
+   "vi": "Trong bản prototype, G1 cho young pause từ tám tới mười hai mili giây. Tức là mình đang sát nút, mà đó là còn chưa có tải thật."
+  },
+  {
+   "s": "C",
+   "en": "Then why not just switch to ZGC? Its pauses stay under a millisecond, no matter how big the heap gets.",
+   "vi": "Vậy sao không chuyển luôn sang ZGC? Pause của nó luôn dưới một mili giây, heap to cỡ nào cũng vậy.",
+   "say": "Then why not just switch to Z G C? Its pauses stay under a millisecond, no matter how big the heap gets."
+  },
+  {
+   "s": "A",
+   "en": "It's tempting, but it isn't free. ZGC does most of its work concurrently, so it competes with our request threads for CPU. What are the pods getting?",
+   "vi": "Nghe hấp dẫn, nhưng đâu có miễn phí. ZGC làm phần lớn việc song song với ứng dụng, nên nó tranh CPU với các request thread của mình. Pod đang được cấp bao nhiêu?",
+   "say": "It's tempting, but it isn't free. Z G C does most of its work concurrently, so it competes with our request threads for CPU. What are the pods getting?"
+  },
+  {
+   "s": "C",
+   "en": "Four cores each, and the CPU limit is pretty tight. We sit at about sixty percent at peak.",
+   "vi": "Mỗi pod bốn core, và CPU limit khá sát. Giờ cao điểm mình chạy khoảng sáu mươi phần trăm."
+  },
+  {
+   "s": "B",
+   "en": "That's my worry. If the collector falls behind during a burst, threads hit allocation stalls. That's still latency, just under a different name.",
+   "vi": "Đó chính là điều mình lo. Nếu collector bị tụt lại khi tải dồn dập, các thread sẽ dính allocation stall. Vẫn là latency thôi, chỉ đổi tên khác."
+  },
+  {
+   "s": "A",
+   "en": "Fair, but Java 21 has the generational mode. Collecting young objects separately should cut that overhead a lot compared with the old single-generation ZGC.",
+   "vi": "Đúng, nhưng Java 21 có chế độ generational. Thu gom object trẻ riêng sẽ giảm overhead đó đáng kể so với ZGC một thế hệ kiểu cũ.",
+   "say": "Fair, but Java twenty-one has the generational mode. Collecting young objects separately should cut that overhead a lot compared with the old single-generation Z G C."
+  },
+  {
+   "s": "C",
+   "en": "Do we need a special flag for that? I thought generational was the default now.",
+   "vi": "Cái đó có cần flag đặc biệt không? Mình tưởng giờ generational là mặc định rồi."
+  },
+  {
+   "s": "B",
+   "en": "Not on 21. You need -XX:+UseZGC plus -XX:+ZGenerational. It only became the default in a later release.",
+   "vi": "Trên bản 21 thì chưa. Phải bật -XX:+UseZGC cùng với -XX:+ZGenerational. Mãi tới bản sau nó mới thành mặc định.",
+   "say": "Not on twenty-one. You need the use Z G C flag, plus Z generational. It only became the default in a later release."
+  },
+  {
+   "s": "A",
+   "en": "Right. And ZGC usually wants more memory headroom than G1, so a twelve gig heap might mean a bigger pod.",
+   "vi": "Đúng. Mà ZGC thường cần nhiều khoảng trống bộ nhớ hơn G1, nên heap mười hai gig có khi phải tăng kích thước pod.",
+   "say": "Right. And Z G C usually wants more memory headroom than G1, so a twelve gig heap might mean a bigger pod."
+  },
+  {
+   "s": "C",
+   "en": "What about the nightly reconciliation job? It's in the same codebase. Does it get ZGC as well?",
+   "vi": "Còn job reconciliation chạy ban đêm thì sao? Nó cùng codebase. Có dùng ZGC luôn không?",
+   "say": "What about the nightly reconciliation job? It's in the same codebase. Does it get Z G C as well?"
+  },
+  {
+   "s": "B",
+   "en": "No, that one cares about throughput, not pauses. A one-second pause in a batch run is harmless, so the Parallel collector makes more sense there.",
+   "vi": "Không, job đó quan tâm tới throughput chứ không phải pause. Pause một giây trong batch chẳng hại gì, nên dùng Parallel collector hợp lý hơn."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. But let's not pick a collector for the quote service on gut feeling. Can we load test both at twice the expected peak?",
+   "vi": "Đồng ý. Nhưng đừng chọn collector cho quote service theo cảm tính. Mình load test cả hai ở mức gấp đôi peak dự kiến được không?"
+  },
+  {
+   "s": "C",
+   "en": "Sure. Same image, same four cores, one run with G1 and one with Generational ZGC. I'll record p99.9, CPU, and allocation stalls.",
+   "vi": "Được. Cùng image, cùng bốn core, một lượt chạy G1 và một lượt Generational ZGC. Mình sẽ ghi lại p99.9, CPU và allocation stall.",
+   "say": "Sure. Same image, same four cores, one run with G1 and one with generational Z G C. I'll record P ninety-nine point nine, CPU, and allocation stalls."
+  },
+  {
+   "s": "B",
+   "en": "And let's give G1 a fair chance. I'd add a third run with a lower pause-time goal, so we're not comparing ZGC against untuned defaults.",
+   "vi": "Và cho G1 một cơ hội công bằng nữa. Mình muốn thêm lượt thứ ba với pause-time goal thấp hơn, để không phải so ZGC với cấu hình mặc định chưa tune.",
+   "say": "And let's give G1 a fair chance. I'd add a third run with a lower pause-time goal, so we're not comparing Z G C against untuned defaults."
+  },
+  {
+   "s": "A",
+   "en": "Good point. Whichever wins has to meet the target with CPU under seventy percent. If none of them does, we revisit the heap size first.",
+   "vi": "Ý hay. Bên nào thắng thì cũng phải đạt mục tiêu với CPU dưới bảy mươi phần trăm. Nếu không cái nào đạt, mình xem lại kích thước heap trước."
+  },
+  {
+   "s": "C",
+   "en": "I'll book the performance environment for Thursday and share a dashboard with all three runs side by side.",
+   "vi": "Mình sẽ đặt môi trường performance cho thứ Năm và chia sẻ dashboard để ba lượt chạy cạnh nhau."
+  },
+  {
+   "s": "A",
+   "en": "Great. Phuong, could you write up the decision record once the numbers are in?",
+   "vi": "Tuyệt. Phương, khi có số liệu bạn viết decision record giúp nhé?"
+  },
+  {
+   "s": "B",
+   "en": "Will do. I'll capture the trade-offs too, so nobody reopens this in six months without new data.",
+   "vi": "Ok. Mình sẽ ghi lại cả các trade-off, để sáu tháng nữa không ai mở lại chuyện này khi chưa có dữ liệu mới."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "right on the edge",
+   "pos": "phrase",
+   "ipa": "/raɪt ɑːn ði edʒ/",
+   "vi": "sát nút, ngay sát giới hạn",
+   "explain": "Chỉ vừa đủ đạt yêu cầu, chỉ cần xấu đi một chút là vượt ngưỡng.",
+   "example": "Our build time is right on the edge of the fifteen-minute limit.",
+   "exampleVi": "Thời gian build của mình đang sát nút giới hạn mười lăm phút.",
+   "collocations": [
+    "right on the edge of",
+    "living on the edge"
+   ]
+  },
+  {
+   "w": "falls behind",
+   "pos": "phrasal verb",
+   "ipa": "/fɔːlz bɪˈhaɪnd/",
+   "vi": "bị tụt lại, không theo kịp",
+   "explain": "Không xử lý kịp khối lượng công việc, nên việc tồn lại ngày càng nhiều.",
+   "example": "If the replica falls behind, users may read stale data.",
+   "exampleVi": "Nếu replica bị tụt lại, người dùng có thể đọc phải dữ liệu cũ.",
+   "collocations": [
+    "fall behind on",
+    "fall further behind"
+   ]
+  },
+  {
+   "w": "allocation stalls",
+   "pos": "noun phrase",
+   "ipa": "/ˌæləˈkeɪʃən stɔːlz/",
+   "vi": "allocation stall (thread bị chặn khi cấp phát)",
+   "explain": "Khi GC song song không dọn kịp, thread phải chờ mới được cấp phát bộ nhớ mới.",
+   "example": "The GC log showed allocation stalls every time the import job started.",
+   "exampleVi": "GC log ghi nhận allocation stall mỗi lần job import bắt đầu chạy.",
+   "collocations": [
+    "avoid allocation stalls",
+    "allocation stall events"
+   ]
+  },
+  {
+   "w": "headroom",
+   "pos": "noun",
+   "ipa": "/ˈhedruːm/",
+   "vi": "khoảng trống dự phòng",
+   "explain": "Phần tài nguyên còn dư so với mức đang dùng, để chịu được lúc tải tăng.",
+   "example": "Keep some CPU headroom so the service survives a traffic spike.",
+   "exampleVi": "Giữ lại ít CPU dự phòng để service chịu được lúc traffic tăng vọt.",
+   "collocations": [
+    "memory headroom",
+    "leave enough headroom",
+    "run out of headroom"
+   ]
+  },
+  {
+   "w": "throughput",
+   "pos": "noun",
+   "ipa": "/ˈθruːpʊt/",
+   "vi": "throughput, lượng việc xử lý được",
+   "explain": "Khối lượng công việc hoàn thành trong một đơn vị thời gian.",
+   "example": "The new batch size doubled our throughput without extra hardware.",
+   "exampleVi": "Batch size mới làm throughput tăng gấp đôi mà không cần thêm phần cứng.",
+   "collocations": [
+    "high throughput",
+    "throughput versus latency",
+    "maximize throughput"
+   ]
+  },
+  {
+   "w": "gut feeling",
+   "pos": "noun phrase",
+   "ipa": "/ɡʌt ˈfiːlɪŋ/",
+   "vi": "cảm tính, linh cảm",
+   "explain": "Quyết định dựa trên cảm giác chứ không dựa trên số liệu.",
+   "example": "My gut feeling says it's the cache, but let's check the metrics first.",
+   "exampleVi": "Linh cảm của mình là do cache, nhưng cứ xem metric trước đã.",
+   "collocations": [
+    "go with your gut feeling",
+    "based on gut feeling"
+   ]
+  },
+  {
+   "w": "load test",
+   "pos": "verb",
+   "ipa": "/loʊd test/",
+   "vi": "chạy load test, kiểm thử tải",
+   "explain": "Giả lập lượng người dùng hoặc request lớn để xem hệ thống chịu được tới đâu.",
+   "example": "We load test every release candidate at twice the normal traffic.",
+   "exampleVi": "Bọn mình load test mọi release candidate ở mức gấp đôi traffic bình thường.",
+   "collocations": [
+    "load test the service",
+    "run a load test",
+    "load test results"
+   ]
+  },
+  {
+   "w": "revisit",
+   "pos": "verb",
+   "ipa": "/ˌriːˈvɪzɪt/",
+   "vi": "xem xét lại",
+   "explain": "Quay lại đánh giá một quyết định hay vấn đề khi có thông tin mới.",
+   "example": "Let's revisit the timeout values after the new database is live.",
+   "exampleVi": "Mình xem lại giá trị timeout sau khi database mới chạy chính thức nhé.",
+   "collocations": [
+    "revisit the decision",
+    "revisit it later"
+   ]
+  },
+  {
+   "w": "decision record",
+   "pos": "noun phrase",
+   "ipa": "/dɪˈsɪʒən ˈrekərd/",
+   "vi": "biên bản quyết định kiến trúc",
+   "explain": "Tài liệu ngắn ghi lại quyết định kỹ thuật, bối cảnh và lý do chọn.",
+   "example": "The decision record explains why we chose Kafka over a simple queue.",
+   "exampleVi": "Decision record giải thích vì sao bọn mình chọn Kafka thay vì một queue đơn giản.",
+   "collocations": [
+    "architecture decision record",
+    "write up a decision record"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Java SE 21 GC Tuning Guide — Available Collectors",
+   "url": "https://docs.oracle.com/en/java/javase/21/gctuning/available-collectors.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Java SE 21 GC Tuning Guide — Garbage-First (G1) Garbage Collector",
+   "url": "https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-g1-garbage-collector1.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

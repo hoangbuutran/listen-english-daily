@@ -1,0 +1,288 @@
+{
+ "id": "it-java-091",
+ "area": "it",
+ "group": "java-backend",
+ "order": 91,
+ "level": "advanced",
+ "topic": "system-design",
+ "title": "Designing an E-commerce Backend",
+ "titleVi": "Thiết kế backend cho một hệ thống thương mại điện tử",
+ "scenario": "An architect, a senior developer and a product manager plan the backend for a new marketplace: they reject day-one microservices for a modular monolith, cache catalog reads, keep inventory strictly in Postgres and plan a load test before the big sale.",
+ "tags": [
+  "system-design",
+  "e-commerce",
+  "modular-monolith",
+  "caching",
+  "inventory",
+  "spring-boot"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "Principal architect",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Tuan",
+   "gender": "male",
+   "role": "Senior backend developer",
+   "voice": "kokoro:am_michael"
+  },
+  "C": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "Product manager",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "C",
+   "en": "Okay, here's where we are. The marketplace launches in March with about forty thousand products, and marketing has already booked a mega sale for mid-May.",
+   "vi": "Được rồi, tình hình là thế này. Marketplace ra mắt vào tháng Ba với khoảng bốn mươi nghìn sản phẩm, và marketing đã chốt một đợt mega sale vào giữa tháng Năm rồi."
+  },
+  {
+   "s": "A",
+   "en": "And last year's mega sale peaked at roughly three thousand requests per second on the old shop, mostly product pages and search. Checkout was around a hundred and twenty orders per second.",
+   "vi": "Đợt mega sale năm ngoái, shop cũ đạt đỉnh khoảng ba nghìn request mỗi giây, chủ yếu là trang sản phẩm và tìm kiếm. Còn checkout thì khoảng một trăm hai mươi order mỗi giây."
+  },
+  {
+   "s": "B",
+   "en": "Before we get to traffic, can we settle the big one? Half the team wants microservices from day one: catalog, cart, inventory and checkout, each deployed separately.",
+   "vi": "Trước khi bàn về traffic, mình chốt chuyện lớn nhất trước được không? Nửa team muốn làm microservices ngay từ đầu: catalog, cart, inventory và checkout, mỗi cái deploy riêng."
+  },
+  {
+   "s": "A",
+   "en": "I'd push back on that. We're eight backend developers. Four services means four pipelines, distributed tracing, and network calls where today we have plain method calls.",
+   "vi": "Mình không đồng ý lắm. Team mình chỉ có tám dev backend. Bốn service là bốn pipeline, phải có distributed tracing, và chỗ nào giờ đang là method call bình thường thì sẽ thành network call."
+  },
+  {
+   "s": "B",
+   "en": "But if we start with one big Spring Boot app, won't it turn into the same ball of mud as the old shop?",
+   "vi": "Nhưng nếu bắt đầu bằng một app Spring Boot to đùng, liệu nó có lại thành một đống code rối như shop cũ không?"
+  },
+  {
+   "s": "A",
+   "en": "Only if modules reach into each other's tables. I'm proposing a modular monolith: one artifact to deploy, but each module owns its own schema and talks to the others through public interfaces.",
+   "vi": "Chỉ khi các module thò tay vào bảng của nhau thôi. Mình đề xuất làm modular monolith: chỉ một bản deploy, nhưng mỗi module sở hữu schema riêng và nói chuyện với nhau qua interface public."
+  },
+  {
+   "s": "C",
+   "en": "From the product side, what does that buy us? My main worry is the site falling over in the middle of the sale.",
+   "vi": "Về phía product thì cách đó được lợi gì? Mình lo nhất là site sập giữa đợt sale."
+  },
+  {
+   "s": "A",
+   "en": "Speed now, and clean seams later. If one module really needs to scale on its own, we can pull it out without untangling shared tables first.",
+   "vi": "Bây giờ thì làm nhanh hơn, còn sau này thì có sẵn ranh giới rõ ràng. Nếu một module thật sự cần scale riêng, mình tách nó ra được mà không phải gỡ rối mấy bảng dùng chung trước."
+  },
+  {
+   "s": "B",
+   "en": "Fine, but the read load is the real risk. Three thousand requests per second on product pages can't all hit Postgres.",
+   "vi": "Ừ, nhưng rủi ro thật sự là tải đọc. Ba nghìn request mỗi giây vào trang sản phẩm thì không thể dồn hết xuống Postgres được."
+  },
+  {
+   "s": "A",
+   "en": "They won't. Product pages are read-heavy and rarely change, so we cache them in Redis and evict on every update. Search goes to Elasticsearch, fed by change events from the catalog.",
+   "say": "They won't. Product pages are reed-heavy and rarely change, so we cache them in Redis and evict on every update. Search goes to Elasticsearch, fed by change events from the catalog.",
+   "vi": "Không đâu. Trang sản phẩm đọc nhiều mà ít khi thay đổi, nên mình cache chúng trong Redis và evict mỗi khi có cập nhật. Còn tìm kiếm thì chạy trên Elasticsearch, được đổ dữ liệu từ các change event của catalog."
+  },
+  {
+   "s": "B",
+   "en": "And inventory? That's where the old shop oversold. During last year's flash sale we sold about two hundred units we simply didn't have.",
+   "vi": "Còn inventory thì sao? Đó chính là chỗ shop cũ bán lố. Đợt flash sale năm ngoái mình bán khoảng hai trăm sản phẩm mà thật ra trong kho không có."
+  },
+  {
+   "s": "A",
+   "en": "That's the one thing I won't cache. Stock is decremented in Postgres with a conditional update, only while the quantity is still above zero, inside the checkout transaction.",
+   "vi": "Đó là thứ duy nhất mình không cache. Tồn kho được trừ trong Postgres bằng một câu update có điều kiện, chỉ trừ khi số lượng vẫn còn lớn hơn không, và nằm trong transaction của checkout."
+  },
+  {
+   "s": "B",
+   "en": "Wouldn't that row become a hotspot? If ten thousand people want the same discounted TV, they'll all queue on one row lock.",
+   "vi": "Như vậy dòng đó không thành điểm nóng à? Nếu mười nghìn người cùng muốn mua một cái TV giảm giá, tất cả sẽ xếp hàng chờ cùng một row lock."
+  },
+  {
+   "s": "A",
+   "en": "Fair point. For flash-sale items we could split the stock into several rows and pick one at random. But let's measure before we build that.",
+   "vi": "Cũng đúng. Với hàng flash sale, mình có thể chia tồn kho ra nhiều dòng rồi chọn ngẫu nhiên một dòng. Nhưng đo đạc trước đã rồi hẵng làm."
+  },
+  {
+   "s": "C",
+   "en": "And the cart? Customers hate it when their cart suddenly disappears.",
+   "vi": "Còn giỏ hàng thì sao? Khách rất ghét khi giỏ hàng tự nhiên biến mất."
+  },
+  {
+   "s": "B",
+   "en": "I'd keep carts in Redis with persistence on, keyed by user, with a thirty-day expiry. Losing one is annoying, but it isn't money, so it doesn't need the main database.",
+   "vi": "Mình sẽ để giỏ hàng trong Redis có bật persistence, key theo user, hết hạn sau ba mươi ngày. Mất giỏ hàng thì khó chịu thật, nhưng không phải là tiền, nên không cần để trong database chính."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. So, the decision: a modular monolith on Spring Boot three, a schema per module, cached catalog reads, search on Elasticsearch, and inventory strictly in Postgres.",
+   "vi": "Đồng ý. Vậy chốt lại: modular monolith trên Spring Boot ba, mỗi module một schema, cache phần đọc catalog, tìm kiếm trên Elasticsearch, và inventory thì chỉ nằm trong Postgres."
+  },
+  {
+   "s": "B",
+   "en": "I'll write it up as a decision record and add an architecture test that fails the build if one module touches another module's tables or internal packages.",
+   "vi": "Mình sẽ viết lại thành một decision record và thêm một architecture test để build fail nếu module này đụng vào bảng hoặc package nội bộ của module khác."
+  },
+  {
+   "s": "A",
+   "en": "Great. And let's load-test at five times last year's peak by mid-April, so the sale isn't our first real test.",
+   "vi": "Tốt. Và mình load test ở mức gấp năm lần đỉnh năm ngoái trước giữa tháng Tư nhé, để đợt sale không phải là lần thử thật đầu tiên."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "push back on",
+   "pos": "phrasal verb",
+   "ipa": "/pʊʃ bæk ɑːn/",
+   "vi": "phản đối, không đồng ý (một cách lịch sự)",
+   "explain": "Dùng khi bạn đưa ra lý do để không chấp nhận một đề xuất hay yêu cầu.",
+   "example": "Our lead had to push back on the deadline because the security review wasn't done yet.",
+   "exampleVi": "Lead của tụi mình phải phản đối deadline đó vì phần review bảo mật vẫn chưa xong.",
+   "collocations": [
+    "push back on a proposal",
+    "push back on the deadline",
+    "push back hard on"
+   ]
+  },
+  {
+   "w": "ball of mud",
+   "pos": "noun phrase",
+   "ipa": "/bɑːl əv mʌd/",
+   "vi": "đống code rối, không có cấu trúc",
+   "explain": "Cách nói vui chỉ một hệ thống lớn mà các phần dính chặt vào nhau, không còn ranh giới rõ ràng.",
+   "example": "Without clear module boundaries, the billing app slowly became a ball of mud.",
+   "exampleVi": "Không có ranh giới module rõ ràng, app billing dần dần thành một đống code rối.",
+   "collocations": [
+    "a big ball of mud",
+    "turn into a ball of mud"
+   ]
+  },
+  {
+   "w": "modular monolith",
+   "pos": "noun phrase",
+   "ipa": "/ˈmɑːdʒələr ˈmɑːnəlɪθ/",
+   "vi": "modular monolith, một khối nhưng chia module rõ ràng",
+   "explain": "Ứng dụng chỉ deploy một lần nhưng bên trong chia thành các module có ranh giới và dữ liệu riêng.",
+   "example": "We chose a modular monolith because the team was too small to run ten services.",
+   "exampleVi": "Tụi mình chọn modular monolith vì team quá nhỏ để vận hành mười service.",
+   "collocations": [
+    "start with a modular monolith",
+    "a well-structured modular monolith"
+   ]
+  },
+  {
+   "w": "falling over",
+   "pos": "phrasal verb",
+   "ipa": "/ˈfɑːlɪŋ ˈoʊvər/",
+   "vi": "sập, ngừng hoạt động (hệ thống)",
+   "explain": "Cách nói thân mật khi một hệ thống bị quá tải và ngừng phục vụ người dùng.",
+   "example": "The reporting service kept falling over whenever someone exported a full year of data.",
+   "exampleVi": "Service báo cáo cứ sập mỗi khi có người export dữ liệu cả năm.",
+   "collocations": [
+    "fall over under load",
+    "stop the site falling over"
+   ]
+  },
+  {
+   "w": "seams",
+   "pos": "noun",
+   "ipa": "/siːmz/",
+   "vi": "đường ranh giới để tách hệ thống",
+   "explain": "Những chỗ trong code có thể tách ra hoặc thay thế một phần mà không ảnh hưởng phần còn lại.",
+   "example": "Good interfaces give you seams where you can swap out a component later.",
+   "exampleVi": "Interface tốt cho bạn những ranh giới để sau này có thể thay một component.",
+   "collocations": [
+    "clean seams",
+    "find the seams",
+    "natural seams"
+   ]
+  },
+  {
+   "w": "read-heavy",
+   "pos": "adjective",
+   "ipa": "/ˈriːd ˌhevi/",
+   "vi": "đọc nhiều hơn ghi",
+   "explain": "Mô tả hệ thống hoặc dữ liệu có lượt đọc vượt xa lượt ghi, nên rất hợp để cache.",
+   "example": "A read-heavy workload like a news site benefits a lot from read replicas.",
+   "exampleVi": "Một workload đọc nhiều như trang tin tức được lợi rất nhiều từ read replica.",
+   "collocations": [
+    "read-heavy workload",
+    "read-heavy traffic"
+   ]
+  },
+  {
+   "w": "evict",
+   "pos": "verb",
+   "ipa": "/ɪˈvɪkt/",
+   "vi": "xóa khỏi cache",
+   "explain": "Loại bỏ một mục khỏi cache, thường khi dữ liệu gốc thay đổi hoặc cache đầy.",
+   "example": "When a price changes, we evict the product entry so the next request loads fresh data.",
+   "exampleVi": "Khi giá thay đổi, tụi mình xóa entry sản phẩm khỏi cache để request sau tải dữ liệu mới.",
+   "collocations": [
+    "evict from the cache",
+    "evict on update",
+    "evict the entry"
+   ]
+  },
+  {
+   "w": "oversold",
+   "pos": "verb",
+   "ipa": "/ˌoʊvərˈsoʊld/",
+   "vi": "bán lố, bán quá số lượng tồn kho",
+   "explain": "Bán nhiều hơn số hàng thực sự có, thường do kiểm tra tồn kho không chính xác khi có nhiều request cùng lúc.",
+   "example": "The airline oversold the flight, so three passengers had to take the next one.",
+   "exampleVi": "Hãng bay bán lố vé, nên ba hành khách phải đi chuyến sau.",
+   "collocations": [
+    "get oversold",
+    "oversold stock",
+    "avoid overselling"
+   ]
+  },
+  {
+   "w": "hotspot",
+   "pos": "noun",
+   "ipa": "/ˈhɑːtspɑːt/",
+   "vi": "điểm nóng, chỗ bị tranh chấp nhiều",
+   "explain": "Một dòng dữ liệu, key hay node nhận lượng truy cập dồn vào quá nhiều so với phần còn lại.",
+   "example": "The global counter table became a hotspot once traffic doubled.",
+   "exampleVi": "Bảng counter dùng chung thành điểm nóng khi traffic tăng gấp đôi.",
+   "collocations": [
+    "become a hotspot",
+    "write hotspot",
+    "avoid hotspots"
+   ]
+  },
+  {
+   "w": "decision record",
+   "pos": "noun phrase",
+   "ipa": "/dɪˈsɪʒən ˈrekərd/",
+   "vi": "bản ghi quyết định kiến trúc",
+   "explain": "Một tài liệu ngắn ghi lại một quyết định kỹ thuật, bối cảnh và hệ quả của nó.",
+   "example": "New joiners read the decision record to understand why we picked Kafka.",
+   "exampleVi": "Người mới đọc decision record để hiểu vì sao tụi mình chọn Kafka.",
+   "collocations": [
+    "write a decision record",
+    "architecture decision record"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Pattern: Database per service",
+   "url": "https://microservices.io/patterns/data/database-per-service.html",
+   "license": "Copyright © Chris Richardson. All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

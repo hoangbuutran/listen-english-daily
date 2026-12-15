@@ -1,0 +1,224 @@
+{
+ "id": "gen-031",
+ "area": "general",
+ "group": "beginner",
+ "order": 131,
+ "level": "beginner",
+ "topic": "work",
+ "title": "Can you help me find a few things?",
+ "titleVi": "Bạn giúp mình tìm vài thứ được không?",
+ "scenario": "On his first day at a new office, Tom asks his coworker Jenny where to find printer paper, a stapler and pens, and she offers to show him a cafe because the coffee machine is broken.",
+ "tags": [
+  "office",
+  "first day",
+  "coworkers",
+  "asking for help"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tom",
+   "gender": "male",
+   "role": "New employee",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Jenny",
+   "gender": "female",
+   "role": "Coworker",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi, Jenny. Sorry, can you help me find a few things?",
+   "vi": "Chào Jenny. Xin lỗi, bạn giúp mình tìm vài thứ được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure, Tom. It's your first day. What do you need?",
+   "vi": "Được chứ, Tom. Hôm nay là ngày đầu của bạn mà. Bạn cần gì?"
+  },
+  {
+   "s": "A",
+   "en": "First, some paper for the printer.",
+   "vi": "Trước tiên là giấy cho máy in."
+  },
+  {
+   "s": "B",
+   "en": "It's in the supply cabinet, next to the kitchen.",
+   "vi": "Trong tủ văn phòng phẩm, cạnh phòng bếp."
+  },
+  {
+   "s": "A",
+   "en": "Thanks. And do we have a stapler?",
+   "vi": "Cảm ơn. Mà ở đây có cái dập ghim nào không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. Check the top drawer of your desk.",
+   "vi": "Có. Bạn xem ngăn kéo trên cùng của bàn bạn ấy."
+  },
+  {
+   "s": "A",
+   "en": "Oh, here it is. Great. What about pens?",
+   "vi": "Ồ, đây rồi. Tuyệt. Còn bút thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Pens are in the cabinet too. Help yourself.",
+   "vi": "Bút cũng ở trong tủ đó. Cứ lấy tự nhiên nhé."
+  },
+  {
+   "s": "A",
+   "en": "One more thing. Where can I get coffee?",
+   "vi": "Thêm một chuyện nữa. Mình lấy cà phê ở đâu?"
+  },
+  {
+   "s": "B",
+   "en": "In the kitchen. But the machine is broken today.",
+   "vi": "Trong bếp. Nhưng hôm nay máy hỏng rồi."
+  },
+  {
+   "s": "A",
+   "en": "Oh no. I really need a coffee.",
+   "vi": "Ôi không. Mình đang cần cà phê lắm."
+  },
+  {
+   "s": "B",
+   "en": "Don't worry. There's a nice cafe downstairs. I can show you.",
+   "vi": "Đừng lo. Dưới nhà có quán cà phê ngon lắm. Mình dẫn bạn đi."
+  },
+  {
+   "s": "A",
+   "en": "That's very kind of you. Is now okay?",
+   "vi": "Bạn tốt quá. Đi bây giờ được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure, let's go. I need one too.",
+   "vi": "Được, đi thôi. Mình cũng đang cần một ly."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "printer",
+   "pos": "noun",
+   "ipa": "/ˈprɪntər/",
+   "vi": "máy in",
+   "explain": "Máy dùng để in tài liệu từ máy tính ra giấy.",
+   "example": "The printer on the second floor is out of ink.",
+   "exampleVi": "Máy in ở tầng hai hết mực rồi.",
+   "collocations": [
+    "printer paper",
+    "the printer is jammed",
+    "send it to the printer"
+   ]
+  },
+  {
+   "w": "supply cabinet",
+   "pos": "noun phrase",
+   "ipa": "/səˈplaɪ ˈkæbɪnət/",
+   "vi": "tủ đựng văn phòng phẩm",
+   "explain": "Tủ trong văn phòng để giấy, bút và các đồ dùng chung.",
+   "example": "We keep the envelopes in the supply cabinet.",
+   "exampleVi": "Chúng tôi để phong bì trong tủ văn phòng phẩm.",
+   "collocations": [
+    "the office supply cabinet",
+    "check the supply cabinet",
+    "lock the supply cabinet"
+   ]
+  },
+  {
+   "w": "stapler",
+   "pos": "noun",
+   "ipa": "/ˈsteɪplər/",
+   "vi": "cái dập ghim",
+   "explain": "Dụng cụ bấm ghim để kẹp nhiều tờ giấy lại với nhau.",
+   "example": "Can I borrow your stapler for a second?",
+   "exampleVi": "Cho mình mượn cái dập ghim một chút được không?",
+   "collocations": [
+    "borrow a stapler",
+    "use the stapler",
+    "stapler and tape"
+   ]
+  },
+  {
+   "w": "top drawer",
+   "pos": "noun phrase",
+   "ipa": "/tɑːp drɔːr/",
+   "vi": "ngăn kéo trên cùng",
+   "explain": "Ngăn kéo cao nhất của bàn hoặc tủ.",
+   "example": "The keys are in the top drawer of my desk.",
+   "exampleVi": "Chìa khóa ở ngăn kéo trên cùng của bàn tôi.",
+   "collocations": [
+    "in the top drawer",
+    "open the top drawer",
+    "the bottom drawer"
+   ]
+  },
+  {
+   "w": "here it is",
+   "pos": "phrase",
+   "ipa": "/ˈhɪr ɪt ɪz/",
+   "vi": "đây rồi",
+   "explain": "Câu nói khi bạn vừa tìm thấy thứ mình đang tìm.",
+   "example": "Where's my phone? Oh, here it is, in my bag.",
+   "exampleVi": "Điện thoại mình đâu rồi? À, đây rồi, trong túi.",
+   "collocations": [
+    "oh, here it is",
+    "here it is, finally",
+    "here they are"
+   ]
+  },
+  {
+   "w": "help yourself",
+   "pos": "phrase",
+   "ipa": "/help jərˈself/",
+   "vi": "cứ tự nhiên lấy",
+   "explain": "Lời mời ai đó cứ tự lấy thứ họ cần mà không cần hỏi.",
+   "example": "There's fruit on the table. Help yourself.",
+   "exampleVi": "Có trái cây trên bàn đó. Cứ tự nhiên lấy nhé.",
+   "collocations": [
+    "please help yourself",
+    "help yourself to coffee",
+    "help yourselves"
+   ]
+  },
+  {
+   "w": "broken",
+   "pos": "adjective",
+   "ipa": "/ˈbroʊkən/",
+   "vi": "hỏng, bị hư",
+   "explain": "Không còn hoạt động được.",
+   "example": "The elevator is broken, so we have to walk.",
+   "exampleVi": "Thang máy hỏng rồi, nên mình phải đi bộ.",
+   "collocations": [
+    "broken again",
+    "a broken window",
+    "the machine is broken"
+   ]
+  },
+  {
+   "w": "downstairs",
+   "pos": "adverb",
+   "ipa": "/ˌdaʊnˈsterz/",
+   "vi": "ở tầng dưới",
+   "explain": "Ở tầng thấp hơn trong cùng tòa nhà.",
+   "example": "Your package is downstairs at the front desk.",
+   "exampleVi": "Gói hàng của bạn ở quầy lễ tân dưới nhà.",
+   "collocations": [
+    "go downstairs",
+    "wait downstairs",
+    "the shop downstairs"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

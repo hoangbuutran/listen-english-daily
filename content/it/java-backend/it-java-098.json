@@ -1,0 +1,287 @@
+{
+ "id": "it-java-098",
+ "area": "it",
+ "group": "java-backend",
+ "order": 98,
+ "level": "upper-intermediate",
+ "topic": "system-design",
+ "title": "Choosing Between SQL and NoSQL",
+ "titleVi": "Chọn giữa SQL và NoSQL",
+ "scenario": "A developer wants MongoDB for hotel content that thirty suppliers send in different shapes; his tech lead walks him through access patterns, data size and joins with bookings, and they settle on Postgres with typed columns plus a JSONB column and a GIN index.",
+ "tags": [
+  "system-design",
+  "sql",
+  "nosql",
+  "postgresql",
+  "jsonb",
+  "data-modeling"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tom",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Rachel, got a minute? I'd like your opinion before I write the proposal for the hotel content store.",
+   "vi": "Chị Rachel, chị rảnh một phút không? Em muốn hỏi ý kiến chị trước khi viết đề xuất cho kho lưu nội dung khách sạn."
+  },
+  {
+   "s": "B",
+   "en": "Sure. Is this the supplier import?",
+   "vi": "Được em. Là phần import dữ liệu từ nhà cung cấp phải không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. We pull hotel descriptions from thirty suppliers, and each one sends a different JSON shape. I'm thinking MongoDB, since the data has no fixed schema.",
+   "vi": "Dạ đúng. Mình lấy mô tả khách sạn từ ba mươi nhà cung cấp, mà mỗi bên gửi JSON một kiểu. Em đang nghĩ tới MongoDB, vì dữ liệu này không có schema cố định."
+  },
+  {
+   "s": "B",
+   "en": "I'm not against it, but let's look at the access patterns first. How is the data read?",
+   "vi": "Chị không phản đối, nhưng mình xem cách truy cập dữ liệu trước đã. Dữ liệu được đọc như thế nào?"
+  },
+  {
+   "s": "A",
+   "en": "Mostly by hotel ID, when someone opens a hotel page. Sometimes it's filtered by city and amenities, like a pool or free parking.",
+   "vi": "Chủ yếu là đọc theo hotel ID, khi có người mở trang khách sạn. Đôi khi thì lọc theo thành phố và tiện ích, như hồ bơi hay chỗ đỗ xe miễn phí."
+  },
+  {
+   "s": "B",
+   "en": "And writes?",
+   "vi": "Còn phần ghi thì sao?"
+  },
+  {
+   "s": "A",
+   "en": "A nightly import of about two million documents, plus small updates during the day. Nothing really transactional.",
+   "vi": "Mỗi đêm import khoảng hai triệu document, cộng thêm vài cập nhật nhỏ trong ngày. Không có gì thực sự cần transaction."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Honest question, then: what would MongoDB give us that Postgres with a JSONB column doesn't?",
+   "say": "Okay. Honest question, then: what would Mongo DB give us that Postgres with a JSON B column doesn't?",
+   "vi": "Được. Vậy chị hỏi thật nhé: MongoDB cho mình được cái gì mà Postgres với một cột JSONB không có?"
+  },
+  {
+   "s": "A",
+   "en": "Flexible documents, mainly. But I guess JSONB stores flexible documents too. Can we index inside it?",
+   "say": "Flexible documents, mainly. But I guess JSON B stores flexible documents too. Can we index inside it?",
+   "vi": "Chủ yếu là document linh hoạt ạ. Nhưng chắc JSONB cũng lưu document linh hoạt được. Mình có index bên trong nó được không chị?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. A GIN index supports containment queries, so finding hotels with a pool works fine. For the city, I'd pull it out into a normal column.",
+   "say": "Yes. A gin index supports containment queries, so finding hotels with a pool works fine. For the city, I'd pull it out into a normal column.",
+   "vi": "Được. GIN index hỗ trợ query kiểu containment, nên tìm khách sạn có hồ bơi chạy tốt. Còn thành phố thì chị sẽ tách ra thành một cột bình thường."
+  },
+  {
+   "s": "A",
+   "en": "Hmm, what about scale, though? Isn't NoSQL supposed to scale better?",
+   "vi": "Hmm, nhưng còn khả năng scale thì sao chị? Không phải NoSQL scale tốt hơn à?"
+  },
+  {
+   "s": "B",
+   "en": "Two million documents is small. One Postgres instance handles that easily. Horizontal scaling only matters when a single machine really can't keep up.",
+   "vi": "Hai triệu document là nhỏ thôi. Một instance Postgres xử lý thoải mái. Horizontal scaling chỉ quan trọng khi một máy thật sự không theo kịp."
+  },
+  {
+   "s": "A",
+   "en": "Fair. There's one more thing: bookings already live in Postgres, and the reports sometimes join hotel content with bookings.",
+   "vi": "Cũng đúng ạ. Còn một chuyện nữa: dữ liệu booking vốn đã nằm trong Postgres, và báo cáo đôi khi phải join nội dung khách sạn với booking."
+  },
+  {
+   "s": "B",
+   "en": "That's a strong argument for staying. A second database means new backups, new monitoring, and keeping data in sync between the two.",
+   "vi": "Đó là lý do rất mạnh để ở lại. Thêm một database nghĩa là thêm khâu backup, thêm monitoring, và phải đồng bộ dữ liệu giữa hai bên."
+  },
+  {
+   "s": "A",
+   "en": "So, no NoSQL ever?",
+   "vi": "Vậy là không bao giờ dùng NoSQL ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Not at all. For billions of price snapshots, a wide-column store might make sense. Right tool for the job, not a new tool for every job.",
+   "vi": "Không phải vậy. Nếu có ngày mình lưu hàng tỷ snapshot giá, một wide-column store có thể hợp lý. Chọn đúng công cụ cho đúng việc, chứ không phải mỗi việc lại thêm một công cụ mới."
+  },
+  {
+   "s": "A",
+   "en": "Okay, I'm convinced. So, one hotel table, typed columns for city and star rating, and a JSONB column for the supplier-specific details.",
+   "say": "Okay, I'm convinced. So, one hotel table, typed columns for city and star rating, and a JSON B column for the supplier-specific details.",
+   "vi": "Dạ, em bị thuyết phục rồi. Vậy là một bảng hotel, các cột có kiểu rõ ràng cho thành phố và hạng sao, và một cột JSONB cho các chi tiết riêng của từng nhà cung cấp."
+  },
+  {
+   "s": "B",
+   "en": "Good. And keep each supplier's original payload untouched, so we can re-import if our mapping has a bug.",
+   "vi": "Tốt. Và giữ nguyên payload gốc của từng nhà cung cấp, để mình import lại được nếu phần mapping bị bug."
+  },
+  {
+   "s": "A",
+   "en": "Got it. I'll benchmark the filters with two million rows on staging and update the proposal by Thursday.",
+   "vi": "Em hiểu rồi. Em sẽ benchmark các bộ lọc với hai triệu dòng trên staging và cập nhật đề xuất trước thứ Năm."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "fixed schema",
+   "pos": "noun phrase",
+   "ipa": "/fɪkst ˈskiːmə/",
+   "vi": "schema cố định",
+   "explain": "Cấu trúc dữ liệu được định nghĩa trước, mọi bản ghi đều có cùng các trường và kiểu dữ liệu.",
+   "example": "Event payloads change often, so a fixed schema would slow the team down.",
+   "exampleVi": "Payload của event thay đổi thường xuyên, nên một schema cố định sẽ làm team chậm lại.",
+   "collocations": [
+    "no fixed schema",
+    "enforce a fixed schema"
+   ]
+  },
+  {
+   "w": "access patterns",
+   "pos": "noun phrase",
+   "ipa": "/ˈækses ˈpætərnz/",
+   "vi": "cách truy cập dữ liệu",
+   "explain": "Cách ứng dụng đọc và ghi dữ liệu: theo khóa nào, lọc gì, bao lâu một lần.",
+   "example": "Before choosing a database, list the access patterns your screens actually need.",
+   "exampleVi": "Trước khi chọn database, hãy liệt kê cách truy cập dữ liệu mà các màn hình thực sự cần.",
+   "collocations": [
+    "main access patterns",
+    "design around access patterns"
+   ]
+  },
+  {
+   "w": "containment",
+   "pos": "noun",
+   "ipa": "/kənˈteɪnmənt/",
+   "vi": "containment, kiểm tra chứa trong",
+   "explain": "Kiểu query kiểm tra một document JSON có chứa một cấu trúc hay giá trị cho trước hay không.",
+   "example": "The containment check finds every product whose tags include organic.",
+   "exampleVi": "Phép kiểm tra containment tìm mọi sản phẩm có tag organic.",
+   "collocations": [
+    "containment query",
+    "containment operator"
+   ]
+  },
+  {
+   "w": "pull it out",
+   "pos": "phrasal verb",
+   "ipa": "/pʊl ɪt aʊt/",
+   "vi": "tách ra riêng",
+   "explain": "Ở đây là tách một trường ra khỏi khối dữ liệu chung để thành một cột riêng.",
+   "example": "The status field is queried all the time, so let's pull it out of the JSON.",
+   "exampleVi": "Trường status bị query liên tục, nên mình tách nó ra khỏi JSON đi.",
+   "collocations": [
+    "pull it out into a column",
+    "pull out a field"
+   ]
+  },
+  {
+   "w": "horizontal scaling",
+   "pos": "noun phrase",
+   "ipa": "/ˌhɔːrəˈzɑːntəl ˈskeɪlɪŋ/",
+   "vi": "mở rộng theo chiều ngang (scale ngang)",
+   "explain": "Tăng khả năng xử lý bằng cách thêm nhiều máy thay vì nâng cấp một máy.",
+   "example": "Stateless services make horizontal scaling much easier.",
+   "exampleVi": "Service không lưu trạng thái giúp scale ngang dễ hơn nhiều.",
+   "collocations": [
+    "support horizontal scaling",
+    "horizontal scaling versus vertical scaling"
+   ]
+  },
+  {
+   "w": "keep up",
+   "pos": "phrasal verb",
+   "ipa": "/kiːp ʌp/",
+   "vi": "theo kịp",
+   "explain": "Xử lý kịp với tốc độ công việc hoặc dữ liệu đổ vào.",
+   "example": "The consumers can't keep up with the traffic, so the lag keeps growing.",
+   "exampleVi": "Consumer không theo kịp traffic, nên độ trễ cứ tăng mãi.",
+   "collocations": [
+    "keep up with demand",
+    "can't keep up"
+   ]
+  },
+  {
+   "w": "in sync",
+   "pos": "phrase",
+   "ipa": "/ɪn sɪŋk/",
+   "vi": "đồng bộ",
+   "explain": "Hai nơi có cùng dữ liệu, cập nhật khớp với nhau.",
+   "example": "A nightly job keeps the search index in sync with the main database.",
+   "exampleVi": "Một job chạy hằng đêm giữ search index đồng bộ với database chính.",
+   "collocations": [
+    "keep in sync",
+    "out of sync",
+    "stay in sync"
+   ]
+  },
+  {
+   "w": "wide-column store",
+   "pos": "noun phrase",
+   "ipa": "/ˌwaɪd ˈkɑːləm stɔːr/",
+   "vi": "kho dữ liệu dạng cột rộng",
+   "explain": "Loại NoSQL lưu dữ liệu theo hàng với rất nhiều cột linh hoạt, hợp với lượng ghi lớn và truy vấn theo khóa.",
+   "example": "Sensor readings from a million devices went into a wide-column store.",
+   "exampleVi": "Dữ liệu cảm biến từ một triệu thiết bị được đưa vào một wide-column store.",
+   "collocations": [
+    "use a wide-column store",
+    "wide-column database"
+   ]
+  },
+  {
+   "w": "right tool for the job",
+   "pos": "idiom",
+   "ipa": "/raɪt tuːl fɔːr ðə dʒɑːb/",
+   "vi": "đúng công cụ cho đúng việc",
+   "explain": "Chọn giải pháp phù hợp nhất với vấn đề cụ thể, thay vì dùng một thứ cho mọi việc.",
+   "example": "A spreadsheet was the right tool for the job until the data reached a million rows.",
+   "exampleVi": "Bảng tính là công cụ phù hợp cho tới khi dữ liệu lên tới một triệu dòng.",
+   "collocations": [
+    "pick the right tool for the job",
+    "not the right tool for the job"
+   ]
+  },
+  {
+   "w": "untouched",
+   "pos": "adjective",
+   "ipa": "/ʌnˈtʌtʃt/",
+   "vi": "giữ nguyên, không bị thay đổi",
+   "explain": "Không bị sửa đổi hay xử lý gì.",
+   "example": "We keep the uploaded file untouched and store the cleaned version separately.",
+   "exampleVi": "Tụi mình giữ nguyên file được upload và lưu bản đã làm sạch riêng.",
+   "collocations": [
+    "leave it untouched",
+    "keep the original untouched"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "PostgreSQL Documentation: JSON Types (jsonb indexing)",
+   "url": "https://www.postgresql.org/docs/current/datatype-json.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  },
+  {
+   "title": "Polyglot Persistence (Martin Fowler)",
+   "url": "https://martinfowler.com/bliki/PolyglotPersistence.html",
+   "license": "© Martin Fowler — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

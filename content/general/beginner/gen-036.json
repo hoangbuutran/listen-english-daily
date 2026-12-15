@@ -1,0 +1,248 @@
+{
+ "id": "gen-036",
+ "area": "general",
+ "group": "beginner",
+ "order": 136,
+ "level": "beginner",
+ "topic": "daily-life",
+ "title": "First time at the laundromat",
+ "titleVi": "Lần đầu đi tiệm giặt tự động",
+ "scenario": "Minh's washing machine is broken, so he goes to a laundromat for the first time; a woman shows him how the machines work and spots a red sock in with his white shirts just in time.",
+ "tags": [
+  "laundry",
+  "laundromat",
+  "daily life",
+  "asking for help"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "First-time customer",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Helen",
+   "gender": "female",
+   "role": "Regular customer",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Excuse me. Do you know how these machines work?",
+   "vi": "Xin lỗi chị. Chị có biết mấy cái máy này dùng thế nào không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. Is this your first time at the laundromat?",
+   "vi": "Biết chứ. Lần đầu anh đến tiệm giặt à?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. My washing machine broke, and I need to do laundry.",
+   "vi": "Vâng. Máy giặt nhà tôi hỏng, mà tôi cần giặt đồ."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Put your clothes in, then add detergent here.",
+   "vi": "Được. Anh cho quần áo vào, rồi đổ bột giặt vào chỗ này."
+  },
+  {
+   "s": "A",
+   "en": "Oh. I don't have any detergent.",
+   "vi": "Ơ. Tôi không có bột giặt."
+  },
+  {
+   "s": "B",
+   "en": "No problem. You can buy a small box from that machine.",
+   "vi": "Không sao. Anh có thể mua một hộp nhỏ ở cái máy kia."
+  },
+  {
+   "s": "A",
+   "en": "Great. And how do I pay?",
+   "vi": "Tuyệt. Còn trả tiền thế nào ạ?"
+  },
+  {
+   "s": "B",
+   "en": "It takes coins. Four dollars for one wash.",
+   "vi": "Máy nhận tiền xu. Bốn đô một lần giặt."
+  },
+  {
+   "s": "A",
+   "en": "Hot water or cold water?",
+   "vi": "Nước nóng hay nước lạnh ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Cold is better. Hot water can shrink your clothes.",
+   "vi": "Nước lạnh tốt hơn. Nước nóng có thể làm quần áo bị co."
+  },
+  {
+   "s": "A",
+   "en": "Okay, cold. Let me put everything in.",
+   "vi": "Vâng, nước lạnh. Để tôi cho hết đồ vào."
+  },
+  {
+   "s": "B",
+   "en": "Wait! A red sock? Take it out, or everything turns pink!",
+   "vi": "Khoan! Tất đỏ kìa? Lấy ra đi, không thì đồ trắng thành màu hồng hết!"
+  },
+  {
+   "s": "A",
+   "en": "Phew. Thanks. How long is the wash?",
+   "vi": "Phù. Cảm ơn chị. Giặt mất bao lâu ạ?"
+  },
+  {
+   "s": "B",
+   "en": "About thirty minutes. Then use the dryer over there.",
+   "vi": "Khoảng ba mươi phút. Sau đó anh dùng máy sấy đằng kia."
+  },
+  {
+   "s": "A",
+   "en": "Thank you so much. You're a lifesaver.",
+   "vi": "Cảm ơn chị nhiều. Chị đúng là cứu tinh của tôi."
+  },
+  {
+   "s": "B",
+   "en": "Ha, no problem. Fold your clothes while they're warm.",
+   "vi": "Ha, không có gì. Anh nhớ gấp đồ lúc còn ấm nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "laundromat",
+   "pos": "noun",
+   "ipa": "/ˈlɑːndrəmæt/",
+   "vi": "tiệm giặt tự động",
+   "explain": "Cửa hàng có nhiều máy giặt và máy sấy, khách tự giặt và trả tiền.",
+   "example": "There's a laundromat across the street from my apartment.",
+   "exampleVi": "Có một tiệm giặt tự động đối diện căn hộ của tôi.",
+   "collocations": [
+    "go to the laundromat",
+    "an all-night laundromat",
+    "the local laundromat"
+   ]
+  },
+  {
+   "w": "do laundry",
+   "pos": "phrase",
+   "ipa": "/duː ˈlɑːndri/",
+   "vi": "giặt đồ",
+   "explain": "Giặt quần áo, thường là cả một mẻ.",
+   "example": "I usually do laundry on Sunday morning.",
+   "exampleVi": "Tôi thường giặt đồ vào sáng Chủ nhật.",
+   "collocations": [
+    "do the laundry",
+    "do laundry once a week",
+    "need to do laundry"
+   ]
+  },
+  {
+   "w": "washing machine",
+   "pos": "noun",
+   "ipa": "/ˈwɑːʃɪŋ məˌʃiːn/",
+   "vi": "máy giặt",
+   "explain": "Máy dùng để giặt quần áo.",
+   "example": "Our washing machine makes a lot of noise.",
+   "exampleVi": "Máy giặt nhà mình kêu to lắm.",
+   "collocations": [
+    "turn on the washing machine",
+    "a new washing machine",
+    "load the washing machine"
+   ]
+  },
+  {
+   "w": "detergent",
+   "pos": "noun",
+   "ipa": "/dɪˈtɜːrdʒənt/",
+   "vi": "bột giặt, nước giặt",
+   "explain": "Chất tẩy rửa dùng khi giặt quần áo.",
+   "example": "Don't use too much detergent.",
+   "exampleVi": "Đừng dùng quá nhiều bột giặt.",
+   "collocations": [
+    "laundry detergent",
+    "add detergent",
+    "a box of detergent"
+   ]
+  },
+  {
+   "w": "shrink",
+   "pos": "verb",
+   "ipa": "/ʃrɪŋk/",
+   "vi": "co lại (quần áo)",
+   "explain": "Quần áo nhỏ lại sau khi giặt, thường do nước nóng.",
+   "example": "My new sweater will shrink in hot water.",
+   "exampleVi": "Cái áo len mới của tôi sẽ bị co nếu giặt nước nóng.",
+   "collocations": [
+    "shrink in the wash",
+    "won't shrink",
+    "shrink a size"
+   ]
+  },
+  {
+   "w": "take it out",
+   "pos": "phrase",
+   "ipa": "/teɪk ɪt aʊt/",
+   "vi": "lấy nó ra",
+   "explain": "Lấy một vật ra khỏi chỗ nó đang nằm.",
+   "example": "The cake is ready. Take it out of the oven.",
+   "exampleVi": "Bánh chín rồi. Lấy nó ra khỏi lò đi.",
+   "collocations": [
+    "take it out of the bag",
+    "take it out now",
+    "take out the trash"
+   ]
+  },
+  {
+   "w": "dryer",
+   "pos": "noun",
+   "ipa": "/ˈdraɪər/",
+   "vi": "máy sấy (quần áo)",
+   "explain": "Máy làm khô quần áo sau khi giặt.",
+   "example": "Put the towels in the dryer for forty minutes.",
+   "exampleVi": "Cho khăn vào máy sấy bốn mươi phút.",
+   "collocations": [
+    "put it in the dryer",
+    "a clothes dryer",
+    "the dryer is full"
+   ]
+  },
+  {
+   "w": "lifesaver",
+   "pos": "noun",
+   "ipa": "/ˈlaɪfˌseɪvər/",
+   "vi": "cứu tinh",
+   "explain": "Người hoặc vật giúp bạn rất nhiều đúng lúc bạn cần.",
+   "example": "Thanks for the umbrella. You're a lifesaver!",
+   "exampleVi": "Cảm ơn vì cây dù nhé. Bạn đúng là cứu tinh!",
+   "collocations": [
+    "you're a lifesaver",
+    "a real lifesaver",
+    "a total lifesaver"
+   ]
+  },
+  {
+   "w": "fold",
+   "pos": "verb",
+   "ipa": "/foʊld/",
+   "vi": "gấp (quần áo, giấy)",
+   "explain": "Gập quần áo hoặc giấy lại cho gọn.",
+   "example": "Can you help me fold these towels?",
+   "exampleVi": "Bạn giúp mình gấp mấy cái khăn này được không?",
+   "collocations": [
+    "fold clothes",
+    "fold the laundry",
+    "fold it in half"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

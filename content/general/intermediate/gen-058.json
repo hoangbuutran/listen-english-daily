@@ -1,0 +1,262 @@
+{
+ "id": "gen-058",
+ "area": "general",
+ "group": "intermediate",
+ "order": 158,
+ "level": "intermediate",
+ "topic": "Điện thoại di động thu tín hiệu kém",
+ "title": "You're breaking up!",
+ "titleVi": "Anh nghe không rõ, tín hiệu chập chờn!",
+ "scenario": "A man calls his wife from a delayed train to arrange a pick-up, but the call keeps cutting out in tunnels and weak-signal areas.",
+ "tags": [
+  "phone call",
+  "bad signal",
+  "train",
+  "pick-up"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Husband, on a train",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Kate",
+   "gender": "female",
+   "role": "Wife, at home",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi, Kate, it's me. I'm on the train. Can you hear me?",
+   "vi": "Alo, Kate, anh đây. Anh đang ở trên tàu. Em nghe rõ không?"
+  },
+  {
+   "s": "B",
+   "en": "Hi! Yes, but you sound a bit far away. Is everything okay?",
+   "vi": "Anh hả! Nghe được, nhưng tiếng anh hơi xa xa. Mọi chuyện ổn chứ?"
+  },
+  {
+   "s": "A",
+   "en": "Yeah. I just wanted to tell you the train's running late. About forty minutes.",
+   "vi": "Ừ. Anh chỉ muốn báo là tàu bị trễ. Khoảng bốn mươi phút."
+  },
+  {
+   "s": "B",
+   "en": "Forty minutes? So you'll get in around... Sorry, you're breaking up. Say that again?",
+   "vi": "Bốn mươi phút á? Vậy anh sẽ tới khoảng... Xin lỗi, tiếng anh bị ngắt quãng. Anh nói lại được không?"
+  },
+  {
+   "s": "A",
+   "en": "I said forty minutes late. There's a problem with the tracks near the city.",
+   "vi": "Anh nói là trễ bốn mươi phút. Đường ray gần thành phố có sự cố."
+  },
+  {
+   "s": "B",
+   "en": "Okay, got it. Do you still want me to pick you up at the station?",
+   "vi": "Rồi, em hiểu rồi. Anh vẫn muốn em ra ga đón chứ?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, please. That would be great. I've got two heavy bags with me.",
+   "vi": "Ừ, em đón anh nhé. Vậy thì tốt quá. Anh đang mang hai cái túi nặng."
+  },
+  {
+   "s": "B",
+   "en": "Fine. Which exit should I wait at? Hello? Tuan?",
+   "vi": "Được. Em nên đợi ở cửa ra nào? Alo? Anh Tuấn?"
+  },
+  {
+   "s": "A",
+   "en": "Sorry, I lost you for a second. We just went through a tunnel. I've only got one bar now.",
+   "vi": "Xin lỗi, vừa rồi mất sóng một chút. Tàu vừa chạy qua đường hầm. Giờ anh chỉ còn một vạch sóng."
+  },
+  {
+   "s": "B",
+   "en": "That's okay. I was asking about the exit. The north one or the south one?",
+   "vi": "Không sao. Em hỏi là đợi ở cửa nào. Cửa bắc hay cửa nam?"
+  },
+  {
+   "s": "A",
+   "en": "The north exit is better. There's less traffic there in the evening.",
+   "vi": "Cửa bắc tốt hơn. Buổi tối bên đó ít xe hơn."
+  },
+  {
+   "s": "B",
+   "en": "North exit, okay. Text me when you're ten minutes away, just in case the call drops again.",
+   "vi": "Cửa bắc, được rồi. Còn mười phút nữa tới thì anh nhắn tin cho em nhé, phòng khi cuộc gọi lại bị rớt."
+  },
+  {
+   "s": "A",
+   "en": "Good idea. Texts usually get through even when the signal's terrible.",
+   "vi": "Ý hay đấy. Tin nhắn thường vẫn gửi được ngay cả khi sóng rất tệ."
+  },
+  {
+   "s": "B",
+   "en": "That part of the line is always a dead zone. It's so annoying.",
+   "vi": "Đoạn đường tàu đó lúc nào cũng mất sóng. Bực thật."
+  },
+  {
+   "s": "A",
+   "en": "I know. Anyway, I'd better go before we hit the next tunnel.",
+   "vi": "Anh biết. Thôi, anh cúp máy đây, kẻo tàu lại chui vào hầm."
+  },
+  {
+   "s": "B",
+   "en": "Okay. See you at the north exit. Love you!",
+   "vi": "Vâng. Gặp anh ở cửa bắc nhé. Yêu anh!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "running late",
+   "pos": "phrase",
+   "ipa": "/ˌrʌnɪŋ ˈleɪt/",
+   "vi": "bị trễ, đến muộn",
+   "explain": "Đang bị chậm so với giờ dự kiến.",
+   "example": "Sorry, I'm running late. I'll be there in fifteen minutes.",
+   "exampleVi": "Xin lỗi, mình bị trễ. Mười lăm phút nữa mình tới.",
+   "collocations": [
+    "running late",
+    "running ten minutes late",
+    "running behind"
+   ]
+  },
+  {
+   "w": "you're breaking up",
+   "pos": "phrase",
+   "ipa": "/jʊr ˌbreɪkɪŋ ˈʌp/",
+   "vi": "tiếng bạn bị ngắt quãng (do sóng yếu)",
+   "explain": "Câu nói khi nghe điện thoại không rõ vì tín hiệu kém.",
+   "example": "Can you say that again? You're breaking up a little.",
+   "exampleVi": "Bạn nói lại được không? Tiếng bạn hơi bị ngắt quãng.",
+   "collocations": [
+    "You're breaking up.",
+    "The line is breaking up.",
+    "a bad line"
+   ]
+  },
+  {
+   "w": "pick you up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpɪk juː ˈʌp/",
+   "vi": "đón bạn",
+   "explain": "Đến một nơi bằng xe để đón ai đó.",
+   "example": "What time should I pick you up from the airport?",
+   "exampleVi": "Mấy giờ mình ra sân bay đón bạn?",
+   "collocations": [
+    "pick you up at six",
+    "pick up the kids",
+    "pick someone up from school"
+   ]
+  },
+  {
+   "w": "I lost you",
+   "pos": "phrase",
+   "ipa": "/aɪ ˈlɔːst juː/",
+   "vi": "mất liên lạc (cuộc gọi bị đứt)",
+   "explain": "Nói khi cuộc gọi bị mất tiếng trong một lúc.",
+   "example": "Sorry, I lost you there. What did you say about Friday?",
+   "exampleVi": "Xin lỗi, vừa rồi mất tiếng. Bạn nói gì về thứ Sáu nhỉ?",
+   "collocations": [
+    "I lost you for a second",
+    "lose the signal",
+    "lose the connection"
+   ]
+  },
+  {
+   "w": "one bar",
+   "pos": "noun phrase",
+   "ipa": "/wʌn ˈbɑːr/",
+   "vi": "một vạch sóng",
+   "explain": "Chỉ có một vạch tín hiệu trên điện thoại, tức là sóng rất yếu.",
+   "example": "I only have one bar in the basement, so calls often fail.",
+   "exampleVi": "Dưới tầng hầm mình chỉ có một vạch sóng, nên hay gọi không được.",
+   "collocations": [
+    "one bar",
+    "full bars",
+    "no bars"
+   ]
+  },
+  {
+   "w": "just in case",
+   "pos": "phrase",
+   "ipa": "/ˌdʒʌst ɪn ˈkeɪs/",
+   "vi": "phòng khi, để phòng hờ",
+   "explain": "Làm gì đó để chuẩn bị nếu có chuyện không may xảy ra.",
+   "example": "Take an umbrella, just in case it rains.",
+   "exampleVi": "Mang theo ô đi, phòng khi trời mưa.",
+   "collocations": [
+    "just in case",
+    "in case of emergency",
+    "take it just in case"
+   ]
+  },
+  {
+   "w": "the call drops",
+   "pos": "phrase",
+   "ipa": "/ðə kɔːl ˈdrɑːps/",
+   "vi": "cuộc gọi bị rớt, bị ngắt",
+   "explain": "Cuộc gọi tự nhiên bị ngắt vì mất sóng.",
+   "example": "If the call drops, I'll call you back from the landline.",
+   "exampleVi": "Nếu cuộc gọi bị rớt, mình sẽ gọi lại bằng điện thoại bàn.",
+   "collocations": [
+    "a dropped call",
+    "the call dropped",
+    "keep dropping calls"
+   ]
+  },
+  {
+   "w": "get through",
+   "pos": "phrasal verb",
+   "ipa": "/ɡet ˈθruː/",
+   "vi": "(tin nhắn, cuộc gọi) đến được, gửi được",
+   "explain": "Tin nhắn hoặc cuộc gọi liên lạc được tới người nhận.",
+   "example": "I tried to call the bank, but I couldn't get through.",
+   "exampleVi": "Mình gọi cho ngân hàng mà không gọi được.",
+   "collocations": [
+    "get through to someone",
+    "the message got through",
+    "can't get through"
+   ]
+  },
+  {
+   "w": "dead zone",
+   "pos": "noun phrase",
+   "ipa": "/ˈded zoʊn/",
+   "vi": "vùng mất sóng",
+   "explain": "Khu vực điện thoại không có tín hiệu.",
+   "example": "The valley is a dead zone, so download your maps before you go.",
+   "exampleVi": "Thung lũng đó là vùng mất sóng, nên tải bản đồ về trước khi đi nhé.",
+   "collocations": [
+    "a dead zone",
+    "a mobile dead zone",
+    "drive through a dead zone"
+   ]
+  },
+  {
+   "w": "I'd better go",
+   "pos": "phrase",
+   "ipa": "/aɪd ˈbetər ɡoʊ/",
+   "vi": "Mình phải đi/cúp máy thôi",
+   "explain": "Cách lịch sự để kết thúc cuộc nói chuyện.",
+   "example": "It's getting late. I'd better go home now.",
+   "exampleVi": "Muộn rồi. Mình phải về nhà thôi.",
+   "collocations": [
+    "I'd better go.",
+    "I'd better get going.",
+    "You'd better hurry."
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

@@ -1,0 +1,303 @@
+{
+ "id": "it-java-076",
+ "area": "it",
+ "group": "java-backend",
+ "order": 76,
+ "level": "upper-intermediate",
+ "topic": "security-reliability",
+ "title": "Implementing Circuit Breakers",
+ "titleVi": "Triển khai circuit breaker",
+ "scenario": "A tech lead and a developer review a Resilience4j circuit breaker draft after a slow shipping rate provider exhausted all Tomcat threads; they tune the slow-call threshold and window, ignore client errors, add a flat-rate fallback, and keep the breaker out of the readiness probe.",
+ "tags": [
+  "reliability",
+  "circuit-breaker",
+  "resilience4j",
+  "spring-boot",
+  "incident"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Hannah",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Minh, let's go over Saturday's incident before the postmortem. The shipping rate provider slowed down, and our whole checkout went down with it. What did you see?",
+   "vi": "Minh, mình xem lại sự cố hôm thứ Bảy trước buổi postmortem nhé. Bên cung cấp giá vận chuyển bị chậm, và toàn bộ checkout của mình sập theo. Em thấy gì?"
+  },
+  {
+   "s": "B",
+   "en": "Their p99 went from three hundred milliseconds to almost twenty seconds. All two hundred Tomcat threads ended up waiting on them, so even the cart page timed out.",
+   "vi": "p99 của họ tăng từ ba trăm mili giây lên gần hai mươi giây. Cả hai trăm thread của Tomcat đều đứng chờ họ, nên đến trang giỏ hàng cũng bị timeout.",
+   "say": "Their P ninety-nine went from three hundred milliseconds to almost twenty seconds. All two hundred Tomcat threads ended up waiting on them, so even the cart page timed out."
+  },
+  {
+   "s": "A",
+   "en": "So one slow dependency took out pages that don't even need it. That's what a circuit breaker should prevent. You've got a draft config?",
+   "vi": "Vậy là một dependency chậm đã kéo sập cả những trang không hề cần đến nó. Circuit breaker sinh ra để ngăn chuyện đó. Em có bản config nháp chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, with Resilience4j. But honestly, I'm not sure the default settings would have helped at all.",
+   "vi": "Dạ có, dùng Resilience4j. Nhưng thật lòng em không chắc cấu hình mặc định có giúp được gì không.",
+   "say": "Yes, with resilience four J. But honestly, I'm not sure the default settings would have helped at all."
+  },
+  {
+   "s": "A",
+   "en": "They wouldn't. The default slow-call threshold is sixty seconds, so a twenty-second call still counts as a success.",
+   "vi": "Không giúp được đâu. Slow-call threshold mặc định là sáu mươi giây, nên một call hai mươi giây vẫn được tính là thành công."
+  },
+  {
+   "s": "B",
+   "en": "Right, so I've set it to two seconds. If half the calls in the window are slower than that, the breaker opens.",
+   "vi": "Đúng ạ, nên em đặt nó còn hai giây. Nếu một nửa số call trong window chậm hơn mức đó, breaker sẽ mở."
+  },
+  {
+   "s": "A",
+   "en": "And the window itself?",
+   "vi": "Còn bản thân window thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Count-based, the last fifty calls, with a minimum of twenty before it starts calculating. At our traffic, that's only a few seconds of data.",
+   "vi": "Kiểu count-based, năm mươi call gần nhất, và phải có tối thiểu hai mươi call thì mới bắt đầu tính. Với traffic của mình thì chỉ là dữ liệu của vài giây."
+  },
+  {
+   "s": "A",
+   "en": "Which exceptions count as failures? If the provider returns a 400 because a customer typed a bad postcode, that's not their outage.",
+   "vi": "Những exception nào được tính là lỗi? Nếu bên provider trả về 400 vì khách nhập sai mã bưu chính, thì đó đâu phải sự cố của họ.",
+   "say": "Which exceptions count as failures? If the provider returns a four hundred because a customer typed a bad postcode, that's not their outage."
+  },
+  {
+   "s": "B",
+   "en": "Good point. I'll put client errors in the ignored exceptions and record only timeouts, connection errors and server errors.",
+   "vi": "Ý hay ạ. Em sẽ đưa lỗi phía client vào danh sách ignore exceptions, và chỉ ghi nhận timeout, lỗi kết nối và lỗi phía server."
+  },
+  {
+   "s": "A",
+   "en": "When the breaker is open, what does the customer actually see?",
+   "vi": "Khi breaker đang mở thì khách hàng thực sự thấy gì?"
+  },
+  {
+   "s": "B",
+   "en": "The fallback method returns a flat rate based on the parcel weight. Finance agreed to absorb the difference for those orders.",
+   "vi": "Fallback method trả về một mức phí cố định dựa trên cân nặng của gói hàng. Bên tài chính đã đồng ý chịu phần chênh lệch cho những đơn đó."
+  },
+  {
+   "s": "A",
+   "en": "Nice. And how long does it stay open?",
+   "vi": "Hay đấy. Còn nó mở trong bao lâu?"
+  },
+  {
+   "s": "B",
+   "en": "Thirty seconds, then it goes half-open and lets five trial calls through. If they're fast enough, it closes again.",
+   "vi": "Ba mươi giây, sau đó chuyển sang half-open và cho năm call thử đi qua. Nếu chúng đủ nhanh thì breaker đóng lại."
+  },
+  {
+   "s": "A",
+   "en": "One thing worries me. You added the breaker's health indicator to the readiness group. Why?",
+   "vi": "Có một chuyện chị lo. Em đã thêm health indicator của breaker vào readiness group. Sao vậy em?"
+  },
+  {
+   "s": "B",
+   "en": "So we'd notice when it opens. An open breaker reports down.",
+   "vi": "Để mình biết khi nào nó mở ạ. Breaker mở thì báo trạng thái down."
+  },
+  {
+   "s": "A",
+   "en": "Take it out. An open breaker would mark every pod not ready, and Kubernetes would pull them all from the load balancer. Their outage becomes ours again.",
+   "vi": "Bỏ ra đi. Breaker mở sẽ làm mọi pod bị đánh dấu not ready, và Kubernetes sẽ rút hết chúng khỏi load balancer. Sự cố của họ lại thành sự cố của mình."
+  },
+  {
+   "s": "B",
+   "en": "Wow, that's the exact opposite of what we want. I'll keep it on the dashboard and alert on state changes instead.",
+   "vi": "Trời, vậy là ngược hoàn toàn với điều mình muốn. Em sẽ để nó trên dashboard và cảnh báo khi trạng thái thay đổi thôi."
+  },
+  {
+   "s": "A",
+   "en": "Also remember, the breaker doesn't cut short a call that's already slow. Without a client timeout, the first calls still hang for twenty seconds before it opens.",
+   "vi": "Nhớ thêm là breaker không cắt ngang một call đang chậm. Nếu client không có timeout, những call đầu tiên vẫn treo hai mươi giây trước khi breaker mở."
+  },
+  {
+   "s": "B",
+   "en": "Agreed. I'll add a two-second read timeout on the client too, and test it on staging with a fake provider that sleeps.",
+   "vi": "Đồng ý ạ. Em sẽ thêm read timeout hai giây cho client nữa, và test trên staging với một provider giả cố tình sleep."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Show me the breaker opening and closing on the dashboard, and then we'll roll it out on Thursday.",
+   "vi": "Tốt lắm. Cho chị xem breaker mở và đóng trên dashboard, rồi mình roll out vào thứ Năm."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "took out",
+   "pos": "phrasal verb (past)",
+   "ipa": "/tʊk aʊt/",
+   "vi": "làm sập, đánh sập",
+   "explain": "Khiến một hệ thống hay chức năng ngừng hoạt động.",
+   "example": "A bad config push took out the payment API for ten minutes.",
+   "exampleVi": "Một lần đẩy config lỗi đã làm sập API thanh toán mười phút.",
+   "collocations": [
+    "take out a service",
+    "take out the whole cluster",
+    "be taken out by"
+   ]
+  },
+  {
+   "w": "dependency",
+   "pos": "noun",
+   "ipa": "/dɪˈpendənsi/",
+   "vi": "dịch vụ/thành phần phụ thuộc",
+   "explain": "Một service hay hệ thống bên ngoài mà service của mình cần gọi để hoạt động.",
+   "example": "Every external dependency should have its own timeout.",
+   "exampleVi": "Mọi dependency bên ngoài đều nên có timeout riêng.",
+   "collocations": [
+    "slow dependency",
+    "external dependency",
+    "downstream dependency"
+   ]
+  },
+  {
+   "w": "slow-call threshold",
+   "pos": "noun phrase",
+   "ipa": "/sloʊ kɔːl ˈθreʃhoʊld/",
+   "vi": "ngưỡng call chậm",
+   "explain": "Thời gian mà vượt quá thì một call bị circuit breaker tính là chậm.",
+   "example": "We lowered the slow-call threshold after users complained about checkout.",
+   "exampleVi": "Tụi mình hạ ngưỡng call chậm sau khi người dùng phàn nàn về checkout.",
+   "collocations": [
+    "set the slow-call threshold",
+    "exceed the slow-call threshold"
+   ]
+  },
+  {
+   "w": "fallback",
+   "pos": "noun",
+   "ipa": "/ˈfɔːlbæk/",
+   "vi": "phương án dự phòng",
+   "explain": "Kết quả thay thế được trả về khi call chính thất bại hoặc bị chặn.",
+   "example": "If the recommendation service fails, the fallback shows best sellers.",
+   "exampleVi": "Nếu service gợi ý bị lỗi, phương án dự phòng sẽ hiển thị các sản phẩm bán chạy.",
+   "collocations": [
+    "fallback method",
+    "fallback value",
+    "return a fallback"
+   ]
+  },
+  {
+   "w": "flat rate",
+   "pos": "noun phrase",
+   "ipa": "/flæt reɪt/",
+   "vi": "mức phí cố định",
+   "explain": "Một mức giá giống nhau, không phụ thuộc chi tiết cụ thể.",
+   "example": "During the outage we charged a flat rate for all deliveries.",
+   "exampleVi": "Trong lúc sự cố, tụi mình tính một mức phí cố định cho mọi đơn giao hàng.",
+   "collocations": [
+    "charge a flat rate",
+    "flat rate shipping",
+    "a flat rate of"
+   ]
+  },
+  {
+   "w": "absorb the difference",
+   "pos": "verb phrase",
+   "ipa": "/əbˈzɔːrb ðə ˈdɪfərəns/",
+   "vi": "chịu phần chênh lệch",
+   "explain": "Công ty tự gánh khoản tiền chênh lệch thay vì tính thêm cho khách.",
+   "example": "If the courier raises prices, we'll absorb the difference this month.",
+   "exampleVi": "Nếu bên giao hàng tăng giá, tháng này tụi mình sẽ chịu phần chênh lệch.",
+   "collocations": [
+    "absorb the cost",
+    "absorb the difference",
+    "absorb the loss"
+   ]
+  },
+  {
+   "w": "half-open",
+   "pos": "adjective",
+   "ipa": "/ˌhæf ˈoʊpən/",
+   "vi": "trạng thái nửa mở",
+   "explain": "Trạng thái của circuit breaker cho một số call thử đi qua để kiểm tra dependency đã hồi phục chưa.",
+   "example": "In the half-open state, only a few requests reach the payment service.",
+   "exampleVi": "Ở trạng thái nửa mở, chỉ vài request được đi tới service thanh toán.",
+   "collocations": [
+    "go half-open",
+    "half-open state",
+    "trial calls in half-open"
+   ]
+  },
+  {
+   "w": "the exact opposite",
+   "pos": "noun phrase",
+   "ipa": "/ðə ɪɡˈzækt ˈɑːpəzɪt/",
+   "vi": "hoàn toàn ngược lại",
+   "explain": "Kết quả trái ngược hoàn toàn với mong muốn ban đầu.",
+   "example": "Adding more retries did the exact opposite of what we hoped.",
+   "exampleVi": "Thêm retry lại cho kết quả hoàn toàn ngược với điều tụi mình mong.",
+   "collocations": [
+    "the exact opposite of",
+    "do the exact opposite",
+    "quite the opposite"
+   ]
+  },
+  {
+   "w": "cut short",
+   "pos": "phrasal verb",
+   "ipa": "/kʌt ʃɔːrt/",
+   "vi": "cắt ngang, dừng sớm",
+   "explain": "Kết thúc một việc sớm hơn bình thường, trước khi nó tự xong.",
+   "example": "A timeout will cut short any request that takes longer than two seconds.",
+   "exampleVi": "Timeout sẽ cắt ngang mọi request chạy lâu hơn hai giây.",
+   "collocations": [
+    "cut a call short",
+    "cut the meeting short",
+    "be cut short"
+   ]
+  },
+  {
+   "w": "roll it out",
+   "pos": "phrasal verb",
+   "ipa": "/roʊl ɪt aʊt/",
+   "vi": "triển khai dần",
+   "explain": "Đưa một thay đổi lên production, thường là từng bước.",
+   "example": "Let's roll it out to five percent of users first.",
+   "exampleVi": "Mình triển khai cho năm phần trăm người dùng trước nhé.",
+   "collocations": [
+    "roll it out gradually",
+    "roll out a feature",
+    "roll it out to production"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Resilience4j Documentation: CircuitBreaker",
+   "url": "https://resilience4j.readme.io/docs/circuitbreaker",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Resilience4j Documentation: Getting Started with Spring Boot 3",
+   "url": "https://resilience4j.readme.io/docs/getting-started-3",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

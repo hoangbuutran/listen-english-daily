@@ -1,0 +1,263 @@
+{
+ "id": "it-java-043",
+ "area": "it",
+ "group": "java-backend",
+ "order": 43,
+ "level": "upper-intermediate",
+ "topic": "microservices",
+ "title": "Service-to-Service Communication",
+ "titleVi": "Giao tiếp giữa các service",
+ "scenario": "A senior developer reviews a junior's pull request that adds an order-to-inventory call with RestClient, linking it to a recent outage, and they agree on timeouts, safe retries, service names and an HTTP interface.",
+ "tags": [
+  "restclient",
+  "timeouts",
+  "http-interface",
+  "code-review",
+  "spring-boot"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Senior backend developer",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Tom",
+   "gender": "male",
+   "role": "Junior backend developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Tom, before I approve your PR, let's talk about the new call from the order service to inventory. Do you remember last Tuesday's slowdown?",
+   "vi": "Tom, trước khi chị approve PR của em, mình nói chuyện về lời gọi mới từ order service sang inventory nhé. Em còn nhớ vụ hệ thống chậm hôm thứ Ba tuần trước không?"
+  },
+  {
+   "s": "B",
+   "en": "The one where checkout hung for ten minutes? I thought that was an inventory database problem.",
+   "vi": "Vụ checkout bị treo mười phút ấy ạ? Em tưởng đó là lỗi database của inventory."
+  },
+  {
+   "s": "A",
+   "en": "It started there. Inventory responses went from fifty milliseconds to over thirty seconds, and our order service waited for every single one.",
+   "vi": "Nó bắt đầu từ đó. Response của inventory từ năm mươi mili giây tăng lên hơn ba mươi giây, và order service của mình ngồi chờ từng cái một."
+  },
+  {
+   "s": "B",
+   "en": "Because we had no timeout on the client?",
+   "vi": "Vì client của mình không có timeout ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Right. All two hundred Tomcat threads ended up waiting on inventory, so even the health check stopped answering. Your PR builds the client the same way.",
+   "vi": "Đúng. Cả hai trăm thread của Tomcat rốt cuộc đều đứng chờ inventory, đến health check cũng không trả lời được. PR của em đang tạo client y như vậy."
+  },
+  {
+   "s": "B",
+   "en": "I used RestClient.create() with the base URL. RestClient is the modern option, so I didn't look any further.",
+   "say": "I used rest client dot create with the base URL. Rest client is the modern option, so I didn't look any further.",
+   "vi": "Em dùng RestClient.create() với base URL. RestClient là lựa chọn mới nên em không tìm hiểu thêm."
+  },
+  {
+   "s": "A",
+   "en": "RestClient is the right choice. The problem is how you build it. Inject the auto-configured RestClient.Builder instead, so tracing and metrics come for free.",
+   "say": "Rest client is the right choice. The problem is how you build it. Inject the auto-configured rest client builder instead, so tracing and metrics come for free.",
+   "vi": "Chọn RestClient là đúng rồi. Vấn đề là cách em tạo nó. Em inject RestClient.Builder mà Spring Boot đã auto-config sẵn, vậy là có tracing và metrics mà không phải làm gì thêm."
+  },
+  {
+   "s": "B",
+   "en": "Oh, so with create, the trace stops at our service? That explains why I couldn't follow the request in Grafana.",
+   "vi": "À, vậy dùng create thì trace dừng ngay ở service mình ạ? Hèn gì em không theo được request đó trên Grafana."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Then set explicit timeouts on the request factory: one second to connect, two seconds to read. Inventory's p99 is normally around eighty milliseconds.",
+   "say": "Exactly. Then set explicit timeouts on the request factory: one second to connect, two seconds to read. Inventory's P ninety-nine is normally around eighty milliseconds.",
+   "vi": "Chính xác. Sau đó em đặt timeout rõ ràng trên request factory: một giây để connect, hai giây để đọc. Bình thường p99 của inventory chỉ khoảng tám mươi mili giây."
+  },
+  {
+   "s": "B",
+   "en": "Two seconds feels tight. What if inventory is just having a slow moment, and we fail orders that would have succeeded?",
+   "vi": "Hai giây em thấy hơi chặt. Lỡ inventory chỉ chậm một chút, mà mình lại làm fail những đơn lẽ ra đã thành công thì sao chị?"
+  },
+  {
+   "s": "A",
+   "en": "Fair question. But a customer staring at a spinner for thirty seconds is worse than a quick, clear error with a retry button.",
+   "vi": "Câu hỏi hợp lý. Nhưng để khách nhìn vòng xoay loading ba mươi giây còn tệ hơn là báo lỗi nhanh, rõ ràng, kèm nút thử lại."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Should I add retries too? We already have Resilience4j in the project.",
+   "say": "Okay. Should I add retries too? We already have Resilience four J in the project.",
+   "vi": "Dạ. Vậy em có nên thêm retry không? Project mình có sẵn Resilience4j rồi."
+  },
+  {
+   "s": "A",
+   "en": "Only for the stock lookup, because it's a read-only GET. The reserve call changes state, so retrying it blindly could reserve the items twice.",
+   "say": "Only for the stock lookup, because it's a read-only get request. The reserve call changes state, so retrying it blindly could reserve the items twice.",
+   "vi": "Chỉ cho phần tra tồn kho thôi, vì đó là GET chỉ đọc. Lời gọi reserve thì thay đổi trạng thái, retry mù quáng có thể giữ hàng hai lần."
+  },
+  {
+   "s": "B",
+   "en": "Unless inventory accepts an idempotency key. Then a retry would be harmless, right?",
+   "vi": "Trừ khi inventory nhận idempotency key. Lúc đó retry sẽ vô hại, đúng không chị?"
+  },
+  {
+   "s": "A",
+   "en": "It would, and they're adding one next quarter. Until then, no retries on reserve. Also, why is the URL hard-coded to a pod IP in your config?",
+   "vi": "Đúng vậy, và quý sau họ sẽ thêm. Còn trước đó thì không retry reserve. À, sao trong config của em URL lại hard-code địa chỉ IP của một pod?"
+  },
+  {
+   "s": "B",
+   "en": "I took it from my local setup. I should use the Kubernetes service name, so traffic only goes to pods that pass their readiness checks.",
+   "vi": "Em lấy từ cấu hình local ạ. Em nên dùng tên service của Kubernetes, để traffic chỉ đi tới những pod đã qua readiness check."
+  },
+  {
+   "s": "A",
+   "en": "Yes. And last thing: declare the calls in an HTTP interface with GetExchange and PostExchange. Then the contract lives in one small, readable place.",
+   "say": "Yes. And last thing: declare the calls in an HTTP interface with get exchange and post exchange. Then the contract lives in one small, readable place.",
+   "vi": "Đúng. Và việc cuối: em khai báo các lời gọi trong một HTTP interface với GetExchange và PostExchange. Như vậy contract nằm gọn ở một chỗ nhỏ, dễ đọc."
+  },
+  {
+   "s": "B",
+   "en": "Makes sense. So: the builder bean, explicit timeouts, retries only on the lookup, the service name, and an HTTP interface. I'll push the changes this afternoon.",
+   "vi": "Hợp lý ạ. Vậy là: dùng builder bean, timeout rõ ràng, chỉ retry cho phần tra cứu, dùng tên service, và một HTTP interface. Chiều nay em push thay đổi."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Add a test with a stubbed slow inventory too, so we can prove the timeout actually fires.",
+   "vi": "Tốt lắm. Em thêm một test với inventory giả lập chậm nữa, để chứng minh timeout thật sự kích hoạt."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "hung",
+   "pos": "verb (past of hang)",
+   "ipa": "/hʌŋ/",
+   "vi": "bị treo",
+   "explain": "Hệ thống hoặc request đứng im, không phản hồi trong thời gian dài.",
+   "example": "The import job hung overnight because the remote server never closed the connection.",
+   "exampleVi": "Job import bị treo cả đêm vì server bên kia không bao giờ đóng kết nối.",
+   "collocations": [
+    "the request hung",
+    "the app hung on startup",
+    "hung for minutes"
+   ]
+  },
+  {
+   "w": "ended up",
+   "pos": "phrasal verb",
+   "ipa": "/ˈendɪd ʌp/",
+   "vi": "rốt cuộc thì, cuối cùng lại",
+   "explain": "Diễn tả kết quả cuối cùng, thường là ngoài dự tính.",
+   "example": "We ended up rolling back because the new version leaked connections.",
+   "exampleVi": "Rốt cuộc tụi mình phải rollback vì bản mới bị rò rỉ connection.",
+   "collocations": [
+    "ended up waiting",
+    "ended up in production",
+    "ended up rewriting it"
+   ]
+  },
+  {
+   "w": "come for free",
+   "pos": "idiom",
+   "ipa": "/kʌm fər ˈfriː/",
+   "vi": "có sẵn mà không tốn công",
+   "explain": "Có được một lợi ích mà không phải làm thêm gì.",
+   "example": "If you use the starter, health endpoints come for free.",
+   "exampleVi": "Nếu dùng starter thì các endpoint health có sẵn mà không tốn công.",
+   "collocations": [
+    "metrics come for free",
+    "it doesn't come for free",
+    "nothing comes for free"
+   ]
+  },
+  {
+   "w": "request factory",
+   "pos": "noun phrase",
+   "ipa": "/rɪˈkwest ˈfæktəri/",
+   "vi": "request factory (đối tượng tạo HTTP request)",
+   "explain": "Thành phần mà HTTP client dùng để tạo request; thường là nơi cấu hình timeout.",
+   "example": "We switched the request factory to the JDK client to get HTTP/2 support.",
+   "exampleVi": "Tụi mình đổi request factory sang JDK client để hỗ trợ HTTP/2.",
+   "collocations": [
+    "configure the request factory",
+    "a custom request factory",
+    "set timeouts on the request factory"
+   ]
+  },
+  {
+   "w": "tight",
+   "pos": "adjective",
+   "ipa": "/taɪt/",
+   "vi": "chặt, sát (giới hạn khá nhỏ)",
+   "explain": "Một giới hạn hoặc thời hạn rất ít dư địa.",
+   "example": "A one-second deadline is tight for a report that queries three systems.",
+   "exampleVi": "Hạn một giây là khá sát cho một báo cáo phải truy vấn ba hệ thống.",
+   "collocations": [
+    "a tight timeout",
+    "a tight deadline",
+    "feel tight"
+   ]
+  },
+  {
+   "w": "blindly",
+   "pos": "adverb",
+   "ipa": "/ˈblaɪndli/",
+   "vi": "một cách mù quáng, không cân nhắc",
+   "explain": "Làm một việc mà không kiểm tra hậu quả hoặc điều kiện.",
+   "example": "Don't blindly copy settings from another service; its traffic is very different.",
+   "exampleVi": "Đừng sao chép mù quáng cấu hình từ service khác; traffic của nó khác hẳn.",
+   "collocations": [
+    "retry blindly",
+    "blindly trust",
+    "blindly copy"
+   ]
+  },
+  {
+   "w": "idempotency key",
+   "pos": "noun phrase",
+   "ipa": "/ˌaɪdəmˈpoʊtənsi kiː/",
+   "vi": "khóa idempotency, mã chống xử lý trùng",
+   "explain": "Mã duy nhất gửi kèm request để server nhận ra request lặp lại và không xử lý hai lần.",
+   "example": "The mobile app generates an idempotency key before it submits the form.",
+   "exampleVi": "App mobile tạo một idempotency key trước khi gửi form.",
+   "collocations": [
+    "send an idempotency key",
+    "accept an idempotency key",
+    "reuse the idempotency key"
+   ]
+  },
+  {
+   "w": "hard-coded",
+   "pos": "adjective",
+   "ipa": "/ˌhɑːrdˈkoʊdɪd/",
+   "vi": "gán cứng trong code",
+   "explain": "Giá trị được viết thẳng vào code hoặc config thay vì lấy từ môi trường hay cấu hình động.",
+   "example": "The hard-coded password in the test helper was flagged by the security scan.",
+   "exampleVi": "Mật khẩu gán cứng trong test helper đã bị công cụ quét bảo mật đánh dấu.",
+   "collocations": [
+    "a hard-coded URL",
+    "hard-coded values",
+    "remove hard-coded settings"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Framework Reference: REST Clients",
+   "url": "https://docs.spring.io/spring-framework/reference/integration/rest-clients.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

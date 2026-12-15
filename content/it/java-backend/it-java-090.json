@@ -1,0 +1,310 @@
+{
+ "id": "it-java-090",
+ "area": "it",
+ "group": "java-backend",
+ "order": 90,
+ "level": "advanced",
+ "topic": "testing-cicd",
+ "title": "Root Cause Analysis After an Outage",
+ "titleVi": "Phân tích nguyên nhân gốc sau một sự cố",
+ "scenario": "In a blameless review of a forty-seven-minute catalog outage, a manager, a backend lead and an SRE separate the trigger (an empty Redis cluster) from the root causes: an unprotected cache-miss path, retries stacked at two layers without backoff, and a late alert, then assign owned action items.",
+ "tags": [
+  "postmortem",
+  "root-cause-analysis",
+  "caching",
+  "retries",
+  "resilience"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Natalie",
+   "gender": "female",
+   "role": "Engineering manager (review facilitator)",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend lead, catalog team",
+   "voice": "kokoro:am_michael"
+  },
+  "C": {
+   "name": "Sam",
+   "gender": "male",
+   "role": "Site reliability engineer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Thanks for joining. This is the review of Friday's catalog outage: forty-seven minutes of failing product pages. As always, it's blameless. We're looking for what in the system let this happen, not who.",
+   "vi": "Cảm ơn mọi người đã tham gia. Đây là buổi review sự cố catalog hôm thứ Sáu: bốn mươi bảy phút trang sản phẩm bị lỗi. Như mọi khi, không đổ lỗi cho ai. Mình tìm xem điều gì trong hệ thống đã để chuyện này xảy ra, chứ không tìm ai."
+  },
+  {
+   "s": "C",
+   "en": "I appreciate that, because the timeline starts with my Redis upgrade. We replaced the nodes at six oh two, persistence was off, and the new cluster came up completely empty.",
+   "vi": "Tôi cảm ơn điều đó, vì timeline bắt đầu từ việc tôi nâng cấp Redis. Lúc sáu giờ không hai, tụi tôi thay các node, persistence đang tắt, nên cluster mới lên hoàn toàn trống trơn."
+  },
+  {
+   "s": "B",
+   "en": "But an empty cache on its own shouldn't take us down, and that's what I want to dig into. The upgrade was the trigger, not the root cause.",
+   "vi": "Nhưng chỉ riêng một cache trống thì không nên làm sập hệ thống, và đó là chỗ tôi muốn đào sâu. Việc nâng cấp là yếu tố kích hoạt, chứ không phải nguyên nhân gốc."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. Khoa, walk us through what the product service did in those first minutes.",
+   "vi": "Đồng ý. Khoa, kể lại từng bước product service đã làm gì trong mấy phút đầu nhé."
+  },
+  {
+   "s": "B",
+   "en": "Every request missed the cache and went to Postgres. Our hottest products got hundreds of identical queries at the same moment, a classic cache stampede. Database CPU hit a hundred percent within ninety seconds.",
+   "vi": "Mọi request đều miss cache và đi thẳng xuống Postgres. Mấy sản phẩm hot nhất nhận hàng trăm query giống hệt nhau cùng một lúc, đúng kiểu cache stampede kinh điển. CPU của database lên một trăm phần trăm trong vòng chín mươi giây."
+  },
+  {
+   "s": "A",
+   "en": "Still, the database copes with a cold cache after most deploys. Why not this time?",
+   "vi": "Nhưng sau phần lớn các lần deploy, database vẫn chịu được cache lạnh mà. Sao lần này lại không?"
+  },
+  {
+   "s": "B",
+   "en": "Because of retries. The mobile backend retried three times with no delay, and our service retried every database call up to three times as well. One click could turn into nine queries.",
+   "vi": "Vì retry. Mobile backend retry ba lần không có độ trễ, và service của mình cũng retry mỗi lời gọi database tối đa ba lần. Một cú click có thể biến thành chín query."
+  },
+  {
+   "s": "C",
+   "en": "So the more the database struggled, the harder we hit it. That's why it never recovered on its own, even after Redis was healthy again.",
+   "vi": "Vậy là database càng đuối thì mình càng dội mạnh hơn. Thảo nào nó không tự phục hồi được, kể cả khi Redis đã khỏe lại."
+  },
+  {
+   "s": "A",
+   "en": "Hold on, though. Retries exist for a reason. Are we saying they were wrong, or just badly configured?",
+   "vi": "Khoan đã. Retry có lý do để tồn tại mà. Mình đang nói là retry sai, hay chỉ là cấu hình tệ?"
+  },
+  {
+   "s": "B",
+   "en": "Badly layered. Retrying at two levels multiplies the load, and retrying instantly just lands on the same overloaded database. We should retry at one layer only, with exponential backoff and jitter.",
+   "vi": "Phân tầng tệ. Retry ở hai tầng thì tải nhân lên, còn retry ngay lập tức thì chỉ dội vào đúng cái database đang quá tải. Mình nên chỉ retry ở một tầng, với exponential backoff và jitter."
+  },
+  {
+   "s": "A",
+   "en": "Fine, but that only slows down the amplification. What stops the stampede itself?",
+   "vi": "Được, nhưng như vậy chỉ làm chậm sự khuếch đại thôi. Cái gì chặn được chính cơn stampede?"
+  },
+  {
+   "s": "B",
+   "en": "Coalescing the misses. With @Cacheable and sync set to true, only one thread per instance loads a given key, and the others wait for that result.",
+   "vi": "Gộp các lần miss lại. Với @Cacheable và sync bằng true, mỗi instance chỉ có một thread load một key nhất định, các thread khác chờ kết quả đó.",
+   "say": "Coalescing the misses. With Cacheable and sync set to true, only one thread per instance loads a given key, and the others wait for that result."
+  },
+  {
+   "s": "C",
+   "en": "Per instance, though. With forty pods, that's still forty queries for one hot product.",
+   "vi": "Nhưng chỉ trong từng instance thôi. Với bốn mươi pod thì vẫn là bốn mươi query cho một sản phẩm hot."
+  },
+  {
+   "s": "B",
+   "en": "True, but forty queries is something Postgres shrugs off. Hundreds per second wasn't. If we need more, we can add a distributed lock later, but I'd start simple.",
+   "vi": "Đúng, nhưng bốn mươi query thì Postgres xử lý nhẹ nhàng. Hàng trăm query mỗi giây thì không. Nếu cần hơn nữa, sau này mình thêm distributed lock, nhưng tôi muốn bắt đầu đơn giản."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Next, the forty-seven minutes. Our first alert fired twelve minutes in. Why so late?",
+   "vi": "Ok. Tiếp theo là con số bốn mươi bảy phút. Alert đầu tiên bắn ra ở phút thứ mười hai. Sao trễ vậy?"
+  },
+  {
+   "s": "C",
+   "en": "We alert on the error rate over a ten-minute window. Database CPU was maxed out long before anyone got paged, and nothing watches it.",
+   "vi": "Mình đặt alert theo error rate trong cửa sổ mười phút. CPU database đã kịch trần từ lâu trước khi có ai bị page, mà không có gì theo dõi nó cả."
+  },
+  {
+   "s": "A",
+   "en": "So the contributing factors are an empty cache, an unprotected miss path, stacked retries and a slow alert. I'd like an owner and a date for each.",
+   "vi": "Vậy các yếu tố góp phần là cache trống, đường xử lý miss không được bảo vệ, retry chồng nhiều tầng, và alert chậm. Tôi muốn mỗi cái có một người phụ trách và một hạn chót."
+  },
+  {
+   "s": "B",
+   "en": "I'll take the cache sync and the retry policy, together with the mobile team, by the end of next sprint.",
+   "vi": "Tôi nhận phần cache sync và retry policy, làm cùng team mobile, xong trước cuối sprint sau."
+  },
+  {
+   "s": "C",
+   "en": "I'll add cache warming and a traffic check to the Redis runbook, plus an alert on database CPU, this week.",
+   "vi": "Tôi sẽ thêm bước warm cache và kiểm tra traffic vào runbook của Redis, cộng với một alert cho CPU database, ngay trong tuần này.",
+   "say": "I'll add cache warming and a traffic check to the Redis run book, plus an alert on database CPU, this week."
+  },
+  {
+   "s": "A",
+   "en": "Good. I'll write up the summary and circulate it on Monday. And Sam, thanks for walking us through your part so openly. That's exactly how this should work.",
+   "vi": "Tốt. Tôi sẽ viết bản tóm tắt và gửi cho mọi người vào thứ Hai. Và Sam, cảm ơn anh đã kể lại phần của mình rất cởi mở. Đó chính là cách buổi review nên diễn ra."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "blameless",
+   "pos": "adjective",
+   "ipa": "/ˈbleɪmləs/",
+   "vi": "không đổ lỗi",
+   "explain": "Cách review sự cố tập trung vào hệ thống và quy trình, không quy trách nhiệm cho cá nhân.",
+   "example": "Our blameless reviews made people more willing to report their own mistakes.",
+   "exampleVi": "Các buổi review không đổ lỗi khiến mọi người sẵn lòng báo lỗi của chính mình hơn.",
+   "collocations": [
+    "blameless postmortem",
+    "keep it blameless",
+    "blameless culture"
+   ]
+  },
+  {
+   "w": "dig into",
+   "pos": "phrasal verb",
+   "ipa": "/dɪɡ ˈɪntuː/",
+   "vi": "đào sâu, tìm hiểu kỹ",
+   "explain": "Phân tích một vấn đề thật chi tiết để hiểu tận gốc.",
+   "example": "Let's dig into the slow queries before we buy a bigger database.",
+   "exampleVi": "Mình đào sâu vào các query chậm trước khi mua database to hơn.",
+   "collocations": [
+    "dig into the logs",
+    "dig into the data",
+    "dig deeper into"
+   ]
+  },
+  {
+   "w": "root cause",
+   "pos": "noun phrase",
+   "ipa": "/ruːt kɔːz/",
+   "vi": "nguyên nhân gốc",
+   "explain": "Lý do sâu xa nhất khiến sự cố xảy ra; sửa nó thì sự cố không lặp lại.",
+   "example": "The expired token was a symptom; the root cause was a missing renewal job.",
+   "exampleVi": "Token hết hạn chỉ là triệu chứng; nguyên nhân gốc là thiếu job gia hạn.",
+   "collocations": [
+    "find the root cause",
+    "root cause analysis",
+    "the real root cause"
+   ]
+  },
+  {
+   "w": "trigger",
+   "pos": "noun",
+   "ipa": "/ˈtrɪɡər/",
+   "vi": "yếu tố kích hoạt",
+   "explain": "Sự kiện làm sự cố bùng phát, khác với nguyên nhân gốc khiến hệ thống dễ bị tổn thương.",
+   "example": "The config push was the trigger, but the missing timeout was the real weakness.",
+   "exampleVi": "Lần đẩy config là yếu tố kích hoạt, nhưng thiếu timeout mới là điểm yếu thật.",
+   "collocations": [
+    "the trigger, not the root cause",
+    "an immediate trigger",
+    "identify the trigger"
+   ]
+  },
+  {
+   "w": "exponential backoff",
+   "pos": "noun phrase",
+   "ipa": "/ˌekspəˈnenʃəl ˈbækɔːf/",
+   "vi": "chờ tăng dần theo cấp số nhân",
+   "explain": "Mỗi lần retry thì thời gian chờ tăng gấp bội, ví dụ một trăm, hai trăm, bốn trăm mili giây.",
+   "example": "The client uses exponential backoff, starting at two hundred milliseconds.",
+   "exampleVi": "Client dùng exponential backoff, bắt đầu từ hai trăm mili giây.",
+   "collocations": [
+    "retry with exponential backoff",
+    "exponential backoff and jitter",
+    "backoff multiplier"
+   ]
+  },
+  {
+   "w": "jitter",
+   "pos": "noun",
+   "ipa": "/ˈdʒɪtər/",
+   "vi": "độ trễ ngẫu nhiên thêm vào",
+   "explain": "Một khoảng thời gian ngẫu nhiên cộng vào thời gian chờ, để các client không retry cùng một lúc.",
+   "example": "Without jitter, all the clients retried at exactly the same second.",
+   "exampleVi": "Không có jitter, tất cả client retry đúng cùng một giây.",
+   "collocations": [
+    "add jitter",
+    "random jitter",
+    "backoff with jitter"
+   ]
+  },
+  {
+   "w": "amplification",
+   "pos": "noun",
+   "ipa": "/ˌæmpləfɪˈkeɪʃən/",
+   "vi": "sự khuếch đại",
+   "explain": "Khi một yêu cầu ban đầu bị nhân lên thành nhiều yêu cầu ở tầng dưới, làm tải tăng gấp nhiều lần.",
+   "example": "Nested retries caused a nine-times amplification on the payment database.",
+   "exampleVi": "Retry lồng nhau gây khuếch đại gấp chín lần lên database thanh toán.",
+   "collocations": [
+    "load amplification",
+    "retry amplification",
+    "limit the amplification"
+   ]
+  },
+  {
+   "w": "shrugs off",
+   "pos": "phrasal verb",
+   "ipa": "/ʃrʌɡz ɔːf/",
+   "vi": "xử lý nhẹ nhàng, không hề hấn gì",
+   "explain": "Chịu được một thứ mà không bị ảnh hưởng đáng kể.",
+   "example": "The new cluster shrugs off traffic that used to take the old one down.",
+   "exampleVi": "Cluster mới chịu nhẹ nhàng lượng traffic từng làm sập cluster cũ.",
+   "collocations": [
+    "shrug off the load",
+    "easily shrugs off",
+    "shrugged it off"
+   ]
+  },
+  {
+   "w": "contributing factors",
+   "pos": "noun phrase",
+   "ipa": "/kənˈtrɪbjuːtɪŋ ˈfæktərz/",
+   "vi": "các yếu tố góp phần",
+   "explain": "Những điều kiện cùng nhau làm sự cố xảy ra hoặc nặng hơn, ngoài nguyên nhân chính.",
+   "example": "The review listed three contributing factors, including a missing alert.",
+   "exampleVi": "Buổi review liệt kê ba yếu tố góp phần, trong đó có một alert bị thiếu.",
+   "collocations": [
+    "list the contributing factors",
+    "a key contributing factor",
+    "contributing factors to the outage"
+   ]
+  },
+  {
+   "w": "circulate",
+   "pos": "verb",
+   "ipa": "/ˈsɝːkjəleɪt/",
+   "vi": "gửi cho mọi người đọc",
+   "explain": "Chia sẻ một tài liệu cho nhiều người trong tổ chức.",
+   "example": "Please circulate the draft before Friday so people can comment.",
+   "exampleVi": "Bạn gửi bản nháp cho mọi người trước thứ Sáu để họ góp ý nhé.",
+   "collocations": [
+    "circulate the summary",
+    "circulate a draft",
+    "widely circulated"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Site Reliability Engineering: Postmortem Culture: Learning from Failure",
+   "url": "https://sre.google/sre-book/postmortem-culture/",
+   "license": "CC BY-NC-ND 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Resilience4j Documentation: Retry",
+   "url": "https://resilience4j.readme.io/docs/retry",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Framework Reference: Declarative Annotation-based Caching (Synchronized Caching)",
+   "url": "https://docs.spring.io/spring-framework/reference/integration/cache/annotations.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

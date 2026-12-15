@@ -1,0 +1,311 @@
+{
+ "id": "it-java-020",
+ "area": "it",
+ "group": "java-backend",
+ "order": 20,
+ "level": "upper-intermediate",
+ "topic": "spring",
+ "title": "Handling Global Exceptions in Spring Boot",
+ "titleVi": "Xử lý exception tập trung trong Spring Boot",
+ "scenario": "A QA engineer brings six bugs about inconsistent error responses in an order API, including a leaked stack trace, and the developer and tech lead agree on one controller advice that returns Problem Details.",
+ "tags": [
+  "spring-boot",
+  "exception-handling",
+  "controller-advice",
+  "problem-details",
+  "validation",
+  "qa"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Olivia",
+   "gender": "female",
+   "role": "QA engineer",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Chris",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  },
+  "C": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Chris, Trang, thanks for joining. I logged six bugs against the order API this week, and they're all about error responses.",
+   "vi": "Chris, Trang, cảm ơn hai bạn đã vào họp. Tuần này mình log sáu bug cho order API, và tất cả đều liên quan tới response lỗi."
+  },
+  {
+   "s": "B",
+   "en": "Six? I only saw the one about the stack trace.",
+   "vi": "Sáu cái á? Mình mới thấy cái về stack trace thôi."
+  },
+  {
+   "s": "A",
+   "en": "That's the worst one. A negative quantity gives a five hundred, and the body has the full stack trace, with our package names and the SQL.",
+   "vi": "Đó là cái tệ nhất. Gửi số lượng âm là nhận về lỗi 500, và body chứa nguyên stack trace, có cả tên package và câu SQL của mình.",
+   "say": "That's the worst one. A negative quantity gives a five hundred, and the body has the full stack trace, with our package names and the sequel."
+  },
+  {
+   "s": "C",
+   "en": "Validation should never be a five hundred. Chris, is the request body annotated with @Valid?",
+   "vi": "Lỗi validation thì không bao giờ được là 500. Chris, request body có annotation @Valid không?",
+   "say": "Validation should never be a five hundred. Chris, is the request body annotated with at Valid?"
+  },
+  {
+   "s": "B",
+   "en": "It is, but the quantity check lives in the service and throws an illegal argument exception. Nothing maps that, so it becomes a generic server error.",
+   "vi": "Có, nhưng phần kiểm tra số lượng nằm trong service, và nó ném IllegalArgumentException. Không có gì map exception đó, nên cuối cùng nó thành lỗi server chung chung."
+  },
+  {
+   "s": "C",
+   "en": "And the stack trace?",
+   "vi": "Còn stack trace thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Someone set include stack trace to always in the shared config while debugging. It never got reverted.",
+   "vi": "Có người đặt include stack trace thành always trong config dùng chung lúc debug. Rồi không ai đổi lại."
+  },
+  {
+   "s": "A",
+   "en": "The rest are about consistency. Cart errors have a code and a message, checkout returns a plain string, and a missing order returns two hundred with null.",
+   "vi": "Mấy bug còn lại là về tính nhất quán. Lỗi của cart có code và message, checkout trả về một chuỗi trơn, còn đơn hàng không tồn tại thì trả về 200 kèm null."
+  },
+  {
+   "s": "C",
+   "en": "Because each controller grew its own exception handlers. Let's fix that properly once, instead of six times.",
+   "vi": "Vì mỗi controller tự mọc ra exception handler riêng. Mình sửa tận gốc một lần cho đàng hoàng, thay vì sửa sáu lần."
+  },
+  {
+   "s": "B",
+   "en": "One global controller advice, then?",
+   "vi": "Vậy là một controller advice dùng chung?"
+  },
+  {
+   "s": "C",
+   "en": "Yes, a rest controller advice that extends the response entity exception handler, so Spring's own exceptions are covered too. And let's use Problem Details as the format.",
+   "vi": "Đúng, một RestControllerAdvice kế thừa ResponseEntityExceptionHandler, để cả các exception của chính Spring cũng được xử lý. Và mình dùng Problem Details làm format."
+  },
+  {
+   "s": "A",
+   "en": "Is that the RFC format with type, title, status and detail?",
+   "vi": "Có phải là format RFC có type, title, status và detail không?"
+  },
+  {
+   "s": "C",
+   "en": "Exactly. It's built in since Spring Framework six, and the content type is application problem plus JSON. Clients can rely on one shape.",
+   "vi": "Chính xác. Nó có sẵn từ Spring Framework 6, và content type là application/problem+json. Client có thể dựa vào một cấu trúc duy nhất."
+  },
+  {
+   "s": "B",
+   "en": "Wouldn't that break the mobile app? It reads the code field from the cart errors.",
+   "vi": "Như vậy có làm hỏng app mobile không? Nó đang đọc field code từ lỗi của cart."
+  },
+  {
+   "s": "C",
+   "en": "Good point. Problem Details lets us add extra properties, so we keep a code field for now and announce the change before removing anything.",
+   "vi": "Ý hay đấy. Problem Details cho phép thêm thuộc tính riêng, nên trước mắt mình giữ field code và thông báo thay đổi trước khi bỏ bất cứ thứ gì."
+  },
+  {
+   "s": "A",
+   "en": "What about unexpected exceptions? I don't want to see internals in a response again.",
+   "vi": "Còn các exception không lường trước thì sao? Mình không muốn thấy chi tiết nội bộ trong response nữa."
+  },
+  {
+   "s": "C",
+   "en": "The fallback handler returns a generic five hundred with a trace ID. The full exception goes to the logs, never into the response.",
+   "vi": "Handler dự phòng sẽ trả về lỗi 500 chung chung kèm trace ID. Toàn bộ exception được ghi vào log, không bao giờ vào response."
+  },
+  {
+   "s": "B",
+   "en": "And a missing order should be a four oh four. I'll add an order not found exception and map it in the advice.",
+   "vi": "Còn đơn hàng không tồn tại thì phải là 404. Mình sẽ thêm một exception order not found và map nó trong advice."
+  },
+  {
+   "s": "A",
+   "en": "Please also return all field errors together for validation failures. Right now users fix one field, submit, and get the next error.",
+   "vi": "Nhờ bạn trả về tất cả lỗi của các field cùng lúc khi validation thất bại nhé. Hiện giờ người dùng sửa một field, submit, rồi lại gặp lỗi tiếp theo."
+  },
+  {
+   "s": "B",
+   "en": "Sure, the method argument not valid exception carries all of them. I'll put them in an errors list.",
+   "vi": "Được, MethodArgumentNotValidException chứa đủ hết các lỗi đó. Mình sẽ đưa chúng vào một danh sách errors."
+  },
+  {
+   "s": "C",
+   "en": "Good. So: revert the stack trace setting today as a hotfix, then one advice, Problem Details, and a test per error case.",
+   "vi": "Tốt. Vậy chốt: hôm nay revert cấu hình stack trace như một hotfix, sau đó là một advice dùng chung, Problem Details, và mỗi trường hợp lỗi một test."
+  },
+  {
+   "s": "A",
+   "en": "I'll turn my six bugs into one test checklist and verify everything on staging once it's merged.",
+   "vi": "Mình sẽ gộp sáu bug thành một checklist test và kiểm tra lại tất cả trên staging sau khi merge."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "stack trace",
+   "pos": "noun phrase",
+   "ipa": "/ˈstæk treɪs/",
+   "vi": "stack trace, vết ngăn xếp lời gọi",
+   "explain": "Danh sách các method đang được gọi lúc exception xảy ra, rất hữu ích khi debug nhưng không được lộ cho client.",
+   "example": "The stack trace pointed straight at the date parser.",
+   "exampleVi": "Stack trace chỉ thẳng vào bộ parse ngày tháng.",
+   "collocations": [
+    "print the stack trace",
+    "full stack trace",
+    "leak a stack trace"
+   ]
+  },
+  {
+   "w": "reverted",
+   "pos": "verb",
+   "ipa": "/rɪˈvɝːtɪd/",
+   "vi": "được đổi lại như cũ",
+   "explain": "Thay đổi bị hủy, quay về trạng thái trước đó.",
+   "example": "The feature flag change was reverted after error rates doubled.",
+   "exampleVi": "Thay đổi feature flag đã được đổi lại như cũ sau khi tỷ lệ lỗi tăng gấp đôi.",
+   "collocations": [
+    "get reverted",
+    "reverted the commit",
+    "quickly reverted"
+   ]
+  },
+  {
+   "w": "consistency",
+   "pos": "noun",
+   "ipa": "/kənˈsɪstənsi/",
+   "vi": "tính nhất quán",
+   "explain": "Mọi phần đều theo cùng một quy ước hoặc định dạng.",
+   "example": "For consistency, every endpoint now returns dates in the same format.",
+   "exampleVi": "Để nhất quán, mọi endpoint giờ đều trả ngày tháng cùng một định dạng.",
+   "collocations": [
+    "for consistency",
+    "lack of consistency",
+    "keep consistency"
+   ]
+  },
+  {
+   "w": "fix that properly",
+   "pos": "verb phrase",
+   "ipa": "/fɪks ðæt ˈprɑːpərli/",
+   "vi": "sửa tận gốc cho đàng hoàng",
+   "explain": "Sửa đúng cách, giải quyết nguyên nhân thay vì chắp vá tạm thời.",
+   "example": "The workaround is fine for today, but we need to fix that properly next sprint.",
+   "exampleVi": "Cách tạm thời thì ổn cho hôm nay, nhưng sprint sau mình phải sửa tận gốc cho đàng hoàng.",
+   "collocations": [
+    "fix that properly later",
+    "time to fix that properly"
+   ]
+  },
+  {
+   "w": "rely on",
+   "pos": "phrasal verb",
+   "ipa": "/rɪˈlaɪ ɑːn/",
+   "vi": "dựa vào, tin cậy vào",
+   "explain": "Tin rằng một thứ sẽ luôn hoạt động hoặc giữ nguyên như mong đợi.",
+   "example": "Don't rely on the order of fields in the JSON response.",
+   "exampleVi": "Đừng dựa vào thứ tự các field trong JSON response.",
+   "collocations": [
+    "rely on the format",
+    "can rely on",
+    "rely heavily on"
+   ]
+  },
+  {
+   "w": "shape",
+   "pos": "noun",
+   "ipa": "/ʃeɪp/",
+   "vi": "cấu trúc, hình dạng (dữ liệu)",
+   "explain": "Cách dữ liệu được tổ chức: có những field nào và kiểu gì.",
+   "example": "The new endpoint returns the same shape as the old one, so clients don't change.",
+   "exampleVi": "Endpoint mới trả về cùng cấu trúc với cái cũ, nên client không phải đổi.",
+   "collocations": [
+    "the shape of the response",
+    "one consistent shape"
+   ]
+  },
+  {
+   "w": "internals",
+   "pos": "noun",
+   "ipa": "/ɪnˈtɝːnəlz/",
+   "vi": "chi tiết nội bộ",
+   "explain": "Những chi tiết bên trong hệ thống như tên class, câu SQL, không nên lộ ra bên ngoài.",
+   "example": "Error messages for customers shouldn't reveal any internals of the system.",
+   "exampleVi": "Thông báo lỗi cho khách hàng không nên để lộ chi tiết nội bộ nào của hệ thống.",
+   "collocations": [
+    "expose internals",
+    "leak internals",
+    "hide the internals"
+   ]
+  },
+  {
+   "w": "trace ID",
+   "pos": "noun phrase",
+   "ipa": "/ˈtreɪs aɪˌdiː/",
+   "vi": "trace ID, mã truy vết",
+   "explain": "Mã duy nhất gắn với một request, giúp tìm đúng log của request đó.",
+   "example": "Support asked the customer for the trace ID shown on the error page.",
+   "exampleVi": "Bộ phận hỗ trợ hỏi khách mã truy vết hiển thị trên trang lỗi.",
+   "collocations": [
+    "include a trace ID",
+    "search by trace ID"
+   ]
+  },
+  {
+   "w": "field errors",
+   "pos": "noun phrase",
+   "ipa": "/ˈfiːld ˌerərz/",
+   "vi": "lỗi theo từng field",
+   "explain": "Danh sách lỗi validation gắn với từng field của request.",
+   "example": "The form highlights every input that has field errors.",
+   "exampleVi": "Form tô sáng mọi ô nhập có lỗi theo field.",
+   "collocations": [
+    "return field errors",
+    "list of field errors"
+   ]
+  },
+  {
+   "w": "checklist",
+   "pos": "noun",
+   "ipa": "/ˈtʃeklɪst/",
+   "vi": "danh sách kiểm tra",
+   "explain": "Danh sách các mục cần kiểm tra lần lượt để không bỏ sót.",
+   "example": "Our release checklist includes a quick look at the error dashboards.",
+   "exampleVi": "Checklist release của tụi mình có bước xem nhanh dashboard lỗi.",
+   "collocations": [
+    "a test checklist",
+    "release checklist",
+    "go through the checklist"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Framework Reference: Error Responses (RFC 9457)",
+   "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Boot Reference: Servlet Web Applications (Error Handling)",
+   "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

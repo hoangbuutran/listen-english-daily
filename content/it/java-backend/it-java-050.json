@@ -1,0 +1,303 @@
+{
+ "id": "it-java-050",
+ "area": "it",
+ "group": "java-backend",
+ "order": 50,
+ "level": "advanced",
+ "topic": "microservices",
+ "title": "Distributed System Failure Recovery",
+ "titleVi": "Khôi phục sau sự cố trong hệ thống phân tán",
+ "scenario": "In a post-incident review, an SRE and a payments developer find that retries at three layers turned an eighteen-minute provider outage into forty-three minutes of degraded checkout, and agree on one retry layer, a circuit breaker, parked payments and a throttled replay.",
+ "tags": [
+  "resilience",
+  "circuit-breaker",
+  "retries",
+  "postmortem",
+  "resilience4j"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Site reliability engineer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Sam",
+   "gender": "male",
+   "role": "Payments backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Let's go through Thursday's incident. The payment provider was down for eighteen minutes, but our checkout was degraded for forty-three. I want to understand the extra twenty-five.",
+   "vi": "Mình cùng xem lại sự cố hôm thứ Năm nhé. Nhà cung cấp thanh toán sập mười tám phút, nhưng checkout của mình bị suy giảm tới bốn mươi ba phút. Mình muốn hiểu hai mươi lăm phút dư ra đó."
+  },
+  {
+   "s": "B",
+   "en": "Most of it was self-inflicted. When the provider started failing, we retried at three layers: the mobile app, the API gateway and our payment client.",
+   "vi": "Phần lớn là do tụi mình tự gây ra. Khi nhà cung cấp bắt đầu lỗi, tụi mình retry ở ba tầng: app mobile, API gateway và payment client."
+  },
+  {
+   "s": "A",
+   "en": "How many calls did a single tap turn into?",
+   "vi": "Một lần chạm của người dùng biến thành bao nhiêu lời gọi?"
+  },
+  {
+   "s": "B",
+   "en": "Eighteen in the worst case. Three attempts in the app, times two at the gateway, times three in our client. Every layer thought it was being helpful.",
+   "vi": "Tệ nhất là mười tám. Ba lần ở app, nhân hai ở gateway, nhân ba ở client của mình. Tầng nào cũng tưởng mình đang giúp."
+  },
+  {
+   "s": "A",
+   "en": "So when the provider came back, it got hit by a retry storm and started rate limiting us. That was our second outage.",
+   "vi": "Vậy khi nhà cung cấp hoạt động lại thì bị một cơn bão retry dội vào và bắt đầu rate limit tụi mình. Đó chính là sự cố thứ hai."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. Our traffic to them peaked at about twelve times normal, all retrying on the same fixed half-second interval.",
+   "vi": "Chính xác. Traffic của mình sang họ lên đỉnh khoảng mười hai lần bình thường, tất cả đều retry theo cùng một khoảng cố định nửa giây."
+  },
+  {
+   "s": "A",
+   "en": "Okay. First decision: retries happen in one layer only. I'd pick our payment client, since it knows which errors are worth retrying.",
+   "vi": "Okay. Quyết định thứ nhất: chỉ retry ở đúng một tầng. Mình chọn payment client, vì nó biết lỗi nào đáng để retry."
+  },
+  {
+   "s": "B",
+   "en": "Agreed. Three attempts at most, exponential backoff with jitter, and only on timeouts and 503s, never on declined cards.",
+   "say": "Agreed. Three attempts at most, exponential backoff with jitter, and only on timeouts and five oh threes, never on declined cards.",
+   "vi": "Đồng ý. Tối đa ba lần, exponential backoff có jitter, và chỉ retry khi timeout hoặc lỗi 503, không bao giờ retry khi thẻ bị từ chối."
+  },
+  {
+   "s": "A",
+   "en": "And when the provider is clearly down, we shouldn't be calling it at all. Why didn't the circuit breaker open?",
+   "vi": "Và khi nhà cung cấp rõ ràng đang sập thì mình không nên gọi nó nữa. Sao circuit breaker không mở?"
+  },
+  {
+   "s": "B",
+   "en": "There wasn't one on that client. Resilience4j is in the project, but we only configured it for the shipping integration.",
+   "say": "There wasn't one on that client. Resilience four J is in the project, but we only configured it for the shipping integration.",
+   "vi": "Client đó làm gì có circuit breaker. Resilience4j có trong project, nhưng tụi mình mới cấu hình nó cho phần tích hợp shipping."
+  },
+  {
+   "s": "A",
+   "en": "Then let's add one. What thresholds would you use? The default waits a whole minute in the open state before trying again.",
+   "vi": "Vậy thêm vào. Bạn định đặt ngưỡng thế nào? Mặc định nó chờ nguyên một phút ở trạng thái open rồi mới thử lại."
+  },
+  {
+   "s": "B",
+   "en": "Open at fifty percent failures over the last twenty calls, stay open for thirty seconds, then let five trial calls through in half-open.",
+   "vi": "Mở khi tỉ lệ lỗi đạt năm mươi phần trăm trong hai mươi lời gọi gần nhất, giữ trạng thái open ba mươi giây, rồi cho năm lời gọi thử đi qua ở trạng thái half-open."
+  },
+  {
+   "s": "A",
+   "en": "Sounds reasonable. But while it's open, what does the customer see? A failed checkout?",
+   "vi": "Nghe hợp lý. Nhưng trong lúc nó mở thì khách thấy gì? Checkout thất bại à?"
+  },
+  {
+   "s": "B",
+   "en": "I'd rather avoid that. We could accept the order as payment pending, park the payment request, and charge once the provider recovers.",
+   "vi": "Mình muốn tránh chuyện đó. Mình có thể nhận đơn với trạng thái chờ thanh toán, tạm cất yêu cầu thanh toán lại, rồi trừ tiền khi nhà cung cấp hồi phục."
+  },
+  {
+   "s": "A",
+   "en": "Hmm, I'm not sure about charging later. A card can be declined after we've already promised the order. Has product agreed to that?",
+   "vi": "Hmm, mình chưa chắc về chuyện trừ tiền sau. Thẻ có thể bị từ chối sau khi mình đã hứa giao đơn rồi. Team product đồng ý chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Not yet. For digital goods it's risky, but physical orders only ship after payment anyway. I'll take it to product this week.",
+   "vi": "Chưa. Với hàng số thì rủi ro, nhưng đơn hàng vật lý vốn chỉ giao sau khi thanh toán xong. Tuần này mình sẽ đem chuyện này bàn với product."
+  },
+  {
+   "s": "A",
+   "en": "Good. And when the parked requests are replayed, we must not cause the same spike ourselves.",
+   "vi": "Tốt. Và khi chạy lại các yêu cầu đã tạm cất, mình không được tự gây ra một đợt tăng đột biến y như vậy."
+  },
+  {
+   "s": "B",
+   "en": "Right. The replay job will drain them at a fixed rate, say twenty per second, and each charge reuses its original idempotency key.",
+   "vi": "Đúng. Job chạy lại sẽ xả chúng ra với tốc độ cố định, ví dụ hai mươi cái mỗi giây, và mỗi lần trừ tiền dùng lại idempotency key ban đầu của nó."
+  },
+  {
+   "s": "A",
+   "en": "Okay. So: a single retry layer, a circuit breaker on the provider client, parking with a throttled replay, and a game day next month to test it all.",
+   "vi": "Okay. Vậy chốt: chỉ một tầng retry, circuit breaker cho client gọi nhà cung cấp, tạm cất yêu cầu kèm chạy lại có giới hạn tốc độ, và một buổi game day tháng sau để kiểm tra tất cả."
+  },
+  {
+   "s": "B",
+   "en": "I'll own the client changes. Can you take the gateway and app retry settings with the mobile team?",
+   "vi": "Mình nhận phần sửa client. Bạn lo phần cấu hình retry ở gateway và app cùng team mobile được không?"
+  },
+  {
+   "s": "A",
+   "en": "Will do. Let's also add a dashboard panel for circuit breaker state, so on-call sees it open within seconds.",
+   "vi": "Được. Mình thêm một panel trên dashboard hiển thị trạng thái circuit breaker nữa, để người trực on-call thấy nó mở chỉ sau vài giây."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "degraded",
+   "pos": "adjective",
+   "ipa": "/dɪˈɡreɪdɪd/",
+   "vi": "bị suy giảm (vẫn chạy nhưng kém)",
+   "explain": "Hệ thống vẫn hoạt động nhưng chậm hơn hoặc mất một phần chức năng.",
+   "example": "Search was degraded for an hour, but users could still browse categories.",
+   "exampleVi": "Search bị suy giảm một tiếng, nhưng người dùng vẫn duyệt được danh mục.",
+   "collocations": [
+    "degraded performance",
+    "run in degraded mode",
+    "partially degraded"
+   ]
+  },
+  {
+   "w": "self-inflicted",
+   "pos": "adjective",
+   "ipa": "/ˌself ɪnˈflɪktɪd/",
+   "vi": "tự mình gây ra",
+   "explain": "Vấn đề do chính hệ thống hoặc đội của mình tạo ra, không phải do bên ngoài.",
+   "example": "The outage was self-inflicted: a cleanup script deleted live config.",
+   "exampleVi": "Sự cố đó là tự mình gây ra: một script dọn dẹp đã xóa config đang dùng.",
+   "collocations": [
+    "a self-inflicted outage",
+    "self-inflicted wound",
+    "largely self-inflicted"
+   ]
+  },
+  {
+   "w": "retry storm",
+   "pos": "noun phrase",
+   "ipa": "/ˈriːtraɪ stɔːrm/",
+   "vi": "cơn bão retry",
+   "explain": "Rất nhiều client cùng retry một lúc, tạo tải lớn đè lên service đang yếu.",
+   "example": "Adding jitter to the backoff stopped the retry storm after the database restart.",
+   "exampleVi": "Thêm jitter vào backoff đã chặn được cơn bão retry sau khi database khởi động lại.",
+   "collocations": [
+    "cause a retry storm",
+    "prevent a retry storm",
+    "retry storm amplification"
+   ]
+  },
+  {
+   "w": "rate limiting",
+   "pos": "noun",
+   "ipa": "/ˈreɪt ˌlɪmɪtɪŋ/",
+   "vi": "giới hạn tốc độ request",
+   "explain": "Bên nhận chặn hoặc từ chối bớt request khi bên gọi vượt quá ngưỡng cho phép.",
+   "example": "The public API applies rate limiting per customer, not per server.",
+   "exampleVi": "API công khai giới hạn tốc độ theo từng khách hàng, không phải theo từng server.",
+   "collocations": [
+    "start rate limiting",
+    "rate limiting per client",
+    "hit rate limiting"
+   ]
+  },
+  {
+   "w": "jitter",
+   "pos": "noun",
+   "ipa": "/ˈdʒɪtər/",
+   "vi": "jitter, độ trễ ngẫu nhiên thêm vào",
+   "explain": "Một khoảng thời gian ngẫu nhiên cộng vào thời gian chờ retry để các client không retry cùng lúc.",
+   "example": "Without jitter, all the workers woke up and hit the queue at the same moment.",
+   "exampleVi": "Không có jitter thì mọi worker cùng thức dậy và dội vào hàng đợi cùng một lúc.",
+   "collocations": [
+    "add jitter",
+    "backoff with jitter",
+    "random jitter"
+   ]
+  },
+  {
+   "w": "circuit breaker",
+   "pos": "noun phrase",
+   "ipa": "/ˈsɝːkɪt ˌbreɪkər/",
+   "vi": "circuit breaker, cầu dao ngắt mạch",
+   "explain": "Cơ chế ngừng gọi một service đang lỗi trong một thời gian, rồi thử lại dần.",
+   "example": "The circuit breaker opened after half of the calls to the tax service failed.",
+   "exampleVi": "Circuit breaker mở ra sau khi một nửa số lời gọi tới service thuế bị lỗi.",
+   "collocations": [
+    "the circuit breaker opens",
+    "configure a circuit breaker",
+    "circuit breaker state"
+   ]
+  },
+  {
+   "w": "half-open",
+   "pos": "adjective",
+   "ipa": "/ˌhæf ˈoʊpən/",
+   "vi": "trạng thái half-open (nửa mở)",
+   "explain": "Trạng thái circuit breaker cho một số ít lời gọi thử đi qua để xem service đã hồi phục chưa.",
+   "example": "In the half-open state, only a handful of requests reach the provider.",
+   "exampleVi": "Ở trạng thái half-open, chỉ vài request lọt tới nhà cung cấp.",
+   "collocations": [
+    "half-open state",
+    "move to half-open",
+    "trial calls in half-open"
+   ]
+  },
+  {
+   "w": "park",
+   "pos": "verb",
+   "ipa": "/pɑːrk/",
+   "vi": "tạm cất lại để xử lý sau",
+   "explain": "Đặt một yêu cầu hay message sang một chỗ chờ, để xử lý sau khi điều kiện cho phép.",
+   "example": "We park messages that fail validation and review them every morning.",
+   "exampleVi": "Tụi mình tạm cất các message không qua được validation và xem lại mỗi sáng.",
+   "collocations": [
+    "park a message",
+    "park the request",
+    "parking lot queue"
+   ]
+  },
+  {
+   "w": "drain",
+   "pos": "verb",
+   "ipa": "/dreɪn/",
+   "vi": "xả dần, xử lý hết hàng đợi",
+   "explain": "Xử lý dần các yêu cầu đang tồn đọng cho tới khi hết.",
+   "example": "It took two hours to drain the backlog after the consumer came back.",
+   "exampleVi": "Mất hai tiếng để xả hết tồn đọng sau khi consumer chạy lại.",
+   "collocations": [
+    "drain the queue",
+    "drain the backlog",
+    "drain traffic from a node"
+   ]
+  },
+  {
+   "w": "game day",
+   "pos": "noun phrase",
+   "ipa": "/ˈɡeɪm deɪ/",
+   "vi": "buổi diễn tập sự cố (game day)",
+   "explain": "Buổi cố ý gây lỗi trong môi trường kiểm soát để kiểm tra hệ thống và đội trực phản ứng thế nào.",
+   "example": "During the game day, we cut off the cache and watched the alerts fire.",
+   "exampleVi": "Trong buổi diễn tập sự cố, tụi mình ngắt cache và theo dõi cảnh báo nổ.",
+   "collocations": [
+    "run a game day",
+    "plan a game day",
+    "game day exercise"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Resilience4j documentation: CircuitBreaker",
+   "url": "https://resilience4j.readme.io/docs/circuitbreaker",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Resilience4j documentation: Retry",
+   "url": "https://resilience4j.readme.io/docs/retry",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

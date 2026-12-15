@@ -1,0 +1,300 @@
+{
+ "id": "it-java-067",
+ "area": "it",
+ "group": "java-backend",
+ "order": 67,
+ "level": "upper-intermediate",
+ "topic": "performance",
+ "title": "Connection Pool Optimization",
+ "titleVi": "Tối ưu Connection Pool",
+ "scenario": "In a code review, a senior developer questions a junior's PR that raises the HikariCP pool from ten to a hundred; the metrics show idle-in-transaction connections held during an HTTP payment call, so they shorten the transaction, keep the pool small and fail fast.",
+ "tags": [
+  "hikaricp",
+  "connection-pool",
+  "transactions",
+  "postgresql",
+  "code-review"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Laura",
+   "gender": "female",
+   "role": "Senior backend developer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Jack",
+   "gender": "male",
+   "role": "Junior backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Jack, I'm looking at your PR that raises the Hikari maximum pool size from ten to a hundred. Can you walk me through the reasoning?",
+   "vi": "Jack, chị đang xem cái PR em tăng maximum pool size của Hikari từ mười lên một trăm. Em giải thích cho chị lý do được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. Every morning around nine, the order service logs connection timeouts. Hikari says no connection was available after thirty seconds, so I thought the pool was too small.",
+   "vi": "Dạ được. Sáng nào tầm chín giờ order service cũng log lỗi connection timeout. Hikari báo không có connection nào sau ba mươi giây, nên em nghĩ là pool nhỏ quá."
+  },
+  {
+   "s": "A",
+   "en": "That's the symptom, sure. But how many pods does the order service run at nine?",
+   "vi": "Đó là triệu chứng thôi. Nhưng lúc chín giờ order service chạy bao nhiêu pod?"
+  },
+  {
+   "s": "B",
+   "en": "Sixteen, after autoscaling.",
+   "vi": "Dạ mười sáu, sau khi autoscale.",
+   "say": "Sixteen, after auto scaling."
+  },
+  {
+   "s": "A",
+   "en": "So sixteen times a hundred is sixteen hundred connections. Our Postgres allows five hundred, and every connection is a separate server process with its own memory.",
+   "vi": "Vậy mười sáu nhân một trăm là một nghìn sáu trăm connection. Postgres của mình chỉ cho phép năm trăm, mà mỗi connection là một process riêng trên server, có bộ nhớ riêng."
+  },
+  {
+   "s": "B",
+   "en": "Oh. So the database would start refusing connections long before the pools were full.",
+   "vi": "Ồ. Vậy là database sẽ từ chối connection từ rất lâu trước khi các pool đầy."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Before we touch the size, let's see what the existing ten are doing. What do the Hikari metrics say?",
+   "vi": "Đúng vậy. Trước khi đụng tới kích thước, mình xem mười connection hiện có đang làm gì đã. Metric của Hikari nói gì?"
+  },
+  {
+   "s": "B",
+   "en": "Active connections are stuck at ten, and pending requests go up to about sixty.",
+   "vi": "Số connection active kẹt ở mười, còn số request pending lên tới khoảng sáu mươi."
+  },
+  {
+   "s": "A",
+   "en": "And the database itself? Is it busy?",
+   "vi": "Còn bản thân database thì sao? Nó có bận không?"
+  },
+  {
+   "s": "B",
+   "en": "Not really. CPU is around twenty-five percent. Most sessions show up as idle in transaction.",
+   "vi": "Dạ không lắm. CPU khoảng hai mươi lăm phần trăm. Phần lớn session hiện trạng thái idle in transaction."
+  },
+  {
+   "s": "A",
+   "en": "That's the interesting part. The connections are checked out, but nobody's running queries on them. Something holds them while it waits for something else.",
+   "vi": "Đó mới là chỗ đáng chú ý. Connection đã được lấy ra khỏi pool, nhưng chẳng ai chạy query trên đó. Có cái gì đó đang giữ chúng trong lúc chờ một thứ khác."
+  },
+  {
+   "s": "B",
+   "en": "I actually turned on leak detection on staging yesterday, with a two-second threshold. I just wasn't sure what to look for.",
+   "vi": "Thật ra hôm qua em đã bật leak detection trên staging với ngưỡng hai giây. Chỉ là em không chắc phải tìm cái gì."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Did it log any stack traces?",
+   "vi": "Tuyệt. Nó có log stack trace nào không?"
+  },
+  {
+   "s": "B",
+   "en": "A few hundred, all from placeOrder. It's transactional, and inside it we call the payment provider over HTTP.",
+   "vi": "Dạ vài trăm cái, tất cả đều từ placeOrder. Method đó chạy trong transaction, và bên trong nó mình gọi payment provider qua HTTP.",
+   "say": "A few hundred, all from place order. It's transactional, and inside it we call the payment provider over HTTP."
+  },
+  {
+   "s": "A",
+   "en": "There it is. That call takes up to four seconds at peak, and the connection sits idle meanwhile. A hundred connections just means a hundred idle ones.",
+   "vi": "Thủ phạm đây rồi. Lời gọi đó mất tới bốn giây lúc cao điểm, và connection cứ nằm không suốt thời gian đó. Một trăm connection cũng chỉ có nghĩa là một trăm connection nằm không."
+  },
+  {
+   "s": "B",
+   "en": "So I move the payment call out of the transaction? But if the order insert fails afterwards, we've already charged the customer.",
+   "vi": "Vậy em chuyển lời gọi payment ra ngoài transaction ạ? Nhưng nếu sau đó insert order bị lỗi thì mình đã trừ tiền khách rồi."
+  },
+  {
+   "s": "A",
+   "en": "Good question. Split it into steps. Save the order as pending in one short transaction, then call the provider with no connection held.",
+   "vi": "Câu hỏi hay. Tách nó thành nhiều bước. Lưu order ở trạng thái pending trong một transaction ngắn, rồi gọi provider khi không giữ connection nào."
+  },
+  {
+   "s": "B",
+   "en": "And then update the status in a second transaction?",
+   "vi": "Rồi cập nhật trạng thái trong một transaction thứ hai ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. Send the order ID as the idempotency key, so a retry never charges anyone twice. Also turn off open-in-view, or the connection may stay held.",
+   "vi": "Đúng. Gửi order ID làm idempotency key, để retry không bao giờ trừ tiền ai hai lần. Nhớ tắt luôn open-in-view, không thì connection vẫn có thể bị giữ suốt request."
+  },
+  {
+   "s": "B",
+   "en": "And the pool size? Should I close the PR?",
+   "vi": "Còn pool size thì sao chị? Em có nên đóng PR không?"
+  },
+  {
+   "s": "A",
+   "en": "Keep ten for now, but cut the connection timeout from thirty seconds to three. Failing fast beats requests piling up. And alert on pending connections.",
+   "vi": "Tạm giữ mười, nhưng giảm connection timeout từ ba mươi giây xuống ba giây. Báo lỗi nhanh còn hơn để request dồn ứ. Và đặt alert cho số connection pending nhé."
+  },
+  {
+   "s": "B",
+   "en": "Got it. I'll rework the PR and rerun the morning load test before we merge.",
+   "vi": "Em hiểu rồi. Em sẽ làm lại PR và chạy lại load test buổi sáng trước khi merge."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "walk me through",
+   "pos": "phrasal verb",
+   "ipa": "/wɔːk miː θruː/",
+   "vi": "giải thích từng bước cho tôi",
+   "explain": "Đề nghị ai đó trình bày lần lượt từng bước suy nghĩ hoặc thao tác.",
+   "example": "Can you walk me through how the retry logic works?",
+   "exampleVi": "Bạn giải thích từng bước cho mình cách logic retry hoạt động được không?",
+   "collocations": [
+    "walk me through the code",
+    "walk me through your reasoning",
+    "walk someone through"
+   ]
+  },
+  {
+   "w": "symptom",
+   "pos": "noun",
+   "ipa": "/ˈsɪmptəm/",
+   "vi": "triệu chứng",
+   "explain": "Dấu hiệu nhìn thấy được của một vấn đề, chưa phải là nguyên nhân gốc.",
+   "example": "Slow pages are only a symptom; the real problem is lock contention.",
+   "exampleVi": "Trang chậm chỉ là triệu chứng; vấn đề thật là tranh chấp lock.",
+   "collocations": [
+    "treat the symptom",
+    "a symptom of",
+    "symptom, not the cause"
+   ]
+  },
+  {
+   "w": "idle in transaction",
+   "pos": "phrase",
+   "ipa": "/ˈaɪdəl ɪn trænˈzækʃən/",
+   "vi": "trạng thái idle in transaction",
+   "explain": "Trạng thái của session Postgres đang mở transaction nhưng không chạy query nào.",
+   "example": "Sessions that stay idle in transaction can also block vacuum.",
+   "exampleVi": "Những session nằm ở trạng thái idle in transaction lâu cũng có thể cản trở vacuum.",
+   "collocations": [
+    "sessions idle in transaction",
+    "stuck idle in transaction",
+    "idle in transaction timeout"
+   ]
+  },
+  {
+   "w": "checked out",
+   "pos": "phrasal verb (passive)",
+   "ipa": "/tʃekt aʊt/",
+   "vi": "được lấy ra khỏi pool",
+   "explain": "Connection đã được một thread mượn từ pool và chưa trả lại.",
+   "example": "Every connection checked out of the pool must be closed in a finally block.",
+   "exampleVi": "Mỗi connection được lấy ra khỏi pool đều phải được đóng trong khối finally.",
+   "collocations": [
+    "checked out of the pool",
+    "connections checked out",
+    "check out a connection"
+   ]
+  },
+  {
+   "w": "leak detection",
+   "pos": "noun phrase",
+   "ipa": "/liːk dɪˈtekʃən/",
+   "vi": "phát hiện rò rỉ connection",
+   "explain": "Tính năng của Hikari log stack trace khi một connection bị giữ lâu hơn ngưỡng cho phép.",
+   "example": "Leak detection is noisy in production, so we only enable it on staging.",
+   "exampleVi": "Leak detection gây nhiều log trên production, nên tụi mình chỉ bật trên staging.",
+   "collocations": [
+    "turn on leak detection",
+    "leak detection threshold",
+    "leak detection warning"
+   ]
+  },
+  {
+   "w": "idempotency key",
+   "pos": "noun phrase",
+   "ipa": "/ˌaɪdəmˈpoʊtənsi kiː/",
+   "vi": "khóa idempotency",
+   "explain": "Một giá trị duy nhất gửi kèm request để phía nhận biết đó là request lặp lại và không xử lý hai lần.",
+   "example": "The payment API returns the original result when it sees the same idempotency key.",
+   "exampleVi": "API thanh toán trả lại kết quả ban đầu khi nhận được cùng một idempotency key.",
+   "collocations": [
+    "send an idempotency key",
+    "use the order ID as an idempotency key",
+    "idempotency key header"
+   ]
+  },
+  {
+   "w": "failing fast",
+   "pos": "phrase",
+   "ipa": "/ˈfeɪlɪŋ fæst/",
+   "vi": "báo lỗi sớm",
+   "explain": "Trả lỗi ngay khi biết không thể xử lý, thay vì để request chờ lâu rồi mới thất bại.",
+   "example": "Failing fast lets the client retry another instance right away.",
+   "exampleVi": "Báo lỗi sớm giúp client retry sang instance khác ngay lập tức.",
+   "collocations": [
+    "failing fast is better",
+    "prefer failing fast",
+    "fail fast on timeout"
+   ]
+  },
+  {
+   "w": "piling up",
+   "pos": "phrasal verb",
+   "ipa": "/ˈpaɪlɪŋ ʌp/",
+   "vi": "dồn ứ, chất đống",
+   "explain": "Ngày càng nhiều việc tích tụ lại mà không được xử lý kịp.",
+   "example": "Messages were piling up in the queue because the consumer had crashed.",
+   "exampleVi": "Message dồn ứ trong queue vì consumer đã bị crash.",
+   "collocations": [
+    "requests piling up",
+    "work piling up",
+    "keep piling up"
+   ]
+  },
+  {
+   "w": "rework",
+   "pos": "verb",
+   "ipa": "/ˌriːˈwɝːk/",
+   "vi": "làm lại, sửa lại",
+   "explain": "Thay đổi đáng kể một phần việc đã làm sau khi nhận góp ý.",
+   "example": "I had to rework the migration after the review comments.",
+   "exampleVi": "Mình phải làm lại migration sau các góp ý review.",
+   "collocations": [
+    "rework the PR",
+    "rework the design",
+    "needs some rework"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "HikariCP README: Configuration",
+   "url": "https://github.com/brettwooldridge/HikariCP",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  },
+  {
+   "title": "HikariCP Wiki: About Pool Sizing",
+   "url": "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing",
+   "license": "All rights reserved — reference only (no license stated on page)",
+   "usage": "reference"
+  },
+  {
+   "title": "PostgreSQL Documentation: The Cumulative Statistics System (pg_stat_activity)",
+   "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

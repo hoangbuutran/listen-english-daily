@@ -1,0 +1,296 @@
+{
+ "id": "it-java-017",
+ "area": "it",
+ "group": "java-backend",
+ "order": 17,
+ "level": "advanced",
+ "topic": "spring",
+ "title": "Debugging Transaction Issues",
+ "titleVi": "Debug các vấn đề về transaction",
+ "scenario": "A senior developer and a developer trace an UnexpectedRollbackException in an order import with transaction debug logging, find an inner REQUIRED method marking the shared transaction rollback-only, and redesign the import into chunked transactions.",
+ "tags": [
+  "spring",
+  "transactions",
+  "debugging",
+  "rollback-only",
+  "logging",
+  "batch-import"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Senior backend developer",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Tom",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Tom, I'm looking at the alert for the order import. Every upload since this morning fails with a five hundred. What does the log say?",
+   "vi": "Tom, chị đang xem alert của phần import đơn hàng. Từ sáng tới giờ upload nào cũng lỗi 500. Log báo gì em?"
+  },
+  {
+   "s": "B",
+   "en": "An unexpected rollback exception: transaction silently rolled back because it has been marked as rollback-only. Nothing was saved, not even the valid lines.",
+   "vi": "Một UnexpectedRollbackException: transaction bị âm thầm rollback vì đã bị đánh dấu rollback-only. Không có gì được lưu, kể cả những dòng hợp lệ.",
+   "say": "An unexpected rollback exception: transaction silently rolled back because it has been marked as rollback only. Nothing was saved, not even the valid lines."
+  },
+  {
+   "s": "A",
+   "en": "How big was the file?",
+   "vi": "File lớn cỡ nào?"
+  },
+  {
+   "s": "B",
+   "en": "Five hundred lines from a supplier. Three of them have duplicate product codes. I thought my try-catch would just skip those.",
+   "vi": "Năm trăm dòng từ một nhà cung cấp. Có ba dòng bị trùng mã sản phẩm. Em tưởng khối try-catch của em sẽ bỏ qua mấy dòng đó.",
+   "say": "Five hundred lines from a supplier. Three of them have duplicate product codes. I thought my try catch would just skip those."
+  },
+  {
+   "s": "A",
+   "en": "Walk me through the code. Where's the try-catch?",
+   "vi": "Em giải thích từng bước code cho chị. Try-catch nằm ở đâu?",
+   "say": "Walk me through the code. Where's the try catch?"
+  },
+  {
+   "s": "B",
+   "en": "The import method is transactional. It loops over the lines and calls a line saver bean for each one, inside a try-catch. The saver is transactional too.",
+   "vi": "Method import có transaction. Nó lặp qua từng dòng và gọi bean line saver cho mỗi dòng, bên trong try-catch. Line saver cũng có transaction.",
+   "say": "The import method is transactional. It loops over the lines and calls a line saver bean for each one, inside a try catch. The saver is transactional too."
+  },
+  {
+   "s": "A",
+   "en": "With the default propagation?",
+   "vi": "Với propagation mặc định à?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, REQUIRED. Wait, is it a proxy problem? I remember that self-invocation skips the proxy.",
+   "vi": "Dạ, REQUIRED. Khoan, có phải lỗi do proxy không chị? Em nhớ self-invocation sẽ bỏ qua proxy.",
+   "say": "Yes, required. Wait, is it a proxy problem? I remember that self-invocation skips the proxy."
+  },
+  {
+   "s": "A",
+   "en": "Self-invocation would mean no inner transaction at all, and the saver is a separate bean anyway. Let's prove it. Turn on debug logging for the JPA transaction manager on staging and replay the file.",
+   "vi": "Self-invocation thì sẽ không có transaction bên trong nào cả, mà line saver lại là bean riêng. Mình chứng minh đi. Bật debug log cho JPA transaction manager trên staging rồi chạy lại file đó.",
+   "say": "Self-invocation would mean no inner transaction at all, and the saver is a separate bean anyway. Let's prove it. Turn on debug logging for the J P A transaction manager on staging and replay the file."
+  },
+  {
+   "s": "B",
+   "en": "Okay, it's running... Here. Participating in existing transaction, for every line. Then on line forty-two: setting JPA transaction rollback-only.",
+   "vi": "Dạ, đang chạy... Đây rồi. Participating in existing transaction cho mọi dòng. Rồi tới dòng bốn mươi hai: setting JPA transaction rollback-only.",
+   "say": "Okay, it's running... Here. Participating in existing transaction, for every line. Then on line forty-two: setting J P A transaction rollback only."
+  },
+  {
+   "s": "A",
+   "en": "There it is. The saver joins the outer transaction. When the constraint violation leaves the saver, its interceptor marks the shared transaction as rollback-only, even though you catch the exception afterwards.",
+   "vi": "Đó. Line saver tham gia vào transaction bên ngoài. Khi lỗi vi phạm constraint thoát ra khỏi line saver, interceptor của nó đánh dấu transaction dùng chung là rollback-only, dù sau đó em có bắt exception.",
+   "say": "There it is. The saver joins the outer transaction. When the constraint violation leaves the saver, its interceptor marks the shared transaction as rollback only, even though you catch the exception afterwards."
+  },
+  {
+   "s": "B",
+   "en": "So catching it doesn't undo the mark. And when the import method finishes, Spring tries to commit, sees the flag, rolls back, and throws.",
+   "vi": "Vậy bắt exception không xóa được dấu đó. Và khi method import chạy xong, Spring cố commit, thấy cờ đó, rollback rồi ném exception."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. It's actually doing you a favor. Without that exception, the caller would think the import had succeeded.",
+   "vi": "Chính xác. Thật ra nó đang giúp em đấy. Không có exception đó thì bên gọi sẽ tưởng import đã thành công."
+  },
+  {
+   "s": "B",
+   "en": "Can I just switch the saver to REQUIRES_NEW? Then each line commits on its own.",
+   "vi": "Em chuyển line saver sang REQUIRES_NEW được không chị? Khi đó mỗi dòng tự commit riêng.",
+   "say": "Can I just switch the saver to requires new? Then each line commits on its own."
+  },
+  {
+   "s": "A",
+   "en": "You could, but the outer transaction would still hold a connection for the whole file, and each line would borrow a second one. With several big uploads in parallel, that's how pools run dry.",
+   "vi": "Được, nhưng transaction bên ngoài vẫn giữ một connection suốt cả file, và mỗi dòng lại mượn thêm một connection nữa. Vài file lớn upload song song là pool cạn ngay."
+  },
+  {
+   "s": "B",
+   "en": "Then what would you do?",
+   "vi": "Vậy chị sẽ làm thế nào?"
+  },
+  {
+   "s": "A",
+   "en": "Drop the outer transaction. Make the import a plain loop, and run each chunk of fifty lines in its own transaction with a transaction template.",
+   "vi": "Bỏ transaction bên ngoài. Cho import thành một vòng lặp bình thường, và chạy mỗi chunk năm mươi dòng trong transaction riêng bằng transaction template."
+  },
+  {
+   "s": "B",
+   "en": "And if a chunk fails?",
+   "vi": "Còn nếu một chunk bị lỗi?"
+  },
+  {
+   "s": "A",
+   "en": "Retry that chunk line by line, so only the bad lines are rejected. Collect them into an error report for the supplier.",
+   "vi": "Chạy lại chunk đó theo từng dòng, để chỉ những dòng lỗi bị loại. Gom chúng vào một báo cáo lỗi gửi nhà cung cấp."
+  },
+  {
+   "s": "B",
+   "en": "I like that. The supplier gets four hundred ninety-seven orders and a list of three problems, instead of nothing.",
+   "vi": "Em thích cách này. Nhà cung cấp có được bốn trăm chín mươi bảy đơn hàng và danh sách ba lỗi, thay vì chẳng có gì."
+  },
+  {
+   "s": "A",
+   "en": "And let's keep that logger switchable at runtime through the actuator loggers endpoint. It saved us an hour today.",
+   "vi": "Và mình nên để logger đó bật tắt được lúc runtime qua endpoint loggers của actuator. Hôm nay nó giúp mình tiết kiệm cả tiếng đồng hồ."
+  },
+  {
+   "s": "B",
+   "en": "I'll write it up for the postmortem, implement the chunked import, and add a test with a file that has duplicate codes.",
+   "vi": "Em sẽ viết lại cho buổi postmortem, làm phần import theo chunk, và thêm test với một file có mã trùng."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "rollback-only",
+   "pos": "adjective",
+   "ipa": "/ˈroʊlbæk ˈoʊnli/",
+   "vi": "chỉ được rollback",
+   "explain": "Trạng thái của transaction đã bị đánh dấu là không thể commit, cuối cùng chắc chắn sẽ rollback.",
+   "example": "Once the shared transaction is rollback-only, no later step can save it.",
+   "exampleVi": "Khi transaction dùng chung đã là rollback-only thì không bước nào sau đó cứu được nữa.",
+   "collocations": [
+    "marked as rollback-only",
+    "set rollback-only"
+   ]
+  },
+  {
+   "w": "walk me through",
+   "pos": "phrasal verb",
+   "ipa": "/wɔːk miː θruː/",
+   "vi": "giải thích từng bước cho tôi",
+   "explain": "Nhờ ai đó giải thích chi tiết, lần lượt từng bước.",
+   "example": "Can you walk me through how the retry works when the broker is down?",
+   "exampleVi": "Bạn giải thích từng bước cho mình cách retry hoạt động khi broker sập được không?",
+   "collocations": [
+    "walk me through the code",
+    "walk me through the flow"
+   ]
+  },
+  {
+   "w": "replay",
+   "pos": "verb",
+   "ipa": "/ˌriːˈpleɪ/",
+   "vi": "chạy lại, phát lại",
+   "explain": "Chạy lại cùng một input hay request để tái hiện lỗi.",
+   "example": "We replayed yesterday's traffic against the new build to check for regressions.",
+   "exampleVi": "Tụi mình chạy lại traffic hôm qua trên bản build mới để kiểm tra lỗi hồi quy.",
+   "collocations": [
+    "replay the request",
+    "replay the file",
+    "replay traffic"
+   ]
+  },
+  {
+   "w": "participating in",
+   "pos": "verb phrase",
+   "ipa": "/pɑːrˈtɪsɪpeɪtɪŋ ɪn/",
+   "vi": "tham gia vào",
+   "explain": "Ở đây là method dùng chung transaction đang có thay vì mở transaction mới.",
+   "example": "The log shows the repository call participating in the service's transaction.",
+   "exampleVi": "Log cho thấy lời gọi repository đang tham gia vào transaction của service.",
+   "collocations": [
+    "participating in an existing transaction",
+    "participating in the call"
+   ]
+  },
+  {
+   "w": "doing you a favor",
+   "pos": "idiom",
+   "ipa": "/ˈduːɪŋ juː ə ˈfeɪvər/",
+   "vi": "đang giúp bạn đấy",
+   "explain": "Nói rằng một điều tưởng là phiền phức thật ra lại có ích cho bạn.",
+   "example": "That failing test is doing you a favor; it found the bug before production did.",
+   "exampleVi": "Cái test fail đó đang giúp bạn đấy, nó tìm ra bug trước khi production gặp.",
+   "collocations": [
+    "it's doing you a favor",
+    "doing us a favor"
+   ]
+  },
+  {
+   "w": "run dry",
+   "pos": "verb phrase",
+   "ipa": "/rʌn draɪ/",
+   "vi": "cạn kiệt",
+   "explain": "Hết sạch tài nguyên, ví dụ connection pool không còn connection nào.",
+   "example": "Under heavy load, the thread pool can run dry in two minutes.",
+   "exampleVi": "Khi tải nặng, thread pool có thể cạn kiệt trong hai phút.",
+   "collocations": [
+    "the pool runs dry",
+    "run dry under load"
+   ]
+  },
+  {
+   "w": "chunk",
+   "pos": "noun",
+   "ipa": "/tʃʌŋk/",
+   "vi": "chunk, một khối dữ liệu",
+   "explain": "Một phần dữ liệu được xử lý cùng nhau, ví dụ năm mươi dòng mỗi lần.",
+   "example": "The job processes the file in chunks of one thousand records.",
+   "exampleVi": "Job xử lý file theo từng chunk một nghìn bản ghi.",
+   "collocations": [
+    "in chunks",
+    "chunk size",
+    "process a chunk"
+   ]
+  },
+  {
+   "w": "line by line",
+   "pos": "adverb phrase",
+   "ipa": "/ˌlaɪn baɪ ˈlaɪn/",
+   "vi": "từng dòng một",
+   "explain": "Xử lý hoặc kiểm tra lần lượt từng dòng.",
+   "example": "We compared the two config files line by line to find the difference.",
+   "exampleVi": "Tụi mình so sánh hai file config từng dòng một để tìm chỗ khác nhau.",
+   "collocations": [
+    "go through it line by line",
+    "process line by line"
+   ]
+  },
+  {
+   "w": "postmortem",
+   "pos": "noun",
+   "ipa": "/ˌpoʊstˈmɔːrtəm/",
+   "vi": "buổi phân tích sau sự cố",
+   "explain": "Buổi rà soát sau sự cố để tìm nguyên nhân gốc và hành động khắc phục, không đổ lỗi cá nhân.",
+   "example": "The postmortem showed that the alert threshold was far too high.",
+   "exampleVi": "Buổi phân tích sau sự cố cho thấy ngưỡng alert đặt quá cao.",
+   "collocations": [
+    "write a postmortem",
+    "blameless postmortem",
+    "postmortem action items"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Framework Reference: Transaction Propagation",
+   "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Framework Reference: Using @Transactional",
+   "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

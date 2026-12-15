@@ -1,0 +1,280 @@
+{
+ "id": "it-java-049",
+ "area": "it",
+ "group": "java-backend",
+ "order": 49,
+ "level": "advanced",
+ "topic": "microservices",
+ "title": "Eventual Consistency",
+ "titleVi": "Nhất quán cuối cùng",
+ "scenario": "A QA engineer reports search showing old prices for almost a minute; a backend developer explains the event-fed search index, and they agree on a measurable lag target, read-your-own-writes for sellers, bulk indexing and external versioning against out-of-order updates.",
+ "tags": [
+  "eventual-consistency",
+  "elasticsearch",
+  "read-model",
+  "consumer-lag",
+  "qa"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Anna",
+   "gender": "female",
+   "role": "QA engineer",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Daniel, I filed a bug yesterday. A seller raised a price from forty-nine to fifty-nine dollars, but search kept showing forty-nine for almost a minute.",
+   "vi": "Daniel, hôm qua mình có tạo một bug. Một người bán tăng giá từ bốn mươi chín lên năm mươi chín đô, nhưng search vẫn hiện bốn mươi chín gần một phút."
+  },
+  {
+   "s": "B",
+   "en": "I saw it. It's annoying, but not quite a bug in the usual sense. Search reads from Elasticsearch, and the index is fed by product events, so there's always some lag.",
+   "vi": "Mình thấy rồi. Khó chịu thật, nhưng không hẳn là bug theo nghĩa thông thường. Search đọc từ Elasticsearch, mà index được cập nhật từ event sản phẩm, nên lúc nào cũng có độ trễ."
+  },
+  {
+   "s": "A",
+   "en": "Some lag I can live with. But a customer saw forty-nine in search, then fifty-nine in the cart, and accused us of tricking them.",
+   "vi": "Trễ một chút thì mình chấp nhận được. Nhưng có khách thấy bốn mươi chín trên search, rồi vào giỏ hàng lại là năm mươi chín, và trách tụi mình lừa họ."
+  },
+  {
+   "s": "B",
+   "en": "That's a fair complaint. The cart reads the price from the catalog service directly, so the cart was right. Search was the one lagging behind.",
+   "vi": "Phàn nàn đó có lý. Giỏ hàng đọc giá trực tiếp từ catalog service, nên giỏ hàng đúng. Search mới là bên bị chậm chân."
+  },
+  {
+   "s": "A",
+   "en": "So the system is eventually consistent, and that customer happened to land in the gap. How big is the gap normally?",
+   "vi": "Vậy hệ thống là nhất quán cuối cùng, và vị khách đó tình cờ rơi vào khoảng hở. Bình thường khoảng hở đó lớn cỡ nào?"
+  },
+  {
+   "s": "B",
+   "en": "Usually under two seconds. Yesterday evening the indexer fell behind during a big seller import, and consumer lag peaked at around fifty seconds.",
+   "vi": "Thường dưới hai giây. Tối qua indexer bị tụt lại trong đợt import lớn của người bán, và consumer lag lên đỉnh khoảng năm mươi giây."
+  },
+  {
+   "s": "A",
+   "en": "Then eventually needs a number. Otherwise I can't tell whether a test failed or simply checked too early.",
+   "vi": "Vậy thì cái gọi là cuối cùng phải có một con số. Không thì mình không phân biệt được test fail thật hay chỉ là kiểm tra quá sớm."
+  },
+  {
+   "s": "B",
+   "en": "Fair point. How about this: ninety-five percent of price changes visible in search within five seconds, and an alert if lag goes over thirty.",
+   "vi": "Có lý. Thế này nhé: chín mươi lăm phần trăm thay đổi giá hiện trên search trong vòng năm giây, và có cảnh báo nếu lag vượt ba mươi giây."
+  },
+  {
+   "s": "A",
+   "en": "That I can test against. What about the seller, though? After saving, their own product list still showed the old price, so they saved it again.",
+   "vi": "Cái đó thì mình test được. Còn người bán thì sao? Lưu xong mà danh sách sản phẩm của chính họ vẫn hiện giá cũ, nên họ lưu thêm lần nữa."
+  },
+  {
+   "s": "B",
+   "en": "That's a read-your-own-writes problem. The portal reloads the list from search right after saving. It should show the saved values from the write response instead.",
+   "vi": "Đó là vấn đề read-your-own-writes. Portal tải lại danh sách từ search ngay sau khi lưu. Lẽ ra nó phải hiện giá trị đã lưu lấy từ response của lệnh ghi."
+  },
+  {
+   "s": "A",
+   "en": "Okay. And on the customer side? We can't make search instant.",
+   "vi": "Okay. Còn phía khách hàng? Mình đâu thể làm search cập nhật tức thì."
+  },
+  {
+   "s": "B",
+   "en": "No, and we shouldn't try. But checkout already re-reads the price from the catalog. If it differs from what the customer saw, we show a price-changed notice before payment.",
+   "vi": "Không, và cũng không nên cố. Nhưng checkout đã đọc lại giá từ catalog rồi. Nếu khác với giá khách đã thấy, mình hiện thông báo giá đã thay đổi trước khi thanh toán."
+  },
+  {
+   "s": "A",
+   "en": "Hmm, I'm not sure that's enough. The notice is honest, but the customer still feels misled.",
+   "vi": "Hmm, mình không chắc vậy là đủ. Thông báo thì trung thực, nhưng khách vẫn cảm thấy bị dắt mũi."
+  },
+  {
+   "s": "B",
+   "en": "True, but making search strongly consistent would mean writing to the catalog and the index in one transaction, and we can't do that across two stores.",
+   "vi": "Đúng, nhưng muốn search nhất quán tức thì thì phải ghi vào catalog và index trong cùng một transaction, mà mình không làm vậy được trên hai kho dữ liệu khác nhau."
+  },
+  {
+   "s": "A",
+   "en": "Fine. Then what's making the lag so bad during imports? Fifty seconds sounds like more than normal delay.",
+   "vi": "Thôi được. Vậy cái gì làm lag tệ như vậy trong lúc import? Năm mươi giây nghe không giống độ trễ bình thường."
+  },
+  {
+   "s": "B",
+   "en": "The indexer sends one request per document, so I'll switch it to bulk requests. And I found a worse risk: retried events can overwrite a newer price with an older one.",
+   "vi": "Indexer gửi mỗi document một request, nên mình sẽ chuyển sang bulk request. Và mình phát hiện một rủi ro tệ hơn: event bị retry có thể ghi đè giá mới bằng giá cũ."
+  },
+  {
+   "s": "A",
+   "en": "Wait, that's worse than lag. That's wrong data that never fixes itself.",
+   "vi": "Khoan, vậy còn tệ hơn lag. Đó là dữ liệu sai và không bao giờ tự đúng lại."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. So we'll pass the product version to Elasticsearch as an external version, and it will reject any update with an older one.",
+   "vi": "Chính xác. Nên mình sẽ truyền version của sản phẩm sang Elasticsearch dưới dạng external version, và nó sẽ từ chối mọi cập nhật mang version cũ hơn."
+  },
+  {
+   "s": "A",
+   "en": "Good. I'll rewrite my test to wait up to five seconds, and add a case for out-of-order events.",
+   "vi": "Tốt. Mình sẽ viết lại test để chờ tối đa năm giây, và thêm một case cho event tới sai thứ tự."
+  },
+  {
+   "s": "B",
+   "en": "Thanks. I'll relabel the ticket as a lag issue and link the new alert to it.",
+   "vi": "Cảm ơn nhé. Mình sẽ đổi nhãn ticket thành vấn đề lag và gắn cảnh báo mới vào đó."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "lagging behind",
+   "pos": "verb phrase",
+   "ipa": "/ˈlæɡɪŋ bɪˈhaɪnd/",
+   "vi": "bị chậm hơn, tụt lại phía sau",
+   "explain": "Một bản sao hoặc tiến trình chưa theo kịp bản gốc.",
+   "example": "The read replica was lagging behind by ten seconds during the batch job.",
+   "exampleVi": "Read replica bị chậm hơn mười giây trong lúc batch job chạy.",
+   "collocations": [
+    "lagging behind the primary",
+    "keep lagging behind",
+    "lagging behind production"
+   ]
+  },
+  {
+   "w": "eventually consistent",
+   "pos": "adjective phrase",
+   "ipa": "/ɪˈventʃuəli kənˈsɪstənt/",
+   "vi": "nhất quán cuối cùng",
+   "explain": "Các bản sao dữ liệu có thể tạm thời khác nhau nhưng sẽ khớp lại sau một khoảng thời gian.",
+   "example": "The follower count is eventually consistent, so it may be off by a few for a moment.",
+   "exampleVi": "Số người theo dõi là nhất quán cuối cùng, nên có thể lệch vài người trong chốc lát.",
+   "collocations": [
+    "eventually consistent reads",
+    "an eventually consistent model",
+    "accept being eventually consistent"
+   ]
+  },
+  {
+   "w": "fell behind",
+   "pos": "phrasal verb",
+   "ipa": "/fel bɪˈhaɪnd/",
+   "vi": "bị tụt lại, không theo kịp",
+   "explain": "Không xử lý kịp khối lượng công việc đến, nên tồn đọng tăng lên.",
+   "example": "The email worker fell behind when the newsletter went out.",
+   "exampleVi": "Worker gửi email bị tụt lại khi bản tin được gửi đi.",
+   "collocations": [
+    "fall behind on",
+    "fell behind schedule",
+    "fall further behind"
+   ]
+  },
+  {
+   "w": "consumer lag",
+   "pos": "noun phrase",
+   "ipa": "/kənˈsuːmər læɡ/",
+   "vi": "consumer lag, độ trễ của consumer",
+   "explain": "Khoảng cách giữa message mới nhất trên topic và message mà consumer đã xử lý tới.",
+   "example": "Consumer lag jumped to two hundred thousand messages after the deploy.",
+   "exampleVi": "Consumer lag vọt lên hai trăm nghìn message sau lần deploy.",
+   "collocations": [
+    "monitor consumer lag",
+    "consumer lag alert",
+    "high consumer lag"
+   ]
+  },
+  {
+   "w": "read-your-own-writes",
+   "pos": "noun / adjective",
+   "ipa": "/ˌriːd jʊr ˌoʊn ˈraɪts/",
+   "vi": "đọc được ngay dữ liệu mình vừa ghi",
+   "explain": "Đảm bảo người vừa thay đổi dữ liệu sẽ thấy ngay thay đổi đó, dù người khác có thể thấy chậm hơn.",
+   "example": "Profile edits need read-your-own-writes, or users think the save failed.",
+   "exampleVi": "Chỉnh sửa hồ sơ cần đảm bảo đọc được ngay dữ liệu vừa ghi, không thì người dùng tưởng lưu bị lỗi.",
+   "collocations": [
+    "read-your-own-writes consistency",
+    "guarantee read-your-own-writes"
+   ]
+  },
+  {
+   "w": "misled",
+   "pos": "adjective",
+   "ipa": "/mɪsˈled/",
+   "vi": "bị đánh lừa, bị hiểu lầm",
+   "explain": "Cảm giác bị dẫn tới một niềm tin sai, dù có thể không ai cố ý.",
+   "example": "Users felt misled because the progress bar reached one hundred percent too early.",
+   "exampleVi": "Người dùng thấy bị đánh lừa vì thanh tiến trình chạm một trăm phần trăm quá sớm.",
+   "collocations": [
+    "feel misled",
+    "be misled by",
+    "misled customers"
+   ]
+  },
+  {
+   "w": "strongly consistent",
+   "pos": "adjective phrase",
+   "ipa": "/ˈstrɑːŋli kənˈsɪstənt/",
+   "vi": "nhất quán mạnh, nhất quán tức thì",
+   "explain": "Mọi lần đọc sau một lần ghi đều thấy ngay giá trị mới nhất.",
+   "example": "Account balances must be strongly consistent, even if that costs some latency.",
+   "exampleVi": "Số dư tài khoản phải nhất quán tức thì, kể cả khi phải đánh đổi chút độ trễ.",
+   "collocations": [
+    "strongly consistent reads",
+    "make it strongly consistent"
+   ]
+  },
+  {
+   "w": "overwrite",
+   "pos": "verb",
+   "ipa": "/ˌoʊvərˈraɪt/",
+   "vi": "ghi đè",
+   "explain": "Ghi dữ liệu mới lên chỗ dữ liệu cũ, làm mất giá trị trước đó.",
+   "example": "The sync job can overwrite manual edits if it runs with stale data.",
+   "exampleVi": "Job đồng bộ có thể ghi đè các chỉnh sửa thủ công nếu nó chạy với dữ liệu cũ.",
+   "collocations": [
+    "overwrite newer data",
+    "accidentally overwrite",
+    "overwrite the file"
+   ]
+  },
+  {
+   "w": "fixes itself",
+   "pos": "verb phrase",
+   "ipa": "/ˈfɪksɪz ɪtˈself/",
+   "vi": "tự khắc phục, tự đúng lại",
+   "explain": "Vấn đề tự biến mất mà không cần ai can thiệp.",
+   "example": "A small spike in lag usually fixes itself within a minute.",
+   "exampleVi": "Lag tăng nhẹ thường tự hết trong vòng một phút.",
+   "collocations": [
+    "it fixes itself",
+    "never fixes itself",
+    "hope it fixes itself"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Martin Fowler: CQRS",
+   "url": "https://martinfowler.com/bliki/CQRS.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Elasticsearch API documentation: Create or update a document in an index",
+   "url": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-index",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

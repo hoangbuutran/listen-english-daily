@@ -1,0 +1,281 @@
+{
+ "id": "it-java-015",
+ "area": "it",
+ "group": "java-backend",
+ "order": 15,
+ "level": "upper-intermediate",
+ "topic": "spring",
+ "title": "Spring Transaction Management",
+ "titleVi": "Quản lý transaction trong Spring",
+ "scenario": "A tech lead and a developer review a points redemption bug where a checked exception let the transaction commit, then shorten the transaction around a slow payment call and clean up annotation placement.",
+ "tags": [
+  "spring",
+  "transactions",
+  "rollback-rules",
+  "code-review",
+  "checked-exceptions"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Grace",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Grace, QA reopened my redemption ticket. A customer's points were deducted even though the payment was declined. But the whole method is transactional.",
+   "vi": "Chị Grace, QA mở lại ticket redemption của em. Điểm của một khách bị trừ dù thanh toán bị từ chối. Mà cả method đã có transaction rồi."
+  },
+  {
+   "s": "A",
+   "en": "Let's look. The method deducts the points, saves the redemption, then calls the payment client. What does the client throw on a decline?",
+   "vi": "Mình xem nào. Method trừ điểm, lưu redemption, rồi gọi payment client. Khi thanh toán bị từ chối thì client ném ra exception gì?"
+  },
+  {
+   "s": "B",
+   "en": "A payment declined exception. It's a checked exception, so we declare it in the method signature.",
+   "vi": "Một exception payment declined ạ. Nó là checked exception nên mình khai báo trong signature của method."
+  },
+  {
+   "s": "A",
+   "en": "That's the issue. By default, Spring only rolls back on runtime exceptions and errors. A checked exception goes up to the caller, and the transaction still commits.",
+   "vi": "Vấn đề là ở đó. Mặc định Spring chỉ rollback với runtime exception và error. Checked exception được ném lên cho bên gọi, còn transaction vẫn commit."
+  },
+  {
+   "s": "B",
+   "en": "Seriously? So the deduction commits, and the customer just sees an error.",
+   "vi": "Thật hả chị? Vậy việc trừ điểm vẫn commit, còn khách thì chỉ thấy báo lỗi."
+  },
+  {
+   "s": "A",
+   "en": "Yes. The rule comes from the old EJB days, when checked exceptions were treated as business outcomes the caller could handle.",
+   "vi": "Ừ. Quy tắc này có từ thời EJB, khi checked exception được xem là kết quả nghiệp vụ mà bên gọi có thể tự xử lý."
+  },
+  {
+   "s": "B",
+   "en": "Okay. So I add a rollback rule for that exception to the annotation?",
+   "vi": "Dạ. Vậy em thêm rollback rule cho exception đó vào annotation hả chị?"
+  },
+  {
+   "s": "A",
+   "en": "That works. Personally, I'd make the exception extend RuntimeException. Then it rolls back by default, and nobody has to remember the attribute.",
+   "vi": "Cách đó được. Riêng chị thì sẽ cho exception đó kế thừa RuntimeException. Khi đó nó rollback theo mặc định và không ai phải nhớ thêm attribute.",
+   "say": "That works. Personally, I'd make the exception extend runtime exception. Then it rolls back by default, and nobody has to remember the attribute."
+  },
+  {
+   "s": "B",
+   "en": "But two other callers catch it explicitly. Wouldn't making it unchecked hide it from them?",
+   "vi": "Nhưng có hai chỗ khác đang bắt nó một cách tường minh. Chuyển thành unchecked có làm họ không thấy nó nữa không chị?"
+  },
+  {
+   "s": "A",
+   "en": "Fair point. Then keep it checked and set rollbackFor on the annotation. Just add a test that proves the points come back after a decline.",
+   "vi": "Em nói đúng. Vậy giữ nó là checked và đặt rollbackFor trên annotation. Chỉ cần thêm một test chứng minh điểm được hoàn lại khi thanh toán bị từ chối.",
+   "say": "Fair point. Then keep it checked and set rollback for on the annotation. Just add a test that proves the points come back after a decline."
+  },
+  {
+   "s": "B",
+   "en": "There's a bigger question, though. Should we even call the payment provider inside the transaction? It sometimes takes three seconds.",
+   "vi": "Nhưng còn một câu hỏi lớn hơn. Mình có nên gọi payment provider bên trong transaction không? Có lúc nó mất tới ba giây."
+  },
+  {
+   "s": "A",
+   "en": "Good catch. That holds a database connection and row locks for the whole call. With a pool of twenty connections, a slow provider could starve everything else.",
+   "vi": "Phát hiện hay đấy. Như vậy là giữ một database connection và row lock suốt lời gọi. Với pool hai mươi connection, provider chậm có thể làm mọi thứ khác bị đói connection."
+  },
+  {
+   "s": "B",
+   "en": "So we reserve the points and commit, call the provider, then confirm or release in a second short transaction?",
+   "vi": "Vậy mình giữ chỗ điểm rồi commit, gọi provider, sau đó xác nhận hoặc nhả điểm trong một transaction ngắn thứ hai?"
+  },
+  {
+   "s": "A",
+   "en": "Exactly. It's more code, but each transaction stays short, and a failed payment simply releases the reservation.",
+   "vi": "Chính xác. Code nhiều hơn, nhưng transaction nào cũng ngắn, và thanh toán lỗi thì chỉ cần nhả phần giữ chỗ."
+  },
+  {
+   "s": "B",
+   "en": "One last thing. You also commented on the controller. I put @Transactional there too, just in case.",
+   "vi": "Một chuyện nữa. Chị cũng comment ở controller. Em đặt @Transactional ở đó luôn, cho chắc.",
+   "say": "One last thing. You also commented on the controller. I put at Transactional there too, just in case."
+  },
+  {
+   "s": "A",
+   "en": "Take it off. Transaction boundaries belong in the service layer, around the business operation. On the controller, the transaction also covers request mapping and response serialization.",
+   "vi": "Bỏ đi em. Ranh giới transaction thuộc về service layer, bao quanh nghiệp vụ. Đặt ở controller thì transaction còn bao luôn cả phần map request và serialize response."
+  },
+  {
+   "s": "B",
+   "en": "And the read endpoints? Should those be read-only?",
+   "vi": "Còn các endpoint đọc dữ liệu? Có nên để read-only không chị?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. Use @Transactional(readOnly = true) on the query methods. Hibernate can skip dirty checking, and it documents the intent.",
+   "vi": "Có. Dùng @Transactional(readOnly = true) cho các method query. Hibernate có thể bỏ qua dirty checking, và nó cũng thể hiện rõ ý đồ.",
+   "say": "Yes. Use at Transactional, read only true, on the query methods. Hibernate can skip dirty checking, and it documents the intent."
+  },
+  {
+   "s": "B",
+   "en": "Got it. I'll split the flow into reserve and confirm, fix the rollback rule, clean up the controller, and add the decline test.",
+   "vi": "Em hiểu rồi. Em sẽ tách luồng thành giữ chỗ và xác nhận, sửa rollback rule, dọn controller, và thêm test cho trường hợp bị từ chối."
+  },
+  {
+   "s": "A",
+   "en": "Sounds good. Ping me when it's ready, and I'll review it before QA retests.",
+   "vi": "Được đấy. Xong thì nhắn chị, chị review trước khi QA test lại."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "reopened",
+   "pos": "verb",
+   "ipa": "/ˌriːˈoʊpənd/",
+   "vi": "mở lại (ticket)",
+   "explain": "Ticket đã đóng được mở lại vì lỗi vẫn còn hoặc sửa chưa đúng.",
+   "example": "The bug was reopened because the fix only worked for new users.",
+   "exampleVi": "Bug bị mở lại vì bản sửa chỉ đúng với user mới.",
+   "collocations": [
+    "reopened the ticket",
+    "get reopened",
+    "reopened by QA"
+   ]
+  },
+  {
+   "w": "checked exception",
+   "pos": "noun phrase",
+   "ipa": "/ˌtʃekt ɪkˈsepʃən/",
+   "vi": "checked exception, exception bắt buộc xử lý",
+   "explain": "Exception trong Java mà trình biên dịch bắt buộc phải bắt hoặc khai báo bằng throws.",
+   "example": "The file API throws a checked exception, so the compiler forces us to handle it.",
+   "exampleVi": "API đọc file ném ra checked exception, nên trình biên dịch bắt mình phải xử lý.",
+   "collocations": [
+    "throw a checked exception",
+    "wrap a checked exception"
+   ]
+  },
+  {
+   "w": "rolls back",
+   "pos": "verb phrase",
+   "ipa": "/roʊlz bæk/",
+   "vi": "rollback, hoàn tác",
+   "explain": "Hủy mọi thay đổi trong transaction như thể chúng chưa từng xảy ra.",
+   "example": "If the email step fails, the whole transaction rolls back and no order is created.",
+   "exampleVi": "Nếu bước gửi email lỗi, toàn bộ transaction sẽ rollback và không có đơn hàng nào được tạo.",
+   "collocations": [
+    "the transaction rolls back",
+    "rolls back on",
+    "rolls back everything"
+   ]
+  },
+  {
+   "w": "good catch",
+   "pos": "phrase",
+   "ipa": "/ˌɡʊd ˈkætʃ/",
+   "vi": "phát hiện hay đấy",
+   "explain": "Lời khen khi ai đó phát hiện ra một vấn đề mà người khác bỏ sót.",
+   "example": "Good catch on the missing index; that query would have been painful.",
+   "exampleVi": "Phát hiện hay đấy, thiếu index đó thì query này sẽ rất chậm.",
+   "collocations": [
+    "good catch on",
+    "that's a good catch"
+   ]
+  },
+  {
+   "w": "row locks",
+   "pos": "noun phrase",
+   "ipa": "/ˈroʊ lɑːks/",
+   "vi": "khóa dòng",
+   "explain": "Khóa trên từng dòng dữ liệu, giữ tới khi transaction kết thúc, khiến transaction khác phải chờ.",
+   "example": "Long transactions hold row locks and make other updates wait.",
+   "exampleVi": "Transaction dài giữ khóa dòng và bắt các lệnh update khác phải chờ.",
+   "collocations": [
+    "hold row locks",
+    "release row locks",
+    "wait on row locks"
+   ]
+  },
+  {
+   "w": "starve",
+   "pos": "verb",
+   "ipa": "/stɑːrv/",
+   "vi": "làm thiếu tài nguyên, bỏ đói",
+   "explain": "Một phần hệ thống chiếm hết tài nguyên khiến phần khác không có để dùng.",
+   "example": "One slow report query can starve the checkout flow of connections.",
+   "exampleVi": "Một query báo cáo chậm có thể làm luồng checkout thiếu connection.",
+   "collocations": [
+    "starve other requests",
+    "starve the pool",
+    "starve of resources"
+   ]
+  },
+  {
+   "w": "just in case",
+   "pos": "phrase",
+   "ipa": "/dʒʌst ɪn keɪs/",
+   "vi": "phòng khi, cho chắc",
+   "explain": "Làm thêm một việc để phòng xa, dù chưa chắc cần thiết.",
+   "example": "I added a retry just in case, but it hides the real problem.",
+   "exampleVi": "Mình thêm retry cho chắc, nhưng nó lại che mất vấn đề thật.",
+   "collocations": [
+    "just in case it fails",
+    "keep a backup just in case"
+   ]
+  },
+  {
+   "w": "transaction boundaries",
+   "pos": "noun phrase",
+   "ipa": "/trænˈzækʃən ˈbaʊndəriz/",
+   "vi": "ranh giới transaction",
+   "explain": "Điểm bắt đầu và kết thúc của transaction, quyết định những thao tác nào được commit cùng nhau.",
+   "example": "Drawing the transaction boundaries around each use case keeps the code predictable.",
+   "exampleVi": "Đặt ranh giới transaction quanh từng use case giúp code dễ đoán hơn.",
+   "collocations": [
+    "define transaction boundaries",
+    "move the transaction boundaries"
+   ]
+  },
+  {
+   "w": "dirty checking",
+   "pos": "noun phrase",
+   "ipa": "/ˈdɝːti ˌtʃekɪŋ/",
+   "vi": "dirty checking, kiểm tra entity bị thay đổi",
+   "explain": "Cơ chế Hibernate so sánh entity với bản chụp ban đầu để tự sinh lệnh update khi flush.",
+   "example": "Loading ten thousand entities makes dirty checking expensive at flush time.",
+   "exampleVi": "Load mười nghìn entity làm dirty checking tốn kém lúc flush.",
+   "collocations": [
+    "skip dirty checking",
+    "dirty checking at flush"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Framework Reference: Rolling Back a Declarative Transaction",
+   "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Framework Reference: Using @Transactional",
+   "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

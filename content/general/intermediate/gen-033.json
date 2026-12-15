@@ -1,0 +1,268 @@
+{
+ "id": "gen-033",
+ "area": "general",
+ "group": "intermediate",
+ "order": 133,
+ "level": "intermediate",
+ "topic": "travel",
+ "title": "Booking flights for a friend's wedding",
+ "titleVi": "Đặt vé máy bay đi đám cưới bạn",
+ "scenario": "Two friends book flights online to a wedding in Singapore, compare a cheap flight with a long layover, a budget airline with bag fees and a full-service airline, and the price goes up while they talk.",
+ "tags": [
+  "travel",
+  "flights",
+  "booking",
+  "budget airline",
+  "luggage"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Friend",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Jack",
+   "gender": "male",
+   "role": "Friend",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Okay, the website's open. Let's finally book our flights for Sophie's wedding.",
+   "vi": "Rồi, mở trang web rồi đây. Tụi mình đặt vé đi đám cưới Sophie cho xong đi."
+  },
+  {
+   "s": "B",
+   "en": "Yes, before prices go up again. What's the cheapest option to Singapore?",
+   "vi": "Ừ, đặt trước khi giá lại tăng. Đi Singapore thì lựa chọn nào rẻ nhất?"
+  },
+  {
+   "s": "A",
+   "en": "There's one for ninety-five dollars, but it has a six-hour layover and lands at two in the morning.",
+   "vi": "Có một chuyến chín mươi lăm đô, nhưng phải quá cảnh sáu tiếng và hạ cánh lúc hai giờ sáng."
+  },
+  {
+   "s": "B",
+   "en": "That sounds awful. Is there a direct flight?",
+   "vi": "Nghe kinh quá. Có chuyến bay thẳng không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, a budget airline has one at ten in the morning for a hundred and forty.",
+   "vi": "Có, một hãng giá rẻ có chuyến mười giờ sáng, giá một trăm bốn mươi."
+  },
+  {
+   "s": "B",
+   "en": "That's not bad. But do budget airlines include luggage?",
+   "vi": "Cũng không tệ. Nhưng hãng giá rẻ có bao gồm hành lý không?"
+  },
+  {
+   "s": "A",
+   "en": "Only a small carry-on. A checked bag is another forty-five dollars each way.",
+   "vi": "Chỉ có một túi xách tay nhỏ thôi. Hành lý ký gửi thì tốn thêm bốn mươi lăm đô mỗi chiều."
+  },
+  {
+   "s": "B",
+   "en": "Wow, so it adds up. We'll need a checked bag for our wedding clothes and the gift.",
+   "vi": "Trời, vậy cộng lại cũng nhiều đấy. Tụi mình sẽ cần hành lý ký gửi để đựng đồ đi đám cưới với quà."
+  },
+  {
+   "s": "A",
+   "en": "Then let's compare. The national airline is two hundred and ten, with a bag and a meal included.",
+   "vi": "Vậy so sánh thử đi. Hãng hàng không quốc gia giá hai trăm mười, đã gồm hành lý và một bữa ăn."
+  },
+  {
+   "s": "B",
+   "en": "So the difference is only about twenty-five dollars. I'd rather pay that and be comfortable.",
+   "vi": "Vậy chênh lệch chỉ khoảng hai mươi lăm đô. Mình thà trả thêm chừng đó mà đi cho thoải mái."
+  },
+  {
+   "s": "A",
+   "en": "Me too. Is the ticket refundable, though? My boss might change my schedule.",
+   "vi": "Mình cũng vậy. Mà vé có hoàn tiền được không? Sếp mình có thể đổi lịch làm của mình đó."
+  },
+  {
+   "s": "B",
+   "en": "Let me check the fare rules. It's non-refundable, but you can change the date for a fee.",
+   "vi": "Để mình xem điều kiện giá vé. Vé không hoàn tiền, nhưng có thể đổi ngày nếu trả phí."
+  },
+  {
+   "s": "A",
+   "en": "That's fine. Okay, window or aisle?",
+   "vi": "Vậy được. Rồi, ngồi cạnh cửa sổ hay cạnh lối đi?"
+  },
+  {
+   "s": "B",
+   "en": "Aisle for me, please. I always drink too much coffee on flights.",
+   "vi": "Cho mình lối đi nhé. Lần nào đi máy bay mình cũng uống cà phê nhiều quá."
+  },
+  {
+   "s": "A",
+   "en": "Ha, fair enough. Wait, the price just changed to two hundred and thirty!",
+   "vi": "Haha, cũng phải. Khoan đã, giá vừa đổi thành hai trăm ba mươi rồi!"
+  },
+  {
+   "s": "B",
+   "en": "Seriously? We talked for too long. Just book it now, before it goes up again.",
+   "vi": "Thật hả? Tụi mình nói chuyện lâu quá. Đặt luôn đi, trước khi giá lại tăng nữa."
+  },
+  {
+   "s": "A",
+   "en": "Done. I'll forward you the confirmation email, and you can pay me back later.",
+   "vi": "Xong. Mình sẽ chuyển email xác nhận cho bạn, còn tiền thì trả mình sau nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "layover",
+   "pos": "noun",
+   "ipa": "/ˈleɪoʊvər/",
+   "vi": "thời gian quá cảnh, nối chuyến",
+   "explain": "Khoảng thời gian chờ ở một sân bay giữa hai chuyến bay.",
+   "example": "We had a three-hour layover in Seoul, so we had lunch at the airport.",
+   "exampleVi": "Chúng tôi quá cảnh ba tiếng ở Seoul nên ăn trưa ở sân bay luôn.",
+   "collocations": [
+    "a long layover",
+    "a layover in Tokyo",
+    "a short layover"
+   ]
+  },
+  {
+   "w": "direct flight",
+   "pos": "noun phrase",
+   "ipa": "/dəˈrekt flaɪt/",
+   "vi": "chuyến bay thẳng",
+   "explain": "Chuyến bay đi thẳng tới nơi, không dừng ở sân bay khác.",
+   "example": "A direct flight costs more, but it saves you five hours.",
+   "exampleVi": "Bay thẳng đắt hơn, nhưng tiết kiệm cho bạn năm tiếng.",
+   "collocations": [
+    "book a direct flight",
+    "take a direct flight",
+    "no direct flights"
+   ]
+  },
+  {
+   "w": "budget airline",
+   "pos": "noun phrase",
+   "ipa": "/ˈbʌdʒɪt ˈerlaɪn/",
+   "vi": "hãng hàng không giá rẻ",
+   "explain": "Hãng bay bán vé rẻ nhưng tính thêm tiền cho hành lý, đồ ăn, chọn ghế.",
+   "example": "Budget airlines often charge extra for choosing a seat.",
+   "exampleVi": "Các hãng giá rẻ thường tính thêm phí khi chọn chỗ ngồi.",
+   "collocations": [
+    "fly with a budget airline",
+    "a cheap budget airline",
+    "budget airline fees"
+   ]
+  },
+  {
+   "w": "carry-on",
+   "pos": "noun",
+   "ipa": "/ˈkæri ɑːn/",
+   "vi": "hành lý xách tay",
+   "explain": "Túi hoặc vali nhỏ được mang lên máy bay cùng bạn.",
+   "example": "My carry-on is too heavy. I need to take some things out.",
+   "exampleVi": "Hành lý xách tay của tôi nặng quá. Tôi phải lấy bớt đồ ra.",
+   "collocations": [
+    "a carry-on bag",
+    "carry-on only",
+    "a carry-on suitcase"
+   ]
+  },
+  {
+   "w": "checked bag",
+   "pos": "noun phrase",
+   "ipa": "/tʃekt bæɡ/",
+   "vi": "hành lý ký gửi",
+   "explain": "Vali gửi ở quầy làm thủ tục và để trong khoang hàng của máy bay.",
+   "example": "Your ticket includes one checked bag of twenty kilos.",
+   "exampleVi": "Vé của bạn bao gồm một kiện hành lý ký gửi hai mươi ký.",
+   "collocations": [
+    "pay for a checked bag",
+    "one free checked bag",
+    "checked bag fee"
+   ]
+  },
+  {
+   "w": "it adds up",
+   "pos": "phrase",
+   "ipa": "/ɪt ædz ʌp/",
+   "vi": "cộng lại cũng nhiều",
+   "explain": "Nhiều khoản nhỏ cộng lại thành một số tiền lớn.",
+   "example": "A coffee every day doesn't seem expensive, but it adds up.",
+   "exampleVi": "Mỗi ngày một ly cà phê có vẻ không đắt, nhưng cộng lại cũng nhiều.",
+   "collocations": [
+    "it all adds up",
+    "the costs add up",
+    "small fees add up"
+   ]
+  },
+  {
+   "w": "I'd rather",
+   "pos": "phrase",
+   "ipa": "/aɪd ˈræðər/",
+   "vi": "tôi thà... còn hơn",
+   "explain": "Cách nói bạn thích lựa chọn này hơn lựa chọn kia.",
+   "example": "I'd rather take the train than drive in this traffic.",
+   "exampleVi": "Mình thà đi tàu còn hơn lái xe giữa cảnh kẹt xe này.",
+   "collocations": [
+    "I'd rather not",
+    "I'd rather stay home",
+    "I'd rather pay more"
+   ]
+  },
+  {
+   "w": "non-refundable",
+   "pos": "adjective",
+   "ipa": "/ˌnɑːnrɪˈfʌndəbəl/",
+   "vi": "không hoàn tiền",
+   "explain": "Đã mua rồi thì không được trả lại để lấy tiền.",
+   "example": "The hotel room is cheaper, but it's non-refundable.",
+   "exampleVi": "Phòng khách sạn rẻ hơn, nhưng không được hoàn tiền.",
+   "collocations": [
+    "a non-refundable ticket",
+    "non-refundable deposit",
+    "fully refundable"
+   ]
+  },
+  {
+   "w": "fare",
+   "pos": "noun",
+   "ipa": "/fer/",
+   "vi": "giá vé (đi lại)",
+   "explain": "Số tiền phải trả cho một chuyến đi bằng máy bay, tàu, xe.",
+   "example": "Train fares go up every January.",
+   "exampleVi": "Giá vé tàu tăng vào tháng Một hằng năm.",
+   "collocations": [
+    "fare rules",
+    "a cheap fare",
+    "the full fare"
+   ]
+  },
+  {
+   "w": "aisle",
+   "pos": "noun",
+   "ipa": "/aɪl/",
+   "vi": "lối đi (giữa các hàng ghế)",
+   "explain": "Lối đi giữa hai dãy ghế trên máy bay, xe buýt hoặc rạp hát.",
+   "example": "I prefer an aisle seat on long flights.",
+   "exampleVi": "Tôi thích ghế cạnh lối đi khi bay đường dài.",
+   "collocations": [
+    "an aisle seat",
+    "window or aisle",
+    "walk down the aisle"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

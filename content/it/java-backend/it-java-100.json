@@ -1,0 +1,298 @@
+{
+ "id": "it-java-100",
+ "area": "it",
+ "group": "java-backend",
+ "order": 100,
+ "level": "advanced",
+ "topic": "system-design",
+ "title": "Discussing Technical Debt and Architectural Decisions",
+ "titleVi": "Thảo luận về nợ kỹ thuật và các quyết định kiến trúc",
+ "scenario": "In an architecture review, a staff engineer, a team lead and an engineering manager revisit an old decision record behind a shared library that blocks the Spring Boot 3 migration, and agree to supersede it with an incremental plan instead of a rewrite.",
+ "tags": [
+  "system-design",
+  "technical-debt",
+  "adr",
+  "shared-library",
+  "spring-boot-3",
+  "strangler-fig"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Ben",
+   "gender": "male",
+   "role": "Staff engineer",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Team lead",
+   "voice": "kokoro:af_bella"
+  },
+  "C": {
+   "name": "Chris",
+   "gender": "male",
+   "role": "Engineering manager",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Thanks for joining. One item today: the shared common library. Trang, you raised it after the Spring Boot three migration stalled.",
+   "vi": "Cảm ơn mọi người đã tham gia. Hôm nay chỉ có một nội dung: thư viện common dùng chung. Trang, bạn là người nêu vấn đề này sau khi việc migrate lên Spring Boot ba bị đình trệ."
+  },
+  {
+   "s": "B",
+   "en": "Right. Nine services depend on common-core, and it still pulls in the old javax persistence classes. None of those services can move to Spring Boot three until it's migrated.",
+   "say": "Right. Nine services depend on common core, and it still pulls in the old javax persistence classes. None of those services can move to Spring Boot three until it's migrated.",
+   "vi": "Đúng vậy. Có chín service phụ thuộc vào common-core, mà nó vẫn kéo theo các class javax persistence cũ. Không service nào trong số đó lên được Spring Boot ba cho tới khi nó được migrate."
+  },
+  {
+   "s": "C",
+   "en": "Can't we just move the library to the jakarta packages and release it? Why does this need an architecture review?",
+   "vi": "Mình không thể chuyển thư viện sang package jakarta rồi release là xong sao? Sao chuyện này phải đưa ra review kiến trúc?"
+  },
+  {
+   "s": "B",
+   "en": "Because it's the third time this year. Every change to common-core means nine coordinated releases. Last month, a small pricing tweak took two weeks to roll out.",
+   "say": "Because it's the third time this year. Every change to common core means nine coordinated releases. Last month, a small pricing tweak took two weeks to roll out.",
+   "vi": "Vì đây là lần thứ ba trong năm rồi. Mỗi thay đổi ở common-core là chín lần release phải phối hợp với nhau. Tháng trước, một chỉnh sửa nhỏ về giá mà mất hai tuần mới đưa lên hết."
+  },
+  {
+   "s": "A",
+   "en": "I dug out the original decision record from twenty nineteen. It says to share domain logic in one library to avoid duplication. Back then we had two services and one team.",
+   "vi": "Mình đã lục lại decision record gốc từ năm hai nghìn mười chín. Nó ghi là gom logic nghiệp vụ vào một thư viện để tránh trùng lặp. Hồi đó mình chỉ có hai service và một team."
+  },
+  {
+   "s": "C",
+   "en": "So the decision wasn't wrong. The context changed.",
+   "vi": "Vậy quyết định đó không sai. Chỉ là bối cảnh đã thay đổi."
+  },
+  {
+   "s": "A",
+   "en": "Exactly, and that's why we write the context down. The question now is whether to supersede it, not who to blame.",
+   "vi": "Đúng vậy, và đó là lý do mình ghi lại bối cảnh. Câu hỏi bây giờ là có nên thay thế quyết định đó không, chứ không phải đổ lỗi cho ai."
+  },
+  {
+   "s": "B",
+   "en": "My proposal: break up the library. Pricing rules move into the pricing service, and other services call its API instead of running the code locally.",
+   "vi": "Đề xuất của mình: tách nhỏ thư viện ra. Các quy tắc tính giá chuyển vào pricing service, và các service khác gọi API của nó thay vì tự chạy code đó."
+  },
+  {
+   "s": "C",
+   "en": "Wouldn't that add a network call on the checkout path? Pricing runs on every cart update.",
+   "vi": "Như vậy chẳng phải thêm một network call trên luồng checkout sao? Mỗi lần cập nhật giỏ hàng đều phải tính giá."
+  },
+  {
+   "s": "B",
+   "en": "It would, about five milliseconds per call. But today three services calculate prices with three different versions of the library. We had a price mismatch in production last quarter.",
+   "vi": "Đúng, khoảng năm mili giây mỗi lần gọi. Nhưng hiện giờ có ba service tính giá bằng ba phiên bản thư viện khác nhau. Quý trước mình đã bị lệch giá trên production."
+  },
+  {
+   "s": "A",
+   "en": "That's the real cost. Duplicated code is cheap to fix, but logic that drifts between versions is how one cart ends up with two prices.",
+   "vi": "Đó mới là cái giá thật sự. Code trùng lặp thì sửa rẻ, còn logic bị lệch dần giữa các phiên bản thì chính là lý do một giỏ hàng có tới hai mức giá."
+  },
+  {
+   "s": "C",
+   "en": "Okay, but I'm not signing up for a six-month rewrite. What's the smallest first step?",
+   "vi": "Được, nhưng mình không nhận một cuộc viết lại kéo dài sáu tháng đâu. Bước đầu tiên nhỏ nhất là gì?"
+  },
+  {
+   "s": "B",
+   "en": "Strip the persistence classes out of common-core first. Only two services actually use them. That unblocks the Spring Boot upgrade within one sprint.",
+   "say": "Strip the persistence classes out of common core first. Only two services actually use them. That unblocks the Spring Boot upgrade within one sprint.",
+   "vi": "Gỡ các class persistence ra khỏi common-core trước. Thật ra chỉ có hai service dùng chúng. Việc đó gỡ nút thắt cho việc nâng cấp Spring Boot chỉ trong một sprint."
+  },
+  {
+   "s": "A",
+   "en": "Then pricing moves out service by service. New callers use the API, and old callers switch when we touch them anyway. Nobody pauses feature work for it.",
+   "vi": "Sau đó phần tính giá được chuyển ra dần theo từng service. Bên gọi mới thì dùng API, còn bên gọi cũ thì chuyển khi nào mình đằng nào cũng phải sửa tới. Không ai phải dừng làm tính năng vì việc này."
+  },
+  {
+   "s": "C",
+   "en": "How do we stop the library from growing back? This happened because it was the easiest place to dump shared code.",
+   "vi": "Làm sao để thư viện không phình lại? Chuyện này xảy ra vì đó là chỗ dễ nhất để vứt code dùng chung vào."
+  },
+  {
+   "s": "A",
+   "en": "We freeze it. Only small, stable utilities are allowed, and a build check fails if anyone adds a dependency on Spring or the persistence API.",
+   "vi": "Mình đóng băng nó. Chỉ cho phép những tiện ích nhỏ và ổn định, và có một bước kiểm tra trong build sẽ fail nếu ai thêm dependency vào Spring hoặc persistence API."
+  },
+  {
+   "s": "B",
+   "en": "And we track progress with one number: how many services still depend on the pricing classes. Today it's nine.",
+   "vi": "Và mình theo dõi tiến độ bằng một con số: còn bao nhiêu service phụ thuộc vào các class tính giá. Hôm nay là chín."
+  },
+  {
+   "s": "C",
+   "en": "Fine, I can sell that to the product side. It's incremental, and the Spring Boot upgrade lands quickly.",
+   "vi": "Được, cách này mình thuyết phục được bên product. Nó làm từng bước, và việc nâng cấp Spring Boot xong sớm."
+  },
+  {
+   "s": "A",
+   "en": "Good. I'll write the new record, mark the twenty nineteen one as superseded, and link them, so whoever reads this in three years knows why we changed our minds.",
+   "vi": "Tốt. Mình sẽ viết record mới, đánh dấu cái năm hai nghìn mười chín là đã bị thay thế, và liên kết hai cái với nhau, để ba năm nữa ai đọc cũng hiểu vì sao mình đổi ý."
+  },
+  {
+   "s": "B",
+   "en": "And I'll open the ticket for stripping the persistence classes today.",
+   "vi": "Còn mình sẽ tạo ticket gỡ các class persistence ngay hôm nay."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "stalled",
+   "pos": "verb",
+   "ipa": "/stɑːld/",
+   "vi": "bị đình trệ, đứng yên",
+   "explain": "Một dự án hay công việc dừng lại, không tiến triển được nữa.",
+   "example": "The data migration stalled because nobody owned the legacy tables.",
+   "exampleVi": "Việc migrate dữ liệu bị đình trệ vì không ai phụ trách các bảng cũ.",
+   "collocations": [
+    "the project stalled",
+    "stalled progress",
+    "get stalled"
+   ]
+  },
+  {
+   "w": "coordinated releases",
+   "pos": "noun phrase",
+   "ipa": "/koʊˈɔːrdəneɪtɪd rɪˈliːsɪz/",
+   "vi": "các lần release phải phối hợp cùng lúc",
+   "explain": "Nhiều service phải được release cùng nhau theo đúng thứ tự, dấu hiệu của sự phụ thuộc chặt.",
+   "example": "Coordinated releases across four teams meant every deploy needed a meeting.",
+   "exampleVi": "Release phối hợp giữa bốn team nghĩa là lần deploy nào cũng cần một cuộc họp.",
+   "collocations": [
+    "avoid coordinated releases",
+    "require coordinated releases"
+   ]
+  },
+  {
+   "w": "dug out",
+   "pos": "phrasal verb",
+   "ipa": "/dʌɡ aʊt/",
+   "vi": "lục lại, tìm lại",
+   "explain": "Tìm lại một tài liệu hay thứ gì đó cũ, đã bị quên.",
+   "example": "She dug out the old load test results to compare them with the new ones.",
+   "exampleVi": "Cô ấy lục lại kết quả load test cũ để so với kết quả mới.",
+   "collocations": [
+    "dig out an old document",
+    "dug out the logs"
+   ]
+  },
+  {
+   "w": "supersede",
+   "pos": "verb",
+   "ipa": "/ˌsuːpərˈsiːd/",
+   "vi": "thay thế (một quyết định, tài liệu cũ)",
+   "explain": "Thay thế chính thức một thứ cũ bằng một thứ mới, thường vẫn giữ lại bản cũ để tham khảo.",
+   "example": "Version two of the API guidelines will supersede the current document in January.",
+   "exampleVi": "Phiên bản hai của hướng dẫn API sẽ thay thế tài liệu hiện tại vào tháng Một.",
+   "collocations": [
+    "supersede a decision",
+    "superseded by"
+   ]
+  },
+  {
+   "w": "break up",
+   "pos": "phrasal verb",
+   "ipa": "/breɪk ʌp/",
+   "vi": "tách nhỏ ra",
+   "explain": "Chia một thứ lớn thành nhiều phần nhỏ hơn, độc lập hơn.",
+   "example": "We plan to break up the reporting module into three smaller services.",
+   "exampleVi": "Tụi mình dự định tách module báo cáo thành ba service nhỏ hơn.",
+   "collocations": [
+    "break up the monolith",
+    "break up a large class"
+   ]
+  },
+  {
+   "w": "drifts",
+   "pos": "verb",
+   "ipa": "/drɪfts/",
+   "vi": "lệch dần",
+   "explain": "Thay đổi dần dần theo thời gian mà không ai để ý, khiến hai thứ vốn giống nhau trở nên khác nhau.",
+   "example": "Configuration that is copied by hand drifts between environments.",
+   "exampleVi": "Cấu hình bị sao chép thủ công sẽ lệch dần giữa các môi trường.",
+   "collocations": [
+    "config drifts",
+    "drift apart",
+    "schema drift"
+   ]
+  },
+  {
+   "w": "signing up for",
+   "pos": "phrasal verb",
+   "ipa": "/ˈsaɪnɪŋ ʌp fɔːr/",
+   "vi": "nhận làm, cam kết tham gia",
+   "explain": "Đồng ý nhận một việc hay một cam kết, thường là việc lớn.",
+   "example": "Before signing up for the on-call rotation, read the runbook.",
+   "exampleVi": "Trước khi nhận lịch trực on-call, hãy đọc runbook.",
+   "collocations": [
+    "sign up for a rewrite",
+    "not signing up for that"
+   ]
+  },
+  {
+   "w": "unblocks",
+   "pos": "verb",
+   "ipa": "/ʌnˈblɑːks/",
+   "vi": "gỡ nút thắt, giúp tiếp tục được",
+   "explain": "Loại bỏ trở ngại để một việc hoặc một team có thể làm tiếp.",
+   "example": "Merging this small fix unblocks the mobile team for the release.",
+   "exampleVi": "Merge bản sửa nhỏ này giúp team mobile tiếp tục được cho đợt release.",
+   "collocations": [
+    "unblock the team",
+    "unblocks the upgrade"
+   ]
+  },
+  {
+   "w": "growing back",
+   "pos": "phrasal verb",
+   "ipa": "/ˈɡroʊɪŋ bæk/",
+   "vi": "phình lại, mọc lại",
+   "explain": "Một vấn đề đã được dọn dẹp nhưng lại dần quay trở lại.",
+   "example": "Without a lint rule, the dead code kept growing back after every cleanup.",
+   "exampleVi": "Không có lint rule, code chết cứ mọc lại sau mỗi lần dọn dẹp.",
+   "collocations": [
+    "stop it from growing back",
+    "keeps growing back"
+   ]
+  },
+  {
+   "w": "changed our minds",
+   "pos": "idiom",
+   "ipa": "/tʃeɪndʒd ˈaʊər maɪndz/",
+   "vi": "đổi ý",
+   "explain": "Thay đổi quyết định hay quan điểm trước đó.",
+   "example": "We changed our minds about GraphQL after the first prototype.",
+   "exampleVi": "Tụi mình đổi ý về GraphQL sau bản prototype đầu tiên.",
+   "collocations": [
+    "change your mind",
+    "changed our minds about"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Architecture Decision Record (Martin Fowler)",
+   "url": "https://martinfowler.com/bliki/ArchitectureDecisionRecord.html",
+   "license": "© Martin Fowler — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Strangler Fig Application (Martin Fowler)",
+   "url": "https://martinfowler.com/bliki/StranglerFigApplication.html",
+   "license": "© Martin Fowler — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

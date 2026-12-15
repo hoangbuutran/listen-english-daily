@@ -1,0 +1,277 @@
+{
+ "id": "it-daily-0002",
+ "area": "it",
+ "group": "daily-communication",
+ "order": 2,
+ "level": "intermediate",
+ "topic": "daily-communication",
+ "title": "Sprint planning meeting",
+ "titleVi": "Họp lên kế hoạch sprint",
+ "scenario": "A product owner and two developers set a sprint goal for QR code payments, check their capacity against their usual velocity, choose backlog items, flag a risk and split the main story into tasks.",
+ "tags": [
+  "sprint planning",
+  "scrum",
+  "velocity",
+  "capacity",
+  "backlog"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "Product owner",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "C": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Frontend developer",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "OK, everyone, let's start. This sprint, I'd like our goal to be that customers can pay by QR code at checkout.",
+   "vi": "OK, mọi người, mình bắt đầu nhé. Sprint này, mình muốn mục tiêu là khách hàng có thể thanh toán bằng mã QR lúc checkout."
+  },
+  {
+   "s": "B",
+   "en": "Sounds good. But before we pull anything in, can we check our capacity? I'm off for three days next week.",
+   "vi": "Nghe được đó. Nhưng trước khi kéo việc vào, mình kiểm tra capacity được không? Tuần sau mình nghỉ ba ngày."
+  },
+  {
+   "s": "C",
+   "en": "And Thursday's a public holiday, so we've got fewer working days than usual.",
+   "vi": "Với lại thứ Năm là ngày lễ, nên số ngày làm việc ít hơn bình thường."
+  },
+  {
+   "s": "A",
+   "en": "Good point. Our velocity has been around thirty points, so what feels realistic this time?",
+   "vi": "Đúng rồi. Velocity của mình khoảng ba mươi điểm, vậy lần này bao nhiêu là thực tế?"
+  },
+  {
+   "s": "B",
+   "en": "I'd aim for about twenty-two. We always overcommit when we forget about time off.",
+   "vi": "Mình nghĩ nên nhắm khoảng hai mươi hai. Lần nào quên tính ngày nghỉ là mình lại nhận quá sức."
+  },
+  {
+   "s": "C",
+   "en": "Agreed. Let's start from the top of the backlog, then. The QR payment story is thirteen points.",
+   "vi": "Đồng ý. Vậy bắt đầu từ đầu backlog nhé. Story thanh toán QR là mười ba điểm."
+  },
+  {
+   "s": "A",
+   "en": "That one's the heart of the goal, so it has to go in. What else fits?",
+   "vi": "Cái đó là cốt lõi của mục tiêu, nên phải có. Còn gì vừa nữa không?"
+  },
+  {
+   "s": "B",
+   "en": "The payment status page is five points. Without it, users won't know if their payment went through.",
+   "vi": "Trang trạng thái thanh toán là năm điểm. Không có nó thì người dùng không biết thanh toán đã thành công chưa."
+  },
+  {
+   "s": "C",
+   "en": "That makes eighteen. The refund flow is eight, which would push us over.",
+   "vi": "Vậy là mười tám. Luồng hoàn tiền là tám điểm, thêm vào là vượt mức."
+  },
+  {
+   "s": "A",
+   "en": "Then let's leave refunds for next sprint. Is there anything small we could add instead?",
+   "vi": "Vậy để hoàn tiền sang sprint sau. Có việc gì nhỏ thêm vào thay thế không?"
+  },
+  {
+   "s": "B",
+   "en": "The bug where the receipt email shows the wrong currency. It's three points, and customers keep complaining.",
+   "vi": "Cái bug email hóa đơn hiển thị sai đơn vị tiền tệ. Nó ba điểm, mà khách cứ phàn nàn hoài."
+  },
+  {
+   "s": "C",
+   "en": "That gives us twenty-one. I'm comfortable with that, and it leaves a bit of room for surprises.",
+   "vi": "Vậy là hai mươi mốt. Mình thấy ổn, mà vẫn chừa chút chỗ cho mấy chuyện bất ngờ."
+  },
+  {
+   "s": "A",
+   "en": "Great. One question on the QR story, though. Do we have the bank's sandbox credentials yet?",
+   "vi": "Tốt. Nhưng có một câu hỏi về story QR. Mình đã có thông tin đăng nhập sandbox của ngân hàng chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Not yet, and that's a risk. If they don't arrive by Wednesday, we can't test the integration.",
+   "vi": "Chưa, và đó là một rủi ro. Nếu tới thứ Tư mà chưa có thì mình không test phần tích hợp được."
+  },
+  {
+   "s": "A",
+   "en": "I'll chase the bank today and let you know by tomorrow morning.",
+   "vi": "Hôm nay mình sẽ hối bên ngân hàng và báo các bạn trước sáng mai."
+  },
+  {
+   "s": "C",
+   "en": "Thanks. Shall we break the QR story into tasks now, so we can see who picks up what?",
+   "vi": "Cảm ơn. Giờ mình chia story QR thành các task luôn nhé, để biết ai nhận phần nào?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, let's. I'll take the backend API and the callback from the bank, since I've already gone through their docs.",
+   "vi": "Ừ, làm luôn. Mình nhận phần API backend và callback từ ngân hàng, vì mình đã đọc qua tài liệu của họ rồi."
+  },
+  {
+   "s": "C",
+   "en": "Then I'll do the checkout screen and the status page.",
+   "vi": "Vậy mình làm màn hình checkout và trang trạng thái."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. So the sprint goal is QR payment at checkout, twenty-one points, and refunds can wait. Let's get going.",
+   "vi": "Tuyệt. Vậy mục tiêu sprint là thanh toán QR lúc checkout, hai mươi mốt điểm, còn hoàn tiền để sau. Bắt tay vào làm thôi."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "sprint goal",
+   "pos": "noun phrase",
+   "ipa": "/ˈsprɪnt ɡoʊl/",
+   "vi": "mục tiêu sprint",
+   "explain": "Một mục tiêu duy nhất cho cả sprint, giải thích vì sao sprint này có giá trị.",
+   "example": "Every task we pick should help us reach the sprint goal.",
+   "exampleVi": "Mọi task mình chọn đều phải giúp đạt được mục tiêu sprint.",
+   "collocations": [
+    "set a sprint goal",
+    "agree on the sprint goal",
+    "meet the sprint goal"
+   ]
+  },
+  {
+   "w": "capacity",
+   "pos": "noun",
+   "ipa": "/kəˈpæsəti/",
+   "vi": "năng lực, khả năng làm việc (trong một khoảng thời gian)",
+   "explain": "Lượng công việc team có thể làm trong sprint, sau khi trừ ngày nghỉ và việc khác.",
+   "example": "Two people are on holiday, so our capacity is lower this sprint.",
+   "exampleVi": "Hai người đi nghỉ, nên capacity của team sprint này thấp hơn.",
+   "collocations": [
+    "check our capacity",
+    "full capacity",
+    "plan for capacity"
+   ]
+  },
+  {
+   "w": "velocity",
+   "pos": "noun",
+   "ipa": "/vəˈlɑːsəti/",
+   "vi": "tốc độ (số điểm team làm được mỗi sprint)",
+   "explain": "Số story point trung bình mà team hoàn thành trong một sprint.",
+   "example": "Our velocity dropped after two senior developers left.",
+   "exampleVi": "Velocity của team giảm sau khi hai lập trình viên senior nghỉ việc.",
+   "collocations": [
+    "average velocity",
+    "track velocity",
+    "velocity drops"
+   ]
+  },
+  {
+   "w": "overcommit",
+   "pos": "verb",
+   "ipa": "/ˌoʊvərkəˈmɪt/",
+   "vi": "nhận quá nhiều việc, hứa quá sức",
+   "explain": "Nhận làm nhiều hơn khả năng thực tế của mình hoặc của team.",
+   "example": "If we overcommit again, half the stories will roll over to the next sprint.",
+   "exampleVi": "Nếu lại nhận quá sức, một nửa số story sẽ bị dời sang sprint sau.",
+   "collocations": [
+    "tend to overcommit",
+    "avoid overcommitting",
+    "overcommit and underdeliver"
+   ]
+  },
+  {
+   "w": "backlog",
+   "pos": "noun",
+   "ipa": "/ˈbæklɑːɡ/",
+   "vi": "danh sách công việc tồn đọng (backlog)",
+   "explain": "Danh sách tất cả việc cần làm cho sản phẩm, xếp theo độ ưu tiên.",
+   "example": "Please add that idea to the backlog so we don't lose it.",
+   "exampleVi": "Bạn thêm ý tưởng đó vào backlog để mình khỏi quên nhé.",
+   "collocations": [
+    "product backlog",
+    "top of the backlog",
+    "refine the backlog"
+   ]
+  },
+  {
+   "w": "push us over",
+   "pos": "phrase",
+   "ipa": "/ˈpʊʃ ʌs ˈoʊvər/",
+   "vi": "làm vượt quá (giới hạn)",
+   "explain": "Làm tổng số vượt mức cho phép, ví dụ vượt quá capacity hay ngân sách.",
+   "example": "One more feature would push us over our budget.",
+   "exampleVi": "Thêm một tính năng nữa là vượt ngân sách.",
+   "collocations": [
+    "push us over the limit",
+    "push us over budget",
+    "push it over"
+   ]
+  },
+  {
+   "w": "sandbox",
+   "pos": "noun",
+   "ipa": "/ˈsændbɑːks/",
+   "vi": "môi trường sandbox (môi trường thử nghiệm)",
+   "explain": "Môi trường thử do nhà cung cấp tạo ra để test mà không dùng tiền hay dữ liệu thật.",
+   "example": "We tested the payments in the sandbox before going live.",
+   "exampleVi": "Tụi mình test thanh toán trên sandbox trước khi chạy thật.",
+   "collocations": [
+    "sandbox account",
+    "sandbox credentials",
+    "test in the sandbox"
+   ]
+  },
+  {
+   "w": "chase",
+   "pos": "verb",
+   "ipa": "/tʃeɪs/",
+   "vi": "hối thúc, nhắc (ai đó trả lời)",
+   "explain": "Liên tục nhắc ai đó để họ làm việc đã hứa hoặc trả lời bạn.",
+   "example": "Can you chase the design team for the new icons?",
+   "exampleVi": "Bạn hối bên design gửi bộ icon mới giúp mình nhé?",
+   "collocations": [
+    "chase someone up",
+    "chase a reply",
+    "chase the client"
+   ]
+  },
+  {
+   "w": "picks up",
+   "pos": "phrasal verb",
+   "ipa": "/pɪks ˈʌp/",
+   "vi": "nhận (việc), đảm nhận",
+   "explain": "Chủ động nhận một task để làm. Dạng gốc: pick up.",
+   "example": "Whoever finishes first picks up the next ticket on the board.",
+   "exampleVi": "Ai xong trước thì nhận ticket tiếp theo trên board.",
+   "collocations": [
+    "pick up a ticket",
+    "pick up a task",
+    "pick up where you left off"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "The 2020 Scrum Guide — Scrum Guides",
+   "url": "https://scrumguides.org/scrum-guide.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

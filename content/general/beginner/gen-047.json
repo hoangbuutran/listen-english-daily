@@ -1,0 +1,224 @@
+{
+ "id": "gen-047",
+ "area": "general",
+ "group": "beginner",
+ "order": 147,
+ "level": "beginner",
+ "topic": "Nói chuyện thời tiết",
+ "title": "A windy morning",
+ "titleVi": "Một buổi sáng lộng gió",
+ "scenario": "Two neighbors chat about the cold, windy weather at the bus stop, and one of them catches the other's flying hat.",
+ "tags": [
+  "weather",
+  "small talk",
+  "neighbors",
+  "wind"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Helen",
+   "gender": "female",
+   "role": "Neighbor",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Peter",
+   "gender": "male",
+   "role": "Neighbor",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Good morning, Peter!",
+   "vi": "Chào buổi sáng, anh Peter!"
+  },
+  {
+   "s": "B",
+   "en": "Morning, Helen! Wow, it's so windy today.",
+   "vi": "Chào chị Helen! Trời ơi, hôm nay gió quá."
+  },
+  {
+   "s": "A",
+   "en": "I know. And it's really cold, too.",
+   "vi": "Đúng vậy. Mà còn lạnh nữa chứ."
+  },
+  {
+   "s": "B",
+   "en": "Yesterday was so nice and warm.",
+   "vi": "Hôm qua trời dễ chịu và ấm áp thế."
+  },
+  {
+   "s": "A",
+   "en": "Careful! Hold on to your hat!",
+   "vi": "Cẩn thận! Giữ chặt mũ đi anh!"
+  },
+  {
+   "s": "B",
+   "en": "Oh no! My hat!",
+   "vi": "Ôi không! Cái mũ của tôi!"
+  },
+  {
+   "s": "A",
+   "en": "Don't worry, I've got it!",
+   "vi": "Đừng lo, tôi bắt được rồi!"
+  },
+  {
+   "s": "B",
+   "en": "Thank you! That was close.",
+   "vi": "Cảm ơn chị! Suýt nữa thì mất."
+  },
+  {
+   "s": "A",
+   "en": "You're welcome. Is it going to stay windy all day?",
+   "vi": "Không có gì. Gió thế này cả ngày luôn hả anh?"
+  },
+  {
+   "s": "B",
+   "en": "I don't think so. My phone says it'll be calm this afternoon.",
+   "vi": "Chắc không đâu. Điện thoại tôi báo chiều nay trời sẽ lặng gió."
+  },
+  {
+   "s": "A",
+   "en": "Good. I want to walk to the park later.",
+   "vi": "Tốt quá. Lát nữa tôi muốn đi bộ ra công viên."
+  },
+  {
+   "s": "B",
+   "en": "Nice. But wear a warm coat.",
+   "vi": "Hay đấy. Nhưng nhớ mặc áo khoác ấm nhé."
+  },
+  {
+   "s": "A",
+   "en": "I will. Oh, here's our bus!",
+   "vi": "Nhất định rồi. À, xe buýt tới rồi kìa!"
+  },
+  {
+   "s": "B",
+   "en": "Finally! Let's get on. It's warm inside.",
+   "vi": "Cuối cùng cũng tới! Lên xe thôi. Trong xe ấm lắm."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "windy",
+   "pos": "adjective",
+   "ipa": "/ˈwɪndi/",
+   "vi": "có gió, nhiều gió",
+   "explain": "Dùng khi trời có gió mạnh.",
+   "example": "It's too windy to play badminton outside today.",
+   "exampleVi": "Hôm nay gió quá, không chơi cầu lông ngoài trời được.",
+   "collocations": [
+    "a windy day",
+    "very windy",
+    "windy and cold"
+   ]
+  },
+  {
+   "w": "hold on to",
+   "pos": "phrasal verb",
+   "ipa": "/ˌhoʊld ˈɑːn tuː/",
+   "vi": "giữ chặt",
+   "explain": "Nắm chặt một thứ để nó không rơi hoặc bay mất.",
+   "example": "Hold on to my hand when we cross the road.",
+   "exampleVi": "Nắm chặt tay mẹ khi mình qua đường nhé.",
+   "collocations": [
+    "hold on to your bag",
+    "hold on to the rail",
+    "hold on tight"
+   ]
+  },
+  {
+   "w": "I've got it",
+   "pos": "phrase",
+   "ipa": "/aɪv ˈɡɑːt ɪt/",
+   "vi": "Tôi bắt được rồi! / Để tôi lo",
+   "explain": "Nói khi mình vừa bắt được, giữ được một thứ, hoặc nhận lo việc gì.",
+   "example": "The ball's coming to you! — Don't worry, I've got it!",
+   "exampleVi": "Bóng tới chỗ bạn kìa! — Đừng lo, mình bắt được rồi!",
+   "collocations": [
+    "I've got it!",
+    "Got it.",
+    "I've got this."
+   ]
+  },
+  {
+   "w": "That was close",
+   "pos": "phrase",
+   "ipa": "/ðæt wəz ˈkloʊs/",
+   "vi": "Suýt nữa thì...!, Hú hồn!",
+   "explain": "Nói khi một chuyện xấu suýt xảy ra nhưng may là không.",
+   "example": "The car stopped just in time. Wow, that was close!",
+   "exampleVi": "Chiếc xe dừng lại vừa kịp. Trời, hú hồn!",
+   "collocations": [
+    "That was close!",
+    "a close call",
+    "That was too close."
+   ]
+  },
+  {
+   "w": "all day",
+   "pos": "phrase",
+   "ipa": "/ˌɔːl ˈdeɪ/",
+   "vi": "cả ngày",
+   "explain": "Từ sáng đến tối, suốt một ngày.",
+   "example": "It rained all day, so we stayed at home.",
+   "exampleVi": "Trời mưa cả ngày nên tụi mình ở nhà.",
+   "collocations": [
+    "all day long",
+    "all day today",
+    "work all day"
+   ]
+  },
+  {
+   "w": "calm",
+   "pos": "adjective",
+   "ipa": "/kɑːm/",
+   "vi": "lặng gió, yên",
+   "explain": "Khi nói về thời tiết: không có gió hoặc gió rất nhẹ.",
+   "example": "The sea was calm, so the boat trip was very nice.",
+   "exampleVi": "Biển lặng nên chuyến đi thuyền rất dễ chịu.",
+   "collocations": [
+    "a calm day",
+    "calm weather",
+    "stay calm"
+   ]
+  },
+  {
+   "w": "warm coat",
+   "pos": "noun phrase",
+   "ipa": "/ˌwɔːrm ˈkoʊt/",
+   "vi": "áo khoác ấm",
+   "explain": "Áo khoác dày để giữ ấm khi trời lạnh.",
+   "example": "Take a warm coat. It's cold in the mountains at night.",
+   "exampleVi": "Mang theo áo khoác ấm nhé. Ban đêm trên núi lạnh lắm.",
+   "collocations": [
+    "wear a warm coat",
+    "put on a coat",
+    "a winter coat"
+   ]
+  },
+  {
+   "w": "get on",
+   "pos": "phrasal verb",
+   "ipa": "/ɡet ˈɑːn/",
+   "vi": "lên (xe buýt, tàu)",
+   "explain": "Bước lên xe buýt, tàu hoặc máy bay.",
+   "example": "Get on the number five bus and get off at the market.",
+   "exampleVi": "Bạn lên xe buýt số năm rồi xuống ở chợ nhé.",
+   "collocations": [
+    "get on the bus",
+    "get on a train",
+    "get on and off"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

@@ -1,0 +1,310 @@
+{
+ "id": "it-java-078",
+ "area": "it",
+ "group": "java-backend",
+ "order": 78,
+ "level": "advanced",
+ "topic": "security-reliability",
+ "title": "Bulkhead Pattern",
+ "titleVi": "Mẫu thiết kế bulkhead",
+ "scenario": "An SRE, an architect and a senior developer decide how to isolate a month-end statement export that consumed most request threads and database connections; they choose a semaphore bulkhead, a small read-replica pool, rendering outside the transaction, and note that virtual threads only move the bottleneck.",
+ "tags": [
+  "reliability",
+  "bulkhead",
+  "resilience4j",
+  "virtual-threads",
+  "connection-pool"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tuan",
+   "gender": "male",
+   "role": "Site reliability engineer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Thomas",
+   "gender": "male",
+   "role": "Software architect",
+   "voice": "kokoro:bm_george"
+  },
+  "C": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "Senior backend developer",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Quick recap for Thomas. On the last day of the month, statement exports took a hundred and seventy of our two hundred request threads, and eighteen of twenty database connections.",
+   "vi": "Tóm tắt nhanh cho Thomas. Vào ngày cuối tháng, tính năng export sao kê chiếm một trăm bảy mươi trên hai trăm request thread của mình, và mười tám trên hai mươi connection tới database."
+  },
+  {
+   "s": "B",
+   "en": "And what did that do to the order API?",
+   "vi": "Vậy chuyện đó ảnh hưởng tới API order thế nào?"
+  },
+  {
+   "s": "A",
+   "en": "Its p99 went from a hundred and twenty milliseconds to six seconds, for about forty minutes.",
+   "vi": "p99 của nó tăng từ một trăm hai mươi mili giây lên sáu giây, kéo dài khoảng bốn mươi phút.",
+   "say": "Its P ninety-nine went from a hundred and twenty milliseconds to six seconds, for about forty minutes."
+  },
+  {
+   "s": "B",
+   "en": "So nothing was actually broken. One feature just ate all the shared resources. That's a missing bulkhead. What are you proposing, Rachel?",
+   "vi": "Vậy thật ra không có gì bị hỏng cả. Chỉ là một tính năng đã ngốn hết tài nguyên dùng chung. Đó là thiếu bulkhead. Rachel, bạn đề xuất gì?"
+  },
+  {
+   "s": "C",
+   "en": "A semaphore bulkhead on the export endpoint: twenty concurrent calls at most, and no waiting. The twenty-first caller gets a 503 straight away, with a retry-after header.",
+   "vi": "Một semaphore bulkhead cho endpoint export: tối đa hai mươi call đồng thời, và không chờ. Người gọi thứ hai mươi mốt sẽ nhận ngay 503, kèm header Retry-After.",
+   "say": "A semaphore bulkhead on the export endpoint: twenty concurrent calls at most, and no waiting. The twenty-first caller gets a five oh three straight away, with a retry-after header."
+  },
+  {
+   "s": "B",
+   "en": "Why semaphore and not the thread pool version? A separate pool gives you real isolation from the request threads.",
+   "vi": "Sao lại chọn semaphore mà không phải bản thread pool? Một pool riêng mới thật sự cách ly với các request thread."
+  },
+  {
+   "s": "C",
+   "en": "It also forces the call to return a completion stage, which means rewriting the controller. And we're switching to virtual threads next month anyway.",
+   "vi": "Nó còn bắt call phải trả về CompletionStage, nghĩa là phải viết lại controller. Mà đằng nào tháng sau mình cũng chuyển sang virtual thread rồi."
+  },
+  {
+   "s": "A",
+   "en": "Hang on. With virtual threads, wouldn't this whole problem just disappear? We'd never run out of request threads.",
+   "vi": "Khoan đã. Có virtual thread rồi thì cả vấn đề này chẳng phải tự biến mất sao? Mình sẽ không bao giờ hết request thread nữa."
+  },
+  {
+   "s": "C",
+   "en": "We'd never run out of threads, but we'd still run out of connections. More export requests would just pile up on the Hikari pool. Virtual threads move the bottleneck; they don't remove it.",
+   "vi": "Mình sẽ không hết thread, nhưng vẫn sẽ hết connection. Request export chỉ dồn ứ nhiều hơn ở Hikari pool thôi. Virtual thread dời chỗ nghẽn đi, chứ không xóa được nó."
+  },
+  {
+   "s": "B",
+   "en": "Exactly, so after the switch the semaphore matters even more. It'll be the only thing capping concurrency. But the connection pool is still shared, isn't it?",
+   "vi": "Chính xác, nên sau khi chuyển thì semaphore càng quan trọng hơn. Nó sẽ là thứ duy nhất giới hạn số call đồng thời. Nhưng connection pool vẫn dùng chung, đúng không?"
+  },
+  {
+   "s": "C",
+   "en": "That's my second point. Export queries are read-only and can tolerate a few seconds of lag, so I'd give them their own small pool, five connections, against the read replica.",
+   "vi": "Đó là ý thứ hai của mình. Query export chỉ đọc và chấp nhận được độ trễ vài giây, nên mình sẽ cho chúng một pool riêng nhỏ, năm connection, trỏ vào read replica."
+  },
+  {
+   "s": "B",
+   "en": "Wait. Twenty permits but only five connections? Fifteen requests would just queue inside Hikari until they time out. Those limits have to line up.",
+   "vi": "Khoan. Hai mươi permit mà chỉ có năm connection? Mười lăm request sẽ phải xếp hàng trong Hikari tới khi timeout. Các giới hạn đó phải khớp với nhau chứ."
+  },
+  {
+   "s": "C",
+   "en": "Not necessarily. Each export takes about six seconds, and five of those are PDF rendering, with no database access. Load the data first, release the connection, and five connections can serve twenty.",
+   "vi": "Chưa chắc. Mỗi lần export mất khoảng sáu giây, trong đó năm giây là render PDF, không hề đụng tới database. Load dữ liệu trước, trả connection lại, thì năm connection phục vụ được hai mươi export."
+  },
+  {
+   "s": "B",
+   "en": "Only if rendering happens outside the transaction. If it sits inside the transactional method, the connection stays checked out the whole time.",
+   "vi": "Chỉ khi bước render nằm ngoài transaction thôi. Nếu nó nằm bên trong method có Transactional, connection sẽ bị giữ suốt thời gian đó."
+  },
+  {
+   "s": "C",
+   "en": "Fair. I'll split it: a read-only transaction that fetches the data, then rendering afterwards with no connection held.",
+   "vi": "Hợp lý. Mình sẽ tách ra: một transaction read-only để lấy dữ liệu, sau đó mới render mà không giữ connection nào."
+  },
+  {
+   "s": "A",
+   "en": "One concern from my side. The replica is sized for the analytics jobs. I'd like to see its CPU during a month-end run before we commit to that.",
+   "vi": "Mình có một lo ngại. Replica được cấu hình cho các job analytics. Mình muốn xem CPU của nó trong một đợt cuối tháng trước khi chốt phương án đó.",
+   "say": "One concern from my side. The replica is sized for the analytics jobs. I'd like to see its C P U during a month-end run before we commit to that."
+  },
+  {
+   "s": "B",
+   "en": "Reasonable. Tuan, can you replay last month's export traffic against staging with that setup?",
+   "vi": "Hợp lý. Tuan, bạn replay lại traffic export của tháng trước lên staging với cấu hình đó được không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, I'll use the access logs from the thirty-first. What should the finance team see when they're rejected?",
+   "vi": "Được, mình sẽ dùng access log của ngày ba mươi mốt. Mà khi bị từ chối thì team tài chính sẽ thấy gì?"
+  },
+  {
+   "s": "C",
+   "en": "A clear message asking them to try again in a minute. Longer term, exports should become async jobs that email a download link when they're ready.",
+   "vi": "Một thông báo rõ ràng nhờ họ thử lại sau một phút. Về lâu dài, export nên thành job bất đồng bộ, xong thì gửi email kèm link tải."
+  },
+  {
+   "s": "B",
+   "en": "Agreed, that's the real fix, and it can wait until next quarter. For now: the semaphore bulkhead, rendering outside the transaction, and the replica pool if Tuan's replay looks good.",
+   "vi": "Đồng ý, đó mới là cách sửa thật sự, và có thể để quý sau. Trước mắt: semaphore bulkhead, render ngoài transaction, và pool cho replica nếu kết quả replay của Tuan ổn."
+  },
+  {
+   "s": "A",
+   "en": "I'll have the replay results by Wednesday.",
+   "vi": "Mình sẽ có kết quả replay trước thứ Tư."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "recap",
+   "pos": "noun",
+   "ipa": "/ˈriːkæp/",
+   "vi": "tóm tắt lại",
+   "explain": "Bản tóm tắt ngắn những gì đã xảy ra hoặc đã bàn.",
+   "example": "Let me give a quick recap of yesterday's decisions for those who missed the call.",
+   "exampleVi": "Để mình tóm tắt nhanh các quyết định hôm qua cho những ai lỡ cuộc họp.",
+   "collocations": [
+    "a quick recap",
+    "give a recap",
+    "recap of the incident"
+   ]
+  },
+  {
+   "w": "bulkhead",
+   "pos": "noun",
+   "ipa": "/ˈbʌlkhed/",
+   "vi": "vách ngăn cách ly tài nguyên",
+   "explain": "Mẫu thiết kế chia tài nguyên thành từng khoang riêng, để một phần quá tải không kéo sập cả hệ thống.",
+   "example": "A bulkhead around the search feature keeps it from starving checkout.",
+   "exampleVi": "Một bulkhead quanh tính năng tìm kiếm giúp nó không tranh hết tài nguyên của checkout.",
+   "collocations": [
+    "bulkhead pattern",
+    "add a bulkhead",
+    "semaphore bulkhead"
+   ]
+  },
+  {
+   "w": "isolation",
+   "pos": "noun",
+   "ipa": "/ˌaɪsəˈleɪʃən/",
+   "vi": "sự cách ly",
+   "explain": "Việc tách các phần của hệ thống để lỗi hay tải ở phần này không ảnh hưởng phần khác.",
+   "example": "Running each tenant in its own pool gives us better isolation.",
+   "exampleVi": "Chạy mỗi tenant trong một pool riêng giúp cách ly tốt hơn.",
+   "collocations": [
+    "fault isolation",
+    "real isolation",
+    "isolation between tenants"
+   ]
+  },
+  {
+   "w": "pile up",
+   "pos": "phrasal verb",
+   "ipa": "/paɪl ʌp/",
+   "vi": "dồn ứ, chồng chất",
+   "explain": "Tích tụ ngày càng nhiều vì không được xử lý kịp.",
+   "example": "When the consumer stalls, messages pile up in the queue.",
+   "exampleVi": "Khi consumer bị treo, message dồn ứ trong queue.",
+   "collocations": [
+    "requests pile up",
+    "work piles up",
+    "let things pile up"
+   ]
+  },
+  {
+   "w": "move the bottleneck",
+   "pos": "verb phrase",
+   "ipa": "/muːv ðə ˈbɑːtəlnek/",
+   "vi": "dời điểm nghẽn sang chỗ khác",
+   "explain": "Giải quyết giới hạn ở một chỗ nhưng tạo ra giới hạn mới ở chỗ khác.",
+   "example": "Adding more app servers will only move the bottleneck to the database.",
+   "exampleVi": "Thêm app server chỉ dời điểm nghẽn sang database mà thôi.",
+   "collocations": [
+    "move the bottleneck",
+    "find the bottleneck",
+    "the real bottleneck"
+   ]
+  },
+  {
+   "w": "tolerate",
+   "pos": "verb",
+   "ipa": "/ˈtɑːləreɪt/",
+   "vi": "chấp nhận được, chịu được",
+   "explain": "Có thể hoạt động bình thường dù có một mức trễ hay lỗi nhất định.",
+   "example": "The dashboard can tolerate data that's a minute old.",
+   "exampleVi": "Dashboard có thể chấp nhận dữ liệu cũ một phút.",
+   "collocations": [
+    "tolerate lag",
+    "tolerate failures",
+    "can't tolerate"
+   ]
+  },
+  {
+   "w": "line up",
+   "pos": "phrasal verb",
+   "ipa": "/laɪn ʌp/",
+   "vi": "khớp với nhau",
+   "explain": "Các con số hay cấu hình phải tương thích, không mâu thuẫn nhau.",
+   "example": "The pod count and the pool size have to line up with the database limit.",
+   "exampleVi": "Số pod và kích thước pool phải khớp với giới hạn của database.",
+   "collocations": [
+    "the numbers line up",
+    "line up with",
+    "make the limits line up"
+   ]
+  },
+  {
+   "w": "checked out",
+   "pos": "adjective phrase",
+   "ipa": "/tʃekt aʊt/",
+   "vi": "đang được mượn ra (connection)",
+   "explain": "Connection đã được lấy ra khỏi pool và chưa được trả lại.",
+   "example": "The metrics show how many connections are checked out at any moment.",
+   "exampleVi": "Metric cho thấy có bao nhiêu connection đang được mượn ra tại mỗi thời điểm.",
+   "collocations": [
+    "connections checked out",
+    "check out a connection",
+    "return it to the pool"
+   ]
+  },
+  {
+   "w": "commit to",
+   "pos": "phrasal verb",
+   "ipa": "/kəˈmɪt tuː/",
+   "vi": "cam kết, chốt theo",
+   "explain": "Quyết định chắc chắn làm theo một phương án.",
+   "example": "Let's run a spike before we commit to a new message broker.",
+   "exampleVi": "Mình làm thử nghiệm nhanh trước khi chốt dùng message broker mới.",
+   "collocations": [
+    "commit to a plan",
+    "commit to a date",
+    "before we commit to"
+   ]
+  },
+  {
+   "w": "replay",
+   "pos": "verb",
+   "ipa": "/riːˈpleɪ/",
+   "vi": "phát lại (traffic)",
+   "explain": "Gửi lại lượng request thật đã ghi nhận trước đó vào một môi trường thử nghiệm.",
+   "example": "We replay production traffic in staging before every major upgrade.",
+   "exampleVi": "Tụi mình phát lại traffic production trên staging trước mỗi lần nâng cấp lớn.",
+   "collocations": [
+    "replay traffic",
+    "replay the logs",
+    "replay events"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Resilience4j Documentation: Bulkhead",
+   "url": "https://resilience4j.readme.io/docs/bulkhead",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Resilience4j Documentation: Getting Started with Spring Boot 3",
+   "url": "https://resilience4j.readme.io/docs/getting-started-3",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

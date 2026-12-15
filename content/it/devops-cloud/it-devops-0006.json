@@ -1,0 +1,310 @@
+{
+ "id": "it-devops-0006",
+ "area": "it",
+ "group": "devops-cloud",
+ "order": 6,
+ "level": "upper-intermediate",
+ "topic": "devops-cloud",
+ "title": "Our first Azure bill",
+ "titleVi": "Hóa đơn Azure đầu tiên",
+ "scenario": "After moving the booking service to Azure, the first monthly bill is forty percent over the estimate; a finance manager, a cloud engineer and a team lead find the causes and agree on budgets, shutdown schedules, log limits, reservations and tagging.",
+ "tags": [
+  "Azure",
+  "cloud cost",
+  "budget alerts",
+  "reservations",
+  "Log Analytics",
+  "tagging",
+  "FinOps"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Helen",
+   "gender": "female",
+   "role": "Finance manager (British)",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Cloud engineer",
+   "voice": "kokoro:am_michael"
+  },
+  "C": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Team lead, booking service",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Thanks for joining. Our first full month on Azure came in about forty percent above the estimate. I'd like to understand why before the next bill arrives.",
+   "vi": "Cảm ơn mọi người đã tham gia. Tháng đầu tiên chạy trọn vẹn trên Azure, chi phí cao hơn dự toán khoảng bốn mươi phần trăm. Tôi muốn hiểu lý do trước khi hóa đơn tiếp theo tới."
+  },
+  {
+   "s": "B",
+   "en": "Sure. I've gone through the cost analysis. Most of the extra cost comes from three things, and none of them is the production service itself.",
+   "vi": "Vâng. Tôi đã xem kỹ phần phân tích chi phí. Phần lớn chi phí phát sinh đến từ ba thứ, và không cái nào là chính service production cả."
+  },
+  {
+   "s": "A",
+   "en": "That's good to hear, I suppose. What are they?",
+   "vi": "Nghe vậy thì cũng đỡ lo phần nào. Đó là những gì?"
+  },
+  {
+   "s": "B",
+   "en": "First, the dev and test virtual machines. They run around the clock, weekends included, but people only use them during office hours.",
+   "vi": "Thứ nhất là các máy ảo dev và test. Chúng chạy suốt ngày đêm, kể cả cuối tuần, nhưng mọi người chỉ dùng trong giờ hành chính."
+  },
+  {
+   "s": "C",
+   "en": "That's on us, honestly. During the migration we needed them all the time, and nobody turned them off afterwards.",
+   "vi": "Thật lòng mà nói, lỗi đó là của team tôi. Trong lúc migration chúng tôi cần chúng liên tục, và sau đó không ai tắt đi cả."
+  },
+  {
+   "s": "B",
+   "en": "The easy fix is an auto-shutdown at eight every evening. Developers can start them again when they need them. That alone cuts their cost by more than half.",
+   "vi": "Cách sửa dễ nhất là đặt auto-shutdown lúc tám giờ mỗi tối. Developer có thể bật lại khi cần. Chỉ riêng việc đó đã cắt hơn một nửa chi phí của chúng."
+  },
+  {
+   "s": "A",
+   "en": "And the second thing?",
+   "vi": "Còn thứ hai?"
+  },
+  {
+   "s": "B",
+   "en": "Logs. We send every debug line to Log Analytics, and we pay for each gigabyte we ingest. Last month that was almost two terabytes.",
+   "vi": "Là log. Chúng ta gửi mọi dòng log debug lên Log Analytics, và phải trả tiền cho từng gigabyte được nạp vào. Tháng trước con số đó gần hai terabyte."
+  },
+  {
+   "s": "C",
+   "en": "We can fix that quickly. Production only needs warnings and errors, and we can keep debug logs on staging for a day.",
+   "vi": "Cái đó chúng tôi sửa nhanh được. Production chỉ cần warning và error, còn log debug thì có thể giữ trên staging trong một ngày."
+  },
+  {
+   "s": "B",
+   "en": "Third, the database is sized for our busiest day of the year, but most of the time it's at fifteen percent CPU. We could move down one tier.",
+   "vi": "Thứ ba, database được cấu hình cho ngày bận rộn nhất trong năm, nhưng phần lớn thời gian CPU chỉ ở mức mười lăm phần trăm. Chúng ta có thể hạ xuống một tier."
+  },
+  {
+   "s": "A",
+   "en": "Fine. But how do I avoid finding out about this at the end of the month again?",
+   "vi": "Được. Nhưng làm sao để tôi không phải đến cuối tháng mới phát hiện ra chuyện này nữa?"
+  },
+  {
+   "s": "B",
+   "en": "I'll set up a budget for each resource group, with alerts at fifty, eighty and a hundred percent, plus a forecast alert.",
+   "vi": "Tôi sẽ tạo budget cho từng resource group, với cảnh báo ở mức năm mươi, tám mươi và một trăm phần trăm, cộng thêm một cảnh báo theo dự báo."
+  },
+  {
+   "s": "A",
+   "en": "Will the budget stop things from running if we go over?",
+   "vi": "Nếu vượt budget thì nó có tự dừng các tài nguyên không?"
+  },
+  {
+   "s": "B",
+   "en": "No, it only sends notifications. Nothing gets switched off automatically, which is what we want for production.",
+   "vi": "Không, nó chỉ gửi thông báo thôi. Không có gì bị tắt tự động cả, và đó đúng là điều chúng ta muốn với production."
+  },
+  {
+   "s": "C",
+   "en": "What about the production servers themselves? They run all the time, and the load is very steady.",
+   "vi": "Còn bản thân các server production thì sao? Chúng chạy liên tục, và tải rất ổn định."
+  },
+  {
+   "s": "B",
+   "en": "That's a good case for a reservation. A one-year commitment gets a sizable discount compared to pay-as-you-go. Three years saves more, but it's a bigger bet.",
+   "vi": "Đó là trường hợp phù hợp để mua reservation. Cam kết một năm thì chúng ta được giảm giá đáng kể so với trả theo mức dùng. Ba năm thì tiết kiệm hơn, nhưng rủi ro cũng lớn hơn."
+  },
+  {
+   "s": "A",
+   "en": "Let's start with one year. We might still change the architecture next spring.",
+   "vi": "Bắt đầu với một năm đi. Có thể mùa xuân tới chúng ta vẫn còn thay đổi kiến trúc."
+  },
+  {
+   "s": "C",
+   "en": "Agreed. And let's tag every resource with its team and environment, so the cost report shows who's spending what.",
+   "vi": "Đồng ý. Và chúng ta gắn tag cho mọi tài nguyên theo team và môi trường, để báo cáo chi phí cho thấy ai đang tiêu vào cái gì."
+  },
+  {
+   "s": "A",
+   "en": "Good. Daniel, could you send me a new forecast once these changes are in place?",
+   "vi": "Tốt. Anh Daniel, khi những thay đổi này xong anh gửi tôi bản dự báo mới được không?"
+  },
+  {
+   "s": "B",
+   "en": "Will do. I'll share it by Friday, with a before and after comparison.",
+   "vi": "Vâng. Tôi sẽ gửi trước thứ Sáu, kèm so sánh trước và sau."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "around the clock",
+   "pos": "adverb phrase",
+   "ipa": "/əˈraʊnd ðə ˈklɑːk/",
+   "vi": "suốt ngày đêm, 24/7",
+   "explain": "Liên tục cả ngày lẫn đêm, không ngừng.",
+   "example": "The support team works around the clock during the launch.",
+   "exampleVi": "Team hỗ trợ làm việc suốt ngày đêm trong đợt ra mắt.",
+   "collocations": [
+    "work around the clock",
+    "run around the clock",
+    "around-the-clock monitoring"
+   ]
+  },
+  {
+   "w": "that's on us",
+   "pos": "expression",
+   "ipa": "/ðæts ˈɑːn ʌs/",
+   "vi": "đó là lỗi của chúng tôi",
+   "explain": "Cách nhận trách nhiệm một cách thẳng thắn.",
+   "example": "The release notes were wrong, and that's on us.",
+   "exampleVi": "Release note bị sai, và đó là lỗi của tụi mình.",
+   "collocations": [
+    "that's on me",
+    "that one's on us",
+    "that's on our team"
+   ]
+  },
+  {
+   "w": "auto-shutdown",
+   "pos": "noun",
+   "ipa": "/ˈɔːtoʊ ˌʃʌtdaʊn/",
+   "vi": "tự động tắt theo lịch",
+   "explain": "Tính năng tự tắt máy ảo vào một giờ cố định để tiết kiệm chi phí.",
+   "example": "We turned on auto-shutdown for every test machine.",
+   "exampleVi": "Tụi mình bật tự động tắt cho tất cả máy test.",
+   "collocations": [
+    "enable auto-shutdown",
+    "an auto-shutdown schedule",
+    "auto-shutdown at night"
+   ]
+  },
+  {
+   "w": "ingest",
+   "pos": "verb",
+   "ipa": "/ɪnˈdʒest/",
+   "vi": "nạp vào, tiếp nhận (dữ liệu)",
+   "explain": "Đưa dữ liệu vào một hệ thống để lưu trữ và phân tích.",
+   "example": "The platform can ingest millions of events per minute.",
+   "exampleVi": "Nền tảng này có thể tiếp nhận hàng triệu sự kiện mỗi phút.",
+   "collocations": [
+    "ingest data",
+    "ingest logs",
+    "ingestion cost"
+   ]
+  },
+  {
+   "w": "forecast",
+   "pos": "noun",
+   "ipa": "/ˈfɔːrkæst/",
+   "vi": "dự báo",
+   "explain": "Ước tính về con số trong tương lai dựa trên dữ liệu hiện tại.",
+   "example": "The forecast shows we'll run out of storage in March.",
+   "exampleVi": "Dự báo cho thấy tụi mình sẽ hết dung lượng lưu trữ vào tháng Ba.",
+   "collocations": [
+    "a cost forecast",
+    "a forecast alert",
+    "update the forecast"
+   ]
+  },
+  {
+   "w": "reservation",
+   "pos": "noun",
+   "ipa": "/ˌrezərˈveɪʃən/",
+   "vi": "gói đặt trước (cam kết dùng để được giảm giá)",
+   "explain": "Cam kết dùng một tài nguyên cloud trong một hoặc ba năm để được giá rẻ hơn.",
+   "example": "A reservation only makes sense for servers that run all the time.",
+   "exampleVi": "Reservation chỉ hợp lý với những server chạy liên tục.",
+   "collocations": [
+    "buy a reservation",
+    "a one-year reservation",
+    "reservation discount"
+   ]
+  },
+  {
+   "w": "pay-as-you-go",
+   "pos": "adjective / noun",
+   "ipa": "/ˌpeɪ əz juː ˈɡoʊ/",
+   "vi": "trả theo mức sử dụng",
+   "explain": "Hình thức trả tiền theo đúng lượng tài nguyên đã dùng, không cần cam kết trước.",
+   "example": "We stayed on pay-as-you-go while the traffic was still unpredictable.",
+   "exampleVi": "Tụi mình vẫn trả theo mức dùng khi traffic còn khó đoán.",
+   "collocations": [
+    "pay-as-you-go pricing",
+    "stay on pay-as-you-go",
+    "pay-as-you-go rates"
+   ]
+  },
+  {
+   "w": "sizable",
+   "pos": "adjective",
+   "ipa": "/ˈsaɪzəbəl/",
+   "vi": "khá lớn, đáng kể",
+   "explain": "Có kích thước hoặc giá trị lớn đáng chú ý.",
+   "example": "Caching the images made a sizable difference to page speed.",
+   "exampleVi": "Cache hình ảnh đã tạo ra khác biệt đáng kể cho tốc độ trang.",
+   "collocations": [
+    "a sizable discount",
+    "a sizable amount",
+    "a sizable difference"
+   ]
+  },
+  {
+   "w": "a bigger bet",
+   "pos": "noun phrase",
+   "ipa": "/ə ˈbɪɡər bet/",
+   "vi": "một canh bạc lớn hơn, rủi ro hơn",
+   "explain": "Một lựa chọn có thể mang lại nhiều lợi hơn nhưng cũng rủi ro hơn.",
+   "example": "Rewriting the whole app is a bigger bet than fixing the slow parts.",
+   "exampleVi": "Viết lại toàn bộ app là một canh bạc lớn hơn so với sửa những phần chậm.",
+   "collocations": [
+    "a safe bet",
+    "a bigger bet on",
+    "hedge your bets"
+   ]
+  },
+  {
+   "w": "tag",
+   "pos": "verb",
+   "ipa": "/tæɡ/",
+   "vi": "gắn nhãn",
+   "explain": "Gắn thông tin như tên team hay môi trường vào tài nguyên để dễ quản lý và tính chi phí.",
+   "example": "Please tag the new storage account with the project name.",
+   "exampleVi": "Bạn gắn tag tên dự án cho storage account mới nhé.",
+   "collocations": [
+    "tag resources",
+    "tag by team",
+    "missing tags"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Tutorial: Create and manage budgets — Microsoft Cost Management",
+   "url": "https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
+   "license": "© Microsoft — reference only (no license stated on page)",
+   "usage": "reference"
+  },
+  {
+   "title": "What are Azure Reservations? — Microsoft Cost Management",
+   "url": "https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/save-compute-costs-reservations",
+   "license": "© Microsoft — reference only (no license stated on page)",
+   "usage": "reference"
+  },
+  {
+   "title": "Azure Monitor Logs cost calculations and options",
+   "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/cost-logs",
+   "license": "© Microsoft — reference only (no license stated on page)",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

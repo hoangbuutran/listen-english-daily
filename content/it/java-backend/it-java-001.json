@@ -1,0 +1,279 @@
+{
+ "id": "it-java-001",
+ "area": "it",
+ "group": "java-backend",
+ "order": 1,
+ "level": "intermediate",
+ "topic": "core-java-jvm",
+ "title": "Understanding Java Memory Management",
+ "titleVi": "Hiểu cách Java quản lý bộ nhớ",
+ "scenario": "A senior developer reviews a junior's pull request for a nightly invoice export that loaded two million entities into one list and ran out of heap, and they agree on keyset paging in chunks.",
+ "tags": [
+  "jvm",
+  "heap",
+  "garbage-collection",
+  "jpa",
+  "code-review",
+  "batch-job"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Senior backend developer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Ben",
+   "gender": "male",
+   "role": "Junior backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Ben, I left a few comments on your export PR. Before we go through them, did you see last night's staging run?",
+   "vi": "Ben, chị để lại vài comment trong PR export của em rồi. Trước khi đi qua từng cái, em xem kết quả chạy trên staging tối qua chưa?"
+  },
+  {
+   "s": "B",
+   "en": "I did. The invoice export crashed after twenty minutes with OutOfMemoryError, Java heap space. The pod only has a two gig heap.",
+   "vi": "Em xem rồi chị. Job export hóa đơn bị crash sau hai mươi phút với lỗi OutOfMemoryError, Java heap space. Pod chỉ có heap hai gig thôi.",
+   "say": "I did. The invoice export crashed after twenty minutes with out of memory error, Java heap space. The pod only has a two gig heap."
+  },
+  {
+   "s": "A",
+   "en": "Right. The job calls findAll, so all two million invoices land in one list before a single row is written.",
+   "vi": "Đúng rồi. Job gọi findAll, nên toàn bộ hai triệu hóa đơn nằm hết trong một list trước khi ghi được dòng nào.",
+   "say": "Right. The job calls find all, so all two million invoices land in one list before a single row is written."
+  },
+  {
+   "s": "B",
+   "en": "But each invoice is small, maybe a few hundred bytes of data. I assumed two million of them would fit easily.",
+   "vi": "Nhưng mỗi hóa đơn nhỏ mà chị, chắc chỉ vài trăm byte dữ liệu. Em tưởng hai triệu cái thì vừa thoải mái."
+  },
+  {
+   "s": "A",
+   "en": "The raw data would. But each entity is a full object with strings, line items and BigDecimals. In practice, that's several gigabytes.",
+   "vi": "Dữ liệu thô thì vừa. Nhưng mỗi entity là một object đầy đủ, có string, line item và BigDecimal. Thực tế là mấy gigabyte đấy.",
+   "say": "The raw data would. But each entity is a full object with strings, line items and big decimals. In practice, that's several gigabytes."
+  },
+  {
+   "s": "B",
+   "en": "Okay, but once an invoice is written to the file, I never touch it again. Shouldn't the garbage collector clean it up?",
+   "vi": "Dạ, nhưng một khi hóa đơn đã ghi ra file thì em không đụng tới nữa. Lẽ ra Garbage Collector phải dọn nó chứ ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Only if nothing points to it. But your list holds a reference to every invoice, and the persistence context keeps them too.",
+   "vi": "Chỉ khi không còn gì trỏ tới nó thôi. Nhưng list của em vẫn giữ reference tới từng hóa đơn, và persistence context cũng giữ chúng nữa."
+  },
+  {
+   "s": "B",
+   "en": "So the objects are still reachable, even though my code is finished with them.",
+   "vi": "Vậy là các object vẫn còn reachable, dù code của em đã xong việc với chúng."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. The collector doesn't care if you'll use it again. It frees only what no running thread or static field can reach.",
+   "vi": "Chính xác. GC không quan tâm em có dùng lại nó hay không. Nó chỉ giải phóng những gì không thread đang chạy hay static field nào đi tới được."
+  },
+  {
+   "s": "B",
+   "en": "Then could we just raise the heap to six gigs and move on? It's only a nightly job.",
+   "vi": "Vậy mình tăng heap lên sáu gig rồi cho qua được không chị? Dù sao cũng chỉ là job chạy ban đêm."
+  },
+  {
+   "s": "A",
+   "en": "I'd push back on that. The invoice table grows every month, so we'd be back here by spring with a bigger bill.",
+   "vi": "Chị không đồng ý cách đó. Bảng invoice tháng nào cũng phình ra, nên tới mùa xuân mình lại quay về đúng chỗ này, mà tiền hạ tầng còn tốn hơn."
+  },
+  {
+   "s": "B",
+   "en": "Fair enough. So the fix is to process them in chunks instead of all at once?",
+   "vi": "Cũng đúng ạ. Vậy cách sửa là xử lý theo từng đợt thay vì một lần hết?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. Read a thousand at a time, write them out, then clear the entity manager so those entities become garbage.",
+   "vi": "Đúng. Đọc mỗi lần một nghìn bản ghi, ghi ra file, rồi clear entity manager để mấy entity đó trở thành rác."
+  },
+  {
+   "s": "B",
+   "en": "Wouldn't offset paging get slow near the end, though? By page two thousand, the database is skipping almost two million rows.",
+   "vi": "Nhưng phân trang bằng offset về cuối sẽ chậm phải không chị? Tới trang thứ hai nghìn là database phải bỏ qua gần hai triệu dòng."
+  },
+  {
+   "s": "A",
+   "en": "Good catch. Use keyset paging instead: ask for IDs greater than the last one you wrote. The index takes you straight there.",
+   "vi": "Em để ý tốt đấy. Dùng keyset paging thay vào: lấy các ID lớn hơn ID cuối cùng em vừa ghi. Index sẽ đưa thẳng tới đó.",
+   "say": "Good catch. Use key set paging instead: ask for IDs greater than the last one you wrote. The index takes you straight there."
+  },
+  {
+   "s": "B",
+   "en": "Got it. And I'll stream each chunk straight to the output file, so the whole export never sits in memory either.",
+   "vi": "Em hiểu rồi. Em cũng sẽ ghi từng đợt thẳng ra file output, để cả bản export không bao giờ nằm trọn trong bộ nhớ."
+  },
+  {
+   "s": "A",
+   "en": "Rerun it on staging with the same heap and keep an eye on it. It should look like a flat sawtooth.",
+   "vi": "Chạy lại trên staging với đúng heap đó và để mắt tới nó nhé. Biểu đồ phải trông như răng cưa đều, không đi lên."
+  },
+  {
+   "s": "B",
+   "en": "Will do. I'll push the changes this afternoon and tag you when the staging run finishes.",
+   "vi": "Dạ. Chiều nay em push thay đổi, chạy xong trên staging em sẽ tag chị."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "holds a reference",
+   "pos": "verb phrase",
+   "ipa": "/hoʊldz ə ˈrefərəns/",
+   "vi": "giữ tham chiếu tới (object)",
+   "explain": "Khi một biến, list hay map còn trỏ tới object thì object đó chưa thể bị GC thu hồi.",
+   "example": "The static map holds a reference to every session, so none of them are ever collected.",
+   "exampleVi": "Static map giữ reference tới mọi session, nên không session nào bị thu hồi cả.",
+   "collocations": [
+    "hold a reference to",
+    "drop the reference",
+    "a strong reference"
+   ]
+  },
+  {
+   "w": "persistence context",
+   "pos": "noun phrase",
+   "ipa": "/pərˈsɪstəns ˈkɑːntekst/",
+   "vi": "persistence context (vùng quản lý entity của JPA)",
+   "explain": "Nơi JPA/Hibernate giữ mọi entity đã load trong một transaction để theo dõi thay đổi.",
+   "example": "Loading too many entities in one transaction makes the persistence context huge.",
+   "exampleVi": "Load quá nhiều entity trong một transaction làm persistence context phình rất to.",
+   "collocations": [
+    "clear the persistence context",
+    "managed by the persistence context"
+   ]
+  },
+  {
+   "w": "reachable",
+   "pos": "adjective",
+   "ipa": "/ˈriːtʃəbəl/",
+   "vi": "còn tới được (còn được tham chiếu)",
+   "explain": "Object còn đi tới được từ một GC root như thread đang chạy hay static field, nên chưa bị dọn.",
+   "example": "As long as the cache entry is reachable, the garbage collector will keep it.",
+   "exampleVi": "Chừng nào entry trong cache còn reachable thì GC vẫn giữ nó lại.",
+   "collocations": [
+    "still reachable",
+    "no longer reachable",
+    "reachable from a GC root"
+   ]
+  },
+  {
+   "w": "push back on",
+   "pos": "phrasal verb",
+   "ipa": "/pʊʃ ˈbæk ɑːn/",
+   "vi": "phản đối, không đồng ý (một đề xuất)",
+   "explain": "Lịch sự bày tỏ là mình không đồng ý với một ý kiến hay yêu cầu.",
+   "example": "Our lead had to push back on the plan to skip load testing.",
+   "exampleVi": "Lead của bọn mình đã phải phản đối kế hoạch bỏ qua load test.",
+   "collocations": [
+    "push back on a deadline",
+    "push back on a request",
+    "push back hard"
+   ]
+  },
+  {
+   "w": "in chunks",
+   "pos": "phrase",
+   "ipa": "/ɪn tʃʌŋks/",
+   "vi": "theo từng phần, theo từng đợt",
+   "explain": "Chia một lượng dữ liệu lớn thành nhiều phần nhỏ để xử lý lần lượt.",
+   "example": "We migrate the old records in chunks so the database never gets overloaded.",
+   "exampleVi": "Bọn mình migrate dữ liệu cũ theo từng đợt để database không bao giờ bị quá tải.",
+   "collocations": [
+    "process data in chunks",
+    "read it in chunks",
+    "chunk size"
+   ]
+  },
+  {
+   "w": "keyset paging",
+   "pos": "noun phrase",
+   "ipa": "/ˈkiːset ˈpeɪdʒɪŋ/",
+   "vi": "phân trang theo khóa (keyset)",
+   "explain": "Lấy trang tiếp theo bằng điều kiện như ID lớn hơn giá trị cuối cùng, thay vì dùng offset.",
+   "example": "Keyset paging keeps the last pages just as fast as the first ones.",
+   "exampleVi": "Keyset paging giúp các trang cuối nhanh y như các trang đầu.",
+   "collocations": [
+    "switch to keyset paging",
+    "keyset paging on the ID column"
+   ]
+  },
+  {
+   "w": "good catch",
+   "pos": "expression",
+   "ipa": "/ɡʊd kætʃ/",
+   "vi": "phát hiện hay đấy",
+   "explain": "Câu khen khi ai đó chỉ ra một lỗi hoặc vấn đề mà người khác bỏ sót.",
+   "example": "Good catch on the missing null check, that would have broken the import.",
+   "exampleVi": "Phát hiện hay đấy, thiếu check null là cái import đó hỏng rồi.",
+   "collocations": [
+    "good catch on",
+    "that's a good catch"
+   ]
+  },
+  {
+   "w": "keep an eye on",
+   "pos": "phrasal verb",
+   "ipa": "/kiːp ən ˈaɪ ɑːn/",
+   "vi": "theo dõi, để mắt tới",
+   "explain": "Chú ý quan sát một thứ trong một khoảng thời gian để phát hiện vấn đề.",
+   "example": "Keep an eye on the error rate for an hour after the deploy.",
+   "exampleVi": "Để mắt tới tỉ lệ lỗi trong một tiếng sau khi deploy nhé.",
+   "collocations": [
+    "keep an eye on the metrics",
+    "keep a close eye on"
+   ]
+  },
+  {
+   "w": "sawtooth",
+   "pos": "noun",
+   "ipa": "/ˈsɑːtuːθ/",
+   "vi": "hình răng cưa (trên biểu đồ)",
+   "explain": "Biểu đồ heap đi lên khi cấp phát rồi rơi xuống sau mỗi lần GC, lặp lại đều đặn.",
+   "example": "A healthy service shows a steady sawtooth pattern in its heap graph.",
+   "exampleVi": "Một service khỏe mạnh có biểu đồ heap hình răng cưa đều đặn.",
+   "collocations": [
+    "sawtooth pattern",
+    "a flat sawtooth",
+    "a rising sawtooth"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "The Java Virtual Machine Specification, Java SE 21 — Chapter 2: Run-Time Data Areas",
+   "url": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Data JPA — Query Methods: Paging, Slices, Streaming and Scrolling",
+   "url": "https://docs.spring.io/spring-data/jpa/reference/repositories/query-methods-details.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Java SE 21 Troubleshooting Guide — Troubleshoot Memory Leaks",
+   "url": "https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

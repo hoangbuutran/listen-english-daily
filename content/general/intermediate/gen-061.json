@@ -1,0 +1,268 @@
+{
+ "id": "gen-061",
+ "area": "general",
+ "group": "intermediate",
+ "order": 161,
+ "level": "intermediate",
+ "topic": null,
+ "title": "Seeing the doctor about stomach pain",
+ "titleVi": "Đi khám vì đau dạ dày",
+ "scenario": "Khoa sees a doctor about a burning stomach pain that started with his new, stressful job; she examines him, suspects acid reflux, orders a blood test and suggests changes to his habits.",
+ "tags": [
+  "doctor",
+  "health",
+  "stress",
+  "medicine"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Doctor Ross",
+   "gender": "female",
+   "role": "Family doctor (British)",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Patient",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi, Khoa, come on in. What brings you in today?",
+   "vi": "Chào anh Khoa, mời anh vào. Hôm nay anh đến khám vì chuyện gì?"
+  },
+  {
+   "s": "B",
+   "en": "I've had this burning pain in my stomach for about a month. It usually flares up after dinner.",
+   "vi": "Khoảng một tháng nay tôi bị đau rát ở dạ dày. Thường cứ sau bữa tối là lại đau lên."
+  },
+  {
+   "s": "A",
+   "en": "I see. Does it get worse when you lie down?",
+   "vi": "Tôi hiểu. Khi nằm xuống thì có đau hơn không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, actually. Some nights it wakes me up, and I end up sleeping sitting up on the sofa.",
+   "vi": "Có, đúng vậy. Có đêm nó làm tôi tỉnh giấc, cuối cùng tôi phải ngồi ngủ trên sofa."
+  },
+  {
+   "s": "A",
+   "en": "Have you made any changes to your diet or your routine lately?",
+   "vi": "Gần đây anh có thay đổi gì trong ăn uống hay sinh hoạt không?"
+  },
+  {
+   "s": "B",
+   "en": "Well, I started a new job. I drink a lot more coffee, and I often eat late, around ten.",
+   "vi": "À, tôi mới đổi việc. Tôi uống cà phê nhiều hơn hẳn, và hay ăn tối muộn, tầm mười giờ."
+  },
+  {
+   "s": "A",
+   "en": "And how about stress?",
+   "vi": "Còn căng thẳng thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Pretty high, to be honest. We've got a big deadline at the end of the month.",
+   "vi": "Nói thật là khá cao. Cuối tháng này bên tôi có một hạn chót lớn."
+  },
+  {
+   "s": "A",
+   "en": "That could explain a lot. From your symptoms, it sounds like acid reflux. It's very common.",
+   "vi": "Vậy thì giải thích được nhiều đấy. Theo triệu chứng của anh thì có vẻ là trào ngược axit. Bệnh này rất phổ biến."
+  },
+  {
+   "s": "B",
+   "en": "That's a relief. I was worried it was something serious, like an ulcer.",
+   "vi": "Vậy thì tôi nhẹ người rồi. Tôi cứ lo là bệnh gì nặng, kiểu loét dạ dày."
+  },
+  {
+   "s": "A",
+   "en": "Let me examine you first. Lie back for me. Does it hurt when I press here?",
+   "vi": "Để tôi khám cho anh trước đã. Anh nằm ngửa ra nhé. Tôi ấn chỗ này có đau không?"
+  },
+  {
+   "s": "B",
+   "en": "A little, but not much.",
+   "vi": "Hơi đau, nhưng không nhiều lắm."
+  },
+  {
+   "s": "A",
+   "en": "Okay. I don't think it's an ulcer, but I'd like you to have a blood test, just to rule things out.",
+   "vi": "Được rồi. Tôi không nghĩ là loét, nhưng tôi muốn anh làm xét nghiệm máu, để loại trừ các khả năng khác."
+  },
+  {
+   "s": "B",
+   "en": "Sure. Are you going to prescribe me anything?",
+   "vi": "Vâng. Bác sĩ có kê thuốc gì cho tôi không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, a tablet to reduce the acid. Take one every morning before breakfast.",
+   "vi": "Có, một loại viên giảm axit. Mỗi sáng anh uống một viên trước bữa sáng."
+  },
+  {
+   "s": "B",
+   "en": "Are there any side effects?",
+   "vi": "Thuốc có tác dụng phụ gì không ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Some people get mild headaches, but they usually go away. The bigger thing is your habits.",
+   "vi": "Có người bị đau đầu nhẹ, nhưng thường sẽ tự hết. Quan trọng hơn là thói quen của anh."
+  },
+  {
+   "s": "B",
+   "en": "What should I change?",
+   "vi": "Tôi nên thay đổi gì ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Cut down on coffee, and finish dinner three hours before bed. Then come back in two weeks.",
+   "vi": "Anh bớt uống cà phê, và ăn tối xong trước giờ ngủ ba tiếng. Rồi hai tuần nữa quay lại tái khám nhé."
+  },
+  {
+   "s": "B",
+   "en": "With my schedule, that'll be tough. But I'll give it a try.",
+   "vi": "Với lịch làm việc của tôi thì hơi khó. Nhưng tôi sẽ thử xem."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "what brings you in",
+   "pos": "phrase",
+   "ipa": "/wʌt brɪŋz juː ɪn/",
+   "vi": "anh/chị đến khám vì chuyện gì",
+   "explain": "Câu bác sĩ hay dùng để hỏi lý do bệnh nhân đến khám.",
+   "example": "Good morning. So, what brings you in this week?",
+   "exampleVi": "Chào buổi sáng. Tuần này anh đến khám vì chuyện gì vậy?",
+   "collocations": [
+    "what brings you here",
+    "what brings you in today",
+    "what brings you to town"
+   ]
+  },
+  {
+   "w": "flares up",
+   "pos": "phrasal verb",
+   "ipa": "/flerz ʌp/",
+   "vi": "tái phát, bùng lên",
+   "explain": "Một cơn đau hay bệnh đột nhiên nặng trở lại.",
+   "example": "My knee pain flares up when the weather gets cold.",
+   "exampleVi": "Cơn đau đầu gối của tôi tái phát khi trời trở lạnh.",
+   "collocations": [
+    "flare up again",
+    "a flare-up",
+    "flare up at night"
+   ]
+  },
+  {
+   "w": "end up",
+   "pos": "phrasal verb",
+   "ipa": "/end ʌp/",
+   "vi": "rốt cuộc, cuối cùng thì",
+   "explain": "Cuối cùng rơi vào một tình huống mà mình không định trước.",
+   "example": "If we miss the last bus, we'll end up walking home.",
+   "exampleVi": "Nếu lỡ chuyến xe buýt cuối thì rốt cuộc tụi mình phải đi bộ về nhà.",
+   "collocations": [
+    "end up doing something",
+    "end up in hospital",
+    "end up somewhere"
+   ]
+  },
+  {
+   "w": "symptoms",
+   "pos": "noun (plural)",
+   "ipa": "/ˈsɪmptəmz/",
+   "vi": "triệu chứng",
+   "explain": "Những dấu hiệu trong cơ thể cho thấy bạn đang bị bệnh.",
+   "example": "Tell the nurse about all your symptoms.",
+   "exampleVi": "Anh kể cho y tá nghe hết các triệu chứng nhé.",
+   "collocations": [
+    "have symptoms",
+    "mild symptoms",
+    "describe your symptoms"
+   ]
+  },
+  {
+   "w": "examine",
+   "pos": "verb",
+   "ipa": "/ɪɡˈzæmɪn/",
+   "vi": "khám (bệnh)",
+   "explain": "Bác sĩ nhìn, sờ, nghe để kiểm tra cơ thể bệnh nhân.",
+   "example": "The doctor wants to examine your ears.",
+   "exampleVi": "Bác sĩ muốn khám tai cho bạn.",
+   "collocations": [
+    "examine a patient",
+    "examine carefully",
+    "be examined by a doctor"
+   ]
+  },
+  {
+   "w": "rule things out",
+   "pos": "phrasal verb",
+   "ipa": "/ruːl θɪŋz aʊt/",
+   "vi": "loại trừ các khả năng",
+   "explain": "Kiểm tra để chắc chắn một điều gì đó không phải là nguyên nhân.",
+   "example": "The scan is just to rule things out, so try not to worry.",
+   "exampleVi": "Chụp chiếu chỉ để loại trừ các khả năng thôi, nên đừng lo quá.",
+   "collocations": [
+    "rule out a problem",
+    "rule something out",
+    "can't rule it out"
+   ]
+  },
+  {
+   "w": "prescribe",
+   "pos": "verb",
+   "ipa": "/prɪˈskraɪb/",
+   "vi": "kê (đơn thuốc)",
+   "explain": "Bác sĩ viết ra loại thuốc bệnh nhân cần dùng.",
+   "example": "The doctor prescribed some cream for my skin.",
+   "exampleVi": "Bác sĩ kê cho tôi một loại kem bôi da.",
+   "collocations": [
+    "prescribe medicine",
+    "prescribe antibiotics",
+    "prescribe something for pain"
+   ]
+  },
+  {
+   "w": "side effects",
+   "pos": "noun phrase",
+   "ipa": "/ˈsaɪd ɪˌfekts/",
+   "vi": "tác dụng phụ",
+   "explain": "Những ảnh hưởng không mong muốn của thuốc lên cơ thể.",
+   "example": "This medicine can make you sleepy. That's one of the side effects.",
+   "exampleVi": "Thuốc này có thể làm bạn buồn ngủ. Đó là một trong những tác dụng phụ.",
+   "collocations": [
+    "serious side effects",
+    "have side effects",
+    "no side effects"
+   ]
+  },
+  {
+   "w": "cut down on",
+   "pos": "phrasal verb",
+   "ipa": "/kʌt daʊn ɑːn/",
+   "vi": "giảm bớt, cắt giảm",
+   "explain": "Dùng ít hơn một thứ gì đó, thường vì sức khỏe.",
+   "example": "I'm trying to cut down on sugar this month.",
+   "exampleVi": "Tháng này tôi đang cố giảm bớt đường.",
+   "collocations": [
+    "cut down on coffee",
+    "cut down on sugar",
+    "cut down on screen time"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

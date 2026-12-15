@@ -1,0 +1,287 @@
+{
+ "id": "it-java-025",
+ "area": "it",
+ "group": "java-backend",
+ "order": 25,
+ "level": "upper-intermediate",
+ "topic": "rest-api",
+ "title": "API Rate Limiting",
+ "titleVi": "Giới hạn tần suất gọi API",
+ "scenario": "After one partner's retry loop floods the search API, an SRE and a backend lead design per-key rate limiting at the gateway with a Redis token bucket, burst capacity, four twenty-nine responses with Retry-After, and a fail-open policy.",
+ "tags": [
+  "rest-api",
+  "rate-limiting",
+  "spring-cloud-gateway",
+  "redis",
+  "incident",
+  "post-mortem"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Priya",
+   "gender": "female",
+   "role": "Site reliability engineer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "James",
+   "gender": "male",
+   "role": "Backend lead",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Okay, the search API is stable again. For the incident review: one partner sent about three thousand requests per second for twenty minutes.",
+   "vi": "Ok, API search ổn định lại rồi. Ghi lại cho buổi review sự cố: một partner đã gửi khoảng ba nghìn request mỗi giây trong hai mươi phút."
+  },
+  {
+   "s": "B",
+   "en": "Three thousand? Their normal traffic is maybe forty. Do we know why?",
+   "vi": "Ba nghìn á? Traffic bình thường của họ chắc khoảng bốn mươi. Có biết tại sao không?"
+  },
+  {
+   "s": "A",
+   "en": "A retry loop with no backoff. Every timeout triggered three more calls, so it snowballed. Our Hikari pool maxed out and everyone's searches slowed down.",
+   "vi": "Một vòng retry không có backoff. Mỗi lần timeout lại kéo theo ba lần gọi nữa, nên nó lớn dần như quả cầu tuyết. Pool Hikari của mình bị dùng hết và search của mọi người đều chậm đi."
+  },
+  {
+   "s": "B",
+   "en": "So one client took down search for everybody. We need per-client rate limiting, not just more autoscaling.",
+   "vi": "Vậy là một client đã làm sập search của tất cả mọi người. Mình cần rate limiting theo từng client, chứ không chỉ autoscale thêm.",
+   "say": "So one client took down search for everybody. We need per-client rate limiting, not just more auto scaling."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. My first idea was a Resilience4j rate limiter inside the search service. It's quick to add.",
+   "vi": "Đồng ý. Ý đầu tiên của mình là đặt một rate limiter Resilience4j bên trong search service. Thêm vào nhanh lắm.",
+   "say": "Agreed. My first idea was a resilience four J rate limiter inside the search service. It's quick to add."
+  },
+  {
+   "s": "B",
+   "en": "Quick, but it counts per instance. We run six pods, so a limit of fifty per second really means three hundred, and it shifts when we scale.",
+   "vi": "Nhanh thật, nhưng nó đếm theo từng instance. Mình chạy sáu pod, nên giới hạn năm mươi mỗi giây thực ra là ba trăm, mà còn thay đổi mỗi khi scale."
+  },
+  {
+   "s": "A",
+   "en": "Fair. So the counter has to be shared. Redis at the gateway, then?",
+   "vi": "Cũng đúng. Vậy bộ đếm phải dùng chung. Thế thì Redis ở gateway nhé?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. Spring Cloud Gateway has a request rate limiter backed by Redis. It's a token bucket, and we can key it by the partner's API key.",
+   "vi": "Đúng. Spring Cloud Gateway có sẵn request rate limiter chạy trên Redis. Nó dùng token bucket, và mình có thể đếm theo API key của từng partner."
+  },
+  {
+   "s": "A",
+   "en": "How would you size it? Some partners legitimately send bursts when they sync their catalog in the morning.",
+   "vi": "Bạn sẽ đặt thông số thế nào? Có partner gửi dồn dập vào buổi sáng khi đồng bộ catalog, mà việc đó hoàn toàn hợp lệ."
+  },
+  {
+   "s": "B",
+   "en": "That's what burst capacity is for. Say a replenish rate of fifty per second and a burst of a hundred and fifty. Bigger plans get higher numbers.",
+   "vi": "Burst capacity sinh ra là để lo việc đó. Ví dụ tốc độ nạp lại năm mươi mỗi giây và burst một trăm năm mươi. Gói lớn hơn thì được số cao hơn."
+  },
+  {
+   "s": "A",
+   "en": "And what does the client get when they hit the limit? I don't want them to retry even harder.",
+   "vi": "Thế client nhận được gì khi chạm giới hạn? Mình không muốn họ lại retry dữ dội hơn."
+  },
+  {
+   "s": "B",
+   "en": "A four twenty-nine. The gateway doesn't add Retry-After on its own, so we'll set it. Well-behaved clients wait, and bad ones get rejected before they touch the database.",
+   "vi": "Trả mã bốn hai chín. Gateway không tự thêm header Retry-After, nên mình sẽ tự set. Client viết đàng hoàng sẽ chờ, còn client viết ẩu thì bị từ chối trước khi chạm tới database."
+  },
+  {
+   "s": "A",
+   "en": "What happens if Redis goes down? Do we block everyone, or let everything through?",
+   "vi": "Nếu Redis sập thì sao? Mình chặn tất cả, hay cho mọi thứ đi qua?"
+  },
+  {
+   "s": "B",
+   "en": "The Redis limiter fails open by default, and I think that's right. A few minutes without limits beats rejecting every paying customer. But we alert on it.",
+   "vi": "Mặc định Redis limiter sẽ fail open, và mình thấy vậy là đúng. Không có giới hạn vài phút vẫn hơn là từ chối mọi khách hàng đang trả tiền. Nhưng mình sẽ đặt alert cho chuyện đó."
+  },
+  {
+   "s": "A",
+   "en": "I can live with that. Can partners see how close they are to the limit?",
+   "vi": "Vậy mình chấp nhận được. Partner có xem được họ còn cách giới hạn bao xa không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, it adds remaining-quota headers to every response. I'll document them, which should save us a few support tickets.",
+   "vi": "Có, nó thêm header báo quota còn lại vào mọi response. Mình sẽ viết tài liệu cho các header đó, chắc sẽ bớt được kha khá ticket support."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Action items: I'll talk to the partner about exponential backoff today. You prototype the limiter on staging with their traffic pattern.",
+   "vi": "Ok. Việc cần làm: hôm nay mình sẽ nói chuyện với partner về exponential backoff. Bạn làm thử limiter trên staging với đúng kiểu traffic của họ."
+  },
+  {
+   "s": "B",
+   "en": "Deal. And let's add a dashboard of four twenty-nines per API key, so we spot abuse before it turns into an incident.",
+   "vi": "Chốt. Mình thêm một dashboard thống kê mã bốn hai chín theo từng API key nữa, để phát hiện lạm dụng trước khi nó thành sự cố."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "backoff",
+   "pos": "noun",
+   "ipa": "/ˈbækɔːf/",
+   "vi": "backoff, thời gian chờ tăng dần trước khi thử lại",
+   "explain": "Khoảng chờ giữa các lần retry, thường tăng dần để không làm quá tải hệ thống.",
+   "example": "The client waits longer after each failure thanks to exponential backoff.",
+   "exampleVi": "Nhờ exponential backoff, client chờ lâu hơn sau mỗi lần lỗi.",
+   "collocations": [
+    "exponential backoff",
+    "retry with backoff",
+    "add jitter to the backoff"
+   ]
+  },
+  {
+   "w": "snowballed",
+   "pos": "verb (past)",
+   "ipa": "/ˈsnoʊbɔːld/",
+   "vi": "lớn dần như quả cầu tuyết",
+   "explain": "Một vấn đề nhỏ nhanh chóng lớn lên và trở nên nghiêm trọng.",
+   "example": "A few slow queries snowballed into a full outage within ten minutes.",
+   "exampleVi": "Vài câu query chậm đã lớn dần thành một sự cố sập toàn bộ chỉ trong mười phút.",
+   "collocations": [
+    "snowball into an outage",
+    "the problem snowballed",
+    "quickly snowballed"
+   ]
+  },
+  {
+   "w": "maxed out",
+   "pos": "phrasal verb (past)",
+   "ipa": "/mækst aʊt/",
+   "vi": "bị dùng hết công suất",
+   "explain": "Đạt tới giới hạn tối đa, không còn tài nguyên trống.",
+   "example": "CPU maxed out on two nodes during the flash sale.",
+   "exampleVi": "CPU bị dùng hết trên hai node trong đợt flash sale.",
+   "collocations": [
+    "the pool maxed out",
+    "max out the CPU",
+    "maxed out connections"
+   ]
+  },
+  {
+   "w": "took down",
+   "pos": "phrasal verb (past)",
+   "ipa": "/tʊk daʊn/",
+   "vi": "làm sập",
+   "explain": "Khiến một hệ thống hoặc dịch vụ ngừng hoạt động.",
+   "example": "A bad config change took down the login service for an hour.",
+   "exampleVi": "Một thay đổi config sai đã làm sập login service trong một tiếng.",
+   "collocations": [
+    "take down a service",
+    "take the site down",
+    "took down production"
+   ]
+  },
+  {
+   "w": "token bucket",
+   "pos": "noun phrase",
+   "ipa": "/ˈtoʊkən ˈbʌkɪt/",
+   "vi": "thuật toán token bucket",
+   "explain": "Thuật toán giới hạn tần suất: token được nạp đều đặn, mỗi request tiêu một token, hết token thì bị từ chối.",
+   "example": "With a token bucket, short bursts are fine as long as the average stays low.",
+   "exampleVi": "Với token bucket, các đợt dồn dập ngắn vẫn ổn miễn là trung bình vẫn thấp.",
+   "collocations": [
+    "a token bucket algorithm",
+    "refill the token bucket",
+    "a token bucket per user"
+   ]
+  },
+  {
+   "w": "burst capacity",
+   "pos": "noun phrase",
+   "ipa": "/bɝːst kəˈpæsəti/",
+   "vi": "sức chứa cho lưu lượng dồn dập",
+   "explain": "Số request tối đa có thể đi qua cùng lúc trong một đợt tăng đột ngột.",
+   "example": "We raised the burst capacity so the nightly sync stops getting rejected.",
+   "exampleVi": "Tụi mình tăng burst capacity để job đồng bộ ban đêm không bị từ chối nữa.",
+   "collocations": [
+    "raise the burst capacity",
+    "a burst capacity of",
+    "burst capacity per key"
+   ]
+  },
+  {
+   "w": "well-behaved",
+   "pos": "adjective",
+   "ipa": "/ˌwel bɪˈheɪvd/",
+   "vi": "hoạt động đúng chuẩn, cư xử tốt",
+   "explain": "Ở đây chỉ client tuân theo quy tắc, ví dụ biết chờ trước khi retry.",
+   "example": "A well-behaved crawler respects the limits and slows down on errors.",
+   "exampleVi": "Một crawler đúng chuẩn sẽ tôn trọng giới hạn và chạy chậm lại khi gặp lỗi.",
+   "collocations": [
+    "a well-behaved client",
+    "well-behaved traffic"
+   ]
+  },
+  {
+   "w": "fails open",
+   "pos": "verb phrase",
+   "ipa": "/feɪlz ˈoʊpən/",
+   "vi": "fail open, khi lỗi thì cho request đi qua",
+   "explain": "Khi thành phần kiểm soát bị lỗi, hệ thống chọn cho phép thay vì chặn tất cả.",
+   "example": "If the feature service is down, the check fails open and shows the default page.",
+   "exampleVi": "Nếu feature service sập, bước kiểm tra sẽ cho đi qua và hiển thị trang mặc định.",
+   "collocations": [
+    "fail open or fail closed",
+    "designed to fail open",
+    "fails open by default"
+   ]
+  },
+  {
+   "w": "I can live with that",
+   "pos": "expression",
+   "ipa": "/aɪ kən lɪv wɪð ðæt/",
+   "vi": "vậy mình chấp nhận được",
+   "explain": "Cách nói đồng ý với một phương án dù nó chưa hoàn hảo.",
+   "example": "It's not my favorite option, but I can live with that for the first release.",
+   "exampleVi": "Đó không phải phương án mình thích nhất, nhưng cho bản phát hành đầu thì mình chấp nhận được.",
+   "collocations": [
+    "I can live with that for now",
+    "something we can live with"
+   ]
+  },
+  {
+   "w": "spot",
+   "pos": "verb",
+   "ipa": "/spɑːt/",
+   "vi": "phát hiện, nhận ra",
+   "explain": "Nhận ra một điều gì đó, thường là vấn đề, khi nhìn vào dữ liệu.",
+   "example": "The on-call engineer was the first to spot the memory growth.",
+   "exampleVi": "Kỹ sư on-call là người đầu tiên phát hiện bộ nhớ tăng dần.",
+   "collocations": [
+    "spot a pattern",
+    "spot the problem early",
+    "hard to spot"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Cloud Gateway: RequestRateLimiter GatewayFilter Factory",
+   "url": "https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/gatewayfilter-factories/requestratelimiter-factory.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "RFC 6585: Additional HTTP Status Codes (429 Too Many Requests)",
+   "url": "https://www.rfc-editor.org/rfc/rfc6585.html",
+   "license": "IETF Trust Legal Provisions — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

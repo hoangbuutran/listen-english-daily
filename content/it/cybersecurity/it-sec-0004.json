@@ -1,0 +1,267 @@
+{
+ "id": "it-sec-0004",
+ "area": "it",
+ "group": "cybersecurity",
+ "order": 4,
+ "level": "upper-intermediate",
+ "topic": "cybersecurity",
+ "title": "An AWS key pushed to a public repo",
+ "titleVi": "Lỡ đẩy AWS key lên repo công khai",
+ "scenario": "Secret scanning flags an AWS access key that a developer committed to a public repository; the DevOps lead has her revoke it first, checks the logs, plans a history rewrite and a pre-commit hook, and keeps it blameless.",
+ "tags": [
+  "security",
+  "secrets",
+  "git",
+  "aws",
+  "incident response"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Ryan",
+   "gender": "male",
+   "role": "DevOps lead (British)",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Developer",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Phuong, have you got a sec? Secret scanning just flagged an AWS access key in the payments SDK repo. It came from your commit this morning.",
+   "vi": "Phương ơi, em rảnh chút không? Secret scanning vừa phát hiện một AWS access key trong repo SDK thanh toán. Nó nằm trong commit của em sáng nay."
+  },
+  {
+   "s": "B",
+   "en": "Oh no. I was testing the upload feature locally and hard-coded the key. I must have committed the config file by mistake.",
+   "vi": "Ôi không. Em đang test chức năng upload ở máy local và hard-code key vào. Chắc em lỡ commit luôn file config rồi."
+  },
+  {
+   "s": "A",
+   "en": "It happens. The problem is that the repo is public, so we have to assume someone has already grabbed it.",
+   "vi": "Chuyện đó vẫn xảy ra mà. Vấn đề là repo này công khai, nên mình phải coi như đã có người copy nó rồi."
+  },
+  {
+   "s": "B",
+   "en": "Already? It's only been about an hour.",
+   "vi": "Nhanh vậy sao anh? Mới có khoảng một tiếng thôi mà."
+  },
+  {
+   "s": "A",
+   "en": "Bots scan public commits all the time. Leaked keys sometimes get used within minutes. So step one is revoking that key, right now.",
+   "vi": "Bot quét các commit công khai suốt ngày. Key bị lộ đôi khi bị dùng chỉ trong vài phút. Nên bước một là thu hồi key đó, ngay bây giờ."
+  },
+  {
+   "s": "B",
+   "en": "Shouldn't I just delete the file and push a new commit first?",
+   "vi": "Em xóa file rồi push một commit mới trước có được không anh?"
+  },
+  {
+   "s": "A",
+   "en": "That won't help. The key is still in the history, and anyone can check out the old commit. Revoking it is what makes it useless.",
+   "vi": "Làm vậy không ăn thua. Key vẫn nằm trong lịch sử, ai cũng checkout commit cũ được. Thu hồi key mới là cách làm nó vô dụng."
+  },
+  {
+   "s": "B",
+   "en": "Okay, I'm in the IAM console. The key is deactivated. Should I create a new one for the upload service?",
+   "vi": "Dạ, em đang ở IAM console. Key đã bị vô hiệu hóa rồi. Em có nên tạo key mới cho upload service không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, but put it in Secrets Manager and have the service read it at runtime. It should never sit in a file in the repo again.",
+   "vi": "Có, nhưng em để nó trong Secrets Manager và cho service đọc lúc runtime. Đừng bao giờ để nó nằm trong file trong repo nữa."
+  },
+  {
+   "s": "B",
+   "en": "Got it. What about the logs? How do we know if anyone used the old key?",
+   "vi": "Em hiểu rồi. Còn log thì sao anh? Làm sao biết có ai đã dùng key cũ không?"
+  },
+  {
+   "s": "A",
+   "en": "I'm checking CloudTrail now. So far I only see calls from our office IP, but I'll go through the last two hours properly.",
+   "vi": "Anh đang kiểm tra CloudTrail đây. Tới giờ anh chỉ thấy các lệnh gọi từ IP văn phòng mình, nhưng anh sẽ rà kỹ hai tiếng vừa rồi.",
+   "say": "I'm checking Cloud Trail now. So far I only see calls from our office IP, but I'll go through the last two hours properly."
+  },
+  {
+   "s": "B",
+   "en": "Thanks. And do we still need to clean the Git history?",
+   "vi": "Cảm ơn anh. Mình vẫn cần dọn lịch sử Git chứ ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Once the key is dead, it's less urgent. But it's a public repo, so we'll still rewrite the history with git filter-repo and force push.",
+   "vi": "Một khi key đã chết thì không còn gấp nữa. Nhưng đây là repo công khai, nên mình vẫn sẽ viết lại lịch sử bằng git filter-repo rồi force push."
+  },
+  {
+   "s": "B",
+   "en": "Won't that cause problems for everyone who's already cloned it?",
+   "vi": "Như vậy có gây rắc rối cho những người đã clone repo về không anh?"
+  },
+  {
+   "s": "A",
+   "en": "A bit. The commit hashes change, so people will need to clone it again. I'll post in the channel before we do it.",
+   "vi": "Có một chút. Commit hash sẽ thay đổi nên mọi người phải clone lại. Anh sẽ báo trong channel trước khi làm."
+  },
+  {
+   "s": "B",
+   "en": "I'm really sorry about this. I feel terrible.",
+   "vi": "Em thật sự xin lỗi vụ này. Em thấy tệ quá."
+  },
+  {
+   "s": "A",
+   "en": "Don't be. You'll write a short blameless post-mortem, and we'll add a pre-commit hook that blocks secrets before they're even committed.",
+   "vi": "Đừng thế. Em viết một bản post-mortem ngắn, không đổ lỗi cho ai, rồi mình sẽ thêm pre-commit hook để chặn secret ngay từ lúc commit."
+  },
+  {
+   "s": "B",
+   "en": "Sounds good. I'll also add the config file to the ignore list, so it can't be committed again.",
+   "vi": "Nghe hợp lý ạ. Em cũng sẽ thêm file config vào danh sách ignore để nó không bị commit lại nữa."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "flag",
+   "pos": "verb",
+   "ipa": "/flæɡ/",
+   "vi": "đánh dấu, cảnh báo",
+   "explain": "Tự động đánh dấu một thứ có vấn đề để người khác chú ý.",
+   "example": "The linter flagged three unused variables in my code.",
+   "exampleVi": "Linter đánh dấu ba biến không dùng trong code của tôi.",
+   "collocations": [
+    "flag a problem",
+    "flag something as suspicious",
+    "get flagged"
+   ]
+  },
+  {
+   "w": "hard-code",
+   "pos": "verb",
+   "ipa": "/ˌhɑːrdˈkoʊd/",
+   "vi": "viết cứng (giá trị) vào code",
+   "explain": "Viết thẳng một giá trị như mật khẩu, key hay URL vào mã nguồn thay vì đọc từ cấu hình.",
+   "example": "Never hard-code passwords in your scripts.",
+   "exampleVi": "Đừng bao giờ viết cứng mật khẩu vào script.",
+   "collocations": [
+    "hard-code a value",
+    "a hard-coded key",
+    "avoid hard-coding"
+   ]
+  },
+  {
+   "w": "by mistake",
+   "pos": "phrase",
+   "ipa": "/baɪ mɪˈsteɪk/",
+   "vi": "do sơ ý, nhầm",
+   "explain": "Làm một việc không cố ý.",
+   "example": "I deleted the staging branch by mistake.",
+   "exampleVi": "Tôi lỡ tay xóa nhánh staging.",
+   "collocations": [
+    "do something by mistake",
+    "delete by mistake",
+    "commit by mistake"
+   ]
+  },
+  {
+   "w": "It happens.",
+   "pos": "expression",
+   "ipa": "/ɪt ˈhæpənz/",
+   "vi": "Chuyện thường thôi.",
+   "explain": "Câu nói để trấn an người khác rằng lỗi đó ai cũng có thể mắc.",
+   "example": "You broke the build? Don't worry, it happens.",
+   "exampleVi": "Bạn làm hỏng build à? Đừng lo, chuyện thường thôi.",
+   "collocations": [
+    "it happens to everyone",
+    "these things happen",
+    "it happens sometimes"
+   ]
+  },
+  {
+   "w": "revoke",
+   "pos": "verb",
+   "ipa": "/rɪˈvoʊk/",
+   "vi": "thu hồi",
+   "explain": "Hủy hiệu lực của một quyền, token hay key để nó không còn dùng được.",
+   "example": "We revoked the old tokens after the employee left.",
+   "exampleVi": "Chúng tôi thu hồi các token cũ sau khi nhân viên đó nghỉ việc.",
+   "collocations": [
+    "revoke a key",
+    "revoke access",
+    "revoke a token"
+   ]
+  },
+  {
+   "w": "at runtime",
+   "pos": "phrase",
+   "ipa": "/æt ˈrʌntaɪm/",
+   "vi": "lúc chương trình đang chạy",
+   "explain": "Vào thời điểm ứng dụng chạy, chứ không phải lúc viết code hay build.",
+   "example": "The app loads its settings at runtime from environment variables.",
+   "exampleVi": "Ứng dụng nạp cấu hình lúc chạy từ biến môi trường.",
+   "collocations": [
+    "load at runtime",
+    "fail at runtime",
+    "read a secret at runtime"
+   ]
+  },
+  {
+   "w": "force push",
+   "pos": "verb",
+   "ipa": "/ˈfɔːrs pʊʃ/",
+   "vi": "push đè (git push --force)",
+   "explain": "Đẩy code lên và ghi đè lịch sử trên remote, dùng khi đã viết lại lịch sử commit.",
+   "example": "Please don't force push to the main branch.",
+   "exampleVi": "Làm ơn đừng push đè lên nhánh main.",
+   "collocations": [
+    "force push a branch",
+    "force push to main",
+    "after a force push"
+   ]
+  },
+  {
+   "w": "blameless post-mortem",
+   "pos": "noun phrase",
+   "ipa": "/ˈbleɪmləs ˌpoʊstˈmɔːrtəm/",
+   "vi": "báo cáo sau sự cố không đổ lỗi",
+   "explain": "Bản phân tích sau sự cố tập trung vào nguyên nhân và cách phòng tránh, không tìm người để trách.",
+   "example": "Our blameless post-mortem showed that the alert was too quiet.",
+   "exampleVi": "Bản phân tích sự cố không đổ lỗi cho thấy cảnh báo quá khó nhận ra.",
+   "collocations": [
+    "write a blameless post-mortem",
+    "a blameless culture",
+    "share the post-mortem"
+   ]
+  },
+  {
+   "w": "pre-commit hook",
+   "pos": "noun phrase",
+   "ipa": "/ˌpriː kəˈmɪt hʊk/",
+   "vi": "hook chạy trước khi commit",
+   "explain": "Script tự chạy trước mỗi lần commit để kiểm tra code, ví dụ chặn secret.",
+   "example": "The pre-commit hook runs the formatter on every file you change.",
+   "exampleVi": "Pre-commit hook chạy công cụ format trên mọi file bạn sửa.",
+   "collocations": [
+    "install a pre-commit hook",
+    "the pre-commit hook fails",
+    "skip the pre-commit hook"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Removing sensitive data from a repository — GitHub Docs",
+   "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+   "license": "CC BY 4.0 (GitHub Docs content)",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

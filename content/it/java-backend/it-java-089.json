@@ -1,0 +1,289 @@
+{
+ "id": "it-java-089",
+ "area": "it",
+ "group": "java-backend",
+ "order": 89,
+ "level": "upper-intermediate",
+ "topic": "testing-cicd",
+ "title": "Investigating Production Incidents",
+ "titleVi": "Điều tra sự cố production",
+ "scenario": "On a live incident call, checkout requests time out on an exhausted Hikari pool while the database is idle; a thread dump shows a slow fraud-check HTTP call without a read timeout inside a transaction, and the team mitigates with a feature flag and lists follow-ups.",
+ "tags": [
+  "incident-response",
+  "hikaricp",
+  "transactions",
+  "thread-dump",
+  "timeouts"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Emily",
+   "gender": "female",
+   "role": "Incident commander",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "On-call backend engineer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "C": {
+   "name": "Jack",
+   "gender": "male",
+   "role": "Database engineer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Okay, it's two fifteen, and I'm running this incident. Checkout latency at p99 jumped from three hundred milliseconds to thirty seconds.",
+   "vi": "Ok, bây giờ là hai giờ mười lăm, và tôi điều phối sự cố này. Latency p99 của checkout tăng vọt từ ba trăm mili giây lên ba mươi giây.",
+   "say": "Okay, it's two fifteen, and I'm running this incident. Checkout latency at P ninety-nine jumped from three hundred milliseconds to thirty seconds."
+  },
+  {
+   "s": "B",
+   "en": "And about eighteen percent of requests fail. The logs are full of Hikari timeouts: connection not available, request timed out after thirty thousand milliseconds.",
+   "vi": "Và khoảng mười tám phần trăm request bị lỗi. Log toàn là timeout của Hikari: connection không có sẵn, request hết thời gian chờ sau ba mươi nghìn mili giây."
+  },
+  {
+   "s": "A",
+   "en": "So the pool is exhausted. Jack, is the database struggling?",
+   "vi": "Vậy là pool cạn rồi. Jack, database có đang quá tải không?"
+  },
+  {
+   "s": "C",
+   "en": "Not at all. CPU is around twenty percent, no lock waits. But here's the odd part: most checkout sessions are idle in transaction.",
+   "vi": "Không hề. CPU khoảng hai mươi phần trăm, không có lock wait. Nhưng có điểm lạ là phần lớn session của checkout đang ở trạng thái idle in transaction."
+  },
+  {
+   "s": "B",
+   "en": "Idle in transaction? So we open a transaction, hold the connection, and then sit there doing something that isn't SQL.",
+   "vi": "Idle in transaction á? Vậy là mình mở transaction, giữ connection, rồi ngồi đó làm một việc gì đó không phải SQL."
+  },
+  {
+   "s": "A",
+   "en": "Any recent deploys?",
+   "vi": "Gần đây có deploy gì không?"
+  },
+  {
+   "s": "B",
+   "en": "Nothing today. Last Tuesday's release touched the checkout flow, but it's been fine for a week.",
+   "vi": "Hôm nay thì không. Bản release thứ Ba tuần trước có sửa luồng checkout, nhưng nó chạy ổn cả tuần rồi."
+  },
+  {
+   "s": "A",
+   "en": "Then something outside us changed. Minh, can you grab a thread dump from one of the pods?",
+   "vi": "Vậy chắc có gì đó bên ngoài thay đổi. Minh, anh lấy giúp một thread dump từ một pod được không?"
+  },
+  {
+   "s": "B",
+   "en": "Already done. Almost every request thread is waiting on a socket read in the fraud check client, inside the place order method.",
+   "vi": "Lấy rồi. Gần như mọi request thread đều đang chờ đọc socket trong fraud check client, bên trong method place order."
+  },
+  {
+   "s": "C",
+   "en": "Inside the transaction? Then every slow fraud call keeps a database connection checked out the whole time.",
+   "vi": "Bên trong transaction à? Vậy mỗi lần gọi fraud chậm là giữ một database connection suốt thời gian đó."
+  },
+  {
+   "s": "B",
+   "en": "Yes. Last Tuesday we moved the fraud check into the transactional method. And the vendor's status page says they're degraded, with responses around twenty-five seconds.",
+   "vi": "Đúng. Thứ Ba tuần trước tụi tôi chuyển fraud check vào trong method có transaction. Mà status page của bên vendor báo họ đang bị suy giảm, response mất khoảng hai mươi lăm giây."
+  },
+  {
+   "s": "A",
+   "en": "And our client doesn't time out before that?",
+   "vi": "Và client của mình không timeout sớm hơn à?"
+  },
+  {
+   "s": "B",
+   "en": "There's no read timeout at all. Twenty connections per pod, each stuck for twenty-five seconds, and the pool runs dry almost instantly.",
+   "vi": "Không có read timeout luôn. Mỗi pod hai mươi connection, mỗi cái kẹt hai mươi lăm giây, thế là pool cạn gần như ngay lập tức."
+  },
+  {
+   "s": "A",
+   "en": "Okay, options to stop the bleeding. Do we roll back last Tuesday's release?",
+   "vi": "Ok, phương án để cầm máu trước. Mình có rollback bản release thứ Ba tuần trước không?"
+  },
+  {
+   "s": "B",
+   "en": "I'd rather not. It also has the tax fix that finance needs. But there's a feature flag that switches the fraud check to asynchronous review.",
+   "vi": "Tôi không muốn lắm. Bản đó còn có bản sửa thuế mà bên tài chính cần. Nhưng có một feature flag chuyển fraud check sang chế độ review bất đồng bộ."
+  },
+  {
+   "s": "A",
+   "en": "What's the business risk?",
+   "vi": "Rủi ro về nghiệp vụ là gì?"
+  },
+  {
+   "s": "B",
+   "en": "Orders are accepted right away and checked within an hour. Product signed off on that mode last quarter, as our fallback for vendor outages.",
+   "vi": "Đơn hàng được nhận ngay và kiểm tra trong vòng một tiếng. Bên product đã duyệt chế độ này từ quý trước, làm phương án dự phòng khi vendor gặp sự cố."
+  },
+  {
+   "s": "A",
+   "en": "Good enough for now. Flip it. Jack, tell us when those idle sessions drain.",
+   "vi": "Tạm thời vậy là được. Bật flag đi. Jack, báo mọi người khi mấy session idle đó giảm hết nhé."
+  },
+  {
+   "s": "B",
+   "en": "Flag is flipped... Pending connections are dropping. p99 is back under a second.",
+   "vi": "Đã bật flag... Số connection đang chờ đang giảm. p99 đã về dưới một giây.",
+   "say": "Flag is flipped... Pending connections are dropping. P ninety-nine is back under a second."
+  },
+  {
+   "s": "C",
+   "en": "Confirmed. The idle in transaction sessions are almost gone.",
+   "vi": "Xác nhận. Các session idle in transaction gần như hết rồi."
+  },
+  {
+   "s": "A",
+   "en": "Great work. Follow-ups: move the fraud call out of the transaction, add a two-second read timeout, and alert on pending connections. Minh, please capture the timeline today.",
+   "vi": "Làm tốt lắm. Việc cần làm tiếp: chuyển lời gọi fraud ra khỏi transaction, thêm read timeout hai giây, và đặt alert cho số connection đang chờ. Minh, hôm nay anh ghi lại timeline giúp nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "exhausted",
+   "pos": "adjective",
+   "ipa": "/ɪɡˈzɑːstɪd/",
+   "vi": "cạn kiệt",
+   "explain": "Đã dùng hết, không còn tài nguyên nào trống, ví dụ connection pool hết connection.",
+   "example": "The thread pool was exhausted, so new requests waited in the queue.",
+   "exampleVi": "Thread pool đã cạn, nên các request mới phải chờ trong hàng đợi.",
+   "collocations": [
+    "the pool is exhausted",
+    "pool exhaustion",
+    "exhausted connections"
+   ]
+  },
+  {
+   "w": "flipped",
+   "pos": "verb",
+   "ipa": "/flɪpt/",
+   "vi": "đã bật/tắt (flag, công tắc)",
+   "explain": "Chuyển trạng thái của một feature flag hoặc công tắc sang giá trị ngược lại.",
+   "example": "Once the flag was flipped, the new checkout page reached every user.",
+   "exampleVi": "Khi flag được bật, trang checkout mới đến tay mọi người dùng.",
+   "collocations": [
+    "flip a flag",
+    "flip the switch",
+    "get flipped back"
+   ]
+  },
+  {
+   "w": "grab",
+   "pos": "verb",
+   "ipa": "/ɡræb/",
+   "vi": "lấy nhanh",
+   "explain": "Lấy nhanh một thứ như log, thread dump hay heap dump trong lúc đang xử lý sự cố.",
+   "example": "Grab the logs from the failing pod before it restarts.",
+   "exampleVi": "Lấy nhanh log của pod đang lỗi trước khi nó restart.",
+   "collocations": [
+    "grab a thread dump",
+    "grab the logs",
+    "grab a screenshot"
+   ]
+  },
+  {
+   "w": "the odd part",
+   "pos": "phrase",
+   "ipa": "/ði ɑːd pɑːrt/",
+   "vi": "điểm lạ, chỗ kỳ lạ",
+   "explain": "Cách nói để chỉ ra chi tiết bất thường, không khớp với giả thuyết ban đầu.",
+   "example": "The odd part is that only one region shows the errors.",
+   "exampleVi": "Điểm lạ là chỉ có một region bị lỗi.",
+   "collocations": [
+    "here's the odd part",
+    "the odd part is",
+    "the only odd part"
+   ]
+  },
+  {
+   "w": "degraded",
+   "pos": "adjective",
+   "ipa": "/dɪˈɡreɪdɪd/",
+   "vi": "bị suy giảm hiệu năng",
+   "explain": "Vẫn hoạt động nhưng chậm hơn hoặc kém hơn bình thường.",
+   "example": "Search is degraded, but checkout is working normally.",
+   "exampleVi": "Tính năng tìm kiếm đang bị suy giảm, nhưng checkout vẫn hoạt động bình thường.",
+   "collocations": [
+    "degraded performance",
+    "running in degraded mode",
+    "partially degraded"
+   ]
+  },
+  {
+   "w": "running this incident",
+   "pos": "phrase",
+   "ipa": "/ˈrʌnɪŋ ðɪs ˈɪnsɪdənt/",
+   "vi": "điều phối sự cố này",
+   "explain": "Đảm nhận vai trò incident commander: điều phối mọi người và ra quyết định trong lúc xử lý sự cố.",
+   "example": "Sarah is running this incident, so send all updates to her.",
+   "exampleVi": "Sarah đang điều phối sự cố này, nên mọi cập nhật gửi cho chị ấy.",
+   "collocations": [
+    "run an incident",
+    "running the incident call",
+    "who's running this incident"
+   ]
+  },
+  {
+   "w": "stop the bleeding",
+   "pos": "idiom",
+   "ipa": "/stɑːp ðə ˈbliːdɪŋ/",
+   "vi": "cầm máu, ngăn thiệt hại trước mắt",
+   "explain": "Làm ngay một biện pháp để thiệt hại ngừng tăng, rồi mới tìm cách sửa triệt để.",
+   "example": "First we stop the bleeding with a rate limit, then we look for the cause.",
+   "exampleVi": "Trước hết cầm máu bằng rate limit, sau đó mới tìm nguyên nhân.",
+   "collocations": [
+    "stop the bleeding first",
+    "to stop the bleeding",
+    "a quick way to stop the bleeding"
+   ]
+  },
+  {
+   "w": "signed off on",
+   "pos": "phrasal verb",
+   "ipa": "/saɪnd ɔːf ɑːn/",
+   "vi": "đã phê duyệt",
+   "explain": "Chính thức đồng ý hoặc chấp thuận một kế hoạch.",
+   "example": "Security signed off on the new login flow yesterday.",
+   "exampleVi": "Bên security đã phê duyệt luồng đăng nhập mới hôm qua.",
+   "collocations": [
+    "sign off on a change",
+    "get sign-off",
+    "signed off by"
+   ]
+  },
+  {
+   "w": "drain",
+   "pos": "verb",
+   "ipa": "/dreɪn/",
+   "vi": "giảm dần về không, rút hết",
+   "explain": "Giảm dần cho tới khi hết, ví dụ hàng đợi hoặc các kết nối cũ.",
+   "example": "Wait for the queue to drain before you restart the consumers.",
+   "exampleVi": "Chờ hàng đợi rút hết rồi hãy khởi động lại các consumer.",
+   "collocations": [
+    "drain the queue",
+    "connections drain",
+    "drain a node"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "HikariCP README (configuration)",
+   "url": "https://github.com/brettwooldridge/HikariCP",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

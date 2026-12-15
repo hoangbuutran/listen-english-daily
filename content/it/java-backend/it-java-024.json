@@ -1,0 +1,257 @@
+{
+ "id": "it-java-024",
+ "area": "it",
+ "group": "java-backend",
+ "order": 24,
+ "level": "intermediate",
+ "topic": "rest-api",
+ "title": "Pagination and Sorting",
+ "titleVi": "Phân trang và sắp xếp",
+ "scenario": "A senior developer shows a junior why the transaction history repeats rows between pages: an unstable sort, an expensive count query and deep offsets; they add a tiebreaker, switch the mobile feed to Slice and keyset scrolling, and whitelist sort fields.",
+ "tags": [
+  "rest-api",
+  "pagination",
+  "sorting",
+  "spring-data-jpa",
+  "keyset",
+  "performance"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Senior backend developer",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Junior backend developer",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Phuong, got a minute? The ops team says the transaction history shows some payments twice when they scroll.",
+   "vi": "Phương, em rảnh chút không? Team vận hành báo là màn hình lịch sử giao dịch hiện vài khoản thanh toán hai lần khi kéo xuống."
+  },
+  {
+   "s": "B",
+   "en": "Twice? I tested the paging last week. Page one, page two, everything looked fine.",
+   "vi": "Hai lần ạ? Tuần trước em test phân trang rồi mà. Trang một, trang hai, mọi thứ đều ổn."
+  },
+  {
+   "s": "A",
+   "en": "With test data, sure. In production, hundreds of transactions share the same created-at second, because they come from batch imports.",
+   "vi": "Với dữ liệu test thì đúng. Trên production, hàng trăm giao dịch có cùng giây created at, vì chúng đến từ các đợt import theo batch."
+  },
+  {
+   "s": "B",
+   "en": "Oh. And we sort only by created at. So the database can return those rows in any order.",
+   "vi": "Ồ. Mà mình chỉ sort theo created at. Vậy là database có thể trả các dòng đó theo thứ tự bất kỳ."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Pages can overlap, and some rows never show up at all. We need a tiebreaker.",
+   "vi": "Chính xác. Các trang có thể chồng lên nhau, và có những dòng không bao giờ xuất hiện. Mình cần một cột để phân xử khi bằng nhau."
+  },
+  {
+   "s": "B",
+   "en": "So sort by created at, then by ID? That's a quick fix.",
+   "vi": "Vậy sort theo created at, rồi tới ID ạ? Cái đó sửa nhanh thôi."
+  },
+  {
+   "s": "A",
+   "en": "Yes. Now the second problem. The endpoint returns a Spring Data Page, so every request also runs a count query.",
+   "vi": "Đúng. Giờ tới vấn đề thứ hai. Endpoint trả về một Page của Spring Data, nên request nào cũng chạy thêm một count query."
+  },
+  {
+   "s": "B",
+   "en": "Right, so the client can show the total number of pages. Is that slow?",
+   "vi": "Dạ, để client hiện được tổng số trang. Cái đó chậm lắm hả anh?"
+  },
+  {
+   "s": "A",
+   "en": "On thirty million rows, the count takes about four seconds. And the mobile app never shows the total anyway.",
+   "vi": "Trên ba mươi triệu dòng, riêng count đã mất khoảng bốn giây. Mà app mobile có bao giờ hiện tổng số đâu."
+  },
+  {
+   "s": "B",
+   "en": "Then I could return a Slice instead. It only checks for a next page by fetching one extra row.",
+   "vi": "Vậy em có thể trả về Slice thay thế. Nó chỉ kiểm tra có trang tiếp theo không bằng cách lấy dư một dòng."
+  },
+  {
+   "s": "A",
+   "en": "Good. And deep offsets get slower with every page, because the database still walks past all the skipped rows.",
+   "vi": "Tốt. Còn offset sâu thì càng về sau càng chậm, vì database vẫn phải đi qua hết những dòng bị bỏ qua."
+  },
+  {
+   "s": "B",
+   "en": "Is that where keyset pagination comes in? We send the last values we saw instead of a page number?",
+   "vi": "Đó là lúc dùng keyset pagination phải không anh? Mình gửi các giá trị cuối cùng đã thấy thay vì số trang?",
+   "say": "Is that where key set pagination comes in? We send the last values we saw instead of a page number?"
+  },
+  {
+   "s": "A",
+   "en": "That's it. Spring Data has a scroll API with keyset positions, and our index on created at and ID fits it.",
+   "vi": "Đúng rồi. Spring Data có scroll API với vị trí theo keyset, và index trên created at với ID của mình khớp với nó.",
+   "say": "That's it. Spring Data has a scroll API with key set positions, and our index on created at and ID fits it."
+  },
+  {
+   "s": "B",
+   "en": "But the web admin sometimes needs to jump to page fifty. Keyset can't do that.",
+   "vi": "Nhưng trang web admin thỉnh thoảng cần nhảy tới trang năm mươi. Keyset đâu làm được vậy.",
+   "say": "But the web admin sometimes needs to jump to page fifty. Key set can't do that."
+  },
+  {
+   "s": "A",
+   "en": "Fair point. Let's keep offset paging for the admin, with a page size cap, and use keyset for the mobile feed.",
+   "vi": "Ý hay đó. Vậy giữ phân trang theo offset cho admin, có giới hạn kích thước trang, còn feed mobile thì dùng keyset.",
+   "say": "Fair point. Let's keep offset paging for the admin, with a page size cap, and use key set for the mobile feed."
+  },
+  {
+   "s": "B",
+   "en": "One more thing. Right now, clients can sort by any field, even columns without an index.",
+   "vi": "Còn một chuyện nữa. Hiện giờ client có thể sort theo bất kỳ field nào, kể cả những cột không có index."
+  },
+  {
+   "s": "A",
+   "en": "Oh, good thinking. Whitelist the sortable fields and reject anything else with a four hundred.",
+   "vi": "Ồ, em nghĩ chu đáo đấy. Lập whitelist các field được phép sort, còn lại thì từ chối bằng mã bốn trăm."
+  },
+  {
+   "s": "B",
+   "en": "Okay. I'll ship the tiebreaker first, since that's the visible bug, then Slice and keyset in a second PR.",
+   "vi": "Dạ. Em sẽ ship phần tiebreaker trước vì đó là bug người dùng thấy được, rồi Slice với keyset trong PR thứ hai.",
+   "say": "Okay. I'll ship the tiebreaker first, since that's the visible bug, then Slice and key set in a second PR."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "show up",
+   "pos": "phrasal verb",
+   "ipa": "/ʃoʊ ʌp/",
+   "vi": "xuất hiện, hiện ra",
+   "explain": "Xuất hiện ở nơi người ta mong đợi, ví dụ trong danh sách hoặc kết quả.",
+   "example": "The new orders didn't show up in the report until the cache expired.",
+   "exampleVi": "Các order mới không hiện trong báo cáo cho tới khi cache hết hạn.",
+   "collocations": [
+    "show up in the results",
+    "never show up",
+    "show up twice"
+   ]
+  },
+  {
+   "w": "tiebreaker",
+   "pos": "noun",
+   "ipa": "/ˈtaɪbreɪkər/",
+   "vi": "tiêu chí phân xử khi bằng nhau",
+   "explain": "Tiêu chí phụ dùng để quyết định thứ tự khi giá trị chính bằng nhau.",
+   "example": "We use the user ID as a tiebreaker when two scores are identical.",
+   "exampleVi": "Tụi mình dùng user ID làm tiêu chí phụ khi hai điểm số bằng nhau.",
+   "collocations": [
+    "add a tiebreaker",
+    "use the ID as a tiebreaker",
+    "a stable tiebreaker"
+   ]
+  },
+  {
+   "w": "count query",
+   "pos": "noun phrase",
+   "ipa": "/kaʊnt ˈkwɪri/",
+   "vi": "câu query đếm tổng số dòng",
+   "explain": "Câu query đếm tổng số kết quả, thường chạy kèm khi phân trang để tính số trang.",
+   "example": "The count query was slower than the page query itself.",
+   "exampleVi": "Câu query đếm còn chậm hơn cả câu query lấy dữ liệu trang.",
+   "collocations": [
+    "run a count query",
+    "skip the count query",
+    "an expensive count query"
+   ]
+  },
+  {
+   "w": "walks past",
+   "pos": "verb phrase",
+   "ipa": "/wɔːks pæst/",
+   "vi": "đi qua, duyệt qua",
+   "explain": "Ở đây là việc database phải đọc qua các dòng rồi bỏ đi trước khi tới dòng cần lấy.",
+   "example": "With a large offset, the engine walks past thousands of rows it never returns.",
+   "exampleVi": "Với offset lớn, database phải duyệt qua hàng nghìn dòng mà nó không bao giờ trả về.",
+   "collocations": [
+    "walk past the rows",
+    "walk past every entry"
+   ]
+  },
+  {
+   "w": "keyset pagination",
+   "pos": "noun phrase",
+   "ipa": "/ˈkiːset ˌpædʒɪˈneɪʃən/",
+   "vi": "phân trang theo keyset",
+   "explain": "Cách phân trang dựa vào giá trị của dòng cuối cùng đã đọc thay vì số trang hay offset.",
+   "example": "Keyset pagination keeps the feed fast even after thousands of items.",
+   "exampleVi": "Phân trang theo keyset giúp feed vẫn nhanh dù đã kéo qua hàng nghìn mục.",
+   "collocations": [
+    "switch to keyset pagination",
+    "keyset pagination with an index",
+    "use keyset pagination"
+   ]
+  },
+  {
+   "w": "jump to",
+   "pos": "phrasal verb",
+   "ipa": "/dʒʌmp tuː/",
+   "vi": "nhảy tới",
+   "explain": "Đi thẳng tới một vị trí cụ thể mà không phải đi lần lượt.",
+   "example": "The search page lets you jump to the last result directly.",
+   "exampleVi": "Trang tìm kiếm cho phép nhảy thẳng tới kết quả cuối cùng.",
+   "collocations": [
+    "jump to a page",
+    "jump straight to",
+    "jump to the end"
+   ]
+  },
+  {
+   "w": "cap",
+   "pos": "noun",
+   "ipa": "/kæp/",
+   "vi": "giới hạn trên, mức trần",
+   "explain": "Mức tối đa không được vượt qua.",
+   "example": "We put a cap on upload size so one file can't fill the disk.",
+   "exampleVi": "Tụi mình đặt mức trần cho kích thước upload để một file không làm đầy ổ đĩa.",
+   "collocations": [
+    "a page size cap",
+    "put a cap on",
+    "a hard cap"
+   ]
+  },
+  {
+   "w": "whitelist",
+   "pos": "verb",
+   "ipa": "/ˈwaɪtlɪst/",
+   "vi": "đưa vào danh sách cho phép",
+   "explain": "Chỉ cho phép những giá trị nằm trong một danh sách đã định trước.",
+   "example": "We whitelist the file types users can upload.",
+   "exampleVi": "Tụi mình chỉ cho phép những loại file nằm trong danh sách được upload.",
+   "collocations": [
+    "whitelist the fields",
+    "whitelist an IP address",
+    "whitelist allowed values"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Data JPA Reference: Defining Query Methods (Paging, Sorting and Scrolling)",
+   "url": "https://docs.spring.io/spring-data/jpa/reference/repositories/query-methods-details.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

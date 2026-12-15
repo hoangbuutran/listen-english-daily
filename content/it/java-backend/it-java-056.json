@@ -1,0 +1,291 @@
+{
+ "id": "it-java-056",
+ "area": "it",
+ "group": "java-backend",
+ "order": 56,
+ "level": "upper-intermediate",
+ "topic": "messaging",
+ "title": "Retry Strategies for Failed Messages",
+ "titleVi": "Chiến lược retry cho message xử lý lỗi",
+ "scenario": "In a postmortem, a team learns that long blocking retries turned a three-minute warehouse outage into a rebalance storm; they agree on non-retryable validation errors, retry topics with jitter, and a cancellation marker to cope with lost ordering.",
+ "tags": [
+  "kafka",
+  "retries",
+  "spring-kafka",
+  "backoff",
+  "postmortem"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Team lead",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Alex",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  },
+  "C": {
+   "name": "David",
+   "gender": "male",
+   "role": "Site reliability engineer",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "C",
+   "en": "Quick recap for the postmortem. The warehouse API was down for about three minutes at ten past two, and our reservation consumer took forty minutes to recover.",
+   "vi": "Tóm tắt nhanh cho buổi postmortem. API của kho bị sập khoảng ba phút lúc hai giờ mười, và reservation consumer của mình mất bốn mươi phút mới hồi phục.",
+   "say": "Quick recap for the post-mortem. The warehouse API was down for about three minutes at ten past two, and our reservation consumer took forty minutes to recover."
+  },
+  {
+   "s": "A",
+   "en": "Forty minutes for a three-minute outage. Alex, what was the consumer doing all that time?",
+   "vi": "Bốn mươi phút cho một sự cố ba phút. Alex, suốt thời gian đó consumer làm gì vậy?"
+  },
+  {
+   "s": "B",
+   "en": "Retrying. Every failed record was retried ten times inside the listener, with exponential back off, capped at sixty seconds. The listener thread just slept between attempts.",
+   "vi": "Retry ạ. Mỗi record lỗi được retry mười lần ngay trong listener, với exponential back off, tối đa sáu mươi giây. Thread của listener chỉ ngủ giữa các lần thử."
+  },
+  {
+   "s": "C",
+   "en": "The sleeps added up past the five-minute max poll interval. The consumers got kicked out of the group, it rebalanced, and the same records started again elsewhere.",
+   "vi": "Thời gian ngủ cộng dồn vượt quá max poll interval năm phút. Các consumer bị đá ra khỏi group, group rebalance, và cùng những record đó lại chạy lại ở pod khác."
+  },
+  {
+   "s": "A",
+   "en": "So a short outage turned into a rebalance storm. What else was in the logs?",
+   "vi": "Vậy là một sự cố ngắn biến thành một cơn bão rebalance. Trong log còn gì nữa không?"
+  },
+  {
+   "s": "B",
+   "en": "Honestly, a lot of noise. About two hundred messages had unknown product codes, and those were retried ten times too, even though they could never succeed.",
+   "vi": "Nói thật là rất nhiều nhiễu. Khoảng hai trăm message có mã sản phẩm không tồn tại, và cũng bị retry mười lần dù không bao giờ thành công được."
+  },
+  {
+   "s": "A",
+   "en": "That's the first fix, then. Validation errors aren't transient. Don't retry them at all; send them straight to the dead letter topic.",
+   "vi": "Vậy đó là chỗ sửa đầu tiên. Lỗi validation không phải lỗi tạm thời. Đừng retry chúng nữa, gửi thẳng vào dead letter topic."
+  },
+  {
+   "s": "B",
+   "en": "Agreed. For real failures, I'd switch to non-blocking retries: retry topics with delays of ten seconds, one minute and five minutes, so the main partition keeps moving.",
+   "vi": "Đồng ý ạ. Với lỗi thật, em muốn chuyển sang non-blocking retry: các retry topic với độ trễ mười giây, một phút và năm phút, để partition chính vẫn chạy tiếp."
+  },
+  {
+   "s": "C",
+   "en": "I like that the main topic doesn't stall. But doesn't that break ordering?",
+   "vi": "Mình thích việc topic chính không bị đứng. Nhưng làm vậy có phá vỡ thứ tự không?"
+  },
+  {
+   "s": "B",
+   "en": "It does. A record waiting in a retry topic can be processed after newer records for the same order.",
+   "vi": "Có ạ. Một record đang chờ trong retry topic có thể được xử lý sau những record mới hơn của cùng một đơn hàng."
+  },
+  {
+   "s": "A",
+   "en": "And that matters here. If a customer cancels while the reservation sits in a retry topic, the cancel arrives first and finds nothing to cancel.",
+   "vi": "Mà ở đây thì điều đó quan trọng. Nếu khách hủy đơn trong lúc reservation còn nằm trong retry topic, lệnh hủy tới trước và chẳng thấy gì để hủy."
+  },
+  {
+   "s": "B",
+   "en": "Then the late reservation goes through, and we hold stock for a cancelled order. Hmm.",
+   "vi": "Rồi reservation tới muộn vẫn được thực hiện, và mình giữ hàng cho một đơn đã hủy. Hmm."
+  },
+  {
+   "s": "A",
+   "en": "Could the cancel handler leave a marker? If there's no reservation yet, store a cancelled flag for that order.",
+   "vi": "Handler hủy đơn có thể để lại một dấu hiệu không? Nếu chưa có reservation thì lưu một cờ đã hủy cho đơn đó."
+  },
+  {
+   "s": "B",
+   "en": "And the reservation handler checks the flag before it calls the warehouse. That works, as long as both handlers use the order ID.",
+   "vi": "Và handler reservation kiểm tra cờ đó trước khi gọi kho. Cách đó được, miễn là cả hai handler đều dùng order ID."
+  },
+  {
+   "s": "C",
+   "en": "One more thing from my side: add jitter to the back off. Otherwise every pod hits the warehouse in the same second when it comes back.",
+   "vi": "Thêm một ý từ phía mình: thêm jitter vào back off. Không thì khi kho sống lại, mọi pod sẽ dội vào cùng một giây."
+  },
+  {
+   "s": "A",
+   "en": "Good point. So the plan: validation errors aren't retried, retry topics at ten seconds, one minute and five minutes, the cancellation marker, and jitter.",
+   "vi": "Ý hay. Vậy kế hoạch là: lỗi validation không retry, retry topic ở mức mười giây, một phút và năm phút, cờ đánh dấu hủy, và jitter."
+  },
+  {
+   "s": "B",
+   "en": "I'd also keep two quick in-memory attempts within a second, for small network blips, before anything goes to a retry topic.",
+   "vi": "Em muốn giữ thêm hai lần thử nhanh trong bộ nhớ trong vòng một giây, cho mấy trục trặc mạng nhỏ, trước khi đẩy gì sang retry topic."
+  },
+  {
+   "s": "C",
+   "en": "Fine, as long as that stays far below the poll interval. I'll also alert on retry topic lag, not just main topic lag.",
+   "vi": "Được, miễn là nó luôn thấp hơn nhiều so với poll interval. Mình cũng sẽ đặt alert theo lag của retry topic, không chỉ topic chính."
+  },
+  {
+   "s": "A",
+   "en": "Great. Alex, can you have the PR up by Wednesday? We'll test it by killing the warehouse mock in staging.",
+   "vi": "Tốt. Alex, em có PR trước thứ Tư được không? Mình sẽ test bằng cách tắt mock của kho trên staging."
+  },
+  {
+   "s": "B",
+   "en": "Will do.",
+   "vi": "Dạ, em làm ngay."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "recap",
+   "pos": "noun",
+   "ipa": "/ˈriːkæp/",
+   "vi": "phần tóm tắt lại",
+   "explain": "Tóm tắt ngắn những gì đã xảy ra hoặc đã bàn.",
+   "example": "Let me give a quick recap of yesterday's call for those who missed it.",
+   "exampleVi": "Để mình tóm tắt nhanh cuộc gọi hôm qua cho ai chưa tham gia.",
+   "collocations": [
+    "a quick recap",
+    "recap of the meeting"
+   ]
+  },
+  {
+   "w": "capped at",
+   "pos": "verb phrase",
+   "ipa": "/kæpt æt/",
+   "vi": "bị giới hạn tối đa ở",
+   "explain": "Một giá trị tăng dần nhưng không vượt quá một mức trần.",
+   "example": "Uploads are capped at fifty megabytes per file.",
+   "exampleVi": "Mỗi file upload được giới hạn tối đa năm mươi megabyte.",
+   "collocations": [
+    "capped at a maximum",
+    "be capped at"
+   ]
+  },
+  {
+   "w": "kicked out",
+   "pos": "phrasal verb",
+   "ipa": "/kɪkt aʊt/",
+   "vi": "bị đá ra, bị loại ra",
+   "explain": "Bị buộc rời khỏi một nhóm, ví dụ consumer bị loại khỏi Consumer Group.",
+   "example": "The client was kicked out after it stopped sending heartbeats.",
+   "exampleVi": "Client bị loại ra sau khi ngừng gửi heartbeat.",
+   "collocations": [
+    "get kicked out",
+    "kicked out of the group"
+   ]
+  },
+  {
+   "w": "rebalance storm",
+   "pos": "noun phrase",
+   "ipa": "/ˌriːˈbæləns stɔːrm/",
+   "vi": "cơn bão rebalance",
+   "explain": "Tình trạng Consumer Group rebalance liên tục, gần như không xử lý được message nào.",
+   "example": "A bad health check restarted pods every minute and caused a rebalance storm.",
+   "exampleVi": "Một health check sai khiến pod khởi động lại mỗi phút và gây ra bão rebalance.",
+   "collocations": [
+    "cause a rebalance storm",
+    "stuck in a rebalance storm"
+   ]
+  },
+  {
+   "w": "transient",
+   "pos": "adjective",
+   "ipa": "/ˈtrænziənt/",
+   "vi": "tạm thời, thoáng qua",
+   "explain": "Lỗi chỉ xảy ra trong thời gian ngắn và thường tự hết, như timeout mạng.",
+   "example": "Only transient errors like timeouts should trigger a retry.",
+   "exampleVi": "Chỉ những lỗi tạm thời như timeout mới nên kích hoạt retry.",
+   "collocations": [
+    "transient error",
+    "transient failure",
+    "transient network issue"
+   ]
+  },
+  {
+   "w": "stall",
+   "pos": "verb",
+   "ipa": "/stɔːl/",
+   "vi": "bị đứng, chững lại",
+   "explain": "Ngừng tiến triển dù hệ thống vẫn đang chạy.",
+   "example": "The build stalls whenever the artifact server is slow.",
+   "exampleVi": "Build bị đứng mỗi khi server artifact chậm.",
+   "collocations": [
+    "the queue stalls",
+    "stall progress",
+    "a stalled consumer"
+   ]
+  },
+  {
+   "w": "jitter",
+   "pos": "noun",
+   "ipa": "/ˈdʒɪtər/",
+   "vi": "độ trễ ngẫu nhiên thêm vào",
+   "explain": "Một khoảng thời gian ngẫu nhiên cộng vào back off để các client không retry cùng lúc.",
+   "example": "Without jitter, all clients reconnect at the same moment and overload the server.",
+   "exampleVi": "Không có jitter, mọi client kết nối lại cùng lúc và làm quá tải server.",
+   "collocations": [
+    "add jitter",
+    "random jitter",
+    "back off with jitter"
+   ]
+  },
+  {
+   "w": "blips",
+   "pos": "noun",
+   "ipa": "/blɪps/",
+   "vi": "trục trặc ngắn",
+   "explain": "Sự cố rất ngắn, thoáng qua, thường tự hết sau vài giây.",
+   "example": "The dashboard shows small blips in latency every time a node restarts.",
+   "exampleVi": "Dashboard cho thấy độ trễ tăng vọt chớp nhoáng mỗi lần một node khởi động lại.",
+   "collocations": [
+    "network blips",
+    "a brief blip",
+    "a short blip"
+   ]
+  },
+  {
+   "w": "noise",
+   "pos": "noun",
+   "ipa": "/nɔɪz/",
+   "vi": "thông tin nhiễu, không hữu ích",
+   "explain": "Log hoặc alert vô ích làm khó thấy vấn đề thật.",
+   "example": "We removed debug logs from production because they were pure noise.",
+   "exampleVi": "Tụi mình bỏ log debug khỏi production vì toàn là nhiễu.",
+   "collocations": [
+    "a lot of noise",
+    "reduce noise",
+    "alert noise"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring for Apache Kafka Reference: Handling Exceptions",
+   "url": "https://docs.spring.io/spring-kafka/reference/kafka/annotation-error-handling.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring for Apache Kafka Reference: Non-Blocking Retries, How the Pattern Works",
+   "url": "https://docs.spring.io/spring-kafka/reference/retrytopic/how-the-pattern-works.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Apache Kafka 4.2 Documentation: Consumer Configs",
+   "url": "https://kafka.apache.org/42/configuration/consumer-configs/",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

@@ -1,0 +1,270 @@
+{
+ "id": "it-java-004",
+ "area": "it",
+ "group": "java-backend",
+ "order": 4,
+ "level": "upper-intermediate",
+ "topic": "core-java-jvm",
+ "title": "Investigating a Memory Leak",
+ "titleVi": "Điều tra một vụ memory leak",
+ "scenario": "A senior developer coaches the on-call developer through a heap dump of a notification service that crashes every four days, and they trace the leak to a metrics tag with unbounded user IDs.",
+ "tags": [
+  "jvm",
+  "memory-leak",
+  "heap-dump",
+  "metrics",
+  "incident",
+  "observability"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Jake",
+   "gender": "male",
+   "role": "On-call backend developer",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Senior backend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Linh, the notification service crashed with OutOfMemoryError again last night. That's the third time in two weeks, always about four days after a deploy.",
+   "vi": "Chị Linh, tối qua notification service lại crash vì OutOfMemoryError. Đây là lần thứ ba trong hai tuần, lần nào cũng khoảng bốn ngày sau khi deploy.",
+   "say": "Linh, the notification service crashed with out of memory error again last night. That's the third time in two weeks, always about four days after a deploy."
+  },
+  {
+   "s": "B",
+   "en": "Four days every time? Then it's probably not a traffic spike. What does heap usage after GC look like over those days?",
+   "vi": "Lần nào cũng bốn ngày à? Vậy chắc không phải do traffic tăng đột biến. Mức dùng heap sau GC trong mấy ngày đó trông thế nào em?"
+  },
+  {
+   "s": "A",
+   "en": "It keeps climbing, roughly three hundred megabytes a day, even at night when traffic is flat.",
+   "vi": "Nó cứ tăng đều chị ạ, khoảng ba trăm megabyte mỗi ngày, kể cả ban đêm khi traffic đi ngang."
+  },
+  {
+   "s": "B",
+   "en": "Memory after a collection growing under steady load is the classic sign of a leak. Did we capture a heap dump?",
+   "vi": "Bộ nhớ sau mỗi lần GC cứ tăng trong khi tải ổn định, đó là dấu hiệu kinh điển của leak. Mình có lấy được heap dump không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, HeapDumpOnOutOfMemoryError is on. I opened the dump in Eclipse Memory Analyzer, but honestly, I got lost in all those numbers.",
+   "vi": "Có chị, HeapDumpOnOutOfMemoryError đang bật. Em đã mở dump bằng Eclipse Memory Analyzer, nhưng thật lòng là em bị lạc giữa đống số liệu.",
+   "say": "Yes, heap dump on out of memory error is on. I opened the dump in Eclipse Memory Analyser, but honestly, I got lost in all those numbers."
+  },
+  {
+   "s": "B",
+   "en": "Start with the dominator tree. It shows which objects keep the most memory alive. What's at the top?",
+   "vi": "Bắt đầu từ dominator tree. Nó cho thấy object nào đang giữ nhiều bộ nhớ nhất. Đứng đầu là gì?"
+  },
+  {
+   "s": "A",
+   "en": "A meter registry, retaining almost two gigabytes. Inside, there are about one point eight million timer objects.",
+   "vi": "Một meter registry, đang giữ gần hai gigabyte. Bên trong có khoảng một triệu tám trăm nghìn object timer."
+  },
+  {
+   "s": "B",
+   "en": "Nearly two million timers? We should have a few hundred at most. Check the tags on them.",
+   "vi": "Gần hai triệu timer à? Mình chỉ nên có tối đa vài trăm thôi. Em xem tag của chúng đi."
+  },
+  {
+   "s": "A",
+   "en": "Oh. They all have a user ID tag. Someone added it last sprint to track delivery time per user.",
+   "vi": "Ồ. Tất cả đều có tag user ID. Sprint trước có người thêm vào để theo dõi thời gian gửi cho từng user."
+  },
+  {
+   "s": "B",
+   "en": "There's our leak. Every new user ID creates a new timer, and the registry keeps all of them forever. That's unbounded cardinality.",
+   "vi": "Leak là đây rồi. Mỗi user ID mới lại tạo ra một timer mới, và registry giữ tất cả mãi mãi. Đó là cardinality không giới hạn."
+  },
+  {
+   "s": "A",
+   "en": "But it's just metrics. I assumed the registry would drop old ones after a while, like a cache.",
+   "vi": "Nhưng chỉ là metrics thôi mà chị. Em tưởng registry sẽ tự bỏ mấy cái cũ sau một thời gian, giống cache."
+  },
+  {
+   "s": "B",
+   "en": "It doesn't. And it hurts the monitoring backend too, because every timer becomes its own time series.",
+   "vi": "Không đâu em. Mà nó còn làm khổ luôn hệ thống monitoring, vì mỗi timer lại thành một time series riêng."
+  },
+  {
+   "s": "A",
+   "en": "Should we schedule a nightly restart until it's fixed? It would at least stop the crashes.",
+   "vi": "Hay mình đặt lịch restart mỗi đêm cho tới khi sửa xong? Ít nhất cũng hết crash."
+  },
+  {
+   "s": "B",
+   "en": "I'd rather not. Restarts hide the next leak too. The fix is small: drop the user ID tag and keep only the channel, like email or push.",
+   "vi": "Chị không muốn vậy. Restart sẽ che luôn cả vụ leak tiếp theo. Cách sửa đơn giản thôi: bỏ tag user ID, chỉ giữ channel, như email hay push."
+  },
+  {
+   "s": "A",
+   "en": "And the per-user delivery times? Product did ask for them.",
+   "vi": "Còn thời gian gửi theo từng user thì sao chị? Bên product có yêu cầu mà."
+  },
+  {
+   "s": "B",
+   "en": "Put the user ID in structured logs instead. Then add a meter filter that caps how many tag values a metric can have, as a guard.",
+   "vi": "Đưa user ID vào structured log thay vì metrics. Sau đó thêm một meter filter giới hạn số giá trị tag mà một metric được có, coi như hàng rào bảo vệ."
+  },
+  {
+   "s": "A",
+   "en": "Makes sense. I'll ship the fix today and add an alert on heap after GC, so we catch the next one before it crashes.",
+   "vi": "Hợp lý ạ. Hôm nay em ship bản sửa, và thêm alert cho heap sau GC, để lần sau mình bắt được trước khi nó crash."
+  },
+  {
+   "s": "B",
+   "en": "Good. Take another look in two days. If old generation usage stays flat, we can close the incident.",
+   "vi": "Tốt. Hai ngày nữa em xem lại nhé. Nếu old generation vẫn đi ngang thì mình đóng incident."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "keeps climbing",
+   "pos": "verb phrase",
+   "ipa": "/kiːps ˈklaɪmɪŋ/",
+   "vi": "cứ tăng mãi",
+   "explain": "Một chỉ số tăng đều liên tục, không quay về mức cũ.",
+   "example": "The queue length keeps climbing, so the consumers must be stuck.",
+   "exampleVi": "Độ dài queue cứ tăng mãi, chắc chắn consumer bị kẹt rồi.",
+   "collocations": [
+    "memory keeps climbing",
+    "latency keeps climbing"
+   ]
+  },
+  {
+   "w": "classic sign",
+   "pos": "noun phrase",
+   "ipa": "/ˈklæsɪk saɪn/",
+   "vi": "dấu hiệu kinh điển",
+   "explain": "Triệu chứng điển hình, ai trong nghề cũng nhận ra ngay.",
+   "example": "Timeouts that only happen at peak are a classic sign of pool exhaustion.",
+   "exampleVi": "Timeout chỉ xảy ra lúc cao điểm là dấu hiệu kinh điển của việc cạn pool.",
+   "collocations": [
+    "the classic sign of",
+    "a classic symptom"
+   ]
+  },
+  {
+   "w": "heap dump",
+   "pos": "noun phrase",
+   "ipa": "/hiːp dʌmp/",
+   "vi": "heap dump (ảnh chụp bộ nhớ heap)",
+   "explain": "File chứa toàn bộ object trên heap tại một thời điểm, dùng để phân tích leak.",
+   "example": "Taking a heap dump pauses the JVM, so do it on one instance only.",
+   "exampleVi": "Lấy heap dump sẽ làm JVM dừng lại, nên chỉ làm trên một instance thôi.",
+   "collocations": [
+    "take a heap dump",
+    "analyze a heap dump",
+    "capture a heap dump"
+   ]
+  },
+  {
+   "w": "dominator tree",
+   "pos": "noun phrase",
+   "ipa": "/ˈdɑːmɪneɪtər triː/",
+   "vi": "dominator tree (cây object giữ bộ nhớ)",
+   "explain": "Góc nhìn trong công cụ phân tích heap, cho biết object nào đang giữ lượng bộ nhớ lớn nhất.",
+   "example": "The dominator tree showed one session map holding half the heap.",
+   "exampleVi": "Dominator tree cho thấy một map session đang giữ một nửa heap.",
+   "collocations": [
+    "open the dominator tree",
+    "top of the dominator tree"
+   ]
+  },
+  {
+   "w": "retaining",
+   "pos": "verb",
+   "ipa": "/rɪˈteɪnɪŋ/",
+   "vi": "đang giữ (bộ nhớ)",
+   "explain": "Object đang giữ cho một lượng bộ nhớ không bị thu hồi, vì nó trỏ tới các object khác.",
+   "example": "That single listener is retaining every event it has ever seen.",
+   "exampleVi": "Cái listener đó đang giữ mọi event nó từng nhận.",
+   "collocations": [
+    "retained size",
+    "retaining memory",
+    "retain a reference"
+   ]
+  },
+  {
+   "w": "unbounded cardinality",
+   "pos": "noun phrase",
+   "ipa": "/ʌnˈbaʊndɪd ˌkɑːrdəˈnæləti/",
+   "vi": "cardinality không giới hạn",
+   "explain": "Tag hay label có số giá trị khác nhau không có giới hạn, như user ID hay URL thô.",
+   "example": "Raw URLs as labels give you unbounded cardinality and a slow dashboard.",
+   "exampleVi": "Dùng URL thô làm label sẽ gây cardinality không giới hạn và dashboard chậm rì.",
+   "collocations": [
+    "high cardinality",
+    "avoid unbounded cardinality",
+    "cardinality explosion"
+   ]
+  },
+  {
+   "w": "time series",
+   "pos": "noun phrase",
+   "ipa": "/taɪm ˈsɪriːz/",
+   "vi": "chuỗi thời gian",
+   "explain": "Một dãy giá trị của một metric theo thời gian, ứng với một tổ hợp tag cụ thể.",
+   "example": "Each status code label adds another time series to the metric.",
+   "exampleVi": "Mỗi label status code lại thêm một time series cho metric đó.",
+   "collocations": [
+    "time series database",
+    "number of time series"
+   ]
+  },
+  {
+   "w": "as a guard",
+   "pos": "phrase",
+   "ipa": "/æz ə ɡɑːrd/",
+   "vi": "làm hàng rào bảo vệ",
+   "explain": "Thêm một lớp an toàn để chặn lỗi tương tự xảy ra lần nữa.",
+   "example": "We added a size limit to the upload endpoint as a guard against abuse.",
+   "exampleVi": "Bọn mình thêm giới hạn dung lượng cho endpoint upload làm hàng rào chống lạm dụng.",
+   "collocations": [
+    "as a safeguard",
+    "guard against"
+   ]
+  },
+  {
+   "w": "close the incident",
+   "pos": "verb phrase",
+   "ipa": "/kloʊz ðə ˈɪnsɪdənt/",
+   "vi": "đóng incident",
+   "explain": "Chính thức kết thúc sự cố sau khi đã xác nhận hệ thống ổn định.",
+   "example": "We waited a full day of clean metrics before we could close the incident.",
+   "exampleVi": "Bọn mình đợi trọn một ngày metric sạch rồi mới được đóng incident.",
+   "collocations": [
+    "open an incident",
+    "close the incident",
+    "incident review"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Java SE 21 Troubleshooting Guide — Troubleshoot Memory Leaks",
+   "url": "https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Micrometer Documentation — Naming Meters (tag values and cardinality)",
+   "url": "https://docs.micrometer.io/micrometer/reference/concepts/naming.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

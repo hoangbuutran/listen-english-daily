@@ -1,0 +1,273 @@
+{
+ "id": "it-java-052",
+ "area": "it",
+ "group": "java-backend",
+ "order": 52,
+ "level": "upper-intermediate",
+ "topic": "messaging",
+ "title": "Kafka Partitions and Consumer Groups",
+ "titleVi": "Partition và Consumer Group trong Kafka",
+ "scenario": "A senior developer coaches a junior who scaled an invoice consumer beyond the partition count, and together they find that another team's job joined the same consumer group and committed offsets for invoices that were never created.",
+ "tags": [
+  "kafka",
+  "partitions",
+  "consumer-groups",
+  "offsets",
+  "coaching"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Senior backend developer",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Junior backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Linh, do you have a minute? I scaled the invoice consumer from six pods to twelve this morning, but the lag is exactly where it was.",
+   "vi": "Chị Linh, chị rảnh một phút không ạ? Sáng nay em scale invoice consumer từ sáu pod lên mười hai, mà lag vẫn y nguyên."
+  },
+  {
+   "s": "A",
+   "en": "Sure. How many partitions does the invoice requests topic have?",
+   "vi": "Được em. Topic invoice requests có bao nhiêu partition?"
+  },
+  {
+   "s": "B",
+   "en": "Let me check. Six. Oh. So half of the new pods have nothing to do?",
+   "vi": "Để em xem. Sáu ạ. Ồ. Vậy là một nửa số pod mới không có việc gì làm hả chị?"
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Inside one consumer group, each partition goes to only one consumer at a time. With six partitions, the seventh pod just sits idle.",
+   "vi": "Đúng rồi. Trong một Consumer Group, mỗi partition chỉ giao cho một consumer tại một thời điểm. Có sáu partition thì pod thứ bảy chỉ ngồi chơi thôi."
+  },
+  {
+   "s": "B",
+   "en": "Then can't I just bump the topic up to twelve partitions?",
+   "vi": "Vậy em tăng topic lên mười hai partition luôn được không chị?"
+  },
+  {
+   "s": "A",
+   "en": "You can, but think about the key first. What do we key invoice requests by?",
+   "vi": "Được, nhưng nghĩ về key trước đã. Mình dùng key gì cho invoice request?"
+  },
+  {
+   "s": "B",
+   "en": "Customer ID, because invoices for one customer have to be numbered in sequence.",
+   "vi": "Customer ID ạ, vì hóa đơn của một khách hàng phải được đánh số theo thứ tự."
+  },
+  {
+   "s": "A",
+   "en": "If you add partitions, a customer's new requests may hash to a different partition than the old ones in the backlog. Two pods could serve one customer.",
+   "vi": "Nếu thêm partition, request mới của một khách có thể bị hash vào partition khác với các request cũ còn tồn trong backlog. Hai pod có thể cùng xử lý một khách hàng."
+  },
+  {
+   "s": "B",
+   "en": "And the invoice numbers could come out of order. Okay, so not in the middle of month-end.",
+   "vi": "Và số hóa đơn có thể bị lộn thứ tự. Dạ, vậy không làm giữa đợt chốt sổ cuối tháng."
+  },
+  {
+   "s": "A",
+   "en": "Not today, anyway. Something else bothers me, though. Messages are being consumed fast, but only about half the invoices are being created. Did anything change recently?",
+   "vi": "Ít nhất là không phải hôm nay. Mà có chuyện khác làm chị thấy lạ. Message được consume nhanh, nhưng chỉ khoảng một nửa số hóa đơn được tạo ra. Gần đây có gì thay đổi không em?"
+  },
+  {
+   "s": "B",
+   "en": "Hmm, the reporting team deployed a new job on Monday. I think they reused our consumer config.",
+   "vi": "Hmm, team reporting có deploy một job mới hôm thứ Hai. Em nghĩ họ dùng lại config consumer của mình."
+  },
+  {
+   "s": "A",
+   "en": "Including the group ID? Check the members of our group.",
+   "vi": "Copy luôn cả group ID à? Em kiểm tra các member trong group của mình xem."
+  },
+  {
+   "s": "B",
+   "en": "You're right. Four of the members are reporting pods. They've been taking partitions from us and only counting the messages for a dashboard.",
+   "vi": "Chị nói đúng. Bốn member là pod của reporting. Họ đã lấy partition của mình và chỉ đếm message để vẽ dashboard thôi."
+  },
+  {
+   "s": "A",
+   "en": "That's the real problem. They committed offsets for those partitions, so as far as our group knows, those invoice requests are done.",
+   "vi": "Đó mới là vấn đề thật. Họ đã commit offset cho những partition đó, nên theo group của mình thì những invoice request đó coi như đã xử lý xong."
+  },
+  {
+   "s": "B",
+   "en": "So we lost them? How do we get them back?",
+   "vi": "Vậy là mình mất chúng rồi hả chị? Làm sao lấy lại?"
+  },
+  {
+   "s": "A",
+   "en": "They're still in the topic. Once reporting has its own group ID, we stop our consumers, move our offsets back to Monday morning and reprocess.",
+   "vi": "Chúng vẫn còn trong topic. Khi reporting có group ID riêng rồi, mình dừng consumer, lùi offset về sáng thứ Hai rồi xử lý lại."
+  },
+  {
+   "s": "B",
+   "en": "And the invoices that were already created won't be duplicated, because there's a unique constraint on the request ID.",
+   "vi": "Và những hóa đơn đã tạo rồi sẽ không bị trùng, vì có unique constraint trên request ID."
+  },
+  {
+   "s": "A",
+   "en": "Good. So: reporting gets its own consumer group today, we scale back to six pods, and we discuss the partition count after month-end.",
+   "vi": "Tốt. Vậy chốt: hôm nay reporting có Consumer Group riêng, mình scale về lại sáu pod, và bàn chuyện số partition sau đợt cuối tháng."
+  },
+  {
+   "s": "B",
+   "en": "Makes sense. I'll message the reporting team now and prepare the offset reset for you to review.",
+   "vi": "Hợp lý ạ. Em nhắn team reporting ngay, rồi chuẩn bị lệnh reset offset để chị review."
+  },
+  {
+   "s": "A",
+   "en": "And add an alert for unexpected members in our group. We shouldn't need a lucky look at a graph to catch this.",
+   "vi": "Và thêm alert khi group của mình có member lạ. Không thể trông chờ may mắn liếc qua biểu đồ mới phát hiện ra chuyện này."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "sits idle",
+   "pos": "verb phrase",
+   "ipa": "/sɪts ˈaɪdəl/",
+   "vi": "ngồi không, không có việc để làm",
+   "explain": "Một tài nguyên được cấp nhưng không làm gì, ví dụ consumer không được giao partition nào.",
+   "example": "Half the cluster sits idle at night, so we scale it down after midnight.",
+   "exampleVi": "Một nửa cluster ngồi không vào ban đêm, nên tụi mình scale nó xuống sau nửa đêm.",
+   "collocations": [
+    "sit idle",
+    "leave servers idle",
+    "idle consumer"
+   ]
+  },
+  {
+   "w": "bump",
+   "pos": "verb",
+   "ipa": "/bʌmp/",
+   "vi": "tăng lên (cách nói thân mật)",
+   "explain": "Tăng một con số hoặc phiên bản lên một chút, thường dùng với 'up' hoặc 'to'.",
+   "example": "We had to bump the heap to four gigabytes after the new cache went live.",
+   "exampleVi": "Tụi mình phải tăng heap lên bốn gigabyte sau khi cache mới chạy.",
+   "collocations": [
+    "bump the version",
+    "bump it up to",
+    "bump the limit"
+   ]
+  },
+  {
+   "w": "hash to",
+   "pos": "verb phrase",
+   "ipa": "/hæʃ tuː/",
+   "vi": "được băm vào, được phân vào (theo hàm băm)",
+   "explain": "Kết quả hàm băm của key quyết định message rơi vào partition nào.",
+   "example": "Two popular keys happened to hash to the same partition, so it got twice the traffic.",
+   "exampleVi": "Hai key phổ biến tình cờ bị băm vào cùng một partition, nên nó nhận gấp đôi traffic.",
+   "collocations": [
+    "hash to a partition",
+    "hash to the same bucket"
+   ]
+  },
+  {
+   "w": "backlog",
+   "pos": "noun",
+   "ipa": "/ˈbækˌlɑːɡ/",
+   "vi": "lượng việc tồn đọng",
+   "explain": "Những message hoặc công việc đang chờ xử lý vì hệ thống chưa kịp làm.",
+   "example": "After the outage, the email queue had a backlog of two hundred thousand messages.",
+   "exampleVi": "Sau sự cố, hàng đợi email tồn đọng hai trăm nghìn message.",
+   "collocations": [
+    "clear the backlog",
+    "a growing backlog",
+    "work through the backlog"
+   ]
+  },
+  {
+   "w": "consumer group",
+   "pos": "noun phrase",
+   "ipa": "/kənˈsuːmər ɡruːp/",
+   "vi": "Consumer Group, nhóm consumer cùng chia nhau đọc topic",
+   "explain": "Nhóm các consumer có cùng group ID; Kafka chia partition cho họ và lưu offset theo từng group.",
+   "example": "Each downstream service should have its own consumer group so it reads every event.",
+   "exampleVi": "Mỗi service phía sau nên có Consumer Group riêng để đọc được mọi event.",
+   "collocations": [
+    "join a consumer group",
+    "its own consumer group",
+    "consumer group lag"
+   ]
+  },
+  {
+   "w": "committed offsets",
+   "pos": "noun phrase",
+   "ipa": "/kəˈmɪtɪd ˈɑːfsets/",
+   "vi": "offset đã commit",
+   "explain": "Vị trí đã được lưu cho từng partition, cho biết group sẽ đọc tiếp từ đâu sau khi khởi động lại.",
+   "example": "The new pods started from the committed offsets, so nothing was read twice.",
+   "exampleVi": "Các pod mới bắt đầu từ offset đã commit, nên không có gì bị đọc hai lần.",
+   "collocations": [
+    "commit offsets",
+    "reset committed offsets",
+    "per-partition offsets"
+   ]
+  },
+  {
+   "w": "scale back",
+   "pos": "phrasal verb",
+   "ipa": "/skeɪl bæk/",
+   "vi": "giảm quy mô lại",
+   "explain": "Giảm số lượng instance hoặc mức độ của một thứ về như trước.",
+   "example": "Once the sale ends, we can scale back to three replicas.",
+   "exampleVi": "Khi đợt sale kết thúc, mình có thể giảm lại còn ba replica.",
+   "collocations": [
+    "scale back to",
+    "scale back the plan",
+    "scale back costs"
+   ]
+  },
+  {
+   "w": "unique constraint",
+   "pos": "noun phrase",
+   "ipa": "/juːˈniːk kənˈstreɪnt/",
+   "vi": "ràng buộc duy nhất",
+   "explain": "Quy tắc trong database không cho phép hai dòng có cùng giá trị ở một cột hoặc nhóm cột.",
+   "example": "A unique constraint on the payment reference stopped the double charge.",
+   "exampleVi": "Unique constraint trên mã tham chiếu thanh toán đã chặn được việc trừ tiền hai lần.",
+   "collocations": [
+    "add a unique constraint",
+    "violate a unique constraint",
+    "unique constraint on"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Apache Kafka 4.2 Documentation: Design",
+   "url": "https://kafka.apache.org/42/design/design/",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Apache Kafka 4.2 Documentation: Basic Kafka Operations",
+   "url": "https://kafka.apache.org/42/operations/basic-kafka-operations/",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring for Apache Kafka Reference: Message Listener Containers",
+   "url": "https://docs.spring.io/spring-kafka/reference/kafka/receiving-messages/message-listener-container.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

@@ -1,0 +1,281 @@
+{
+ "id": "it-java-085",
+ "area": "it",
+ "group": "java-backend",
+ "order": 85,
+ "level": "upper-intermediate",
+ "topic": "testing-cicd",
+ "title": "Debugging a Failing CI Pipeline",
+ "titleVi": "Debug một CI pipeline bị fail",
+ "scenario": "Main is red because Surefire forks keep dying mid-run; a developer and a build engineer trace it to a forkCount change that runs eight unbounded test JVMs on an eight-gigabyte runner, revert it, and plan a tuned fork and heap setup.",
+ "tags": [
+  "ci",
+  "maven",
+  "surefire",
+  "jvm-memory",
+  "troubleshooting"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "Build and platform engineer",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Mark, main has been red since nine this morning. Three builds in a row, all failing in the billing service tests.",
+   "vi": "Mark ơi, nhánh main đỏ từ chín giờ sáng nay rồi. Ba build liên tiếp, đều fail ở phần test của billing service."
+  },
+  {
+   "s": "A",
+   "en": "I saw. Same error every time?",
+   "vi": "Mình thấy rồi. Lần nào cũng cùng một lỗi à?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. Surefire says the forked VM terminated without properly saying goodbye. But the tests pass on my laptop.",
+   "vi": "Ừ. Surefire báo là forked VM bị dừng mà không chào tạm biệt đàng hoàng. Nhưng trên laptop của mình thì test pass hết.",
+   "say": "Yes. Sure fire says the forked VM terminated without properly saying goodbye. But the tests pass on my laptop."
+  },
+  {
+   "s": "A",
+   "en": "That message means the test JVM died, not that a test failed. Either something called System.exit, or the process was killed from outside.",
+   "vi": "Message đó có nghĩa là JVM chạy test đã chết, chứ không phải có test bị fail. Hoặc có chỗ gọi System.exit, hoặc tiến trình bị kill từ bên ngoài.",
+   "say": "That message means the test JVM died, not that a test failed. Either something called system exit, or the process was killed from outside."
+  },
+  {
+   "s": "B",
+   "en": "I already searched for System.exit. Nothing in our code, and no dependency has changed since Friday.",
+   "vi": "Mình tìm System.exit rồi. Code của mình không có, và từ thứ Sáu tới giờ không dependency nào thay đổi.",
+   "say": "I already searched for system exit. Nothing in our code, and no dependency has changed since Friday."
+  },
+  {
+   "s": "A",
+   "en": "Then let's assume it was killed. Is it always the same test class when it dies?",
+   "vi": "Vậy cứ giả sử là nó bị kill. Lúc chết thì có phải luôn là cùng một test class không?"
+  },
+  {
+   "s": "B",
+   "en": "No, it's different every time. Usually somewhere in the middle of the run, around the eight-minute mark.",
+   "vi": "Không, mỗi lần một khác. Thường là đâu đó giữa chừng, khoảng phút thứ tám."
+  },
+  {
+   "s": "A",
+   "en": "A random victim in the middle of the run. That smells like memory. What changed in the build config recently?",
+   "vi": "Nạn nhân ngẫu nhiên, ở giữa lần chạy. Nghe mùi giống chuyện memory. Gần đây config build có gì thay đổi không?"
+  },
+  {
+   "s": "B",
+   "en": "Hmm, Peter merged a change yesterday to speed things up. The fork count went from one to two C.",
+   "vi": "Ừm, hôm qua Peter có merge một thay đổi để chạy nhanh hơn. Fork count đổi từ một lên hai C."
+  },
+  {
+   "s": "A",
+   "en": "There it is. Our runners have four cores and eight gigs of memory. Two C means eight test JVMs running side by side.",
+   "vi": "Đó, ra rồi. Runner của mình có bốn core và tám gig memory. Hai C nghĩa là tám JVM chạy test song song cạnh nhau."
+  },
+  {
+   "s": "B",
+   "en": "But each fork only runs a few test classes. Do they really need that much memory?",
+   "vi": "Nhưng mỗi fork chỉ chạy vài test class thôi mà. Chúng thật sự cần nhiều memory vậy sao?"
+  },
+  {
+   "s": "A",
+   "en": "Nobody set a max heap, so each JVM may take a quarter of the machine's memory. Eight times two gigs is double what we have.",
+   "vi": "Không ai set max heap, nên mỗi JVM có thể phình tới một phần tư memory của máy. Tám lần hai gig là gấp đôi số mình có."
+  },
+  {
+   "s": "B",
+   "en": "So the kernel's out-of-memory killer picks a fork and kills it, and Surefire just sees it vanish. And my laptop has thirty-two gigs, so it never happens there.",
+   "vi": "Vậy là out-of-memory killer của kernel chọn một fork và kill nó, còn Surefire chỉ thấy nó biến mất. Mà laptop mình có ba mươi hai gig nên chuyện này không bao giờ xảy ra.",
+   "say": "So the kernel's out-of-memory killer picks a fork and kills it, and sure fire just sees it vanish. And my laptop has thirty-two gigs, so it never happens there."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. I just checked the runner graphs. Memory hits the ceiling a few seconds before every failure.",
+   "vi": "Chính xác. Mình vừa xem biểu đồ của runner. Memory chạm trần vài giây trước mỗi lần fail."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Should I just revert Peter's change?",
+   "vi": "Ok. Vậy mình revert thay đổi của Peter luôn nhé?"
+  },
+  {
+   "s": "A",
+   "en": "Revert it now to unblock main. Then let's tune it properly instead of giving up on parallel forks.",
+   "vi": "Revert ngay để gỡ chặn cho main. Sau đó mình tinh chỉnh cho đúng, chứ đừng bỏ hẳn việc chạy fork song song."
+  },
+  {
+   "s": "B",
+   "en": "What would you suggest? One fork per core, with an explicit heap in the JVM arguments?",
+   "vi": "Bạn đề xuất sao? Mỗi core một fork, và set heap rõ ràng trong tham số JVM?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. One C, reuse forks on, and about seven hundred megs of heap each. Measure peak memory, and only go higher if there's headroom.",
+   "vi": "Đúng. Một C, bật reuse forks, và mỗi fork khoảng bảy trăm meg heap. Đo memory lúc cao điểm, chỉ tăng thêm nếu còn dư địa."
+  },
+  {
+   "s": "B",
+   "en": "Makes sense. I'll also keep the Surefire dump files as build artifacts, so next time we can see the cause straight away.",
+   "vi": "Hợp lý. Mình cũng sẽ lưu các file dump của Surefire thành build artifact, để lần sau thấy nguyên nhân ngay.",
+   "say": "Makes sense. I'll also keep the sure fire dump files as build artifacts, so next time we can see the cause straight away."
+  },
+  {
+   "s": "A",
+   "en": "Good. And post a short note in the team channel. Peter's idea was right, the numbers just needed a limit.",
+   "vi": "Tốt. Và đăng một ghi chú ngắn lên channel của team nhé. Ý tưởng của Peter đúng mà, chỉ là các con số cần có giới hạn."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "in a row",
+   "pos": "phrase",
+   "ipa": "/ɪn ə roʊ/",
+   "vi": "liên tiếp",
+   "explain": "Xảy ra nhiều lần liền nhau, không bị ngắt quãng.",
+   "example": "The nightly backup has failed three nights in a row.",
+   "exampleVi": "Bản backup hằng đêm đã fail ba đêm liên tiếp.",
+   "collocations": [
+    "three times in a row",
+    "two days in a row",
+    "fail in a row"
+   ]
+  },
+  {
+   "w": "smells like",
+   "pos": "verb phrase",
+   "ipa": "/smelz laɪk/",
+   "vi": "nghe có vẻ là, có mùi của",
+   "explain": "Cách nói thân mật khi các dấu hiệu gợi ý về một nguyên nhân nào đó.",
+   "example": "Timeouts only at peak hours? That smells like pool exhaustion.",
+   "exampleVi": "Chỉ timeout vào giờ cao điểm à? Nghe có mùi cạn connection pool.",
+   "collocations": [
+    "that smells like",
+    "smells like a race condition",
+    "something smells off"
+   ]
+  },
+  {
+   "w": "side by side",
+   "pos": "phrase",
+   "ipa": "/saɪd baɪ saɪd/",
+   "vi": "song song, cạnh nhau",
+   "explain": "Chạy hoặc đặt cùng lúc bên cạnh nhau.",
+   "example": "We ran the old and new versions side by side for a week and compared results.",
+   "exampleVi": "Tụi mình chạy bản cũ và bản mới song song một tuần rồi so sánh kết quả.",
+   "collocations": [
+    "run side by side",
+    "side by side comparison",
+    "live side by side"
+   ]
+  },
+  {
+   "w": "out-of-memory killer",
+   "pos": "noun phrase",
+   "ipa": "/ˌaʊt əv ˈmeməri ˈkɪlər/",
+   "vi": "cơ chế OOM killer của Linux",
+   "explain": "Cơ chế của kernel Linux tự kill một tiến trình khi máy hết RAM, không báo trước cho ứng dụng.",
+   "example": "The out-of-memory killer chose the database process, which took the whole site down.",
+   "exampleVi": "OOM killer đã chọn tiến trình database, làm sập cả website.",
+   "collocations": [
+    "killed by the out-of-memory killer",
+    "trigger the out-of-memory killer",
+    "OOM killer logs"
+   ]
+  },
+  {
+   "w": "hits the ceiling",
+   "pos": "verb phrase",
+   "ipa": "/hɪts ðə ˈsiːlɪŋ/",
+   "vi": "chạm trần, đạt giới hạn",
+   "explain": "Đạt tới mức tối đa cho phép và không thể tăng thêm.",
+   "example": "CPU hits the ceiling every time the report job starts.",
+   "exampleVi": "CPU chạm trần mỗi khi job báo cáo bắt đầu chạy.",
+   "collocations": [
+    "memory hits the ceiling",
+    "hit the ceiling",
+    "close to the ceiling"
+   ]
+  },
+  {
+   "w": "revert",
+   "pos": "verb",
+   "ipa": "/rɪˈvɝːt/",
+   "vi": "hoàn tác commit",
+   "explain": "Tạo một commit mới để hủy tác dụng của một thay đổi trước đó.",
+   "example": "Let's revert the config change and investigate on a branch.",
+   "exampleVi": "Mình revert thay đổi config rồi điều tra trên một nhánh riêng.",
+   "collocations": [
+    "revert a commit",
+    "revert the change",
+    "revert and retry"
+   ]
+  },
+  {
+   "w": "unblock",
+   "pos": "verb",
+   "ipa": "/ʌnˈblɑːk/",
+   "vi": "gỡ chặn, giúp người khác làm tiếp",
+   "explain": "Xử lý một vấn đề đang khiến người khác hoặc quy trình không thể tiếp tục.",
+   "example": "Can you review my fix first? It will unblock the release.",
+   "exampleVi": "Bạn review bản fix của mình trước được không? Nó sẽ gỡ chặn cho bản release.",
+   "collocations": [
+    "unblock main",
+    "unblock the team",
+    "unblock the release"
+   ]
+  },
+  {
+   "w": "giving up on",
+   "pos": "phrasal verb",
+   "ipa": "/ˈɡɪvɪŋ ʌp ɑːn/",
+   "vi": "từ bỏ",
+   "explain": "Ngừng cố gắng với một ý tưởng hay giải pháp.",
+   "example": "We're not giving up on caching, we just need a shorter time to live.",
+   "exampleVi": "Tụi mình không từ bỏ cache đâu, chỉ cần thời gian sống ngắn hơn thôi.",
+   "collocations": [
+    "give up on an idea",
+    "not giving up on",
+    "gave up on it"
+   ]
+  },
+  {
+   "w": "headroom",
+   "pos": "noun",
+   "ipa": "/ˈhedruːm/",
+   "vi": "dư địa, khoảng trống tài nguyên",
+   "explain": "Phần tài nguyên còn dư so với mức sử dụng hiện tại, để chịu được lúc tải tăng.",
+   "example": "We keep thirty percent CPU headroom for traffic spikes.",
+   "exampleVi": "Tụi mình giữ ba mươi phần trăm CPU dư địa cho những lúc traffic tăng đột biến.",
+   "collocations": [
+    "enough headroom",
+    "leave some headroom",
+    "memory headroom"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Maven Surefire Plugin: Fork Options and Parallel Test Execution",
+   "url": "https://maven.apache.org/surefire/maven-surefire-plugin/examples/fork-options-and-parallel-execution.html",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

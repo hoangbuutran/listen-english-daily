@@ -1,0 +1,309 @@
+{
+ "id": "it-java-016",
+ "area": "it",
+ "group": "java-backend",
+ "order": 16,
+ "level": "advanced",
+ "topic": "spring",
+ "title": "Propagation and Isolation Levels",
+ "titleVi": "Propagation và mức isolation",
+ "scenario": "In a design meeting about a payout batch, an architect, a developer and a database engineer weigh REQUIRES_NEW for an audit writer against connection pool exhaustion, and discover that an isolation setting on a joined transaction was silently ignored.",
+ "tags": [
+  "spring",
+  "transactions",
+  "propagation",
+  "isolation",
+  "connection-pool",
+  "design-meeting"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Ryan",
+   "gender": "male",
+   "role": "Software architect",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Anna",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_heart"
+  },
+  "C": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Database engineer",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Okay, payouts. Compliance wants a record of every payout attempt, including the ones that fail and roll back. Anna, you've got a proposal?",
+   "vi": "Rồi, tới payout. Bên compliance muốn có bản ghi cho mọi lần thử payout, kể cả những lần lỗi và bị rollback. Anna, bạn có đề xuất rồi phải không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. The audit writer gets its own transaction with propagation REQUIRES_NEW. So even if the payout rolls back, the audit row is already committed.",
+   "vi": "Đúng. Audit writer sẽ có transaction riêng với propagation REQUIRES_NEW. Nên dù payout bị rollback, dòng audit vẫn đã được commit.",
+   "say": "Yes. The audit writer gets its own transaction with propagation requires new. So even if the payout rolls back, the audit row is already committed."
+  },
+  {
+   "s": "C",
+   "en": "That works logically, but how many connections does one payout hold at that moment?",
+   "vi": "Về logic thì được, nhưng tại thời điểm đó một payout giữ bao nhiêu connection?"
+  },
+  {
+   "s": "B",
+   "en": "Two, I guess. The outer one stays open and suspended, while the audit writer borrows a second one from the pool.",
+   "vi": "Chắc là hai. Connection bên ngoài vẫn mở và bị tạm treo, trong khi audit writer mượn thêm một connection nữa từ pool."
+  },
+  {
+   "s": "C",
+   "en": "Right. And the Hikari pool on that service has ten connections, with up to twenty worker threads during the nightly batch.",
+   "vi": "Đúng. Mà Hikari pool của service đó có mười connection, trong khi batch ban đêm chạy tới hai mươi worker thread."
+  },
+  {
+   "s": "A",
+   "en": "So ten threads grab the outer connections, all ten ask for an inner one, and nobody can get one.",
+   "vi": "Vậy mười thread chiếm hết connection bên ngoài, cả mười lại xin thêm một connection bên trong, và không ai lấy được."
+  },
+  {
+   "s": "C",
+   "en": "Exactly. Everyone waits thirty seconds for the connection timeout, and the whole batch stalls. The Spring docs warn about this specifically.",
+   "vi": "Chính xác. Ai cũng chờ ba mươi giây tới connection timeout, và cả batch bị đứng. Tài liệu Spring cảnh báo đúng trường hợp này."
+  },
+  {
+   "s": "B",
+   "en": "Couldn't we use NESTED instead? It's just a savepoint on the same connection.",
+   "vi": "Hay mình dùng NESTED? Nó chỉ là một savepoint trên cùng connection thôi.",
+   "say": "Couldn't we use nested instead? It's just a save point on the same connection."
+  },
+  {
+   "s": "A",
+   "en": "That doesn't meet the requirement. If the outer transaction rolls back, everything after the savepoint goes with it, so the audit row disappears too.",
+   "vi": "Cách đó không đáp ứng yêu cầu. Nếu transaction bên ngoài rollback thì mọi thứ sau savepoint cũng mất theo, nên dòng audit cũng biến mất.",
+   "say": "That doesn't meet the requirement. If the outer transaction rolls back, everything after the save point goes with it, so the audit row disappears too."
+  },
+  {
+   "s": "B",
+   "en": "True. So we keep REQUIRES_NEW, cap the batch at eight threads, and leave the pool at ten?",
+   "vi": "Đúng thật. Vậy mình giữ REQUIRES_NEW, giới hạn batch ở tám thread, và để pool ở mười?",
+   "say": "True. So we keep requires new, cap the batch at eight threads, and leave the pool at ten?"
+  },
+  {
+   "s": "C",
+   "en": "That gives us headroom. The rule of thumb is more connections than concurrent threads, by at least one. I'd also alert on pending connection requests.",
+   "vi": "Như vậy là có dư địa. Nguyên tắc chung là số connection phải nhiều hơn số thread chạy đồng thời, ít nhất là một. Mình cũng sẽ đặt alert cho số request đang chờ connection."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. Now the second part. Anna, I saw the payout method is annotated with isolation SERIALIZABLE. What's that protecting against?",
+   "vi": "Đồng ý. Giờ tới phần hai. Anna, mình thấy method payout được đánh annotation isolation SERIALIZABLE. Nó đang bảo vệ khỏi chuyện gì vậy?",
+   "say": "Agreed. Now the second part. Anna, I saw the payout method is annotated with isolation serialize-able. What's that protecting against?"
+  },
+  {
+   "s": "B",
+   "en": "Two batch instances picking up the same payout. Postgres defaults to READ COMMITTED, so I thought serializable would be safer.",
+   "vi": "Hai instance batch cùng nhận một payout. Postgres mặc định là READ COMMITTED, nên mình nghĩ serializable sẽ an toàn hơn.",
+   "say": "Two batch instances picking up the same payout. Postgres defaults to read committed, so I thought serialize-able would be safer."
+  },
+  {
+   "s": "C",
+   "en": "Safer, but not free. Under serializable, Postgres aborts conflicting transactions with a serialization failure, and you have to retry them. Do we have retry logic?",
+   "vi": "An toàn hơn nhưng không miễn phí. Ở mức serializable, Postgres sẽ hủy các transaction xung đột với lỗi serialization failure, và mình phải retry chúng. Mình có logic retry chưa?",
+   "say": "Safer, but not free. Under serialize-able, Postgres aborts conflicting transactions with a serialization failure, and you have to retry them. Do we have retry logic?"
+  },
+  {
+   "s": "B",
+   "en": "No, we don't. And the annotation is on an inner method, if that matters.",
+   "vi": "Chưa có. Mà annotation đó nằm trên một method bên trong, không biết có ảnh hưởng gì không."
+  },
+  {
+   "s": "A",
+   "en": "It does. That method joins the caller's transaction with REQUIRED, so its isolation setting is silently ignored. It was never serializable in the first place.",
+   "vi": "Có đấy. Method đó tham gia vào transaction của bên gọi với REQUIRED, nên cấu hình isolation của nó bị âm thầm bỏ qua. Ngay từ đầu nó đã không hề là serializable.",
+   "say": "It does. That method joins the caller's transaction with required, so its isolation setting is silently ignored. It was never serialize-able in the first place."
+  },
+  {
+   "s": "B",
+   "en": "Oh. So it's been protecting nothing.",
+   "vi": "Ồ. Vậy là nó chẳng bảo vệ được gì cả."
+  },
+  {
+   "s": "C",
+   "en": "Right. For this case, a conditional update is simpler: set the status to processing only where it's still pending, and check that exactly one row changed.",
+   "vi": "Đúng. Với trường hợp này, một câu update có điều kiện đơn giản hơn: chỉ chuyển status sang processing khi nó vẫn đang pending, và kiểm tra đúng một dòng bị thay đổi."
+  },
+  {
+   "s": "A",
+   "en": "Good. So the decisions: REQUIRES_NEW for the audit writer, the batch capped at eight threads, a pending-connections alert, and a conditional update instead of serializable.",
+   "vi": "Tốt. Vậy chốt lại: REQUIRES_NEW cho audit writer, batch giới hạn tám thread, alert cho connection đang chờ, và update có điều kiện thay cho serializable.",
+   "say": "Good. So the decisions: requires new for the audit writer, the batch capped at eight threads, a pending-connections alert, and a conditional update instead of serialize-able."
+  },
+  {
+   "s": "B",
+   "en": "I'll update the design doc and open the PR tomorrow. Should I also make the transaction manager validate existing transactions, so mismatches fail loudly?",
+   "vi": "Mình sẽ cập nhật design doc và mở PR ngày mai. Có nên bật cho transaction manager validate các transaction đang có, để cấu hình lệch nhau thì báo lỗi rõ ràng không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, at least in tests. Let's see what else it catches.",
+   "vi": "Có, ít nhất là trong test. Để xem nó còn bắt được gì nữa."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "propagation",
+   "pos": "noun",
+   "ipa": "/ˌprɑːpəˈɡeɪʃən/",
+   "vi": "propagation, cách lan truyền transaction",
+   "explain": "Thiết lập quyết định method sẽ tham gia transaction đang có hay mở transaction mới.",
+   "example": "The default propagation joins the existing transaction if there is one.",
+   "exampleVi": "Propagation mặc định sẽ tham gia transaction đang có nếu có.",
+   "collocations": [
+    "propagation level",
+    "default propagation",
+    "change the propagation"
+   ]
+  },
+  {
+   "w": "suspended",
+   "pos": "adjective",
+   "ipa": "/səˈspendɪd/",
+   "vi": "bị tạm treo",
+   "explain": "Transaction bên ngoài tạm dừng nhưng vẫn giữ connection trong lúc transaction mới chạy.",
+   "example": "While the inner transaction runs, the outer one is suspended but keeps its locks.",
+   "exampleVi": "Trong lúc transaction bên trong chạy, transaction bên ngoài bị tạm treo nhưng vẫn giữ lock.",
+   "collocations": [
+    "stay suspended",
+    "the suspended transaction"
+   ]
+  },
+  {
+   "w": "stalls",
+   "pos": "verb",
+   "ipa": "/stɔːlz/",
+   "vi": "bị đứng, khựng lại",
+   "explain": "Một quá trình ngừng tiến triển dù chưa lỗi hẳn.",
+   "example": "When the disk fills up, the whole pipeline stalls without any clear error.",
+   "exampleVi": "Khi ổ đĩa đầy, cả pipeline bị đứng mà không có lỗi gì rõ ràng.",
+   "collocations": [
+    "the batch stalls",
+    "progress stalls"
+   ]
+  },
+  {
+   "w": "savepoint",
+   "pos": "noun",
+   "ipa": "/ˈseɪvpɔɪnt/",
+   "vi": "savepoint, điểm lưu trong transaction",
+   "explain": "Điểm đánh dấu bên trong transaction để có thể rollback một phần về đó.",
+   "example": "If one item fails, we roll back to the savepoint and continue with the next one.",
+   "exampleVi": "Nếu một item lỗi, mình rollback về savepoint rồi làm tiếp item sau.",
+   "collocations": [
+    "create a savepoint",
+    "roll back to a savepoint"
+   ]
+  },
+  {
+   "w": "headroom",
+   "pos": "noun",
+   "ipa": "/ˈhedruːm/",
+   "vi": "dư địa, khoảng dự phòng",
+   "explain": "Phần năng lực còn trống để chịu thêm tải mà hệ thống không bị quá tải.",
+   "example": "Keep some headroom in the pool for health checks and admin queries.",
+   "exampleVi": "Giữ lại chút dư địa trong pool cho health check và các query quản trị.",
+   "collocations": [
+    "leave some headroom",
+    "enough headroom",
+    "headroom for spikes"
+   ]
+  },
+  {
+   "w": "rule of thumb",
+   "pos": "idiom",
+   "ipa": "/ˌruːl əv ˈθʌm/",
+   "vi": "nguyên tắc kinh nghiệm",
+   "explain": "Quy tắc đơn giản dựa trên kinh nghiệm, không chính xác tuyệt đối nhưng hữu ích.",
+   "example": "As a rule of thumb, set the client timeout below the server timeout.",
+   "exampleVi": "Theo kinh nghiệm, hãy đặt timeout của client thấp hơn timeout của server.",
+   "collocations": [
+    "as a rule of thumb",
+    "a good rule of thumb"
+   ]
+  },
+  {
+   "w": "serialization failure",
+   "pos": "noun phrase",
+   "ipa": "/ˌsɪriələˈzeɪʃən ˈfeɪljər/",
+   "vi": "lỗi serialization failure",
+   "explain": "Lỗi database trả về khi các transaction chạy đồng thời xung đột ở mức serializable, cần chạy lại.",
+   "example": "The job retries up to three times when it hits a serialization failure.",
+   "exampleVi": "Job sẽ retry tối đa ba lần khi gặp lỗi serialization failure.",
+   "collocations": [
+    "hit a serialization failure",
+    "retry on serialization failure"
+   ]
+  },
+  {
+   "w": "silently ignored",
+   "pos": "verb phrase",
+   "ipa": "/ˈsaɪləntli ɪɡˈnɔːrd/",
+   "vi": "bị âm thầm bỏ qua",
+   "explain": "Cấu hình không có tác dụng nhưng cũng không báo lỗi hay cảnh báo gì.",
+   "example": "The timeout property was silently ignored because of a typo in its name.",
+   "exampleVi": "Thuộc tính timeout bị âm thầm bỏ qua vì gõ sai tên.",
+   "collocations": [
+    "be silently ignored",
+    "silently ignored setting"
+   ]
+  },
+  {
+   "w": "in the first place",
+   "pos": "idiom",
+   "ipa": "/ɪn ðə ˌfɝːst ˈpleɪs/",
+   "vi": "ngay từ đầu",
+   "explain": "Nhấn mạnh rằng điều gì đó đã không đúng ngay từ lúc bắt đầu.",
+   "example": "Why did we cache this endpoint in the first place?",
+   "exampleVi": "Tại sao ngay từ đầu mình lại cache endpoint này?",
+   "collocations": [
+    "never worked in the first place",
+    "why ... in the first place"
+   ]
+  },
+  {
+   "w": "fail loudly",
+   "pos": "verb phrase",
+   "ipa": "/feɪl ˈlaʊdli/",
+   "vi": "báo lỗi rõ ràng, không im lặng",
+   "explain": "Khi có sai sót thì ném lỗi ngay để người khác thấy, thay vì âm thầm chạy sai.",
+   "example": "Misconfigured jobs should fail loudly instead of skipping records.",
+   "exampleVi": "Job cấu hình sai nên báo lỗi rõ ràng thay vì lặng lẽ bỏ qua bản ghi.",
+   "collocations": [
+    "fail loudly in tests",
+    "make it fail loudly"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Framework Reference: Transaction Propagation",
+   "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Framework Reference: Using @Transactional",
+   "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

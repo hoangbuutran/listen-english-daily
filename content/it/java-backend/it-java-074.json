@@ -1,0 +1,288 @@
+{
+ "id": "it-java-074",
+ "area": "it",
+ "group": "java-backend",
+ "order": 74,
+ "level": "upper-intermediate",
+ "topic": "security-reliability",
+ "title": "Preventing Broken Access Control",
+ "titleVi": "Ngăn chặn lỗi phân quyền",
+ "scenario": "A tech lead and a developer go through two pentest findings in a refunds service: a store manager can approve refunds for other stores, and a broad request matcher declared first lets support agents reach admin endpoints; they add a shared authorization bean, deny by default and a role test matrix.",
+ "tags": [
+  "security",
+  "access-control",
+  "spring-security",
+  "method-security",
+  "pentest"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Phuong",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Mike",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Mike, the pentest report for the refunds service just came in. Two high findings, and both are about access control. Have you got twenty minutes?",
+   "vi": "Mike, report pentest của service refund vừa về. Có hai lỗi mức cao, và cả hai đều liên quan tới phân quyền. Em có hai mươi phút không?",
+   "say": "Mike, the pen test report for the refunds service just came in. Two high findings, and both are about access control. Have you got twenty minutes?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. Is one of them the store manager issue? I saw a ticket about it this morning.",
+   "vi": "Dạ có ạ. Một trong hai có phải vụ store manager không chị? Sáng nay em có thấy một ticket về nó."
+  },
+  {
+   "s": "A",
+   "en": "That's the first one. The tester signed in as the manager of store twelve and approved a refund for store forty. The API happily accepted it.",
+   "vi": "Đúng là cái đầu tiên. Người test đăng nhập bằng tài khoản manager của cửa hàng số mười hai, rồi duyệt refund cho cửa hàng số bốn mươi. API vui vẻ chấp nhận luôn."
+  },
+  {
+   "s": "B",
+   "en": "But that endpoint already requires the manager role.",
+   "vi": "Nhưng endpoint đó đã yêu cầu role manager rồi mà chị."
+  },
+  {
+   "s": "A",
+   "en": "It checks the role, not the scope of the role. Being a manager doesn't make you the manager of every store.",
+   "vi": "Nó kiểm tra role, chứ không kiểm tra phạm vi của role đó. Là manager không có nghĩa là em được làm manager của mọi cửa hàng."
+  },
+  {
+   "s": "B",
+   "en": "Okay, so we compare the refund's store with the stores listed in the user's token?",
+   "vi": "Dạ, vậy mình so sánh cửa hàng của refund với danh sách cửa hàng trong token của user ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, but not by hand in each controller. Put the rule in one authorization bean and call it from a pre-authorize annotation, so every method shares it.",
+   "vi": "Đúng, nhưng đừng viết tay trong từng controller. Đưa rule vào một authorization bean rồi gọi nó từ annotation PreAuthorize, để mọi method dùng chung."
+  },
+  {
+   "s": "B",
+   "en": "Couldn't I use post-authorize instead? Load the refund, then check the store on the returned object. It's simpler.",
+   "vi": "Em dùng PostAuthorize được không chị? Load refund lên rồi kiểm tra cửa hàng trên object trả về. Vậy đơn giản hơn."
+  },
+  {
+   "s": "A",
+   "en": "Not on an approve method. Post-authorize runs after the method body, so the refund would already be approved by the time it says no.",
+   "vi": "Với method approve thì không được. PostAuthorize chạy sau khi thân method đã chạy xong, nên tới lúc nó từ chối thì refund đã được duyệt rồi."
+  },
+  {
+   "s": "B",
+   "en": "Ah, that would be bad. What's the second finding?",
+   "vi": "À, vậy thì tệ thật. Còn lỗi thứ hai là gì ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Support agents can change the daily refund limit. That endpoint sits under the admin path, which is supposed to be admin only.",
+   "vi": "Nhân viên support đổi được hạn mức refund mỗi ngày. Endpoint đó nằm dưới đường dẫn admin, lẽ ra chỉ admin mới dùng được."
+  },
+  {
+   "s": "B",
+   "en": "That's weird. We do have a matcher for the admin path in the security filter chain.",
+   "vi": "Lạ nhỉ. Mình có khai báo matcher cho đường dẫn admin trong SecurityFilterChain mà."
+  },
+  {
+   "s": "A",
+   "en": "We do, but the rule for the whole API path, just authenticated, is declared above it. Rules are checked in order, and the first match wins.",
+   "vi": "Có, nhưng rule cho toàn bộ đường dẫn API, chỉ cần authenticated, lại được khai báo phía trên nó. Các rule được kiểm tra theo thứ tự, và rule nào khớp trước thì thắng."
+  },
+  {
+   "s": "B",
+   "en": "Oh no. So the admin rule never even runs. That's a one-line reorder.",
+   "vi": "Chết. Vậy là rule admin không bao giờ được chạy tới. Chỉ cần đổi thứ tự một dòng."
+  },
+  {
+   "s": "A",
+   "en": "Reorder it, but also end the chain with any request, deny all. Then a new endpoint that nobody wrote a rule for is closed by default.",
+   "vi": "Đổi thứ tự, nhưng cũng kết thúc chuỗi rule bằng anyRequest denyAll. Như vậy endpoint mới mà chưa ai viết rule thì mặc định bị chặn."
+  },
+  {
+   "s": "B",
+   "en": "Won't that break things like the health check, or even the error page?",
+   "vi": "Vậy không làm hỏng mấy thứ như health check, hay cả trang error luôn sao chị?"
+  },
+  {
+   "s": "A",
+   "en": "It will if we forget them, so permit the health endpoint and the error path explicitly. Our tests should catch anything else we missed.",
+   "vi": "Sẽ hỏng nếu mình quên, nên phải permit rõ ràng endpoint health và đường dẫn error. Còn thiếu chỗ nào nữa thì test của mình phải bắt được."
+  },
+  {
+   "s": "B",
+   "en": "About tests, the current ones only call endpoints as an admin. That's probably why we missed both of these.",
+   "vi": "Nói tới test, mấy test hiện tại chỉ gọi endpoint bằng quyền admin thôi. Chắc vì vậy mà mình bỏ sót cả hai lỗi."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Build a test matrix: every endpoint against every role, plus a manager from the wrong store. Test the denials, not just the happy path.",
+   "vi": "Chính xác. Làm một test matrix: mọi endpoint với mọi role, thêm trường hợp manager của sai cửa hàng. Test cả các trường hợp bị từ chối, chứ không chỉ happy path."
+  },
+  {
+   "s": "B",
+   "en": "I'll fix the matcher order and the deny-all today, and the store check by Wednesday. Should I ask the testers for a retest then?",
+   "vi": "Hôm nay em sửa thứ tự matcher và phần deny-all, còn phần kiểm tra cửa hàng thì xong trước thứ Tư. Lúc đó em nhờ bên pentest test lại luôn nhé chị?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, request a retest for both findings. We don't sign off the release until they're closed.",
+   "vi": "Ừ, yêu cầu test lại cả hai lỗi. Chưa đóng được thì mình chưa duyệt release."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "finding",
+   "pos": "noun",
+   "ipa": "/ˈfaɪndɪŋ/",
+   "vi": "lỗi/phát hiện trong báo cáo kiểm thử",
+   "explain": "Một vấn đề được ghi lại trong báo cáo audit hay pentest, thường kèm mức độ nghiêm trọng.",
+   "example": "The audit had one critical finding about exposed admin credentials.",
+   "exampleVi": "Đợt audit có một phát hiện nghiêm trọng về thông tin đăng nhập admin bị lộ.",
+   "collocations": [
+    "a high finding",
+    "close a finding",
+    "address the findings"
+   ]
+  },
+  {
+   "w": "happily",
+   "pos": "adverb",
+   "ipa": "/ˈhæpəli/",
+   "vi": "vui vẻ, không chút do dự (mỉa mai)",
+   "explain": "Trong IT hay dùng để nói hệ thống chấp nhận một thứ lẽ ra phải từ chối.",
+   "example": "The parser happily accepts dates like February thirty-first.",
+   "exampleVi": "Parser vui vẻ chấp nhận cả những ngày như ba mươi mốt tháng Hai.",
+   "collocations": [
+    "happily accept",
+    "happily return",
+    "happily ignore"
+   ]
+  },
+  {
+   "w": "scope",
+   "pos": "noun",
+   "ipa": "/skoʊp/",
+   "vi": "phạm vi",
+   "explain": "Giới hạn mà một quyền hay một vai trò được áp dụng.",
+   "example": "A team lead's approval scope covers only their own team's expenses.",
+   "exampleVi": "Phạm vi duyệt của team lead chỉ bao gồm chi phí của team họ.",
+   "collocations": [
+    "the scope of a role",
+    "out of scope",
+    "limit the scope"
+   ]
+  },
+  {
+   "w": "by hand",
+   "pos": "adverb phrase",
+   "ipa": "/baɪ hænd/",
+   "vi": "làm thủ công",
+   "explain": "Tự viết hoặc làm từng chỗ một thay vì dùng một cơ chế chung hay tự động.",
+   "example": "We used to edit the config files by hand on every server.",
+   "exampleVi": "Trước đây tụi mình sửa file config thủ công trên từng server.",
+   "collocations": [
+    "do it by hand",
+    "write by hand",
+    "check by hand"
+   ]
+  },
+  {
+   "w": "the first match wins",
+   "pos": "phrase",
+   "ipa": "/ðə fɝːst mætʃ wɪnz/",
+   "vi": "quy tắc khớp đầu tiên được áp dụng",
+   "explain": "Khi nhiều rule được kiểm tra theo thứ tự, rule đầu tiên khớp sẽ quyết định kết quả.",
+   "example": "In our routing table the first match wins, so put specific routes on top.",
+   "exampleVi": "Trong bảng routing của tụi mình rule khớp đầu tiên được áp dụng, nên đặt route cụ thể lên trên.",
+   "collocations": [
+    "the first match wins",
+    "first matching rule",
+    "order of matchers"
+   ]
+  },
+  {
+   "w": "closed by default",
+   "pos": "adjective phrase",
+   "ipa": "/kloʊzd baɪ dɪˈfɔːlt/",
+   "vi": "mặc định bị chặn",
+   "explain": "Nguyên tắc deny by default: thứ gì chưa được cho phép rõ ràng thì bị từ chối.",
+   "example": "Our firewall is closed by default, and each port needs an approved ticket.",
+   "exampleVi": "Firewall của tụi mình mặc định chặn hết, mỗi port cần một ticket được duyệt.",
+   "collocations": [
+    "closed by default",
+    "deny by default",
+    "secure by default"
+   ]
+  },
+  {
+   "w": "explicitly",
+   "pos": "adverb",
+   "ipa": "/ɪkˈsplɪsɪtli/",
+   "vi": "một cách rõ ràng",
+   "explain": "Nói hoặc khai báo rõ ràng, không dựa vào giá trị mặc định.",
+   "example": "Set the time zone explicitly instead of relying on the server default.",
+   "exampleVi": "Hãy đặt múi giờ một cách rõ ràng thay vì dựa vào mặc định của server.",
+   "collocations": [
+    "explicitly allow",
+    "explicitly configure",
+    "state explicitly"
+   ]
+  },
+  {
+   "w": "happy path",
+   "pos": "noun phrase",
+   "ipa": "/ˈhæpi pæθ/",
+   "vi": "luồng chạy bình thường, không lỗi",
+   "explain": "Kịch bản mọi thứ đều đúng như mong đợi, không có lỗi hay đầu vào xấu.",
+   "example": "The demo only covered the happy path, so nobody saw the timeout bug.",
+   "exampleVi": "Buổi demo chỉ chạy luồng suôn sẻ, nên không ai thấy bug timeout.",
+   "collocations": [
+    "test the happy path",
+    "beyond the happy path",
+    "happy path only"
+   ]
+  },
+  {
+   "w": "retest",
+   "pos": "noun",
+   "ipa": "/ˈriːtest/",
+   "vi": "đợt kiểm thử lại",
+   "explain": "Lần kiểm tra lại sau khi đã sửa lỗi, để xác nhận lỗi đã được đóng.",
+   "example": "We booked a retest with the security vendor for next Monday.",
+   "exampleVi": "Tụi mình đã đặt lịch kiểm thử lại với bên bảo mật vào thứ Hai tới.",
+   "collocations": [
+    "request a retest",
+    "pass the retest",
+    "schedule a retest"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "OWASP Cheat Sheet Series: Authorization",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Security Reference: Method Security",
+   "url": "https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

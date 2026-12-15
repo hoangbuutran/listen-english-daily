@@ -1,0 +1,264 @@
+{
+ "id": "gen-088",
+ "area": "general",
+ "group": "elementary",
+ "order": 188,
+ "level": "elementary",
+ "topic": "university",
+ "title": "Choosing a major",
+ "titleVi": "Chọn chuyên ngành",
+ "scenario": "On move-in day in a shared student apartment, two new roommates talk about their majors: Khoa studies engineering like his dad, while Rachel can't choose between business and art until he suggests graphic design.",
+ "tags": [
+  "university",
+  "major",
+  "roommates",
+  "decisions"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "First-year engineering student",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "First-year student",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi, are you my new roommate? I'm Khoa.",
+   "vi": "Chào, bạn là bạn cùng phòng mới của mình hả? Mình là Khoa.",
+   "say": "Hi, are you my new room mate? I'm Khoa."
+  },
+  {
+   "s": "B",
+   "en": "Hi, Khoa! I'm Rachel. Sorry about all these boxes.",
+   "vi": "Chào Khoa! Mình là Rachel. Xin lỗi vì đống thùng này nhé."
+  },
+  {
+   "s": "A",
+   "en": "Don't worry. So, what's your major?",
+   "vi": "Không sao đâu. Mà bạn học chuyên ngành gì?"
+  },
+  {
+   "s": "B",
+   "en": "Well, that's a hard question. I haven't decided yet.",
+   "vi": "Ừm, câu này khó đấy. Mình chưa quyết định."
+  },
+  {
+   "s": "A",
+   "en": "Really? What are you interested in?",
+   "vi": "Thật à? Bạn thích lĩnh vực gì?"
+  },
+  {
+   "s": "B",
+   "en": "I love drawing. But my parents want me to study business.",
+   "vi": "Mình mê vẽ. Nhưng bố mẹ muốn mình học kinh doanh."
+  },
+  {
+   "s": "A",
+   "en": "I see. Business is a safe choice, I guess.",
+   "vi": "Mình hiểu. Chắc kinh doanh là lựa chọn an toàn."
+  },
+  {
+   "s": "B",
+   "en": "That's exactly what they say. What about you?",
+   "vi": "Bố mẹ mình cũng nói y như vậy. Còn bạn?"
+  },
+  {
+   "s": "A",
+   "en": "I'm majoring in engineering. Electrical engineering.",
+   "vi": "Mình học ngành kỹ thuật. Kỹ thuật điện."
+  },
+  {
+   "s": "B",
+   "en": "Wow. You must be good at math.",
+   "vi": "Chà. Chắc bạn giỏi toán lắm."
+  },
+  {
+   "s": "A",
+   "en": "I'm okay. Honestly, my dad's an engineer, so it was an easy choice.",
+   "vi": "Cũng tạm. Nói thật, bố mình là kỹ sư, nên mình chọn cũng dễ."
+  },
+  {
+   "s": "B",
+   "en": "You're lucky. I keep changing my mind every week.",
+   "vi": "Bạn sướng thật. Mình thì tuần nào cũng đổi ý."
+  },
+  {
+   "s": "A",
+   "en": "Have you heard of graphic design? It mixes art and business.",
+   "vi": "Bạn nghe về thiết kế đồ họa chưa? Ngành đó kết hợp cả nghệ thuật lẫn kinh doanh."
+  },
+  {
+   "s": "B",
+   "en": "Graphic design? Hmm, that's actually not a bad idea.",
+   "vi": "Thiết kế đồ họa à? Ừm, thật ra ý đó cũng không tệ."
+  },
+  {
+   "s": "A",
+   "en": "You don't have to decide now. Take a class first and see.",
+   "vi": "Bạn đâu cần quyết định ngay. Cứ học thử một lớp trước rồi xem sao."
+  },
+  {
+   "s": "B",
+   "en": "Good point. Thanks, Khoa. I think you'll be a great roommate.",
+   "vi": "Có lý đấy. Cảm ơn Khoa. Mình nghĩ bạn sẽ là một bạn cùng phòng tuyệt vời.",
+   "say": "Good point. Thanks, Khoa. I think you'll be a great room mate."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "roommate",
+   "pos": "noun",
+   "ipa": "/ˈruːmmeɪt/",
+   "vi": "bạn cùng phòng",
+   "explain": "Người ở chung phòng với bạn, nhất là ở ký túc xá.",
+   "example": "My roommate always plays music late at night.",
+   "exampleVi": "Bạn cùng phòng của mình đêm nào cũng mở nhạc khuya.",
+   "collocations": [
+    "a new roommate",
+    "share a room with a roommate",
+    "college roommate"
+   ]
+  },
+  {
+   "w": "major",
+   "pos": "noun",
+   "ipa": "/ˈmeɪdʒər/",
+   "vi": "chuyên ngành",
+   "explain": "Môn học chính mà sinh viên chọn học ở đại học.",
+   "example": "Her major is economics, but she loves music.",
+   "exampleVi": "Chuyên ngành của cô ấy là kinh tế, nhưng cô ấy mê âm nhạc.",
+   "collocations": [
+    "What's your major?",
+    "choose a major",
+    "change your major"
+   ]
+  },
+  {
+   "w": "decide",
+   "pos": "verb",
+   "ipa": "/dɪˈsaɪd/",
+   "vi": "quyết định",
+   "explain": "Chọn một điều sau khi suy nghĩ.",
+   "example": "We can't decide where to go for dinner.",
+   "exampleVi": "Tụi mình không quyết được đi ăn tối ở đâu.",
+   "collocations": [
+    "decide to do something",
+    "haven't decided yet",
+    "hard to decide"
+   ]
+  },
+  {
+   "w": "interested in",
+   "pos": "phrase",
+   "ipa": "/ˈɪntrəstɪd ɪn/",
+   "vi": "quan tâm đến, thích",
+   "explain": "Thích và muốn tìm hiểu thêm về một điều gì đó.",
+   "example": "I'm really interested in old movies.",
+   "exampleVi": "Mình rất thích phim cũ.",
+   "collocations": [
+    "interested in art",
+    "very interested in",
+    "not interested in"
+   ]
+  },
+  {
+   "w": "safe choice",
+   "pos": "noun phrase",
+   "ipa": "/ˌseɪf ˈtʃɔɪs/",
+   "vi": "lựa chọn an toàn",
+   "explain": "Lựa chọn ít rủi ro, nhưng có thể không thú vị lắm.",
+   "example": "Chicken is a safe choice if you don't know what they like.",
+   "exampleVi": "Món gà là lựa chọn an toàn nếu bạn không biết họ thích gì.",
+   "collocations": [
+    "a safe choice",
+    "a good choice",
+    "make a choice"
+   ]
+  },
+  {
+   "w": "majoring in",
+   "pos": "phrase",
+   "ipa": "/ˈmeɪdʒərɪŋ ɪn/",
+   "vi": "học chuyên ngành",
+   "explain": "Major in something: chọn môn đó làm chuyên ngành chính ở đại học.",
+   "example": "My sister is majoring in biology.",
+   "exampleVi": "Chị mình học chuyên ngành sinh học.",
+   "collocations": [
+    "major in history",
+    "majoring in business",
+    "double major"
+   ]
+  },
+  {
+   "w": "good at",
+   "pos": "phrase",
+   "ipa": "/ˈɡʊd æt/",
+   "vi": "giỏi về",
+   "explain": "Làm tốt một việc hoặc một môn nào đó.",
+   "example": "Linh is very good at languages.",
+   "exampleVi": "Linh rất giỏi ngoại ngữ.",
+   "collocations": [
+    "good at math",
+    "really good at",
+    "not good at"
+   ]
+  },
+  {
+   "w": "changing my mind",
+   "pos": "phrase",
+   "ipa": "/ˈtʃeɪndʒɪŋ maɪ maɪnd/",
+   "vi": "đổi ý",
+   "explain": "Change your mind: thay đổi quyết định hoặc ý kiến.",
+   "example": "Sorry, I'm changing my mind again. Let's get noodles, not pizza.",
+   "exampleVi": "Xin lỗi, mình lại đổi ý rồi. Đi ăn mì đi, không ăn pizza nữa.",
+   "collocations": [
+    "change your mind",
+    "keep changing my mind",
+    "never change my mind"
+   ]
+  },
+  {
+   "w": "graphic design",
+   "pos": "noun phrase",
+   "ipa": "/ˌɡræfɪk dɪˈzaɪn/",
+   "vi": "thiết kế đồ họa",
+   "explain": "Ngành dùng hình ảnh, màu sắc và chữ để làm logo, poster, trang web.",
+   "example": "She works in graphic design and makes logos for small shops.",
+   "exampleVi": "Cô ấy làm thiết kế đồ họa và làm logo cho các cửa hàng nhỏ.",
+   "collocations": [
+    "study graphic design",
+    "a graphic design course",
+    "graphic designer"
+   ]
+  },
+  {
+   "w": "Good point",
+   "pos": "phrase",
+   "ipa": "/ˌɡʊd ˈpɔɪnt/",
+   "vi": "có lý đấy",
+   "explain": "Câu đồng ý khi người kia nói một điều hợp lý.",
+   "example": "We should leave early. — Good point. The roads will be busy.",
+   "exampleVi": "Mình nên đi sớm. — Có lý đấy. Đường sẽ đông lắm.",
+   "collocations": [
+    "good point",
+    "that's a good point",
+    "you have a point"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

@@ -1,0 +1,253 @@
+{
+ "id": "gen-092",
+ "area": "general",
+ "group": "elementary",
+ "order": 192,
+ "level": "elementary",
+ "topic": "transport",
+ "title": "How do I get downtown?",
+ "titleVi": "Làm sao đi vào trung tâm thành phố?",
+ "scenario": "A Vietnamese exchange student asks his host sister how to get downtown by bus on a Sunday: which bus, how often, tickets, where to get off and how to come back.",
+ "tags": [
+  "public transport",
+  "bus",
+  "downtown",
+  "exchange student"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Exchange student",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Lucy",
+   "gender": "female",
+   "role": "Host sister",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Lucy, do you know how to get downtown? I want to look around the city.",
+   "vi": "Lucy, bạn có biết đi vào trung tâm thành phố thế nào không? Mình muốn đi dạo một vòng."
+  },
+  {
+   "s": "B",
+   "en": "Sure! The easiest way is the bus. The stop is on our street.",
+   "vi": "Có chứ! Dễ nhất là đi xe buýt. Trạm ở ngay con đường nhà mình."
+  },
+  {
+   "s": "A",
+   "en": "Which bus should I take?",
+   "vi": "Mình nên đi tuyến nào?"
+  },
+  {
+   "s": "B",
+   "en": "The number twelve. It goes all the way to the city center.",
+   "vi": "Tuyến số mười hai. Nó chạy thẳng một mạch vào trung tâm."
+  },
+  {
+   "s": "A",
+   "en": "How often does it come?",
+   "vi": "Bao lâu thì có một chuyến?"
+  },
+  {
+   "s": "B",
+   "en": "Every fifteen minutes on weekdays, but only every half hour on Sundays.",
+   "vi": "Ngày thường mười lăm phút một chuyến, nhưng chủ nhật thì nửa tiếng mới có một chuyến."
+  },
+  {
+   "s": "A",
+   "en": "And today is Sunday, of course. How much is a ticket?",
+   "vi": "Mà hôm nay lại đúng chủ nhật. Vé bao nhiêu tiền?"
+  },
+  {
+   "s": "B",
+   "en": "Two dollars. But the driver doesn't give change, so bring coins.",
+   "vi": "Hai đô. Nhưng tài xế không thối tiền đâu, nên bạn mang tiền xu nhé."
+  },
+  {
+   "s": "A",
+   "en": "Or I can use the app, right?",
+   "vi": "Hay mình dùng app cũng được, đúng không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, the transit app is easier. You can buy a day pass too.",
+   "vi": "Ừ, dùng app xe buýt dễ hơn. Bạn còn mua được vé ngày nữa."
+  },
+  {
+   "s": "A",
+   "en": "Great. Where should I get off?",
+   "vi": "Tuyệt. Mình nên xuống ở trạm nào?"
+  },
+  {
+   "s": "B",
+   "en": "Get off at Central Square. That's where all the shops and restaurants are.",
+   "vi": "Xuống ở trạm Central Square. Cửa hàng với nhà hàng đều ở đó hết."
+  },
+  {
+   "s": "A",
+   "en": "How long is the ride?",
+   "vi": "Đi mất bao lâu vậy?"
+  },
+  {
+   "s": "B",
+   "en": "About twenty minutes. Just watch the screen, it shows every stop.",
+   "vi": "Khoảng hai mươi phút. Bạn cứ nhìn màn hình, nó hiện từng trạm."
+  },
+  {
+   "s": "A",
+   "en": "And how do I get back here?",
+   "vi": "Còn muốn về đây thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Catch the same bus across the street. Or just text me!",
+   "vi": "Bắt lại tuyến đó ở bên kia đường. Hoặc nhắn mình là được!"
+  },
+  {
+   "s": "A",
+   "en": "Thanks, Lucy. I'll bring you back a souvenir.",
+   "vi": "Cảm ơn Lucy. Mình sẽ mua quà lưu niệm về cho bạn."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "downtown",
+   "pos": "adverb / noun",
+   "ipa": "/ˌdaʊnˈtaʊn/",
+   "vi": "(vào) trung tâm thành phố",
+   "explain": "Khu trung tâm của thành phố, nơi có nhiều cửa hàng và văn phòng.",
+   "example": "Let's go downtown on Saturday and see a movie.",
+   "exampleVi": "Thứ Bảy mình vào trung tâm xem phim đi.",
+   "collocations": [
+    "go downtown",
+    "a downtown hotel",
+    "in downtown Chicago"
+   ]
+  },
+  {
+   "w": "How often",
+   "pos": "question phrase",
+   "ipa": "/haʊ ˈɔːfn/",
+   "vi": "bao lâu một lần",
+   "explain": "Dùng để hỏi một việc xảy ra thường xuyên đến mức nào.",
+   "example": "How often do you go to the gym?",
+   "exampleVi": "Bạn đi tập gym bao lâu một lần?",
+   "collocations": [
+    "how often does the bus come",
+    "how often do you",
+    "how often a week"
+   ]
+  },
+  {
+   "w": "weekdays",
+   "pos": "noun",
+   "ipa": "/ˈwiːkdeɪz/",
+   "vi": "ngày thường (thứ Hai đến thứ Sáu)",
+   "explain": "Các ngày làm việc trong tuần, không tính cuối tuần.",
+   "example": "The museum is quieter on weekdays.",
+   "exampleVi": "Bảo tàng vắng hơn vào các ngày trong tuần.",
+   "collocations": [
+    "on weekdays",
+    "weekdays and weekends",
+    "every weekday"
+   ]
+  },
+  {
+   "w": "give change",
+   "pos": "verb phrase",
+   "ipa": "/ɡɪv tʃeɪndʒ/",
+   "vi": "thối tiền",
+   "explain": "Trả lại phần tiền thừa khi khách đưa nhiều hơn giá.",
+   "example": "The machine doesn't give change, so use the exact amount.",
+   "exampleVi": "Máy không thối tiền, nên bạn bỏ đúng số tiền nhé.",
+   "collocations": [
+    "give change",
+    "keep the change",
+    "exact change"
+   ]
+  },
+  {
+   "w": "day pass",
+   "pos": "noun phrase",
+   "ipa": "/ˈdeɪ pæs/",
+   "vi": "vé ngày",
+   "explain": "Vé cho phép đi xe buýt, tàu bao nhiêu lần cũng được trong một ngày.",
+   "example": "A day pass is cheaper if you take more than three buses.",
+   "exampleVi": "Nếu đi hơn ba chuyến xe buýt thì mua vé ngày rẻ hơn.",
+   "collocations": [
+    "buy a day pass",
+    "a weekly pass",
+    "a day pass for the subway"
+   ]
+  },
+  {
+   "w": "get off",
+   "pos": "phrasal verb",
+   "ipa": "/ɡet ɔːf/",
+   "vi": "xuống (xe)",
+   "explain": "Rời khỏi xe buýt, tàu hay máy bay.",
+   "example": "Get off at the third stop and walk to the left.",
+   "exampleVi": "Xuống ở trạm thứ ba rồi đi bộ về bên trái.",
+   "collocations": [
+    "get off the bus",
+    "get off at the next stop",
+    "get on and get off"
+   ]
+  },
+  {
+   "w": "ride",
+   "pos": "noun",
+   "ipa": "/raɪd/",
+   "vi": "chuyến đi (bằng xe)",
+   "explain": "Một chuyến đi bằng xe buýt, ô tô hay xe đạp.",
+   "example": "The train ride along the coast was beautiful.",
+   "exampleVi": "Chuyến đi tàu dọc bờ biển rất đẹp.",
+   "collocations": [
+    "a short ride",
+    "a bus ride",
+    "a long ride"
+   ]
+  },
+  {
+   "w": "Catch",
+   "pos": "verb",
+   "ipa": "/kætʃ/",
+   "vi": "bắt (xe, tàu)",
+   "explain": "Lên kịp một chuyến xe buýt, tàu hay máy bay.",
+   "example": "I have to run to catch the last train.",
+   "exampleVi": "Tôi phải chạy để bắt kịp chuyến tàu cuối.",
+   "collocations": [
+    "catch a bus",
+    "catch a train",
+    "catch a flight"
+   ]
+  },
+  {
+   "w": "souvenir",
+   "pos": "noun",
+   "ipa": "/ˌsuːvəˈnɪr/",
+   "vi": "quà lưu niệm",
+   "explain": "Món đồ nhỏ mua về để nhớ một chuyến đi hoặc một nơi.",
+   "example": "I bought a small souvenir for my mom in Hoi An.",
+   "exampleVi": "Tôi mua một món quà lưu niệm nhỏ cho mẹ ở Hội An.",
+   "collocations": [
+    "buy a souvenir",
+    "a souvenir shop",
+    "bring back souvenirs"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

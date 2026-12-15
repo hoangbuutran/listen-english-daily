@@ -1,0 +1,281 @@
+{
+ "id": "it-daily-0004",
+ "area": "it",
+ "group": "daily-communication",
+ "order": 4,
+ "level": "elementary",
+ "topic": "daily-communication",
+ "title": "Setting up a new developer's laptop",
+ "titleVi": "Cài đặt môi trường cho lập trình viên mới",
+ "scenario": "On her first day, a new developer sets up the project on her laptop with a senior colleague: the Node version, the environment file, Docker Compose, a port conflict and the seed data.",
+ "tags": [
+  "onboarding",
+  "local environment",
+  "docker compose",
+  "node.js",
+  "readme"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Senior developer",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Sophie",
+   "gender": "female",
+   "role": "New frontend developer (British)",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Welcome to the team, Sophie! Have you managed to set up your laptop?",
+   "vi": "Chào mừng em vào team, Sophie! Em cài đặt laptop xong chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Getting there. I've got access to GitHub, but I haven't cloned the project yet.",
+   "vi": "Đang làm dần anh ạ. Em có quyền vào GitHub rồi, nhưng chưa clone project."
+  },
+  {
+   "s": "A",
+   "en": "OK, let's do it together. Clone the main repo first, then open the README.",
+   "vi": "OK, mình làm cùng nhé. Em clone repo chính trước, rồi mở file README ra.",
+   "say": "OK, let's do it together. Clone the main repo first, then open the read me."
+  },
+  {
+   "s": "B",
+   "en": "Done. The README says I need Node twenty, but I have Node eighteen.",
+   "vi": "Xong rồi ạ. README ghi là cần Node hai mươi, mà máy em đang có Node mười tám.",
+   "say": "Done. The read me says I need Node twenty, but I have Node eighteen."
+  },
+  {
+   "s": "A",
+   "en": "No problem. Install nvm. Then a quick command switches you to the project's version.",
+   "vi": "Không sao. Em cài nvm. Rồi chỉ cần một lệnh ngắn là nó chuyển sang đúng version của project.",
+   "say": "No problem. Install NVM. Then a quick command switches you to the project's version."
+  },
+  {
+   "s": "B",
+   "en": "Great, that worked. What's next?",
+   "vi": "Hay quá, được rồi ạ. Tiếp theo là gì anh?"
+  },
+  {
+   "s": "A",
+   "en": "Make a copy of the example environment file. It holds your local settings.",
+   "vi": "Em tạo một bản copy của file environment mẫu. Nó chứa các cấu hình local của em."
+  },
+  {
+   "s": "B",
+   "en": "Should I ask someone for the real passwords?",
+   "vi": "Em có cần xin ai mật khẩu thật không anh?"
+  },
+  {
+   "s": "A",
+   "en": "No, never use production passwords locally. The example values work on your machine.",
+   "vi": "Không, đừng bao giờ dùng mật khẩu production ở máy local. Giá trị mẫu chạy được trên máy em."
+  },
+  {
+   "s": "B",
+   "en": "OK. And how do I start the database?",
+   "vi": "Dạ. Còn khởi động database thế nào anh?"
+  },
+  {
+   "s": "A",
+   "en": "We use Docker Compose. One command starts Postgres and Redis for you.",
+   "vi": "Team mình dùng Docker Compose. Chỉ một lệnh là nó chạy Postgres và Redis cho em."
+  },
+  {
+   "s": "B",
+   "en": "Hmm, I've got an error. It says the port is already in use.",
+   "vi": "Hmm, em bị lỗi rồi. Nó báo port đang được dùng rồi."
+  },
+  {
+   "s": "A",
+   "en": "You probably have Postgres installed on your laptop already. Is it running?",
+   "vi": "Chắc laptop em đã cài sẵn Postgres rồi. Nó có đang chạy không?"
+  },
+  {
+   "s": "B",
+   "en": "Oh, yes. I installed it for an online course last year.",
+   "vi": "À, đúng rồi. Năm ngoái em cài để học một khóa online."
+  },
+  {
+   "s": "A",
+   "en": "Stop that one, then run the command again.",
+   "vi": "Em tắt cái đó đi, rồi chạy lại lệnh nhé."
+  },
+  {
+   "s": "B",
+   "en": "It works now. Both containers are running.",
+   "vi": "Giờ được rồi ạ. Cả hai container đều đang chạy."
+  },
+  {
+   "s": "A",
+   "en": "Nice. Now run the seed script. It adds some test data, like users and orders.",
+   "vi": "Tốt. Giờ em chạy seed script. Nó thêm dữ liệu test, như user và đơn hàng."
+  },
+  {
+   "s": "B",
+   "en": "Done. I can see the login page! That was quicker than I expected.",
+   "vi": "Xong rồi ạ. Em thấy trang login rồi! Nhanh hơn em tưởng."
+  },
+  {
+   "s": "A",
+   "en": "Great. If any step in the README was unclear, please update it.",
+   "vi": "Tốt lắm. Bước nào trong README chưa rõ thì em sửa lại giúp anh nhé.",
+   "say": "Great. If any step in the read me was unclear, please update it."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "set up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌset ˈʌp/",
+   "vi": "cài đặt, thiết lập",
+   "explain": "Chuẩn bị máy hoặc phần mềm để sẵn sàng làm việc. Danh từ viết liền: setup.",
+   "example": "It took me a whole morning to set up the new server.",
+   "exampleVi": "Mình mất cả buổi sáng để cài đặt server mới.",
+   "collocations": [
+    "set up a laptop",
+    "set up the project",
+    "set up an account"
+   ]
+  },
+  {
+   "w": "clone",
+   "pos": "verb",
+   "ipa": "/kloʊn/",
+   "vi": "clone, tải bản sao repo về máy",
+   "explain": "Tải toàn bộ một repository Git, kể cả lịch sử, về máy của mình.",
+   "example": "First, clone the repository, then create your own branch.",
+   "exampleVi": "Đầu tiên bạn clone repository, rồi tạo branch riêng.",
+   "collocations": [
+    "clone a repo",
+    "clone the project",
+    "clone it locally"
+   ]
+  },
+  {
+   "w": "switch",
+   "pos": "verb",
+   "ipa": "/swɪtʃ/",
+   "vi": "chuyển, đổi sang",
+   "explain": "Thay một thứ đang dùng bằng một thứ khác, ví dụ đổi phiên bản hay đổi branch.",
+   "example": "You can switch to another branch when your work is saved.",
+   "exampleVi": "Bạn có thể chuyển sang branch khác khi đã lưu công việc.",
+   "collocations": [
+    "switch versions",
+    "switch branches",
+    "switch to Node twenty"
+   ]
+  },
+  {
+   "w": "local",
+   "pos": "adjective",
+   "ipa": "/ˈloʊkəl/",
+   "vi": "cục bộ, trên máy của mình",
+   "explain": "Chạy hoặc lưu trên máy tính của bạn, không phải trên server.",
+   "example": "The bug only happens on staging, not in my local environment.",
+   "exampleVi": "Lỗi chỉ xảy ra trên staging, không xảy ra trên môi trường local của mình.",
+   "collocations": [
+    "local settings",
+    "local environment",
+    "run it locally"
+   ]
+  },
+  {
+   "w": "in use",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈjuːs/",
+   "vi": "đang được dùng",
+   "explain": "Đang bị một chương trình khác chiếm, nên không dùng được.",
+   "example": "Port eight thousand is in use, so the app can't start.",
+   "exampleVi": "Port tám nghìn đang được dùng, nên app không khởi động được.",
+   "collocations": [
+    "already in use",
+    "the port is in use",
+    "currently in use"
+   ]
+  },
+  {
+   "w": "container",
+   "pos": "noun",
+   "ipa": "/kənˈteɪnər/",
+   "vi": "container (môi trường chạy đóng gói)",
+   "explain": "Một gói chạy độc lập chứa ứng dụng và mọi thứ nó cần, ví dụ một database chạy trong Docker.",
+   "example": "Restart the database container if the connection fails.",
+   "exampleVi": "Khởi động lại container database nếu không kết nối được.",
+   "collocations": [
+    "start a container",
+    "the container is running",
+    "stop all containers"
+   ]
+  },
+  {
+   "w": "seed script",
+   "pos": "noun phrase",
+   "ipa": "/ˈsiːd skrɪpt/",
+   "vi": "script tạo dữ liệu mẫu",
+   "explain": "Đoạn script đổ dữ liệu ban đầu vào database để bạn có dữ liệu để test.",
+   "example": "The seed script creates ten fake customers for testing.",
+   "exampleVi": "Seed script tạo mười khách hàng giả để test.",
+   "collocations": [
+    "run the seed script",
+    "update the seed script",
+    "seed data"
+   ]
+  },
+  {
+   "w": "quicker than I expected",
+   "pos": "phrase",
+   "ipa": "/ˈkwɪkər ðən aɪ ɪkˈspektɪd/",
+   "vi": "nhanh hơn mình tưởng",
+   "explain": "Cách nói khi việc gì đó tốn ít thời gian hơn bạn nghĩ.",
+   "example": "The migration finished quicker than I expected.",
+   "exampleVi": "Quá trình migration xong nhanh hơn mình tưởng.",
+   "collocations": [
+    "much quicker than I expected",
+    "easier than I expected",
+    "better than expected"
+   ]
+  },
+  {
+   "w": "unclear",
+   "pos": "adjective",
+   "ipa": "/ʌnˈklɪr/",
+   "vi": "không rõ ràng",
+   "explain": "Khó hiểu, người đọc không biết chính xác phải làm gì.",
+   "example": "The error message is unclear, so users don't know what to do.",
+   "exampleVi": "Thông báo lỗi không rõ ràng, nên người dùng không biết phải làm gì.",
+   "collocations": [
+    "unclear instructions",
+    "it's unclear why…",
+    "a bit unclear"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Docker Compose Quickstart — Docker Docs",
+   "url": "https://docs.docker.com/compose/gettingstarted/",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "nvm-sh/nvm: Node Version Manager — GitHub",
+   "url": "https://github.com/nvm-sh/nvm",
+   "license": "MIT",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

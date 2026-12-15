@@ -1,0 +1,248 @@
+{
+ "id": "gen-087",
+ "area": "general",
+ "group": "elementary",
+ "order": 187,
+ "level": "elementary",
+ "topic": "shopping",
+ "title": "Shopping for a sick friend",
+ "titleVi": "Đi mua đồ giúp bạn bị ốm",
+ "scenario": "Minh calls his friend Trang, who has the flu, from the supermarket to check her shopping list; her orange juice is sold out, and she remembers she needs something for a sore throat.",
+ "tags": [
+  "shopping",
+  "friends",
+  "phone call",
+  "being sick"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Friend doing the shopping",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Sick friend",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hey Trang, I'm at the supermarket. How are you feeling?",
+   "vi": "Trang ơi, mình đang ở siêu thị nè. Bạn thấy trong người sao rồi?"
+  },
+  {
+   "s": "B",
+   "en": "Still terrible. Thanks so much for doing this, Minh.",
+   "vi": "Vẫn tệ lắm. Cảm ơn Minh nhiều nhé, đã đi mua giúp mình."
+  },
+  {
+   "s": "A",
+   "en": "No problem. So, I've got the bread and the bananas. What else?",
+   "vi": "Có gì đâu. Mình lấy bánh mì với chuối rồi. Còn gì nữa?"
+  },
+  {
+   "s": "B",
+   "en": "Some chicken soup, the kind in a can. And orange juice, please.",
+   "vi": "Vài hộp súp gà, loại đóng lon ấy. Với nước cam nữa nhé."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Oh, your orange juice is sold out. The shelf is empty.",
+   "vi": "Ok. Ơ, loại nước cam của bạn hết hàng rồi. Kệ trống trơn."
+  },
+  {
+   "s": "B",
+   "en": "Oh, really? Then can you get apple juice instead?",
+   "vi": "Ủa vậy hả? Thế bạn lấy nước táo thay vào được không?"
+  },
+  {
+   "s": "A",
+   "en": "Sure. There's a big bottle and a small one. Which one?",
+   "vi": "Được. Có chai lớn với chai nhỏ. Lấy chai nào?"
+  },
+  {
+   "s": "B",
+   "en": "The big one. I'm thirsty all the time.",
+   "vi": "Chai lớn nhé. Mình khát nước suốt."
+  },
+  {
+   "s": "A",
+   "en": "Got it. Do you need any medicine? The pharmacy here is still open.",
+   "vi": "Rồi. Bạn có cần thuốc gì không? Nhà thuốc ở đây vẫn còn mở cửa."
+  },
+  {
+   "s": "B",
+   "en": "Yes! I almost forgot. I need something for a sore throat.",
+   "vi": "Có! Suýt nữa thì quên. Mình cần thuốc trị đau họng."
+  },
+  {
+   "s": "A",
+   "en": "I'll ask the pharmacist. Anything else? Tissues?",
+   "vi": "Mình sẽ hỏi dược sĩ. Còn gì nữa không? Khăn giấy nhé?"
+  },
+  {
+   "s": "B",
+   "en": "Oh yes, a box of tissues. I've used them all.",
+   "vi": "À đúng rồi, một hộp khăn giấy. Mình dùng hết sạch rồi."
+  },
+  {
+   "s": "A",
+   "en": "Okay. I'll drop off the bags in about thirty minutes.",
+   "vi": "Được. Khoảng ba mươi phút nữa mình mang đồ qua cho."
+  },
+  {
+   "s": "B",
+   "en": "You're the best. I'll send you the money tonight.",
+   "vi": "Bạn tuyệt nhất luôn. Tối nay mình chuyển tiền lại cho bạn nhé."
+  },
+  {
+   "s": "A",
+   "en": "Don't worry about it. Just rest and drink lots of water.",
+   "vi": "Đừng bận tâm chuyện đó. Bạn cứ nghỉ ngơi và uống nhiều nước vào."
+  },
+  {
+   "s": "B",
+   "en": "I will. Just leave the bags outside. I don't want you to get sick too.",
+   "vi": "Ừ. Bạn cứ để túi đồ ở ngoài nhé. Mình không muốn bạn bị lây."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "how are you feeling",
+   "pos": "phrase",
+   "ipa": "/haʊ ɑːr juː ˈfiːlɪŋ/",
+   "vi": "bạn thấy trong người thế nào",
+   "explain": "Câu hỏi thăm sức khỏe khi ai đó đang bị ốm hoặc mệt.",
+   "example": "I heard you had a fever. How are you feeling today?",
+   "exampleVi": "Nghe nói bạn bị sốt. Hôm nay bạn thấy trong người thế nào?",
+   "collocations": [
+    "how are you feeling now",
+    "how are you feeling today",
+    "feeling better"
+   ]
+  },
+  {
+   "w": "in a can",
+   "pos": "phrase",
+   "ipa": "/ɪn ə kæn/",
+   "vi": "đóng lon, đóng hộp",
+   "explain": "Đồ ăn hoặc thức uống được đựng trong hộp kim loại.",
+   "example": "I always keep some beans in a can for busy days.",
+   "exampleVi": "Tôi luôn để sẵn ít đậu đóng hộp cho những ngày bận rộn.",
+   "collocations": [
+    "soup in a can",
+    "tuna in a can",
+    "comes in a can"
+   ]
+  },
+  {
+   "w": "sold out",
+   "pos": "adjective",
+   "ipa": "/ˌsoʊld ˈaʊt/",
+   "vi": "bán hết, hết hàng",
+   "explain": "Cửa hàng đã bán hết, không còn món đó nữa.",
+   "example": "Sorry, the concert tickets are sold out.",
+   "exampleVi": "Xin lỗi, vé buổi hòa nhạc đã bán hết rồi.",
+   "collocations": [
+    "completely sold out",
+    "sold out online",
+    "almost sold out"
+   ]
+  },
+  {
+   "w": "instead",
+   "pos": "adverb",
+   "ipa": "/ɪnˈsted/",
+   "vi": "thay vào đó",
+   "explain": "Chọn thứ này thay cho thứ khác.",
+   "example": "There's no tea, so I'll have coffee instead.",
+   "exampleVi": "Không có trà, vậy tôi uống cà phê thay vậy.",
+   "collocations": [
+    "get this instead",
+    "instead of",
+    "use it instead"
+   ]
+  },
+  {
+   "w": "pharmacy",
+   "pos": "noun",
+   "ipa": "/ˈfɑːrməsi/",
+   "vi": "nhà thuốc, hiệu thuốc",
+   "explain": "Cửa hàng bán thuốc, có dược sĩ tư vấn.",
+   "example": "Is there a pharmacy open near here at night?",
+   "exampleVi": "Gần đây có nhà thuốc nào mở cửa ban đêm không?",
+   "collocations": [
+    "go to the pharmacy",
+    "an all-night pharmacy",
+    "pick up from the pharmacy"
+   ]
+  },
+  {
+   "w": "sore throat",
+   "pos": "noun phrase",
+   "ipa": "/ˌsɔːr ˈθroʊt/",
+   "vi": "đau họng",
+   "explain": "Cảm giác đau, rát trong cổ họng, thường khi bị cảm.",
+   "example": "Warm water with honey is good for a sore throat.",
+   "exampleVi": "Nước ấm pha mật ong rất tốt khi bị đau họng.",
+   "collocations": [
+    "have a sore throat",
+    "something for a sore throat",
+    "a bad sore throat"
+   ]
+  },
+  {
+   "w": "tissues",
+   "pos": "noun",
+   "ipa": "/ˈtɪʃuːz/",
+   "vi": "khăn giấy",
+   "explain": "Giấy mềm dùng để lau mũi hoặc lau tay.",
+   "example": "Can you pass me the tissues? I'm going to sneeze.",
+   "exampleVi": "Đưa mình hộp khăn giấy với? Mình sắp hắt hơi.",
+   "collocations": [
+    "a box of tissues",
+    "a pack of tissues",
+    "paper tissues"
+   ]
+  },
+  {
+   "w": "drop off",
+   "pos": "phrasal verb",
+   "ipa": "/drɑːp ɔːf/",
+   "vi": "ghé đưa, mang tới để lại",
+   "explain": "Mang một thứ tới một nơi rồi để lại đó, thường là nhanh gọn.",
+   "example": "I'll drop off your book on my way to work.",
+   "exampleVi": "Trên đường đi làm mình sẽ ghé đưa sách cho bạn.",
+   "collocations": [
+    "drop off a package",
+    "drop off the kids",
+    "drop it off later"
+   ]
+  },
+  {
+   "w": "get sick",
+   "pos": "phrase",
+   "ipa": "/ɡet sɪk/",
+   "vi": "bị ốm, bị bệnh",
+   "explain": "Bắt đầu bị bệnh, ví dụ bị cảm hay cúm.",
+   "example": "Wear a coat, or you'll get sick.",
+   "exampleVi": "Mặc áo khoác vào, không thì bị ốm đó.",
+   "collocations": [
+    "get sick easily",
+    "don't get sick",
+    "get sick from"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

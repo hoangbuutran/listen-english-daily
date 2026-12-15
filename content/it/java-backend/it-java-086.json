@@ -1,0 +1,278 @@
+{
+ "id": "it-java-086",
+ "area": "it",
+ "group": "java-backend",
+ "order": 86,
+ "level": "intermediate",
+ "topic": "testing-cicd",
+ "title": "Dockerizing a Java Application",
+ "titleVi": "Đóng gói ứng dụng Java bằng Docker",
+ "scenario": "A developer's first Dockerfile for a Spring Boot service pushes a ninety-megabyte layer on every change and loses requests on stop; a platform engineer explains layered jar extraction, exec-form entry points, JAVA_TOOL_OPTIONS and a JRE base image.",
+ "tags": [
+  "docker",
+  "spring-boot",
+  "layered-jar",
+  "graceful-shutdown",
+  "containers"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Grace",
+   "gender": "female",
+   "role": "Senior platform engineer",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Grace, could you look at my Dockerfile for the notification service? It works, but two things bother me.",
+   "vi": "Chị Grace, chị xem giúp em Dockerfile của notification service được không? Nó chạy được, nhưng có hai chuyện làm em thấy không ổn."
+  },
+  {
+   "s": "A",
+   "en": "Sure. What's the first one?",
+   "vi": "Được em. Chuyện thứ nhất là gì?"
+  },
+  {
+   "s": "B",
+   "en": "Every push uploads about ninety megabytes, even when I change one line. Our registry bill isn't going to like that.",
+   "vi": "Mỗi lần push là upload khoảng chín mươi megabyte, kể cả khi em chỉ sửa một dòng. Hóa đơn registry chắc không vui đâu."
+  },
+  {
+   "s": "A",
+   "en": "I see why. You copy the whole fat jar in one step, so any code change creates a brand-new ninety-megabyte layer.",
+   "vi": "Chị hiểu vì sao rồi. Em copy cả fat jar trong một bước, nên sửa code gì cũng tạo ra một layer chín mươi megabyte mới tinh."
+  },
+  {
+   "s": "B",
+   "en": "But the jar is a single file. How else would I copy it?",
+   "vi": "Nhưng jar chỉ là một file mà chị. Không copy vậy thì copy sao?"
+  },
+  {
+   "s": "A",
+   "en": "Spring Boot can split it into layers. Dependencies rarely change, your classes change daily, so each gets its own copy step.",
+   "vi": "Spring Boot tách nó thành các layer được. Dependency hiếm khi đổi, class của em thì đổi hằng ngày, nên mỗi phần có một bước copy riêng."
+  },
+  {
+   "s": "B",
+   "en": "So the big dependency layer stays cached, and only a small application layer gets pushed?",
+   "vi": "Vậy là layer dependency to thì nằm yên trong cache, chỉ có layer application nhỏ được push thôi hả chị?"
+  },
+  {
+   "s": "A",
+   "en": "Exactly. In a separate build stage, you run the jar in tools mode to extract the layers. What's the second thing?",
+   "vi": "Đúng vậy. Ở một build stage riêng, em chạy jar ở tools mode để extract các layer. Còn chuyện thứ hai là gì?"
+  },
+  {
+   "s": "B",
+   "en": "When I stop the container, it hangs for ten seconds, then exits with code one thirty-seven. Open requests just get cut off.",
+   "vi": "Khi em stop container, nó treo mười giây rồi thoát với code một trăm ba mươi bảy. Các request đang chạy bị cắt ngang luôn."
+  },
+  {
+   "s": "A",
+   "en": "That's the entry point. The shell is process one, not Java. It gets the signal and doesn't pass it on.",
+   "vi": "Là do entry point. Process số một là shell chứ không phải Java. Shell nhận tín hiệu nhưng không chuyển tiếp đi."
+  },
+  {
+   "s": "B",
+   "en": "So Java never hears about it, and Docker kills it after the timeout?",
+   "vi": "Vậy là Java không hề biết gì, và Docker kill nó sau khi hết thời gian chờ?"
+  },
+  {
+   "s": "A",
+   "en": "Right. Use the exec form, the JSON array. Then Java is process one, receives the signal, and Spring shuts down gracefully.",
+   "vi": "Đúng. Dùng exec form, dạng mảng JSON. Khi đó Java là process số một, nhận được tín hiệu, và Spring shutdown một cách nhẹ nhàng."
+  },
+  {
+   "s": "B",
+   "en": "I used the shell form on purpose, though. I need to pass Java options from an environment variable.",
+   "vi": "Nhưng em cố ý dùng shell form mà chị. Em cần truyền Java options từ một biến môi trường."
+  },
+  {
+   "s": "A",
+   "en": "You don't need a shell for that. The JVM reads JAVA_TOOL_OPTIONS on its own. Put your memory settings there.",
+   "vi": "Không cần shell cho việc đó đâu. JVM tự đọc JAVA_TOOL_OPTIONS. Em đặt các thiết lập memory vào đó.",
+   "say": "You don't need a shell for that. The JVM reads java tool options on its own. Put your memory settings there."
+  },
+  {
+   "s": "B",
+   "en": "Oh, I didn't know that. Last question. I'm using the full JDK image as the base. Is that a problem?",
+   "vi": "Ồ, em không biết luôn. Câu cuối ạ. Em đang dùng image JDK đầy đủ làm base. Vậy có sao không chị?"
+  },
+  {
+   "s": "A",
+   "en": "It's bigger than you need, and it ships a compiler to production. Build with the JDK, but run on a JRE image.",
+   "vi": "Nó to hơn mức cần, mà còn mang cả compiler lên production. Build bằng JDK, nhưng chạy trên image JRE."
+  },
+  {
+   "s": "B",
+   "en": "Got it. So, a JRE base, layered copy steps, an exec form entry point, and options through that variable.",
+   "vi": "Em hiểu rồi. Vậy là base JRE, các bước copy theo layer, entry point dạng exec form, và truyền options qua biến đó."
+  },
+  {
+   "s": "A",
+   "en": "That's it. And test it: send a slow request, stop the container, and check that the request still finishes.",
+   "vi": "Đúng vậy. Và nhớ test nhé: gửi một request chậm, stop container, rồi kiểm tra request đó vẫn chạy xong."
+  },
+  {
+   "s": "B",
+   "en": "I'll try it this afternoon and send you the new layer sizes.",
+   "vi": "Chiều nay em làm thử rồi gửi chị kích thước các layer mới."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "bother",
+   "pos": "verb",
+   "ipa": "/ˈbɑːðər/",
+   "vi": "làm khó chịu, làm băn khoăn",
+   "explain": "Khiến ai đó lo lắng hoặc thấy không ổn.",
+   "example": "What bothers me is that the error only appears on Mondays.",
+   "exampleVi": "Điều làm mình băn khoăn là lỗi chỉ xuất hiện vào thứ Hai.",
+   "collocations": [
+    "it bothers me that",
+    "what bothers me",
+    "don't let it bother you"
+   ]
+  },
+  {
+   "w": "fat jar",
+   "pos": "noun phrase",
+   "ipa": "/fæt dʒɑːr/",
+   "vi": "fat jar, file jar chứa cả dependency",
+   "explain": "File jar chạy được, đóng gói cả code của mình lẫn toàn bộ thư viện phụ thuộc.",
+   "example": "The fat jar is easy to run anywhere, but it is not ideal for image layers.",
+   "exampleVi": "Fat jar dễ chạy ở bất cứ đâu, nhưng không lý tưởng cho các layer của image.",
+   "collocations": [
+    "build a fat jar",
+    "copy the fat jar",
+    "fat jar deployment"
+   ]
+  },
+  {
+   "w": "brand-new",
+   "pos": "adjective",
+   "ipa": "/ˌbrænd ˈnuː/",
+   "vi": "mới tinh",
+   "explain": "Hoàn toàn mới, chưa từng có trước đó.",
+   "example": "Each deploy spins up a brand-new set of pods.",
+   "exampleVi": "Mỗi lần deploy lại tạo ra một loạt pod mới tinh.",
+   "collocations": [
+    "a brand-new layer",
+    "brand-new cluster",
+    "brand-new project"
+   ]
+  },
+  {
+   "w": "cut off",
+   "pos": "phrasal verb",
+   "ipa": "/kʌt ɔːf/",
+   "vi": "bị cắt ngang",
+   "explain": "Bị dừng đột ngột khi đang diễn ra.",
+   "example": "Long uploads were cut off when the load balancer timed out.",
+   "exampleVi": "Những lần upload lâu bị cắt ngang khi load balancer hết thời gian chờ.",
+   "collocations": [
+    "get cut off",
+    "cut off mid-request",
+    "cut off the connection"
+   ]
+  },
+  {
+   "w": "entry point",
+   "pos": "noun phrase",
+   "ipa": "/ˈentri pɔɪnt/",
+   "vi": "lệnh khởi chạy của container",
+   "explain": "Lệnh mà container chạy khi khởi động; cách viết quyết định process nào là process số một.",
+   "example": "The entry point runs a small script that waits for the database first.",
+   "exampleVi": "Entry point chạy một script nhỏ chờ database sẵn sàng trước.",
+   "collocations": [
+    "set the entry point",
+    "exec form entry point",
+    "override the entry point"
+   ]
+  },
+  {
+   "w": "pass it on",
+   "pos": "phrasal verb",
+   "ipa": "/pæs ɪt ɑːn/",
+   "vi": "chuyển tiếp đi",
+   "explain": "Nhận được một thứ rồi đưa tiếp cho người hoặc thành phần khác.",
+   "example": "The gateway gets the trace header, and its job is to pass it on to every service.",
+   "exampleVi": "Gateway nhận trace header, và nhiệm vụ của nó là chuyển tiếp header đó cho mọi service.",
+   "collocations": [
+    "pass it on to",
+    "pass the signal on",
+    "pass the message on"
+   ]
+  },
+  {
+   "w": "gracefully",
+   "pos": "adverb",
+   "ipa": "/ˈɡreɪsfəli/",
+   "vi": "một cách nhẹ nhàng, có trật tự",
+   "explain": "Dừng ứng dụng sau khi xử lý xong các việc đang dở thay vì tắt đột ngột.",
+   "example": "The consumer shuts down gracefully and commits its offsets before exiting.",
+   "exampleVi": "Consumer shutdown nhẹ nhàng và commit offset trước khi thoát.",
+   "collocations": [
+    "shut down gracefully",
+    "fail gracefully",
+    "handle it gracefully"
+   ]
+  },
+  {
+   "w": "exec form",
+   "pos": "noun phrase",
+   "ipa": "/ɪɡˈzek fɔːrm/",
+   "vi": "dạng exec (mảng JSON) của lệnh trong Dockerfile",
+   "explain": "Cách viết ENTRYPOINT hoặc CMD dạng mảng JSON, chạy thẳng tiến trình mà không qua shell.",
+   "example": "With the exec form, the JVM receives the stop signal directly.",
+   "exampleVi": "Với exec form, JVM nhận tín hiệu stop trực tiếp.",
+   "collocations": [
+    "use the exec form",
+    "exec form entry point",
+    "switch to the exec form"
+   ]
+  },
+  {
+   "w": "on its own",
+   "pos": "phrase",
+   "ipa": "/ɑːn ɪts oʊn/",
+   "vi": "tự nó, một mình nó",
+   "explain": "Tự xảy ra hoặc tự làm được, không cần thêm sự trợ giúp nào.",
+   "example": "The pool recovers on its own once the database is back.",
+   "exampleVi": "Pool tự phục hồi khi database hoạt động trở lại.",
+   "collocations": [
+    "recover on its own",
+    "work on its own",
+    "not enough on its own"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Boot Reference: Dockerfiles",
+   "url": "https://docs.spring.io/spring-boot/reference/packaging/container-images/dockerfiles.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Boot Reference: Efficient Container Images",
+   "url": "https://docs.spring.io/spring-boot/reference/packaging/container-images/efficient-images.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

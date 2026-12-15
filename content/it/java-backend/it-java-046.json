@@ -1,0 +1,275 @@
+{
+ "id": "it-java-046",
+ "area": "it",
+ "group": "java-backend",
+ "order": 46,
+ "level": "advanced",
+ "topic": "microservices",
+ "title": "Implementing the Saga Pattern",
+ "titleVi": "Triển khai Saga pattern",
+ "scenario": "A tech lead reviews an orchestrated saga for a food-delivery order and probes the unhappy path: failing compensations, persisted saga state, a semantic lock for isolation and the pivot step.",
+ "tags": [
+  "saga",
+  "orchestration",
+  "compensation",
+  "kafka",
+  "design-review"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Emily",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Chris",
+   "gender": "male",
+   "role": "Senior backend developer",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Chris, I went through your saga design for the new ordering flow. Four steps: create the order, authorize payment, get the restaurant to accept, then book a courier.",
+   "vi": "Chris, mình đã xem thiết kế saga của bạn cho luồng đặt món mới. Bốn bước: tạo đơn, authorize thanh toán, chờ nhà hàng nhận đơn, rồi đặt shipper."
+  },
+  {
+   "s": "B",
+   "en": "Right. I went with orchestration. One OrderSaga class in the order service sends commands and waits for the replies over Kafka.",
+   "say": "Right. I went with orchestration. One order saga class in the order service sends commands and waits for the replies over Kafka.",
+   "vi": "Đúng rồi. Mình chọn orchestration. Một class OrderSaga trong order service gửi command và chờ reply qua Kafka."
+  },
+  {
+   "s": "A",
+   "en": "Why not choreography? Each service could just react to the previous event. Payment listens for OrderCreated, and so on down the line.",
+   "say": "Why not choreography? Each service could just react to the previous event. Payment listens for order created, and so on down the line.",
+   "vi": "Sao không dùng choreography? Mỗi service chỉ cần phản ứng với event trước nó. Payment nghe OrderCreated, rồi cứ thế tiếp nối."
+  },
+  {
+   "s": "B",
+   "en": "I sketched it that way first. With four steps plus compensations, the flow was spread across four code bases, and nobody could say where a given order was stuck.",
+   "vi": "Lúc đầu mình đã thử phác theo kiểu đó. Bốn bước cộng thêm các bước bù trừ, luồng xử lý bị rải ra bốn code base, và chẳng ai trả lời được một đơn cụ thể đang kẹt ở đâu."
+  },
+  {
+   "s": "A",
+   "en": "Fair. Having the whole flow in one place helps on-call a lot. Now, the unhappy path. Say the restaurant rejects the order.",
+   "vi": "Hợp lý. Có toàn bộ luồng ở một chỗ giúp người trực on-call rất nhiều. Giờ tới luồng lỗi. Giả sử nhà hàng từ chối đơn."
+  },
+  {
+   "s": "B",
+   "en": "Then the saga sends a void command to payment to release the authorization, and marks the order as rejected.",
+   "vi": "Thì saga gửi lệnh void sang payment để giải phóng khoản authorize, và đánh dấu đơn là bị từ chối."
+  },
+  {
+   "s": "A",
+   "en": "And what if the void fails? The payment provider is down, for example.",
+   "vi": "Thế nếu lệnh void thất bại thì sao? Ví dụ nhà cung cấp thanh toán đang sập."
+  },
+  {
+   "s": "B",
+   "en": "Compensations aren't allowed to just give up. We retry with backoff until it succeeds and page someone after an hour. The void is idempotent, keyed by the order ID.",
+   "vi": "Các bước bù trừ không được phép bỏ cuộc. Mình retry có backoff tới khi thành công, và quá một tiếng thì gọi người trực. Lệnh void là idempotent, khóa theo order ID."
+  },
+  {
+   "s": "A",
+   "en": "Good. Where's the saga's own state kept? If the pod restarts halfway, we can't lose track of which step we're on.",
+   "vi": "Tốt. Thế trạng thái của chính saga lưu ở đâu? Nếu pod khởi động lại giữa chừng, mình không được để mất dấu đang ở bước nào."
+  },
+  {
+   "s": "B",
+   "en": "In a saga instance table, written in the same transaction as the order update. Each reply loads the row, moves to the next step and saves it with a version check.",
+   "vi": "Trong một bảng saga instance, ghi cùng transaction với việc cập nhật đơn. Mỗi reply sẽ load dòng đó, chuyển sang bước kế tiếp và lưu lại kèm kiểm tra version."
+  },
+  {
+   "s": "A",
+   "en": "Optimistic locking on the saga row, nice. So two duplicate replies can't both advance it. Now the part I'm least comfortable with: isolation.",
+   "vi": "Optimistic locking trên dòng saga, hay đấy. Vậy hai reply trùng nhau không thể cùng đẩy nó đi tiếp. Giờ tới phần mình thấy lấn cấn nhất: isolation."
+  },
+  {
+   "s": "B",
+   "en": "You mean other requests seeing half-finished orders?",
+   "vi": "Ý bạn là các request khác nhìn thấy những đơn mới xong một nửa?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. While payment is authorized but the restaurant hasn't answered, the customer could cancel, or support could issue a refund. A saga gives you no isolation for free.",
+   "vi": "Đúng. Trong lúc thanh toán đã authorize mà nhà hàng chưa trả lời, khách có thể hủy, hoặc support có thể hoàn tiền. Saga đâu có tự cho mình isolation."
+  },
+  {
+   "s": "B",
+   "en": "That's why the order stays in an APPROVAL_PENDING state until the saga finishes. A cancel request in that state is queued, not executed straight away.",
+   "say": "That's why the order stays in an approval pending state until the saga finishes. A cancel request in that state is queued, not executed straight away.",
+   "vi": "Vì vậy đơn sẽ nằm ở trạng thái APPROVAL_PENDING cho tới khi saga chạy xong. Yêu cầu hủy ở trạng thái đó sẽ được xếp hàng chờ, không thực hiện ngay."
+  },
+  {
+   "s": "A",
+   "en": "A semantic lock, then. Good. And the courier step? If no courier is found, do we undo everything?",
+   "vi": "Vậy là semantic lock. Tốt. Còn bước shipper? Nếu không tìm được shipper, mình có hoàn tác toàn bộ không?"
+  },
+  {
+   "s": "B",
+   "en": "No. Restaurant acceptance is the pivot. After that we never compensate backwards; the courier step just keeps retrying, and ops can assign someone manually.",
+   "vi": "Không. Việc nhà hàng nhận đơn là điểm pivot. Sau bước đó mình không bao giờ bù trừ ngược lại nữa; bước shipper cứ retry, và team vận hành có thể gán người thủ công."
+  },
+  {
+   "s": "A",
+   "en": "Makes sense. Refunding after the kitchen starts cooking would be a mess. One request: draw the state machine in the README, with every compensation on it.",
+   "say": "Makes sense. Refunding after the kitchen starts cooking would be a mess. One request: draw the state machine in the read me file, with every compensation on it.",
+   "vi": "Hợp lý. Bếp đã nấu rồi mà còn hoàn tiền thì loạn lắm. Mình nhờ một việc: vẽ state machine trong README, ghi rõ mọi bước bù trừ."
+  },
+  {
+   "s": "B",
+   "en": "Will do. I'll also add a test that kills the order service between steps and checks that the saga resumes correctly.",
+   "vi": "Được thôi. Mình cũng sẽ thêm một test tắt order service giữa các bước và kiểm tra saga chạy tiếp đúng."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. If that test passes on Testcontainers with a real Kafka broker, I'm happy to approve.",
+   "vi": "Tuyệt. Nếu test đó pass trên Testcontainers với một Kafka broker thật thì mình approve."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "orchestration",
+   "pos": "noun",
+   "ipa": "/ˌɔːrkɪˈstreɪʃən/",
+   "vi": "điều phối tập trung (orchestration)",
+   "explain": "Cách triển khai saga trong đó một thành phần trung tâm ra lệnh cho từng service thực hiện bước của mình.",
+   "example": "With orchestration, the booking flow is easy to read in a single class.",
+   "exampleVi": "Với cách điều phối tập trung, luồng đặt chỗ dễ đọc trong một class duy nhất.",
+   "collocations": [
+    "use orchestration",
+    "saga orchestration",
+    "orchestration versus choreography"
+   ]
+  },
+  {
+   "w": "choreography",
+   "pos": "noun",
+   "ipa": "/ˌkɔːriˈɑːɡrəfi/",
+   "vi": "phối hợp phân tán qua event (choreography)",
+   "explain": "Cách triển khai saga không có trung tâm điều phối; mỗi service tự phản ứng với event của service khác.",
+   "example": "Choreography worked well while the flow had only two steps.",
+   "exampleVi": "Kiểu choreography chạy tốt khi luồng chỉ có hai bước.",
+   "collocations": [
+    "event-based choreography",
+    "switch to choreography",
+    "choreography gets hard to follow"
+   ]
+  },
+  {
+   "w": "unhappy path",
+   "pos": "noun phrase",
+   "ipa": "/ʌnˈhæpi pæθ/",
+   "vi": "luồng lỗi, các tình huống không suôn sẻ",
+   "explain": "Những trường hợp xảy ra khi có lỗi hoặc dữ liệu bất thường, trái với luồng chạy đúng.",
+   "example": "Most of our bugs hide in the unhappy path, not in the main flow.",
+   "exampleVi": "Phần lớn bug của tụi mình nằm ở luồng lỗi, không phải ở luồng chính.",
+   "collocations": [
+    "test the unhappy path",
+    "handle the unhappy path",
+    "unhappy path scenarios"
+   ]
+  },
+  {
+   "w": "compensations",
+   "pos": "noun",
+   "ipa": "/ˌkɑːmpənˈseɪʃənz/",
+   "vi": "các bước bù trừ (hoàn tác nghiệp vụ)",
+   "explain": "Các thao tác làm ngược lại một bước đã commit, ví dụ hoàn tiền hoặc hủy giữ chỗ.",
+   "example": "Each step in the booking flow has compensations that cancel what it did.",
+   "exampleVi": "Mỗi bước trong luồng đặt chỗ đều có thao tác bù trừ để hủy những gì nó đã làm.",
+   "collocations": [
+    "run compensations",
+    "idempotent compensations",
+    "compensations must not fail"
+   ]
+  },
+  {
+   "w": "lose track of",
+   "pos": "phrasal verb",
+   "ipa": "/luːz ˈtræk əv/",
+   "vi": "mất dấu, không còn biết",
+   "explain": "Không còn theo dõi được trạng thái hoặc vị trí của một thứ.",
+   "example": "Without correlation IDs, we lose track of requests once they leave the gateway.",
+   "exampleVi": "Không có correlation ID thì mình mất dấu request ngay khi nó rời gateway.",
+   "collocations": [
+    "lose track of time",
+    "lose track of state",
+    "easy to lose track of"
+   ]
+  },
+  {
+   "w": "optimistic locking",
+   "pos": "noun phrase",
+   "ipa": "/ˌɑːptəˈmɪstɪk ˈlɑːkɪŋ/",
+   "vi": "optimistic locking, khóa lạc quan",
+   "explain": "Không khóa dòng khi đọc, nhưng khi ghi sẽ kiểm tra version; nếu ai đó đã sửa trước thì báo xung đột.",
+   "example": "Optimistic locking stopped two admins from overwriting each other's edits.",
+   "exampleVi": "Optimistic locking đã ngăn hai admin ghi đè lên chỉnh sửa của nhau.",
+   "collocations": [
+    "use optimistic locking",
+    "optimistic locking failure",
+    "optimistic locking with a version column"
+   ]
+  },
+  {
+   "w": "semantic lock",
+   "pos": "noun phrase",
+   "ipa": "/sɪˈmæntɪk lɑːk/",
+   "vi": "khóa ngữ nghĩa (bằng trạng thái nghiệp vụ)",
+   "explain": "Dùng một trạng thái như PENDING để báo các request khác rằng bản ghi đang được một saga xử lý.",
+   "example": "The booking's pending status acts as a semantic lock until payment is confirmed.",
+   "exampleVi": "Trạng thái pending của booking đóng vai trò khóa ngữ nghĩa cho tới khi thanh toán được xác nhận.",
+   "collocations": [
+    "apply a semantic lock",
+    "release the semantic lock",
+    "semantic lock countermeasure"
+   ]
+  },
+  {
+   "w": "pivot",
+   "pos": "noun",
+   "ipa": "/ˈpɪvət/",
+   "vi": "điểm pivot, bước không thể quay lại",
+   "explain": "Bước trong saga mà sau khi thành công thì các bước sau chỉ đi tiếp, không bù trừ ngược nữa.",
+   "example": "Shipping the parcel is the pivot; after that we can only offer a return.",
+   "exampleVi": "Giao gói hàng cho đơn vị vận chuyển là điểm pivot; sau đó chỉ có thể đề nghị trả hàng.",
+   "collocations": [
+    "the pivot step",
+    "the pivot transaction",
+    "after the pivot"
+   ]
+  },
+  {
+   "w": "mess",
+   "pos": "noun",
+   "ipa": "/mes/",
+   "vi": "mớ rắc rối, tình trạng lộn xộn",
+   "explain": "Một tình huống rối rắm, khó xử lý.",
+   "example": "Merging those two branches by hand would be a mess.",
+   "exampleVi": "Tự merge tay hai nhánh đó thì rối tung lên.",
+   "collocations": [
+    "a real mess",
+    "make a mess of",
+    "clean up the mess"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Microservices.io: Pattern: Saga",
+   "url": "https://microservices.io/patterns/data/saga.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

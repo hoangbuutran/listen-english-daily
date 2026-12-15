@@ -1,0 +1,291 @@
+{
+ "id": "it-java-063",
+ "area": "it",
+ "group": "java-backend",
+ "order": 63,
+ "level": "upper-intermediate",
+ "topic": "performance",
+ "title": "Reducing API Response Time",
+ "titleVi": "Giảm thời gian phản hồi của API",
+ "scenario": "A junior developer wants to cache a slow product-details endpoint; a senior developer reads the trace with her, finds four sequential downstream calls, and they agree to run them in parallel on virtual threads with timeouts and fallbacks for optional data.",
+ "tags": [
+  "latency",
+  "virtual-threads",
+  "parallel-calls",
+  "timeouts",
+  "tracing"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "Senior backend developer",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Junior backend developer",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Mark, do you have a minute? The product details endpoint is still around eight hundred fifty milliseconds at p95, and the mobile team wants it under three hundred.",
+   "vi": "Anh Mark, anh có rảnh chút không ạ? Endpoint product details vẫn đang khoảng tám trăm năm mươi mili giây ở p95, mà team mobile muốn dưới ba trăm.",
+   "say": "Mark, do you have a minute? The product details endpoint is still around eight hundred fifty milliseconds at P ninety-five, and the mobile team wants it under three hundred."
+  },
+  {
+   "s": "A",
+   "en": "Sure. What have you tried so far?",
+   "vi": "Được chứ. Em đã thử những gì rồi?"
+  },
+  {
+   "s": "B",
+   "en": "Nothing yet. I was going to propose caching the whole response in Redis. That should make it fast, right?",
+   "vi": "Dạ chưa thử gì ạ. Em định đề xuất cache nguyên response vào Redis. Như vậy chắc sẽ nhanh, phải không anh?"
+  },
+  {
+   "s": "A",
+   "en": "Maybe, but let's find out where the time goes first. Have you opened a trace for one of the slow requests?",
+   "vi": "Có thể, nhưng trước hết mình phải biết thời gian bị tiêu vào đâu đã. Em đã mở trace của một request chậm nào chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, here. The database part is only forty milliseconds. Then we call pricing, inventory, reviews and recommendations, one after another.",
+   "vi": "Dạ rồi, đây ạ. Phần database chỉ có bốn mươi mili giây. Sau đó mình gọi pricing, inventory, reviews rồi recommendations, lần lượt từng cái một."
+  },
+  {
+   "s": "A",
+   "en": "How long does each call take?",
+   "vi": "Mỗi lời gọi mất bao lâu?"
+  },
+  {
+   "s": "B",
+   "en": "Pricing is about one eighty, inventory one fifty, reviews two twenty, and recommendations two fifty. Together that's almost the whole eight hundred.",
+   "vi": "Pricing khoảng một trăm tám mươi, inventory một trăm năm mươi, reviews hai trăm hai mươi, còn recommendations hai trăm năm mươi. Cộng lại là gần hết tám trăm rồi ạ."
+  },
+  {
+   "s": "A",
+   "en": "There's your answer. None of those calls depend on each other. If we run them in parallel, we pay for the slowest one, not the sum.",
+   "vi": "Đó, câu trả lời đây rồi. Mấy lời gọi đó không phụ thuộc gì vào nhau. Nếu chạy song song, mình chỉ tốn thời gian bằng cái chậm nhất, chứ không phải tổng cộng."
+  },
+  {
+   "s": "B",
+   "en": "But wouldn't that put four times more load on those services?",
+   "vi": "Nhưng như vậy có làm tải lên mấy service đó tăng gấp bốn không anh?"
+  },
+  {
+   "s": "A",
+   "en": "No, it's still four calls per request. They just happen at the same time instead of one after another.",
+   "vi": "Không, mỗi request vẫn chỉ bốn lời gọi thôi. Chỉ là chúng chạy cùng lúc thay vì lần lượt từng cái."
+  },
+  {
+   "s": "B",
+   "en": "OK. So CompletableFuture with supplyAsync? I've seen that in other services.",
+   "vi": "Dạ. Vậy dùng CompletableFuture với supplyAsync hả anh? Em thấy mấy service khác có dùng.",
+   "say": "OK. So CompletableFuture with supply async? I've seen that in other services."
+  },
+  {
+   "s": "A",
+   "en": "Careful there. Without an executor, supplyAsync uses the common pool, which is sized for CPU work. Blocking HTTP calls in there can starve everything else that shares it.",
+   "vi": "Cẩn thận chỗ đó. Nếu không truyền executor, supplyAsync sẽ dùng common pool, vốn được thiết kế cho việc tính toán CPU. Nhét các lời gọi HTTP blocking vào đó có thể làm mọi thứ khác dùng chung pool bị đói thread.",
+   "say": "Careful there. Without an executor, supply async uses the common pool, which is sized for CPU work. Blocking HTTP calls in there can starve everything else that shares it."
+  },
+  {
+   "s": "B",
+   "en": "So we pass our own executor?",
+   "vi": "Vậy mình truyền executor riêng vào ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. We're on Java twenty-one, so a virtual-thread-per-task executor fits nicely. These calls spend almost all their time waiting on the network.",
+   "vi": "Đúng. Mình đang dùng Java hai mươi mốt, nên một executor tạo virtual thread cho mỗi task là rất hợp. Mấy lời gọi này gần như toàn bộ thời gian là ngồi chờ network."
+  },
+  {
+   "s": "B",
+   "en": "Got it. But then recommendations at two fifty becomes our floor, and sometimes it spikes to a full second.",
+   "vi": "Em hiểu rồi. Nhưng khi đó recommendations với hai trăm năm mươi sẽ thành mức sàn của mình, mà có lúc nó vọt lên tới cả một giây."
+  },
+  {
+   "s": "A",
+   "en": "Good point. Recommendations are nice to have, so give that call a two-hundred-millisecond timeout and fall back to an empty list. The page still works without them.",
+   "vi": "Ý hay. Recommendations chỉ là phần có thì tốt, nên em đặt timeout hai trăm mili giây cho lời gọi đó và fallback về danh sách rỗng. Trang vẫn chạy được khi không có nó."
+  },
+  {
+   "s": "B",
+   "en": "And reviews? Same treatment?",
+   "vi": "Còn reviews thì sao anh? Xử lý giống vậy luôn?"
+  },
+  {
+   "s": "A",
+   "en": "Reviews matter more to the product team. Give them three hundred milliseconds, and let's ask the product owner before we ever hide them. Pricing and inventory stay mandatory.",
+   "vi": "Reviews quan trọng hơn với team product. Cho nó ba trăm mili giây, và mình hỏi product owner trước khi ẩn nó đi. Pricing và inventory thì vẫn bắt buộc."
+  },
+  {
+   "s": "B",
+   "en": "One more thing. Our HTTP client only allows five connections per host. With parallel calls, won't requests start queuing there?",
+   "vi": "Còn một chuyện nữa ạ. HTTP client của mình chỉ cho phép năm connection mỗi host. Khi gọi song song, request có bắt đầu phải xếp hàng ở đó không anh?"
+  },
+  {
+   "s": "A",
+   "en": "Nice catch. Check that limit during the load test and raise it if you see waits. Then we compare p95 on staging, before and after.",
+   "vi": "Phát hiện hay đó. Em kiểm tra giới hạn đó trong lúc load test và tăng lên nếu thấy phải chờ. Rồi mình so sánh p95 trên staging trước và sau khi sửa.",
+   "say": "Nice catch. Check that limit during the load test and raise it if you see waits. Then we compare P ninety-five on staging, before and after."
+  },
+  {
+   "s": "B",
+   "en": "Great. I'll park the Redis idea until we see the new numbers.",
+   "vi": "Tuyệt ạ. Em sẽ tạm gác ý tưởng Redis lại cho tới khi có số liệu mới."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "where the time goes",
+   "pos": "phrase",
+   "ipa": "/wer ðə taɪm ɡoʊz/",
+   "vi": "thời gian bị tiêu tốn vào đâu",
+   "explain": "Cách nói khi phân tích một request chậm để xem từng phần chiếm bao nhiêu thời gian.",
+   "example": "Before tuning anything, add tracing so you can see where the time goes.",
+   "exampleVi": "Trước khi tối ưu gì đó, hãy thêm tracing để thấy thời gian bị tiêu vào đâu.",
+   "collocations": [
+    "find out where the time goes",
+    "see where the time goes",
+    "show where the time goes"
+   ]
+  },
+  {
+   "w": "one after another",
+   "pos": "phrase",
+   "ipa": "/wʌn ˈæftər əˈnʌðər/",
+   "vi": "lần lượt từng cái một",
+   "explain": "Thực hiện tuần tự, cái sau chỉ bắt đầu khi cái trước đã xong.",
+   "example": "The migration scripts run one after another, so a slow one delays the rest.",
+   "exampleVi": "Các script migration chạy lần lượt, nên một script chậm sẽ làm chậm các script còn lại.",
+   "collocations": [
+    "run one after another",
+    "fail one after another",
+    "called one after another"
+   ]
+  },
+  {
+   "w": "in parallel",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈpærəlel/",
+   "vi": "song song, cùng lúc",
+   "explain": "Nhiều việc được thực hiện đồng thời thay vì chờ nhau.",
+   "example": "The test suite runs in parallel on four machines.",
+   "exampleVi": "Bộ test chạy song song trên bốn máy.",
+   "collocations": [
+    "run in parallel",
+    "work in parallel",
+    "process in parallel"
+   ]
+  },
+  {
+   "w": "starve",
+   "pos": "verb",
+   "ipa": "/stɑːrv/",
+   "vi": "làm thiếu tài nguyên, bỏ đói",
+   "explain": "Khiến một phần khác của hệ thống không có đủ thread, CPU hay connection để chạy.",
+   "example": "A few slow batch jobs can starve the web requests of database connections.",
+   "exampleVi": "Vài job batch chậm có thể làm các web request thiếu connection database.",
+   "collocations": [
+    "starve other tasks",
+    "starve the pool",
+    "be starved of resources"
+   ]
+  },
+  {
+   "w": "floor",
+   "pos": "noun",
+   "ipa": "/flɔːr/",
+   "vi": "mức sàn, giới hạn dưới",
+   "explain": "Mức thấp nhất mà một giá trị (như latency) không thể giảm xuống dưới được.",
+   "example": "The network round trip sets a floor on how fast this call can ever be.",
+   "exampleVi": "Thời gian đi về qua network đặt ra mức sàn cho tốc độ của lời gọi này.",
+   "collocations": [
+    "set a floor",
+    "latency floor",
+    "become the floor"
+   ]
+  },
+  {
+   "w": "nice to have",
+   "pos": "adjective phrase",
+   "ipa": "/naɪs tə hæv/",
+   "vi": "có thì tốt, không bắt buộc",
+   "explain": "Tính năng hữu ích nhưng nếu thiếu thì sản phẩm vẫn hoạt động được.",
+   "example": "Dark mode is nice to have, but the payment fix comes first.",
+   "exampleVi": "Dark mode thì có cũng tốt, nhưng sửa lỗi thanh toán phải làm trước.",
+   "collocations": [
+    "a nice-to-have feature",
+    "just nice to have",
+    "nice to have, not essential"
+   ]
+  },
+  {
+   "w": "fall back to",
+   "pos": "phrasal verb",
+   "ipa": "/fɔːl bæk tuː/",
+   "vi": "chuyển sang phương án dự phòng",
+   "explain": "Khi cách chính thất bại hoặc quá chậm, dùng một giá trị hay cách xử lý thay thế.",
+   "example": "If the config server is down, the app will fall back to its local settings.",
+   "exampleVi": "Nếu config server bị sập, ứng dụng sẽ chuyển sang dùng cấu hình local.",
+   "collocations": [
+    "fall back to a default",
+    "fall back to the cache",
+    "fall back to an empty list"
+   ]
+  },
+  {
+   "w": "mandatory",
+   "pos": "adjective",
+   "ipa": "/ˈmændətɔːri/",
+   "vi": "bắt buộc",
+   "explain": "Phải có, không thể bỏ qua hay thay thế.",
+   "example": "Code review is mandatory for every change that touches payments.",
+   "exampleVi": "Code review là bắt buộc với mọi thay đổi liên quan tới thanh toán.",
+   "collocations": [
+    "mandatory field",
+    "mandatory check",
+    "make it mandatory"
+   ]
+  },
+  {
+   "w": "park",
+   "pos": "verb",
+   "ipa": "/pɑːrk/",
+   "vi": "tạm gác lại",
+   "explain": "Tạm thời để một ý tưởng hay chủ đề sang một bên, sẽ quay lại sau.",
+   "example": "Let's park the naming discussion and focus on the bug.",
+   "exampleVi": "Mình tạm gác chuyện đặt tên lại và tập trung vào con bug đã.",
+   "collocations": [
+    "park an idea",
+    "park that for now",
+    "park the discussion"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Java SE 21 Core Libraries: Virtual Threads",
+   "url": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Boot Reference: Task Execution and Scheduling",
+   "url": "https://docs.spring.io/spring-boot/reference/features/task-execution-and-scheduling.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

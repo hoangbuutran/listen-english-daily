@@ -1,0 +1,290 @@
+{
+ "id": "it-java-037",
+ "area": "it",
+ "group": "java-backend",
+ "order": 37,
+ "level": "advanced",
+ "topic": "database",
+ "title": "Optimistic Locking vs Pessimistic Locking",
+ "titleVi": "Optimistic locking và pessimistic locking",
+ "scenario": "In a design meeting for a ticketing platform, a developer and an architect choose locking strategies for two cases: back-office editors overwriting each other's event pages, and twelve thousand buyers competing for the same stock row in a flash sale.",
+ "tags": [
+  "jpa",
+  "optimistic-locking",
+  "pessimistic-locking",
+  "concurrency",
+  "design-meeting"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Ryan",
+   "gender": "male",
+   "role": "Software architect",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Let's take both locking problems together, since they came up in the same retro. Sarah, do you want to start with the back office?",
+   "vi": "Mình gộp cả hai vấn đề locking lại bàn luôn nhé, vì chúng cùng được nêu ra trong buổi retro. Sarah, bạn bắt đầu với phần back office nhé?"
+  },
+  {
+   "s": "A",
+   "en": "Sure. Two editors opened the same concert page. One fixed the venue, the other fixed the start time, and the second save silently wiped out the first change. A classic lost update.",
+   "vi": "Được. Hai biên tập viên cùng mở một trang concert. Một người sửa địa điểm, người kia sửa giờ bắt đầu, và lần lưu thứ hai đã lặng lẽ xóa sạch thay đổi đầu tiên. Đúng kiểu lost update kinh điển."
+  },
+  {
+   "s": "B",
+   "en": "How often does that happen?",
+   "vi": "Chuyện đó xảy ra thường xuyên không?"
+  },
+  {
+   "s": "A",
+   "en": "Rarely, a few times a month. Editors usually work on different events. That's why I'd go optimistic: a @Version column, and the form sends back the version it loaded.",
+   "vi": "Hiếm thôi, vài lần một tháng. Biên tập viên thường làm trên các sự kiện khác nhau. Vì vậy mình chọn optimistic: một cột @Version, và form gửi kèm lại version mà nó đã load.",
+   "say": "Rarely, a few times a month. Editors usually work on different events. That's why I'd go optimistic: an at Version column, and the form sends back the version it loaded."
+  },
+  {
+   "s": "B",
+   "en": "And when the version doesn't match on save?",
+   "vi": "Còn khi version không khớp lúc lưu thì sao?"
+  },
+  {
+   "s": "A",
+   "en": "Hibernate throws an optimistic lock exception, we map it to a four oh nine, and the UI asks the editor to reload and reapply their change.",
+   "vi": "Hibernate ném ra optimistic lock exception, mình map nó thành mã bốn trăm lẻ chín, và giao diện yêu cầu biên tập viên tải lại rồi áp dụng lại thay đổi của họ."
+  },
+  {
+   "s": "B",
+   "en": "Fine, as long as the UI says more than something went wrong. Now the hard one: the flash sale.",
+   "vi": "Ổn, miễn là giao diện nói rõ hơn câu có lỗi xảy ra. Giờ tới phần khó: flash sale."
+  },
+  {
+   "s": "A",
+   "en": "Right. Last Friday, twelve thousand buyers hit the same event within two minutes, all decrementing one stock row.",
+   "vi": "Đúng rồi. Thứ Sáu tuần trước, mười hai nghìn người mua cùng vào một sự kiện trong vòng hai phút, tất cả đều giảm số lượng trên cùng một dòng tồn kho."
+  },
+  {
+   "s": "B",
+   "en": "Optimistic locking there would be a disaster. Almost every transaction would lose the race and retry, and the retries would collide all over again.",
+   "vi": "Dùng optimistic locking ở đó thì thảm họa. Gần như mọi transaction sẽ thua cuộc đua và phải retry, rồi các lần retry lại va nhau thêm lần nữa."
+  },
+  {
+   "s": "A",
+   "en": "Agreed, the contention is far too high. So I looked at pessimistic: SELECT FOR UPDATE on the row, check the stock, then decrement it.",
+   "vi": "Đồng ý, mức tranh chấp quá cao. Nên mình đã xem phương án pessimistic: SELECT FOR UPDATE trên dòng đó, kiểm tra tồn kho, rồi giảm nó.",
+   "say": "Agreed, the contention is far too high. So I looked at pessimistic: select for update on the row, check the stock, then decrement it."
+  },
+  {
+   "s": "B",
+   "en": "That's correct, but think about the connection pool. Every buyer holds a connection while queuing for the same row lock.",
+   "vi": "Cách đó đúng, nhưng nghĩ tới Connection Pool đi. Mỗi người mua đều giữ một connection trong lúc xếp hàng chờ cùng một row lock."
+  },
+  {
+   "s": "A",
+   "en": "With a pool of thirty connections, that queue would fill up in seconds, and the rest of the site would starve.",
+   "vi": "Với pool ba mươi connection thì hàng đợi đó đầy trong vài giây, và phần còn lại của hệ thống sẽ bị đói connection."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. And what's actually inside that lock? Do we call the payment provider while we're holding it?",
+   "vi": "Chính xác. Mà bên trong cái lock đó thực sự có gì? Mình có gọi nhà cung cấp thanh toán trong lúc đang giữ lock không?"
+  },
+  {
+   "s": "A",
+   "en": "In the current draft, yes. That's a terrible idea, isn't it? The lock would last as long as the slowest payment call.",
+   "vi": "Trong bản nháp hiện tại thì có. Tệ thật nhỉ? Lock sẽ kéo dài bằng lần gọi thanh toán chậm nhất."
+  },
+  {
+   "s": "B",
+   "en": "It would. Here's another option: skip the read entirely. One atomic update that decrements the stock only where it's greater than zero, then check the affected row count.",
+   "vi": "Đúng vậy. Có một lựa chọn khác: bỏ hẳn bước đọc. Một câu update atomic chỉ giảm tồn kho khi nó lớn hơn không, rồi kiểm tra số dòng bị ảnh hưởng."
+  },
+  {
+   "s": "A",
+   "en": "So the database does the check and the write in one statement. If the count is zero, we're sold out. No retries, no explicit lock.",
+   "vi": "Vậy database làm cả bước kiểm tra lẫn bước ghi trong một câu lệnh. Nếu số dòng bằng không là hết vé. Không retry, không lock tường minh."
+  },
+  {
+   "s": "B",
+   "en": "Right. The row is still locked, but only for a few milliseconds, not for a whole round trip through our Java code.",
+   "vi": "Đúng. Dòng đó vẫn bị lock, nhưng chỉ vài mili giây, chứ không phải suốt một vòng đi qua code Java của mình."
+  },
+  {
+   "s": "A",
+   "en": "And payment happens afterwards, against a reservation that expires after ten minutes if the payment fails.",
+   "vi": "Còn thanh toán diễn ra sau đó, dựa trên một lượt giữ chỗ sẽ hết hạn sau mười phút nếu thanh toán thất bại."
+  },
+  {
+   "s": "B",
+   "en": "Good. So the decision: a version column for editorial content, a conditional update for seats, and no explicit row locks anywhere in the purchase path.",
+   "vi": "Tốt. Vậy chốt: cột version cho nội dung biên tập, một câu update có điều kiện cho chỗ ngồi, và không dùng lock dòng tường minh ở bất kỳ đâu trong luồng mua."
+  },
+  {
+   "s": "A",
+   "en": "I'll write it up as a design record today, and add a load test with twelve thousand concurrent buyers before the next sale.",
+   "vi": "Hôm nay mình sẽ viết lại thành một design record, và thêm load test với mười hai nghìn người mua đồng thời trước đợt sale tới."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "wiped out",
+   "pos": "phrasal verb",
+   "ipa": "/waɪpt aʊt/",
+   "vi": "xóa sạch",
+   "explain": "Làm mất hoàn toàn dữ liệu hoặc kết quả trước đó.",
+   "example": "A bad deploy script wiped out the cache on every node at once.",
+   "exampleVi": "Một script deploy lỗi đã xóa sạch cache trên mọi node cùng lúc.",
+   "collocations": [
+    "wipe out data",
+    "wiped out the change",
+    "completely wiped out"
+   ]
+  },
+  {
+   "w": "lost update",
+   "pos": "noun phrase",
+   "ipa": "/lɑːst ˈʌpdeɪt/",
+   "vi": "mất cập nhật",
+   "explain": "Hai người cùng sửa một bản ghi và thay đổi của người này ghi đè lên của người kia.",
+   "example": "Without a version check, a lost update can go unnoticed for weeks.",
+   "exampleVi": "Không có kiểm tra version thì việc mất cập nhật có thể không ai phát hiện trong nhiều tuần.",
+   "collocations": [
+    "prevent a lost update",
+    "the lost update problem",
+    "cause a lost update"
+   ]
+  },
+  {
+   "w": "lose the race",
+   "pos": "idiom",
+   "ipa": "/luːz ðə reɪs/",
+   "vi": "thua trong cuộc đua",
+   "explain": "Khi nhiều tiến trình cùng tranh một tài nguyên và tiến trình này đến sau.",
+   "example": "If two workers grab the same job, one of them will lose the race and skip it.",
+   "exampleVi": "Nếu hai worker cùng lấy một job, một trong hai sẽ đến sau và bỏ qua nó.",
+   "collocations": [
+    "lose the race",
+    "win the race",
+    "race condition"
+   ]
+  },
+  {
+   "w": "contention",
+   "pos": "noun",
+   "ipa": "/kənˈtenʃən/",
+   "vi": "sự tranh chấp tài nguyên",
+   "explain": "Tình trạng nhiều transaction hoặc thread cùng muốn dùng một tài nguyên.",
+   "example": "Lock contention on the counter row limited us to a few hundred orders per second.",
+   "exampleVi": "Tranh chấp lock trên dòng counter giới hạn tụi mình ở vài trăm đơn mỗi giây.",
+   "collocations": [
+    "high contention",
+    "lock contention",
+    "reduce contention"
+   ]
+  },
+  {
+   "w": "starve",
+   "pos": "verb",
+   "ipa": "/stɑːrv/",
+   "vi": "bị bỏ đói tài nguyên",
+   "explain": "Một phần hệ thống không nhận được tài nguyên vì phần khác chiếm hết.",
+   "example": "Long reports can starve the checkout service of database connections.",
+   "exampleVi": "Các báo cáo chạy lâu có thể khiến service checkout bị đói connection database.",
+   "collocations": [
+    "starve other requests",
+    "starve of resources",
+    "thread starvation"
+   ]
+  },
+  {
+   "w": "atomic",
+   "pos": "adjective",
+   "ipa": "/əˈtɑːmɪk/",
+   "vi": "nguyên tử, không thể chia nhỏ",
+   "explain": "Thao tác diễn ra trọn vẹn trong một bước, không ai chen vào giữa được.",
+   "example": "Incrementing the counter in SQL is atomic, so two requests can't overwrite each other.",
+   "exampleVi": "Tăng counter bằng SQL là thao tác nguyên tử, nên hai request không thể ghi đè lên nhau.",
+   "collocations": [
+    "atomic update",
+    "atomic operation",
+    "make it atomic"
+   ]
+  },
+  {
+   "w": "sold out",
+   "pos": "adjective phrase",
+   "ipa": "/soʊld aʊt/",
+   "vi": "bán hết, hết hàng",
+   "explain": "Không còn hàng hoặc vé để bán.",
+   "example": "The API returns a clear error code when the event is sold out.",
+   "exampleVi": "API trả về mã lỗi rõ ràng khi sự kiện đã hết vé.",
+   "collocations": [
+    "be sold out",
+    "sold out in minutes",
+    "completely sold out"
+   ]
+  },
+  {
+   "w": "conditional update",
+   "pos": "noun phrase",
+   "ipa": "/kənˈdɪʃənəl ˈʌpdeɪt/",
+   "vi": "update có điều kiện",
+   "explain": "Câu update chỉ thay đổi dòng khi một điều kiện còn đúng, ví dụ tồn kho lớn hơn không.",
+   "example": "A conditional update on the balance stops the account from going negative.",
+   "exampleVi": "Một câu update có điều kiện trên số dư ngăn tài khoản bị âm.",
+   "collocations": [
+    "use a conditional update",
+    "conditional update on",
+    "check the conditional update result"
+   ]
+  },
+  {
+   "w": "design record",
+   "pos": "noun phrase",
+   "ipa": "/dɪˈzaɪn ˈrekərd/",
+   "vi": "biên bản quyết định thiết kế",
+   "explain": "Tài liệu ngắn ghi lại một quyết định kỹ thuật, lý do và các phương án đã cân nhắc.",
+   "example": "The design record explains why we chose Postgres over a document store.",
+   "exampleVi": "Biên bản quyết định thiết kế giải thích vì sao tụi mình chọn Postgres thay vì document store.",
+   "collocations": [
+    "write a design record",
+    "architecture decision record",
+    "update the design record"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "PostgreSQL Documentation: Explicit Locking",
+   "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Data JPA Reference: Locking",
+   "url": "https://docs.spring.io/spring-data/jpa/reference/jpa/locking.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "An Introduction to Hibernate 6 (Optimistic and pessimistic locking)",
+   "url": "https://docs.hibernate.org/orm/6.6/introduction/html_single/Hibernate_Introduction.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

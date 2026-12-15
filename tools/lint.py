@@ -37,22 +37,37 @@ def norm(text):
     return re.sub(r"[^a-z0-9 ]", "", text.lower()).strip()
 
 
-def lint(lessons, g2p=True):
+def shingles(les, n=3):
+    w = norm(" ".join(l["en"] for l in les["lines"])).split()
+    return {" ".join(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+
+def lint(lessons, g2p=True, corpus=None, phonemes=False):
+    """corpus = every lesson (for cross-lesson duplicate checks); defaults to `lessons`."""
+    corpus = corpus or lessons
     issues = defaultdict(list)       # id -> [(level, msg)]
 
     def err(i, m): issues[i].append(("ERROR", m))
     def warn(i, m): issues[i].append(("WARN", m))
 
     all_lines = defaultdict(list)    # normalized line -> [(id, n)]
+    for les in corpus:               # duplicate lines are checked against the whole library
+        for n, l in enumerate(les["lines"], 1):
+            k = norm(l["en"])
+            if len(k.split()) >= 5:
+                all_lines[k].append((les["id"], n))
     for les in lessons:
-        lid, strict = les["id"], les["area"] == "it"
+        # strict editorial rules: IT lessons and every new (Kokoro-voiced) lesson; legacy edge-tts lessons are exempt
+        lid = les["id"]
+        strict = les["area"] == "it" or all(v["voice"].startswith("kokoro:") for v in les["speakers"].values())
         lines, spk, vocab = les["lines"], les["speakers"], les.get("vocab", [])
         dialogue = " ".join(l["en"] for l in lines)
         dl = dialogue.lower()
 
         # lines + translations
-        if strict and not 12 <= len(lines) <= 20:
-            err(lid, f"{len(lines)} lines (IT lessons need 12-20)")
+        lo, hi = (14, 22) if les.get("group") == "java-backend" else (12, 20)
+        if strict and not lo <= len(lines) <= hi:
+            err(lid, f"{len(lines)} lines (this group needs {lo}-{hi})")
         seen = set()
         for n, l in enumerate(lines, 1):
             en, vi = l["en"].strip(), l["vi"].strip()
@@ -66,8 +81,6 @@ def lint(lessons, g2p=True):
             if k in seen:
                 warn(lid, f"line {n}: repeated line in the same lesson: {en!r}")
             seen.add(k)
-            if len(k.split()) >= 5:
-                all_lines[k].append((lid, n))
             nw = len(words(en))
             if strict and nw > MAX_WORDS[les["level"]]:
                 warn(lid, f"line {n}: {nw} words, long for {les['level']} (max ~{MAX_WORDS[les['level']]})")
@@ -103,7 +116,7 @@ def lint(lessons, g2p=True):
 
         # vocab
         if strict and not 7 <= len(vocab) <= 10:
-            err(lid, f"{len(vocab)} vocab items (IT lessons need 7-10)")
+            err(lid, f"{len(vocab)} vocab items (new lessons need 7-10)")
         vw = [v["w"].lower() for v in vocab]
         if len(set(vw)) != len(vw):
             err(lid, "duplicate vocab entries")
@@ -134,7 +147,7 @@ def lint(lessons, g2p=True):
 
         # provenance
         if strict:
-            if not les.get("sources"):
+            if les["area"] == "it" and not les.get("sources"):
                 err(lid, "IT lessons must list sources (reference docs used to check facts)")
             for s in les.get("sources", []):
                 if not s.get("url", "").startswith("https://"):
@@ -146,11 +159,28 @@ def lint(lessons, g2p=True):
             if not les.get("scenario"):
                 warn(lid, "no scenario")
 
+    mine = {l["id"] for l in lessons}
     for k, refs in all_lines.items():
         ids = {r[0] for r in refs}
         if len(ids) > 1:
             for lid, n in refs:
-                warn(lid, f"line {n} also appears in {sorted(ids - {lid})}")
+                if lid in mine:
+                    warn(lid, f"line {n} also appears in {sorted(ids - {lid})}")
+
+    # near-duplicate lessons / titles (whole library)
+    sh = {l["id"]: shingles(l) for l in corpus}
+    titles = defaultdict(list)
+    for l in corpus:
+        titles[norm(l["title"])].append(l["id"])
+    for les in lessons:
+        lid = les["id"]
+        if len(titles[norm(les["title"])]) > 1:
+            err(lid, f"title {les['title']!r} also used by {sorted(set(titles[norm(les['title'])]) - {lid})}")
+        best = max(((len(sh[lid] & sh[o]) / max(1, len(sh[lid] | sh[o])), o) for o in sh if o != lid), default=(0, None))
+        if best[0] >= 0.25:
+            err(lid, f"dialogue is {best[0]:.0%} identical (word 3-grams) to {best[1]}")
+        elif best[0] >= 0.08:
+            warn(lid, f"dialogue overlaps {best[0]:.0%} (word 3-grams) with {best[1]}")
 
     oov = {}
     if g2p:
@@ -162,7 +192,10 @@ def lint(lessons, g2p=True):
                     jobs.append({"voice": voice.split(":", 1)[1], "text": build.synth_text(voice, l)})
                     refs.append((les["id"], n))
         if jobs:
+            texts = {ref: j["text"] for ref, j in zip(refs, jobs)}
             for (lid, n), r in zip(refs, build.run_kokoro(jobs, mode="g2p")):
+                if phonemes and re.search(r"[A-Z]{2,}|\d|\[|[A-Z][a-z]+[A-Z]", texts[(lid, n)]):
+                    print(f"[phonemes] {lid} {n}: {texts[(lid, n)]}\n           {r.get('phonemes')}")
                 if r.get("error"):
                     err(lid, f"line {n}: g2p failed: {r['error']}")
                 for w in r.get("oov", []):
@@ -176,6 +209,7 @@ def main():
     ap.add_argument("--area")
     ap.add_argument("--ids", nargs="*")
     ap.add_argument("--no-g2p", action="store_true")
+    ap.add_argument("--phonemes", action="store_true", help="print Kokoro phonemes of lines with acronyms, digits, names")
     args = ap.parse_args()
 
     areas, lessons, errors = build.load_content()
@@ -183,11 +217,12 @@ def main():
         print("Schema/structure errors:")
         for e in errors:
             print("  -", e)
+    corpus = lessons
     if args.area:
         lessons = [l for l in lessons if l["area"] == args.area]
     if args.ids:
         lessons = [l for l in lessons if l["id"] in args.ids]
-    issues, oov = lint(lessons, g2p=not args.no_g2p)
+    issues, oov = lint(lessons, g2p=not args.no_g2p, corpus=corpus, phonemes=args.phonemes)
 
     n_err = len(errors) + sum(1 for v in issues.values() for lv, _ in v if lv == "ERROR")
     n_warn = sum(1 for v in issues.values() for lv, _ in v if lv == "WARN")

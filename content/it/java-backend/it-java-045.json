@@ -1,0 +1,275 @@
+{
+ "id": "it-java-045",
+ "area": "it",
+ "group": "java-backend",
+ "order": 45,
+ "level": "advanced",
+ "topic": "microservices",
+ "title": "Distributed Transactions",
+ "titleVi": "Transaction phân tán",
+ "scenario": "After hundreds of transfers end up in the ledger but not in the wallet, a staff engineer talks a developer out of two-phase commit and into a pending state, an idempotent ledger call and a recovery job.",
+ "tags": [
+  "distributed-transactions",
+  "two-phase-commit",
+  "transactional",
+  "idempotency",
+  "incident"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "Staff engineer",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Tuan, finance flagged three hundred and twelve transfers from Saturday. The ledger has the entries, but the wallets were never debited. That's about forty-one thousand dollars out of sync.",
+   "vi": "Tuấn, bên tài chính vừa báo ba trăm mười hai giao dịch chuyển tiền hôm thứ Bảy. Ledger có ghi nhận, nhưng ví thì chưa hề bị trừ tiền. Tổng cộng lệch khoảng bốn mươi mốt nghìn đô."
+  },
+  {
+   "s": "B",
+   "en": "I've traced it. The wallet service debits the balance inside a @Transactional method, and then calls the ledger service over HTTP before the method returns.",
+   "say": "I've traced it. The wallet service debits the balance inside an at Transactional method, and then calls the ledger service over HTTP before the method returns.",
+   "vi": "Em đã lần ra rồi chị. Wallet service trừ số dư bên trong một method @Transactional, rồi gọi sang ledger service qua HTTP trước khi method đó return."
+  },
+  {
+   "s": "A",
+   "en": "And on Saturday, the ledger was slow.",
+   "vi": "Mà hôm thứ Bảy thì ledger chạy chậm."
+  },
+  {
+   "s": "B",
+   "en": "Very slow. Our client gave up after five seconds and threw an exception, so Spring rolled back the debit. But the ledger had actually committed the entry, just late.",
+   "vi": "Rất chậm ạ. Client của mình bỏ cuộc sau năm giây và ném exception, nên Spring rollback phần trừ tiền. Nhưng thật ra ledger vẫn commit bản ghi, chỉ là commit muộn."
+  },
+  {
+   "s": "A",
+   "en": "That's the classic trap. A timeout doesn't tell you the other side failed. It only tells you that you stopped waiting.",
+   "vi": "Đó là cái bẫy kinh điển. Timeout không có nghĩa là bên kia thất bại. Nó chỉ cho biết là mình đã thôi chờ."
+  },
+  {
+   "s": "B",
+   "en": "Right. So I was thinking we need a real distributed transaction. JTA with an XA transaction manager could commit both sides together, couldn't it?",
+   "vi": "Dạ. Nên em nghĩ mình cần một distributed transaction thật sự. Dùng JTA với một XA transaction manager thì commit được cả hai bên cùng lúc, đúng không chị?"
+  },
+  {
+   "s": "A",
+   "en": "Only if both databases sat behind one coordinator. But the ledger is another team's service. We reach it over HTTP, and you can't enlist an HTTP call in an XA transaction.",
+   "vi": "Chỉ khi cả hai database cùng nằm sau một coordinator. Nhưng ledger là service của team khác. Mình gọi nó qua HTTP, mà một lời gọi HTTP thì không thể tham gia vào XA transaction được."
+  },
+  {
+   "s": "B",
+   "en": "What if they gave us direct access to their database? Then two-phase commit would work.",
+   "vi": "Thế nếu họ cho mình truy cập thẳng vào database của họ thì sao ạ? Lúc đó two-phase commit sẽ chạy được."
+  },
+  {
+   "s": "A",
+   "en": "Technically, yes, but we'd be coupled to their schema forever. And two-phase commit holds locks until the coordinator decides. If the coordinator dies mid-commit, those rows stay locked.",
+   "vi": "Về kỹ thuật thì được, nhưng mình sẽ dính chặt vào schema của họ mãi mãi. Mà two-phase commit giữ lock cho tới khi coordinator quyết định. Coordinator chết giữa lúc commit là các dòng đó bị khóa luôn."
+  },
+  {
+   "s": "B",
+   "en": "Okay, I hadn't thought about in-doubt transactions holding locks on the wallet table. That could freeze transfers completely.",
+   "vi": "Dạ, em chưa nghĩ tới chuyện các transaction lơ lửng giữ lock trên bảng wallet. Như vậy có thể làm đóng băng toàn bộ việc chuyển tiền."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. So instead of pretending this is one transaction, let's admit it's two steps and make each step safe to repeat.",
+   "vi": "Chính xác. Nên thay vì giả vờ đây là một transaction, mình cứ thừa nhận nó là hai bước và làm cho mỗi bước có thể chạy lại an toàn."
+  },
+  {
+   "s": "B",
+   "en": "Meaning we record the transfer locally first, as pending, and only then call the ledger?",
+   "vi": "Nghĩa là mình ghi giao dịch ở local trước, với trạng thái pending, rồi mới gọi ledger ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. The debit and the pending transfer row commit together in our database. Then we call the ledger with the transfer ID as an idempotency key.",
+   "vi": "Đúng. Phần trừ tiền và dòng transfer pending commit cùng nhau trong database của mình. Sau đó mới gọi ledger, dùng transfer ID làm idempotency key."
+  },
+  {
+   "s": "B",
+   "en": "And on a timeout, we don't roll anything back. We mark the transfer as unknown and let a job ask the ledger what really happened.",
+   "vi": "Và khi timeout thì mình không rollback gì cả. Mình đánh dấu transfer là unknown, rồi để một job hỏi lại ledger xem thật ra chuyện gì đã xảy ra."
+  },
+  {
+   "s": "A",
+   "en": "Right. If the ledger has it, we mark it completed. If not, we retry with the same key. Either way, nothing gets applied twice.",
+   "vi": "Đúng. Nếu ledger đã có thì mình đánh dấu completed. Nếu chưa thì retry với cùng key. Trường hợp nào cũng không có gì bị ghi hai lần."
+  },
+  {
+   "s": "B",
+   "en": "What if the ledger rejects it, say the account is frozen? Our debit is already committed by then.",
+   "vi": "Thế nếu ledger từ chối, ví dụ tài khoản bị khóa thì sao chị? Lúc đó phần trừ tiền của mình đã commit rồi."
+  },
+  {
+   "s": "A",
+   "en": "Then we post a compensating credit to put the money back. That's really the start of a saga, and we'll design the full flow next quarter.",
+   "vi": "Thì mình ghi một khoản cộng bù để trả lại tiền. Đó thực chất là bước đầu của một saga, quý sau mình sẽ thiết kế toàn bộ luồng."
+  },
+  {
+   "s": "B",
+   "en": "Got it. For now: a pending state, an idempotent ledger call, a recovery job, and a refund path for rejections. I'll also ask the ledger team for a status endpoint.",
+   "vi": "Em hiểu rồi. Trước mắt là: trạng thái pending, lời gọi ledger idempotent, một job khôi phục, và luồng hoàn tiền khi bị từ chối. Em cũng sẽ nhờ team ledger làm một endpoint tra trạng thái."
+  },
+  {
+   "s": "A",
+   "en": "Good. And let's fix Saturday's three hundred and twelve transfers by hand with finance today, before the month-end close.",
+   "vi": "Tốt. Hôm nay mình cùng bên tài chính sửa tay ba trăm mười hai giao dịch hôm thứ Bảy luôn nhé, trước khi chốt sổ cuối tháng."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "out of sync",
+   "pos": "adjective phrase",
+   "ipa": "/ˌaʊt əv ˈsɪŋk/",
+   "vi": "lệch nhau, không đồng bộ",
+   "explain": "Hai nơi lưu dữ liệu lẽ ra phải khớp nhưng lại khác nhau.",
+   "example": "The cache got out of sync with the database after the failed deploy.",
+   "exampleVi": "Cache bị lệch với database sau lần deploy lỗi.",
+   "collocations": [
+    "get out of sync",
+    "out of sync with",
+    "bring back in sync"
+   ]
+  },
+  {
+   "w": "gave up",
+   "pos": "phrasal verb",
+   "ipa": "/ɡeɪv ʌp/",
+   "vi": "bỏ cuộc, thôi không chờ nữa",
+   "explain": "Ngừng cố gắng hoặc ngừng chờ sau một khoảng thời gian.",
+   "example": "The health probe gave up after three failed attempts and restarted the pod.",
+   "exampleVi": "Health probe thôi thử sau ba lần thất bại và khởi động lại pod.",
+   "collocations": [
+    "give up after",
+    "give up waiting",
+    "never give up retrying"
+   ]
+  },
+  {
+   "w": "classic trap",
+   "pos": "noun phrase",
+   "ipa": "/ˈklæsɪk træp/",
+   "vi": "cái bẫy kinh điển",
+   "explain": "Một sai lầm rất phổ biến mà nhiều người mắc phải.",
+   "example": "Caching user-specific pages globally is a classic trap.",
+   "exampleVi": "Cache chung các trang riêng của từng người dùng là một cái bẫy kinh điển.",
+   "collocations": [
+    "fall into the classic trap",
+    "a classic trap for beginners"
+   ]
+  },
+  {
+   "w": "enlist",
+   "pos": "verb",
+   "ipa": "/ɪnˈlɪst/",
+   "vi": "đưa vào tham gia (một transaction)",
+   "explain": "Đăng ký một tài nguyên, như database hoặc queue, để nó tham gia vào transaction chung.",
+   "example": "The transaction manager can enlist both the database and the JMS queue.",
+   "exampleVi": "Transaction manager có thể đưa cả database lẫn hàng đợi JMS vào cùng transaction.",
+   "collocations": [
+    "enlist a resource",
+    "enlist in a transaction",
+    "enlist a connection"
+   ]
+  },
+  {
+   "w": "two-phase commit",
+   "pos": "noun phrase",
+   "ipa": "/ˌtuː feɪz kəˈmɪt/",
+   "vi": "two-phase commit, cơ chế commit hai pha",
+   "explain": "Giao thức trong đó coordinator hỏi mọi bên chuẩn bị trước, rồi mới yêu cầu tất cả cùng commit.",
+   "example": "Most message brokers we use don't support two-phase commit.",
+   "exampleVi": "Phần lớn các message broker tụi mình dùng không hỗ trợ two-phase commit.",
+   "collocations": [
+    "use two-phase commit",
+    "avoid two-phase commit",
+    "two-phase commit protocol"
+   ]
+  },
+  {
+   "w": "coordinator",
+   "pos": "noun",
+   "ipa": "/koʊˈɔːrdəneɪtər/",
+   "vi": "bộ điều phối",
+   "explain": "Thành phần quyết định khi nào các bên trong transaction phân tán được commit hay rollback.",
+   "example": "When the coordinator crashed, the participants waited for a decision that never came.",
+   "exampleVi": "Khi bộ điều phối bị crash, các bên tham gia cứ chờ một quyết định không bao giờ tới.",
+   "collocations": [
+    "transaction coordinator",
+    "the coordinator decides",
+    "coordinator failure"
+   ]
+  },
+  {
+   "w": "in-doubt transactions",
+   "pos": "noun phrase",
+   "ipa": "/ɪn ˈdaʊt trænˈzækʃənz/",
+   "vi": "các transaction lơ lửng, chưa rõ kết quả",
+   "explain": "Transaction đã chuẩn bị xong nhưng chưa biết sẽ commit hay rollback, thường vẫn giữ lock.",
+   "example": "The DBA had to resolve the in-doubt transactions by hand after the outage.",
+   "exampleVi": "DBA đã phải xử lý tay các transaction lơ lửng sau sự cố.",
+   "collocations": [
+    "resolve in-doubt transactions",
+    "in-doubt transactions hold locks"
+   ]
+  },
+  {
+   "w": "safe to repeat",
+   "pos": "adjective phrase",
+   "ipa": "/seɪf tə rɪˈpiːt/",
+   "vi": "có thể chạy lại an toàn",
+   "explain": "Một thao tác chạy lại nhiều lần vẫn cho cùng kết quả, không gây hậu quả phụ.",
+   "example": "Every migration script should be safe to repeat in case the job restarts.",
+   "exampleVi": "Mọi script migration đều nên chạy lại được an toàn phòng khi job khởi động lại.",
+   "collocations": [
+    "make it safe to repeat",
+    "safe to repeat on failure"
+   ]
+  },
+  {
+   "w": "by hand",
+   "pos": "adverb phrase",
+   "ipa": "/baɪ ˈhænd/",
+   "vi": "làm thủ công, bằng tay",
+   "explain": "Làm trực tiếp, không qua công cụ hay quy trình tự động.",
+   "example": "We fixed the broken records by hand because there were only twenty of them.",
+   "exampleVi": "Tụi mình sửa tay các bản ghi lỗi vì chỉ có hai mươi cái.",
+   "collocations": [
+    "fix it by hand",
+    "update by hand",
+    "done by hand"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Microservices.io: Pattern: Database per service",
+   "url": "https://microservices.io/patterns/data/database-per-service.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Microservices.io: Pattern: Saga",
+   "url": "https://microservices.io/patterns/data/saga.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

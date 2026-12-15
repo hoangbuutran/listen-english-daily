@@ -1,0 +1,283 @@
+{
+ "id": "it-java-093",
+ "area": "it",
+ "group": "java-backend",
+ "order": 93,
+ "level": "advanced",
+ "topic": "system-design",
+ "title": "Designing a Payment Processing Service",
+ "titleVi": "Thiết kế service xử lý thanh toán",
+ "scenario": "Before adding a second payment provider, an architect and a senior developer redesign the payment service after duplicate charges: idempotency keys, an explicit unknown state for timeouts, a double-entry ledger in minor units, webhook handling and nightly reconciliation.",
+ "tags": [
+  "system-design",
+  "payments",
+  "idempotency",
+  "ledger",
+  "webhooks",
+  "reconciliation"
+ ],
+ "speakers": {
+  "A": {
+   "name": "James",
+   "gender": "male",
+   "role": "Payments architect",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Phuong",
+   "gender": "female",
+   "role": "Senior Java developer",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Phuong, before we plug in the second payment provider, I want us to agree on the core design. The current code was written for one provider, and it shows.",
+   "vi": "Phương, trước khi tích hợp bên thanh toán thứ hai, mình muốn hai đứa thống nhất phần thiết kế lõi. Code hiện tại viết cho đúng một provider, nhìn là thấy ngay."
+  },
+  {
+   "s": "B",
+   "en": "Agreed. And let's start with last month. Seventeen customers were charged twice, because our call to the provider timed out after thirty seconds and checkout simply retried.",
+   "vi": "Đồng ý. Mà bắt đầu từ chuyện tháng trước đi. Mười bảy khách bị trừ tiền hai lần, vì lệnh gọi sang provider bị timeout sau ba mươi giây và checkout cứ thế retry."
+  },
+  {
+   "s": "A",
+   "en": "And the provider had actually succeeded; we just never saw the response. A timeout doesn't mean failure. It means we don't know.",
+   "vi": "Mà thật ra bên provider đã xử lý thành công rồi, chỉ là mình không nhận được response. Timeout không có nghĩa là thất bại. Nó có nghĩa là mình không biết."
+  },
+  {
+   "s": "B",
+   "en": "So every payment attempt gets an idempotency key that we generate once and save before calling out. A retry reuses the same key, and the provider returns the original result.",
+   "vi": "Vậy mỗi lần thanh toán sẽ có một idempotency key, mình tạo một lần và lưu lại trước khi gọi ra ngoài. Lần retry dùng lại đúng key đó, và provider trả về kết quả ban đầu."
+  },
+  {
+   "s": "A",
+   "en": "Good. And the attempt needs an explicit unknown state. If we time out, we mark it unknown and resolve it later, by querying the provider or waiting for their webhook.",
+   "vi": "Tốt. Và mỗi lần thanh toán cần thêm một trạng thái unknown rõ ràng. Nếu bị timeout, mình đánh dấu là unknown rồi xử lý sau, bằng cách hỏi lại provider hoặc chờ webhook của họ."
+  },
+  {
+   "s": "B",
+   "en": "What does the customer see in the meantime? We can't leave them staring at a spinner for ten minutes.",
+   "vi": "Trong lúc đó khách thấy gì? Mình không thể để họ nhìn vòng xoay loading suốt mười phút được."
+  },
+  {
+   "s": "A",
+   "en": "A processing page, and an email once it settles. Most unknowns resolve within a minute. What we must never do is fire a fresh charge with a new key.",
+   "vi": "Một trang báo đang xử lý, và gửi email khi giao dịch hoàn tất. Đa số trường hợp unknown được giải quyết trong vòng một phút. Điều tuyệt đối không được làm là bắn một lệnh trừ tiền mới với key mới."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Next, the data model. Right now we keep the merchant balance as a double on the merchant row and update it in place.",
+   "vi": "Được. Tiếp theo là data model. Hiện tại mình lưu số dư của merchant dưới dạng double ngay trên dòng merchant và cập nhật đè lên."
+  },
+  {
+   "s": "A",
+   "en": "That has to go. Doubles can't represent cents exactly, and updating in place leaves no history. I'd store amounts as long values in minor units, with the currency next to them.",
+   "vi": "Cái đó phải bỏ. Kiểu double không biểu diễn chính xác được số xu, còn cập nhật đè thì không để lại lịch sử. Mình sẽ lưu số tiền dưới dạng long theo đơn vị nhỏ nhất, kèm theo loại tiền tệ."
+  },
+  {
+   "s": "B",
+   "en": "Minor units meaning cents? Fine for euros, but some currencies have zero decimal places, and a few have three.",
+   "vi": "Đơn vị nhỏ nhất tức là cent à? Với euro thì ổn, nhưng có loại tiền không có số lẻ thập phân, có loại lại có tới ba chữ số."
+  },
+  {
+   "s": "A",
+   "en": "Which is exactly why the currency travels with every amount. And instead of a mutable balance, I'm proposing a double-entry ledger: every movement is two entries that sum to zero.",
+   "vi": "Chính vì vậy mà loại tiền tệ phải luôn đi kèm mọi số tiền. Và thay vì một số dư có thể sửa, mình đề xuất sổ cái kép: mỗi lần tiền di chuyển là hai bút toán cộng lại bằng không."
+  },
+  {
+   "s": "B",
+   "en": "And balances are derived from the entries? Wouldn't that get slow? Some merchants have millions of them.",
+   "vi": "Vậy số dư được tính ra từ các bút toán à? Như vậy có chậm không? Có merchant có tới hàng triệu bút toán."
+  },
+  {
+   "s": "A",
+   "en": "We'd snapshot balances daily and add the entries since then. The key point is that the ledger is append-only. Corrections are new entries, never updates.",
+   "vi": "Mình sẽ chụp snapshot số dư hằng ngày rồi cộng thêm các bút toán phát sinh từ đó. Điểm mấu chốt là sổ cái chỉ được ghi thêm. Muốn sửa sai thì thêm bút toán mới, không bao giờ update."
+  },
+  {
+   "s": "B",
+   "en": "I like that, and auditors will too. What about webhooks? The provider sometimes sends them out of order, like a refund arriving before the capture.",
+   "vi": "Mình thích cách đó, kiểm toán chắc cũng thích. Còn webhook thì sao? Provider đôi khi gửi không đúng thứ tự, kiểu hoàn tiền tới trước cả capture."
+  },
+  {
+   "s": "A",
+   "en": "Treat webhooks as hints, not the truth. Verify the signature, store the raw payload, then fetch the current status from their API and apply only valid transitions.",
+   "vi": "Coi webhook là tín hiệu gợi ý thôi, không phải sự thật. Xác minh chữ ký, lưu nguyên payload gốc, rồi gọi API của họ lấy trạng thái hiện tại và chỉ áp dụng những bước chuyển hợp lệ."
+  },
+  {
+   "s": "B",
+   "en": "And card data? I'd rather we never touch a card number at all.",
+   "vi": "Còn dữ liệu thẻ thì sao? Mình muốn tụi mình hoàn toàn không đụng tới số thẻ."
+  },
+  {
+   "s": "A",
+   "en": "We won't. The provider's hosted fields tokenize the card in the browser, so we only ever see a token. That keeps most of our systems out of the card compliance scope.",
+   "vi": "Không đụng đâu. Các field nhập thẻ do provider host sẽ tokenize thẻ ngay trên trình duyệt, nên mình chỉ thấy token. Nhờ vậy phần lớn hệ thống của mình nằm ngoài phạm vi tuân thủ về dữ liệu thẻ."
+  },
+  {
+   "s": "B",
+   "en": "Last piece: reconciliation. I'll build a nightly job that matches our ledger against the provider's settlement file and flags every mismatch.",
+   "vi": "Phần cuối: đối soát. Mình sẽ làm một job chạy hằng đêm, so khớp sổ cái của mình với file settlement của provider và đánh dấu mọi chỗ lệch."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Let's write this up this week: idempotency keys, an unknown state, a double-entry ledger in minor units, and nightly reconciliation. Then we start on the second provider.",
+   "vi": "Tuyệt. Tuần này mình viết lại hết nhé: idempotency key, trạng thái unknown, sổ cái kép theo đơn vị nhỏ nhất, và đối soát hằng đêm. Xong rồi mới bắt tay vào provider thứ hai."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "it shows",
+   "pos": "expression",
+   "ipa": "/ɪt ʃoʊz/",
+   "vi": "nhìn là thấy ngay",
+   "explain": "Dùng sau một câu nhận xét để nói rằng điều đó thể hiện rõ ra bên ngoài, thường theo nghĩa không tốt.",
+   "example": "The module was written in a weekend hackathon, and it shows.",
+   "exampleVi": "Module đó được viết trong một buổi hackathon cuối tuần, nhìn là thấy ngay.",
+   "collocations": [
+    "and it shows",
+    "it really shows"
+   ]
+  },
+  {
+   "w": "idempotency key",
+   "pos": "noun phrase",
+   "ipa": "/ˌaɪdemˈpoʊtənsi kiː/",
+   "vi": "idempotency key, khóa chống xử lý trùng",
+   "explain": "Một giá trị duy nhất gửi kèm request để server nhận ra lần gửi lại và không thực hiện thao tác hai lần.",
+   "example": "The mobile app sends an idempotency key, so a double tap on Pay creates only one charge.",
+   "exampleVi": "App mobile gửi kèm idempotency key, nên bấm Pay hai lần cũng chỉ tạo một giao dịch.",
+   "collocations": [
+    "send an idempotency key",
+    "reuse the idempotency key",
+    "idempotency key header"
+   ]
+  },
+  {
+   "w": "settles",
+   "pos": "verb",
+   "ipa": "/ˈsetəlz/",
+   "vi": "hoàn tất (giao dịch thanh toán)",
+   "explain": "Khi một giao dịch được xử lý xong và tiền thực sự được chuyển.",
+   "example": "A bank transfer usually settles within one business day.",
+   "exampleVi": "Một lệnh chuyển khoản ngân hàng thường hoàn tất trong vòng một ngày làm việc.",
+   "collocations": [
+    "the payment settles",
+    "settles overnight",
+    "once it settles"
+   ]
+  },
+  {
+   "w": "minor units",
+   "pos": "noun phrase",
+   "ipa": "/ˈmaɪnər ˈjuːnɪts/",
+   "vi": "đơn vị tiền nhỏ nhất",
+   "explain": "Biểu diễn số tiền bằng số nguyên theo đơn vị nhỏ nhất của tiền tệ, ví dụ cent, để tránh lỗi làm tròn.",
+   "example": "The API expects amounts in minor units, so ten dollars is sent as one thousand.",
+   "exampleVi": "API yêu cầu số tiền theo đơn vị nhỏ nhất, nên mười đô la được gửi là một nghìn.",
+   "collocations": [
+    "store amounts in minor units",
+    "convert to minor units"
+   ]
+  },
+  {
+   "w": "double-entry ledger",
+   "pos": "noun phrase",
+   "ipa": "/ˈdʌbəl ˈentri ˈledʒər/",
+   "vi": "sổ cái kép",
+   "explain": "Sổ ghi chép trong đó mỗi lần tiền di chuyển gồm một bút toán nợ và một bút toán có, tổng luôn bằng không.",
+   "example": "A double-entry ledger makes it obvious when money appears from nowhere.",
+   "exampleVi": "Sổ cái kép giúp thấy ngay khi có tiền tự nhiên xuất hiện mà không rõ nguồn.",
+   "collocations": [
+    "keep a double-entry ledger",
+    "post to the ledger",
+    "ledger entries"
+   ]
+  },
+  {
+   "w": "append-only",
+   "pos": "adjective",
+   "ipa": "/əˈpend ˈoʊnli/",
+   "vi": "chỉ ghi thêm, không sửa xóa",
+   "explain": "Dữ liệu chỉ được thêm mới, không bao giờ cập nhật hay xóa bản ghi cũ.",
+   "example": "The audit log is append-only, so nobody can quietly change old records.",
+   "exampleVi": "Audit log chỉ được ghi thêm, nên không ai có thể lặng lẽ sửa bản ghi cũ.",
+   "collocations": [
+    "append-only log",
+    "append-only table",
+    "keep it append-only"
+   ]
+  },
+  {
+   "w": "out of order",
+   "pos": "phrase",
+   "ipa": "/aʊt əv ˈɔːrdər/",
+   "vi": "không đúng thứ tự",
+   "explain": "Các sự kiện hoặc message tới nơi theo thứ tự khác với thứ tự chúng được tạo ra.",
+   "example": "Retries can make status updates arrive out of order, so check the timestamp.",
+   "exampleVi": "Việc retry có thể khiến cập nhật trạng thái tới không đúng thứ tự, nên hãy kiểm tra timestamp.",
+   "collocations": [
+    "arrive out of order",
+    "process out of order",
+    "out-of-order events"
+   ]
+  },
+  {
+   "w": "tokenize",
+   "pos": "verb",
+   "ipa": "/ˈtoʊkənaɪz/",
+   "vi": "tokenize, thay dữ liệu nhạy cảm bằng token",
+   "explain": "Thay số thẻ hay dữ liệu nhạy cảm bằng một mã đại diện vô nghĩa với bên ngoài.",
+   "example": "We tokenize bank account numbers before they ever reach our database.",
+   "exampleVi": "Tụi mình tokenize số tài khoản ngân hàng trước khi chúng tới database.",
+   "collocations": [
+    "tokenize the card",
+    "tokenize sensitive data"
+   ]
+  },
+  {
+   "w": "reconciliation",
+   "pos": "noun",
+   "ipa": "/ˌrekənsɪliˈeɪʃən/",
+   "vi": "đối soát",
+   "explain": "Việc so khớp dữ liệu của mình với dữ liệu của bên khác, như ngân hàng hay provider, để tìm chỗ sai lệch.",
+   "example": "Daily reconciliation caught a refund that the provider had never processed.",
+   "exampleVi": "Việc đối soát hằng ngày phát hiện một khoản hoàn tiền mà provider chưa từng xử lý.",
+   "collocations": [
+    "nightly reconciliation",
+    "reconciliation report",
+    "run a reconciliation"
+   ]
+  },
+  {
+   "w": "flags",
+   "pos": "verb",
+   "ipa": "/flæɡz/",
+   "vi": "đánh dấu để chú ý",
+   "explain": "Đánh dấu một mục để người khác xem xét hoặc xử lý.",
+   "example": "The linter flags any query that has no index on the filter column.",
+   "exampleVi": "Linter đánh dấu mọi query không có index trên cột lọc.",
+   "collocations": [
+    "flags a mismatch",
+    "flag it for review",
+    "automatically flags"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Stripe API Reference: Idempotent requests",
+   "url": "https://docs.stripe.com/api/idempotent_requests",
+   "license": "© Stripe — All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

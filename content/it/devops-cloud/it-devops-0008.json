@@ -1,0 +1,279 @@
+{
+ "id": "it-devops-0008",
+ "area": "it",
+ "group": "devops-cloud",
+ "order": 8,
+ "level": "intermediate",
+ "topic": "devops-cloud",
+ "title": "Too many alerts, not enough logs",
+ "titleVi": "Quá nhiều alert, quá ít log hữu ích",
+ "scenario": "After a rough first on-call week, a developer, an SRE and a team lead agree to page only on user-facing symptoms and to move to structured JSON logs with a request ID.",
+ "tags": [
+  "monitoring",
+  "alerting",
+  "on-call",
+  "structured logging",
+  "request ID",
+  "personal data"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Anna",
+   "gender": "female",
+   "role": "Site reliability engineer (British)",
+   "voice": "kokoro:bf_emma"
+  },
+  "C": {
+   "name": "Ben",
+   "gender": "male",
+   "role": "Team lead",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Anna, my first on-call week was rough. I was woken up four times last night, always by the CPU alert.",
+   "vi": "Anna ơi, tuần trực on-call đầu tiên của mình vất vả quá. Tối qua mình bị đánh thức bốn lần, lần nào cũng do alert CPU."
+  },
+  {
+   "s": "B",
+   "en": "Oh no. Did you have to do anything?",
+   "vi": "Ôi không. Bạn có phải xử lý gì không?"
+  },
+  {
+   "s": "A",
+   "en": "Not really. CPU went over eighty percent during the nightly batch job, and then it went back down by itself.",
+   "vi": "Không hẳn. CPU vượt tám mươi phần trăm trong lúc batch job ban đêm chạy, rồi tự giảm xuống."
+  },
+  {
+   "s": "B",
+   "en": "Then that alert shouldn't wake anyone up. A page should mean users are affected and someone needs to act.",
+   "vi": "Vậy thì alert đó không nên đánh thức ai cả. Một lần page phải có nghĩa là người dùng đang bị ảnh hưởng và cần có người xử lý."
+  },
+  {
+   "s": "C",
+   "en": "So what should we page on instead?",
+   "vi": "Vậy thay vào đó mình nên page dựa trên cái gì?"
+  },
+  {
+   "s": "B",
+   "en": "Symptoms that users actually feel. For example, an error rate above two percent for five minutes, or slow responses on checkout.",
+   "vi": "Dựa trên những triệu chứng mà người dùng thực sự cảm nhận. Ví dụ tỷ lệ lỗi trên hai phần trăm trong năm phút, hoặc trang checkout phản hồi chậm."
+  },
+  {
+   "s": "C",
+   "en": "And CPU? Do we just ignore it?",
+   "vi": "Còn CPU? Mình bỏ qua luôn à?"
+  },
+  {
+   "s": "B",
+   "en": "No, keep it on the dashboard. It's useful when you're investigating. It just isn't worth waking someone up for.",
+   "vi": "Không, cứ giữ nó trên dashboard. Nó hữu ích khi bạn điều tra lỗi. Chỉ là nó không đáng để đánh thức ai dậy thôi."
+  },
+  {
+   "s": "A",
+   "en": "Makes sense. My other problem was the logs. When I found an error, I couldn't tell which request it belonged to.",
+   "vi": "Hợp lý. Vấn đề còn lại của mình là log. Lúc tìm được một lỗi, mình không biết nó thuộc về request nào."
+  },
+  {
+   "s": "B",
+   "en": "Right, our logs are still plain text. Each service writes its own format, so searching them is painful.",
+   "vi": "Đúng rồi, log của mình vẫn là text thuần. Mỗi service ghi một định dạng riêng, nên tìm kiếm rất cực."
+  },
+  {
+   "s": "C",
+   "en": "We've talked about structured logging for months. What would it actually look like?",
+   "vi": "Tụi mình nói về structured logging cả mấy tháng rồi. Thực tế nó trông như thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "Every log line becomes a JSON object with the same fields: time, level, service, message, and a request ID.",
+   "vi": "Mỗi dòng log sẽ là một object JSON với các field giống nhau: thời gian, level, tên service, nội dung, và một request ID."
+  },
+  {
+   "s": "A",
+   "en": "And the request ID is passed from service to service, so I can follow one request through the whole system?",
+   "vi": "Và request ID được truyền từ service này sang service khác, nên mình có thể theo dõi một request qua toàn bộ hệ thống?"
+  },
+  {
+   "s": "B",
+   "en": "Exactly. You search for one ID and see everything that happened, in order.",
+   "vi": "Chính xác. Bạn tìm một ID là thấy mọi thứ đã xảy ra, theo đúng thứ tự."
+  },
+  {
+   "s": "C",
+   "en": "Should we log the user's details too? It would make support tickets easier.",
+   "vi": "Mình có nên ghi cả thông tin người dùng vào log không? Như vậy xử lý ticket hỗ trợ sẽ dễ hơn."
+  },
+  {
+   "s": "B",
+   "en": "A user ID is fine, but never emails, passwords or card numbers. Logs are kept for weeks, and many people see them.",
+   "vi": "Ghi user ID thì được, nhưng tuyệt đối không ghi email, mật khẩu hay số thẻ. Log được lưu nhiều tuần, và rất nhiều người xem được."
+  },
+  {
+   "s": "C",
+   "en": "OK. Minh, could you try it in the order service first and show the team next week?",
+   "vi": "Được. Minh, bạn thử áp dụng cho order service trước rồi tuần sau trình bày cho cả team nhé?"
+  },
+  {
+   "s": "A",
+   "en": "Sure. And Anna, can we remove the CPU page today? I'd really like to sleep tonight.",
+   "vi": "Được chứ. Còn Anna, hôm nay mình bỏ cái page CPU được không? Tối nay mình thật sự muốn được ngủ."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "rough",
+   "pos": "adjective",
+   "ipa": "/rʌf/",
+   "vi": "vất vả, khó khăn",
+   "explain": "Nói về một khoảng thời gian mệt mỏi, nhiều chuyện không suôn sẻ.",
+   "example": "It was a rough release, but we fixed every bug by Friday.",
+   "exampleVi": "Đợt release đó vất vả thật, nhưng tụi mình đã sửa hết bug trước thứ Sáu.",
+   "collocations": [
+    "a rough week",
+    "a rough night",
+    "have a rough time"
+   ]
+  },
+  {
+   "w": "woken up",
+   "pos": "phrasal verb (past participle)",
+   "ipa": "/ˌwoʊkən ˈʌp/",
+   "vi": "bị đánh thức",
+   "explain": "Bị làm cho thức dậy khi đang ngủ.",
+   "example": "Nobody should be woken up for a warning that can wait until morning.",
+   "exampleVi": "Không ai nên bị đánh thức vì một cảnh báo có thể chờ tới sáng.",
+   "collocations": [
+    "be woken up by",
+    "get woken up",
+    "wake someone up"
+   ]
+  },
+  {
+   "w": "act",
+   "pos": "verb",
+   "ipa": "/ækt/",
+   "vi": "hành động, xử lý",
+   "explain": "Làm một việc cụ thể để giải quyết tình huống.",
+   "example": "When the disk is almost full, the on-call engineer has to act quickly.",
+   "exampleVi": "Khi ổ đĩa gần đầy, kỹ sư trực phải xử lý nhanh.",
+   "collocations": [
+    "act quickly",
+    "act on an alert",
+    "need to act"
+   ]
+  },
+  {
+   "w": "symptoms",
+   "pos": "noun (plural)",
+   "ipa": "/ˈsɪmptəmz/",
+   "vi": "triệu chứng, biểu hiện",
+   "explain": "Những dấu hiệu người dùng thấy được khi hệ thống có vấn đề, như lỗi hay chậm.",
+   "example": "Slow pages and failed payments are symptoms, not causes.",
+   "exampleVi": "Trang chậm và thanh toán thất bại là triệu chứng, không phải nguyên nhân.",
+   "collocations": [
+    "alert on symptoms",
+    "user-facing symptoms",
+    "symptoms and causes"
+   ]
+  },
+  {
+   "w": "worth",
+   "pos": "adjective",
+   "ipa": "/wɜːrθ/",
+   "vi": "đáng (để làm gì)",
+   "explain": "Đủ quan trọng hoặc có giá trị để bỏ công sức ra làm.",
+   "example": "This bug isn't worth fixing before the release.",
+   "exampleVi": "Bug này không đáng để sửa trước đợt release.",
+   "collocations": [
+    "worth doing",
+    "not worth it",
+    "worth waking someone up for"
+   ]
+  },
+  {
+   "w": "belonged to",
+   "pos": "phrasal verb (past)",
+   "ipa": "/bɪˈlɔːŋd tuː/",
+   "vi": "thuộc về",
+   "explain": "Là một phần của cái gì đó.",
+   "example": "We couldn't tell which customer the failed payment belonged to.",
+   "exampleVi": "Tụi mình không biết khoản thanh toán lỗi đó thuộc về khách hàng nào.",
+   "collocations": [
+    "belong to a request",
+    "belong to a team",
+    "belong together"
+   ]
+  },
+  {
+   "w": "painful",
+   "pos": "adjective",
+   "ipa": "/ˈpeɪnfəl/",
+   "vi": "cực, khổ sở (khó làm)",
+   "explain": "Rất khó chịu hoặc tốn nhiều công sức.",
+   "example": "Upgrading the old framework was painful, but worth it.",
+   "exampleVi": "Nâng cấp framework cũ rất cực, nhưng đáng công.",
+   "collocations": [
+    "painful to debug",
+    "a painful process",
+    "less painful"
+   ]
+  },
+  {
+   "w": "structured logging",
+   "pos": "noun phrase",
+   "ipa": "/ˈstrʌktʃərd ˈlɑːɡɪŋ/",
+   "vi": "ghi log có cấu trúc",
+   "explain": "Ghi log theo một định dạng cố định như JSON, để máy có thể tìm và lọc dễ dàng.",
+   "example": "With structured logging, we can filter all errors from one customer in seconds.",
+   "exampleVi": "Với structured logging, tụi mình lọc được mọi lỗi của một khách hàng trong vài giây.",
+   "collocations": [
+    "switch to structured logging",
+    "structured logs",
+    "a logging library"
+   ]
+  },
+  {
+   "w": "request ID",
+   "pos": "noun phrase",
+   "ipa": "/rɪˈkwest ˌaɪˈdiː/",
+   "vi": "mã định danh của request",
+   "explain": "Một mã duy nhất gắn với mỗi request để theo dõi nó qua nhiều service.",
+   "example": "Every error message shows a request ID, so support can find the logs quickly.",
+   "exampleVi": "Mọi thông báo lỗi đều hiện request ID, để bộ phận hỗ trợ tìm log nhanh hơn.",
+   "collocations": [
+    "pass the request ID",
+    "search by request ID",
+    "log the request ID"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Site Reliability Engineering, Chapter 6: Monitoring Distributed Systems",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "license": "CC BY-NC-ND 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Alerting — Prometheus documentation",
+   "url": "https://prometheus.io/docs/practices/alerting/",
+   "license": "© Prometheus Authors — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

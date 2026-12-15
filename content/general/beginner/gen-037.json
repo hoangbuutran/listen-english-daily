@@ -1,0 +1,240 @@
+{
+ "id": "gen-037",
+ "area": "general",
+ "group": "beginner",
+ "order": 137,
+ "level": "beginner",
+ "topic": "shopping",
+ "title": "Looking for a convenience store",
+ "titleVi": "Tìm cửa hàng tiện lợi",
+ "scenario": "Late at night after a movie, two friends need water and a phone charger, so they ask a security guard where the nearest convenience store is.",
+ "tags": [
+  "convenience store",
+  "late night",
+  "asking for help",
+  "shopping"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Friend",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Amy",
+   "gender": "female",
+   "role": "Friend",
+   "voice": "kokoro:bf_emma"
+  },
+  "C": {
+   "name": "Joe",
+   "gender": "male",
+   "role": "Security guard",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "I'm so thirsty. Is there a shop around here?",
+   "vi": "Mình khát quá. Quanh đây có tiệm nào không?"
+  },
+  {
+   "s": "B",
+   "en": "I need a phone charger too. My battery is almost dead.",
+   "vi": "Mình cũng cần mua sạc điện thoại. Pin sắp hết sạch rồi."
+  },
+  {
+   "s": "A",
+   "en": "Let's find a convenience store. They sell everything.",
+   "vi": "Mình tìm cửa hàng tiện lợi đi. Mấy chỗ đó bán đủ thứ."
+  },
+  {
+   "s": "B",
+   "en": "But it's midnight. Are they open now?",
+   "vi": "Nhưng nửa đêm rồi. Giờ này họ còn mở không?"
+  },
+  {
+   "s": "A",
+   "en": "Some are open all night. Let's ask that security guard.",
+   "vi": "Có tiệm mở suốt đêm mà. Mình hỏi anh bảo vệ kia đi."
+  },
+  {
+   "s": "B",
+   "en": "Good idea. You ask, I'm too tired.",
+   "vi": "Ý hay. Bạn hỏi đi, mình mệt quá."
+  },
+  {
+   "s": "A",
+   "en": "Excuse me. Is there a convenience store nearby?",
+   "vi": "Xin lỗi anh. Gần đây có cửa hàng tiện lợi nào không?"
+  },
+  {
+   "s": "C",
+   "en": "Yes, there's one around the corner, next to the pharmacy.",
+   "vi": "Có, có một tiệm ngay góc đường, cạnh hiệu thuốc."
+  },
+  {
+   "s": "A",
+   "en": "Great. Is it open all night?",
+   "vi": "Tốt quá. Tiệm đó mở suốt đêm hả anh?"
+  },
+  {
+   "s": "C",
+   "en": "Yes, it never closes. Look for the green sign.",
+   "vi": "Có, tiệm đó mở suốt, không bao giờ đóng cửa. Anh chị cứ tìm cái biển màu xanh lá."
+  },
+  {
+   "s": "A",
+   "en": "Do they sell phone chargers?",
+   "vi": "Ở đó có bán sạc điện thoại không anh?"
+  },
+  {
+   "s": "C",
+   "en": "I think so. I bought one there last week.",
+   "vi": "Chắc có. Tuần trước tôi mua một cái ở đó."
+  },
+  {
+   "s": "A",
+   "en": "Thanks a lot!",
+   "vi": "Cảm ơn anh nhiều!"
+  },
+  {
+   "s": "C",
+   "en": "No problem. Be careful, it's late.",
+   "vi": "Không có gì. Cẩn thận nhé, khuya rồi."
+  },
+  {
+   "s": "B",
+   "en": "Around the corner? Great, I can walk that far.",
+   "vi": "Ngay góc đường à? Tốt, đoạn đó thì mình đi nổi."
+  },
+  {
+   "s": "A",
+   "en": "Come on. Water first, then your charger.",
+   "vi": "Đi thôi. Mua nước trước, rồi tới sạc của bạn."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "thirsty",
+   "pos": "adjective",
+   "ipa": "/ˈθɜːrsti/",
+   "vi": "khát nước",
+   "explain": "Cảm thấy cần uống nước.",
+   "example": "I'm thirsty after the run. Is there any cold water?",
+   "exampleVi": "Chạy xong mình khát quá. Có nước lạnh không?",
+   "collocations": [
+    "very thirsty",
+    "feel thirsty",
+    "thirsty and hungry"
+   ]
+  },
+  {
+   "w": "phone charger",
+   "pos": "noun phrase",
+   "ipa": "/ˈfoʊn tʃɑːrdʒər/",
+   "vi": "cục sạc điện thoại",
+   "explain": "Dây hoặc cục sạc dùng để sạc pin điện thoại.",
+   "example": "I left my phone charger at the office.",
+   "exampleVi": "Tôi để quên sạc điện thoại ở văn phòng.",
+   "collocations": [
+    "borrow a phone charger",
+    "a spare phone charger",
+    "plug in the phone charger"
+   ]
+  },
+  {
+   "w": "almost dead",
+   "pos": "phrase",
+   "ipa": "/ˈɔːlmoʊst ded/",
+   "vi": "sắp hết pin",
+   "explain": "Nói về pin điện thoại hay máy móc gần như hết năng lượng.",
+   "example": "Can I call you later? My phone is almost dead.",
+   "exampleVi": "Lát mình gọi lại nhé? Điện thoại mình sắp hết pin.",
+   "collocations": [
+    "the battery is almost dead",
+    "almost dead phone",
+    "completely dead"
+   ]
+  },
+  {
+   "w": "convenience store",
+   "pos": "noun phrase",
+   "ipa": "/kənˈviːniəns stɔːr/",
+   "vi": "cửa hàng tiện lợi",
+   "explain": "Cửa hàng nhỏ bán đồ ăn, nước uống và đồ dùng hằng ngày, thường mở rất khuya.",
+   "example": "I bought some snacks at the convenience store on my way home.",
+   "exampleVi": "Tôi mua ít đồ ăn vặt ở cửa hàng tiện lợi trên đường về nhà.",
+   "collocations": [
+    "a twenty-four-hour convenience store",
+    "go to the convenience store",
+    "the convenience store on the corner"
+   ]
+  },
+  {
+   "w": "open all night",
+   "pos": "phrase",
+   "ipa": "/ˈoʊpən ɔːl naɪt/",
+   "vi": "mở cửa suốt đêm",
+   "explain": "Mở cửa liên tục qua đêm, không đóng.",
+   "example": "This pharmacy is open all night, so you can come anytime.",
+   "exampleVi": "Hiệu thuốc này mở cửa suốt đêm, nên bạn đến lúc nào cũng được.",
+   "collocations": [
+    "stay open all night",
+    "a café open all night",
+    "open all day"
+   ]
+  },
+  {
+   "w": "security guard",
+   "pos": "noun phrase",
+   "ipa": "/sɪˈkjʊrəti ɡɑːrd/",
+   "vi": "nhân viên bảo vệ",
+   "explain": "Người canh giữ một tòa nhà, bãi xe hay cửa hàng.",
+   "example": "The security guard asked us to show our tickets.",
+   "exampleVi": "Anh bảo vệ yêu cầu chúng tôi xuất trình vé.",
+   "collocations": [
+    "ask the security guard",
+    "a night security guard",
+    "work as a security guard"
+   ]
+  },
+  {
+   "w": "around the corner",
+   "pos": "phrase",
+   "ipa": "/əˈraʊnd ðə ˈkɔːrnər/",
+   "vi": "ngay góc đường, rất gần",
+   "explain": "Ở ngay sau khúc rẽ, rất gần chỗ mình đang đứng.",
+   "example": "There's a nice bakery just around the corner from my office.",
+   "exampleVi": "Có một tiệm bánh ngon ngay gần văn phòng tôi.",
+   "collocations": [
+    "just around the corner",
+    "live around the corner",
+    "the shop around the corner"
+   ]
+  },
+  {
+   "w": "pharmacy",
+   "pos": "noun",
+   "ipa": "/ˈfɑːrməsi/",
+   "vi": "hiệu thuốc",
+   "explain": "Cửa hàng bán thuốc và đồ dùng y tế.",
+   "example": "I need to stop at the pharmacy to buy some medicine.",
+   "exampleVi": "Tôi cần ghé hiệu thuốc mua ít thuốc.",
+   "collocations": [
+    "go to the pharmacy",
+    "a twenty-four-hour pharmacy",
+    "next to the pharmacy"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

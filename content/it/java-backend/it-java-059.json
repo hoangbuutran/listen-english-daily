@@ -1,0 +1,274 @@
+{
+ "id": "it-java-059",
+ "area": "it",
+ "group": "java-backend",
+ "order": 59,
+ "level": "advanced",
+ "topic": "messaging",
+ "title": "Outbox Pattern Implementation",
+ "titleVi": "Triển khai Outbox Pattern",
+ "scenario": "After lost and phantom order events caused by a dual write, a principal engineer and a developer design a transactional outbox published by Debezium, covering polling versus log reading, keys for ordering, duplicates and cleanup.",
+ "tags": [
+  "kafka",
+  "outbox",
+  "debezium",
+  "dual-write",
+  "design"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Grace",
+   "gender": "female",
+   "role": "Principal engineer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Kevin",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "I've finished the analysis on the missing confirmation emails. Thirty-seven orders last week were saved in the database, but their order created events never reached Kafka.",
+   "vi": "Em đã phân tích xong vụ mất email xác nhận. Tuần trước có ba mươi bảy đơn đã lưu vào database, nhưng event tạo đơn của chúng không bao giờ tới được Kafka."
+  },
+  {
+   "s": "A",
+   "en": "And the code path is one transactional method that saves the order and then calls the Kafka template?",
+   "vi": "Và luồng code là một method có transaction, lưu đơn hàng rồi gọi Kafka template đúng không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. The send is asynchronous, so when the brokers were unreachable for a few minutes on Thursday, the send timed out after the database commit, and we only logged the error.",
+   "vi": "Dạ đúng. Lệnh send là bất đồng bộ, nên hôm thứ Năm khi broker không kết nối được trong vài phút, send bị timeout sau khi database đã commit, và mình chỉ ghi log lỗi thôi."
+  },
+  {
+   "s": "A",
+   "en": "That's the classic dual write. Two systems, no shared transaction. Was it only lost events, or did we see the opposite too?",
+   "vi": "Đó là lỗi dual write kinh điển. Hai hệ thống, không có transaction chung. Chỉ mất event thôi, hay mình cũng thấy trường hợp ngược lại?"
+  },
+  {
+   "s": "B",
+   "en": "The opposite too. Three events were published for orders that rolled back on a constraint violation. Billing tried to invoice orders that don't exist.",
+   "vi": "Có cả trường hợp ngược lại ạ. Ba event được publish cho các đơn đã bị rollback vì vi phạm constraint. Billing đã cố xuất hóa đơn cho những đơn không tồn tại."
+  },
+  {
+   "s": "A",
+   "en": "So the event and the order need to be one atomic write. Have you looked at the outbox pattern?",
+   "vi": "Vậy event và đơn hàng phải được ghi trong một thao tác atomic. Em đã tìm hiểu outbox pattern chưa?"
+  },
+  {
+   "s": "B",
+   "en": "I have. In the same transaction as the order insert, we insert a row into an outbox table. Then something else publishes those rows to Kafka.",
+   "vi": "Rồi ạ. Trong cùng transaction với lệnh insert đơn hàng, mình insert thêm một dòng vào bảng outbox. Sau đó một thành phần khác publish các dòng đó lên Kafka."
+  },
+  {
+   "s": "A",
+   "en": "Right. If the transaction rolls back, there's no event. If it commits, the event is guaranteed to be there, waiting. So what publishes it?",
+   "vi": "Đúng. Nếu transaction rollback thì không có event. Nếu commit thì chắc chắn event nằm đó chờ sẵn. Vậy cái gì sẽ publish nó?"
+  },
+  {
+   "s": "B",
+   "en": "Two options. A polling job that selects unpublished rows every second, or Debezium reading the write-ahead log and routing outbox rows to topics.",
+   "vi": "Có hai lựa chọn. Một job polling chọn các dòng chưa publish mỗi giây, hoặc Debezium đọc write-ahead log và đẩy các dòng outbox vào topic."
+  },
+  {
+   "s": "A",
+   "en": "We already run Debezium for the search index, so most of the operational cost is already paid. I'd lean towards that.",
+   "vi": "Mình đã chạy Debezium cho search index rồi, nên phần lớn chi phí vận hành coi như đã trả. Chị nghiêng về cách đó."
+  },
+  {
+   "s": "B",
+   "en": "Wouldn't a poller be simpler to reason about, though? Debezium adds another connector we have to monitor.",
+   "vi": "Nhưng polling chẳng phải dễ hiểu và dễ kiểm soát hơn sao chị? Debezium lại thêm một connector mình phải theo dõi."
+  },
+  {
+   "s": "A",
+   "en": "Simpler at first, but polling adds latency and load on the orders database, and you need locking if two pods poll at once. Debezium reads the log instead.",
+   "vi": "Lúc đầu thì đơn giản hơn, nhưng polling tăng độ trễ và tải lên database đơn hàng, và phải khóa nếu hai pod cùng poll một lúc. Debezium thì đọc log."
+  },
+  {
+   "s": "B",
+   "en": "Fair. What about ordering? Billing needs created before paid for the same order.",
+   "vi": "Hợp lý ạ. Còn thứ tự thì sao? Billing cần event tạo đơn tới trước event thanh toán của cùng một đơn."
+  },
+  {
+   "s": "A",
+   "en": "The outbox router uses the aggregate ID as the message key. Put the order ID there, and all events for one order land on one partition, in commit order.",
+   "vi": "Outbox router dùng aggregate ID làm message key. Đặt order ID vào đó, thì mọi event của một đơn sẽ vào cùng một partition, theo thứ tự commit."
+  },
+  {
+   "s": "B",
+   "en": "And duplicates? If the connector restarts before it stores its position, it can publish the same rows again.",
+   "vi": "Còn trùng lặp thì sao? Nếu connector khởi động lại trước khi lưu vị trí đã đọc, nó có thể publish lại cùng các dòng đó."
+  },
+  {
+   "s": "A",
+   "en": "It can. The outbox gives you at-least-once publishing, not exactly-once. Every event gets a unique ID, and consumers skip IDs they've already processed.",
+   "vi": "Có thể. Outbox cho mình publish at-least-once, không phải exactly-once. Mỗi event có một ID duy nhất, và consumer bỏ qua những ID đã xử lý."
+  },
+  {
+   "s": "B",
+   "en": "Billing doesn't do that yet. I'll raise it with their team. And the outbox table itself will just keep growing, right?",
+   "vi": "Billing hiện chưa làm vậy. Em sẽ nêu với team họ. Còn bảng outbox thì cứ lớn mãi đúng không chị?"
+  },
+  {
+   "s": "A",
+   "en": "Debezium reads from the log, not the table, so a nightly job can delete old rows. Keep a few days for debugging.",
+   "vi": "Debezium đọc từ log chứ không phải từ bảng, nên một job hằng đêm có thể xóa các dòng cũ. Giữ lại vài ngày để debug."
+  },
+  {
+   "s": "B",
+   "en": "Okay. So: an outbox table in the order transaction, Debezium with the outbox router, order ID as the key, unique event IDs, and a nightly cleanup.",
+   "vi": "Dạ. Vậy là: bảng outbox trong transaction của đơn hàng, Debezium với outbox router, order ID làm key, event ID duy nhất, và dọn dẹp hằng đêm."
+  },
+  {
+   "s": "A",
+   "en": "And republish the thirty-seven missing events by hand once billing can handle duplicates. Then write a design note so other teams can copy it.",
+   "vi": "Và publish lại ba mươi bảy event bị mất bằng tay khi billing đã xử lý được trùng lặp. Sau đó viết design note để các team khác làm theo."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "code path",
+   "pos": "noun phrase",
+   "ipa": "/koʊd pæθ/",
+   "vi": "luồng code được thực thi",
+   "explain": "Chuỗi các method và nhánh xử lý mà một request đi qua.",
+   "example": "This error only happens on the code path for guest checkout.",
+   "exampleVi": "Lỗi này chỉ xảy ra trên luồng code của thanh toán không đăng nhập.",
+   "collocations": [
+    "the happy code path",
+    "a rarely used code path"
+   ]
+  },
+  {
+   "w": "dual write",
+   "pos": "noun phrase",
+   "ipa": "/ˈduːəl raɪt/",
+   "vi": "ghi kép vào hai hệ thống",
+   "explain": "Ghi cùng một thay đổi vào hai hệ thống riêng biệt mà không có transaction chung, dễ gây lệch dữ liệu.",
+   "example": "Writing to the database and the cache separately is a dual write and can drift.",
+   "exampleVi": "Ghi riêng vào database và cache là ghi kép và có thể bị lệch dữ liệu.",
+   "collocations": [
+    "the dual write problem",
+    "avoid a dual write"
+   ]
+  },
+  {
+   "w": "the opposite",
+   "pos": "noun phrase",
+   "ipa": "/ðiː ˈɑːpəzɪt/",
+   "vi": "điều ngược lại",
+   "explain": "Trường hợp trái ngược với điều vừa nói.",
+   "example": "We expected fewer errors after the upgrade, but we saw the opposite.",
+   "exampleVi": "Tụi mình tưởng nâng cấp xong sẽ ít lỗi hơn, nhưng lại thấy điều ngược lại.",
+   "collocations": [
+    "exactly the opposite",
+    "the opposite happened"
+   ]
+  },
+  {
+   "w": "atomic",
+   "pos": "adjective",
+   "ipa": "/əˈtɑːmɪk/",
+   "vi": "nguyên tử, không thể chia nhỏ",
+   "explain": "Một thao tác hoặc hoàn tất toàn bộ hoặc không có gì xảy ra.",
+   "example": "Renaming a file is atomic on most file systems.",
+   "exampleVi": "Đổi tên file là thao tác nguyên tử trên hầu hết các hệ thống file.",
+   "collocations": [
+    "an atomic write",
+    "atomic operation",
+    "atomic update"
+   ]
+  },
+  {
+   "w": "lean towards",
+   "pos": "phrasal verb",
+   "ipa": "/liːn təˈwɔːrdz/",
+   "vi": "nghiêng về",
+   "explain": "Có xu hướng chọn một phương án nhưng chưa quyết định hẳn.",
+   "example": "I lean towards Postgres for this, but let's hear the other options.",
+   "exampleVi": "Mình nghiêng về Postgres cho việc này, nhưng nghe thêm các phương án khác đã.",
+   "collocations": [
+    "lean towards an option",
+    "lean towards yes"
+   ]
+  },
+  {
+   "w": "reason about",
+   "pos": "phrasal verb",
+   "ipa": "/ˈriːzən əˈbaʊt/",
+   "vi": "suy luận, hiểu rõ cách hoạt động",
+   "explain": "Có thể suy nghĩ và dự đoán chính xác hệ thống sẽ hành xử thế nào.",
+   "example": "Immutable objects are much easier to reason about in concurrent code.",
+   "exampleVi": "Đối tượng immutable dễ suy luận hơn nhiều trong code chạy đồng thời.",
+   "collocations": [
+    "easy to reason about",
+    "hard to reason about"
+   ]
+  },
+  {
+   "w": "operational cost",
+   "pos": "noun phrase",
+   "ipa": "/ˌɑːpəˈreɪʃənəl kɔːst/",
+   "vi": "chi phí vận hành",
+   "explain": "Công sức và tiền bạc để chạy, theo dõi và bảo trì một hệ thống.",
+   "example": "A second database adds operational cost: backups, upgrades and on-call.",
+   "exampleVi": "Thêm một database nữa làm tăng chi phí vận hành: backup, nâng cấp và trực sự cố.",
+   "collocations": [
+    "high operational cost",
+    "reduce operational cost"
+   ]
+  },
+  {
+   "w": "raise it with",
+   "pos": "verb phrase",
+   "ipa": "/reɪz ɪt wɪð/",
+   "vi": "nêu vấn đề với ai",
+   "explain": "Đưa một vấn đề ra để trao đổi với người hoặc nhóm liên quan.",
+   "example": "If the deadline looks risky, raise it with the product owner early.",
+   "exampleVi": "Nếu deadline có vẻ rủi ro, hãy nêu với product owner sớm.",
+   "collocations": [
+    "raise it with the team",
+    "raise a concern"
+   ]
+  },
+  {
+   "w": "by hand",
+   "pos": "adverb phrase",
+   "ipa": "/baɪ hænd/",
+   "vi": "làm thủ công",
+   "explain": "Làm bằng tay thay vì dùng công cụ tự động.",
+   "example": "We fixed the three broken records by hand and added a test.",
+   "exampleVi": "Tụi mình sửa thủ công ba bản ghi hỏng và thêm một test.",
+   "collocations": [
+    "fix it by hand",
+    "do it by hand"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Debezium Documentation: Outbox Event Router",
+   "url": "https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Apache Kafka 4.2 Documentation: Design",
+   "url": "https://kafka.apache.org/42/design/design/",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

@@ -1,0 +1,286 @@
+{
+ "id": "it-java-096",
+ "area": "it",
+ "group": "java-backend",
+ "order": 96,
+ "level": "advanced",
+ "topic": "system-design",
+ "title": "Handling Distributed Locks",
+ "titleVi": "Xử lý distributed lock",
+ "scenario": "After a Redis lock with a thirty-second expiry let two pods run the same payout job, a staff engineer coaches a developer: a lock with a timeout is only a lease, so the real guarantee moves into a unique constraint and an idempotency key, with a Postgres advisory lock just to avoid wasted work.",
+ "tags": [
+  "system-design",
+  "distributed-locks",
+  "redis",
+  "postgresql",
+  "advisory-locks",
+  "idempotency"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Laura",
+   "gender": "female",
+   "role": "Staff engineer",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Minh, let's go through the double payout. Forty-one merchants got their Monday settlement twice. Finance has already clawed back most of it, but I want to understand the mechanism.",
+   "vi": "Minh, mình cùng xem lại vụ chi trả hai lần nhé. Bốn mươi mốt merchant nhận tiền settlement thứ Hai tới hai lần. Bên tài chính đã thu hồi lại được phần lớn, nhưng chị muốn hiểu rõ cơ chế."
+  },
+  {
+   "s": "A",
+   "en": "The payout job runs on all six pods of the settlement service, and a Redis lock decides which one actually does the work. The lock has a thirty-second expiry.",
+   "vi": "Job chi trả chạy trên cả sáu pod của settlement service, và một Redis lock quyết định pod nào thực sự làm việc. Lock đó hết hạn sau ba mươi giây."
+  },
+  {
+   "s": "B",
+   "en": "And how long does the job normally take?",
+   "vi": "Thế bình thường job chạy mất bao lâu?"
+  },
+  {
+   "s": "A",
+   "en": "About twelve seconds. On Monday it took fifty-two: the database was slow, and we also hit a long garbage collection pause. The lock expired while pod one was still running.",
+   "vi": "Khoảng mười hai giây chị ạ. Hôm thứ Hai nó mất năm mươi hai giây: database chậm, lại còn dính một lần Garbage Collection dừng khá lâu. Lock hết hạn trong khi pod một vẫn đang chạy."
+  },
+  {
+   "s": "B",
+   "en": "So pod three grabbed the lock, saw the batch as unpaid, and started paying it as well.",
+   "vi": "Vậy là pod ba lấy được lock, thấy batch vẫn chưa trả, và cũng bắt đầu chi trả luôn."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. My first idea was to raise the expiry to five minutes, or switch to Redisson, which has a watchdog that keeps extending the lock while the holder is alive.",
+   "vi": "Đúng vậy. Ý tưởng đầu tiên của em là tăng thời gian hết hạn lên năm phút, hoặc chuyển sang Redisson, vì nó có watchdog liên tục gia hạn lock khi bên giữ lock vẫn còn sống."
+  },
+  {
+   "s": "B",
+   "en": "Both help, but neither makes it safe. A long enough pause or a network partition, and the lease still runs out while the old holder thinks it's in charge.",
+   "vi": "Cả hai đều có ích, nhưng không cách nào làm nó an toàn hẳn. Chỉ cần một lần dừng đủ lâu hoặc một network partition là lease vẫn hết hạn, trong khi bên giữ cũ vẫn tưởng mình đang nắm quyền."
+  },
+  {
+   "s": "A",
+   "en": "Then what does make it safe? Fencing tokens?",
+   "vi": "Vậy cái gì mới làm nó an toàn? Fencing token ạ?"
+  },
+  {
+   "s": "B",
+   "en": "That's the textbook answer. Each holder gets an increasing number, and storage rejects writes with an older one. But our payouts go to a bank API, and the bank won't check our tokens.",
+   "vi": "Đó là câu trả lời theo sách. Mỗi bên giữ lock nhận một con số tăng dần, và nơi lưu trữ từ chối những lần ghi mang số cũ hơn. Nhưng tiền chi trả của mình đi qua API ngân hàng, mà ngân hàng thì không kiểm tra token của mình."
+  },
+  {
+   "s": "A",
+   "en": "So the lock can only ever be an optimization, not the guarantee.",
+   "vi": "Vậy lock chỉ có thể là một cách tối ưu thôi, chứ không phải sự đảm bảo."
+  },
+  {
+   "s": "B",
+   "en": "Right. The guarantee has to sit next to the data. What stops the same merchant being paid twice for the same day, at the database level?",
+   "vi": "Đúng. Sự đảm bảo phải nằm ngay cạnh dữ liệu. Ở mức database, cái gì ngăn một merchant bị trả hai lần cho cùng một ngày?"
+  },
+  {
+   "s": "A",
+   "en": "Right now, nothing. There's no unique constraint on merchant and settlement date in the payouts table.",
+   "vi": "Hiện giờ thì không có gì cả. Bảng payouts không có unique constraint nào trên merchant và ngày settlement."
+  },
+  {
+   "s": "B",
+   "en": "That's the first fix. Add the constraint, insert the payout row before calling the bank, and use that row's ID as the idempotency key on the bank call.",
+   "vi": "Đó là chỗ cần sửa đầu tiên. Thêm constraint, insert dòng payout trước khi gọi ngân hàng, rồi dùng ID của dòng đó làm idempotency key cho lệnh gọi ngân hàng."
+  },
+  {
+   "s": "A",
+   "en": "Then the lock just stops pods from wasting work. Could we drop Redis for that and use a Postgres advisory lock instead?",
+   "vi": "Vậy thì lock chỉ còn để các pod khỏi làm việc thừa. Mình bỏ Redis ở chỗ này và dùng advisory lock của Postgres được không chị?"
+  },
+  {
+   "s": "B",
+   "en": "I'd like that. One less system in the picture, and the lock lives next to the data. Use the transaction-level variant, so it's released on commit or rollback.",
+   "vi": "Chị thấy được đấy. Bớt một hệ thống phải lo, và lock nằm ngay cạnh dữ liệu. Dùng loại ở mức transaction, để nó tự nhả khi commit hoặc rollback."
+  },
+  {
+   "s": "A",
+   "en": "Good point. A session-level lock could stay held on a pooled Hikari connection if someone forgets to unlock it.",
+   "vi": "Ý hay ạ. Lock ở mức session có thể bị giữ mãi trên một connection trong pool Hikari nếu có ai quên unlock."
+  },
+  {
+   "s": "B",
+   "en": "And use the try variant, not a blocking one. If another pod holds the lock, just skip this run.",
+   "vi": "Và dùng kiểu thử lấy lock, đừng dùng kiểu chặn chờ. Nếu pod khác đang giữ lock thì cứ bỏ qua lần chạy này."
+  },
+  {
+   "s": "A",
+   "en": "But the job calls the bank for twelve seconds. Isn't holding one transaction open that long a problem in itself?",
+   "vi": "Nhưng job gọi ngân hàng mất mười hai giây. Giữ một transaction mở lâu như vậy không phải tự nó đã là vấn đề sao chị?"
+  },
+  {
+   "s": "B",
+   "en": "It is. So the lock only covers claiming the batch: lock, mark it in progress, commit. Each merchant payout then runs on its own, protected by the constraint.",
+   "vi": "Đúng là vậy. Nên lock chỉ dùng để nhận batch thôi: lấy lock, đánh dấu đang xử lý, commit. Sau đó từng khoản chi trả cho merchant chạy riêng, được constraint bảo vệ."
+  },
+  {
+   "s": "A",
+   "en": "Makes sense. I'll ship the constraint and the idempotency key first, then replace the Redis lock, and add an alert if any merchant gets two payouts for one date.",
+   "vi": "Hợp lý ạ. Em sẽ đưa constraint và idempotency key lên trước, rồi thay Redis lock, và thêm cảnh báo nếu merchant nào có hai khoản chi trả cho cùng một ngày."
+  },
+  {
+   "s": "B",
+   "en": "Great. And write this in the postmortem: a distributed lock with a timeout is a lease, not a guarantee.",
+   "vi": "Tốt. Và ghi điều này vào postmortem nhé: distributed lock có timeout chỉ là một lease, không phải một sự đảm bảo."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "clawed back",
+   "pos": "phrasal verb",
+   "ipa": "/klɑːd bæk/",
+   "vi": "thu hồi lại (tiền)",
+   "explain": "Lấy lại tiền đã trả nhầm hoặc trả thừa, thường phải tốn công.",
+   "example": "The company clawed back the bonuses that were paid by mistake.",
+   "exampleVi": "Công ty đã thu hồi lại những khoản thưởng bị trả nhầm.",
+   "collocations": [
+    "claw back the money",
+    "clawed back most of it"
+   ]
+  },
+  {
+   "w": "watchdog",
+   "pos": "noun",
+   "ipa": "/ˈwɑːtʃdɑːɡ/",
+   "vi": "watchdog, tiến trình canh chừng",
+   "explain": "Một tiến trình chạy nền liên tục kiểm tra và tự động gia hạn hoặc khởi động lại thứ nó canh.",
+   "example": "A watchdog restarts the agent if it stops sending heartbeats.",
+   "exampleVi": "Một watchdog khởi động lại agent nếu nó ngừng gửi heartbeat.",
+   "collocations": [
+    "lock watchdog",
+    "watchdog timer"
+   ]
+  },
+  {
+   "w": "network partition",
+   "pos": "noun phrase",
+   "ipa": "/ˈnetwɝːk pɑːrˈtɪʃən/",
+   "vi": "network partition, mạng bị chia cắt",
+   "explain": "Khi các node vẫn chạy nhưng không liên lạc được với nhau do lỗi mạng.",
+   "example": "During the network partition, both data centers thought they were the leader.",
+   "exampleVi": "Trong lúc mạng bị chia cắt, cả hai data center đều tưởng mình là leader.",
+   "collocations": [
+    "survive a network partition",
+    "during a network partition"
+   ]
+  },
+  {
+   "w": "lease",
+   "pos": "noun",
+   "ipa": "/liːs/",
+   "vi": "lease, quyền giữ có thời hạn",
+   "explain": "Quyền nắm giữ một tài nguyên trong một khoảng thời gian; hết hạn thì người khác có thể lấy.",
+   "example": "The worker renews its lease every ten seconds while it processes the file.",
+   "exampleVi": "Worker gia hạn lease mỗi mười giây trong lúc xử lý file.",
+   "collocations": [
+    "renew the lease",
+    "the lease expires",
+    "lease duration"
+   ]
+  },
+  {
+   "w": "in charge",
+   "pos": "phrase",
+   "ipa": "/ɪn tʃɑːrdʒ/",
+   "vi": "đang nắm quyền, chịu trách nhiệm",
+   "explain": "Là người hoặc tiến trình có quyền quyết định hoặc điều khiển việc gì đó.",
+   "example": "After the failover, the new node was in charge of all writes.",
+   "exampleVi": "Sau khi failover, node mới nắm quyền xử lý mọi lệnh ghi.",
+   "collocations": [
+    "be in charge of",
+    "who's in charge"
+   ]
+  },
+  {
+   "w": "fencing tokens",
+   "pos": "noun phrase",
+   "ipa": "/ˈfensɪŋ ˈtoʊkənz/",
+   "vi": "fencing token, số hiệu chống ghi lỗi thời",
+   "explain": "Số tăng dần cấp cho mỗi lần lấy lock, giúp nơi lưu trữ từ chối lệnh ghi từ bên giữ lock đã cũ.",
+   "example": "The storage layer accepts fencing tokens, so a stale worker can't overwrite newer data.",
+   "exampleVi": "Tầng lưu trữ có kiểm tra fencing token, nên worker lỗi thời không thể ghi đè dữ liệu mới hơn.",
+   "collocations": [
+    "use fencing tokens",
+    "check the fencing token"
+   ]
+  },
+  {
+   "w": "unique constraint",
+   "pos": "noun phrase",
+   "ipa": "/juːˈniːk kənˈstreɪnt/",
+   "vi": "unique constraint, ràng buộc duy nhất",
+   "explain": "Quy tắc trong database không cho phép hai dòng có cùng giá trị ở những cột đã chọn.",
+   "example": "A unique constraint on email stopped duplicate accounts at the database level.",
+   "exampleVi": "Một unique constraint trên email đã chặn tài khoản trùng ngay ở mức database.",
+   "collocations": [
+    "add a unique constraint",
+    "violate a unique constraint"
+   ]
+  },
+  {
+   "w": "advisory lock",
+   "pos": "noun phrase",
+   "ipa": "/ədˈvaɪzəri lɑːk/",
+   "vi": "advisory lock của Postgres",
+   "explain": "Loại lock do ứng dụng tự đặt ý nghĩa, dùng một con số làm khóa, database không tự áp lên dòng dữ liệu nào.",
+   "example": "The migration script takes an advisory lock so two deploys can't run it at once.",
+   "exampleVi": "Script migration lấy một advisory lock để hai lần deploy không chạy nó cùng lúc.",
+   "collocations": [
+    "take an advisory lock",
+    "transaction-level advisory lock"
+   ]
+  },
+  {
+   "w": "postmortem",
+   "pos": "noun",
+   "ipa": "/ˌpoʊstˈmɔːrtəm/",
+   "vi": "postmortem, báo cáo phân tích sau sự cố",
+   "explain": "Tài liệu phân tích nguyên nhân sự cố và các hành động phòng tránh, thường không đổ lỗi cá nhân.",
+   "example": "The postmortem listed three action items and an owner for each one.",
+   "exampleVi": "Bản postmortem liệt kê ba việc cần làm và người phụ trách cho từng việc.",
+   "collocations": [
+    "write a postmortem",
+    "blameless postmortem"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "How to do distributed locking (Martin Kleppmann)",
+   "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+   "license": "CC BY 3.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Redis Docs: Distributed Locks with Redis",
+   "url": "https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "PostgreSQL Documentation: Explicit Locking (Advisory Locks)",
+   "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

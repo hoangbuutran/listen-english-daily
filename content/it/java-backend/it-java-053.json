@@ -1,0 +1,271 @@
+{
+ "id": "it-java-053",
+ "area": "it",
+ "group": "java-backend",
+ "order": 53,
+ "level": "upper-intermediate",
+ "topic": "messaging",
+ "title": "Handling Message Reprocessing",
+ "titleVi": "Xử lý lại message sau sự cố",
+ "scenario": "After a rounding bug wrote wrong prices for three hours, a tech lead stops a developer from simply resetting the live consumer group and they design a bounded replay job without notifications and with a version check.",
+ "tags": [
+  "kafka",
+  "reprocessing",
+  "replay",
+  "offsets",
+  "incident"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Jake",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Okay, the fix for the rounding bug is live. Now the cleanup. Between nine-ten and twelve-forty, the price consumer wrote wrong prices for about thirty thousand products.",
+   "vi": "Rồi, bản sửa lỗi làm tròn đã lên production. Giờ tới phần dọn dẹp. Từ chín giờ mười tới mười hai giờ bốn mươi, price consumer đã ghi sai giá cho khoảng ba mươi nghìn sản phẩm.",
+   "say": "Okay, the fix for the rounding bug is on production. Now the cleanup. Between nine ten and twelve forty, the price consumer wrote wrong prices for about thirty thousand products."
+  },
+  {
+   "s": "B",
+   "en": "The good news is the input events are still in the topic. Retention is seven days, so we can replay them through the fixed code.",
+   "vi": "Tin tốt là các event đầu vào vẫn còn trong topic. Retention bảy ngày, nên mình có thể replay chúng qua code đã sửa."
+  },
+  {
+   "s": "A",
+   "en": "How were you planning to do it?",
+   "vi": "Em định làm thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "Stop the consumer, reset the group's offsets to nine o'clock with the consumer groups tool, then start it again. Maybe five minutes of work.",
+   "vi": "Dừng consumer, dùng tool consumer groups reset offset của group về chín giờ, rồi chạy lại. Chắc tầm năm phút là xong."
+  },
+  {
+   "s": "A",
+   "en": "Hold on. What else does that consumer do besides updating the catalog?",
+   "vi": "Khoan đã. Ngoài cập nhật catalog ra, consumer đó còn làm gì nữa?"
+  },
+  {
+   "s": "B",
+   "en": "It also sends price-drop notifications. Oh. Customers would get three hours of alerts again, and some of them for prices that were wrong.",
+   "vi": "Nó còn gửi thông báo giảm giá nữa. Ồ. Khách hàng sẽ nhận lại ba tiếng thông báo, mà có cái còn là giá sai."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Replaying is easy; replaying the side effects is the dangerous part. And while the consumer is stopped, live price updates pile up.",
+   "vi": "Đúng vậy. Replay thì dễ, replay luôn cả side effect mới là phần nguy hiểm. Mà trong lúc consumer dừng, các cập nhật giá mới sẽ dồn lại."
+  },
+  {
+   "s": "B",
+   "en": "Then what about a separate replay job? Its own group ID, starting from the offsets for nine o'clock, with notifications switched off.",
+   "vi": "Vậy làm một replay job riêng thì sao chị? Group ID riêng, bắt đầu từ offset lúc chín giờ, và tắt thông báo."
+  },
+  {
+   "s": "A",
+   "en": "Better. The live consumer keeps running next to it. But then two consumers write the same rows. What stops the replay from overwriting a newer price?",
+   "vi": "Tốt hơn. Consumer chính vẫn chạy song song. Nhưng khi đó có hai consumer cùng ghi vào một dòng. Cái gì ngăn replay ghi đè lên giá mới hơn?"
+  },
+  {
+   "s": "B",
+   "en": "Each event carries a version per product. The update only applies if the incoming version is at least the stored one.",
+   "vi": "Mỗi event có version theo từng sản phẩm. Lệnh update chỉ được áp dụng nếu version mới tới lớn hơn hoặc bằng version đang lưu."
+  },
+  {
+   "s": "A",
+   "en": "At least? Not strictly greater?",
+   "vi": "Lớn hơn hoặc bằng à? Không phải lớn hơn hẳn sao?"
+  },
+  {
+   "s": "B",
+   "en": "Right, because the bad rows have the same version as the replayed events. A strict check would skip exactly the rows we want to fix.",
+   "vi": "Dạ đúng, vì các dòng bị sai có cùng version với các event được replay. So sánh lớn hơn hẳn thì sẽ bỏ qua đúng những dòng mình cần sửa."
+  },
+  {
+   "s": "A",
+   "en": "Nice catch. And where does the replay stop? If it runs to the end of the topic, it just repeats the live consumer's work.",
+   "vi": "Phát hiện hay đó. Thế replay dừng ở đâu? Nếu chạy tới cuối topic thì nó chỉ lặp lại việc consumer chính đã làm."
+  },
+  {
+   "s": "B",
+   "en": "Harmless, but wasteful. I'll look up the offsets for twelve forty-five on each partition and stop there.",
+   "vi": "Không hại gì nhưng lãng phí. Em sẽ tra offset tại thời điểm mười hai giờ bốn mươi lăm trên từng partition và dừng ở đó."
+  },
+  {
+   "s": "A",
+   "en": "Good. Do a dry run first: write the new prices into a temporary table, and we compare a sample against the pricing team's spreadsheet.",
+   "vi": "Tốt. Chạy thử trước đã: ghi giá mới vào một bảng tạm, rồi mình so một phần mẫu với bảng tính của team pricing."
+  },
+  {
+   "s": "B",
+   "en": "Sounds good. Should we warn the storefront team too? Their cache could keep serving the wrong prices.",
+   "vi": "Nghe ổn ạ. Mình có nên báo team storefront không chị? Cache bên họ có thể vẫn trả về giá sai."
+  },
+  {
+   "s": "A",
+   "en": "They'll purge the cache for those products. So: a replay job with its own group, no notifications, the version check, a bounded range, and a dry run today.",
+   "vi": "Họ sẽ xóa cache của những sản phẩm đó. Vậy chốt: replay job với group riêng, không gửi thông báo, kiểm tra version, giới hạn khoảng offset, và chạy thử trong hôm nay."
+  },
+  {
+   "s": "B",
+   "en": "I'll have the job ready by two and post the comparison in the incident channel.",
+   "vi": "Em sẽ chuẩn bị xong job trước hai giờ và đăng kết quả so sánh vào kênh incident."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "replay",
+   "pos": "verb",
+   "ipa": "/ˌriːˈpleɪ/",
+   "vi": "phát lại, xử lý lại các message cũ",
+   "explain": "Đọc lại các message đã có trong topic từ một vị trí cũ để xử lý thêm lần nữa.",
+   "example": "After fixing the parser, we replayed last week's events into the search index.",
+   "exampleVi": "Sau khi sửa parser, tụi mình xử lý lại các event tuần trước vào search index.",
+   "collocations": [
+    "replay events",
+    "replay from an offset",
+    "a replay job"
+   ]
+  },
+  {
+   "w": "side effects",
+   "pos": "noun phrase",
+   "ipa": "/saɪd ɪˈfekts/",
+   "vi": "tác dụng phụ, hành động phát sinh ra bên ngoài",
+   "explain": "Những việc xử lý gây ra ngoài việc ghi dữ liệu chính, như gửi email hay gọi API bên thứ ba.",
+   "example": "The test passed, but it had side effects: it sent real emails to customers.",
+   "exampleVi": "Test pass, nhưng có tác dụng phụ: nó gửi email thật cho khách hàng.",
+   "collocations": [
+    "external side effects",
+    "avoid side effects",
+    "trigger side effects"
+   ]
+  },
+  {
+   "w": "pile up",
+   "pos": "phrasal verb",
+   "ipa": "/paɪl ʌp/",
+   "vi": "dồn lại, chất đống",
+   "explain": "Số lượng việc hoặc message tăng dần vì không được xử lý kịp.",
+   "example": "If the worker stays down overnight, the jobs will pile up in the queue.",
+   "exampleVi": "Nếu worker chết cả đêm thì job sẽ dồn lại trong hàng đợi.",
+   "collocations": [
+    "requests pile up",
+    "let things pile up",
+    "work piles up"
+   ]
+  },
+  {
+   "w": "overwrite",
+   "pos": "verb",
+   "ipa": "/ˌoʊvərˈraɪt/",
+   "vi": "ghi đè",
+   "explain": "Ghi dữ liệu mới lên chỗ có dữ liệu cũ, làm mất giá trị trước đó.",
+   "example": "Make sure the import job doesn't overwrite addresses that customers just updated.",
+   "exampleVi": "Nhớ đảm bảo job import không ghi đè lên những địa chỉ khách vừa cập nhật.",
+   "collocations": [
+    "overwrite a value",
+    "overwrite newer data",
+    "accidentally overwrite"
+   ]
+  },
+  {
+   "w": "nice catch",
+   "pos": "expression",
+   "ipa": "/naɪs kætʃ/",
+   "vi": "phát hiện hay đấy",
+   "explain": "Câu khen khi ai đó tìm ra một lỗi hoặc chi tiết dễ bị bỏ sót.",
+   "example": "Nice catch on the time zone bug, that would have broken every report.",
+   "exampleVi": "Phát hiện lỗi múi giờ hay đấy, không thì báo cáo nào cũng hỏng.",
+   "collocations": [
+    "nice catch on",
+    "good catch"
+   ]
+  },
+  {
+   "w": "wasteful",
+   "pos": "adjective",
+   "ipa": "/ˈweɪstfəl/",
+   "vi": "lãng phí",
+   "explain": "Tốn tài nguyên hoặc thời gian mà không mang lại lợi ích.",
+   "example": "Polling the API every second is wasteful when the data changes once a day.",
+   "exampleVi": "Gọi API mỗi giây là lãng phí khi dữ liệu mỗi ngày chỉ đổi một lần.",
+   "collocations": [
+    "wasteful but harmless",
+    "wasteful use of resources"
+   ]
+  },
+  {
+   "w": "dry run",
+   "pos": "noun phrase",
+   "ipa": "/draɪ rʌn/",
+   "vi": "chạy thử, không tác động thật",
+   "explain": "Chạy một quy trình để xem kết quả nhưng không thay đổi hệ thống thật.",
+   "example": "We did a dry run of the migration on a copy of production data.",
+   "exampleVi": "Tụi mình chạy thử migration trên một bản sao dữ liệu production.",
+   "collocations": [
+    "do a dry run",
+    "dry run mode",
+    "a dry run first"
+   ]
+  },
+  {
+   "w": "purge",
+   "pos": "verb",
+   "ipa": "/pɝːdʒ/",
+   "vi": "xóa sạch, làm mới (cache)",
+   "explain": "Xóa hẳn dữ liệu cũ, thường là cache, để hệ thống lấy lại dữ liệu mới.",
+   "example": "After the logo change, we had to purge the CDN cache for every page.",
+   "exampleVi": "Sau khi đổi logo, tụi mình phải xóa cache CDN của mọi trang.",
+   "collocations": [
+    "purge the cache",
+    "purge old records",
+    "a cache purge"
+   ]
+  },
+  {
+   "w": "bounded",
+   "pos": "adjective",
+   "ipa": "/ˈbaʊndɪd/",
+   "vi": "có giới hạn rõ ràng",
+   "explain": "Có điểm bắt đầu và điểm kết thúc xác định, không chạy vô hạn.",
+   "example": "We only reprocess a bounded window of two hours to keep the risk small.",
+   "exampleVi": "Tụi mình chỉ xử lý lại một khoảng giới hạn hai tiếng để giảm rủi ro.",
+   "collocations": [
+    "a bounded range",
+    "bounded queue",
+    "bounded in time"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Apache Kafka 4.2 Documentation: Design",
+   "url": "https://kafka.apache.org/42/design/design/",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Apache Kafka 4.2 Documentation: Basic Kafka Operations",
+   "url": "https://kafka.apache.org/42/operations/basic-kafka-operations/",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

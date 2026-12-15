@@ -1,0 +1,303 @@
+{
+ "id": "it-java-070",
+ "area": "it",
+ "group": "java-backend",
+ "order": 70,
+ "level": "upper-intermediate",
+ "topic": "performance",
+ "title": "Handling Traffic Spikes",
+ "titleVi": "Xử lý khi traffic tăng đột biến",
+ "scenario": "In a review after a TV ad took the site down, an engineering manager, an SRE and a backend lead find that autoscaling reacted but pods started too slowly, and agree on pre-scaling, bulkheads with fast rejection, a kill switch, queued emails and faster startup.",
+ "tags": [
+  "traffic-spike",
+  "autoscaling",
+  "bulkhead",
+  "load-shedding",
+  "post-incident"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Helen",
+   "gender": "female",
+   "role": "Engineering manager",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Chris",
+   "gender": "male",
+   "role": "SRE",
+   "voice": "kokoro:am_puck"
+  },
+  "C": {
+   "name": "Paul",
+   "gender": "male",
+   "role": "Backend lead",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Let's review Saturday. Right after the TV ad, traffic jumped from three hundred to four thousand requests a second in ninety seconds. We were down for twelve minutes.",
+   "vi": "Mình cùng xem lại thứ Bảy nhé. Ngay sau quảng cáo trên TV, traffic nhảy từ ba trăm lên bốn nghìn request mỗi giây chỉ trong chín mươi giây. Hệ thống sập mười hai phút."
+  },
+  {
+   "s": "B",
+   "en": "The autoscaler did react. It went from six pods to twenty-four within a minute. The problem is that new pods need about seventy seconds before they pass readiness.",
+   "vi": "Autoscaler có phản ứng đấy. Nó tăng từ sáu lên hai mươi bốn pod trong vòng một phút. Vấn đề là pod mới cần khoảng bảy mươi giây mới qua được readiness.",
+   "say": "The auto scaler did react. It went from six pods to twenty-four within a minute. The problem is that new pods need about seventy seconds before they pass readiness."
+  },
+  {
+   "s": "C",
+   "en": "And while they were starting, the original six took the whole wave. Their request queues filled up, the connection pools ran dry, and liveness probes started timing out.",
+   "vi": "Và trong lúc chúng đang khởi động, sáu pod ban đầu phải gánh cả đợt sóng. Hàng đợi request đầy, connection pool cạn sạch, và liveness probe bắt đầu bị timeout.",
+   "say": "And while they were starting, the original six took the whole wave. Their request queues filled up, the connection pools ran dry, and live ness probes started timing out."
+  },
+  {
+   "s": "B",
+   "en": "Which made Kubernetes restart some of the old pods too. So for a while, we had fewer healthy pods than before the ad.",
+   "vi": "Điều đó khiến Kubernetes restart luôn một số pod cũ. Nên có một lúc mình còn ít pod khỏe hơn cả trước khi quảng cáo chạy."
+  },
+  {
+   "s": "A",
+   "en": "So autoscaling alone can't save us from a spike this sharp. What would have?",
+   "vi": "Vậy chỉ autoscaling thì không cứu được mình trước một đợt tăng gắt như vậy. Thế cái gì mới cứu được?",
+   "say": "So auto scaling alone can't save us from a spike this sharp. What would have?"
+  },
+  {
+   "s": "C",
+   "en": "Honestly, knowing about it. Marketing booked that ad slot a month ago. If we'd scaled to twenty-five pods at eight o'clock, we'd have been fine.",
+   "vi": "Nói thật là biết trước. Marketing đã đặt khung quảng cáo đó từ một tháng trước. Nếu mình scale lên hai mươi lăm pod lúc tám giờ thì đã ổn rồi."
+  },
+  {
+   "s": "A",
+   "en": "Fair. I'll get the campaign calendar shared with us. But not every spike comes with a warning.",
+   "vi": "Đúng. Mình sẽ nhờ chia sẻ lịch chiến dịch cho team. Nhưng không phải đợt tăng đột biến nào cũng báo trước."
+  },
+  {
+   "s": "B",
+   "en": "Right. For the surprise ones, we must protect the service from itself. Today every request waits in line, even with no chance of finishing in time.",
+   "vi": "Đúng. Với những đợt bất ngờ, mình cần bảo vệ service khỏi chính nó. Hiện giờ request nào cũng xếp hàng chờ, kể cả khi nó không có cơ hội xong kịp."
+  },
+  {
+   "s": "C",
+   "en": "I'd add a bulkhead on the search and product endpoints. Once concurrent calls hit the limit, extra requests get a fast five oh three with a Retry-After header.",
+   "vi": "Mình sẽ thêm bulkhead cho các endpoint search và product. Khi số lời gọi đồng thời chạm giới hạn, các request dư sẽ nhận ngay lỗi năm trăm lẻ ba kèm header Retry-After.",
+   "say": "I'd add a bulkhead on the search and product endpoints. Once concurrent calls hit the limit, extra requests get a fast five oh three with a retry after header."
+  },
+  {
+   "s": "A",
+   "en": "Rejecting customers on purpose? That's a hard sell to the business.",
+   "vi": "Cố tình từ chối khách hàng á? Thuyết phục bên kinh doanh chuyện đó khó lắm."
+  },
+  {
+   "s": "C",
+   "en": "I get that. But on Saturday we rejected everyone, including people already in checkout. Serving eighty percent well beats serving nobody.",
+   "vi": "Mình hiểu. Nhưng hôm thứ Bảy mình đã từ chối tất cả, kể cả những người đang checkout. Phục vụ tốt tám mươi phần trăm vẫn hơn là không phục vụ được ai."
+  },
+  {
+   "s": "B",
+   "en": "And checkout and login must be protected first. They get their own budget, so search traffic can't take their threads or connections.",
+   "vi": "Và checkout với login phải được bảo vệ trước tiên. Chúng có ngân sách tài nguyên riêng, để traffic search không chiếm mất thread hay connection của chúng."
+  },
+  {
+   "s": "A",
+   "en": "What about the features that aren't essential?",
+   "vi": "Còn những tính năng không thiết yếu thì sao?"
+  },
+  {
+   "s": "C",
+   "en": "Recommendations make three extra calls per page. We'll put them behind a kill switch, so on-call can turn them off in one click during a spike.",
+   "vi": "Recommendations tốn thêm ba lời gọi mỗi trang. Mình sẽ đặt nó sau một kill switch, để người on-call có thể tắt chỉ bằng một cú click khi có spike."
+  },
+  {
+   "s": "A",
+   "en": "And order confirmation emails? I heard the mail service struggled too.",
+   "vi": "Còn email xác nhận đơn hàng? Mình nghe nói mail service cũng chật vật."
+  },
+  {
+   "s": "B",
+   "en": "Those can go through Kafka instead of a direct call. The queue absorbs the burst, and emails go out a minute later. Nobody will notice.",
+   "vi": "Mấy cái đó có thể đi qua Kafka thay vì gọi trực tiếp. Hàng đợi sẽ hấp thụ đợt tăng vọt, và email được gửi chậm hơn một phút. Chẳng ai để ý đâu."
+  },
+  {
+   "s": "A",
+   "en": "And startup time? Seventy seconds feels slow.",
+   "vi": "Còn thời gian khởi động? Bảy mươi giây nghe chậm quá."
+  },
+  {
+   "s": "C",
+   "en": "It is. Most of it is loading reference data and warming caches at startup. We can trim that, but realistically we'll get to thirty seconds, not five.",
+   "vi": "Chậm thật. Phần lớn là do load dữ liệu tham chiếu và làm nóng cache lúc khởi động. Mình có thể cắt bớt, nhưng thực tế chỉ xuống được ba mươi giây, không phải năm."
+  },
+  {
+   "s": "A",
+   "en": "OK. So: pre-scaling before planned campaigns, bulkheads with fast rejection, a kill switch for recommendations, emails through Kafka, and faster startup. Owners?",
+   "vi": "OK. Vậy là: scale trước cho các chiến dịch đã lên lịch, bulkhead với từ chối nhanh, kill switch cho recommendations, email qua Kafka, và khởi động nhanh hơn. Ai phụ trách?"
+  },
+  {
+   "s": "B",
+   "en": "I'll take pre-scaling and write the runbook with marketing.",
+   "vi": "Mình nhận phần scale trước và cùng marketing viết runbook.",
+   "say": "I'll take pre-scaling and write the run book with marketing."
+  },
+  {
+   "s": "C",
+   "en": "I'll take the bulkheads and the kill switch, and we'll test them with a spike scenario before the next campaign.",
+   "vi": "Mình nhận bulkhead và kill switch, và tụi mình sẽ test chúng bằng một kịch bản spike trước chiến dịch tiếp theo."
+  },
+  {
+   "s": "A",
+   "en": "Great. Let's check progress next Monday.",
+   "vi": "Tuyệt. Thứ Hai tuần sau mình xem lại tiến độ nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "ran dry",
+   "pos": "phrasal verb",
+   "ipa": "/ræn draɪ/",
+   "vi": "cạn sạch",
+   "explain": "Hết sạch tài nguyên, ví dụ không còn connection hay thread nào trống.",
+   "example": "The thread pool ran dry, and new requests just waited.",
+   "exampleVi": "Thread pool cạn sạch, và các request mới chỉ biết ngồi chờ.",
+   "collocations": [
+    "the pool ran dry",
+    "ran dry within minutes",
+    "run dry under load"
+   ]
+  },
+  {
+   "w": "waits in line",
+   "pos": "phrase",
+   "ipa": "/weɪts ɪn laɪn/",
+   "vi": "xếp hàng chờ",
+   "explain": "Phải đợi tới lượt mình được xử lý.",
+   "example": "Each job waits in line until a worker is free.",
+   "exampleVi": "Mỗi job xếp hàng chờ cho tới khi có worker rảnh.",
+   "collocations": [
+    "waits in line for",
+    "wait in line forever",
+    "requests wait in line"
+   ]
+  },
+  {
+   "w": "bulkhead",
+   "pos": "noun",
+   "ipa": "/ˈbʌlkhed/",
+   "vi": "bulkhead, vách ngăn cô lập tài nguyên",
+   "explain": "Giới hạn số lời gọi đồng thời cho một phần hệ thống, để nó không kéo sập các phần khác.",
+   "example": "A bulkhead around the reporting client stopped it from using all our threads.",
+   "exampleVi": "Một bulkhead quanh client báo cáo đã ngăn nó chiếm hết thread của mình.",
+   "collocations": [
+    "add a bulkhead",
+    "bulkhead pattern",
+    "bulkhead limit"
+   ]
+  },
+  {
+   "w": "hard sell",
+   "pos": "noun phrase",
+   "ipa": "/ˌhɑːrd ˈsel/",
+   "vi": "điều khó thuyết phục",
+   "explain": "Một ý tưởng mà người khác khó chấp nhận.",
+   "example": "A two-week code freeze before launch is a hard sell to product.",
+   "exampleVi": "Đóng băng code hai tuần trước khi ra mắt là chuyện khó thuyết phục team product.",
+   "collocations": [
+    "a hard sell to",
+    "quite a hard sell",
+    "not an easy sell"
+   ]
+  },
+  {
+   "w": "on purpose",
+   "pos": "phrase",
+   "ipa": "/ɑːn ˈpɝːpəs/",
+   "vi": "cố ý, có chủ đích",
+   "explain": "Làm một việc một cách có tính toán, không phải do tình cờ.",
+   "example": "We break the staging database on purpose to test our failover.",
+   "exampleVi": "Tụi mình cố ý làm hỏng database staging để test failover.",
+   "collocations": [
+    "do it on purpose",
+    "fail on purpose",
+    "designed on purpose"
+   ]
+  },
+  {
+   "w": "kill switch",
+   "pos": "noun phrase",
+   "ipa": "/ˈkɪl swɪtʃ/",
+   "vi": "công tắc tắt khẩn cấp",
+   "explain": "Một cờ cấu hình cho phép tắt ngay một tính năng mà không cần deploy.",
+   "example": "The new checkout flow has a kill switch in case conversion drops.",
+   "exampleVi": "Luồng checkout mới có công tắc tắt khẩn cấp phòng khi tỉ lệ chuyển đổi giảm.",
+   "collocations": [
+    "add a kill switch",
+    "flip the kill switch",
+    "behind a kill switch"
+   ]
+  },
+  {
+   "w": "absorbs the burst",
+   "pos": "phrase",
+   "ipa": "/əbˈzɔːrbz ðə bɝːst/",
+   "vi": "hấp thụ đợt tăng vọt",
+   "explain": "Hàng đợi hay bộ đệm giữ tạm lượng việc tăng đột ngột để xử lý dần.",
+   "example": "The queue absorbs the burst, and the workers catch up within minutes.",
+   "exampleVi": "Hàng đợi hấp thụ đợt tăng vọt, và các worker xử lý kịp trong vài phút.",
+   "collocations": [
+    "absorbs the burst of traffic",
+    "a buffer that absorbs the burst",
+    "absorb short bursts"
+   ]
+  },
+  {
+   "w": "trim",
+   "pos": "verb",
+   "ipa": "/trɪm/",
+   "vi": "cắt bớt",
+   "explain": "Giảm bớt một phần không cần thiết, như thời gian khởi động hay kích thước.",
+   "example": "We trimmed the Docker image by removing build tools.",
+   "exampleVi": "Tụi mình cắt bớt Docker image bằng cách bỏ các công cụ build.",
+   "collocations": [
+    "trim startup time",
+    "trim the payload",
+    "trim it down"
+   ]
+  },
+  {
+   "w": "runbook",
+   "pos": "noun",
+   "ipa": "/ˈrʌnbʊk/",
+   "vi": "runbook, tài liệu hướng dẫn vận hành",
+   "explain": "Tài liệu từng bước để người on-call xử lý một tình huống cụ thể.",
+   "example": "The runbook says to scale the workers before restarting the broker.",
+   "exampleVi": "Runbook ghi rằng phải scale worker trước khi restart broker.",
+   "collocations": [
+    "write a runbook",
+    "follow the runbook",
+    "update the runbook"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Kubernetes Documentation: Horizontal Pod Autoscaling",
+   "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+   "license": "CC BY 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Resilience4j Documentation: Bulkhead",
+   "url": "https://resilience4j.readme.io/docs/bulkhead",
+   "license": "All rights reserved — reference only (no license stated on page)",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

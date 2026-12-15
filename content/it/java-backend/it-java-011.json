@@ -1,0 +1,279 @@
+{
+ "id": "it-java-011",
+ "area": "it",
+ "group": "java-backend",
+ "order": 11,
+ "level": "intermediate",
+ "topic": "spring",
+ "title": "Designing a Spring Boot Application",
+ "titleVi": "Thiết kế một ứng dụng Spring Boot",
+ "scenario": "A tech lead reviews a developer's draft structure for a new gift card service and they agree on feature packages, typed configuration with validation, secrets from the environment and a minimal Actuator setup.",
+ "tags": [
+  "spring-boot",
+  "project-structure",
+  "configuration",
+  "profiles",
+  "actuator"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Minh, I read your draft for the gift card service. Before we create the repo, let's agree on the structure.",
+   "vi": "Minh, chị đọc bản nháp gift card service của em rồi. Trước khi tạo repo, mình thống nhất cấu trúc đã nhé."
+  },
+  {
+   "s": "B",
+   "en": "Sure. I followed what we did in the old billing app: one package for controllers, one for services, one for repositories.",
+   "vi": "Dạ vâng chị. Em làm theo app billing cũ: một package cho controller, một cho service, một cho repository."
+  },
+  {
+   "s": "A",
+   "en": "That's the part I'd change. Billing has forty classes in its service package, and nobody can tell which ones belong together.",
+   "vi": "Đó chính là chỗ chị muốn đổi. Billing có bốn mươi class trong package service, và chẳng ai biết class nào đi chung với class nào."
+  },
+  {
+   "s": "B",
+   "en": "So you'd group by feature instead? Like a cards package and a redemptions package?",
+   "vi": "Vậy chị muốn chia theo feature ạ? Kiểu một package cards và một package redemptions?"
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Each feature keeps its controller, service and repository side by side, and most classes can be package-private.",
+   "vi": "Đúng rồi. Mỗi feature để controller, service và repository nằm cạnh nhau, và phần lớn class có thể để package-private."
+  },
+  {
+   "s": "B",
+   "en": "Makes sense. Where does the main application class go, then?",
+   "vi": "Hợp lý ạ. Vậy class main của ứng dụng để ở đâu chị?"
+  },
+  {
+   "s": "A",
+   "en": "In the root package, above everything else. Component scanning starts from there, so it picks up every feature package automatically.",
+   "vi": "Ở root package, nằm trên tất cả. Component scanning bắt đầu từ đó, nên nó tự quét được mọi package feature."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Next question: configuration. I've got about twelve @Value annotations for the card limits and the payment provider settings.",
+   "vi": "Dạ. Câu tiếp theo là cấu hình. Em đang có khoảng mười hai annotation @Value cho hạn mức thẻ và cấu hình payment provider.",
+   "say": "Okay. Next question: configuration. I've got about twelve at Value annotations for the card limits and the payment provider settings."
+  },
+  {
+   "s": "A",
+   "en": "I'd bundle those into one configuration properties class per prefix. You get type safety, and you can validate values at startup.",
+   "vi": "Chị sẽ gom chúng vào một class configuration properties, mỗi prefix một class. Em có type safety, lại validate được giá trị ngay lúc khởi động."
+  },
+  {
+   "s": "B",
+   "en": "Validate them how? Like failing if the daily limit is missing?",
+   "vi": "Validate kiểu gì ạ? Ví dụ báo lỗi nếu thiếu hạn mức hằng ngày?"
+  },
+  {
+   "s": "A",
+   "en": "Right. Add @Validated and a few constraints. Then the app refuses to start, instead of running in production with a zero limit.",
+   "vi": "Đúng. Thêm @Validated và vài constraint. Khi đó app sẽ không chịu khởi động, thay vì chạy trên production với hạn mức bằng không.",
+   "say": "Right. Add at Validated and a few constraints. Then the app refuses to start, instead of running in production with a zero limit."
+  },
+  {
+   "s": "B",
+   "en": "Fair. And what about profiles? I was planning separate files for dev, staging and prod.",
+   "vi": "Cũng đúng ạ. Còn profile thì sao chị? Em định tách file riêng cho dev, staging và prod."
+  },
+  {
+   "s": "A",
+   "en": "That's fine for real differences, like URLs. But please don't put secrets in them. The API key comes from an environment variable.",
+   "vi": "Cái đó ổn cho những khác biệt thật sự, như URL. Nhưng đừng để secret trong đó nhé. API key phải lấy từ biến môi trường."
+  },
+  {
+   "s": "B",
+   "en": "Wouldn't that make it harder to run locally, though?",
+   "vi": "Nhưng như vậy chạy local có khó hơn không chị?"
+  },
+  {
+   "s": "A",
+   "en": "Not really. Use a local profile file that Git ignores, or set the variable in your IDE's run configuration.",
+   "vi": "Không hẳn. Em dùng một file profile local mà Git bỏ qua, hoặc đặt biến trong run configuration của IDE."
+  },
+  {
+   "s": "B",
+   "en": "Got it. Should I add Actuator from day one?",
+   "vi": "Em hiểu rồi. Có nên thêm Actuator ngay từ đầu không chị?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, with only health exposed for now. That's the default anyway, and Kubernetes needs it for the probes.",
+   "vi": "Có, nhưng trước mắt chỉ expose health thôi. Mặc định cũng vậy rồi, và Kubernetes cần nó cho các probe."
+  },
+  {
+   "s": "B",
+   "en": "Okay, so to sum up: feature packages, the main class at the root, typed properties with validation, and secrets from the environment.",
+   "vi": "Dạ, vậy tóm lại: package theo feature, class main ở root, properties có kiểu kèm validation, và secret lấy từ môi trường."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Put that in a short design note, and we'll review it with the team on Thursday.",
+   "vi": "Chuẩn rồi. Em ghi lại thành một design note ngắn, rồi thứ Năm mình review cùng cả team."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "belong together",
+   "pos": "verb phrase",
+   "ipa": "/bɪˈlɔːŋ təˈɡeðər/",
+   "vi": "thuộc về cùng một nhóm, đi chung với nhau",
+   "explain": "Dùng khi các thứ có liên quan chặt chẽ và nên được đặt cùng một chỗ.",
+   "example": "These three classes belong together, so let's move them into one package.",
+   "exampleVi": "Ba class này đi chung với nhau, nên mình chuyển chúng vào một package nhé.",
+   "collocations": [
+    "clearly belong together",
+    "things that belong together"
+   ]
+  },
+  {
+   "w": "side by side",
+   "pos": "adverb phrase",
+   "ipa": "/ˌsaɪd baɪ ˈsaɪd/",
+   "vi": "cạnh nhau",
+   "explain": "Đặt hai hay nhiều thứ ngay bên cạnh nhau để dễ thấy và dễ so sánh.",
+   "example": "In the new layout, the tests live side by side with the code they cover.",
+   "exampleVi": "Trong cấu trúc mới, test nằm cạnh code mà nó kiểm tra.",
+   "collocations": [
+    "sit side by side",
+    "work side by side",
+    "compare side by side"
+   ]
+  },
+  {
+   "w": "package-private",
+   "pos": "adjective",
+   "ipa": "/ˈpækɪdʒ ˈpraɪvət/",
+   "vi": "chỉ truy cập được trong cùng package",
+   "explain": "Mức truy cập mặc định trong Java khi không ghi public, protected hay private.",
+   "example": "Make the mapper package-private so other features can't depend on it.",
+   "exampleVi": "Hãy để mapper ở mức package-private để các feature khác không phụ thuộc vào nó.",
+   "collocations": [
+    "package-private class",
+    "make it package-private"
+   ]
+  },
+  {
+   "w": "component scanning",
+   "pos": "noun phrase",
+   "ipa": "/kəmˈpoʊnənt ˈskænɪŋ/",
+   "vi": "cơ chế quét tìm bean tự động",
+   "explain": "Spring tự tìm các class có annotation như @Component, @Service trong package gốc và các package con để tạo bean.",
+   "example": "The bean wasn't created because its package was outside the range of component scanning.",
+   "exampleVi": "Bean không được tạo vì package của nó nằm ngoài phạm vi component scanning.",
+   "collocations": [
+    "component scanning picks up",
+    "limit component scanning"
+   ]
+  },
+  {
+   "w": "type safety",
+   "pos": "noun",
+   "ipa": "/ˈtaɪp ˌseɪfti/",
+   "vi": "an toàn kiểu dữ liệu",
+   "explain": "Trình biên dịch kiểm tra kiểu dữ liệu, nên lỗi sai kiểu bị phát hiện sớm thay vì lúc chạy.",
+   "example": "Switching from plain strings to an enum gave us type safety for order statuses.",
+   "exampleVi": "Chuyển từ chuỗi thường sang enum giúp tụi mình có type safety cho trạng thái đơn hàng.",
+   "collocations": [
+    "get type safety",
+    "lose type safety",
+    "compile-time type safety"
+   ]
+  },
+  {
+   "w": "at startup",
+   "pos": "prepositional phrase",
+   "ipa": "/æt ˈstɑːrtʌp/",
+   "vi": "lúc khởi động",
+   "explain": "Vào thời điểm ứng dụng đang khởi động, trước khi nhận request.",
+   "example": "The service checks its database connection at startup and exits if it can't connect.",
+   "exampleVi": "Service kiểm tra kết nối database lúc khởi động và thoát nếu không kết nối được.",
+   "collocations": [
+    "fail at startup",
+    "validate at startup",
+    "load at startup"
+   ]
+  },
+  {
+   "w": "refuses to start",
+   "pos": "verb phrase",
+   "ipa": "/rɪˈfjuːzɪz tə stɑːrt/",
+   "vi": "không chịu khởi động",
+   "explain": "Ứng dụng chủ động dừng ngay khi khởi động vì phát hiện cấu hình sai.",
+   "example": "If the encryption key is missing, the app refuses to start instead of running unsafely.",
+   "exampleVi": "Nếu thiếu encryption key, app sẽ không khởi động thay vì chạy một cách thiếu an toàn.",
+   "collocations": [
+    "the app refuses to start",
+    "refuses to start without"
+   ]
+  },
+  {
+   "w": "from day one",
+   "pos": "idiom",
+   "ipa": "/frəm ˌdeɪ ˈwʌn/",
+   "vi": "ngay từ đầu",
+   "explain": "Làm điều gì đó ngay từ lúc bắt đầu dự án, thay vì thêm vào sau.",
+   "example": "We added structured logging from day one, and it paid off during the first incident.",
+   "exampleVi": "Tụi mình thêm structured logging ngay từ đầu, và nó phát huy tác dụng ở sự cố đầu tiên.",
+   "collocations": [
+    "plan for it from day one",
+    "from day one of the project"
+   ]
+  },
+  {
+   "w": "to sum up",
+   "pos": "phrase",
+   "ipa": "/tə ˈsʌm ʌp/",
+   "vi": "tóm lại",
+   "explain": "Dùng để nhắc lại ngắn gọn những điểm chính trước khi kết thúc cuộc thảo luận.",
+   "example": "To sum up, we'll ship the fix today and do the refactoring next sprint.",
+   "exampleVi": "Tóm lại, hôm nay mình ship bản fix và sprint sau sẽ refactor.",
+   "collocations": [
+    "so, to sum up",
+    "to sum up the decision"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Boot Reference: Structuring Your Code",
+   "url": "https://docs.spring.io/spring-boot/reference/using/structuring-your-code.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Boot Reference: Externalized Configuration",
+   "url": "https://docs.spring.io/spring-boot/reference/features/external-config.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Boot Reference: Actuator Endpoints",
+   "url": "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

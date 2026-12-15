@@ -1,0 +1,266 @@
+{
+ "id": "it-swdev-0003",
+ "area": "it",
+ "group": "software-development",
+ "order": 3,
+ "level": "intermediate",
+ "topic": "software-development",
+ "title": "Resolving a Git merge conflict",
+ "titleVi": "Xử lý merge conflict trong Git",
+ "scenario": "A developer merges the main branch into her old feature branch, hits a conflict in the cart total function, and a colleague helps her combine both changes instead of throwing his away.",
+ "tags": [
+  "git",
+  "merge conflict",
+  "branching",
+  "testing",
+  "teamwork"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Developer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "Developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Mark, have you got a sec? I merged main into my branch, and Git says there's a conflict in the cart service.",
+   "vi": "Mark, bạn rảnh chút không? Mình merge main vào branch của mình, và Git báo có conflict trong cart service."
+  },
+  {
+   "s": "B",
+   "en": "Ah, that's probably me. I changed the discount logic in that file yesterday. Which function is it?",
+   "vi": "À, chắc tại mình. Hôm qua mình sửa logic giảm giá trong file đó. Conflict ở hàm nào?"
+  },
+  {
+   "s": "A",
+   "en": "The calculate total function. I added the new shipping fee there, and you changed the same lines.",
+   "vi": "Hàm calculate total. Mình thêm phí ship mới vào đó, mà bạn cũng sửa đúng mấy dòng đó."
+  },
+  {
+   "s": "B",
+   "en": "OK, let's look at it together. Run git status first, so we can see every file with conflicts.",
+   "vi": "OK, mình cùng xem nhé. Bạn chạy git status trước, để thấy hết các file bị conflict."
+  },
+  {
+   "s": "A",
+   "en": "Just one file. And I can see those conflict markers in the middle of the function.",
+   "vi": "Chỉ một file thôi. Và mình thấy mấy dấu đánh dấu conflict ngay giữa hàm."
+  },
+  {
+   "s": "B",
+   "en": "Right. The part above the equals signs is your branch, and the part below is what came from main.",
+   "vi": "Đúng rồi. Phần phía trên dãy dấu bằng là của branch bạn, phần phía dưới là từ main."
+  },
+  {
+   "s": "A",
+   "en": "So can I just keep my version? All my tests were passing before the merge.",
+   "vi": "Vậy mình giữ bản của mình luôn được không? Trước khi merge, test của mình pass hết mà."
+  },
+  {
+   "s": "B",
+   "en": "Careful. If you do that, you'll silently throw away my rounding fix. We need both changes.",
+   "vi": "Cẩn thận. Làm vậy là bạn âm thầm vứt bỏ bản sửa làm tròn của mình đó. Mình cần giữ cả hai thay đổi."
+  },
+  {
+   "s": "A",
+   "en": "Oh, right. So I keep my shipping fee and add your rounding at the end?",
+   "vi": "À, đúng ha. Vậy mình giữ phí ship của mình và thêm phần làm tròn của bạn ở cuối?"
+  },
+  {
+   "s": "B",
+   "en": "Almost. The rounding should happen after the discount but before shipping. Otherwise the totals will be slightly off.",
+   "vi": "Gần đúng. Làm tròn phải nằm sau giảm giá nhưng trước phí ship. Không thì tổng tiền sẽ lệch một chút."
+  },
+  {
+   "s": "A",
+   "en": "Got it. I've combined them and deleted the markers. Does this look right to you?",
+   "vi": "Hiểu rồi. Mình gộp hai phần lại và xóa mấy dấu đánh dấu rồi. Bạn xem vậy ổn chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Looks good. Now run the whole test suite, not just your tests, before you mark it as resolved.",
+   "vi": "Ổn đó. Giờ chạy toàn bộ test suite, không chỉ test của bạn, trước khi đánh dấu là đã giải quyết."
+  },
+  {
+   "s": "A",
+   "en": "All green. Then I stage the file and commit, right?",
+   "vi": "Xanh hết rồi. Rồi mình stage file và commit, đúng không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. Git will suggest a merge commit message. You can keep it as it is.",
+   "vi": "Đúng. Git sẽ gợi ý sẵn message cho merge commit. Bạn giữ nguyên cũng được."
+  },
+  {
+   "s": "A",
+   "en": "Done and pushed. Honestly, I always panic a bit when I see a conflict.",
+   "vi": "Xong và push rồi. Nói thật, lần nào thấy conflict mình cũng hơi hoảng."
+  },
+  {
+   "s": "B",
+   "en": "Everyone does at first. It helps to merge main more often, so the conflicts stay small.",
+   "vi": "Lúc đầu ai cũng vậy. Merge main thường xuyên hơn sẽ giúp conflict luôn nhỏ."
+  },
+  {
+   "s": "A",
+   "en": "Good tip. My branch was almost two weeks old, which didn't help.",
+   "vi": "Mẹo hay. Branch của mình tách ra gần hai tuần rồi, nên càng dễ conflict."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. And next time, ping the person who changed the other side. It's much faster than guessing.",
+   "vi": "Chính xác. Lần sau thì ping luôn người đã sửa phía bên kia. Nhanh hơn ngồi đoán nhiều."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "conflict markers",
+   "pos": "noun phrase",
+   "ipa": "/ˈkɑːnflɪkt ˈmɑːrkərz/",
+   "vi": "các dấu đánh dấu conflict",
+   "explain": "Các dòng ký hiệu Git chèn vào file để chỉ ra hai phiên bản đang xung đột.",
+   "example": "Search the file for conflict markers before you commit.",
+   "exampleVi": "Tìm các dấu đánh dấu conflict trong file trước khi commit.",
+   "collocations": [
+    "remove the conflict markers",
+    "leftover conflict markers",
+    "conflict markers in the file"
+   ]
+  },
+  {
+   "w": "throw away",
+   "pos": "phrasal verb",
+   "ipa": "/ˌθroʊ əˈweɪ/",
+   "vi": "vứt bỏ, bỏ đi",
+   "explain": "Bỏ đi một thứ, ở đây là làm mất thay đổi code của người khác.",
+   "example": "Don't throw away your old branch until the feature is released.",
+   "exampleVi": "Đừng bỏ branch cũ cho tới khi tính năng được release.",
+   "collocations": [
+    "throw away changes",
+    "throw away work",
+    "throwaway code"
+   ]
+  },
+  {
+   "w": "off",
+   "pos": "adjective",
+   "ipa": "/ɑːf/",
+   "vi": "lệch, sai (một chút)",
+   "explain": "Không chính xác hoàn toàn, sai lệch so với con số đúng.",
+   "example": "The report totals are slightly off, so let's check the rounding.",
+   "exampleVi": "Tổng trong báo cáo hơi lệch, mình kiểm tra lại phần làm tròn nhé.",
+   "collocations": [
+    "slightly off",
+    "off by one",
+    "the numbers are off"
+   ]
+  },
+  {
+   "w": "combined",
+   "pos": "verb (past)",
+   "ipa": "/kəmˈbaɪnd/",
+   "vi": "đã kết hợp, gộp lại",
+   "explain": "Gộp hai hay nhiều thứ thành một. Dạng gốc: combine.",
+   "example": "We combined the two scripts into one command.",
+   "exampleVi": "Tụi mình đã gộp hai script thành một lệnh.",
+   "collocations": [
+    "combine changes",
+    "combine both versions",
+    "combined with"
+   ]
+  },
+  {
+   "w": "test suite",
+   "pos": "noun phrase",
+   "ipa": "/ˈtest swiːt/",
+   "vi": "bộ test",
+   "explain": "Toàn bộ các test tự động của một dự án, chạy cùng lúc.",
+   "example": "The full test suite takes about ten minutes to run.",
+   "exampleVi": "Chạy toàn bộ test suite mất khoảng mười phút.",
+   "collocations": [
+    "run the test suite",
+    "the full test suite",
+    "a slow test suite"
+   ]
+  },
+  {
+   "w": "resolved",
+   "pos": "adjective",
+   "ipa": "/rɪˈzɑːlvd/",
+   "vi": "đã được giải quyết",
+   "explain": "Vấn đề đã xử lý xong. Dạng gốc của động từ: resolve.",
+   "example": "Mark the ticket as resolved when the fix is deployed.",
+   "exampleVi": "Đánh dấu ticket là đã giải quyết khi bản sửa được deploy.",
+   "collocations": [
+    "mark as resolved",
+    "resolve a conflict",
+    "the issue is resolved"
+   ]
+  },
+  {
+   "w": "stage",
+   "pos": "verb",
+   "ipa": "/steɪdʒ/",
+   "vi": "stage (đưa thay đổi vào vùng chuẩn bị commit)",
+   "explain": "Chọn những thay đổi sẽ được đưa vào lần commit tiếp theo, bằng lệnh git add.",
+   "example": "Only stage the files that belong to this fix.",
+   "exampleVi": "Chỉ stage những file thuộc về bản sửa này thôi.",
+   "collocations": [
+    "stage a file",
+    "stage your changes",
+    "staged changes"
+   ]
+  },
+  {
+   "w": "panic",
+   "pos": "verb",
+   "ipa": "/ˈpænɪk/",
+   "vi": "hoảng hốt, hoảng loạn",
+   "explain": "Đột nhiên lo sợ đến mức không suy nghĩ bình tĩnh được.",
+   "example": "Don't panic if the build fails. Read the error message first.",
+   "exampleVi": "Đừng hoảng nếu build bị lỗi. Đọc thông báo lỗi trước đã.",
+   "collocations": [
+    "don't panic",
+    "panic a bit",
+    "start to panic"
+   ]
+  },
+  {
+   "w": "the other side",
+   "pos": "noun phrase",
+   "ipa": "/ði ˈʌðər saɪd/",
+   "vi": "phía bên kia",
+   "explain": "Ở đây: phiên bản thay đổi đến từ branch còn lại trong conflict.",
+   "example": "Before you delete it, ask who wrote the other side of the conflict.",
+   "exampleVi": "Trước khi xóa, hãy hỏi ai đã viết phía bên kia của conflict.",
+   "collocations": [
+    "the other side of the conflict",
+    "both sides",
+    "on the other side"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Resolving a merge conflict using the command line — GitHub Docs",
+   "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line",
+   "license": "CC BY 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

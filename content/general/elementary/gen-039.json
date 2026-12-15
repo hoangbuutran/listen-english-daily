@@ -1,0 +1,254 @@
+{
+ "id": "gen-039",
+ "area": "general",
+ "group": "elementary",
+ "order": 139,
+ "level": "elementary",
+ "topic": null,
+ "title": "Dinner at the Hotel",
+ "titleVi": "Ăn tối ở khách sạn",
+ "scenario": "On a rainy business trip, two tired colleagues decide to eat at their hotel restaurant and ask the front desk about times and paying.",
+ "tags": [
+  "hotel",
+  "dinner",
+  "business trip",
+  "travel"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Colleague",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Colleague",
+   "voice": "kokoro:am_puck"
+  },
+  "C": {
+   "name": "Oliver",
+   "gender": "male",
+   "role": "Hotel receptionist",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Minh, are you hungry? There's a famous seafood place downtown.",
+   "vi": "Minh ơi, bạn đói chưa? Ở trung tâm có một quán hải sản nổi tiếng lắm."
+  },
+  {
+   "s": "B",
+   "en": "I am, but I'm so tired. And look, it's raining hard.",
+   "vi": "Đói chứ, nhưng mình mệt quá. Mà nhìn kìa, trời đang mưa to."
+  },
+  {
+   "s": "A",
+   "en": "True. Maybe we should just eat here at the hotel.",
+   "vi": "Đúng thật. Chắc mình ăn luôn ở khách sạn cho rồi."
+  },
+  {
+   "s": "B",
+   "en": "Good idea. Let's ask at the front desk.",
+   "vi": "Ý hay. Ra quầy lễ tân hỏi thử đi."
+  },
+  {
+   "s": "A",
+   "en": "Excuse me. Is the hotel restaurant still open?",
+   "vi": "Xin lỗi anh. Nhà hàng của khách sạn còn mở cửa không ạ?"
+  },
+  {
+   "s": "C",
+   "en": "Yes, until ten. But the kitchen closes at nine thirty.",
+   "vi": "Dạ còn, mở đến mười giờ. Nhưng bếp đóng lúc chín rưỡi ạ."
+  },
+  {
+   "s": "B",
+   "en": "It's nine fifteen now. We need to hurry!",
+   "vi": "Giờ là chín giờ mười lăm rồi. Mình phải nhanh lên!"
+  },
+  {
+   "s": "C",
+   "en": "Don't worry. I'll call them and tell them you're coming.",
+   "vi": "Anh chị đừng lo. Tôi sẽ gọi báo nhà hàng là anh chị đang tới."
+  },
+  {
+   "s": "A",
+   "en": "Thank you. Can we charge the meal to our rooms?",
+   "vi": "Cảm ơn anh. Chúng tôi tính tiền bữa ăn vào phòng được không?"
+  },
+  {
+   "s": "C",
+   "en": "Of course. Just sign the bill and write your room number.",
+   "vi": "Dạ được. Anh chị chỉ cần ký hóa đơn và ghi số phòng thôi ạ."
+  },
+  {
+   "s": "B",
+   "en": "Perfect. And is breakfast included tomorrow?",
+   "vi": "Tuyệt. Còn bữa sáng mai có bao gồm trong giá phòng không ạ?"
+  },
+  {
+   "s": "C",
+   "en": "Yes, it's from six thirty to ten, on the second floor.",
+   "vi": "Dạ có, từ sáu rưỡi đến mười giờ, ở lầu một ạ."
+  },
+  {
+   "s": "A",
+   "en": "Great. And where's the restaurant?",
+   "vi": "Tốt quá. Còn nhà hàng ở đâu vậy anh?"
+  },
+  {
+   "s": "C",
+   "en": "Just past the elevators, on your left. Enjoy your dinner!",
+   "vi": "Đi qua khu thang máy, nằm bên tay trái ạ. Chúc anh chị ăn tối ngon miệng!"
+  },
+  {
+   "s": "B",
+   "en": "Thanks! Sarah, the seafood place can wait until tomorrow.",
+   "vi": "Cảm ơn anh! Sarah, quán hải sản để mai đi cũng được."
+  },
+  {
+   "s": "A",
+   "en": "Sounds good. If it stops raining, that is!",
+   "vi": "Được đó. Miễn là mai trời tạnh mưa nhé!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "front desk",
+   "pos": "noun phrase",
+   "ipa": "/ˌfrʌnt ˈdesk/",
+   "vi": "quầy lễ tân",
+   "explain": "Quầy ở sảnh khách sạn, nơi nhận phòng và hỏi thông tin.",
+   "example": "Leave your key at the front desk when you go out.",
+   "exampleVi": "Khi ra ngoài, anh để chìa khóa ở quầy lễ tân nhé.",
+   "collocations": [
+    "ask at the front desk",
+    "call the front desk",
+    "front desk staff"
+   ]
+  },
+  {
+   "w": "still open",
+   "pos": "phrase",
+   "ipa": "/stɪl ˈoʊpən/",
+   "vi": "vẫn còn mở cửa",
+   "explain": "Chưa đóng cửa vào thời điểm đó.",
+   "example": "Is the pharmacy still open at this time?",
+   "exampleVi": "Giờ này hiệu thuốc còn mở cửa không?",
+   "collocations": [
+    "still open",
+    "open late",
+    "open until ten"
+   ]
+  },
+  {
+   "w": "the kitchen closes",
+   "pos": "phrase",
+   "ipa": "/ðə ˈkɪtʃən ˈkloʊzɪz/",
+   "vi": "bếp ngừng nhận món",
+   "explain": "Giờ mà nhà bếp không nấu món mới nữa, dù quán có thể vẫn mở.",
+   "example": "We have to order now because the kitchen closes soon.",
+   "exampleVi": "Mình phải gọi món ngay vì bếp sắp ngừng nhận món rồi.",
+   "collocations": [
+    "the kitchen closes at",
+    "last orders",
+    "closing time"
+   ]
+  },
+  {
+   "w": "hurry",
+   "pos": "verb",
+   "ipa": "/ˈhɜːri/",
+   "vi": "nhanh lên, vội",
+   "explain": "Làm gì đó nhanh vì không còn nhiều thời gian.",
+   "example": "We need to hurry or we'll miss the train.",
+   "exampleVi": "Mình phải nhanh lên không thì lỡ tàu.",
+   "collocations": [
+    "need to hurry",
+    "hurry up",
+    "in a hurry"
+   ]
+  },
+  {
+   "w": "charge",
+   "pos": "verb",
+   "ipa": "/tʃɑːrdʒ/",
+   "vi": "tính tiền (vào)",
+   "explain": "Charge something to your room là ghi tiền vào hóa đơn phòng, trả khi trả phòng.",
+   "example": "You can charge drinks from the minibar to your room.",
+   "exampleVi": "Anh có thể tính tiền đồ uống trong minibar vào phòng.",
+   "collocations": [
+    "charge it to my room",
+    "charge a fee",
+    "free of charge"
+   ]
+  },
+  {
+   "w": "sign the bill",
+   "pos": "verb phrase",
+   "ipa": "/saɪn ðə bɪl/",
+   "vi": "ký hóa đơn",
+   "explain": "Ký tên lên hóa đơn thay vì trả tiền ngay.",
+   "example": "Please sign the bill and add your room number here.",
+   "exampleVi": "Anh vui lòng ký hóa đơn và ghi số phòng ở đây.",
+   "collocations": [
+    "sign the bill",
+    "sign here",
+    "sign for the meal"
+   ]
+  },
+  {
+   "w": "included",
+   "pos": "adjective",
+   "ipa": "/ɪnˈkluːdɪd/",
+   "vi": "đã bao gồm",
+   "explain": "Đã được tính sẵn trong giá, không phải trả thêm.",
+   "example": "Is Wi-Fi included in the price?",
+   "exampleVi": "Giá này đã bao gồm Wi-Fi chưa?",
+   "collocations": [
+    "breakfast included",
+    "tax included",
+    "all included"
+   ]
+  },
+  {
+   "w": "past",
+   "pos": "preposition",
+   "ipa": "/pæst/",
+   "vi": "đi qua, quá (một chỗ)",
+   "explain": "Dùng khi chỉ đường: đi qua một chỗ nào đó.",
+   "example": "The bathroom is just past the stairs.",
+   "exampleVi": "Nhà vệ sinh ở ngay sau cầu thang.",
+   "collocations": [
+    "just past",
+    "walk past",
+    "go past the bank"
+   ]
+  },
+  {
+   "w": "can wait",
+   "pos": "phrase",
+   "ipa": "/kæn weɪt/",
+   "vi": "để sau cũng được",
+   "explain": "Nói rằng việc gì đó không gấp, có thể làm sau.",
+   "example": "Eat your dinner first. The dishes can wait.",
+   "exampleVi": "Ăn tối trước đi. Rửa bát để sau cũng được.",
+   "collocations": [
+    "it can wait",
+    "can't wait",
+    "that can wait until tomorrow"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

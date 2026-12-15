@@ -1,0 +1,292 @@
+{
+ "id": "it-product-0004",
+ "area": "it",
+ "group": "product-business",
+ "order": 4,
+ "level": "upper-intermediate",
+ "topic": "product-business",
+ "title": "Sprint review with a client",
+ "titleVi": "Buổi sprint review với khách hàng",
+ "scenario": "A product owner and a developer demo online booking to a dental clinic client, who asks about double bookings and cancellations, points out that the text is too small for older patients, and accepts why the deposit payment isn't shown yet.",
+ "tags": [
+  "sprint review",
+  "demo",
+  "client feedback",
+  "accessibility",
+  "definition of done"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Product owner",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Helen",
+   "gender": "female",
+   "role": "Operations director, client (British)",
+   "voice": "kokoro:bf_emma"
+  },
+  "C": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Frontend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Thanks for joining, Helen. This sprint, we focused on online booking, so I'll hand over to Linh for the demo, and then we'd love your honest feedback.",
+   "vi": "Cảm ơn chị Helen đã tham gia. Sprint này team tập trung vào đặt lịch online, nên tôi sẽ nhường Linh demo, sau đó rất mong nhận được góp ý thẳng thắn của chị."
+  },
+  {
+   "s": "C",
+   "en": "Sure. So, I'm on the clinic website as a patient. I pick a branch, choose a dentist, and the calendar only shows slots that are actually free.",
+   "vi": "Vâng. Giờ tôi đang ở website phòng khám với vai trò bệnh nhân. Tôi chọn chi nhánh, chọn nha sĩ, và lịch chỉ hiện những khung giờ còn trống thật sự."
+  },
+  {
+   "s": "B",
+   "en": "Oh, that's much cleaner than our current form. Are those slots real-time? Our receptionists also take bookings by phone.",
+   "vi": "Ồ, gọn hơn nhiều so với form hiện tại của chúng tôi. Mấy khung giờ đó có cập nhật theo thời gian thực không? Lễ tân bên tôi cũng nhận đặt lịch qua điện thoại."
+  },
+  {
+   "s": "C",
+   "en": "Yes, it reads from the same schedule your receptionists use, and a slot is held for five minutes during booking, so you won't get double bookings.",
+   "vi": "Có, nó đọc từ cùng lịch mà lễ tân bên chị đang dùng, và khung giờ được giữ năm phút trong lúc có người đang đặt, nên sẽ không bị đặt trùng."
+  },
+  {
+   "s": "B",
+   "en": "That's exactly what I was worried about. What happens if a patient needs to cancel?",
+   "vi": "Đúng cái tôi đang lo. Nếu bệnh nhân cần hủy thì sao?"
+  },
+  {
+   "s": "A",
+   "en": "Good question. Cancellation isn't in this increment yet. It's next in the backlog, and we'd like your input on the rules, for example how late someone can cancel.",
+   "vi": "Câu hỏi hay. Chức năng hủy chưa có trong increment này. Nó là mục tiếp theo trong backlog, và chúng tôi muốn chị góp ý về quy định, ví dụ hủy muộn nhất là lúc nào."
+  },
+  {
+   "s": "B",
+   "en": "At least twenty-four hours before, otherwise our dentists lose the slot. Can I be blunt about one thing, though?",
+   "vi": "Ít nhất hai mươi bốn tiếng trước, không thì nha sĩ bên tôi mất khung giờ đó. Nhưng tôi nói thẳng một điều được không?"
+  },
+  {
+   "s": "A",
+   "en": "Please do. That's what this session is for.",
+   "vi": "Chị cứ nói. Buổi này là để làm việc đó mà."
+  },
+  {
+   "s": "B",
+   "en": "The text is too small. A lot of our patients are over sixty, and many of them will book on their phones.",
+   "vi": "Chữ nhỏ quá. Nhiều bệnh nhân của chúng tôi trên sáu mươi tuổi, và nhiều người sẽ đặt lịch bằng điện thoại."
+  },
+  {
+   "s": "C",
+   "en": "That's a really useful point. We'll increase the font size and contrast, and check them against the accessibility guidelines before the next review.",
+   "vi": "Ý đó rất hữu ích. Chúng tôi sẽ tăng cỡ chữ và độ tương phản, rồi kiểm tra theo chuẩn accessibility trước buổi review tới."
+  },
+  {
+   "s": "B",
+   "en": "Thank you. And where's the deposit payment? I thought that was planned for this sprint.",
+   "vi": "Cảm ơn. Còn phần thanh toán đặt cọc đâu? Tôi tưởng nó nằm trong sprint này."
+  },
+  {
+   "s": "A",
+   "en": "You're right, it was. To be transparent, it works, but it hasn't passed security testing yet, so it doesn't meet our definition of done.",
+   "vi": "Chị nói đúng, nó có trong kế hoạch. Nói rõ để chị nắm: nó chạy được rồi, nhưng chưa qua kiểm thử bảo mật, nên chưa đạt definition of done của team."
+  },
+  {
+   "s": "B",
+   "en": "I appreciate the honesty. I'd rather wait a week than have problems with patients' card details.",
+   "vi": "Tôi trân trọng sự thẳng thắn đó. Tôi thà chờ thêm một tuần còn hơn gặp rắc rối với thông tin thẻ của bệnh nhân."
+  },
+  {
+   "s": "A",
+   "en": "It'll be our top priority next sprint. Would two of your receptionists be able to try the booking flow on staging this week?",
+   "vi": "Nó sẽ là ưu tiên hàng đầu sprint sau. Tuần này hai bạn lễ tân bên chị có thể thử luồng đặt lịch trên staging được không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, I'll ask our busiest branch. They'll find any problems quickly.",
+   "vi": "Được, tôi sẽ nhờ chi nhánh đông khách nhất. Họ sẽ phát hiện vấn đề rất nhanh."
+  },
+  {
+   "s": "C",
+   "en": "Great. I'll send them a short guide and a feedback form, and we'll go through their comments together.",
+   "vi": "Tốt quá. Tôi sẽ gửi họ một hướng dẫn ngắn và một form góp ý, rồi chúng ta cùng xem lại các nhận xét."
+  },
+  {
+   "s": "A",
+   "en": "So, to recap: bigger text and better contrast, cancellation with a twenty-four-hour limit, and the deposit payment first thing next sprint. Did I miss anything?",
+   "vi": "Vậy tóm lại: chữ to hơn và tương phản tốt hơn, chức năng hủy với giới hạn hai mươi bốn tiếng, và thanh toán đặt cọc làm đầu tiên ở sprint sau. Tôi có sót gì không?"
+  },
+  {
+   "s": "B",
+   "en": "No, that covers it. Honestly, it's further along than I expected. Nice work, both of you.",
+   "vi": "Không, đủ rồi. Thật lòng mà nói, tiến độ tốt hơn tôi nghĩ. Cả hai làm tốt lắm."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "hand over to",
+   "pos": "phrasal verb",
+   "ipa": "/ˌhænd ˈoʊvər tuː/",
+   "vi": "nhường lời cho, chuyển cho",
+   "explain": "Để người khác tiếp tục nói hoặc tiếp quản công việc.",
+   "example": "I'll hand over to Sam, who will explain the new design.",
+   "exampleVi": "Tôi xin nhường lời cho Sam, bạn ấy sẽ giải thích thiết kế mới.",
+   "collocations": [
+    "hand over to someone",
+    "hand over the project",
+    "a smooth handover"
+   ]
+  },
+  {
+   "w": "real-time",
+   "pos": "adjective",
+   "ipa": "/ˌriːəl ˈtaɪm/",
+   "vi": "theo thời gian thực",
+   "explain": "Được cập nhật ngay lập tức khi có thay đổi.",
+   "example": "The dashboard shows real-time sales during the campaign.",
+   "exampleVi": "Dashboard hiển thị doanh số theo thời gian thực trong suốt chiến dịch.",
+   "collocations": [
+    "real-time data",
+    "real-time updates",
+    "in real time"
+   ]
+  },
+  {
+   "w": "double bookings",
+   "pos": "noun phrase",
+   "ipa": "/ˌdʌbəl ˈbʊkɪŋz/",
+   "vi": "việc đặt trùng lịch",
+   "explain": "Khi hai người đặt cùng một khung giờ hoặc một chỗ.",
+   "example": "The new system prevents double bookings of meeting rooms.",
+   "exampleVi": "Hệ thống mới ngăn việc đặt trùng phòng họp.",
+   "collocations": [
+    "avoid double bookings",
+    "a double booking",
+    "prevent double bookings"
+   ]
+  },
+  {
+   "w": "increment",
+   "pos": "noun",
+   "ipa": "/ˈɪŋkrəmənt/",
+   "vi": "phần sản phẩm hoàn thành (increment)",
+   "explain": "Trong Scrum, phần sản phẩm dùng được, hoàn thành trong một sprint.",
+   "example": "Each increment should be ready to release, even if we don't release it.",
+   "exampleVi": "Mỗi increment phải sẵn sàng để release, kể cả khi mình chưa release.",
+   "collocations": [
+    "deliver an increment",
+    "the latest increment",
+    "a working increment"
+   ]
+  },
+  {
+   "w": "input",
+   "pos": "noun",
+   "ipa": "/ˈɪnpʊt/",
+   "vi": "ý kiến đóng góp",
+   "explain": "Ý kiến, thông tin bạn đưa ra để giúp người khác quyết định.",
+   "example": "We need input from the support team before we change the form.",
+   "exampleVi": "Mình cần ý kiến từ team hỗ trợ trước khi đổi form.",
+   "collocations": [
+    "your input on something",
+    "valuable input",
+    "give input"
+   ]
+  },
+  {
+   "w": "blunt",
+   "pos": "adjective",
+   "ipa": "/blʌnt/",
+   "vi": "thẳng thắn, nói thẳng",
+   "explain": "Nói thật một cách trực tiếp, không vòng vo, đôi khi hơi phũ.",
+   "example": "To be blunt, nobody uses that feature.",
+   "exampleVi": "Nói thẳng ra thì chẳng ai dùng tính năng đó.",
+   "collocations": [
+    "be blunt",
+    "to be blunt",
+    "blunt feedback"
+   ]
+  },
+  {
+   "w": "transparent",
+   "pos": "adjective",
+   "ipa": "/trænsˈperənt/",
+   "vi": "minh bạch",
+   "explain": "Công khai, rõ ràng, không che giấu thông tin.",
+   "example": "We try to be transparent with clients about delays.",
+   "exampleVi": "Tụi mình cố gắng minh bạch với khách hàng về việc chậm tiến độ.",
+   "collocations": [
+    "be transparent",
+    "to be transparent",
+    "a transparent process"
+   ]
+  },
+  {
+   "w": "definition of done",
+   "pos": "noun phrase",
+   "ipa": "/ˌdefəˈnɪʃən əv ˈdʌn/",
+   "vi": "tiêu chuẩn hoàn thành (definition of done)",
+   "explain": "Danh sách điều kiện team thống nhất mà một việc phải đạt mới được coi là xong.",
+   "example": "Our definition of done includes code review and updated documentation.",
+   "exampleVi": "Definition of done của team gồm code review và tài liệu đã cập nhật.",
+   "collocations": [
+    "meet the definition of done",
+    "our definition of done",
+    "update the definition of done"
+   ]
+  },
+  {
+   "w": "to recap",
+   "pos": "phrase",
+   "ipa": "/tə ˈriːkæp/",
+   "vi": "tóm lại",
+   "explain": "Dùng để tóm tắt nhanh những ý chính vừa bàn.",
+   "example": "To recap, we'll fix the login bug first and then update the docs.",
+   "exampleVi": "Tóm lại, mình sẽ sửa bug đăng nhập trước rồi cập nhật tài liệu.",
+   "collocations": [
+    "to recap",
+    "a quick recap",
+    "recap the meeting"
+   ]
+  },
+  {
+   "w": "further along",
+   "pos": "phrase",
+   "ipa": "/ˈfɜːrðər əˈlɑːŋ/",
+   "vi": "tiến triển xa hơn, đi được xa hơn",
+   "explain": "Đã làm được nhiều hơn so với dự kiến.",
+   "example": "The mobile app is further along than the web version.",
+   "exampleVi": "App mobile đã tiến triển xa hơn bản web.",
+   "collocations": [
+    "further along than expected",
+    "much further along",
+    "be further along"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "The 2020 Scrum Guide — Scrum Guides",
+   "url": "https://scrumguides.org/scrum-guide.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Understanding Success Criterion 1.4.3: Contrast (Minimum) — W3C WAI",
+   "url": "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html",
+   "license": "W3C Software and Document License",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

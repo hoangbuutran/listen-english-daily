@@ -1,0 +1,295 @@
+{
+ "id": "it-java-099",
+ "area": "it",
+ "group": "java-backend",
+ "order": 99,
+ "level": "advanced",
+ "topic": "system-design",
+ "title": "Conducting a Backend System Design Interview",
+ "titleVi": "Phỏng vấn thiết kế hệ thống backend",
+ "scenario": "In a system design round, an interviewer asks a candidate to design rate limiting for a partner API and probes every choice: local versus shared state, fixed windows versus token buckets, atomic Lua scripts in Redis, failing open, client feedback and a hot key from one huge partner.",
+ "tags": [
+  "system-design",
+  "interview",
+  "rate-limiting",
+  "redis",
+  "token-bucket",
+  "api-gateway"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Anna",
+   "gender": "female",
+   "role": "Interviewer, engineering manager",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Candidate, senior backend developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Okay Khoa, for this round I'd like you to design rate limiting for our public API. Partners call us with API keys, and right now nothing stops one partner from flooding us.",
+   "vi": "Được rồi Khoa, ở vòng này chị muốn em thiết kế cơ chế rate limiting cho API public của bên chị. Đối tác gọi vào bằng API key, và hiện giờ không có gì ngăn một đối tác dội request ồ ạt vào hệ thống."
+  },
+  {
+   "s": "B",
+   "en": "Before I draw anything, a few questions. Are the limits per key, or per endpoint as well? And roughly how much traffic are we talking about?",
+   "vi": "Trước khi vẽ gì, em xin hỏi vài câu. Giới hạn tính theo key, hay theo cả từng endpoint ạ? Và traffic khoảng bao nhiêu chị?"
+  },
+  {
+   "s": "A",
+   "en": "Per key: a hundred requests a minute on the standard plan. Total traffic peaks around fifty thousand requests per second, across twelve gateway instances.",
+   "vi": "Theo key: gói tiêu chuẩn là một trăm request mỗi phút. Tổng traffic lúc cao điểm khoảng năm mươi nghìn request mỗi giây, trải trên mười hai instance gateway."
+  },
+  {
+   "s": "B",
+   "en": "Is it acceptable if a partner occasionally gets a few extra requests through? Or does the limit have to be exact, for billing, say?",
+   "vi": "Nếu thỉnh thoảng một đối tác lọt thêm vài request thì có chấp nhận được không ạ? Hay giới hạn phải chính xác tuyệt đối, ví dụ để tính tiền?"
+  },
+  {
+   "s": "A",
+   "en": "Good question. It's protection, not billing. Roughly right is fine.",
+   "vi": "Câu hỏi hay. Đây là để bảo vệ hệ thống, không phải tính tiền. Gần đúng là được."
+  },
+  {
+   "s": "B",
+   "en": "Then the simplest option is an in-memory token bucket on each gateway instance. No network call, almost no added latency.",
+   "vi": "Vậy phương án đơn giản nhất là một token bucket trong bộ nhớ trên từng instance gateway. Không có network call, gần như không tăng độ trễ."
+  },
+  {
+   "s": "A",
+   "en": "With twelve instances behind a load balancer, what limit does a partner actually get?",
+   "vi": "Với mười hai instance phía sau load balancer, thì thực tế một đối tác được giới hạn ở mức nào?"
+  },
+  {
+   "s": "B",
+   "en": "Up to twelve times the limit, in the worst case. I could divide by twelve, but traffic isn't spread evenly and the instance count changes with load. So I'd move the state into Redis.",
+   "vi": "Trường hợp xấu nhất là gấp mười hai lần giới hạn. Em có thể chia cho mười hai, nhưng traffic không phân bổ đều và số instance thay đổi theo tải. Nên em sẽ chuyển trạng thái sang Redis."
+  },
+  {
+   "s": "A",
+   "en": "Okay. What would you store there?",
+   "vi": "Được. Em sẽ lưu gì trong đó?"
+  },
+  {
+   "s": "B",
+   "en": "My first thought is a fixed window: one counter per key per minute, using INCR with an expiry. Cheap and simple.",
+   "say": "My first thought is a fixed window: one counter per key per minute, using an increment with an expiry. Cheap and simple.",
+   "vi": "Ý đầu tiên của em là fixed window: mỗi key một counter cho mỗi phút, dùng lệnh INCR kèm thời gian hết hạn. Rẻ và đơn giản."
+  },
+  {
+   "s": "A",
+   "en": "Any weakness there?",
+   "vi": "Có điểm yếu nào không?"
+  },
+  {
+   "s": "B",
+   "en": "The boundary. A partner can send a hundred requests at the end of one minute and a hundred more at the start of the next. That's two hundred in a couple of seconds.",
+   "vi": "Ở ranh giới giữa hai cửa sổ. Một đối tác có thể gửi một trăm request vào cuối phút này và thêm một trăm nữa vào đầu phút sau. Tức là hai trăm request chỉ trong vài giây."
+  },
+  {
+   "s": "A",
+   "en": "Is that bad enough to fix?",
+   "vi": "Chuyện đó có tệ tới mức phải sửa không?"
+  },
+  {
+   "s": "B",
+   "en": "For protection, I think so. I'd switch to a token bucket in Redis: a token count and a timestamp per key, refilled on each request. It allows short bursts but caps the average rate.",
+   "vi": "Để bảo vệ hệ thống thì em nghĩ là có. Em sẽ chuyển sang token bucket trong Redis: mỗi key lưu số token và một timestamp, được nạp lại mỗi khi có request. Nó cho phép tăng đột biến ngắn nhưng chặn tốc độ trung bình."
+  },
+  {
+   "s": "A",
+   "en": "Two gateways read the same bucket at the same moment. How do you stop both of them spending the last token?",
+   "vi": "Hai gateway cùng đọc một bucket vào cùng một thời điểm. Làm sao em ngăn cả hai cùng tiêu token cuối cùng?"
+  },
+  {
+   "s": "B",
+   "en": "The read, the refill and the decrement run in one Lua script, which Redis executes atomically. So there's no race between instances, and it's still one round trip.",
+   "vi": "Việc đọc, nạp lại và trừ token chạy trong một Lua script, mà Redis thực thi một cách nguyên tử. Nên không có race giữa các instance, và vẫn chỉ tốn một round trip."
+  },
+  {
+   "s": "A",
+   "en": "And when Redis is down? Do you block every request?",
+   "vi": "Thế khi Redis bị sập thì sao? Em chặn hết mọi request à?"
+  },
+  {
+   "s": "B",
+   "en": "I'd fail open. Rejecting all partner traffic because the limiter broke is worse than a few minutes without limits. I'd fall back to the local buckets and page someone.",
+   "vi": "Em sẽ chọn fail open. Từ chối toàn bộ traffic của đối tác chỉ vì bộ giới hạn hỏng còn tệ hơn vài phút không có giới hạn. Em sẽ chuyển sang dùng bucket cục bộ và gọi người trực."
+  },
+  {
+   "s": "A",
+   "en": "Interesting. Some teams would argue the opposite for login endpoints. What does a partner see when they're limited?",
+   "vi": "Thú vị đấy. Có team sẽ lập luận ngược lại cho các endpoint đăng nhập. Khi bị giới hạn thì đối tác thấy gì?"
+  },
+  {
+   "s": "B",
+   "en": "A 429 with a Retry-After header, plus their remaining quota in every response, so well-behaved clients can slow down before they hit the wall.",
+   "say": "A four twenty-nine with a retry-after header, plus their remaining quota in every response, so well-behaved clients can slow down before they hit the wall.",
+   "vi": "Một response 429 kèm header Retry-After, cộng với hạn mức còn lại trong mọi response, để những client tử tế có thể giảm tốc trước khi bị chặn hẳn."
+  },
+  {
+   "s": "A",
+   "en": "Last one. A single huge partner sends forty percent of all traffic. Any concern with your design?",
+   "vi": "Câu cuối. Một đối tác cực lớn chiếm bốn mươi phần trăm toàn bộ traffic. Thiết kế của em có điểm gì đáng lo không?"
+  },
+  {
+   "s": "B",
+   "en": "That key becomes a hot key on one Redis shard. If that shard struggles, I'd split the partner's bucket into sub-buckets, each with a share of the limit. Approximate, but fine.",
+   "vi": "Key đó sẽ thành hot key trên một shard Redis. Nếu shard đó không chịu nổi, em sẽ chia bucket của đối tác thành nhiều bucket con, mỗi cái giữ một phần giới hạn. Gần đúng thôi, nhưng ổn."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "flooding",
+   "pos": "verb",
+   "ipa": "/ˈflʌdɪŋ/",
+   "vi": "dội ồ ạt (request)",
+   "explain": "Gửi một lượng request quá lớn khiến hệ thống bị quá tải.",
+   "example": "A buggy retry loop was flooding the inventory API with identical calls.",
+   "exampleVi": "Một vòng retry bị lỗi đang dội ồ ạt các lệnh gọi giống hệt nhau vào API inventory.",
+   "collocations": [
+    "flooding the API",
+    "flooding the queue",
+    "flood us with requests"
+   ]
+  },
+  {
+   "w": "token bucket",
+   "pos": "noun phrase",
+   "ipa": "/ˈtoʊkən ˈbʌkɪt/",
+   "vi": "thuật toán xô token (token bucket)",
+   "explain": "Thuật toán giới hạn tốc độ: token được nạp đều đặn, mỗi request tiêu một token, hết token thì bị từ chối.",
+   "example": "A token bucket lets mobile clients sync in short bursts without exceeding the hourly limit.",
+   "exampleVi": "Token bucket cho phép client mobile đồng bộ theo từng đợt ngắn mà không vượt giới hạn theo giờ.",
+   "collocations": [
+    "token bucket algorithm",
+    "refill the token bucket"
+   ]
+  },
+  {
+   "w": "load balancer",
+   "pos": "noun phrase",
+   "ipa": "/loʊd ˈbælənsər/",
+   "vi": "load balancer, bộ cân bằng tải",
+   "explain": "Thành phần phân phối request tới nhiều instance phía sau.",
+   "example": "The load balancer removes an instance as soon as its health check fails.",
+   "exampleVi": "Load balancer loại một instance ngay khi health check của nó thất bại.",
+   "collocations": [
+    "behind a load balancer",
+    "configure the load balancer"
+   ]
+  },
+  {
+   "w": "fixed window",
+   "pos": "noun phrase",
+   "ipa": "/fɪkst ˈwɪndoʊ/",
+   "vi": "fixed window, cửa sổ thời gian cố định",
+   "explain": "Cách đếm request theo từng khoảng thời gian cố định, ví dụ mỗi phút, rồi đặt lại bộ đếm.",
+   "example": "A fixed window counter is easy to build but lets traffic spike at the boundaries.",
+   "exampleVi": "Bộ đếm fixed window dễ làm nhưng để traffic tăng vọt ở ranh giới giữa các cửa sổ.",
+   "collocations": [
+    "fixed window counter",
+    "fixed window versus sliding window"
+   ]
+  },
+  {
+   "w": "atomically",
+   "pos": "adverb",
+   "ipa": "/əˈtɑːmɪkli/",
+   "vi": "một cách nguyên tử, không bị chen ngang",
+   "explain": "Thực hiện trọn vẹn như một bước duy nhất, không thao tác nào khác chen vào giữa được.",
+   "example": "The script checks and updates the counter atomically, so no request slips through.",
+   "exampleVi": "Script kiểm tra và cập nhật counter một cách nguyên tử, nên không request nào lọt qua được.",
+   "collocations": [
+    "execute atomically",
+    "update atomically"
+   ]
+  },
+  {
+   "w": "round trip",
+   "pos": "noun phrase",
+   "ipa": "/ˈraʊnd trɪp/",
+   "vi": "round trip, một lượt gửi đi và nhận về",
+   "explain": "Một lần gửi request qua mạng và chờ response trở về.",
+   "example": "Batching the lookups saved us forty round trips per page.",
+   "exampleVi": "Gộp các lần tra cứu lại giúp tụi mình tiết kiệm bốn mươi lượt gửi nhận cho mỗi trang.",
+   "collocations": [
+    "one round trip",
+    "network round trip",
+    "save a round trip"
+   ]
+  },
+  {
+   "w": "fail open",
+   "pos": "verb phrase",
+   "ipa": "/feɪl ˈoʊpən/",
+   "vi": "fail open, khi lỗi thì vẫn cho qua",
+   "explain": "Khi thành phần kiểm soát bị lỗi, hệ thống vẫn cho request đi qua thay vì chặn hết.",
+   "example": "The feature flag client should fail open and use the default value.",
+   "exampleVi": "Client feature flag nên fail open và dùng giá trị mặc định.",
+   "collocations": [
+    "fail open or fail closed",
+    "designed to fail open"
+   ]
+  },
+  {
+   "w": "page someone",
+   "pos": "verb phrase",
+   "ipa": "/peɪdʒ ˈsʌmwʌn/",
+   "vi": "gọi báo người trực",
+   "explain": "Gửi cảnh báo khẩn tới người đang trực on-call để họ xử lý ngay.",
+   "example": "If the error rate stays above five percent, the alert will page someone.",
+   "exampleVi": "Nếu tỉ lệ lỗi vẫn trên năm phần trăm, cảnh báo sẽ gọi người trực.",
+   "collocations": [
+    "page the on-call",
+    "page someone at night"
+   ]
+  },
+  {
+   "w": "hit the wall",
+   "pos": "idiom",
+   "ipa": "/hɪt ðə wɑːl/",
+   "vi": "chạm ngưỡng, bị chặn hẳn",
+   "explain": "Đến một giới hạn mà không thể đi tiếp được nữa.",
+   "example": "Our single database will hit the wall long before we reach a million users.",
+   "exampleVi": "Database đơn lẻ của tụi mình sẽ chạm ngưỡng từ lâu trước khi có một triệu người dùng.",
+   "collocations": [
+    "hit the wall",
+    "before you hit the wall"
+   ]
+  },
+  {
+   "w": "hot key",
+   "pos": "noun phrase",
+   "ipa": "/hɑːt kiː/",
+   "vi": "hot key, key bị truy cập dồn dập",
+   "explain": "Một key trong cache hay database phân tán nhận lượng truy cập lớn bất thường, làm quá tải một node.",
+   "example": "The celebrity's profile became a hot key and overloaded one cache node.",
+   "exampleVi": "Trang cá nhân của người nổi tiếng thành hot key và làm quá tải một node cache.",
+   "collocations": [
+    "hot key problem",
+    "detect hot keys"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Redis Docs: INCR (rate limiter pattern)",
+   "url": "https://redis.io/docs/latest/commands/incr/",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

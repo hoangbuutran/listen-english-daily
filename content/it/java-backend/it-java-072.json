@@ -1,0 +1,292 @@
+{
+ "id": "it-java-072",
+ "area": "it",
+ "group": "java-backend",
+ "order": 72,
+ "level": "advanced",
+ "topic": "security-reliability",
+ "title": "OAuth2 and OpenID Connect",
+ "titleVi": "OAuth2 và OpenID Connect",
+ "scenario": "An architect, a backend developer and a mobile lead review a staging finding where the orders API accepted another client's access token; they add audience validation, map custom roles with a JWT authentication converter, reject ID tokens at the API and replace the password grant with authorization code and PKCE.",
+ "tags": [
+  "security",
+  "oauth2",
+  "openid-connect",
+  "jwt",
+  "spring-security"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Grace",
+   "gender": "female",
+   "role": "Software architect",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  },
+  "C": {
+   "name": "Ben",
+   "gender": "male",
+   "role": "Mobile lead",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Before we sign off on the login migration, I want to go over something Khoa found in staging yesterday. Khoa, can you walk us through it?",
+   "vi": "Trước khi chốt việc migrate phần login, mình muốn xem lại một chuyện Khoa phát hiện trên staging hôm qua. Khoa, bạn trình bày lại giúp mọi người nhé?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. I took an access token issued to the marketing dashboard and called the orders API with it. It returned real customer orders, with a two hundred.",
+   "vi": "Được. Mình lấy một access token được cấp cho dashboard của team marketing rồi gọi API orders. Nó trả về order thật của khách hàng, kèm status 200 luôn."
+  },
+  {
+   "s": "C",
+   "en": "Wait, the marketing dashboard? That's not even one of our clients. How did that get through?",
+   "vi": "Khoan, dashboard marketing á? Đó còn không phải client của tụi mình. Sao nó lọt qua được?"
+  },
+  {
+   "s": "B",
+   "en": "The resource server only has the issuer URI configured. So any unexpired token signed by our identity provider passes, no matter which client it was issued to.",
+   "vi": "Resource server chỉ cấu hình issuer URI thôi. Nên bất kỳ token nào còn hạn và được identity provider của mình ký đều qua được, bất kể nó được cấp cho client nào.",
+   "say": "The resource server only has the issuer U R I configured. So any unexpired token signed by our identity provider passes, no matter which client it was issued to."
+  },
+  {
+   "s": "A",
+   "en": "Right. The issuer and the signature tell you who minted the token, not who it was meant for. That's exactly what the audience claim is for.",
+   "vi": "Đúng vậy. Issuer và chữ ký chỉ cho biết ai đã phát hành token, chứ không cho biết token đó dành cho ai. Audience claim sinh ra chính là để làm việc đó."
+  },
+  {
+   "s": "C",
+   "en": "So we turn on the audience check and we're done?",
+   "vi": "Vậy mình bật kiểm tra audience là xong hả?"
+  },
+  {
+   "s": "B",
+   "en": "In Spring Boot it's one property, the JWT audiences setting. I've already got it in a branch.",
+   "vi": "Trong Spring Boot thì chỉ là một property thôi, cái setting audiences của JWT. Mình đã làm sẵn trong một branch rồi.",
+   "say": "In Spring Boot it's one property, the J W T audiences setting. I've already got it in a branch."
+  },
+  {
+   "s": "A",
+   "en": "Good, but it only works if the identity provider puts the orders API into the audience claim. Today it doesn't, so we need to configure that mapping first.",
+   "vi": "Tốt, nhưng nó chỉ có tác dụng nếu identity provider đưa API orders vào audience claim. Hiện giờ thì chưa, nên mình phải cấu hình phần mapping đó trước."
+  },
+  {
+   "s": "C",
+   "en": "Okay. Then my question. On mobile, the ID token already has the user's email and roles. Couldn't we just send that to the API? One token instead of two.",
+   "vi": "Ok. Vậy tới câu hỏi của mình. Trên mobile, ID token đã có sẵn email và role của user. Mình gửi luôn nó lên API được không? Một token thay vì hai."
+  },
+  {
+   "s": "A",
+   "en": "I'd push back on that. The ID token is for the client, to prove who signed in. Its audience is the mobile app, so a properly configured API should reject it.",
+   "vi": "Mình phản đối chỗ này. ID token là dành cho client, để chứng minh ai đã đăng nhập. Audience của nó là app mobile, nên một API cấu hình đúng phải từ chối nó."
+  },
+  {
+   "s": "C",
+   "en": "Fair enough. And the access token is just an opaque string from the app's point of view?",
+   "vi": "Cũng hợp lý. Còn access token thì từ góc nhìn của app chỉ là một chuỗi không cần hiểu bên trong, đúng không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. Even if it happens to be a JWT, the app shouldn't parse it or build logic around its claims. Only the API reads it.",
+   "vi": "Đúng. Kể cả khi nó là JWT, app cũng không nên parse nó hay viết logic dựa trên các claim bên trong. Chỉ API mới đọc nó.",
+   "say": "Yes. Even if it happens to be a J W T, the app shouldn't parse it or build logic around its claims. Only the API reads it."
+  },
+  {
+   "s": "B",
+   "en": "Speaking of roles, ours come in a custom roles claim. By default Spring only maps scopes, with the scope prefix, so our role checks would all fail.",
+   "vi": "Nhân tiện nói về role, role của mình nằm trong một custom claim tên roles. Mặc định Spring chỉ map scope, kèm prefix SCOPE, nên mọi chỗ kiểm tra role của mình sẽ fail hết."
+  },
+  {
+   "s": "A",
+   "en": "Then register a JWT authentication converter that reads the roles claim and adds the role prefix. Our existing has role rules keep working unchanged.",
+   "vi": "Vậy thì đăng ký một JwtAuthenticationConverter đọc claim roles và thêm prefix ROLE vào. Các rule hasRole hiện có vẫn chạy y nguyên.",
+   "say": "Then register a J W T authentication converter that reads the roles claim and adds the role prefix. Our existing has-role rules keep working unchanged."
+  },
+  {
+   "s": "C",
+   "en": "One last thing. The current mobile app still uses the password grant. Users type their credentials straight into our own screen.",
+   "vi": "Còn một chuyện nữa. App mobile hiện tại vẫn dùng password grant. Người dùng gõ thông tin đăng nhập thẳng vào màn hình của app mình."
+  },
+  {
+   "s": "A",
+   "en": "That has to go. The password grant is deprecated, and it trains users to type passwords into random apps. Use the authorization code flow with PKCE in the system browser.",
+   "vi": "Cái đó phải bỏ. Password grant đã bị deprecated, và nó tập cho người dùng thói quen gõ mật khẩu vào bất kỳ app nào. Hãy dùng authorization code flow với PKCE qua trình duyệt của hệ thống.",
+   "say": "That has to go. The password grant is deprecated, and it trains users to type passwords into random apps. Use the authorization code flow with pixie in the system browser."
+  },
+  {
+   "s": "C",
+   "en": "That's a much bigger change on our side. Can we ship the API fix first and do the mobile part in the next release?",
+   "vi": "Phía mình thì thay đổi đó lớn hơn nhiều. Mình ship bản sửa API trước, rồi làm phần mobile ở bản release sau được không?"
+  },
+  {
+   "s": "B",
+   "en": "That works, but there's a catch. If we enable the audience check before the provider adds the new audience, every single token gets rejected.",
+   "vi": "Được, nhưng có một điểm cần lưu ý. Nếu mình bật kiểm tra audience trước khi provider thêm audience mới, thì toàn bộ token sẽ bị từ chối."
+  },
+  {
+   "s": "A",
+   "en": "Good catch. So the order is: mapping first, confirm that fresh tokens carry the new audience, then deploy the API change. Khoa, can you write up that rollout plan?",
+   "vi": "Bắt lỗi hay đấy. Vậy thứ tự là: làm mapping trước, xác nhận token mới đã có audience mới, rồi mới deploy thay đổi bên API. Khoa, bạn viết giúp kế hoạch rollout đó nhé?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. I'll have it ready tomorrow, with an integration test that sends the marketing token and expects a four oh one.",
+   "vi": "Ok. Mai mình sẽ có, kèm một integration test gửi token của marketing và kỳ vọng nhận về 401."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "sign off on",
+   "pos": "phrasal verb",
+   "ipa": "/saɪn ɔːf ɑːn/",
+   "vi": "phê duyệt, chốt",
+   "explain": "Chính thức đồng ý với một kế hoạch hay thay đổi để nó được tiến hành.",
+   "example": "The security team has to sign off on any change to the login flow.",
+   "exampleVi": "Team bảo mật phải duyệt mọi thay đổi trong luồng đăng nhập.",
+   "collocations": [
+    "sign off on a design",
+    "sign off on the release",
+    "get someone to sign off on"
+   ]
+  },
+  {
+   "w": "walk us through",
+   "pos": "phrasal verb",
+   "ipa": "/wɔːk ʌs θruː/",
+   "vi": "trình bày từng bước cho mọi người",
+   "explain": "Giải thích lần lượt từng bước để người nghe hiểu rõ chuyện gì đã xảy ra.",
+   "example": "Could you walk us through the steps you used to reproduce the bug?",
+   "exampleVi": "Bạn trình bày giúp mọi người các bước bạn dùng để tái hiện bug được không?",
+   "collocations": [
+    "walk someone through",
+    "walk us through the timeline",
+    "walk me through the code"
+   ]
+  },
+  {
+   "w": "minted",
+   "pos": "verb (past)",
+   "ipa": "/ˈmɪntɪd/",
+   "vi": "phát hành, tạo ra (token)",
+   "explain": "Trong bảo mật, 'mint a token' nghĩa là tạo và ký một token mới.",
+   "example": "The gateway minted a short-lived token for each internal call.",
+   "exampleVi": "Gateway phát hành một token ngắn hạn cho mỗi lần gọi nội bộ.",
+   "collocations": [
+    "mint a token",
+    "freshly minted",
+    "minted by the authorization server"
+   ]
+  },
+  {
+   "w": "audience claim",
+   "pos": "noun phrase",
+   "ipa": "/ˈɔːdiəns kleɪm/",
+   "vi": "trường audience (aud) trong token",
+   "explain": "Trường trong JWT cho biết token được cấp để dùng cho service hoặc API nào.",
+   "example": "Our API rejects any token whose audience claim doesn't include its own name.",
+   "exampleVi": "API của tụi mình từ chối mọi token có audience claim không chứa tên của nó.",
+   "collocations": [
+    "check the audience claim",
+    "missing audience claim",
+    "add to the audience claim"
+   ]
+  },
+  {
+   "w": "push back on",
+   "pos": "phrasal verb",
+   "ipa": "/pʊʃ bæk ɑːn/",
+   "vi": "phản đối, không đồng ý",
+   "explain": "Lịch sự bày tỏ sự không đồng ý với một đề xuất và đưa ra lý do.",
+   "example": "It's fine to push back on a deadline if the tests aren't ready.",
+   "exampleVi": "Phản đối deadline khi test chưa sẵn sàng là chuyện bình thường.",
+   "collocations": [
+    "push back on a request",
+    "push back hard",
+    "push back on the scope"
+   ]
+  },
+  {
+   "w": "opaque",
+   "pos": "adjective",
+   "ipa": "/oʊˈpeɪk/",
+   "vi": "không trong suốt, không đọc được bên trong",
+   "explain": "Ở đây là một giá trị mà client chỉ lưu và gửi đi, không cần và không nên hiểu cấu trúc bên trong.",
+   "example": "The pagination cursor is opaque, so clients must not try to decode it.",
+   "exampleVi": "Cursor phân trang là chuỗi không cần hiểu, nên client không được tự decode nó.",
+   "collocations": [
+    "opaque token",
+    "opaque string",
+    "treat it as opaque"
+   ]
+  },
+  {
+   "w": "deprecated",
+   "pos": "adjective",
+   "ipa": "/ˈdeprəkeɪtɪd/",
+   "vi": "đã bị khuyến cáo không dùng nữa",
+   "explain": "Vẫn còn tồn tại nhưng không còn được khuyến nghị và có thể bị gỡ bỏ trong tương lai.",
+   "example": "That method is deprecated and will be removed in the next major version.",
+   "exampleVi": "Method đó đã bị deprecated và sẽ bị gỡ ở bản major tiếp theo.",
+   "collocations": [
+    "deprecated API",
+    "mark as deprecated",
+    "officially deprecated"
+   ]
+  },
+  {
+   "w": "authorization code flow",
+   "pos": "noun phrase",
+   "ipa": "/ˌɔːθərəˈzeɪʃən koʊd floʊ/",
+   "vi": "luồng authorization code",
+   "explain": "Luồng OAuth2 trong đó app nhận một mã tạm thời qua trình duyệt rồi đổi lấy token; với app mobile thì đi kèm PKCE.",
+   "example": "Our single-page app now uses the authorization code flow through a backend.",
+   "exampleVi": "App single-page của tụi mình giờ dùng luồng authorization code thông qua một backend.",
+   "collocations": [
+    "use the authorization code flow",
+    "authorization code flow with PKCE"
+   ]
+  },
+  {
+   "w": "good catch",
+   "pos": "phrase",
+   "ipa": "/ɡʊd kætʃ/",
+   "vi": "phát hiện hay đấy",
+   "explain": "Câu khen khi ai đó phát hiện ra một lỗi hay rủi ro mà người khác bỏ sót.",
+   "example": "Good catch on the missing null check, that would have crashed in production.",
+   "exampleVi": "Bắt lỗi hay đấy, thiếu kiểm tra null như vậy là sẽ crash trên production.",
+   "collocations": [
+    "good catch on",
+    "that's a good catch",
+    "nice catch"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Security Reference: OAuth 2.0 Resource Server JWT",
+   "url": "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Security Reference: OAuth 2.0 Login, Core Configuration",
+   "url": "https://docs.spring.io/spring-security/reference/servlet/oauth2/login/core.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

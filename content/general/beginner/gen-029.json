@@ -1,0 +1,234 @@
+{
+ "id": "gen-029",
+ "area": "general",
+ "group": "beginner",
+ "order": 129,
+ "level": "beginner",
+ "topic": "library",
+ "title": "Getting a library card",
+ "titleVi": "Làm thẻ thư viện",
+ "scenario": "On her first visit to the public library, Phuong wants to borrow two books, so the librarian helps her get a free library card and explains the rules.",
+ "tags": [
+  "library",
+  "borrowing books",
+  "library card",
+  "rules"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "First-time library visitor",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "David",
+   "gender": "male",
+   "role": "Librarian",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi. I'd like to borrow these two books.",
+   "vi": "Chào anh. Tôi muốn mượn hai cuốn sách này."
+  },
+  {
+   "s": "B",
+   "en": "Sure. Can I see your library card?",
+   "vi": "Vâng. Cho tôi xem thẻ thư viện của chị nhé?"
+  },
+  {
+   "s": "A",
+   "en": "Oh, I don't have one. It's my first time here.",
+   "vi": "Ồ, tôi chưa có thẻ. Đây là lần đầu tôi đến đây."
+  },
+  {
+   "s": "B",
+   "en": "No problem. You can get one today. It's free.",
+   "vi": "Không sao. Chị làm thẻ ngay hôm nay được. Miễn phí."
+  },
+  {
+   "s": "A",
+   "en": "Great! What do I need?",
+   "vi": "Hay quá! Tôi cần những gì?"
+  },
+  {
+   "s": "B",
+   "en": "Just your ID and this form.",
+   "vi": "Chỉ cần giấy tờ tùy thân và tờ đơn này."
+  },
+  {
+   "s": "A",
+   "en": "Here's my ID. Do I fill in everything?",
+   "vi": "Đây là căn cước của tôi. Tôi phải điền hết à?"
+  },
+  {
+   "s": "B",
+   "en": "Only your name, address and phone number.",
+   "vi": "Chỉ tên, địa chỉ và số điện thoại thôi."
+  },
+  {
+   "s": "A",
+   "en": "Done. How long can I keep the books?",
+   "vi": "Xong rồi. Tôi được giữ sách bao lâu?"
+  },
+  {
+   "s": "B",
+   "en": "Three weeks. The due date is on your receipt.",
+   "vi": "Ba tuần. Hạn trả có ghi trên phiếu mượn."
+  },
+  {
+   "s": "A",
+   "en": "And what if I return them late?",
+   "vi": "Còn nếu tôi trả trễ thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "It's ten cents a day for each book.",
+   "vi": "Mỗi cuốn bị phạt mười xu một ngày."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Can I renew them online?",
+   "vi": "Vâng. Tôi gia hạn trên mạng được không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, on our website. Or you can call us.",
+   "vi": "Được, trên trang web của thư viện. Hoặc chị gọi điện cũng được."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Thank you for your help!",
+   "vi": "Tuyệt quá. Cảm ơn anh đã giúp!"
+  },
+  {
+   "s": "B",
+   "en": "Enjoy your books. See you in three weeks!",
+   "vi": "Chúc chị đọc sách vui. Hẹn gặp lại chị sau ba tuần!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "borrow",
+   "pos": "verb",
+   "ipa": "/ˈbɑːroʊ/",
+   "vi": "mượn",
+   "explain": "Lấy một thứ của người khác hoặc của thư viện để dùng, rồi trả lại sau.",
+   "example": "Can I borrow your pen for a minute?",
+   "exampleVi": "Cho mình mượn cây bút một chút được không?",
+   "collocations": [
+    "borrow a book",
+    "borrow money",
+    "borrow from a friend"
+   ]
+  },
+  {
+   "w": "library card",
+   "pos": "noun phrase",
+   "ipa": "/ˈlaɪbreri kɑːrd/",
+   "vi": "thẻ thư viện",
+   "explain": "Thẻ cho phép bạn mượn sách và dùng dịch vụ của thư viện.",
+   "example": "You need a library card to use the computers here.",
+   "exampleVi": "Bạn cần thẻ thư viện để dùng máy tính ở đây.",
+   "collocations": [
+    "get a library card",
+    "show your library card",
+    "a free library card"
+   ]
+  },
+  {
+   "w": "first time",
+   "pos": "noun phrase",
+   "ipa": "/fɜːrst taɪm/",
+   "vi": "lần đầu tiên",
+   "explain": "Lần đầu làm một việc hoặc đến một nơi nào đó.",
+   "example": "Is this your first time in Vietnam?",
+   "exampleVi": "Đây là lần đầu bạn đến Việt Nam à?",
+   "collocations": [
+    "for the first time",
+    "my first time here",
+    "the first time I met her"
+   ]
+  },
+  {
+   "w": "fill in",
+   "pos": "phrasal verb",
+   "ipa": "/fɪl ɪn/",
+   "vi": "điền (thông tin)",
+   "explain": "Viết thông tin vào các ô trống trên một tờ đơn.",
+   "example": "Please fill in this form and give it back to me.",
+   "exampleVi": "Vui lòng điền vào tờ đơn này rồi đưa lại cho tôi.",
+   "collocations": [
+    "fill in a form",
+    "fill in your name",
+    "fill in the blanks"
+   ]
+  },
+  {
+   "w": "keep",
+   "pos": "verb",
+   "ipa": "/kiːp/",
+   "vi": "giữ",
+   "explain": "Giữ một thứ bên mình trong một khoảng thời gian.",
+   "example": "You can keep the umbrella until tomorrow.",
+   "exampleVi": "Bạn cứ giữ cái ô tới mai cũng được.",
+   "collocations": [
+    "keep the change",
+    "keep it for a week",
+    "keep a book"
+   ]
+  },
+  {
+   "w": "due date",
+   "pos": "noun phrase",
+   "ipa": "/ˈduː deɪt/",
+   "vi": "hạn trả, hạn chót",
+   "explain": "Ngày cuối cùng bạn phải trả lại hoặc nộp một thứ gì đó.",
+   "example": "The due date for my homework is Friday.",
+   "exampleVi": "Hạn nộp bài tập của tôi là thứ Sáu.",
+   "collocations": [
+    "miss the due date",
+    "check the due date",
+    "before the due date"
+   ]
+  },
+  {
+   "w": "return",
+   "pos": "verb",
+   "ipa": "/rɪˈtɜːrn/",
+   "vi": "trả lại",
+   "explain": "Đưa lại một thứ cho người hoặc nơi đã cho bạn mượn.",
+   "example": "Please return the keys to the front desk.",
+   "exampleVi": "Vui lòng trả chìa khóa cho quầy lễ tân.",
+   "collocations": [
+    "return a book",
+    "return it on time",
+    "return something late"
+   ]
+  },
+  {
+   "w": "renew",
+   "pos": "verb",
+   "ipa": "/rɪˈnuː/",
+   "vi": "gia hạn",
+   "explain": "Kéo dài thời gian mượn sách hoặc thời hạn của một giấy tờ.",
+   "example": "I need to renew my passport before the trip.",
+   "exampleVi": "Tôi cần gia hạn hộ chiếu trước chuyến đi.",
+   "collocations": [
+    "renew a book",
+    "renew online",
+    "renew a membership"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

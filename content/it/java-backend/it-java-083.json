@@ -1,0 +1,296 @@
+{
+ "id": "it-java-083",
+ "area": "it",
+ "group": "java-backend",
+ "order": 83,
+ "level": "upper-intermediate",
+ "topic": "testing-cicd",
+ "title": "Integration Testing with Testcontainers",
+ "titleVi": "Integration test với Testcontainers",
+ "scenario": "After an upsert into a JSONB column fails in staging although H2-based repository tests were green, a tech lead and a developer agree to replace H2 with a pinned Postgres Testcontainers instance wired by @ServiceConnection, starting with a pilot.",
+ "tags": [
+  "testcontainers",
+  "integration-testing",
+  "postgresql",
+  "spring-boot",
+  "ci"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Tech lead",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Laura",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Laura, about yesterday's staging failure in the inventory service. The upsert query blew up on the first real request, but every repository test was green. How?",
+   "vi": "Laura, về vụ lỗi trên staging hôm qua của inventory service. Câu upsert query sập ngay từ request thật đầu tiên, mà test repository thì xanh hết. Sao lại vậy?",
+   "say": "Laura, about yesterday's staging failure in the inventory service. The up sert query blew up on the first real request, but every repository test was green. How?"
+  },
+  {
+   "s": "B",
+   "en": "Because those tests run on H2 in Postgres compatibility mode. It's close to Postgres, but it isn't Postgres.",
+   "vi": "Vì mấy test đó chạy trên H2 ở chế độ tương thích Postgres. Nó gần giống Postgres, nhưng đâu phải Postgres.",
+   "say": "Because those tests run on H two in Postgres compatibility mode. It's close to Postgres, but it isn't Postgres."
+  },
+  {
+   "s": "A",
+   "en": "What exactly broke?",
+   "vi": "Cụ thể là hỏng ở đâu?"
+  },
+  {
+   "s": "B",
+   "en": "The query writes into a JSONB column. H2 has no JSONB type, so our test schema declares it as plain text. In staging, Postgres rejected the parameter type.",
+   "vi": "Query đó ghi vào một cột JSONB. H2 không có kiểu JSONB, nên schema dùng cho test khai báo nó là text thường. Lên staging thì Postgres từ chối kiểu của tham số.",
+   "say": "The query writes into a JSON B column. H two has no JSON B type, so our test schema declares it as plain text. In staging, Postgres rejected the parameter type."
+  },
+  {
+   "s": "A",
+   "en": "So we keep a fake schema just for tests. That's the real problem. I'd like to drop H2 and run these tests against a real Postgres with Testcontainers.",
+   "vi": "Vậy là mình đang duy trì một schema giả chỉ để test. Đó mới là vấn đề thật. Mình muốn bỏ H2 và chạy mấy test này trên Postgres thật bằng Testcontainers.",
+   "say": "So we keep a fake schema just for tests. That's the real problem. I'd like to drop H two and run these tests against a real Postgres with Testcontainers."
+  },
+  {
+   "s": "B",
+   "en": "I'm for it, but I'm worried about the pipeline. Starting a database container for every test class could add minutes.",
+   "vi": "Mình ủng hộ, nhưng mình lo cho pipeline. Mỗi test class lại khởi động một container database thì có thể tốn thêm vài phút."
+  },
+  {
+   "s": "A",
+   "en": "It doesn't have to be per class. We declare one container in a shared test configuration, and every test that uses the same Spring context reuses it.",
+   "vi": "Đâu cần mỗi class một cái. Mình khai báo một container trong test configuration dùng chung, và test nào dùng cùng Spring context thì dùng lại nó."
+  },
+  {
+   "s": "B",
+   "en": "And we wire the URL and password with a dynamic property source, like in the old tutorials?",
+   "vi": "Rồi mình nối URL với password bằng dynamic property source, giống mấy tutorial cũ hả?"
+  },
+  {
+   "s": "A",
+   "en": "No need since Spring Boot 3.1. Put @ServiceConnection on the container, and Boot creates the connection details for you.",
+   "vi": "Từ Spring Boot 3.1 thì không cần nữa. Gắn @ServiceConnection lên container, Boot sẽ tự tạo connection details cho mình.",
+   "say": "No need since Spring Boot three point one. Put service connection on the container, and Boot creates the connection details for you."
+  },
+  {
+   "s": "B",
+   "en": "Nice. One catch, though. Doesn't the data JPA test slice swap in an embedded database by default?",
+   "vi": "Hay đó. Nhưng có một điểm cần để ý. Test slice data JPA mặc định chẳng phải sẽ thay bằng embedded database sao?",
+   "say": "Nice. One catch, though. Doesn't the data J P A test slice swap in an embedded database by default?"
+  },
+  {
+   "s": "A",
+   "en": "It can, so let's be explicit. We add auto configure test database with replace none, and the slice keeps using the container.",
+   "vi": "Có thể lắm, nên mình ghi rõ luôn. Thêm auto configure test database với replace none, thế là slice vẫn dùng container."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Which image? Last time someone used the latest tag, and a major upgrade broke the build overnight.",
+   "vi": "Ok. Dùng image nào đây? Lần trước có người dùng tag latest, và một bản nâng cấp lớn làm build vỡ chỉ sau một đêm."
+  },
+  {
+   "s": "A",
+   "en": "Pin it to the exact version production runs, 16.4. And Flyway applies the real migrations at startup, so we test those too.",
+   "vi": "Ghim đúng phiên bản production đang chạy, 16.4. Và Flyway sẽ chạy migration thật lúc khởi động, nên mình test luôn cả migration.",
+   "say": "Pin it to the exact version production runs, sixteen point four. And Flyway applies the real migrations at startup, so we test those too."
+  },
+  {
+   "s": "B",
+   "en": "That's a big win, actually. The test schema and the migrations have drifted apart twice this year.",
+   "vi": "Vậy thì lợi lớn đấy. Năm nay schema test với migration đã lệch nhau hai lần rồi."
+  },
+  {
+   "s": "A",
+   "en": "Any other concerns?",
+   "vi": "Còn lo ngại gì nữa không?"
+  },
+  {
+   "s": "B",
+   "en": "Docker on CI. Our old shared runners don't have it, and I'm not sure every laptop does either.",
+   "vi": "Docker trên CI. Mấy runner dùng chung đời cũ không có Docker, mà mình cũng không chắc laptop nào cũng có."
+  },
+  {
+   "s": "A",
+   "en": "The new runners do. I'll move our jobs there this week. For laptops, it's already part of the onboarding checklist.",
+   "vi": "Runner mới thì có. Tuần này mình sẽ chuyển job sang đó. Còn laptop thì Docker đã nằm trong checklist onboarding rồi."
+  },
+  {
+   "s": "B",
+   "en": "Then I'd suggest a pilot. I'll migrate the inventory repository tests first and compare pipeline times before and after.",
+   "vi": "Vậy mình đề xuất làm thử trước. Mình sẽ chuyển test repository của inventory trước, rồi so sánh thời gian pipeline trước và sau."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. If it costs less than a minute, we remove H2 from the whole project next sprint. And add a test for that upsert today.",
+   "vi": "Đồng ý. Nếu tốn thêm chưa tới một phút thì sprint sau mình bỏ H2 khỏi toàn bộ project. Và hôm nay thêm một test cho câu upsert đó nhé.",
+   "say": "Agreed. If it costs less than a minute, we remove H two from the whole project next sprint. And add a test for that up sert today."
+  },
+  {
+   "s": "B",
+   "en": "Already on it. It failed against the container on the first run, which is exactly what we wanted to see.",
+   "vi": "Đang làm rồi. Chạy lần đầu trên container là nó fail ngay, đúng thứ mình muốn thấy."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "blew up",
+   "pos": "phrasal verb",
+   "ipa": "/bluː ʌp/",
+   "vi": "sập, lỗi nặng đột ngột",
+   "explain": "Cách nói thân mật khi một chương trình hoặc câu lệnh bị lỗi nghiêm trọng, thường kèm exception.",
+   "example": "The batch job blew up halfway through because of one malformed record.",
+   "exampleVi": "Batch job sập giữa chừng chỉ vì một bản ghi bị sai định dạng.",
+   "collocations": [
+    "blew up in production",
+    "blew up on startup",
+    "the query blew up"
+   ]
+  },
+  {
+   "w": "compatibility mode",
+   "pos": "noun phrase",
+   "ipa": "/kəmˌpætəˈbɪləti moʊd/",
+   "vi": "chế độ tương thích",
+   "explain": "Chế độ giúp một phần mềm bắt chước hành vi của phần mềm khác, nhưng thường không giống hoàn toàn.",
+   "example": "The emulator's compatibility mode hid a difference in how dates were stored.",
+   "exampleVi": "Chế độ tương thích của trình giả lập đã che mất một khác biệt trong cách lưu ngày tháng.",
+   "collocations": [
+    "run in compatibility mode",
+    "compatibility mode for",
+    "not fully compatible"
+   ]
+  },
+  {
+   "w": "I'm for it",
+   "pos": "expression",
+   "ipa": "/aɪm fɔːr ɪt/",
+   "vi": "mình ủng hộ",
+   "explain": "Cách nói ngắn gọn để thể hiện đồng ý với một đề xuất.",
+   "example": "Moving the nightly job to the weekend? I'm for it, if support agrees.",
+   "exampleVi": "Chuyển job chạy đêm sang cuối tuần à? Mình ủng hộ, nếu bên support đồng ý.",
+   "collocations": [
+    "I'm all for it",
+    "I'm for it, but",
+    "I'm not against it"
+   ]
+  },
+  {
+   "w": "wire",
+   "pos": "verb",
+   "ipa": "/waɪər/",
+   "vi": "nối, cấu hình kết nối các thành phần",
+   "explain": "Kết nối các phần của hệ thống với nhau, ví dụ cấu hình URL và mật khẩu để app nói chuyện được với database.",
+   "example": "We wire the Kafka bootstrap address from the container into the test properties.",
+   "exampleVi": "Tụi mình nối địa chỉ bootstrap của Kafka từ container vào properties của test.",
+   "collocations": [
+    "wire the connection",
+    "wire it up",
+    "wired together"
+   ]
+  },
+  {
+   "w": "swap in",
+   "pos": "phrasal verb",
+   "ipa": "/swɑːp ɪn/",
+   "vi": "thay vào, tráo vào",
+   "explain": "Đưa một thành phần khác vào thay cho thành phần đang có.",
+   "example": "In tests we swap in a fake clock, so time-based rules are predictable.",
+   "exampleVi": "Trong test, tụi mình thay vào một clock giả để các rule theo thời gian dễ đoán trước.",
+   "collocations": [
+    "swap in a fake",
+    "swap in a replacement",
+    "swap X in for Y"
+   ]
+  },
+  {
+   "w": "embedded database",
+   "pos": "noun phrase",
+   "ipa": "/ɪmˈbedɪd ˈdeɪtəbeɪs/",
+   "vi": "database nhúng chạy trong bộ nhớ",
+   "explain": "Database chạy ngay trong tiến trình Java, như H2, tiện cho test nhưng khác database thật.",
+   "example": "An embedded database is handy for demos, but it won't catch vendor-specific SQL problems.",
+   "exampleVi": "Database nhúng tiện cho demo, nhưng nó sẽ không bắt được lỗi SQL riêng của từng hãng.",
+   "collocations": [
+    "use an embedded database",
+    "replace the embedded database",
+    "in-memory embedded database"
+   ]
+  },
+  {
+   "w": "pin it",
+   "pos": "verb phrase",
+   "ipa": "/pɪn ɪt/",
+   "vi": "ghim cố định phiên bản",
+   "explain": "Chỉ định chính xác một phiên bản để không tự động nhận bản cập nhật mới.",
+   "example": "The plugin broke our build twice, so we decided to pin it to one version.",
+   "exampleVi": "Plugin đó làm vỡ build hai lần, nên tụi mình quyết định ghim nó ở một phiên bản.",
+   "collocations": [
+    "pin it to a version",
+    "pin the image tag",
+    "pinned dependency"
+   ]
+  },
+  {
+   "w": "drifted apart",
+   "pos": "verb phrase",
+   "ipa": "/ˈdrɪftɪd əˈpɑːrt/",
+   "vi": "lệch dần khỏi nhau",
+   "explain": "Hai thứ vốn giống nhau dần dần trở nên khác nhau vì không được đồng bộ.",
+   "example": "Staging and production configs drifted apart after months of manual fixes.",
+   "exampleVi": "Config của staging và production lệch dần khỏi nhau sau nhiều tháng sửa tay.",
+   "collocations": [
+    "drifted apart over time",
+    "config drift",
+    "keep them from drifting apart"
+   ]
+  },
+  {
+   "w": "pilot",
+   "pos": "noun",
+   "ipa": "/ˈpaɪlət/",
+   "vi": "làm thử, thí điểm",
+   "explain": "Áp dụng thử một thay đổi ở phạm vi nhỏ trước khi triển khai rộng.",
+   "example": "We ran a two-week pilot with one team before rolling the new tool out.",
+   "exampleVi": "Tụi mình làm thí điểm hai tuần với một team trước khi triển khai công cụ mới.",
+   "collocations": [
+    "run a pilot",
+    "a pilot project",
+    "after the pilot"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Boot Reference: Testcontainers",
+   "url": "https://docs.spring.io/spring-boot/reference/testing/testcontainers.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Boot Reference: Testing Spring Boot Applications (Auto-configured Data JPA Tests)",
+   "url": "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Testcontainers for Java: Postgres Module",
+   "url": "https://java.testcontainers.org/modules/databases/postgres/",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

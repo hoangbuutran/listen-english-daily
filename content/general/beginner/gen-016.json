@@ -1,0 +1,234 @@
+{
+ "id": "gen-016",
+ "area": "general",
+ "group": "beginner",
+ "order": 116,
+ "level": "beginner",
+ "topic": "places",
+ "title": "Where's the gym in this hotel?",
+ "titleVi": "Hỏi chỗ trong khách sạn",
+ "scenario": "A hotel guest asks the receptionist where breakfast, the elevator, the gym and the pool are, and learns the pool is closed today.",
+ "tags": [
+  "places",
+  "hotel",
+  "where is",
+  "floors"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tom",
+   "gender": "male",
+   "role": "Hotel guest",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Grace",
+   "gender": "female",
+   "role": "Receptionist",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Good morning. Where can I have breakfast?",
+   "vi": "Chào buổi sáng. Cho tôi hỏi ăn sáng ở đâu vậy?"
+  },
+  {
+   "s": "B",
+   "en": "Good morning! It's in the restaurant on the second floor.",
+   "vi": "Chào anh! Ở nhà hàng trên lầu một ạ."
+  },
+  {
+   "s": "A",
+   "en": "Is there an elevator?",
+   "vi": "Ở đây có thang máy không chị?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, it's behind you, next to the stairs.",
+   "vi": "Có ạ, ngay sau lưng anh, cạnh cầu thang bộ."
+  },
+  {
+   "s": "A",
+   "en": "Thanks. And where's the gym?",
+   "vi": "Cảm ơn chị. Còn phòng gym ở đâu?"
+  },
+  {
+   "s": "B",
+   "en": "The gym is downstairs, at the end of the hall.",
+   "vi": "Phòng gym ở tầng dưới, cuối hành lang ạ."
+  },
+  {
+   "s": "A",
+   "en": "What time does it open?",
+   "vi": "Phòng gym mấy giờ mở cửa?"
+  },
+  {
+   "s": "B",
+   "en": "At six every morning. It's open now.",
+   "vi": "Sáu giờ mỗi sáng ạ. Bây giờ đang mở rồi."
+  },
+  {
+   "s": "A",
+   "en": "Great. Oh, and is there a pool?",
+   "vi": "Tuyệt. À, ở đây có hồ bơi không chị?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, on the roof. But it's closed today.",
+   "vi": "Có ạ, trên sân thượng. Nhưng hôm nay hồ bơi đóng cửa."
+  },
+  {
+   "s": "A",
+   "en": "Oh no. Why?",
+   "vi": "Ôi tiếc quá. Sao vậy chị?"
+  },
+  {
+   "s": "B",
+   "en": "They're cleaning it. It opens again tomorrow.",
+   "vi": "Bên tôi đang vệ sinh hồ. Ngày mai sẽ mở lại ạ."
+  },
+  {
+   "s": "A",
+   "en": "That's okay. I'll swim tomorrow, then.",
+   "vi": "Không sao. Vậy mai tôi bơi."
+  },
+  {
+   "s": "B",
+   "en": "Here's a map of the hotel. Everything is on it.",
+   "vi": "Đây là sơ đồ khách sạn. Chỗ nào cũng có trên đó ạ."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Thank you!",
+   "vi": "Tốt quá. Cảm ơn chị!"
+  },
+  {
+   "s": "B",
+   "en": "My pleasure. Enjoy your breakfast!",
+   "vi": "Không có gì ạ. Chúc anh ăn sáng ngon miệng!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "on the second floor",
+   "pos": "phrase",
+   "ipa": "/ɑːn ðə ˈsekənd flɔːr/",
+   "vi": "ở tầng hai (cách đếm của Mỹ), tức lầu một",
+   "explain": "Ở Mỹ, first floor là tầng trệt, nên second floor là tầng ngay trên tầng trệt (miền Nam gọi là lầu một).",
+   "example": "My office is on the second floor, next to the meeting room.",
+   "exampleVi": "Văn phòng của tôi ở lầu một, cạnh phòng họp.",
+   "collocations": [
+    "on the first floor",
+    "on the top floor",
+    "on the second floor"
+   ]
+  },
+  {
+   "w": "elevator",
+   "pos": "noun",
+   "ipa": "/ˈelɪveɪtər/",
+   "vi": "thang máy",
+   "explain": "Thiết bị đưa người lên xuống các tầng trong tòa nhà (tiếng Anh-Anh gọi là lift).",
+   "example": "The elevator is broken, so we have to walk up.",
+   "exampleVi": "Thang máy bị hỏng nên chúng ta phải đi bộ lên.",
+   "collocations": [
+    "take the elevator",
+    "wait for the elevator",
+    "the elevator is broken"
+   ]
+  },
+  {
+   "w": "stairs",
+   "pos": "noun",
+   "ipa": "/sterz/",
+   "vi": "cầu thang bộ",
+   "explain": "Các bậc thang dùng để đi bộ lên hoặc xuống tầng.",
+   "example": "I always take the stairs to stay healthy.",
+   "exampleVi": "Tôi luôn đi cầu thang bộ để giữ sức khỏe.",
+   "collocations": [
+    "take the stairs",
+    "go up the stairs",
+    "fall down the stairs"
+   ]
+  },
+  {
+   "w": "downstairs",
+   "pos": "adverb",
+   "ipa": "/ˌdaʊnˈsterz/",
+   "vi": "ở tầng dưới",
+   "explain": "Ở tầng thấp hơn so với chỗ mình đang đứng.",
+   "example": "The kids are playing downstairs.",
+   "exampleVi": "Bọn trẻ đang chơi ở tầng dưới.",
+   "collocations": [
+    "go downstairs",
+    "wait downstairs",
+    "the room downstairs"
+   ]
+  },
+  {
+   "w": "at the end of the hall",
+   "pos": "phrase",
+   "ipa": "/æt ði end əv ðə hɔːl/",
+   "vi": "ở cuối hành lang",
+   "explain": "Nằm ở chỗ xa nhất của một hành lang dài.",
+   "example": "The bathroom is at the end of the hall, on the left.",
+   "exampleVi": "Nhà vệ sinh ở cuối hành lang, bên trái.",
+   "collocations": [
+    "at the end of the street",
+    "at the end of the hall",
+    "the room at the end"
+   ]
+  },
+  {
+   "w": "on the roof",
+   "pos": "phrase",
+   "ipa": "/ɑːn ðə ruːf/",
+   "vi": "trên sân thượng, trên mái nhà",
+   "explain": "Ở phần trên cùng của tòa nhà.",
+   "example": "There's a small garden on the roof of our building.",
+   "exampleVi": "Trên sân thượng tòa nhà chúng tôi có một khu vườn nhỏ.",
+   "collocations": [
+    "a bar on the roof",
+    "go up on the roof",
+    "solar panels on the roof"
+   ]
+  },
+  {
+   "w": "closed",
+   "pos": "adjective",
+   "ipa": "/kloʊzd/",
+   "vi": "đóng cửa",
+   "explain": "Không mở cửa, không phục vụ khách vào lúc đó.",
+   "example": "Sorry, the shop is closed for lunch.",
+   "exampleVi": "Xin lỗi, cửa hàng đóng cửa nghỉ trưa.",
+   "collocations": [
+    "closed today",
+    "closed for repairs",
+    "closed on Sundays"
+   ]
+  },
+  {
+   "w": "opens again",
+   "pos": "verb phrase",
+   "ipa": "/ˈoʊpənz əˈɡen/",
+   "vi": "mở cửa lại",
+   "explain": "Bắt đầu hoạt động trở lại sau một thời gian đóng cửa.",
+   "example": "The café opens again next week after the repairs.",
+   "exampleVi": "Quán cà phê sẽ mở cửa lại vào tuần sau khi sửa xong.",
+   "collocations": [
+    "opens again tomorrow",
+    "open again soon",
+    "open again after the holiday"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

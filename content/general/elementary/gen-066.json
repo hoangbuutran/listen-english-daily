@@ -1,0 +1,259 @@
+{
+ "id": "gen-066",
+ "area": "general",
+ "group": "elementary",
+ "order": 166,
+ "level": "elementary",
+ "topic": "travel",
+ "title": "Do you have a room for tonight?",
+ "titleVi": "Còn phòng cho tối nay không?",
+ "scenario": "Late at night, a traveller whose train was cancelled walks into a small hotel without a booking and takes the last cheap room.",
+ "tags": [
+  "travel",
+  "hotel",
+  "walk-in",
+  "train",
+  "late night"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tuan",
+   "gender": "male",
+   "role": "Traveller without a booking",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Grace",
+   "gender": "female",
+   "role": "Hotel receptionist",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi. Sorry, it's late. Do you have any rooms free tonight?",
+   "vi": "Chào chị. Xin lỗi, muộn rồi. Tối nay bên chị còn phòng trống không?"
+  },
+  {
+   "s": "B",
+   "en": "Let me check. Do you have a booking with us?",
+   "vi": "Để tôi kiểm tra. Anh có đặt phòng trước không?"
+  },
+  {
+   "s": "A",
+   "en": "No, I don't. My train was cancelled, so I'm stuck here until tomorrow.",
+   "vi": "Không, tôi chưa đặt. Chuyến tàu của tôi bị hủy, nên tôi kẹt lại đây đến mai."
+  },
+  {
+   "s": "B",
+   "en": "Oh, what a pain. Well, you're lucky. We have two rooms left.",
+   "vi": "Ôi, phiền thật. Nhưng anh may đấy. Chúng tôi còn hai phòng."
+  },
+  {
+   "s": "A",
+   "en": "Great! What are they like?",
+   "vi": "Tốt quá! Hai phòng đó thế nào chị?"
+  },
+  {
+   "s": "B",
+   "en": "There's a twin room for ninety pounds, or a big suite for two hundred.",
+   "vi": "Có một phòng hai giường đơn giá chín mươi bảng, hoặc một phòng suite lớn giá hai trăm."
+  },
+  {
+   "s": "A",
+   "en": "The twin room is fine. I only need it for one night.",
+   "vi": "Phòng hai giường là được rồi. Tôi chỉ cần một đêm thôi."
+  },
+  {
+   "s": "B",
+   "en": "It's on the second floor, but it faces the street. It can be noisy.",
+   "vi": "Phòng ở tầng ba, nhưng quay ra đường. Có thể sẽ hơi ồn."
+  },
+  {
+   "s": "A",
+   "en": "Hmm. Is there anything quieter?",
+   "vi": "Ừm. Có phòng nào yên tĩnh hơn không chị?"
+  },
+  {
+   "s": "B",
+   "en": "Sorry, not tonight. But we keep earplugs in every room.",
+   "vi": "Xin lỗi, tối nay thì không. Nhưng phòng nào cũng có sẵn nút bịt tai."
+  },
+  {
+   "s": "A",
+   "en": "That's good enough. Can I pay by card?",
+   "vi": "Vậy cũng được. Tôi trả bằng thẻ được không?"
+  },
+  {
+   "s": "B",
+   "en": "Of course. Can I see some ID, please?",
+   "vi": "Tất nhiên rồi. Cho tôi xem giấy tờ tùy thân của anh nhé."
+  },
+  {
+   "s": "A",
+   "en": "Sure, here's my passport.",
+   "vi": "Vâng, hộ chiếu của tôi đây."
+  },
+  {
+   "s": "B",
+   "en": "Thanks. Here's your key. Breakfast starts at seven.",
+   "vi": "Cảm ơn anh. Chìa khóa của anh đây. Bữa sáng bắt đầu lúc bảy giờ."
+  },
+  {
+   "s": "A",
+   "en": "Oh, my new train leaves at six thirty. Is there anything earlier?",
+   "vi": "Ôi, chuyến tàu mới của tôi chạy lúc sáu rưỡi. Có gì ăn sớm hơn không chị?"
+  },
+  {
+   "s": "B",
+   "en": "We can make you a breakfast bag. I'll leave it here at the desk.",
+   "vi": "Chúng tôi có thể chuẩn bị cho anh một túi đồ ăn sáng. Tôi sẽ để sẵn ở quầy này."
+  },
+  {
+   "s": "A",
+   "en": "That's so kind. Thank you very much.",
+   "vi": "Chị chu đáo quá. Cảm ơn chị nhiều lắm."
+  },
+  {
+   "s": "B",
+   "en": "You're welcome. Sleep well, and good luck with your train!",
+   "vi": "Không có gì. Chúc anh ngủ ngon, và mong chuyến tàu mai suôn sẻ!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "free",
+   "pos": "adjective",
+   "ipa": "/friː/",
+   "vi": "còn trống",
+   "explain": "Khi nói về phòng, bàn hay chỗ ngồi, free nghĩa là chưa có ai dùng.",
+   "example": "Excuse me, is this seat free?",
+   "exampleVi": "Xin lỗi, chỗ này còn trống không ạ?",
+   "collocations": [
+    "a free room",
+    "is this seat free",
+    "free tonight"
+   ]
+  },
+  {
+   "w": "booking",
+   "pos": "noun",
+   "ipa": "/ˈbʊkɪŋ/",
+   "vi": "việc đặt chỗ, đặt phòng",
+   "explain": "Việc đặt trước phòng, bàn hoặc vé.",
+   "example": "I made a booking for two people at eight o'clock.",
+   "exampleVi": "Tôi đã đặt chỗ cho hai người lúc tám giờ.",
+   "collocations": [
+    "make a booking",
+    "cancel a booking",
+    "an online booking"
+   ]
+  },
+  {
+   "w": "cancelled",
+   "pos": "verb (past participle)",
+   "ipa": "/ˈkænsəld/",
+   "vi": "bị hủy",
+   "explain": "Không còn diễn ra như kế hoạch nữa.",
+   "example": "Our flight was cancelled because of the storm.",
+   "exampleVi": "Chuyến bay của tụi mình bị hủy vì bão.",
+   "collocations": [
+    "be cancelled",
+    "cancel a meeting",
+    "cancel at the last minute"
+   ]
+  },
+  {
+   "w": "what a pain",
+   "pos": "expression",
+   "ipa": "/wʌt ə ˈpeɪn/",
+   "vi": "phiền thật, mệt thật",
+   "explain": "Câu cảm thán khi một chuyện gây khó chịu, rắc rối.",
+   "example": "You have to fill in the form again? What a pain!",
+   "exampleVi": "Bạn phải điền lại tờ đơn à? Phiền thật!",
+   "collocations": [
+    "what a pain",
+    "a real pain",
+    "a pain in the neck"
+   ]
+  },
+  {
+   "w": "twin room",
+   "pos": "noun phrase",
+   "ipa": "/ˌtwɪn ˈruːm/",
+   "vi": "phòng hai giường đơn",
+   "explain": "Phòng khách sạn có hai giường đơn riêng.",
+   "example": "My friend and I shared a twin room to save money.",
+   "exampleVi": "Mình với bạn ở chung phòng hai giường đơn cho đỡ tốn tiền.",
+   "collocations": [
+    "book a twin room",
+    "share a twin room",
+    "a twin or a double"
+   ]
+  },
+  {
+   "w": "faces the street",
+   "pos": "phrase",
+   "ipa": "/ˈfeɪsɪz ðə ˈstriːt/",
+   "vi": "quay ra đường",
+   "explain": "Face nghĩa là hướng về phía nào đó; phòng faces the street là cửa sổ nhìn ra đường.",
+   "example": "My bedroom faces the street, so I hear the buses at night.",
+   "exampleVi": "Phòng ngủ mình quay ra đường, nên ban đêm nghe tiếng xe buýt.",
+   "collocations": [
+    "face the sea",
+    "face south",
+    "face the garden"
+   ]
+  },
+  {
+   "w": "earplugs",
+   "pos": "noun",
+   "ipa": "/ˈɪrplʌɡz/",
+   "vi": "nút bịt tai",
+   "explain": "Hai miếng nhỏ nhét vào tai để không nghe tiếng ồn.",
+   "example": "I always pack earplugs when I sleep in a hostel.",
+   "exampleVi": "Mình luôn mang nút bịt tai mỗi khi ngủ ở nhà nghỉ tập thể.",
+   "collocations": [
+    "wear earplugs",
+    "a pair of earplugs",
+    "sleep with earplugs"
+   ]
+  },
+  {
+   "w": "good enough",
+   "pos": "phrase",
+   "ipa": "/ˌɡʊd ɪˈnʌf/",
+   "vi": "vậy là được, đủ tốt",
+   "explain": "Không hoàn hảo nhưng đủ để chấp nhận.",
+   "example": "The photo is a bit dark, but it's good enough.",
+   "exampleVi": "Tấm ảnh hơi tối, nhưng vậy là được rồi.",
+   "collocations": [
+    "good enough for me",
+    "not good enough",
+    "that's good enough"
+   ]
+  },
+  {
+   "w": "pay by card",
+   "pos": "phrase",
+   "ipa": "/ˌpeɪ baɪ ˈkɑːrd/",
+   "vi": "trả bằng thẻ",
+   "explain": "Thanh toán bằng thẻ ngân hàng thay vì tiền mặt.",
+   "example": "Most shops here let you pay by card.",
+   "exampleVi": "Hầu hết cửa hàng ở đây cho trả bằng thẻ.",
+   "collocations": [
+    "pay in cash",
+    "pay by card",
+    "pay by bank transfer"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

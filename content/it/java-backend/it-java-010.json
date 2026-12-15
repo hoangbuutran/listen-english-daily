@@ -1,0 +1,271 @@
+{
+ "id": "it-java-010",
+ "area": "it",
+ "group": "java-backend",
+ "order": 10,
+ "level": "advanced",
+ "topic": "core-java-jvm",
+ "title": "Java Virtual Machine Performance Tuning",
+ "titleVi": "Tuning hiệu năng Java Virtual Machine",
+ "scenario": "Before moving an order service from VMs to Kubernetes on Java 21, a tech lead persuades a platform engineer to drop twenty-eight inherited JVM flags, size memory with a RAM percentage, and tune only after a measured baseline.",
+ "tags": [
+  "jvm",
+  "tuning",
+  "kubernetes",
+  "containers",
+  "jfr",
+  "load-testing"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Tom",
+   "gender": "male",
+   "role": "Platform engineer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Tom, I looked at your PR for moving the order service to Kubernetes. You took the JVM options straight from the old VMs, right? There are twenty-eight flags in there.",
+   "vi": "Tom, mình xem PR chuyển order service lên Kubernetes của bạn rồi. Bạn copy nguyên các JVM option từ mấy con VM cũ đúng không? Có tới hai mươi tám flag trong đó."
+  },
+  {
+   "s": "B",
+   "en": "Yes, they were tuned over the years. Keeping them felt like the safe choice, since the VMs have been stable.",
+   "vi": "Ừ, mấy flag đó được tune qua nhiều năm. Giữ lại có vẻ là lựa chọn an toàn, vì mấy con VM vẫn chạy ổn định."
+  },
+  {
+   "s": "A",
+   "en": "I get that, but they were tuned for Java eight on a sixteen gig VM. Several are for CMS, which was removed in Java fourteen.",
+   "vi": "Mình hiểu, nhưng chúng được tune cho Java 8 trên VM mười sáu gig. Vài flag là cho CMS, mà CMS đã bị gỡ khỏi Java 14 rồi.",
+   "say": "I get that, but they were tuned for Java eight on a sixteen gig VM. Several are for C M S, which was removed in Java fourteen."
+  },
+  {
+   "s": "B",
+   "en": "Okay, those can go. But the heap settings are still valid, aren't they? Max heap of three and a half gigs, and the pod limit is four.",
+   "vi": "Được, mấy cái đó bỏ đi. Nhưng cấu hình heap thì vẫn đúng chứ nhỉ? Max heap ba gig rưỡi, còn pod limit là bốn gig."
+  },
+  {
+   "s": "A",
+   "en": "That's actually what worries me most. The heap isn't the only memory a JVM uses. Metaspace, thread stacks, the code cache and direct buffers all live outside it.",
+   "vi": "Đó lại chính là điều mình lo nhất. Heap không phải là bộ nhớ duy nhất JVM dùng. Metaspace, thread stack, code cache và direct buffer đều nằm ngoài heap."
+  },
+  {
+   "s": "B",
+   "en": "So with only half a gig left for all of that, the kernel kills the container, instead of the JVM throwing a nice error.",
+   "vi": "Vậy chỉ còn nửa gig cho tất cả mấy thứ đó, kernel sẽ kill container, chứ JVM chẳng kịp ném ra lỗi gì cho đàng hoàng."
+  },
+  {
+   "s": "A",
+   "en": "Exactly, and we get no heap dump either. I'd drop the fixed max heap and use MaxRAMPercentage at seventy-five. The JVM reads the container limit by itself.",
+   "vi": "Chính xác, mà còn không có heap dump nữa. Mình sẽ bỏ max heap cố định và dùng MaxRAMPercentage ở mức bảy mươi lăm. JVM tự đọc được limit của container.",
+   "say": "Exactly, and we get no heap dump either. I'd drop the fixed max heap and use max RAM percentage at seventy-five. The JVM reads the container limit by itself."
+  },
+  {
+   "s": "B",
+   "en": "Seventy-five percent still leaves only one gig outside the heap. Is that really enough?",
+   "vi": "Bảy mươi lăm phần trăm thì ngoài heap cũng chỉ còn một gig. Vậy có thật sự đủ không?"
+  },
+  {
+   "s": "A",
+   "en": "With about two hundred threads and our number of classes, it should be, but don't take my word for it. Native memory tracking will show what the non-heap part really costs.",
+   "vi": "Với khoảng hai trăm thread và số lượng class của mình thì chắc đủ, nhưng đừng tin lời mình. Native memory tracking sẽ cho thấy phần ngoài heap thực sự tốn bao nhiêu."
+  },
+  {
+   "s": "B",
+   "en": "Fine. What about the GC flags? There's a pause target and a bunch of survivor ratio tweaks in there.",
+   "vi": "Được. Còn mấy flag GC thì sao? Trong đó có pause target và cả đống chỉnh sửa survivor ratio."
+  },
+  {
+   "s": "A",
+   "en": "Remove them all and start from the G1 defaults, but give the pod at least two CPUs, or the JVM silently picks Serial. Tuning without a baseline is guesswork.",
+   "vi": "Bỏ hết và bắt đầu từ cấu hình mặc định của G1, nhưng nhớ cấp cho pod ít nhất hai CPU, không thì JVM sẽ âm thầm chọn Serial GC. Tune mà không có baseline thì chỉ là đoán mò."
+  },
+  {
+   "s": "B",
+   "en": "I'm a bit nervous about launching with almost no tuning. What if latency gets worse in production?",
+   "vi": "Mình hơi lo khi chạy thật mà gần như không tune gì. Lỡ latency trên production tệ hơn thì sao?"
+  },
+  {
+   "s": "A",
+   "en": "That's why we measure first. Turn on GC logging and a continuous flight recording, then run the standard load test: four hundred orders per second for an hour.",
+   "vi": "Chính vì vậy mà mình đo trước. Bật GC logging và flight recording chạy liên tục, rồi chạy load test chuẩn: bốn trăm đơn hàng mỗi giây trong một tiếng."
+  },
+  {
+   "s": "B",
+   "en": "And compare it with the numbers from the VMs?",
+   "vi": "Rồi so với số liệu từ mấy con VM à?"
+  },
+  {
+   "s": "A",
+   "en": "Right, p99 and throughput side by side. If something looks off, the recording shows where the time actually goes, and we change one flag at a time.",
+   "vi": "Đúng, đặt p99 và throughput cạnh nhau. Nếu có gì bất thường, bản recording sẽ cho thấy thời gian thật sự tốn ở đâu, và mình đổi từng flag một.",
+   "say": "Right, P ninety-nine and throughput side by side. If something looks off, the recording shows where the time actually goes, and we change one flag at a time."
+  },
+  {
+   "s": "B",
+   "en": "Okay, that's a much shorter Dockerfile. I'll strip it down to the RAM percentage, GC logging and JFR, and enable native memory tracking in staging only.",
+   "vi": "Được, vậy Dockerfile ngắn hơn nhiều. Mình sẽ rút gọn chỉ còn RAM percentage, GC logging và JFR, còn native memory tracking thì chỉ bật trên staging.",
+   "say": "Okay, that's a much shorter Dockerfile. I'll strip it down to the RAM percentage, GC logging and J F R, and enable native memory tracking in staging only."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Native memory tracking has a real performance cost, so staging only makes sense. Send me the results when they're in, and we'll decide together if anything needs tuning.",
+   "vi": "Tuyệt. Native memory tracking có tốn hiệu năng thật, nên chỉ bật trên staging là hợp lý. Có kết quả thì gửi mình, rồi mình cùng quyết định có cần tune gì không."
+  },
+  {
+   "s": "B",
+   "en": "Will do. I'll also write down why each old flag was dropped, so nobody pastes them back in later.",
+   "vi": "Ok. Mình cũng sẽ ghi lại lý do bỏ từng flag cũ, để sau này không ai dán chúng vào lại."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "safe choice",
+   "pos": "noun phrase",
+   "ipa": "/seɪf tʃɔɪs/",
+   "vi": "lựa chọn an toàn",
+   "explain": "Phương án ít rủi ro nhất theo cảm nhận, dù chưa chắc là tốt nhất.",
+   "example": "Staying on the old version looked like the safe choice, until it reached end of life.",
+   "exampleVi": "Ở lại bản cũ trông như lựa chọn an toàn, cho tới khi nó hết hạn hỗ trợ.",
+   "collocations": [
+    "the safe choice",
+    "a safer choice"
+   ]
+  },
+  {
+   "w": "tweaks",
+   "pos": "noun",
+   "ipa": "/twiːks/",
+   "vi": "những chỉnh sửa nhỏ",
+   "explain": "Các thay đổi nhỏ trong cấu hình hay code để cải thiện một chút.",
+   "example": "A few config tweaks cut the startup time in half.",
+   "exampleVi": "Vài chỉnh sửa nhỏ trong config đã giảm thời gian khởi động một nửa.",
+   "collocations": [
+    "small tweaks",
+    "config tweaks",
+    "tweak a setting"
+   ]
+  },
+  {
+   "w": "baseline",
+   "pos": "noun",
+   "ipa": "/ˈbeɪslaɪn/",
+   "vi": "mốc so sánh ban đầu",
+   "explain": "Số liệu đo trước khi thay đổi, để biết thay đổi tốt hơn hay tệ hơn.",
+   "example": "Record a baseline before you upgrade the driver, or you can't prove anything.",
+   "exampleVi": "Hãy ghi lại số liệu mốc trước khi nâng cấp driver, không thì chẳng chứng minh được gì.",
+   "collocations": [
+    "establish a baseline",
+    "compare against the baseline",
+    "baseline numbers"
+   ]
+  },
+  {
+   "w": "guesswork",
+   "pos": "noun",
+   "ipa": "/ˈɡeswɝːk/",
+   "vi": "sự đoán mò",
+   "explain": "Quyết định dựa trên phỏng đoán thay vì đo đạc.",
+   "example": "Without proper metrics, capacity planning is pure guesswork.",
+   "exampleVi": "Không có metric chuẩn thì lên kế hoạch capacity chỉ là đoán mò.",
+   "collocations": [
+    "pure guesswork",
+    "take the guesswork out of"
+   ]
+  },
+  {
+   "w": "nervous about",
+   "pos": "adjective phrase",
+   "ipa": "/ˈnɝːvəs əˈbaʊt/",
+   "vi": "lo lắng về",
+   "explain": "Cảm thấy bất an trước một việc có thể có rủi ro.",
+   "example": "The team was nervous about running the migration on a Friday.",
+   "exampleVi": "Cả team lo lắng về việc chạy migration vào thứ Sáu.",
+   "collocations": [
+    "a bit nervous about",
+    "nervous about the release"
+   ]
+  },
+  {
+   "w": "flight recording",
+   "pos": "noun phrase",
+   "ipa": "/flaɪt rɪˈkɔːrdɪŋ/",
+   "vi": "bản ghi Java Flight Recorder",
+   "explain": "Dữ liệu mà JFR thu thập về CPU, bộ nhớ, GC, lock... với chi phí thấp, dùng để phân tích hiệu năng.",
+   "example": "The flight recording showed most of the time spent in JSON parsing.",
+   "exampleVi": "Flight recording cho thấy phần lớn thời gian tốn vào việc parse JSON.",
+   "collocations": [
+    "start a flight recording",
+    "continuous flight recording",
+    "analyze the recording"
+   ]
+  },
+  {
+   "w": "side by side",
+   "pos": "phrase",
+   "ipa": "/ˌsaɪd baɪ ˈsaɪd/",
+   "vi": "đặt cạnh nhau",
+   "explain": "Đặt hai thứ cạnh nhau để so sánh trực tiếp.",
+   "example": "Put the old and new query plans side by side in the ticket.",
+   "exampleVi": "Đặt query plan cũ và mới cạnh nhau trong ticket nhé.",
+   "collocations": [
+    "compare side by side",
+    "a side-by-side view"
+   ]
+  },
+  {
+   "w": "one flag at a time",
+   "pos": "phrase",
+   "ipa": "/wʌn flæɡ æt ə taɪm/",
+   "vi": "từng flag một",
+   "explain": "Chỉ đổi một yếu tố mỗi lần, để biết chính xác thay đổi nào gây ra kết quả.",
+   "example": "Change one flag at a time and rerun the benchmark after each change.",
+   "exampleVi": "Đổi từng flag một và chạy lại benchmark sau mỗi lần đổi.",
+   "collocations": [
+    "one change at a time",
+    "one thing at a time"
+   ]
+  },
+  {
+   "w": "strip it down",
+   "pos": "phrasal verb",
+   "ipa": "/strɪp ɪt daʊn/",
+   "vi": "rút gọn tới mức tối thiểu",
+   "explain": "Bỏ bớt mọi thứ không cần thiết, chỉ giữ phần cốt lõi.",
+   "example": "The base image was huge, so we decided to strip it down to the runtime only.",
+   "exampleVi": "Base image quá to, nên bọn mình quyết định rút gọn chỉ còn phần runtime.",
+   "collocations": [
+    "strip it down to the basics",
+    "a stripped-down version"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "The java Command, JDK 21",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Java SE 21 Troubleshooting Guide — Troubleshoot Memory Leaks",
+   "url": "https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

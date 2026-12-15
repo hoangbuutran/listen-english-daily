@@ -1,0 +1,273 @@
+{
+ "id": "it-java-082",
+ "area": "it",
+ "group": "java-backend",
+ "order": 82,
+ "level": "intermediate",
+ "topic": "testing-cicd",
+ "title": "Mockito and Mocking Dependencies",
+ "titleVi": "Mockito và mock dependency",
+ "scenario": "A small refactoring breaks fourteen over-mocked tests; a tech lead and a developer decide to use real value objects and mappers, mock only external boundaries, verify only business-relevant calls with an argument captor, and stop silencing strict-stubbing errors.",
+ "tags": [
+  "mockito",
+  "unit-testing",
+  "mocking",
+  "test-design",
+  "refactoring"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Phuong",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Kevin",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Phuong, got a minute? I moved price formatting out of the order service, and fourteen tests went red. Nothing else changed.",
+   "vi": "Phương ơi, rảnh một phút không? Mình chỉ tách phần format giá ra khỏi order service thôi mà mười bốn test đỏ hết. Ngoài ra không đổi gì cả."
+  },
+  {
+   "s": "A",
+   "en": "I saw it in the pipeline. Let me guess: the tests mock the formatting class and verify the exact arguments?",
+   "vi": "Mình thấy trên pipeline rồi. Để mình đoán nhé: test mock cái class format giá và verify đúng từng tham số?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. Basically every dependency is a mock. The repository, the payment client, the mapper, even the money class.",
+   "vi": "Đúng vậy. Gần như dependency nào cũng là mock. Repository, payment client, mapper, kể cả class Money."
+  },
+  {
+   "s": "A",
+   "en": "That's the problem. Those tests check how the code works inside, not what it does. Any refactoring breaks them.",
+   "vi": "Vấn đề nằm ở đó. Mấy test đó kiểm tra code chạy bên trong như thế nào, chứ không phải nó làm được gì. Refactor kiểu gì cũng làm chúng vỡ."
+  },
+  {
+   "s": "B",
+   "en": "But isn't that the point of unit tests? Isolate the class and mock everything around it?",
+   "vi": "Nhưng unit test sinh ra là để vậy mà? Cô lập class đó và mock hết mọi thứ xung quanh?"
+  },
+  {
+   "s": "A",
+   "en": "From slow or external things, yes. Mock the payment client. But money is a value object, so use a real one.",
+   "vi": "Cô lập khỏi những thứ chậm hoặc bên ngoài thì đúng. Payment client thì mock. Nhưng Money là value object, nên dùng object thật."
+  },
+  {
+   "s": "B",
+   "en": "And the mapper? It's pure logic, no database or network calls.",
+   "vi": "Còn mapper thì sao? Nó chỉ là logic thuần, không gọi database hay network gì cả."
+  },
+  {
+   "s": "A",
+   "en": "Same thing. A real mapper is fast and deterministic. If you mock it, you're testing your stubs, not your code.",
+   "vi": "Cũng vậy. Mapper thật vừa nhanh vừa cho kết quả ổn định. Nếu mock nó thì bạn đang test mấy cái stub của mình, chứ không phải test code."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Then what should I actually verify? Right now every test ends with verifyNoMoreInteractions.",
+   "vi": "Ok. Vậy thật ra mình nên verify cái gì? Hiện giờ test nào cũng kết thúc bằng verifyNoMoreInteractions.",
+   "say": "Okay. Then what should I actually verify? Right now every test ends with verify no more interactions."
+  },
+  {
+   "s": "A",
+   "en": "That makes tests really brittle. Verify only the calls that matter, like charging the customer once, with the right amount.",
+   "vi": "Cái đó làm test rất dễ vỡ. Chỉ verify những lời gọi quan trọng thôi, như charge khách hàng đúng một lần với đúng số tiền."
+  },
+  {
+   "s": "B",
+   "en": "The amount is inside a charge request object. How do I check it without overriding equals?",
+   "vi": "Số tiền nằm bên trong object charge request. Làm sao kiểm tra nó mà không phải override equals?"
+  },
+  {
+   "s": "A",
+   "en": "Use an argument captor. Capture the request passed to the payment client, then assert on the amount and the currency.",
+   "vi": "Dùng argument captor. Bắt lấy request được truyền vào payment client, rồi assert trên số tiền và loại tiền."
+  },
+  {
+   "s": "B",
+   "en": "Nice. One more thing. I made a few stubs lenient, because Mockito kept throwing UnnecessaryStubbingException.",
+   "vi": "Hay đó. Còn một chuyện nữa. Mình đã cho vài stub thành lenient, vì Mockito cứ ném UnnecessaryStubbingException.",
+   "say": "Nice. One more thing. I made a few stubs lenient, because Mockito kept throwing unnecessary stubbing exceptions."
+  },
+  {
+   "s": "A",
+   "en": "Don't silence those. The Mockito extension uses strict stubs by default, and that error usually means leftover setup the test never uses.",
+   "vi": "Đừng tắt mấy lỗi đó đi. Mockito extension dùng strict stubs mặc định, và lỗi đó thường có nghĩa là còn đoạn setup thừa mà test không hề dùng tới."
+  },
+  {
+   "s": "B",
+   "en": "Right, two stubbed a method the service no longer calls. What about checking we don't email anyone after a failed payment?",
+   "vi": "Đúng thật, hai cái đang stub một method mà service không còn gọi nữa. Còn chuyện kiểm tra là không gửi email cho ai khi thanh toán thất bại thì sao?"
+  },
+  {
+   "s": "A",
+   "en": "There, verify the email sender with never. It says exactly what you mean, without locking down every other call.",
+   "vi": "Chỗ đó thì verify email sender với never. Nó nói đúng ý mình muốn, mà không khóa cứng mọi lời gọi khác."
+  },
+  {
+   "s": "B",
+   "en": "So, real mapper and money objects, mocks only at the boundaries, a captor for the charge request, and no lenient stubs.",
+   "vi": "Vậy là mapper và Money dùng object thật, chỉ mock ở các boundary, một captor cho charge request, và không có stub lenient nào."
+  },
+  {
+   "s": "A",
+   "en": "Sounds good. Fix the order service tests in this pull request, and open a ticket for the rest of the module.",
+   "vi": "Nghe ổn đó. Sửa test của order service trong pull request này, còn phần còn lại của module thì mở một ticket."
+  },
+  {
+   "s": "B",
+   "en": "Will do. I'll ping you when it's ready for another look.",
+   "vi": "Ok, mình làm liền. Xong mình ping bạn xem lại nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "went red",
+   "pos": "verb phrase",
+   "ipa": "/went red/",
+   "vi": "chuyển sang đỏ, bị fail",
+   "explain": "Cách nói thân mật khi test hoặc build bị fail, vì giao diện CI hiển thị màu đỏ.",
+   "example": "Half the suite went red after someone upgraded the JSON library.",
+   "exampleVi": "Một nửa bộ test chuyển đỏ sau khi có người nâng cấp thư viện JSON.",
+   "collocations": [
+    "the build went red",
+    "tests went red",
+    "go red on main"
+   ]
+  },
+  {
+   "w": "value object",
+   "pos": "noun phrase",
+   "ipa": "/ˈvæljuː ˈɑːbdʒekt/",
+   "vi": "value object, đối tượng giá trị",
+   "explain": "Object nhỏ, bất biến, được so sánh bằng giá trị của nó, như số tiền hay địa chỉ; không nên mock.",
+   "example": "We turned the currency code into a value object instead of passing plain strings around.",
+   "exampleVi": "Tụi mình biến mã tiền tệ thành value object thay vì truyền chuỗi thường khắp nơi.",
+   "collocations": [
+    "immutable value object",
+    "use a real value object",
+    "model it as a value object"
+   ]
+  },
+  {
+   "w": "deterministic",
+   "pos": "adjective",
+   "ipa": "/dɪˌtɝːmɪˈnɪstɪk/",
+   "vi": "cho kết quả xác định, ổn định",
+   "explain": "Với cùng đầu vào thì luôn cho cùng đầu ra, không phụ thuộc thời gian, mạng hay dữ liệu ngẫu nhiên.",
+   "example": "Inject a fixed clock, so the expiry tests stay deterministic.",
+   "exampleVi": "Inject một clock cố định để các test về hết hạn luôn cho kết quả ổn định.",
+   "collocations": [
+    "fully deterministic",
+    "deterministic tests",
+    "make it deterministic"
+   ]
+  },
+  {
+   "w": "brittle",
+   "pos": "adjective",
+   "ipa": "/ˈbrɪtəl/",
+   "vi": "dễ vỡ, dễ hỏng",
+   "explain": "Dùng cho test hay bị fail khi code thay đổi dù hành vi vẫn đúng.",
+   "example": "Asserting on the full log message made the test brittle.",
+   "exampleVi": "Assert trên nguyên câu log khiến test trở nên dễ vỡ.",
+   "collocations": [
+    "brittle tests",
+    "make tests brittle",
+    "less brittle"
+   ]
+  },
+  {
+   "w": "argument captor",
+   "pos": "noun phrase",
+   "ipa": "/ˈɑːrɡjəmənt ˈkæptər/",
+   "vi": "bộ bắt tham số của Mockito",
+   "explain": "Công cụ của Mockito để lấy ra tham số đã được truyền vào mock, rồi kiểm tra chi tiết bên trong.",
+   "example": "With an argument captor, we checked that the event carried the correct order ID.",
+   "exampleVi": "Với argument captor, tụi mình kiểm tra được event mang đúng order ID.",
+   "collocations": [
+    "use an argument captor",
+    "capture the argument",
+    "argument captor for the request"
+   ]
+  },
+  {
+   "w": "strict stubs",
+   "pos": "noun phrase",
+   "ipa": "/strɪkt stʌbz/",
+   "vi": "chế độ stub nghiêm ngặt",
+   "explain": "Chế độ của Mockito báo lỗi khi có stub không được dùng tới, giúp phát hiện setup thừa hoặc sai tham số.",
+   "example": "After we enabled strict stubs, we deleted dozens of lines of dead setup code.",
+   "exampleVi": "Sau khi bật strict stubs, tụi mình xóa được hàng chục dòng setup không dùng tới.",
+   "collocations": [
+    "enable strict stubs",
+    "strict stubs by default",
+    "fail on strict stubs"
+   ]
+  },
+  {
+   "w": "leftover",
+   "pos": "adjective",
+   "ipa": "/ˈleftoʊvər/",
+   "vi": "còn sót lại, thừa ra",
+   "explain": "Phần còn lại từ trước, không còn cần nữa nhưng chưa được xóa.",
+   "example": "The leftover feature flag still added a branch to every request.",
+   "exampleVi": "Cái feature flag còn sót lại vẫn thêm một nhánh xử lý vào mọi request.",
+   "collocations": [
+    "leftover code",
+    "leftover setup",
+    "leftover config"
+   ]
+  },
+  {
+   "w": "locking down",
+   "pos": "verb phrase",
+   "ipa": "/ˈlɑːkɪŋ daʊn/",
+   "vi": "khóa cứng, cố định chặt",
+   "explain": "Ràng buộc chặt một thứ đến mức không thay đổi được; trong test là ép code phải gọi đúng y như hiện tại.",
+   "example": "Locking down the exact SQL in a unit test will slow down every schema change.",
+   "exampleVi": "Khóa cứng câu SQL chính xác trong unit test sẽ làm chậm mọi thay đổi schema.",
+   "collocations": [
+    "locking down the implementation",
+    "lock down the API",
+    "locked down"
+   ]
+  },
+  {
+   "w": "boundaries",
+   "pos": "noun",
+   "ipa": "/ˈbaʊndəriz/",
+   "vi": "ranh giới hệ thống",
+   "explain": "Những điểm code của mình nói chuyện với bên ngoài như HTTP, database, message queue; nơi nên đặt mock.",
+   "example": "We only mock at the boundaries, where the service talks to other systems.",
+   "exampleVi": "Tụi mình chỉ mock ở ranh giới, nơi service giao tiếp với hệ thống khác.",
+   "collocations": [
+    "mock at the boundaries",
+    "system boundaries",
+    "cross a boundary"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Mockito framework site",
+   "url": "https://site.mockito.org/",
+   "license": "MIT License",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

@@ -1,0 +1,267 @@
+{
+ "id": "it-java-012",
+ "area": "it",
+ "group": "java-backend",
+ "order": 12,
+ "level": "intermediate",
+ "topic": "spring",
+ "title": "Understanding Dependency Injection",
+ "titleVi": "Hiểu về Dependency Injection",
+ "scenario": "A senior developer walks a junior through review comments on her notification PR: an ambiguous bean that breaks startup, field injection that makes tests slow, and an HTTP client created with new.",
+ "tags": [
+  "spring",
+  "dependency-injection",
+  "code-review",
+  "qualifier",
+  "unit-testing"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Senior backend developer",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Junior backend developer",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Trang, I left a few comments on your notification PR. Do you want to go through them together?",
+   "vi": "Trang, anh để lại vài comment trong PR notification của em. Em muốn mình cùng xem qua không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, please. The build is red anyway. The app doesn't even start since I added the SMS sender.",
+   "vi": "Dạ có anh. Dù sao build cũng đang đỏ. Từ lúc em thêm SMS sender thì app còn không khởi động được."
+  },
+  {
+   "s": "A",
+   "en": "Let's start there. What does the error say?",
+   "vi": "Vậy bắt đầu từ đó. Lỗi báo gì em?"
+  },
+  {
+   "s": "B",
+   "en": "Something like: expected a single matching bean, but found two. The email sender and the SMS sender.",
+   "vi": "Đại loại là: cần một bean khớp duy nhất nhưng lại tìm thấy hai. Email sender và SMS sender."
+  },
+  {
+   "s": "A",
+   "en": "Right. Both implement the same sender interface, and your service asks for just one. Spring can't guess which one you mean.",
+   "vi": "Đúng rồi. Cả hai đều implement cùng một interface sender, mà service của em chỉ xin một cái. Spring không đoán được em muốn cái nào."
+  },
+  {
+   "s": "B",
+   "en": "So should I mark the email one as primary?",
+   "vi": "Vậy em đánh dấu email sender là primary được không anh?"
+  },
+  {
+   "s": "A",
+   "en": "You could, if email were the default everywhere. But reminders really need SMS, so I'd put a qualifier on that parameter.",
+   "vi": "Được, nếu email là mặc định ở mọi nơi. Nhưng reminder thật sự cần SMS, nên anh sẽ đặt qualifier trên tham số đó."
+  },
+  {
+   "s": "B",
+   "en": "Which parameter? I'm injecting it into a field with @Autowired.",
+   "vi": "Tham số nào ạ? Em đang inject vào field bằng @Autowired mà.",
+   "say": "Which parameter? I'm injecting it into a field with at Autowired."
+  },
+  {
+   "s": "A",
+   "en": "That's my second comment. Let's switch to constructor injection. Make the fields final and take them in the constructor.",
+   "vi": "Đó là comment thứ hai của anh. Mình chuyển sang constructor injection nhé. Để các field là final và nhận chúng qua constructor."
+  },
+  {
+   "s": "B",
+   "en": "Is that just a style thing? Field injection is shorter.",
+   "vi": "Cái đó chỉ là vấn đề style thôi phải không anh? Field injection ngắn hơn mà."
+  },
+  {
+   "s": "A",
+   "en": "It's more than style. Nobody can create the service without its dependencies, and in a unit test you just pass in mocks.",
+   "vi": "Không chỉ là style đâu. Không ai tạo được service mà thiếu dependency, còn trong unit test em chỉ cần truyền mock vào."
+  },
+  {
+   "s": "B",
+   "en": "Oh, that explains my test. It loads the whole Spring context and takes forty seconds.",
+   "vi": "À, vậy là hiểu vì sao test của em chậm. Nó load nguyên Spring context và mất bốn mươi giây."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. With constructor injection, it can be a plain JUnit test with Mockito. It should run in milliseconds.",
+   "vi": "Chính xác. Với constructor injection, nó chỉ cần là một JUnit test bình thường với Mockito. Chạy vài mili giây là xong."
+  },
+  {
+   "s": "B",
+   "en": "Do I still need the Autowired annotation on the constructor?",
+   "vi": "Em có cần để annotation Autowired trên constructor nữa không anh?"
+  },
+  {
+   "s": "A",
+   "en": "No. If the class has only one constructor, Spring uses it automatically.",
+   "vi": "Không cần. Nếu class chỉ có một constructor thì Spring tự dùng nó."
+  },
+  {
+   "s": "B",
+   "en": "Okay. And inside the service, I create the HTTP client with new. Is that a problem too?",
+   "vi": "Dạ. Còn bên trong service, em tạo HTTP client bằng new. Vậy có sao không anh?"
+  },
+  {
+   "s": "A",
+   "en": "It is. Nobody can swap it or tune its timeouts. Declare it as a bean and inject it like everything else.",
+   "vi": "Có đấy. Không ai thay được nó hay chỉnh timeout cho nó. Em khai báo nó thành bean rồi inject như mọi thứ khác."
+  },
+  {
+   "s": "B",
+   "en": "But won't the constructor get really long? The service already has five dependencies.",
+   "vi": "Nhưng như vậy constructor có bị dài quá không anh? Service đã có năm dependency rồi."
+  },
+  {
+   "s": "A",
+   "en": "Then the constructor is telling you something. Five is often a sign the class does too much. Split out the template rendering.",
+   "vi": "Vậy thì constructor đang báo cho em biết điều gì đó. Năm cái thường là dấu hiệu class đang ôm quá nhiều việc. Tách phần render template ra đi."
+  },
+  {
+   "s": "B",
+   "en": "Fair point. I'll switch to constructor injection, add the qualifier, inject the client, and push an update this afternoon.",
+   "vi": "Anh nói đúng. Em sẽ chuyển sang constructor injection, thêm qualifier, inject client, và chiều nay push bản cập nhật."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "go through",
+   "pos": "phrasal verb",
+   "ipa": "/ɡoʊ θruː/",
+   "vi": "xem lần lượt, rà qua",
+   "explain": "Xem xét từng mục một cách lần lượt, ví dụ các comment trong một PR.",
+   "example": "Let's go through the failing tests one by one after lunch.",
+   "exampleVi": "Sau bữa trưa mình xem lần lượt từng test bị fail nhé.",
+   "collocations": [
+    "go through the comments",
+    "go through it together",
+    "go through the logs"
+   ]
+  },
+  {
+   "w": "qualifier",
+   "pos": "noun",
+   "ipa": "/ˈkwɑːlɪfaɪər/",
+   "vi": "qualifier, chỉ định bean cụ thể",
+   "explain": "Annotation giúp Spring chọn đúng bean khi có nhiều bean cùng kiểu.",
+   "example": "We added a qualifier so the report job uses the read replica data source.",
+   "exampleVi": "Tụi mình thêm qualifier để job báo cáo dùng data source của read replica.",
+   "collocations": [
+    "add a qualifier",
+    "qualifier on the parameter",
+    "qualifier name"
+   ]
+  },
+  {
+   "w": "constructor injection",
+   "pos": "noun phrase",
+   "ipa": "/kənˈstrʌktər ɪnˈdʒekʃən/",
+   "vi": "truyền dependency qua constructor",
+   "explain": "Cách truyền dependency vào class thông qua constructor, giúp field là final và dễ test.",
+   "example": "Constructor injection makes it obvious which collaborators a class needs.",
+   "exampleVi": "Constructor injection cho thấy rõ một class cần những thành phần nào.",
+   "collocations": [
+    "switch to constructor injection",
+    "prefer constructor injection"
+   ]
+  },
+  {
+   "w": "a style thing",
+   "pos": "noun phrase",
+   "ipa": "/ə ˈstaɪl θɪŋ/",
+   "vi": "chuyện phong cách, sở thích viết code",
+   "explain": "Một khác biệt chỉ thuộc về cách viết, không ảnh hưởng tới hành vi hay chất lượng.",
+   "example": "Tabs versus spaces is a style thing, so let the formatter decide.",
+   "exampleVi": "Tab hay space chỉ là chuyện phong cách, cứ để formatter quyết định.",
+   "collocations": [
+    "just a style thing",
+    "more than a style thing"
+   ]
+  },
+  {
+   "w": "pass in",
+   "pos": "phrasal verb",
+   "ipa": "/pæs ɪn/",
+   "vi": "truyền vào",
+   "explain": "Đưa một giá trị hoặc đối tượng vào hàm hay constructor.",
+   "example": "In the test, we pass in a fixed clock so the dates are predictable.",
+   "exampleVi": "Trong test, tụi mình truyền vào một clock cố định để ngày tháng dễ đoán trước.",
+   "collocations": [
+    "pass in a mock",
+    "pass in the config",
+    "pass it in"
+   ]
+  },
+  {
+   "w": "swap",
+   "pos": "verb",
+   "ipa": "/swɑːp/",
+   "vi": "thay thế, hoán đổi",
+   "explain": "Thay một thành phần bằng một thành phần khác mà không phải sửa nhiều code.",
+   "example": "Because the storage client is an interface, we can swap it for a fake in tests.",
+   "exampleVi": "Vì storage client là interface nên tụi mình có thể thay nó bằng bản giả khi test.",
+   "collocations": [
+    "swap it out",
+    "swap the implementation",
+    "easy to swap"
+   ]
+  },
+  {
+   "w": "does too much",
+   "pos": "verb phrase",
+   "ipa": "/dʌz tuː ˈmʌtʃ/",
+   "vi": "ôm quá nhiều việc",
+   "explain": "Nói về class hay method gánh quá nhiều trách nhiệm, nên khó đọc, khó test và khó thay đổi.",
+   "example": "If a service needs eight mocks in its unit test, it probably does too much.",
+   "exampleVi": "Nếu unit test của một service cần tới tám mock thì chắc service đó đang ôm quá nhiều việc.",
+   "collocations": [
+    "a class that does too much",
+    "try to do too much",
+    "a sign it does too much"
+   ]
+  },
+  {
+   "w": "split out",
+   "pos": "phrasal verb",
+   "ipa": "/splɪt aʊt/",
+   "vi": "tách ra",
+   "explain": "Tách một phần chức năng ra thành class, module hay service riêng.",
+   "example": "We should split out the export logic into its own class.",
+   "exampleVi": "Mình nên tách phần logic export ra thành một class riêng.",
+   "collocations": [
+    "split out a service",
+    "split it out into",
+    "split out the logic"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Framework Reference: Dependency Injection",
+   "url": "https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Framework Reference: Fine-tuning Annotation-based Autowiring with Qualifiers",
+   "url": "https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-qualifiers.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

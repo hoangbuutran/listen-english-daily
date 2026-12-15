@@ -17,6 +17,8 @@ Usage:
   .venv\\Scripts\\python tools\\build.py --check   validate content only
 """
 import argparse
+import os
+import uuid
 import re
 import time
 import asyncio
@@ -215,14 +217,17 @@ def run_kokoro(jobs, mode="synth"):
         raise RuntimeError(f"Kokoro venv missing: {TTS_PY} (see README, 'TTS setup')")
     work = CACHE / "tts" / "kokoro"
     work.mkdir(parents=True, exist_ok=True)
-    jp, rp = work / f"_{mode}_jobs.json", work / f"_{mode}_results.json"
+    tag = f"{os.getpid()}-{uuid.uuid4().hex[:8]}"   # unique per run: several linters may run at once
+    jp, rp = work / f"_{mode}_{tag}_jobs.json", work / f"_{mode}_{tag}_results.json"
     jp.write_text(json.dumps(jobs, ensure_ascii=False), encoding="utf-8")
     rp.unlink(missing_ok=True)
     proc = subprocess.run([str(TTS_PY), str(KOKORO_WORKER), mode, str(jp), str(rp)],
-                          env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8", "HF_HUB_OFFLINE": "1"})
+                          env={**os.environ, "PYTHONIOENCODING": "utf-8", "HF_HUB_OFFLINE": "1"})
     if proc.returncode != 0 or not rp.exists():
         raise RuntimeError(f"Kokoro worker failed (exit {proc.returncode})")
-    return json.loads(rp.read_text(encoding="utf-8"))
+    results = json.loads(rp.read_text(encoding="utf-8"))
+    jp.unlink(missing_ok=True); rp.unlink(missing_ok=True)
+    return results
 
 
 def synth_kokoro_batch(lessons, times, errors):
@@ -377,9 +382,14 @@ def write_build_info():
 async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="validate content only")
+    ap.add_argument("--exclude-group", action="append", default=[], metavar="GROUP",
+                    help="leave a group out of this build (e.g. lessons still being written)")
     args = ap.parse_args()
 
     areas, lessons, errors = load_content()
+    if args.exclude_group:
+        lessons = [l for l in lessons if l.get("group") not in args.exclude_group]
+        errors = [e for e in errors if not any(f"{g}" in e for g in args.exclude_group)]
     if errors:
         print("Content errors:")
         for e in errors:

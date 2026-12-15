@@ -1,0 +1,291 @@
+{
+ "id": "it-sec-0002",
+ "area": "it",
+ "group": "cybersecurity",
+ "order": 2,
+ "level": "upper-intermediate",
+ "topic": "cybersecurity",
+ "title": "Customers can see each other's invoices",
+ "titleVi": "Khách hàng xem được hóa đơn của nhau",
+ "scenario": "An engineering manager, a backend developer and a security engineer handle a support escalation: changing the invoice number in the URL shows another company's invoice, a broken access control (IDOR) bug.",
+ "tags": [
+  "security",
+  "authorization",
+  "idor",
+  "broken access control",
+  "incident"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "Engineering manager",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  },
+  "C": {
+   "name": "Sophie",
+   "gender": "female",
+   "role": "Security engineer (British)",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Thanks for jumping on so quickly. Support just escalated a ticket. A customer says she can see invoices that belong to another company.",
+   "vi": "Cảm ơn hai bạn vào nhanh thế. Bên support vừa chuyển lên một ticket. Một khách hàng nói chị ấy xem được hóa đơn của một công ty khác."
+  },
+  {
+   "s": "B",
+   "en": "I reproduced it ten minutes ago. If you're logged in and change the invoice number in the URL, the API happily returns someone else's invoice.",
+   "vi": "Mình tái hiện được lỗi mười phút trước rồi. Đang đăng nhập mà đổi số hóa đơn trên URL là API vô tư trả về hóa đơn của người khác."
+  },
+  {
+   "s": "C",
+   "en": "So it's a classic IDOR, an insecure direct object reference. The endpoint checks that you're signed in, but not that you're authorized to see that invoice.",
+   "vi": "Vậy là lỗi IDOR kinh điển, tức là tham chiếu trực tiếp đến đối tượng một cách không an toàn. Endpoint kiểm tra bạn đã đăng nhập chưa, nhưng không kiểm tra bạn có quyền xem hóa đơn đó không."
+  },
+  {
+   "s": "A",
+   "en": "Sorry, can you put that in plain English? I'll have to explain it to the director.",
+   "vi": "Xin lỗi, bạn nói theo kiểu dễ hiểu hơn được không? Mình sẽ phải giải thích chuyện này cho giám đốc."
+  },
+  {
+   "s": "C",
+   "en": "Sure. We check who you are, but we never check whether the thing you're asking for is actually yours.",
+   "vi": "Được. Mình kiểm tra bạn là ai, nhưng không hề kiểm tra thứ bạn đang đòi xem có thật sự là của bạn không."
+  },
+  {
+   "s": "A",
+   "en": "Got it. How bad is it? Could anyone just guess the numbers?",
+   "vi": "Hiểu rồi. Nghiêm trọng đến mức nào? Ai cũng đoán được số hóa đơn à?"
+  },
+  {
+   "s": "B",
+   "en": "Unfortunately, yes. Invoice numbers are sequential, so a simple script could walk through thousands of them in a few minutes.",
+   "vi": "Tiếc là có. Số hóa đơn tăng dần theo thứ tự, nên một script đơn giản có thể quét qua hàng nghìn hóa đơn trong vài phút."
+  },
+  {
+   "s": "C",
+   "en": "Before we fix anything, let's check the access logs. I want to know if any account has requested invoices from more than one company.",
+   "vi": "Trước khi sửa gì, mình kiểm tra access log đã. Mình muốn biết có tài khoản nào đã gọi hóa đơn của nhiều hơn một công ty không."
+  },
+  {
+   "s": "A",
+   "en": "Good point. If customer data was actually exposed, legal will need to know.",
+   "vi": "Ý hay. Nếu dữ liệu khách hàng thật sự bị lộ thì bên pháp chế cần được báo."
+  },
+  {
+   "s": "B",
+   "en": "For the fix, I'm thinking we switch to random IDs, like UUIDs. Then nobody can guess them.",
+   "vi": "Về cách sửa, mình nghĩ nên chuyển sang ID ngẫu nhiên, kiểu UUID. Thế là không ai đoán được nữa."
+  },
+  {
+   "s": "C",
+   "en": "That helps, but it isn't a fix on its own. IDs end up in emails and screenshots. The server still has to check ownership on every request.",
+   "vi": "Cái đó có giúp, nhưng tự nó không phải là cách sửa. ID vẫn lọt ra qua email, ảnh chụp màn hình. Server vẫn phải kiểm tra quyền sở hữu ở mọi request."
+  },
+  {
+   "s": "B",
+   "en": "Fair enough. So the query should look up the invoice by its ID and by the company of the logged-in user.",
+   "vi": "Cũng đúng. Vậy câu query phải tìm hóa đơn theo ID và theo công ty của user đang đăng nhập."
+  },
+  {
+   "s": "C",
+   "en": "Exactly. Take the company from the session, never from a request parameter. And if it doesn't match, return a 404 rather than a 403.",
+   "vi": "Chính xác. Lấy công ty từ session, tuyệt đối không lấy từ tham số trong request. Và nếu không khớp thì trả về 404 chứ không phải 403.",
+   "say": "Exactly. Take the company from the session, never from a request parameter. And if it doesn't match, return a four oh four rather than a four oh three."
+  },
+  {
+   "s": "A",
+   "en": "Why not a 403? Doesn't that literally mean forbidden?",
+   "vi": "Sao không dùng 403? Nó chẳng phải đúng nghĩa là bị cấm sao?",
+   "say": "Why not a four oh three? Doesn't that literally mean forbidden?"
+  },
+  {
+   "s": "C",
+   "en": "It does, but it also confirms the invoice exists. A 404 tells an attacker nothing useful.",
+   "vi": "Đúng vậy, nhưng nó cũng xác nhận là hóa đơn đó có tồn tại. Còn 404 thì chẳng cho kẻ tấn công biết gì hữu ích cả.",
+   "say": "It does, but it also confirms the invoice exists. A four oh four tells an attacker nothing useful."
+  },
+  {
+   "s": "B",
+   "en": "Makes sense. I'll also add tests where a user from one company tries to read another company's invoices.",
+   "vi": "Hợp lý. Mình sẽ thêm test cho trường hợp user của công ty này cố đọc hóa đơn của công ty khác."
+  },
+  {
+   "s": "C",
+   "en": "Good. And please check the other endpoints too, like credit notes and receipts. The same pattern was probably reused there.",
+   "vi": "Tốt. Và nhớ kiểm tra cả các endpoint khác nữa, như credit note hay biên lai. Nhiều khả năng cách viết này cũng được dùng lại ở đó."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Tuan, how soon can we ship the fix?",
+   "vi": "Ok. Tuấn, bao lâu nữa thì mình ship bản sửa được?"
+  },
+  {
+   "s": "B",
+   "en": "The invoice fix can go out this afternoon. Auditing the other endpoints will take a couple of days.",
+   "vi": "Bản sửa cho hóa đơn có thể lên ngay chiều nay. Còn rà soát các endpoint khác thì mất vài ngày."
+  },
+  {
+   "s": "A",
+   "en": "Fine. Ship the hotfix today, and I'll update the director and legal once we've checked the logs.",
+   "vi": "Được. Hôm nay ship hotfix, còn mình sẽ báo lại giám đốc và bên pháp chế khi kiểm tra log xong."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "escalate",
+   "pos": "verb",
+   "ipa": "/ˈeskəleɪt/",
+   "vi": "chuyển lên cấp cao hơn",
+   "explain": "Chuyển một vấn đề lên người hoặc bộ phận có thẩm quyền cao hơn để xử lý.",
+   "example": "If the client is still unhappy, escalate the issue to your manager.",
+   "exampleVi": "Nếu khách hàng vẫn chưa hài lòng, hãy chuyển vấn đề lên quản lý của bạn.",
+   "collocations": [
+    "escalate a ticket",
+    "escalate an issue to someone",
+    "escalate quickly"
+   ]
+  },
+  {
+   "w": "reproduce",
+   "pos": "verb",
+   "ipa": "/ˌriːprəˈduːs/",
+   "vi": "tái hiện (lỗi)",
+   "explain": "Làm cho lỗi xảy ra lại theo đúng các bước để tìm nguyên nhân.",
+   "example": "I can't reproduce the crash on my phone.",
+   "exampleVi": "Tôi không tái hiện được lỗi crash trên điện thoại của mình.",
+   "collocations": [
+    "reproduce a bug",
+    "steps to reproduce",
+    "hard to reproduce"
+   ]
+  },
+  {
+   "w": "authorized",
+   "pos": "adjective",
+   "ipa": "/ˈɔːθəraɪzd/",
+   "vi": "có quyền, được cấp quyền",
+   "explain": "Được phép làm một việc hoặc truy cập một dữ liệu cụ thể.",
+   "example": "Only authorized staff can export customer data.",
+   "exampleVi": "Chỉ nhân viên có quyền mới được xuất dữ liệu khách hàng.",
+   "collocations": [
+    "authorized users",
+    "be authorized to do something",
+    "authorized access"
+   ]
+  },
+  {
+   "w": "in plain English",
+   "pos": "idiom",
+   "ipa": "/ɪn pleɪn ˈɪŋɡlɪʃ/",
+   "vi": "nói cho dễ hiểu",
+   "explain": "Diễn đạt bằng lời đơn giản, không dùng thuật ngữ khó.",
+   "example": "Can you explain the outage in plain English for the sales team?",
+   "exampleVi": "Anh giải thích sự cố cho team sales theo cách dễ hiểu được không?",
+   "collocations": [
+    "say it in plain English",
+    "explain in plain English",
+    "a summary in plain English"
+   ]
+  },
+  {
+   "w": "sequential",
+   "pos": "adjective",
+   "ipa": "/sɪˈkwenʃəl/",
+   "vi": "tuần tự, tăng dần theo thứ tự",
+   "explain": "Đi theo thứ tự liên tiếp, ví dụ 1, 2, 3, nên dễ đoán số tiếp theo.",
+   "example": "Sequential order numbers also show competitors how many orders you get.",
+   "exampleVi": "Số đơn hàng tăng dần cũng cho đối thủ biết bạn nhận bao nhiêu đơn.",
+   "collocations": [
+    "sequential IDs",
+    "in sequential order",
+    "sequential numbers"
+   ]
+  },
+  {
+   "w": "access logs",
+   "pos": "noun phrase",
+   "ipa": "/ˈækses lɑːɡz/",
+   "vi": "nhật ký truy cập",
+   "explain": "Bản ghi các request đến server: ai gọi, gọi gì, lúc nào.",
+   "example": "The access logs showed hundreds of requests from one IP address.",
+   "exampleVi": "Nhật ký truy cập cho thấy hàng trăm request từ một địa chỉ IP.",
+   "collocations": [
+    "check the access logs",
+    "search the access logs",
+    "keep access logs for ninety days"
+   ]
+  },
+  {
+   "w": "exposed",
+   "pos": "adjective",
+   "ipa": "/ɪkˈspoʊzd/",
+   "vi": "bị lộ",
+   "explain": "Bị người không có quyền nhìn thấy hoặc truy cập được.",
+   "example": "No passwords were exposed in the incident.",
+   "exampleVi": "Không có mật khẩu nào bị lộ trong sự cố này.",
+   "collocations": [
+    "data was exposed",
+    "exposed to the internet",
+    "an exposed API key"
+   ]
+  },
+  {
+   "w": "ownership",
+   "pos": "noun",
+   "ipa": "/ˈoʊnərʃɪp/",
+   "vi": "quyền sở hữu",
+   "explain": "Việc một dữ liệu hay tài nguyên thuộc về ai.",
+   "example": "The API checks ownership before it deletes a file.",
+   "exampleVi": "API kiểm tra quyền sở hữu trước khi xóa một file.",
+   "collocations": [
+    "check ownership",
+    "record ownership",
+    "take ownership of"
+   ]
+  },
+  {
+   "w": "hotfix",
+   "pos": "noun",
+   "ipa": "/ˈhɑːtfɪks/",
+   "vi": "bản sửa lỗi khẩn",
+   "explain": "Bản sửa nhỏ được đưa lên production ngay, không chờ đợt release bình thường.",
+   "example": "We deployed a hotfix at midnight to stop the payment errors.",
+   "exampleVi": "Chúng tôi deploy một bản sửa khẩn lúc nửa đêm để chặn lỗi thanh toán.",
+   "collocations": [
+    "ship a hotfix",
+    "deploy a hotfix",
+    "a hotfix branch"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Insecure Direct Object Reference Prevention Cheat Sheet — OWASP Cheat Sheet Series",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "A01:2021 – Broken Access Control — OWASP Top 10",
+   "url": "https://top10.owasp.org/2021/A01_2021-Broken_Access_Control",
+   "license": "CC BY 3.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

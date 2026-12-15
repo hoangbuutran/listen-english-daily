@@ -1,0 +1,287 @@
+{
+ "id": "it-java-068",
+ "area": "it",
+ "group": "java-backend",
+ "order": 68,
+ "level": "intermediate",
+ "topic": "performance",
+ "title": "Horizontal vs Vertical Scaling",
+ "titleVi": "Scale ngang và scale dọc",
+ "scenario": "Before month-end, a team lead and a developer compare a bigger machine with several smaller instances for a reporting service, find in-memory sessions and an in-app scheduled job that block scaling out, and plan to scale up now and go stateless next.",
+ "tags": [
+  "scaling",
+  "stateless",
+  "sessions",
+  "scheduling",
+  "design-meeting"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "Team lead",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Tom",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Tom, month-end is next week. Last month, the reporting service took forty minutes to generate invoices, and users kept timing out.",
+   "vi": "Tom, tuần sau là cuối tháng rồi. Tháng trước reporting service mất bốn mươi phút để tạo hóa đơn, và người dùng cứ bị timeout."
+  },
+  {
+   "s": "B",
+   "en": "I remember. CPU was at a hundred percent the whole time. We only have one instance with four cores.",
+   "vi": "Mình nhớ. CPU ở mức một trăm phần trăm suốt thời gian đó. Mình chỉ có một instance với bốn core."
+  },
+  {
+   "s": "A",
+   "en": "The infrastructure team offered two options. We can scale vertically with a bigger machine, or horizontally with several smaller instances.",
+   "vi": "Team hạ tầng đưa ra hai phương án. Mình có thể scale dọc bằng một máy mạnh hơn, hoặc scale ngang bằng nhiều instance nhỏ hơn."
+  },
+  {
+   "s": "B",
+   "en": "A bigger machine is the easy one. Sixteen cores, more memory, and no code changes at all.",
+   "vi": "Máy mạnh hơn là cách dễ. Mười sáu core, nhiều bộ nhớ hơn, và không phải sửa dòng code nào."
+  },
+  {
+   "s": "A",
+   "en": "True. What's the downside?",
+   "vi": "Đúng. Vậy nhược điểm là gì?"
+  },
+  {
+   "s": "B",
+   "en": "There's a ceiling. One day we'll need more than the biggest machine. And if that one box dies, reporting is completely down.",
+   "vi": "Có giới hạn trần. Sẽ có ngày mình cần nhiều hơn cả cái máy to nhất. Mà nếu cái máy duy nhất đó chết thì reporting sập hoàn toàn."
+  },
+  {
+   "s": "A",
+   "en": "Also, resizing needs a restart, so we'd have a few minutes of downtime each time.",
+   "vi": "Thêm nữa, đổi cấu hình máy cần restart, nên mỗi lần sẽ có vài phút downtime."
+  },
+  {
+   "s": "B",
+   "en": "With several instances behind the load balancer, we could add or remove them at any time.",
+   "vi": "Còn với nhiều instance đứng sau load balancer, mình có thể thêm hoặc bớt bất cứ lúc nào."
+  },
+  {
+   "s": "A",
+   "en": "So why don't we just do that?",
+   "vi": "Vậy sao mình không làm luôn cách đó?"
+  },
+  {
+   "s": "B",
+   "en": "Because the service isn't ready. It keeps sessions in memory. If a request goes to another instance, the user gets logged out.",
+   "vi": "Vì service chưa sẵn sàng. Nó giữ session người dùng trong bộ nhớ. Nếu request tiếp theo đi vào instance khác, người dùng sẽ bị đăng xuất."
+  },
+  {
+   "s": "A",
+   "en": "Can't the load balancer send each user to the same instance?",
+   "vi": "Load balancer không gửi mỗi người dùng về cùng một instance được sao?"
+  },
+  {
+   "s": "B",
+   "en": "Sticky sessions would work, but the load gets uneven, and users still lose their session when an instance restarts.",
+   "vi": "Sticky session thì được, nhưng tải sẽ bị lệch, và người dùng vẫn mất session khi một instance restart."
+  },
+  {
+   "s": "A",
+   "en": "OK. Anything else that stops us?",
+   "vi": "OK. Còn gì cản mình nữa không?"
+  },
+  {
+   "s": "B",
+   "en": "The nightly invoice job. It's scheduled inside the app, so with three instances, it would run three times.",
+   "vi": "Job tạo hóa đơn hằng đêm. Nó được lên lịch bên trong app, nên với ba instance thì nó sẽ chạy ba lần."
+  },
+  {
+   "s": "A",
+   "en": "Three copies of every invoice. Finance would love that.",
+   "vi": "Mỗi hóa đơn ba bản. Bên tài chính chắc vui lắm."
+  },
+  {
+   "s": "B",
+   "en": "So we need two changes first. Move sessions to Redis, and add a lock so only one instance runs the job.",
+   "vi": "Vậy mình cần hai thay đổi trước. Chuyển session sang Redis, và thêm một lock để chỉ một instance chạy job."
+  },
+  {
+   "s": "A",
+   "en": "How long would that take?",
+   "vi": "Mất bao lâu?"
+  },
+  {
+   "s": "B",
+   "en": "About two sprints, with testing. Definitely not before next week.",
+   "vi": "Khoảng hai sprint, tính cả test. Chắc chắn không kịp trước tuần sau."
+  },
+  {
+   "s": "A",
+   "en": "Then let's do both. Scale up to the bigger machine for this month-end, and make the service stateless in the meantime.",
+   "vi": "Vậy mình làm cả hai. Scale lên máy mạnh hơn cho đợt cuối tháng này, và trong thời gian đó làm cho service thành stateless."
+  },
+  {
+   "s": "B",
+   "en": "Sounds good. After that, we move to three small instances and give the big machine back.",
+   "vi": "Nghe hợp lý. Sau đó mình chuyển sang ba instance nhỏ và trả lại cái máy lớn."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. I'll book the resize for Sunday night, when nobody's running reports.",
+   "vi": "Đồng ý. Mình sẽ đặt lịch đổi cấu hình máy vào tối Chủ nhật, lúc không ai chạy báo cáo."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "timing out",
+   "pos": "phrasal verb",
+   "ipa": "/ˈtaɪmɪŋ aʊt/",
+   "vi": "bị timeout, quá thời gian chờ",
+   "explain": "Request bị hủy vì không nhận được phản hồi trong thời gian cho phép.",
+   "example": "The export page keeps timing out for large customers.",
+   "exampleVi": "Trang export cứ bị timeout với những khách hàng lớn.",
+   "collocations": [
+    "keep timing out",
+    "requests timing out",
+    "timing out after thirty seconds"
+   ]
+  },
+  {
+   "w": "downside",
+   "pos": "noun",
+   "ipa": "/ˈdaʊnsaɪd/",
+   "vi": "nhược điểm",
+   "explain": "Mặt bất lợi của một lựa chọn.",
+   "example": "The downside of this library is that nobody maintains it anymore.",
+   "exampleVi": "Nhược điểm của thư viện này là không còn ai bảo trì nữa.",
+   "collocations": [
+    "the main downside",
+    "a big downside",
+    "upside and downside"
+   ]
+  },
+  {
+   "w": "ceiling",
+   "pos": "noun",
+   "ipa": "/ˈsiːlɪŋ/",
+   "vi": "giới hạn trần",
+   "explain": "Mức tối đa không thể vượt qua.",
+   "example": "A single database server puts a ceiling on how many writes we can handle.",
+   "exampleVi": "Một database server duy nhất đặt ra giới hạn trần cho số lượt ghi mình xử lý được.",
+   "collocations": [
+    "hit the ceiling",
+    "a hard ceiling",
+    "raise the ceiling"
+   ]
+  },
+  {
+   "w": "downtime",
+   "pos": "noun",
+   "ipa": "/ˈdaʊntaɪm/",
+   "vi": "thời gian hệ thống ngừng hoạt động",
+   "explain": "Khoảng thời gian service không phục vụ được người dùng.",
+   "example": "The upgrade caused ten minutes of downtime on Saturday night.",
+   "exampleVi": "Đợt nâng cấp gây ra mười phút downtime vào tối thứ Bảy.",
+   "collocations": [
+    "planned downtime",
+    "zero downtime",
+    "minimize downtime"
+   ]
+  },
+  {
+   "w": "sticky sessions",
+   "pos": "noun phrase",
+   "ipa": "/ˈstɪki ˈseʃənz/",
+   "vi": "sticky session, gắn người dùng với một instance",
+   "explain": "Load balancer luôn gửi request của cùng một người dùng tới cùng một instance.",
+   "example": "We turned off sticky sessions after moving the session data to Redis.",
+   "exampleVi": "Tụi mình tắt sticky session sau khi chuyển dữ liệu session sang Redis.",
+   "collocations": [
+    "enable sticky sessions",
+    "rely on sticky sessions",
+    "without sticky sessions"
+   ]
+  },
+  {
+   "w": "uneven",
+   "pos": "adjective",
+   "ipa": "/ʌnˈiːvən/",
+   "vi": "không đều, bị lệch",
+   "explain": "Một số instance nhận nhiều tải hơn hẳn các instance khác.",
+   "example": "The traffic is uneven because one partner sends most of the requests.",
+   "exampleVi": "Traffic bị lệch vì một đối tác gửi phần lớn request.",
+   "collocations": [
+    "uneven load",
+    "uneven distribution",
+    "get uneven"
+   ]
+  },
+  {
+   "w": "stateless",
+   "pos": "adjective",
+   "ipa": "/ˈsteɪtləs/",
+   "vi": "không lưu trạng thái",
+   "explain": "Service không giữ dữ liệu người dùng trong bộ nhớ của nó, nên request nào đi vào instance nào cũng được.",
+   "example": "Stateless services are much easier to scale and restart.",
+   "exampleVi": "Service không lưu trạng thái dễ scale và restart hơn nhiều.",
+   "collocations": [
+    "make it stateless",
+    "stateless service",
+    "keep the API stateless"
+   ]
+  },
+  {
+   "w": "in the meantime",
+   "pos": "phrase",
+   "ipa": "/ɪn ðə ˈmiːntaɪm/",
+   "vi": "trong lúc đó",
+   "explain": "Trong khoảng thời gian chờ một việc khác hoàn thành.",
+   "example": "The fix ships on Monday; in the meantime, we restart the job by hand.",
+   "exampleVi": "Bản fix sẽ lên vào thứ Hai; trong lúc đó, tụi mình restart job bằng tay.",
+   "collocations": [
+    "in the meantime, we",
+    "do something in the meantime",
+    "for now and in the meantime"
+   ]
+  },
+  {
+   "w": "scale up",
+   "pos": "phrasal verb",
+   "ipa": "/skeɪl ʌp/",
+   "vi": "scale dọc, nâng cấp máy",
+   "explain": "Tăng năng lực bằng cách dùng máy có nhiều CPU và bộ nhớ hơn.",
+   "example": "We scale up the database before Black Friday and scale it down in December.",
+   "exampleVi": "Tụi mình nâng cấp database trước Black Friday và hạ cấp lại vào tháng Mười Hai.",
+   "collocations": [
+    "scale up the instance",
+    "scale up temporarily",
+    "scale up or scale out"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Session Reference",
+   "url": "https://docs.spring.io/spring-session/reference/",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Kubernetes Documentation: Horizontal Pod Autoscaling",
+   "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+   "license": "CC BY 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

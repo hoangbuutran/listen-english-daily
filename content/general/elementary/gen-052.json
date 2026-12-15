@@ -1,0 +1,238 @@
+{
+ "id": "gen-052",
+ "area": "general",
+ "group": "elementary",
+ "order": 152,
+ "level": "elementary",
+ "topic": "Bạn có nhận được tin nhắn của tôi không?",
+ "title": "Did you get my message?",
+ "titleVi": "Bạn có nhận được tin nhắn của mình không?",
+ "scenario": "A friend waits outside a closed restaurant because his phone was on silent; she calls him from the pizza place across the street.",
+ "tags": [
+  "text message",
+  "phone call",
+  "friends",
+  "restaurant"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Friend",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Friend",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi, Khoa! Where are you? Did you get my message?",
+   "vi": "Alo Khoa! Bạn đang ở đâu đấy? Bạn có nhận được tin nhắn của mình không?"
+  },
+  {
+   "s": "B",
+   "en": "What message? I'm outside the Thai restaurant, and it's closed!",
+   "vi": "Tin nhắn nào? Mình đang đứng trước quán Thái này, mà quán đóng cửa!"
+  },
+  {
+   "s": "A",
+   "en": "I know! That's what I wrote. They're closed on Mondays.",
+   "vi": "Biết mà! Mình nhắn đúng chuyện đó đấy. Thứ Hai quán nghỉ."
+  },
+  {
+   "s": "B",
+   "en": "Oh no. Sorry, my phone was on silent. I didn't see it.",
+   "vi": "Trời ơi. Xin lỗi, điện thoại mình để chế độ im lặng. Mình không thấy."
+  },
+  {
+   "s": "A",
+   "en": "No worries. I'm at the pizza place across the street.",
+   "vi": "Không sao. Mình đang ở quán pizza bên kia đường."
+  },
+  {
+   "s": "B",
+   "en": "Across the street? The one with the red sign?",
+   "vi": "Bên kia đường hả? Quán có biển hiệu màu đỏ ấy hả?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, that's it. Look at the window. I'm waving.",
+   "vi": "Đúng rồi, quán đó. Nhìn ra cửa sổ đi. Mình đang vẫy tay nè."
+  },
+  {
+   "s": "B",
+   "en": "Ha! There you are. Did you order already?",
+   "vi": "Ha! Thấy bạn rồi. Bạn gọi món chưa?"
+  },
+  {
+   "s": "A",
+   "en": "Not yet. But I got us a table by the window.",
+   "vi": "Chưa. Nhưng mình giữ được một bàn đẹp cạnh cửa sổ rồi."
+  },
+  {
+   "s": "B",
+   "en": "Great. I'm coming over now.",
+   "vi": "Tuyệt. Mình qua liền đây."
+  },
+  {
+   "s": "A",
+   "en": "Okay. And next time, check your messages!",
+   "vi": "Ừ. Mà lần sau nhớ xem tin nhắn đấy nhé!"
+  },
+  {
+   "s": "B",
+   "en": "I will, I promise. I'm turning the sound on right now.",
+   "vi": "Nhớ rồi, hứa đấy. Mình bật chuông lên ngay đây."
+  },
+  {
+   "s": "A",
+   "en": "Good. Hurry up, I'm starving.",
+   "vi": "Tốt. Nhanh lên, mình đói muốn xỉu rồi."
+  },
+  {
+   "s": "B",
+   "en": "Me too. See you in a minute.",
+   "vi": "Mình cũng vậy. Mình qua liền đây."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Did you get my message?",
+   "pos": "phrase",
+   "ipa": "/dɪd juː ɡet maɪ ˈmesɪdʒ/",
+   "vi": "Bạn có nhận được tin nhắn của mình không?",
+   "explain": "Câu hỏi để kiểm tra người kia đã đọc tin nhắn mình gửi chưa.",
+   "example": "Did you get my message? The meeting room has changed.",
+   "exampleVi": "Bạn có nhận được tin nhắn của mình không? Phòng họp đổi rồi đấy.",
+   "collocations": [
+    "get a message",
+    "send a message",
+    "reply to a message"
+   ]
+  },
+  {
+   "w": "on silent",
+   "pos": "phrase",
+   "ipa": "/ɑːn ˈsaɪlənt/",
+   "vi": "(điện thoại) để chế độ im lặng",
+   "explain": "Điện thoại không đổ chuông khi có cuộc gọi hay tin nhắn.",
+   "example": "Please put your phone on silent during the film.",
+   "exampleVi": "Vui lòng để điện thoại ở chế độ im lặng trong khi xem phim.",
+   "collocations": [
+    "put your phone on silent",
+    "keep it on silent",
+    "on vibrate"
+   ]
+  },
+  {
+   "w": "No worries",
+   "pos": "phrase",
+   "ipa": "/noʊ ˈwɜːriz/",
+   "vi": "Không sao đâu",
+   "explain": "Câu trả lời thân mật khi ai đó xin lỗi hoặc cảm ơn.",
+   "example": "Sorry I'm a bit late! — No worries, I just got here too.",
+   "exampleVi": "Xin lỗi mình đến hơi trễ! — Không sao, mình cũng vừa tới.",
+   "collocations": [
+    "No worries at all.",
+    "Oh, no worries.",
+    "No worries, mate."
+   ]
+  },
+  {
+   "w": "across the street",
+   "pos": "phrase",
+   "ipa": "/əˈkrɔːs ðə striːt/",
+   "vi": "bên kia đường",
+   "explain": "Ở phía đối diện của con đường.",
+   "example": "There's a pharmacy across the street from the hospital.",
+   "exampleVi": "Có một hiệu thuốc ở bên kia đường, đối diện bệnh viện.",
+   "collocations": [
+    "across the street from",
+    "walk across the street",
+    "just across the road"
+   ]
+  },
+  {
+   "w": "waving",
+   "pos": "verb",
+   "ipa": "/ˈweɪvɪŋ/",
+   "vi": "vẫy tay",
+   "explain": "Đưa tay lên và lắc qua lại để chào hoặc để người khác thấy mình.",
+   "example": "Look, the kids are waving at us from the boat!",
+   "exampleVi": "Nhìn kìa, mấy đứa nhỏ đang vẫy tay chào mình từ trên thuyền!",
+   "collocations": [
+    "wave at someone",
+    "wave goodbye",
+    "wave your hand"
+   ]
+  },
+  {
+   "w": "Not yet",
+   "pos": "phrase",
+   "ipa": "/nɑːt ˈjet/",
+   "vi": "Chưa",
+   "explain": "Câu trả lời ngắn: việc đó chưa xảy ra nhưng sẽ xảy ra.",
+   "example": "Have you finished your homework? — Not yet.",
+   "exampleVi": "Con làm xong bài tập chưa? — Dạ chưa.",
+   "collocations": [
+    "not yet",
+    "not quite yet",
+    "not ready yet"
+   ]
+  },
+  {
+   "w": "got us a table",
+   "pos": "verb phrase",
+   "ipa": "/ˌɡɑːt əs ə ˈteɪbəl/",
+   "vi": "giữ được (lấy được) một bàn cho cả hai",
+   "explain": "Tìm và giữ chỗ ngồi ở quán cho mình và bạn.",
+   "example": "I got us a table near the stage, so we can see the band.",
+   "exampleVi": "Mình lấy được bàn gần sân khấu rồi, nên tụi mình sẽ xem ban nhạc rõ.",
+   "collocations": [
+    "get a table",
+    "a table for two",
+    "a table by the window"
+   ]
+  },
+  {
+   "w": "check your messages",
+   "pos": "verb phrase",
+   "ipa": "/tʃek jɔːr ˈmesɪdʒɪz/",
+   "vi": "xem tin nhắn",
+   "explain": "Mở điện thoại hoặc email để đọc tin nhắn mới.",
+   "example": "Please check your messages before the meeting starts.",
+   "exampleVi": "Bạn nhớ xem tin nhắn trước khi cuộc họp bắt đầu nhé.",
+   "collocations": [
+    "check your messages",
+    "check your email",
+    "check your phone"
+   ]
+  },
+  {
+   "w": "starving",
+   "pos": "adjective",
+   "ipa": "/ˈstɑːrvɪŋ/",
+   "vi": "đói lả, đói cồn cào",
+   "explain": "Cách nói thân mật là mình rất, rất đói.",
+   "example": "I didn't have breakfast, so I'm starving now.",
+   "exampleVi": "Mình không ăn sáng nên giờ đói lả rồi.",
+   "collocations": [
+    "I'm starving.",
+    "absolutely starving",
+    "starving after the gym"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

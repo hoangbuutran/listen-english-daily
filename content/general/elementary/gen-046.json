@@ -1,0 +1,248 @@
+{
+ "id": "gen-046",
+ "area": "general",
+ "group": "elementary",
+ "order": 146,
+ "level": "elementary",
+ "topic": "Để lại một lời nhắn",
+ "title": "Leaving a message at the garage",
+ "titleVi": "Để lại lời nhắn ở tiệm sửa xe",
+ "scenario": "A woman calls a car repair shop to ask if her car will be ready before a weekend trip, and leaves a message for the busy mechanic.",
+ "tags": [
+  "phone call",
+  "message",
+  "car repair",
+  "phone number"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Laura",
+   "gender": "female",
+   "role": "Customer",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Dan",
+   "gender": "male",
+   "role": "Receptionist at a garage",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Good afternoon, Hill Street Garage. How can I help?",
+   "vi": "Xin chào, tiệm sửa xe Hill Street xin nghe. Tôi giúp gì được ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Hi. Could I speak to Mike, please? He's fixing my car.",
+   "vi": "Chào anh. Cho tôi gặp anh Mike được không? Anh ấy đang sửa xe cho tôi."
+  },
+  {
+   "s": "B",
+   "en": "I'm sorry, he's under a car right now. Can I take a message?",
+   "vi": "Xin lỗi chị, anh ấy đang chui dưới gầm xe. Chị có muốn để lại lời nhắn không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, please. My name's Laura Brown. It's about the blue Ford.",
+   "vi": "Vâng. Tôi tên là Laura Brown. Về chiếc Ford màu xanh."
+  },
+  {
+   "s": "B",
+   "en": "Laura Brown, blue Ford. Okay. What's the message?",
+   "vi": "Laura Brown, Ford xanh. Vâng. Chị muốn nhắn gì ạ?"
+  },
+  {
+   "s": "A",
+   "en": "I need to know if the car will be ready on Friday.",
+   "vi": "Tôi cần biết thứ Sáu xe có xong không."
+  },
+  {
+   "s": "B",
+   "en": "Is it urgent?",
+   "vi": "Có gấp lắm không chị?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. I'm driving to my sister's wedding early on Saturday.",
+   "vi": "Vâng. Sáng sớm thứ Bảy tôi phải lái xe đi đám cưới em gái."
+  },
+  {
+   "s": "B",
+   "en": "Oh, I see. I'll ask him to call you back today.",
+   "vi": "À, tôi hiểu rồi. Tôi sẽ nhắn anh ấy gọi lại cho chị trong hôm nay."
+  },
+  {
+   "s": "A",
+   "en": "Thanks. Can he call me after five? I'm at work until then.",
+   "vi": "Cảm ơn anh. Anh ấy gọi sau năm giờ được không? Trước đó tôi còn làm việc."
+  },
+  {
+   "s": "B",
+   "en": "Sure. What's the best number to call?",
+   "vi": "Được ạ. Gọi số nào thì tiện nhất cho chị?"
+  },
+  {
+   "s": "A",
+   "en": "It's oh seven seven, four five two, nine one eight.",
+   "vi": "Số là không bảy bảy, bốn năm hai, chín một tám."
+  },
+  {
+   "s": "B",
+   "en": "Let me repeat that. Oh seven seven, four five two, nine one eight.",
+   "vi": "Để tôi nhắc lại nhé. Không bảy bảy, bốn năm hai, chín một tám."
+  },
+  {
+   "s": "A",
+   "en": "That's right.",
+   "vi": "Đúng rồi."
+  },
+  {
+   "s": "B",
+   "en": "Got it. I'll give him the message as soon as he's free.",
+   "vi": "Tôi ghi lại rồi. Anh ấy rảnh tay là tôi chuyển lời ngay."
+  },
+  {
+   "s": "A",
+   "en": "Thank you so much. Bye.",
+   "vi": "Cảm ơn anh nhiều. Chào anh."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Can I take a message?",
+   "pos": "phrase",
+   "ipa": "/kən aɪ teɪk ə ˈmesɪdʒ/",
+   "vi": "Anh/chị có muốn để lại lời nhắn không?",
+   "explain": "Câu lịch sự khi người được gọi không nghe máy được và mình ghi lại lời nhắn.",
+   "example": "She's at lunch right now. Can I take a message?",
+   "exampleVi": "Chị ấy đang đi ăn trưa. Anh có muốn để lại lời nhắn không?",
+   "collocations": [
+    "take a message",
+    "leave a message",
+    "pass on a message"
+   ]
+  },
+  {
+   "w": "Could I speak to",
+   "pos": "phrase",
+   "ipa": "/kʊd aɪ spiːk tuː/",
+   "vi": "Cho tôi nói chuyện với...",
+   "explain": "Câu lịch sự để xin gặp một người cụ thể qua điện thoại.",
+   "example": "Hello, could I speak to the manager, please?",
+   "exampleVi": "Xin chào, cho tôi nói chuyện với quản lý được không?",
+   "collocations": [
+    "Could I speak to someone?",
+    "speak to the manager",
+    "May I speak to"
+   ]
+  },
+  {
+   "w": "ready",
+   "pos": "adjective",
+   "ipa": "/ˈredi/",
+   "vi": "xong, sẵn sàng",
+   "explain": "Đã làm xong và có thể nhận hoặc sử dụng.",
+   "example": "Your photos will be ready in about an hour.",
+   "exampleVi": "Khoảng một tiếng nữa ảnh của anh sẽ xong.",
+   "collocations": [
+    "be ready on time",
+    "get ready",
+    "ready to pick up"
+   ]
+  },
+  {
+   "w": "call you back",
+   "pos": "verb phrase",
+   "ipa": "/ˌkɔːl juː ˈbæk/",
+   "vi": "gọi lại cho bạn",
+   "explain": "Gọi điện lại cho người đã gọi mình trước đó.",
+   "example": "I'm on the bus now. Can I call you back in ten minutes?",
+   "exampleVi": "Mình đang trên xe buýt. Mười phút nữa mình gọi lại cho bạn được không?",
+   "collocations": [
+    "call you back later",
+    "ask him to call back",
+    "return a call"
+   ]
+  },
+  {
+   "w": "What's the best number to call?",
+   "pos": "phrase",
+   "ipa": "/wʌts ðə best ˈnʌmbər tə kɔːl/",
+   "vi": "Gọi số nào thì tiện nhất?",
+   "explain": "Câu hỏi để lấy số điện thoại dễ liên lạc nhất của ai đó.",
+   "example": "We'll text you when the table is ready. What's the best number to call?",
+   "exampleVi": "Khi có bàn chúng tôi sẽ nhắn tin cho anh. Gọi số nào thì tiện nhất ạ?",
+   "collocations": [
+    "the best number to reach you",
+    "a contact number",
+    "your phone number"
+   ]
+  },
+  {
+   "w": "repeat",
+   "pos": "verb",
+   "ipa": "/rɪˈpiːt/",
+   "vi": "nhắc lại",
+   "explain": "Nói lại một lần nữa để kiểm tra cho chính xác.",
+   "example": "Sorry, could you repeat your email address?",
+   "exampleVi": "Xin lỗi, anh nhắc lại địa chỉ email được không?",
+   "collocations": [
+    "repeat that",
+    "repeat the number",
+    "repeat after me"
+   ]
+  },
+  {
+   "w": "That's right",
+   "pos": "phrase",
+   "ipa": "/ðæts raɪt/",
+   "vi": "Đúng rồi",
+   "explain": "Xác nhận thông tin người kia vừa nói là chính xác.",
+   "example": "So your flight lands at six? — That's right.",
+   "exampleVi": "Vậy chuyến bay của anh hạ cánh lúc sáu giờ à? — Đúng rồi.",
+   "collocations": [
+    "Yes, that's right.",
+    "That's not right.",
+    "Is that right?"
+   ]
+  },
+  {
+   "w": "give him the message",
+   "pos": "verb phrase",
+   "ipa": "/ɡɪv hɪm ðə ˈmesɪdʒ/",
+   "vi": "chuyển lời nhắn cho anh ấy",
+   "explain": "Nói lại cho ai đó điều người khác nhờ nhắn.",
+   "example": "Your brother is out, but I'll give him the message tonight.",
+   "exampleVi": "Anh trai bạn đi vắng rồi, nhưng tối nay mình sẽ chuyển lời cho anh ấy.",
+   "collocations": [
+    "give someone the message",
+    "get the message",
+    "pass the message on"
+   ]
+  },
+  {
+   "w": "as soon as",
+   "pos": "conjunction",
+   "ipa": "/əz ˈsuːn əz/",
+   "vi": "ngay khi, vừa ... là",
+   "explain": "Chỉ một việc sẽ xảy ra ngay sau một việc khác.",
+   "example": "Text me as soon as you get home.",
+   "exampleVi": "Về đến nhà thì nhắn tin cho mình ngay nhé.",
+   "collocations": [
+    "as soon as possible",
+    "as soon as I can",
+    "as soon as he arrives"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

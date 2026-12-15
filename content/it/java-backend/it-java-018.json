@@ -1,0 +1,287 @@
+{
+ "id": "it-java-018",
+ "area": "it",
+ "group": "java-backend",
+ "order": 18,
+ "level": "upper-intermediate",
+ "topic": "spring",
+ "title": "Spring Security and Authentication",
+ "titleVi": "Spring Security và xác thực",
+ "scenario": "Before a Spring Boot 3 upgrade ships, a security engineer shows a developer that his migrated SecurityFilterChain ends with a permit-all catch-all and dropped the CSRF setting, and they redesign it as three deny-by-default chains.",
+ "tags": [
+  "spring-security",
+  "security-filter-chain",
+  "csrf",
+  "actuator",
+  "spring-boot-3-upgrade"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Laura",
+   "gender": "female",
+   "role": "Security engineer",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Sam",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Sam, before the Spring Boot three upgrade goes out, I ran a quick scan on the staging back office. Two things worry me.",
+   "vi": "Sam, trước khi bản nâng cấp Spring Boot 3 được release, mình đã chạy scan nhanh trên back office ở staging. Có hai chuyện làm mình lo."
+  },
+  {
+   "s": "B",
+   "en": "Uh-oh. Go ahead.",
+   "vi": "Ôi. Bạn nói đi."
+  },
+  {
+   "s": "A",
+   "en": "First, the actuator loggers endpoint and the new internal reports endpoint both answer without any login. They didn't before the upgrade.",
+   "vi": "Thứ nhất, endpoint loggers của actuator và endpoint internal reports mới đều trả về dữ liệu mà không cần đăng nhập. Trước khi nâng cấp thì không như vậy."
+  },
+  {
+   "s": "B",
+   "en": "That's odd. I rewrote the old adapter class as a security filter chain bean, because the adapter is gone in Spring Security six. The rules should be identical.",
+   "vi": "Lạ nhỉ. Mình đã viết lại class adapter cũ thành một bean security filter chain, vì adapter đã bị bỏ trong Spring Security 6. Các rule lẽ ra phải y hệt."
+  },
+  {
+   "s": "A",
+   "en": "Can you share your screen? There. The last rule says any request, permit all. Anything that isn't under the API path falls through to it.",
+   "vi": "Bạn share màn hình được không? Đây rồi. Rule cuối cùng là any request, permit all. Bất cứ gì không nằm dưới đường dẫn API đều rơi xuống rule đó."
+  },
+  {
+   "s": "B",
+   "en": "I grabbed that from an example to get the login page working. So the actuator and internal paths just matched the catch-all.",
+   "vi": "Mình copy từ một ví dụ để trang login chạy được. Vậy là các đường dẫn actuator và internal cứ thế khớp với rule bắt tất cả."
+  },
+  {
+   "s": "A",
+   "en": "Right. Rules are checked top to bottom, and the first match wins. I'd flip the default: end with deny all, and list every allowed path explicitly.",
+   "vi": "Đúng. Rule được kiểm tra từ trên xuống, và rule khớp đầu tiên sẽ thắng. Mình sẽ đảo mặc định lại: kết thúc bằng deny all, và liệt kê rõ từng đường dẫn được phép."
+  },
+  {
+   "s": "B",
+   "en": "Deny all? Won't that break things we forget about?",
+   "vi": "Deny all á? Như vậy không làm hỏng những thứ mình quên sao?"
+  },
+  {
+   "s": "A",
+   "en": "It will, loudly, in staging. That's the point. A new endpoint stays closed until someone decides who can call it, instead of being open by accident.",
+   "vi": "Có, và hỏng rõ ràng ngay trên staging. Đó chính là mục đích. Endpoint mới sẽ bị đóng cho tới khi có người quyết định ai được gọi nó, thay vì vô tình bị mở."
+  },
+  {
+   "s": "B",
+   "en": "Fair. And the actuator? Ops needs metrics and loggers.",
+   "vi": "Cũng đúng. Còn actuator thì sao? Team ops cần metrics và loggers."
+  },
+  {
+   "s": "A",
+   "en": "Give the actuator its own filter chain, matched with the endpoint request helper. Require the ops role, and leave only health public for the probes.",
+   "vi": "Cho actuator một filter chain riêng, khớp bằng helper EndpointRequest. Yêu cầu role ops, và chỉ để health là public cho các probe."
+  },
+  {
+   "s": "B",
+   "en": "Okay. What's the second thing?",
+   "vi": "Được. Chuyện thứ hai là gì?"
+  },
+  {
+   "s": "A",
+   "en": "The partner team says every POST now returns four oh three, even with a valid API key. GET requests are fine.",
+   "vi": "Team đối tác nói giờ mọi request POST đều trả về 403, kể cả khi có API key hợp lệ. Request GET thì vẫn bình thường.",
+   "say": "The partner team says every post request now returns four oh three, even with a valid API key. Get requests are fine."
+  },
+  {
+   "s": "B",
+   "en": "That sounds like CSRF. The old config disabled it inside the adapter, and I didn't carry that over.",
+   "vi": "Nghe giống CSRF. Config cũ tắt nó trong adapter, mà mình lại không chuyển phần đó sang."
+  },
+  {
+   "s": "A",
+   "en": "That's my guess too. But before you just switch it off, is there any session or cookie involved for those clients?",
+   "vi": "Mình cũng đoán vậy. Nhưng trước khi tắt nó đi, mấy client đó có dùng session hay cookie gì không?"
+  },
+  {
+   "s": "B",
+   "en": "No. The partner API is stateless; it sends an API key header on every request. The back office web UI uses a session cookie, though.",
+   "vi": "Không. Partner API là stateless, mỗi request đều gửi header API key. Nhưng web UI của back office thì dùng session cookie."
+  },
+  {
+   "s": "A",
+   "en": "Then disable CSRF only on the API chain, and keep it on for the web UI. Turning it off globally would expose the browser side to forged requests.",
+   "vi": "Vậy chỉ tắt CSRF trên chain của API, còn web UI thì giữ nguyên. Tắt toàn bộ sẽ khiến phía trình duyệt bị lộ trước các request giả mạo."
+  },
+  {
+   "s": "B",
+   "en": "Makes sense. And should partners get a four oh one when the key is missing, instead of a redirect to the login page?",
+   "vi": "Hợp lý. Mà khi thiếu key thì đối tác nên nhận 401, thay vì bị redirect sang trang login, đúng không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. On the API chain, configure an authentication entry point that returns four oh one. Redirects are for browsers.",
+   "vi": "Đúng. Trên chain của API, cấu hình một authentication entry point trả về 401. Redirect là dành cho trình duyệt."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Three chains, then: actuator, API and web, each ending in deny all. I'll add tests for every path, with and without credentials.",
+   "vi": "Được. Vậy là ba chain: actuator, API và web, chain nào cũng kết thúc bằng deny all. Mình sẽ thêm test cho mọi đường dẫn, có và không có thông tin xác thực."
+  },
+  {
+   "s": "A",
+   "en": "Great. Send me the PR, and I'll rerun the scan before we promote it to production.",
+   "vi": "Tốt. Gửi PR cho mình, mình sẽ chạy lại scan trước khi đưa lên production."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "goes out",
+   "pos": "phrasal verb",
+   "ipa": "/ɡoʊz aʊt/",
+   "vi": "được phát hành, được release",
+   "explain": "Một bản cập nhật hay tính năng được đưa tới người dùng.",
+   "example": "The new pricing page goes out to all users on Monday.",
+   "exampleVi": "Trang giá mới sẽ được phát hành cho tất cả người dùng vào thứ Hai.",
+   "collocations": [
+    "before it goes out",
+    "the release goes out"
+   ]
+  },
+  {
+   "w": "falls through",
+   "pos": "phrasal verb",
+   "ipa": "/fɔːlz θruː/",
+   "vi": "rơi xuống (nhánh mặc định)",
+   "explain": "Không khớp với điều kiện nào phía trên nên đi tiếp xuống quy tắc hoặc nhánh cuối cùng.",
+   "example": "Any status code we don't handle falls through to the generic error handler.",
+   "exampleVi": "Mã trạng thái nào mình không xử lý sẽ rơi xuống error handler chung.",
+   "collocations": [
+    "falls through to the default",
+    "falls through the rules"
+   ]
+  },
+  {
+   "w": "catch-all",
+   "pos": "noun",
+   "ipa": "/ˈkætʃ ɔːl/",
+   "vi": "quy tắc bắt tất cả",
+   "explain": "Quy tắc hoặc nhánh xử lý mọi trường hợp còn lại không khớp với quy tắc cụ thể nào.",
+   "example": "The catch-all route sends unknown paths to a not-found page.",
+   "exampleVi": "Route bắt tất cả đưa các đường dẫn lạ về trang không tìm thấy.",
+   "collocations": [
+    "a catch-all rule",
+    "the catch-all handler"
+   ]
+  },
+  {
+   "w": "the first match wins",
+   "pos": "phrase",
+   "ipa": "/ðə ˈfɝːst mætʃ wɪnz/",
+   "vi": "quy tắc khớp đầu tiên được áp dụng",
+   "explain": "Khi kiểm tra lần lượt nhiều quy tắc, quy tắc đầu tiên khớp sẽ quyết định kết quả.",
+   "example": "In our routing table the first match wins, so put specific routes at the top.",
+   "exampleVi": "Trong bảng routing của mình, quy tắc khớp đầu tiên được áp dụng, nên hãy đặt route cụ thể lên đầu.",
+   "collocations": [
+    "because the first match wins",
+    "where the first match wins"
+   ]
+  },
+  {
+   "w": "by accident",
+   "pos": "adverb phrase",
+   "ipa": "/baɪ ˈæksɪdənt/",
+   "vi": "một cách vô tình",
+   "explain": "Xảy ra mà không ai có ý định hay quyết định như vậy.",
+   "example": "The debug flag was enabled in production by accident.",
+   "exampleVi": "Cờ debug bị bật trên production một cách vô tình.",
+   "collocations": [
+    "open by accident",
+    "exposed by accident"
+   ]
+  },
+  {
+   "w": "carry that over",
+   "pos": "phrasal verb",
+   "ipa": "/ˈkæri ðæt ˈoʊvər/",
+   "vi": "chuyển phần đó sang",
+   "explain": "Mang một thiết lập hay phần việc từ phiên bản cũ sang phiên bản mới.",
+   "example": "The old pipeline had a cache step, but we forgot to carry that over.",
+   "exampleVi": "Pipeline cũ có bước cache, nhưng tụi mình quên chuyển phần đó sang.",
+   "collocations": [
+    "carry that over to",
+    "carry the settings over"
+   ]
+  },
+  {
+   "w": "stateless",
+   "pos": "adjective",
+   "ipa": "/ˈsteɪtləs/",
+   "vi": "không lưu trạng thái phiên",
+   "explain": "Server không giữ session; mỗi request tự mang đủ thông tin để xác thực.",
+   "example": "Because the service is stateless, we can add pods without sticky sessions.",
+   "exampleVi": "Vì service không lưu trạng thái nên mình có thể thêm pod mà không cần sticky session.",
+   "collocations": [
+    "a stateless API",
+    "keep it stateless",
+    "stateless authentication"
+   ]
+  },
+  {
+   "w": "forged requests",
+   "pos": "noun phrase",
+   "ipa": "/fɔːrdʒd rɪˈkwests/",
+   "vi": "request giả mạo",
+   "explain": "Request do trang độc hại khiến trình duyệt của người dùng gửi đi mà họ không biết.",
+   "example": "CSRF tokens stop forged requests coming from other websites.",
+   "exampleVi": "CSRF token ngăn các request giả mạo đến từ trang web khác.",
+   "collocations": [
+    "block forged requests",
+    "protect against forged requests"
+   ]
+  },
+  {
+   "w": "promote",
+   "pos": "verb",
+   "ipa": "/prəˈmoʊt/",
+   "vi": "đưa lên môi trường cao hơn",
+   "explain": "Chuyển một bản build đã kiểm tra từ staging lên production.",
+   "example": "We only promote a build after the smoke tests pass on staging.",
+   "exampleVi": "Tụi mình chỉ đưa một bản build lên khi smoke test trên staging đã pass.",
+   "collocations": [
+    "promote to production",
+    "promote a build",
+    "promote the release"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Security Reference: Java Configuration",
+   "url": "https://docs.spring.io/spring-security/reference/servlet/configuration/java.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Security Reference: Authorize HttpServletRequests",
+   "url": "https://docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Boot Reference: Actuator Endpoints",
+   "url": "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

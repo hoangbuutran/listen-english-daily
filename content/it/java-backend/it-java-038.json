@@ -1,0 +1,289 @@
+{
+ "id": "it-java-038",
+ "area": "it",
+ "group": "java-backend",
+ "order": 38,
+ "level": "advanced",
+ "topic": "database",
+ "title": "Database Transactions and Isolation",
+ "titleVi": "Transaction và isolation level trong database",
+ "scenario": "A database engineer and a backend developer investigate why a promo limited to a thousand redemptions recorded one thousand and thirteen under Read Committed; they rule out Repeatable Read because of write skew and choose Serializable on one method with retries outside the transaction.",
+ "tags": [
+  "postgresql",
+  "transactions",
+  "isolation-level",
+  "serializable",
+  "write-skew"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Grace",
+   "gender": "female",
+   "role": "Database engineer",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Tom",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Grace, marketing just told me the welcome-back promo was limited to a thousand redemptions, and we've recorded one thousand and thirteen. Finance wants to know how.",
+   "vi": "Grace, bên marketing vừa báo là chương trình khuyến mãi welcome-back bị giới hạn một nghìn lượt dùng, mà mình đã ghi nhận một nghìn không trăm mười ba lượt. Bên tài chính muốn biết tại sao."
+  },
+  {
+   "s": "A",
+   "en": "Walk me through the redemption code. What happens inside the transaction?",
+   "vi": "Bạn nói mình nghe từng bước code xử lý đổi mã đi. Bên trong transaction diễn ra những gì?"
+  },
+  {
+   "s": "B",
+   "en": "We count the existing redemptions for the campaign, check it's under a thousand, check this customer hasn't used it, then insert a new row. All in one @Transactional method.",
+   "vi": "Tụi mình đếm số lượt đã dùng của chiến dịch, kiểm tra xem còn dưới một nghìn không, kiểm tra khách này chưa dùng, rồi insert một dòng mới. Tất cả trong một method @Transactional.",
+   "say": "We count the existing redemptions for the campaign, check it's under a thousand, check this customer hasn't used it, then insert a new row. All in one at Transactional method."
+  },
+  {
+   "s": "A",
+   "en": "And the isolation level?",
+   "vi": "Còn isolation level thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Whatever the default is. We never set it.",
+   "vi": "Mặc định là gì thì là vậy. Tụi mình chưa bao giờ set nó."
+  },
+  {
+   "s": "A",
+   "en": "So Read Committed. Each statement only sees rows committed before it started. Near the end, several requests counted at the same moment, all saw room left, and all inserted.",
+   "vi": "Vậy là Read Committed. Mỗi câu lệnh chỉ thấy những dòng đã commit trước khi nó bắt đầu. Gần cuối đợt, nhiều request cùng đếm một lúc, đều thấy còn chỗ, và đều insert."
+  },
+  {
+   "s": "B",
+   "en": "I assumed the transaction would protect us. Would Repeatable Read fix it?",
+   "vi": "Mình cứ tưởng transaction sẽ bảo vệ mình. Vậy Repeatable Read có sửa được không?"
+  },
+  {
+   "s": "A",
+   "en": "Not here. In Postgres, Repeatable Read gives each transaction a stable snapshot, but the two transactions insert different rows, so nothing conflicts. It's a write skew.",
+   "vi": "Trường hợp này thì không. Trong Postgres, Repeatable Read cho mỗi transaction một snapshot ổn định, nhưng hai transaction insert hai dòng khác nhau, nên không có gì xung đột cả. Đây là write skew."
+  },
+  {
+   "s": "B",
+   "en": "Hmm. What about a unique constraint, then?",
+   "vi": "Hừm. Vậy dùng unique constraint thì sao?"
+  },
+  {
+   "s": "A",
+   "en": "That covers one redemption per customer, and you should add it anyway. But no constraint can express a limit of a thousand rows.",
+   "vi": "Cái đó giải quyết được chuyện mỗi khách chỉ dùng một lần, và đằng nào bạn cũng nên thêm nó. Nhưng không constraint nào diễn tả được giới hạn một nghìn dòng."
+  },
+  {
+   "s": "B",
+   "en": "And Serializable? I've always heard it's slow and full of locks.",
+   "vi": "Còn Serializable thì sao? Mình nghe hoài là nó chậm và đầy lock.",
+   "say": "And serialize-able? I've always heard it's slow and full of locks."
+  },
+  {
+   "s": "A",
+   "en": "Not in Postgres. It tracks read and write dependencies, and if the result might not match any serial order, it aborts one transaction with a serialization failure.",
+   "vi": "Trong Postgres thì không phải vậy. Nó theo dõi các phụ thuộc đọc ghi, và nếu kết quả có thể không khớp với bất kỳ thứ tự tuần tự nào, nó sẽ hủy một transaction với lỗi serialization failure."
+  },
+  {
+   "s": "B",
+   "en": "Aborts? So some customers would just get an error?",
+   "vi": "Hủy luôn á? Vậy là một số khách sẽ nhận lỗi thôi sao?"
+  },
+  {
+   "s": "A",
+   "en": "Only if you don't retry. The deal with Serializable is simple: be ready to rerun the whole transaction whenever you get SQL state four zero zero zero one.",
+   "vi": "Chỉ khi bạn không retry thôi. Quy tắc với Serializable rất đơn giản: luôn sẵn sàng chạy lại toàn bộ transaction mỗi khi nhận SQL state 40001.",
+   "say": "Only if you don't retry. The deal with serialize-able is simple: be ready to rerun the whole transaction whenever you get SQL state four zero zero zero one."
+  },
+  {
+   "s": "B",
+   "en": "Then the retry has to sit outside the @Transactional method. Inside it, we'd be retrying in a transaction that's already doomed.",
+   "vi": "Vậy phần retry phải nằm bên ngoài method @Transactional. Nếu ở bên trong thì mình đang retry trong một transaction đã chắc chắn thất bại rồi.",
+   "say": "Then the retry has to sit outside the at Transactional method. Inside it, we'd be retrying in a transaction that's already doomed."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Wrap the call from outside, three attempts with a bit of jitter. And keep the transaction short: no emails, no HTTP calls in there.",
+   "vi": "Chính xác. Bọc lời gọi từ bên ngoài, ba lần thử kèm một chút jitter. Và giữ transaction thật ngắn: không gửi email, không gọi HTTP trong đó."
+  },
+  {
+   "s": "B",
+   "en": "Shouldn't we just make the whole service Serializable, to be safe?",
+   "vi": "Hay mình cho cả service chạy Serializable luôn cho chắc?",
+   "say": "Shouldn't we just make the whole service serialize-able, to be safe?"
+  },
+  {
+   "s": "A",
+   "en": "I'd rather not. More transactions would fail and retry for nothing. Set it on the redemption method, and make sure every redemption insert goes through it.",
+   "vi": "Mình nghĩ không nên. Sẽ có thêm nhiều transaction fail và retry mà chẳng được gì. Chỉ set nó cho method đổi mã, và đảm bảo mọi lệnh insert lượt đổi mã đều đi qua method đó."
+  },
+  {
+   "s": "B",
+   "en": "OK. Serializable on redemption only, retry outside the transaction, a unique constraint per customer, and a metric for serialization failures.",
+   "vi": "Được. Serializable chỉ cho phần đổi mã, retry bên ngoài transaction, unique constraint cho mỗi khách, và một metric cho lỗi serialization.",
+   "say": "OK. serialize-able on redemption only, retry outside the transaction, a unique constraint per customer, and a metric for serialization failures."
+  },
+  {
+   "s": "A",
+   "en": "And a concurrency test that fires two hundred parallel redemptions at a cap of fifty. If it ever records fifty-one, the build fails.",
+   "vi": "Thêm một concurrency test bắn hai trăm lượt đổi mã song song vào giới hạn năm mươi. Nếu có lúc nào nó ghi nhận năm mươi mốt thì build fail."
+  },
+  {
+   "s": "B",
+   "en": "I'll pair with QA on that test today. Then I'll write a short note for finance explaining the extra thirteen.",
+   "vi": "Hôm nay mình sẽ ngồi cùng QA viết test đó. Rồi mình sẽ viết một ghi chú ngắn cho bên tài chính giải thích mười ba lượt dư."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "cap",
+   "pos": "noun",
+   "ipa": "/kæp/",
+   "vi": "mức trần, giới hạn tối đa",
+   "explain": "Con số tối đa không được vượt quá, ví dụ số lượt dùng mã giảm giá.",
+   "example": "We put a cap of five hundred requests per minute on each API key.",
+   "exampleVi": "Tụi mình đặt mức trần năm trăm request mỗi phút cho mỗi API key.",
+   "collocations": [
+    "a hard cap",
+    "put a cap on",
+    "raise the cap"
+   ]
+  },
+  {
+   "w": "walk me through",
+   "pos": "phrasal verb",
+   "ipa": "/wɑːk miː θruː/",
+   "vi": "giải thích cho tôi từng bước",
+   "explain": "Nhờ ai đó trình bày chi tiết một quy trình hoặc đoạn code.",
+   "example": "Can you walk me through how the token refresh works?",
+   "exampleVi": "Bạn giải thích cho mình từng bước cách refresh token hoạt động được không?",
+   "collocations": [
+    "walk me through it",
+    "walk someone through the code"
+   ]
+  },
+  {
+   "w": "isolation level",
+   "pos": "noun phrase",
+   "ipa": "/ˌaɪsəˈleɪʃən ˈlevəl/",
+   "vi": "mức cô lập transaction",
+   "explain": "Quy định một transaction thấy được bao nhiêu thay đổi của các transaction chạy song song.",
+   "example": "We raised the isolation level only for the reporting job that needs a consistent view.",
+   "exampleVi": "Tụi mình chỉ tăng mức cô lập cho job báo cáo cần một góc nhìn nhất quán.",
+   "collocations": [
+    "set the isolation level",
+    "default isolation level",
+    "higher isolation level"
+   ]
+  },
+  {
+   "w": "snapshot",
+   "pos": "noun",
+   "ipa": "/ˈsnæpʃɑːt/",
+   "vi": "ảnh chụp dữ liệu",
+   "explain": "Trạng thái dữ liệu tại một thời điểm mà transaction nhìn thấy.",
+   "example": "The export reads from a single snapshot, so totals always match the details.",
+   "exampleVi": "Bản export đọc từ một snapshot duy nhất, nên tổng số luôn khớp với chi tiết.",
+   "collocations": [
+    "a consistent snapshot",
+    "take a snapshot",
+    "snapshot isolation"
+   ]
+  },
+  {
+   "w": "write skew",
+   "pos": "noun phrase",
+   "ipa": "/raɪt skjuː/",
+   "vi": "write skew, lệch do ghi song song",
+   "explain": "Hai transaction đọc cùng dữ liệu, mỗi bên ghi vào dòng khác nhau, và kết quả chung vi phạm một quy tắc.",
+   "example": "Write skew let two doctors go off call at the same time, leaving nobody on duty.",
+   "exampleVi": "Write skew khiến hai bác sĩ cùng nghỉ trực một lúc, không còn ai trực.",
+   "collocations": [
+    "a write skew anomaly",
+    "prevent write skew",
+    "classic write skew"
+   ]
+  },
+  {
+   "w": "serialization failure",
+   "pos": "noun phrase",
+   "ipa": "/ˌsɪriələˈzeɪʃən ˈfeɪljər/",
+   "vi": "lỗi tuần tự hóa transaction",
+   "explain": "Lỗi database trả về khi không thể đảm bảo kết quả như chạy tuần tự; ứng dụng cần chạy lại transaction.",
+   "example": "The dashboard shows a small spike in serialization failures during the morning rush.",
+   "exampleVi": "Dashboard cho thấy lỗi tuần tự hóa tăng nhẹ vào giờ cao điểm buổi sáng.",
+   "collocations": [
+    "handle a serialization failure",
+    "retry on serialization failure"
+   ]
+  },
+  {
+   "w": "doomed",
+   "pos": "adjective",
+   "ipa": "/duːmd/",
+   "vi": "chắc chắn thất bại",
+   "explain": "Không còn cách nào thành công nữa.",
+   "example": "Once the connection dropped, the upload was doomed, so we restart it from the last chunk.",
+   "exampleVi": "Khi mất kết nối là lần upload đó chắc chắn thất bại, nên tụi mình chạy lại từ đoạn cuối.",
+   "collocations": [
+    "doomed to fail",
+    "already doomed"
+   ]
+  },
+  {
+   "w": "jitter",
+   "pos": "noun",
+   "ipa": "/ˈdʒɪtər/",
+   "vi": "độ trễ ngẫu nhiên",
+   "explain": "Một khoảng chờ ngẫu nhiên thêm vào giữa các lần retry để các client không thử lại cùng lúc.",
+   "example": "Add jitter to the backoff, or every client will retry at exactly the same second.",
+   "exampleVi": "Thêm độ trễ ngẫu nhiên vào backoff, không thì mọi client sẽ retry đúng cùng một giây.",
+   "collocations": [
+    "add jitter",
+    "backoff with jitter",
+    "random jitter"
+   ]
+  },
+  {
+   "w": "to be safe",
+   "pos": "expression",
+   "ipa": "/tə biː seɪf/",
+   "vi": "cho chắc ăn",
+   "explain": "Làm thêm một việc để phòng rủi ro, dù có thể không cần.",
+   "example": "Let's take a backup before the upgrade, just to be safe.",
+   "exampleVi": "Mình backup trước khi nâng cấp nhé, cho chắc ăn.",
+   "collocations": [
+    "just to be safe",
+    "to be on the safe side"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "PostgreSQL Documentation: Transaction Isolation",
+   "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Framework Reference: Using @Transactional",
+   "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

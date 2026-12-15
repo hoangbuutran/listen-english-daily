@@ -1,0 +1,243 @@
+{
+ "id": "gen-057",
+ "area": "general",
+ "group": "elementary",
+ "order": 157,
+ "level": "elementary",
+ "topic": "directions",
+ "title": "Can you send me directions?",
+ "titleVi": "Gửi đường đi cho mình nhé",
+ "scenario": "Anna can't find the team-dinner restaurant hidden in an alley, so her coworker Minh shares his location and guides her by phone using landmarks.",
+ "tags": [
+  "directions",
+  "maps app",
+  "location sharing",
+  "phone call"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Anna",
+   "gender": "female",
+   "role": "Coworker looking for the restaurant",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Coworker at the restaurant",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi Minh. I'm trying to find the restaurant for the team dinner.",
+   "vi": "Chào Minh. Mình đang tìm nhà hàng cho buổi ăn tối của team."
+  },
+  {
+   "s": "B",
+   "en": "Oh, can't you find it? It's a bit hidden.",
+   "vi": "Ồ, bạn không tìm thấy à? Chỗ đó hơi khuất."
+  },
+  {
+   "s": "A",
+   "en": "No. The map says I'm here, but all I can see is a bank.",
+   "vi": "Ừ. Bản đồ nói mình tới nơi rồi, mà mình chỉ thấy một cái ngân hàng."
+  },
+  {
+   "s": "B",
+   "en": "Yeah, everyone says that. The restaurant is in a little alley behind the bank.",
+   "vi": "Ai tới lần đầu cũng vậy. Nhà hàng nằm trong một con hẻm nhỏ phía sau ngân hàng."
+  },
+  {
+   "s": "A",
+   "en": "An alley? Can you send me directions?",
+   "vi": "Một con hẻm à? Bạn gửi đường đi cho mình được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. I'll share my location with you right now.",
+   "vi": "Được. Mình chia sẻ vị trí của mình cho bạn ngay đây."
+  },
+  {
+   "s": "A",
+   "en": "Thanks. Oh, I got it. There's a red pin on my map.",
+   "vi": "Cảm ơn. À, nhận được rồi. Có cái ghim đỏ trên bản đồ của mình."
+  },
+  {
+   "s": "B",
+   "en": "Good. Now go to the right side of the bank.",
+   "vi": "Tốt. Giờ bạn đi vòng qua phía bên phải ngân hàng."
+  },
+  {
+   "s": "A",
+   "en": "Okay. I see a narrow street with lots of motorbikes.",
+   "vi": "Ừ. Mình thấy một con đường hẹp, nhiều xe máy lắm."
+  },
+  {
+   "s": "B",
+   "en": "That's it. Walk past the motorbikes, about fifty meters.",
+   "vi": "Đúng nó đó. Đi qua chỗ mấy chiếc xe máy, khoảng năm mươi mét."
+  },
+  {
+   "s": "A",
+   "en": "Hmm, the blue dot on my map is going the wrong way.",
+   "vi": "Hừm, cái chấm xanh trên bản đồ của mình đang chạy sai hướng."
+  },
+  {
+   "s": "B",
+   "en": "Don't trust the dot in alleys. Look for yellow lanterns instead.",
+   "vi": "Trong hẻm thì đừng tin cái chấm đó. Bạn tìm mấy cái đèn lồng vàng ấy."
+  },
+  {
+   "s": "A",
+   "en": "Yellow lanterns. Oh! I see them. And I can smell the food!",
+   "vi": "Đèn lồng vàng. A! Mình thấy rồi. Còn ngửi thấy mùi đồ ăn nữa!"
+  },
+  {
+   "s": "B",
+   "en": "Ha! Come on in. We saved you a seat by the window.",
+   "vi": "Ha! Vào đi. Tụi mình giữ cho bạn một chỗ cạnh cửa sổ rồi."
+  },
+  {
+   "s": "A",
+   "en": "Thanks. Next time I'll ask for the pin before I leave home.",
+   "vi": "Cảm ơn nhé. Lần sau mình sẽ xin cái ghim trước khi ra khỏi nhà."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "hidden",
+   "pos": "adjective",
+   "ipa": "/ˈhɪdn/",
+   "vi": "khuất, khó thấy",
+   "explain": "Nằm ở chỗ khó nhìn thấy hoặc khó tìm.",
+   "example": "There's a hidden café on the top floor of that old building.",
+   "exampleVi": "Có một quán cà phê nằm khuất trên tầng thượng tòa nhà cũ đó.",
+   "collocations": [
+    "a hidden gem",
+    "hidden behind the trees",
+    "well hidden"
+   ]
+  },
+  {
+   "w": "alley",
+   "pos": "noun",
+   "ipa": "/ˈæli/",
+   "vi": "con hẻm, ngõ",
+   "explain": "Con đường nhỏ, hẹp nằm giữa hoặc phía sau các tòa nhà.",
+   "example": "My grandmother lives at the end of a quiet alley.",
+   "exampleVi": "Bà tôi sống ở cuối một con hẻm yên tĩnh.",
+   "collocations": [
+    "a narrow alley",
+    "down the alley",
+    "an alley behind the market"
+   ]
+  },
+  {
+   "w": "send me directions",
+   "pos": "verb phrase",
+   "ipa": "/send miː dəˈrekʃənz/",
+   "vi": "gửi đường đi cho tôi",
+   "explain": "Nhờ ai đó gửi hướng dẫn hoặc bản đồ cách đi đến một nơi.",
+   "example": "I've never been to your house. Can you send me directions?",
+   "exampleVi": "Mình chưa đến nhà bạn bao giờ. Bạn gửi đường đi cho mình nhé?",
+   "collocations": [
+    "give directions",
+    "ask for directions",
+    "follow the directions"
+   ]
+  },
+  {
+   "w": "share my location",
+   "pos": "verb phrase",
+   "ipa": "/ʃer maɪ loʊˈkeɪʃn/",
+   "vi": "chia sẻ vị trí của tôi",
+   "explain": "Dùng điện thoại gửi cho người khác biết mình đang ở đâu.",
+   "example": "I'll share my location so you can see when I'm close.",
+   "exampleVi": "Mình sẽ chia sẻ vị trí để bạn biết khi nào mình tới gần.",
+   "collocations": [
+    "share your live location",
+    "turn on location sharing",
+    "stop sharing my location"
+   ]
+  },
+  {
+   "w": "pin",
+   "pos": "noun",
+   "ipa": "/pɪn/",
+   "vi": "ghim (đánh dấu trên bản đồ)",
+   "explain": "Dấu hiệu đánh dấu một địa điểm trên bản đồ điện thoại.",
+   "example": "Send me a pin and I'll meet you there.",
+   "exampleVi": "Gửi mình cái ghim vị trí rồi mình gặp bạn ở đó.",
+   "collocations": [
+    "drop a pin",
+    "send a pin",
+    "a pin on the map"
+   ]
+  },
+  {
+   "w": "narrow",
+   "pos": "adjective",
+   "ipa": "/ˈnæroʊ/",
+   "vi": "hẹp",
+   "explain": "Có chiều ngang nhỏ, không rộng.",
+   "example": "The road is too narrow for two cars.",
+   "exampleVi": "Con đường quá hẹp, hai xe không đi được.",
+   "collocations": [
+    "a narrow street",
+    "a narrow bridge",
+    "narrow stairs"
+   ]
+  },
+  {
+   "w": "walk past",
+   "pos": "phrasal verb",
+   "ipa": "/wɔːk pæst/",
+   "vi": "đi ngang qua",
+   "explain": "Đi bộ qua một chỗ mà không dừng lại.",
+   "example": "Walk past the school and you'll see my house.",
+   "exampleVi": "Đi ngang qua trường học là bạn sẽ thấy nhà mình.",
+   "collocations": [
+    "walk past the shop",
+    "walk right past it",
+    "walk past each other"
+   ]
+  },
+  {
+   "w": "the wrong way",
+   "pos": "phrase",
+   "ipa": "/ðə rɔːŋ weɪ/",
+   "vi": "sai hướng",
+   "explain": "Đi theo hướng không đúng với nơi cần đến.",
+   "example": "We drove the wrong way for ten minutes before we noticed.",
+   "exampleVi": "Chúng tôi lái xe sai hướng mười phút mới nhận ra.",
+   "collocations": [
+    "go the wrong way",
+    "turn the wrong way",
+    "the right way"
+   ]
+  },
+  {
+   "w": "saved you a seat",
+   "pos": "verb phrase",
+   "ipa": "/seɪvd juː ə siːt/",
+   "vi": "giữ chỗ cho bạn",
+   "explain": "Giữ một chỗ ngồi trống để dành cho người đến sau.",
+   "example": "Don't worry, I saved you a seat in the front row.",
+   "exampleVi": "Đừng lo, mình giữ cho bạn một chỗ ở hàng đầu rồi.",
+   "collocations": [
+    "save someone a seat",
+    "save a table",
+    "save a place in line"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

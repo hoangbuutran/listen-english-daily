@@ -1,0 +1,290 @@
+{
+ "id": "it-interview-0004",
+ "area": "it",
+ "group": "job-interview",
+ "order": 4,
+ "level": "upper-intermediate",
+ "topic": "job-interview",
+ "title": "Tell me about a disagreement with a teammate",
+ "titleVi": "Kể về một lần bất đồng với đồng nghiệp",
+ "scenario": "In a behavioral interview, a mobile developer tells a STAR-style story about a backend colleague whose API changes kept breaking the app, how he handled it badly at first, then fixed it with a one-on-one, versioning and contract tests.",
+ "tags": [
+  "job interview",
+  "behavioral interview",
+  "conflict",
+  "teamwork",
+  "star method"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Kate",
+   "gender": "female",
+   "role": "Engineering manager",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Candidate, mobile developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Let's move on to some behavioral questions. Tell me about a time you had a serious disagreement with a teammate.",
+   "vi": "Mình chuyển sang vài câu hỏi hành vi nhé. Anh kể về một lần anh bất đồng nghiêm trọng với một đồng nghiệp."
+  },
+  {
+   "s": "B",
+   "en": "Sure. At my last company, I built the mobile app for a delivery service, and a backend colleague owned the API it used.",
+   "vi": "Vâng. Ở công ty cũ, tôi làm app mobile cho một dịch vụ giao hàng, còn một đồng nghiệp backend phụ trách API mà app dùng."
+  },
+  {
+   "s": "A",
+   "en": "Okay.",
+   "vi": "Ừm."
+  },
+  {
+   "s": "B",
+   "en": "Several times, he renamed fields in the API responses without telling us. Twice, the app crashed in production right after his deploy.",
+   "vi": "Nhiều lần anh ấy đổi tên field trong response của API mà không báo. Có hai lần app bị crash trên production ngay sau khi anh ấy deploy."
+  },
+  {
+   "s": "A",
+   "en": "That sounds frustrating. How did you handle it?",
+   "vi": "Nghe bực mình thật. Anh đã xử lý thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "Honestly, not well at first. I complained about it in the team channel, and he got quite defensive.",
+   "vi": "Thật lòng mà nói, lúc đầu tôi xử lý không tốt. Tôi phàn nàn trong channel của team, và anh ấy phản ứng khá gay gắt."
+  },
+  {
+   "s": "A",
+   "en": "I appreciate the honesty. What did you do next?",
+   "vi": "Tôi trân trọng sự thẳng thắn của anh. Sau đó anh làm gì?"
+  },
+  {
+   "s": "B",
+   "en": "I realized a public argument wouldn't help, so I asked him for a one-on-one over coffee. At first, I mostly listened.",
+   "vi": "Tôi nhận ra cãi nhau công khai chẳng giúp được gì, nên tôi rủ anh ấy đi cà phê nói chuyện riêng. Lúc đầu tôi chủ yếu lắng nghe."
+  },
+  {
+   "s": "A",
+   "en": "And what did you learn?",
+   "vi": "Và anh hiểu ra điều gì?"
+  },
+  {
+   "s": "B",
+   "en": "That he was under pressure too. The web team kept asking for changes, and he didn't know the app read those fields directly.",
+   "vi": "Rằng anh ấy cũng đang chịu áp lực. Team web liên tục yêu cầu thay đổi, và anh ấy không biết app đọc trực tiếp các field đó."
+  },
+  {
+   "s": "A",
+   "en": "So it wasn't bad intent, more a lack of visibility.",
+   "vi": "Vậy không phải là cố ý, mà là thiếu thông tin cho nhau."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. So I suggested two things: a new API version for breaking changes, and contract tests in his pipeline that fail if a response changes shape.",
+   "vi": "Chính xác. Nên tôi đề xuất hai việc: tạo version API mới cho những thay đổi gây lỗi, và contract test trong pipeline của anh ấy, sẽ fail nếu cấu trúc response thay đổi."
+  },
+  {
+   "s": "A",
+   "en": "How did he react? Some people don't like extra checks on their work.",
+   "vi": "Anh ấy phản ứng thế nào? Có người không thích bị kiểm tra thêm."
+  },
+  {
+   "s": "B",
+   "en": "He was skeptical about the extra work, so I offered to write the first tests myself. Once they caught a real mistake, he was on board.",
+   "vi": "Anh ấy ngại vì phải làm thêm việc, nên tôi xin tự viết mấy bài test đầu tiên. Khi chúng bắt được một lỗi thật, anh ấy ủng hộ hẳn."
+  },
+  {
+   "s": "A",
+   "en": "And the result?",
+   "vi": "Còn kết quả?"
+  },
+  {
+   "s": "B",
+   "en": "Over the next two quarters, we had zero crashes caused by API changes. And we actually became good friends.",
+   "vi": "Trong hai quý sau đó, không có lần crash nào do thay đổi API. Và thật ra chúng tôi còn thành bạn tốt."
+  },
+  {
+   "s": "A",
+   "en": "Nice. If it happened again, what would you do differently?",
+   "vi": "Hay đấy. Nếu chuyện này lặp lại, anh sẽ làm gì khác đi?"
+  },
+  {
+   "s": "B",
+   "en": "I'd go to him directly from the start instead of venting in a public channel. That cost us a couple of weeks of trust.",
+   "vi": "Tôi sẽ nói thẳng với anh ấy ngay từ đầu thay vì xả bực trong channel chung. Việc đó làm chúng tôi mất vài tuần mới lấy lại được lòng tin."
+  },
+  {
+   "s": "A",
+   "en": "And what if he'd refused to cooperate?",
+   "vi": "Còn nếu anh ấy từ chối hợp tác thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Then I'd take it to our lead, but with facts: the incidents, the impact on users and the fix I'd proposed. Not as a complaint about him.",
+   "vi": "Thì tôi sẽ đưa lên trưởng nhóm, nhưng kèm dữ kiện: các sự cố, ảnh hưởng tới người dùng và giải pháp tôi đã đề xuất. Chứ không phải để phàn nàn về anh ấy."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "disagreement",
+   "pos": "noun",
+   "ipa": "/ˌdɪsəˈɡriːmənt/",
+   "vi": "sự bất đồng",
+   "explain": "Tình huống hai người có ý kiến khác nhau về một việc.",
+   "example": "We had a small disagreement about the database schema.",
+   "exampleVi": "Chúng tôi có chút bất đồng về schema của database.",
+   "collocations": [
+    "have a disagreement",
+    "a disagreement about something",
+    "resolve a disagreement"
+   ]
+  },
+  {
+   "w": "defensive",
+   "pos": "adjective",
+   "ipa": "/dɪˈfensɪv/",
+   "vi": "phản ứng tự vệ, gay gắt",
+   "explain": "Phản ứng như thể đang bị tấn công khi bị góp ý hay chỉ trích.",
+   "example": "Try not to get defensive when someone comments on your pull request.",
+   "exampleVi": "Cố đừng phản ứng gay gắt khi ai đó góp ý pull request của bạn.",
+   "collocations": [
+    "get defensive",
+    "sound defensive",
+    "a defensive reaction"
+   ]
+  },
+  {
+   "w": "one-on-one",
+   "pos": "noun",
+   "ipa": "/ˌwʌn ɑːn ˈwʌn/",
+   "vi": "buổi nói chuyện riêng hai người",
+   "explain": "Cuộc gặp riêng giữa hai người, thường giữa quản lý và nhân viên.",
+   "example": "My manager and I have a one-on-one every Thursday.",
+   "exampleVi": "Quản lý và tôi có buổi nói chuyện riêng vào mỗi thứ Năm.",
+   "collocations": [
+    "a weekly one-on-one",
+    "ask for a one-on-one",
+    "in a one-on-one"
+   ]
+  },
+  {
+   "w": "under pressure",
+   "pos": "phrase",
+   "ipa": "/ˈʌndər ˈpreʃər/",
+   "vi": "chịu áp lực",
+   "explain": "Phải làm việc trong tình trạng căng thẳng, bị thúc ép.",
+   "example": "The team was under pressure to finish before the holiday sale.",
+   "exampleVi": "Team chịu áp lực phải hoàn thành trước đợt giảm giá dịp lễ.",
+   "collocations": [
+    "be under pressure",
+    "work under pressure",
+    "under a lot of pressure"
+   ]
+  },
+  {
+   "w": "bad intent",
+   "pos": "noun phrase",
+   "ipa": "/bæd ɪnˈtent/",
+   "vi": "ý xấu, cố tình",
+   "explain": "Mục đích xấu khi làm một việc gì đó.",
+   "example": "Most bugs come from tight deadlines, not bad intent.",
+   "exampleVi": "Phần lớn bug đến từ deadline gấp chứ không phải do cố ý.",
+   "collocations": [
+    "assume no bad intent",
+    "without bad intent",
+    "not bad intent"
+   ]
+  },
+  {
+   "w": "breaking changes",
+   "pos": "noun phrase",
+   "ipa": "/ˈbreɪkɪŋ ˈtʃeɪndʒɪz/",
+   "vi": "thay đổi gây lỗi tương thích",
+   "explain": "Thay đổi làm cho code hoặc ứng dụng đang dùng phiên bản cũ bị hỏng.",
+   "example": "Version three of the library has several breaking changes.",
+   "exampleVi": "Phiên bản ba của thư viện có nhiều thay đổi không tương thích ngược.",
+   "collocations": [
+    "introduce breaking changes",
+    "avoid breaking changes",
+    "a list of breaking changes"
+   ]
+  },
+  {
+   "w": "skeptical",
+   "pos": "adjective",
+   "ipa": "/ˈskeptɪkəl/",
+   "vi": "hoài nghi",
+   "explain": "Chưa tin rằng điều gì đó là đúng hoặc có ích.",
+   "example": "The team was skeptical about rewriting the app in a new framework.",
+   "exampleVi": "Team hoài nghi về việc viết lại app bằng framework mới.",
+   "collocations": [
+    "be skeptical about",
+    "a bit skeptical",
+    "remain skeptical"
+   ]
+  },
+  {
+   "w": "on board",
+   "pos": "phrase",
+   "ipa": "/ɑːn ˈbɔːrd/",
+   "vi": "đồng thuận, ủng hộ",
+   "explain": "Đồng ý và sẵn sàng tham gia một kế hoạch.",
+   "example": "Once the designers were on board, the redesign moved fast.",
+   "exampleVi": "Khi các designer đã đồng thuận thì việc thiết kế lại diễn ra rất nhanh.",
+   "collocations": [
+    "be on board",
+    "get someone on board",
+    "fully on board"
+   ]
+  },
+  {
+   "w": "venting",
+   "pos": "noun / verb",
+   "ipa": "/ˈventɪŋ/",
+   "vi": "xả bực, trút giận",
+   "explain": "Nói ra sự bực bội để cảm thấy nhẹ nhõm hơn.",
+   "example": "Venting to a friend is fine, but don't do it in the team chat.",
+   "exampleVi": "Xả bực với bạn bè thì được, nhưng đừng làm vậy trong chat của team.",
+   "collocations": [
+    "stop venting",
+    "venting about work",
+    "vent your frustration"
+   ]
+  },
+  {
+   "w": "cooperate",
+   "pos": "verb",
+   "ipa": "/koʊˈɑːpəreɪt/",
+   "vi": "hợp tác",
+   "explain": "Cùng làm việc với người khác để đạt mục tiêu chung.",
+   "example": "The vendor cooperated fully during the security audit.",
+   "exampleVi": "Nhà cung cấp đã hợp tác đầy đủ trong đợt kiểm tra bảo mật.",
+   "collocations": [
+    "cooperate with someone",
+    "refuse to cooperate",
+    "cooperate fully"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Using the STAR method for your next behavioral interview — MIT Career Advising & Professional Development",
+   "url": "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

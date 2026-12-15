@@ -1,0 +1,268 @@
+{
+ "id": "gen-067",
+ "area": "general",
+ "group": "elementary",
+ "order": 167,
+ "level": "elementary",
+ "topic": "services",
+ "title": "Sending a fragile package",
+ "titleVi": "Gửi một gói hàng dễ vỡ",
+ "scenario": "A woman sends her grandmother's old teapot to her sister; the shipping clerk says a towel isn't enough, adds bubble wrap and a stronger box, and suggests insurance.",
+ "tags": [
+  "parcel",
+  "shipping",
+  "fragile",
+  "insurance",
+  "services"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sam",
+   "gender": "male",
+   "role": "Shipping clerk",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Anna",
+   "gender": "female",
+   "role": "Customer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi there. What are you sending today?",
+   "vi": "Chào chị. Hôm nay chị muốn gửi gì ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Just this box. It's my grandma's old teapot, for my sister in Chicago.",
+   "vi": "Chỉ cái hộp này thôi. Đó là cái ấm trà cũ của bà tôi, gửi cho em gái tôi ở Chicago."
+  },
+  {
+   "s": "A",
+   "en": "A teapot? Can I check how it's packed?",
+   "vi": "Ấm trà à? Tôi kiểm tra xem chị đóng gói thế nào được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. I just wrapped it in a towel.",
+   "vi": "Được chứ. Tôi chỉ quấn nó trong một cái khăn thôi."
+  },
+  {
+   "s": "A",
+   "en": "Hmm, that's not enough. It could break on the way.",
+   "vi": "Hừm, vậy chưa đủ đâu. Nó có thể bị vỡ trên đường đi."
+  },
+  {
+   "s": "B",
+   "en": "Oh no. It's really special to us. What should I do?",
+   "vi": "Ôi không. Nó rất có ý nghĩa với chị em tôi. Tôi nên làm sao đây?"
+  },
+  {
+   "s": "A",
+   "en": "We can add bubble wrap and use a stronger box. That's five dollars.",
+   "vi": "Chúng tôi có thể thêm màng bọc chống sốc và dùng một cái hộp chắc hơn. Năm đô ạ."
+  },
+  {
+   "s": "B",
+   "en": "Yes, please do that.",
+   "vi": "Vâng, anh làm giúp tôi nhé."
+  },
+  {
+   "s": "A",
+   "en": "I'll also put fragile stickers on every side.",
+   "vi": "Tôi cũng sẽ dán nhãn hàng dễ vỡ lên tất cả các mặt."
+  },
+  {
+   "s": "B",
+   "en": "Thanks. There's no rush. What's the cheapest way to send it?",
+   "vi": "Cảm ơn anh. Tôi không gấp đâu. Cách gửi nào rẻ nhất?"
+  },
+  {
+   "s": "A",
+   "en": "Standard delivery. It's eighteen dollars and takes about a week.",
+   "vi": "Giao hàng tiêu chuẩn. Mười tám đô, mất khoảng một tuần."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Should I get insurance too?",
+   "vi": "Được. Tôi có nên mua thêm bảo hiểm không?"
+  },
+  {
+   "s": "A",
+   "en": "For something special, I'd say yes. It's three dollars and covers up to two hundred.",
+   "vi": "Với đồ quý thì tôi nghĩ là nên. Ba đô, bảo hiểm tới hai trăm đô."
+  },
+  {
+   "s": "B",
+   "en": "Okay, I'll take it. Better safe than sorry.",
+   "vi": "Được, tôi mua. Cẩn tắc vô áy náy mà."
+  },
+  {
+   "s": "A",
+   "en": "Great. Here's your receipt with the tracking number. You can follow it online.",
+   "vi": "Xong rồi. Đây là biên lai có mã vận đơn. Chị có thể theo dõi trên mạng."
+  },
+  {
+   "s": "B",
+   "en": "Perfect. I'll send the number to my sister right now.",
+   "vi": "Tuyệt. Tôi sẽ gửi mã này cho em gái ngay bây giờ."
+  },
+  {
+   "s": "A",
+   "en": "Good idea. She'll need to sign for it when it arrives.",
+   "vi": "Ý hay đấy. Khi hàng tới, cô ấy sẽ phải ký nhận."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "wrap",
+   "pos": "verb",
+   "ipa": "/ræp/",
+   "vi": "gói, quấn",
+   "explain": "Bọc một vật bằng giấy, vải hoặc màng để bảo vệ hoặc trang trí.",
+   "example": "Wrap the glasses in newspaper before you put them in the box.",
+   "exampleVi": "Quấn mấy cái ly bằng giấy báo trước khi cho vào hộp.",
+   "collocations": [
+    "wrap a present",
+    "wrap it in paper",
+    "wrap it carefully"
+   ]
+  },
+  {
+   "w": "on the way",
+   "pos": "phrase",
+   "ipa": "/ɑːn ðə weɪ/",
+   "vi": "trên đường đi",
+   "explain": "Trong lúc đang di chuyển từ nơi này tới nơi khác.",
+   "example": "The cake got damaged on the way to the party.",
+   "exampleVi": "Cái bánh bị hỏng trên đường tới bữa tiệc.",
+   "collocations": [
+    "break on the way",
+    "stop on the way",
+    "get lost on the way"
+   ]
+  },
+  {
+   "w": "bubble wrap",
+   "pos": "noun",
+   "ipa": "/ˈbʌbəl ræp/",
+   "vi": "màng bọc chống sốc (bóng khí)",
+   "explain": "Tấm nhựa có nhiều bong bóng khí nhỏ, dùng để bọc đồ dễ vỡ.",
+   "example": "Kids love popping bubble wrap.",
+   "exampleVi": "Trẻ con rất thích bóp nổ màng bọc bóng khí.",
+   "collocations": [
+    "a sheet of bubble wrap",
+    "wrap it in bubble wrap",
+    "extra bubble wrap"
+   ]
+  },
+  {
+   "w": "fragile",
+   "pos": "adjective",
+   "ipa": "/ˈfrædʒəl/",
+   "vi": "dễ vỡ",
+   "explain": "Dễ bị bể hoặc hỏng, cần cẩn thận khi cầm hoặc vận chuyển.",
+   "example": "Be careful with that box. It's fragile.",
+   "exampleVi": "Cẩn thận với cái hộp đó. Đồ dễ vỡ đấy.",
+   "collocations": [
+    "fragile items",
+    "handle fragile goods",
+    "a fragile sticker"
+   ]
+  },
+  {
+   "w": "no rush",
+   "pos": "phrase",
+   "ipa": "/noʊ rʌʃ/",
+   "vi": "không gấp",
+   "explain": "Không cần làm nhanh, có thể từ từ.",
+   "example": "Send me the photos when you can. There's no rush.",
+   "exampleVi": "Khi nào tiện thì gửi ảnh cho mình. Không gấp đâu.",
+   "collocations": [
+    "there's no rush",
+    "no rush at all",
+    "no rush, take your time"
+   ]
+  },
+  {
+   "w": "insurance",
+   "pos": "noun",
+   "ipa": "/ɪnˈʃʊrəns/",
+   "vi": "bảo hiểm",
+   "explain": "Khoản trả thêm để được bồi thường nếu đồ bị mất hoặc hỏng.",
+   "example": "Does the price include travel insurance?",
+   "exampleVi": "Giá này đã bao gồm bảo hiểm du lịch chưa?",
+   "collocations": [
+    "buy insurance",
+    "travel insurance",
+    "shipping insurance"
+   ]
+  },
+  {
+   "w": "cover",
+   "pos": "verb",
+   "ipa": "/ˈkʌvər/",
+   "vi": "chi trả, bảo hiểm cho",
+   "explain": "Bảo hiểm sẽ trả tiền cho một khoản thiệt hại nào đó.",
+   "example": "My phone insurance doesn't cover water damage.",
+   "exampleVi": "Bảo hiểm điện thoại của tôi không chi trả hư hỏng do nước.",
+   "collocations": [
+    "cover the cost",
+    "cover up to",
+    "cover damage"
+   ]
+  },
+  {
+   "w": "better safe than sorry",
+   "pos": "idiom",
+   "ipa": "/ˈbetər seɪf ðən ˈsɑːri/",
+   "vi": "cẩn tắc vô áy náy",
+   "explain": "Cẩn thận trước vẫn hơn là sau này phải hối tiếc.",
+   "example": "I'll bring a jacket. Better safe than sorry.",
+   "exampleVi": "Mình sẽ mang áo khoác. Cẩn tắc vô áy náy.",
+   "collocations": [
+    "better safe than sorry, right",
+    "it's better to be safe than sorry",
+    "as they say, better safe than sorry"
+   ]
+  },
+  {
+   "w": "tracking number",
+   "pos": "noun phrase",
+   "ipa": "/ˈtrækɪŋ ˌnʌmbər/",
+   "vi": "mã vận đơn",
+   "explain": "Dãy số dùng để theo dõi gói hàng đang ở đâu.",
+   "example": "Enter the tracking number on the website to see where your order is.",
+   "exampleVi": "Nhập mã vận đơn trên trang web để xem đơn hàng đang ở đâu.",
+   "collocations": [
+    "send the tracking number",
+    "check the tracking number",
+    "a tracking number for the package"
+   ]
+  },
+  {
+   "w": "sign for",
+   "pos": "phrasal verb",
+   "ipa": "/saɪn fɔːr/",
+   "vi": "ký nhận",
+   "explain": "Ký tên để xác nhận bạn đã nhận được gói hàng.",
+   "example": "Someone has to be home to sign for the package.",
+   "exampleVi": "Phải có người ở nhà để ký nhận gói hàng.",
+   "collocations": [
+    "sign for a package",
+    "sign for a delivery",
+    "someone to sign for it"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

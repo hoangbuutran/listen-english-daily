@@ -1,0 +1,287 @@
+{
+ "id": "it-java-009",
+ "area": "it",
+ "group": "java-backend",
+ "order": 9,
+ "level": "advanced",
+ "topic": "core-java-jvm",
+ "title": "CompletableFuture and Asynchronous Programming",
+ "titleVi": "CompletableFuture và lập trình bất đồng bộ",
+ "scenario": "A senior developer helps a teammate find why parallelizing three downstream calls with CompletableFuture made the product page slower, and they add a proper executor, per-call timeouts and fallbacks.",
+ "tags": [
+  "concurrency",
+  "completablefuture",
+  "async",
+  "timeouts",
+  "virtual-threads",
+  "latency"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Chris",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Phuong",
+   "gender": "female",
+   "role": "Senior backend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Phuong, do you have a minute? The product page got slower after I parallelized the downstream calls, which is the opposite of what I expected.",
+   "vi": "Chị Phương, chị rảnh một phút không ạ? Trang sản phẩm chậm đi sau khi em cho các lời gọi downstream chạy song song, ngược hẳn với điều em mong đợi."
+  },
+  {
+   "s": "B",
+   "en": "How much slower are we talking?",
+   "vi": "Chậm cỡ nào vậy em?"
+  },
+  {
+   "s": "A",
+   "en": "P99 went from about a hundred and eighty milliseconds to three seconds during the evening peak. The median barely moved.",
+   "vi": "P99 tăng từ khoảng một trăm tám mươi mili giây lên ba giây vào giờ cao điểm buổi tối. Còn median thì gần như không đổi.",
+   "say": "P ninety-nine went from about a hundred and eighty milliseconds to three seconds during the evening peak. The median barely moved."
+  },
+  {
+   "s": "B",
+   "en": "How are you starting the three calls? supplyAsync with no executor?",
+   "vi": "Em khởi chạy ba lời gọi đó thế nào? supplyAsync mà không truyền executor à?",
+   "say": "How are you starting the three calls? Supply async with no executor?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. Pricing, inventory and reviews each get a supplyAsync, then I join all three. It's much cleaner than the old sequential code.",
+   "vi": "Dạ đúng. Pricing, inventory và reviews mỗi cái một supplyAsync, rồi em join cả ba. Gọn hơn nhiều so với code tuần tự cũ.",
+   "say": "Yes. Pricing, inventory and reviews each get a supply async, then I join all three. It's much cleaner than the old sequential code."
+  },
+  {
+   "s": "B",
+   "en": "Cleaner, sure. But without an executor, those tasks run on the common ForkJoinPool. On a four-core pod, that's only three threads for the whole JVM.",
+   "vi": "Gọn thì gọn thật. Nhưng không có executor thì các task đó chạy trên common ForkJoinPool. Trên pod bốn core, cả JVM chỉ có ba thread thôi.",
+   "say": "Cleaner, sure. But without an executor, those tasks run on the common fork join pool. On a four-core pod, that's only three threads for the whole JVM."
+  },
+  {
+   "s": "A",
+   "en": "Only three? But each call is just waiting on HTTP. It isn't doing any real work.",
+   "vi": "Có ba thôi ạ? Nhưng mỗi lời gọi chỉ là chờ HTTP, có làm việc gì nặng đâu."
+  },
+  {
+   "s": "B",
+   "en": "That's the problem. A thread blocked on a socket is still a busy thread. When reviews slows down to two seconds, the pool fills up and every request queues behind it.",
+   "vi": "Vấn đề chính là ở đó. Thread bị block chờ socket thì vẫn là thread đang bận. Khi reviews chậm lên hai giây, pool đầy và mọi request phải xếp hàng phía sau."
+  },
+  {
+   "s": "A",
+   "en": "Oh. And anything else using the common pool, like parallel streams, gets stuck in the same line.",
+   "vi": "Ồ. Vậy mấy thứ khác cũng dùng common pool, như parallel stream, cũng kẹt chung hàng luôn."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. So step one: pass an executor that's meant for blocking calls. We're on Java 21, so a virtual-thread-per-task executor fits nicely.",
+   "vi": "Đúng vậy. Nên bước một: truyền vào một executor dành cho các lời gọi blocking. Mình đang dùng Java 21, nên executor tạo một virtual thread cho mỗi task là rất hợp.",
+   "say": "Exactly. So step one: pass an executor that's meant for blocking calls. We're on Java twenty-one, so a virtual-thread-per-task executor fits nicely."
+  },
+  {
+   "s": "A",
+   "en": "Wouldn't that let us flood the reviews service with unlimited calls?",
+   "vi": "Như vậy có làm mình bắn không giới hạn request sang service reviews không chị?"
+  },
+  {
+   "s": "B",
+   "en": "Good question. The HTTP client's connection pool already caps concurrency per host. If it didn't, I'd add a semaphore, not go back to a tiny fixed pool.",
+   "vi": "Câu hỏi hay. Connection pool của HTTP client đã giới hạn số kết nối đồng thời cho mỗi host rồi. Nếu không có, chị sẽ thêm semaphore chứ không quay về một fixed pool bé tí."
+  },
+  {
+   "s": "A",
+   "en": "Got it. And the join? Right now, if reviews hangs, the whole page hangs with it.",
+   "vi": "Em hiểu rồi. Còn join thì sao? Hiện giờ nếu reviews bị treo thì cả trang treo theo."
+  },
+  {
+   "s": "B",
+   "en": "Give each call its own deadline. Reviews are nice to have, so use completeOnTimeout with an empty list after three hundred milliseconds.",
+   "vi": "Cho mỗi lời gọi một deadline riêng. Reviews có thì tốt, không có cũng được, nên dùng completeOnTimeout trả về list rỗng sau ba trăm mili giây.",
+   "say": "Give each call its own deadline. Reviews are nice to have, so use complete on timeout with an empty list after three hundred milliseconds."
+  },
+  {
+   "s": "A",
+   "en": "And pricing? We can't show a product without a price.",
+   "vi": "Còn pricing thì sao chị? Mình không thể hiển thị sản phẩm mà không có giá."
+  },
+  {
+   "s": "B",
+   "en": "Then orTimeout on pricing, and let it fail the request with a clear error. Add exceptionally on inventory, so a failure there shows availability as unknown instead of a five hundred.",
+   "vi": "Vậy dùng orTimeout cho pricing, và để nó làm request lỗi với thông báo rõ ràng. Thêm exceptionally cho inventory, để nếu lỗi thì hiển thị tình trạng hàng là chưa rõ thay vì lỗi năm trăm.",
+   "say": "Then or timeout on pricing, and let it fail the request with a clear error. Add exceptionally on inventory, so a failure there shows availability as unknown instead of a five hundred."
+  },
+  {
+   "s": "A",
+   "en": "What about structured concurrency? I read that it handles cancellation much better.",
+   "vi": "Còn structured concurrency thì sao ạ? Em đọc thấy nó xử lý việc hủy task tốt hơn nhiều."
+  },
+  {
+   "s": "B",
+   "en": "It does, but it's still a preview API in Java 21. I'm not putting a preview feature on our busiest page. Let's revisit it once it's final.",
+   "vi": "Đúng là vậy, nhưng trong Java 21 nó vẫn là preview API. Chị không đưa tính năng preview lên trang đông người dùng nhất của mình đâu. Khi nào nó chính thức thì mình xem lại.",
+   "say": "It does, but it's still a preview API in Java twenty-one. I'm not putting a preview feature on our busiest page. Let's revisit it once it's final."
+  },
+  {
+   "s": "A",
+   "en": "Fair enough. I'll add the executor and the timeouts, then rerun the load test with reviews artificially slowed to two seconds.",
+   "vi": "Hợp lý ạ. Em sẽ thêm executor và các timeout, rồi chạy lại load test, cố tình cho reviews chậm hai giây."
+  },
+  {
+   "s": "B",
+   "en": "Perfect. If p99 stays under three hundred milliseconds in that test, we ship it.",
+   "vi": "Tuyệt. Nếu trong bài test đó p99 vẫn dưới ba trăm mili giây thì mình ship.",
+   "say": "Perfect. If P ninety-nine stays under three hundred milliseconds in that test, we ship it."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "downstream",
+   "pos": "adjective",
+   "ipa": "/ˌdaʊnˈstriːm/",
+   "vi": "phía sau, service được gọi tới",
+   "explain": "Các service mà service của mình gọi tới để lấy dữ liệu hoặc nhờ xử lý.",
+   "example": "One slow downstream dependency can drag down the whole API.",
+   "exampleVi": "Chỉ một dependency phía sau chậm cũng có thể kéo cả API chậm theo.",
+   "collocations": [
+    "downstream service",
+    "downstream call",
+    "upstream and downstream"
+   ]
+  },
+  {
+   "w": "barely moved",
+   "pos": "verb phrase",
+   "ipa": "/ˈberli muːvd/",
+   "vi": "gần như không thay đổi",
+   "explain": "Một chỉ số chỉ thay đổi rất ít, gần như đứng yên.",
+   "example": "We doubled the cache size, but the hit rate barely moved.",
+   "exampleVi": "Bọn mình tăng gấp đôi cache mà hit rate gần như không đổi.",
+   "collocations": [
+    "the numbers barely moved",
+    "barely changed"
+   ]
+  },
+  {
+   "w": "fills up",
+   "pos": "phrasal verb",
+   "ipa": "/fɪlz ʌp/",
+   "vi": "bị đầy",
+   "explain": "Một pool, queue hay ổ đĩa dùng hết sức chứa.",
+   "example": "When the connection pool fills up, new requests wait for a free connection.",
+   "exampleVi": "Khi connection pool đầy, request mới phải chờ kết nối rảnh.",
+   "collocations": [
+    "the queue fills up",
+    "the disk fills up"
+   ]
+  },
+  {
+   "w": "fits nicely",
+   "pos": "verb phrase",
+   "ipa": "/fɪts ˈnaɪsli/",
+   "vi": "rất phù hợp",
+   "explain": "Một giải pháp hợp gọn gàng với tình huống hoặc hệ thống hiện có.",
+   "example": "The new library fits nicely into our existing build.",
+   "exampleVi": "Thư viện mới rất hợp với quy trình build hiện tại của mình.",
+   "collocations": [
+    "fit nicely with",
+    "fits the use case"
+   ]
+  },
+  {
+   "w": "caps",
+   "pos": "verb",
+   "ipa": "/kæps/",
+   "vi": "giới hạn, chặn trần",
+   "explain": "Đặt mức tối đa cho một giá trị như số kết nối hay số request.",
+   "example": "The gateway caps each client at a hundred requests per second.",
+   "exampleVi": "Gateway giới hạn mỗi client ở một trăm request mỗi giây.",
+   "collocations": [
+    "cap the pool size",
+    "a hard cap",
+    "capped at"
+   ]
+  },
+  {
+   "w": "deadline",
+   "pos": "noun",
+   "ipa": "/ˈdedlaɪn/",
+   "vi": "thời hạn chờ tối đa",
+   "explain": "Thời gian lâu nhất mà một lời gọi được phép chạy trước khi bị coi là thất bại.",
+   "example": "Every outgoing call should have a deadline shorter than the user's patience.",
+   "exampleVi": "Mọi lời gọi ra ngoài nên có thời hạn ngắn hơn sức chờ của người dùng.",
+   "collocations": [
+    "set a deadline",
+    "miss the deadline",
+    "per-call deadline"
+   ]
+  },
+  {
+   "w": "nice to have",
+   "pos": "phrase",
+   "ipa": "/naɪs tə hæv/",
+   "vi": "có thì tốt, không bắt buộc",
+   "explain": "Thứ có giá trị nhưng không thiết yếu, thiếu cũng không sao.",
+   "example": "Dark mode is nice to have, but login has to work first.",
+   "exampleVi": "Dark mode có thì tốt, nhưng đăng nhập phải chạy được trước đã.",
+   "collocations": [
+    "a nice-to-have feature",
+    "must-have versus nice to have"
+   ]
+  },
+  {
+   "w": "preview API",
+   "pos": "noun phrase",
+   "ipa": "/ˈpriːvjuː ˌeɪpiːˈaɪ/",
+   "vi": "API thử nghiệm (preview)",
+   "explain": "Tính năng của JDK chưa chính thức, phải bật cờ mới dùng được và có thể thay đổi.",
+   "example": "We avoid any preview API in production because it may change in the next release.",
+   "exampleVi": "Bọn mình tránh mọi preview API trên production vì nó có thể thay đổi ở bản sau.",
+   "collocations": [
+    "enable preview",
+    "preview feature",
+    "final in a later release"
+   ]
+  },
+  {
+   "w": "fair enough",
+   "pos": "expression",
+   "ipa": "/fer ɪˈnʌf/",
+   "vi": "cũng hợp lý",
+   "explain": "Câu đồng ý khi thấy lý lẽ của người kia đúng.",
+   "example": "Fair enough, let's keep the old endpoint until the mobile app updates.",
+   "exampleVi": "Cũng hợp lý, cứ giữ endpoint cũ cho tới khi app mobile cập nhật.",
+   "collocations": [
+    "that's fair enough",
+    "fair point"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Java SE 21 API — CompletableFuture",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Java SE 21 Core Libraries — Virtual Threads",
+   "url": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

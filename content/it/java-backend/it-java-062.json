@@ -1,0 +1,299 @@
+{
+ "id": "it-java-062",
+ "area": "it",
+ "group": "java-backend",
+ "order": 62,
+ "level": "advanced",
+ "topic": "performance",
+ "title": "Diagnosing High Memory Consumption",
+ "titleVi": "Chẩn đoán tình trạng tiêu thụ bộ nhớ cao",
+ "scenario": "A document service is OOM-killed although its heap looks healthy; a platform engineer and a senior developer use Native Memory Tracking to find unbounded direct-buffer usage from a new upload client and agree on a memory budget.",
+ "tags": [
+  "memory",
+  "native-memory-tracking",
+  "direct-buffers",
+  "containers",
+  "jcmd"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Platform engineer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Senior Java developer",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Daniel, the document service was OOM-killed twice last night, both times near peak. The pod limit is four gigabytes, and resident memory climbs to about three point seven before it dies.",
+   "vi": "Daniel, document service bị OOM kill hai lần tối qua, cả hai lần đều gần giờ cao điểm. Limit của pod là bốn gigabyte, mà resident memory leo lên khoảng ba phẩy bảy rồi pod chết.",
+   "say": "Daniel, the document service was OOM killed twice last night, both times near peak. The pod limit is four gigabytes, and resident memory climbs to about three point seven before it dies."
+  },
+  {
+   "s": "B",
+   "en": "That's what confuses me. The heap is limited to two gigs, and after a full collection the old generation sits around one point one. This morning's heap dump shows nothing that stands out.",
+   "vi": "Đó chính là chỗ mình thấy khó hiểu. Heap bị giới hạn ở hai gig, và sau full GC thì old generation chỉ khoảng một phẩy một. Heap dump sáng nay cũng chẳng có gì nổi bật cả."
+  },
+  {
+   "s": "A",
+   "en": "I believe you. But the heap is only one slice of the footprint. There's metaspace, the code cache, thread stacks, GC bookkeeping, and anything allocated off-heap.",
+   "vi": "Mình tin bạn. Nhưng heap chỉ là một phần trong tổng bộ nhớ thôi. Còn metaspace, code cache, stack của các thread, dữ liệu quản lý của GC, và mọi thứ được cấp phát off-heap nữa."
+  },
+  {
+   "s": "B",
+   "en": "Sure, but all of that is usually a few hundred megabytes. We're missing well over a gigabyte here.",
+   "vi": "Đúng, nhưng tất cả chỗ đó thường chỉ vài trăm megabyte. Ở đây mình đang hụt hơn một gigabyte lận."
+  },
+  {
+   "s": "A",
+   "en": "Which is why I enabled Native Memory Tracking in summary mode on one canary pod. I took a baseline at nine, and a diff three hours later.",
+   "vi": "Vì vậy mình đã bật Native Memory Tracking ở chế độ summary trên một pod canary. Mình lấy baseline lúc chín giờ, và lấy diff ba tiếng sau đó."
+  },
+  {
+   "s": "B",
+   "en": "On a production pod? Doesn't that cost five to ten percent in performance?",
+   "vi": "Trên pod production luôn á? Cái đó không làm giảm năm tới mười phần trăm hiệu năng sao?"
+  },
+  {
+   "s": "A",
+   "en": "It does, so it's one pod out of eight, and it's coming off tonight. The diff was worth it, though. The category called Other grew by about nine hundred megabytes.",
+   "vi": "Có, nên mình chỉ bật trên một trong tám pod, và tối nay sẽ tắt. Nhưng bản diff đáng công lắm. Mục có tên Other tăng khoảng chín trăm megabyte."
+  },
+  {
+   "s": "B",
+   "en": "Other? That's not a very helpful name.",
+   "vi": "Other á? Cái tên chẳng nói lên được gì."
+  },
+  {
+   "s": "A",
+   "en": "It's where direct byte buffers show up. Thread stacks grew a little too, but the real jump is direct memory, and it lines up with the upload traffic.",
+   "vi": "Đó là chỗ direct byte buffer được tính vào. Stack của thread cũng tăng chút ít, nhưng cú nhảy thật sự là direct memory, và nó khớp với lưu lượng upload."
+  },
+  {
+   "s": "B",
+   "en": "Oh. The new storage client. When we upload a generated PDF, it copies the whole file into a direct buffer first. Some of those contracts are over fifty megabytes.",
+   "vi": "À. Cái storage client mới. Khi upload một file PDF vừa tạo, nó copy nguyên cả file vào một direct buffer trước. Có mấy hợp đồng nặng hơn năm mươi megabyte."
+  },
+  {
+   "s": "A",
+   "en": "And with twenty uploads in flight, that's a gigabyte of native memory that no heap dump will ever show you.",
+   "vi": "Và với hai mươi lượt upload đang chạy cùng lúc, đó là một gigabyte native memory mà heap dump sẽ không bao giờ cho bạn thấy."
+  },
+  {
+   "s": "B",
+   "en": "But wouldn't direct memory hit its own limit and throw an OutOfMemoryError before the container gets killed?",
+   "vi": "Nhưng chẳng lẽ direct memory không chạm giới hạn riêng của nó và ném OutOfMemoryError trước khi container bị kill sao?",
+   "say": "But wouldn't direct memory hit its own limit and throw an out of memory error before the container gets killed?"
+  },
+  {
+   "s": "A",
+   "en": "Only if that limit is below what the pod can afford. We never set MaxDirectMemorySize, so the JVM allows roughly as much direct memory as heap.",
+   "vi": "Chỉ khi giới hạn đó thấp hơn mức pod chịu được. Mình chưa bao giờ set MaxDirectMemorySize, nên JVM cho phép direct memory lớn xấp xỉ bằng heap.",
+   "say": "Only if that limit is below what the pod can afford. We never set max direct memory size, so the JVM allows roughly as much direct memory as heap."
+  },
+  {
+   "s": "B",
+   "en": "So two gigs of heap, up to two more of direct memory, plus everything else. That never fits in four. It isn't a leak at all. It's a memory budget nobody wrote down.",
+   "vi": "Vậy là hai gig heap, thêm tối đa hai gig direct memory, cộng mọi thứ khác. Không đời nào vừa trong bốn gig. Hoàn toàn không phải memory leak. Đó là một ngân sách bộ nhớ mà chưa ai ghi ra."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Which also means raising the container limit to six gigs would only move the cliff further away.",
+   "vi": "Chính xác. Điều đó cũng có nghĩa là tăng limit của container lên sáu gig chỉ đẩy vực xa ra thêm một chút thôi."
+  },
+  {
+   "s": "B",
+   "en": "Agreed. But capping direct memory on its own isn't enough either. We'd just trade the OOM kill for an OutOfMemoryError in the upload path.",
+   "vi": "Đồng ý. Nhưng chỉ giới hạn direct memory thôi thì cũng chưa đủ. Mình sẽ chỉ đổi OOM kill thành OutOfMemoryError ở luồng upload.",
+   "say": "Agreed. But capping direct memory on its own isn't enough either. We'd just trade the O O M kill for an out of memory error in the upload path."
+  },
+  {
+   "s": "A",
+   "en": "Right, so we do both. Cap it at five hundred twelve megs as a guardrail, and change the client to stream uploads in eight-megabyte parts instead of buffering whole files.",
+   "vi": "Đúng, nên mình làm cả hai. Giới hạn nó ở năm trăm mười hai mega để làm rào chắn, và sửa client để stream upload theo từng phần tám megabyte thay vì buffer nguyên file."
+  },
+  {
+   "s": "B",
+   "en": "I'll make that change and limit concurrent uploads per pod to ten. What about memory that NMT can't see, like allocations inside native libraries?",
+   "vi": "Mình sẽ sửa phần đó và giới hạn số upload đồng thời mỗi pod là mười. Còn phần bộ nhớ mà NMT không thấy được, như cấp phát bên trong các native library thì sao?",
+   "say": "I'll make that change and limit concurrent uploads per pod to ten. What about memory that N M T can't see, like allocations inside native libraries?"
+  },
+  {
+   "s": "A",
+   "en": "If NMT's committed total stops explaining resident memory, we'll compare pmap snapshots over time. For now, the numbers add up, so I wouldn't go down that road yet.",
+   "vi": "Nếu tổng committed của NMT không còn giải thích được resident memory, mình sẽ so sánh các snapshot pmap theo thời gian. Còn hiện tại số liệu đã khớp, nên mình chưa cần đi theo hướng đó.",
+   "say": "If N M T's committed total stops explaining resident memory, we'll compare P map snapshots over time. For now, the numbers add up, so I wouldn't go down that road yet."
+  },
+  {
+   "s": "B",
+   "en": "Makes sense. Can we also put heap, direct memory and resident memory on one dashboard, so the next person doesn't start with a heap dump like I did?",
+   "vi": "Hợp lý. Mình đưa heap, direct memory và resident memory lên cùng một dashboard được không, để người sau không bắt đầu bằng heap dump như mình?"
+  },
+  {
+   "s": "A",
+   "en": "Good idea. I'll set it up, and we'll check the canary again after two days of peak traffic.",
+   "vi": "Ý hay đó. Mình sẽ làm dashboard, và tụi mình kiểm tra lại pod canary sau hai ngày chạy traffic cao điểm."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "stands out",
+   "pos": "phrasal verb",
+   "ipa": "/stændz aʊt/",
+   "vi": "nổi bật, đập vào mắt",
+   "explain": "Dễ nhận thấy hơn hẳn những thứ xung quanh, thường là dấu hiệu bất thường.",
+   "example": "One endpoint stands out in the latency chart because it's ten times slower.",
+   "exampleVi": "Một endpoint nổi bật trên biểu đồ latency vì nó chậm gấp mười lần.",
+   "collocations": [
+    "nothing stands out",
+    "one thing stands out",
+    "stands out in the data"
+   ]
+  },
+  {
+   "w": "footprint",
+   "pos": "noun",
+   "ipa": "/ˈfʊtprɪnt/",
+   "vi": "tổng lượng tài nguyên chiếm dụng",
+   "explain": "Toàn bộ bộ nhớ (hoặc tài nguyên) mà một tiến trình thực sự sử dụng, không chỉ riêng heap.",
+   "example": "Switching to a smaller base image reduced the memory footprint of each container.",
+   "exampleVi": "Chuyển sang base image nhỏ hơn đã giảm lượng bộ nhớ mà mỗi container chiếm dụng.",
+   "collocations": [
+    "memory footprint",
+    "reduce the footprint",
+    "total footprint"
+   ]
+  },
+  {
+   "w": "off-heap",
+   "pos": "adjective / adverb",
+   "ipa": "/ˌɑːf ˈhiːp/",
+   "vi": "nằm ngoài heap",
+   "explain": "Bộ nhớ được cấp phát bên ngoài Java heap, nên Garbage Collector và heap dump không quản lý hay thấy được trực tiếp.",
+   "example": "The library keeps its buffers off-heap to avoid copying data twice.",
+   "exampleVi": "Thư viện đó giữ buffer ở ngoài heap để tránh phải copy dữ liệu hai lần.",
+   "collocations": [
+    "off-heap memory",
+    "allocate off-heap",
+    "off-heap buffers"
+   ]
+  },
+  {
+   "w": "canary",
+   "pos": "noun",
+   "ipa": "/kəˈneri/",
+   "vi": "bản canary, instance thử nghiệm trên production",
+   "explain": "Một hoặc vài instance trên production được dùng để thử thay đổi hay cấu hình trước khi áp dụng cho tất cả.",
+   "example": "We'll enable the new flag on one canary first and compare its error rate.",
+   "exampleVi": "Tụi mình sẽ bật flag mới trên một instance canary trước rồi so sánh tỉ lệ lỗi.",
+   "collocations": [
+    "canary pod",
+    "canary release",
+    "watch the canary"
+   ]
+  },
+  {
+   "w": "baseline",
+   "pos": "noun",
+   "ipa": "/ˈbeɪslaɪn/",
+   "vi": "mốc so sánh ban đầu",
+   "explain": "Số liệu ghi lại tại một thời điểm để sau đó so sánh xem cái gì đã thay đổi.",
+   "example": "Record a baseline before the load test so you can see how much memory it adds.",
+   "exampleVi": "Hãy ghi lại một mốc ban đầu trước load test để thấy nó làm tăng bao nhiêu bộ nhớ.",
+   "collocations": [
+    "take a baseline",
+    "compare against the baseline",
+    "baseline measurement"
+   ]
+  },
+  {
+   "w": "lines up with",
+   "pos": "phrasal verb",
+   "ipa": "/laɪnz ʌp wɪð/",
+   "vi": "khớp với, trùng với",
+   "explain": "Hai hiện tượng xảy ra cùng lúc hoặc cùng xu hướng, gợi ý rằng chúng có liên quan.",
+   "example": "The spike in errors lines up with the moment the cache was flushed.",
+   "exampleVi": "Đợt tăng lỗi khớp đúng với thời điểm cache bị xóa.",
+   "collocations": [
+    "lines up with the deploy",
+    "line up nicely with",
+    "doesn't line up with"
+   ]
+  },
+  {
+   "w": "in flight",
+   "pos": "phrase",
+   "ipa": "/ɪn flaɪt/",
+   "vi": "đang được xử lý dở",
+   "explain": "Các request hoặc tác vụ đã bắt đầu nhưng chưa xong tại một thời điểm.",
+   "example": "During shutdown, the service waits for requests in flight to finish.",
+   "exampleVi": "Khi tắt, service đợi các request đang xử lý dở hoàn thành.",
+   "collocations": [
+    "requests in flight",
+    "messages in flight",
+    "uploads in flight"
+   ]
+  },
+  {
+   "w": "guardrail",
+   "pos": "noun",
+   "ipa": "/ˈɡɑːrdreɪl/",
+   "vi": "rào chắn an toàn",
+   "explain": "Một giới hạn được đặt ra để ngăn lỗi lan rộng, dù bản thân nó không sửa nguyên nhân gốc.",
+   "example": "The query timeout is a guardrail, not a replacement for a proper index.",
+   "exampleVi": "Timeout của query là rào chắn an toàn, không thay thế được một index đúng nghĩa.",
+   "collocations": [
+    "set a guardrail",
+    "act as a guardrail",
+    "guardrails in production"
+   ]
+  },
+  {
+   "w": "add up",
+   "pos": "phrasal verb",
+   "ipa": "/æd ʌp/",
+   "vi": "khớp, hợp lý (về số liệu)",
+   "explain": "Các con số cộng lại ra đúng kết quả quan sát được, nên lời giải thích là hợp lý.",
+   "example": "The CPU numbers don't add up unless something else runs on that node.",
+   "exampleVi": "Số liệu CPU không khớp trừ khi có thứ gì khác đang chạy trên node đó.",
+   "collocations": [
+    "the numbers add up",
+    "doesn't add up",
+    "it all adds up"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Java SE 21 Virtual Machine Guide: Native Memory Tracking",
+   "url": "https://docs.oracle.com/en/java/javase/21/vm/native-memory-tracking.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Java SE 21 Troubleshooting Guide: Troubleshoot Memory Leaks",
+   "url": "https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "The java Command (JDK 21): MaxDirectMemorySize",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

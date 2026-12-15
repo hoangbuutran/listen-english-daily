@@ -1,0 +1,270 @@
+{
+ "id": "it-java-022",
+ "area": "it",
+ "group": "java-backend",
+ "order": 22,
+ "level": "intermediate",
+ "topic": "rest-api",
+ "title": "Choosing Between PUT and PATCH",
+ "titleVi": "Chọn giữa PUT và PATCH",
+ "scenario": "A QA engineer reports that editing a display name in the app wipes users' phone numbers; a backend developer traces it to partial bodies sent to a PUT endpoint, and they agree on a JSON Merge Patch endpoint and stricter PUT validation.",
+ "tags": [
+  "rest-api",
+  "put",
+  "patch",
+  "json-merge-patch",
+  "data-loss",
+  "bug"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "QA engineer",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Daniel, we've got three tickets from this morning. Users edit their display name in the app, and their phone number disappears.",
+   "vi": "Daniel, sáng nay có ba ticket. Người dùng sửa tên hiển thị trong app, xong số điện thoại của họ biến mất luôn."
+  },
+  {
+   "s": "B",
+   "en": "Disappears completely? Is it gone from the database, or just not shown on the screen?",
+   "vi": "Biến mất hẳn luôn hả? Mất trong database, hay chỉ không hiện trên màn hình thôi?"
+  },
+  {
+   "s": "A",
+   "en": "Gone from the database. I reproduced it on staging. I changed only the name, and the phone column became null.",
+   "vi": "Mất trong database. Mình đã tái hiện được trên staging. Mình chỉ đổi tên, vậy mà cột phone thành null."
+  },
+  {
+   "s": "B",
+   "en": "Let me guess. The new profile screen sends only the fields that changed, to the PUT endpoint.",
+   "vi": "Để mình đoán nhé. Màn hình profile mới chỉ gửi những field bị thay đổi, lên endpoint PUT.",
+   "say": "Let me guess. The new profile screen sends only the fields that changed, to the put endpoint."
+  },
+  {
+   "s": "A",
+   "en": "Yes, the request body had just one field. Is that wrong? It seemed reasonable to me.",
+   "vi": "Đúng rồi, request body chỉ có một field. Vậy là sai hả? Mình thấy cũng hợp lý mà."
+  },
+  {
+   "s": "B",
+   "en": "For PUT, it is. PUT means replace the whole profile. Our mapper copies every field, so missing ones become null.",
+   "vi": "Với PUT thì sai. PUT nghĩa là thay thế toàn bộ profile. Mapper của tụi mình copy mọi field, nên field nào thiếu sẽ thành null.",
+   "say": "For put, it is. put means replace the whole profile. Our mapper copies every field, so missing ones become null."
+  },
+  {
+   "s": "A",
+   "en": "So the backend did exactly what the method promises. That's a bit scary.",
+   "vi": "Vậy là backend làm đúng y như method đó cam kết. Nghe hơi đáng sợ nhỉ."
+  },
+  {
+   "s": "B",
+   "en": "Right. What the app really wants is a partial update, and that's what PATCH is for.",
+   "vi": "Đúng vậy. Thứ app thật sự cần là partial update, và PATCH sinh ra để làm việc đó."
+  },
+  {
+   "s": "A",
+   "en": "Couldn't you just skip null values in the PUT handler? That sounds like a one-line fix.",
+   "vi": "Bạn bỏ qua các giá trị null trong handler PUT không được à? Nghe như sửa một dòng là xong.",
+   "say": "Couldn't you just skip null values in the put handler? That sounds like a one-line fix."
+  },
+  {
+   "s": "B",
+   "en": "It would stop the data loss, but then nobody could ever clear a field. Removing your phone number would be impossible.",
+   "vi": "Làm vậy thì hết mất dữ liệu, nhưng khi đó không ai xóa được field nào nữa. Muốn gỡ số điện thoại cũng không được."
+  },
+  {
+   "s": "A",
+   "en": "Hmm, true. Some users do want to remove it for privacy. So how would PATCH handle that?",
+   "vi": "Hmm, cũng đúng. Có người muốn gỡ nó vì lý do riêng tư thật. Vậy PATCH xử lý chuyện đó thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "We'd use JSON Merge Patch. A missing field means leave it alone, and an explicit null means clear it.",
+   "vi": "Tụi mình sẽ dùng JSON Merge Patch. Field không có nghĩa là giữ nguyên, còn null được gửi rõ ràng nghĩa là xóa nó đi."
+  },
+  {
+   "s": "A",
+   "en": "And can Java tell the difference? I thought a missing field and a null both end up as null in the DTO.",
+   "vi": "Mà Java có phân biệt được không? Mình tưởng field thiếu với field null thì vào DTO đều thành null cả."
+  },
+  {
+   "s": "B",
+   "en": "Good catch. A plain DTO can't tell. So we'll read the body as a JSON tree and touch only the sent fields.",
+   "vi": "Bắt lỗi chuẩn đó. DTO thông thường thì không phân biệt được. Nên tụi mình sẽ đọc body dưới dạng cây JSON, và chỉ đụng tới những field được gửi lên."
+  },
+  {
+   "s": "A",
+   "en": "Okay. And what happens to the PUT endpoint? Do we delete it?",
+   "vi": "Ok. Thế còn endpoint PUT thì sao? Xóa luôn à?",
+   "say": "Okay. And what happens to the put endpoint? Do we delete it?"
+  },
+  {
+   "s": "B",
+   "en": "No, the admin site uses it. But with required fields, a partial PUT gets a four hundred instead of wiping data.",
+   "vi": "Không, trang admin còn dùng nó. Nhưng khi các field là bắt buộc, PUT thiếu field sẽ nhận bốn trăm thay vì xóa sạch dữ liệu.",
+   "say": "No, the admin site uses it. But with required fields, a partial put gets a four hundred instead of wiping data."
+  },
+  {
+   "s": "A",
+   "en": "That's much safer. I'll write test cases for missing fields, explicit nulls, and a full replacement.",
+   "vi": "Vậy an toàn hơn nhiều. Mình sẽ viết test case cho field bị thiếu, null rõ ràng, và trường hợp thay thế toàn bộ."
+  },
+  {
+   "s": "B",
+   "en": "Great. I'll ship the PATCH endpoint behind a feature flag, and restore the lost phone numbers from last night's backup.",
+   "vi": "Tuyệt. Mình sẽ ship endpoint PATCH sau một feature flag, và khôi phục các số điện thoại bị mất từ bản backup tối qua."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "reproduced",
+   "pos": "verb (past)",
+   "ipa": "/ˌriːprəˈduːst/",
+   "vi": "tái hiện được (lỗi)",
+   "explain": "Làm cho một lỗi xảy ra lại theo đúng các bước để kiểm tra và tìm nguyên nhân.",
+   "example": "Nobody could fix the crash until someone reproduced it on a clean device.",
+   "exampleVi": "Không ai sửa được lỗi crash cho tới khi có người tái hiện nó trên một máy sạch.",
+   "collocations": [
+    "reproduce a bug",
+    "reproduced it locally",
+    "hard to reproduce"
+   ]
+  },
+  {
+   "w": "partial update",
+   "pos": "noun phrase",
+   "ipa": "/ˈpɑːrʃəl ˈʌpdeɪt/",
+   "vi": "cập nhật một phần",
+   "explain": "Chỉ thay đổi vài field của resource, các field còn lại giữ nguyên.",
+   "example": "The settings page sends a partial update with only the language field.",
+   "exampleVi": "Trang cài đặt gửi một bản cập nhật một phần chỉ có field ngôn ngữ.",
+   "collocations": [
+    "support partial updates",
+    "send a partial update",
+    "a partial update endpoint"
+   ]
+  },
+  {
+   "w": "data loss",
+   "pos": "noun phrase",
+   "ipa": "/ˈdeɪtə lɔːs/",
+   "vi": "mất dữ liệu",
+   "explain": "Tình trạng dữ liệu bị xóa hoặc ghi đè ngoài ý muốn.",
+   "example": "A missing WHERE clause in the script caused serious data loss.",
+   "exampleVi": "Một câu lệnh thiếu điều kiện WHERE trong script đã gây mất dữ liệu nghiêm trọng.",
+   "collocations": [
+    "prevent data loss",
+    "risk of data loss",
+    "silent data loss"
+   ]
+  },
+  {
+   "w": "clear a field",
+   "pos": "verb phrase",
+   "ipa": "/klɪr ə fiːld/",
+   "vi": "xóa giá trị của một field",
+   "explain": "Đặt một field về trạng thái trống hoặc null theo chủ ý của người dùng.",
+   "example": "The form lets users clear a field by deleting the text and saving.",
+   "exampleVi": "Form cho phép người dùng xóa giá trị một field bằng cách xóa chữ rồi lưu.",
+   "collocations": [
+    "clear a field on purpose",
+    "clear an optional field",
+    "allow users to clear a field"
+   ]
+  },
+  {
+   "w": "explicit null",
+   "pos": "noun phrase",
+   "ipa": "/ɪkˈsplɪsɪt nʌl/",
+   "vi": "giá trị null được gửi rõ ràng",
+   "explain": "Field có mặt trong request với giá trị null, khác với việc field không xuất hiện.",
+   "example": "In a merge patch, an explicit null tells the server to remove the value.",
+   "exampleVi": "Trong merge patch, null gửi rõ ràng báo cho server xóa giá trị đó.",
+   "collocations": [
+    "send an explicit null",
+    "treat an explicit null as",
+    "an explicit null value"
+   ]
+  },
+  {
+   "w": "Good catch",
+   "pos": "expression",
+   "ipa": "/ɡʊd kætʃ/",
+   "vi": "phát hiện hay đấy, bắt lỗi chuẩn",
+   "explain": "Câu khen khi ai đó phát hiện ra một vấn đề mà người khác bỏ sót.",
+   "example": "Good catch, that loop would have run forever on an empty list.",
+   "exampleVi": "Phát hiện hay đấy, vòng lặp đó sẽ chạy mãi nếu danh sách rỗng.",
+   "collocations": [
+    "good catch on",
+    "that's a good catch",
+    "nice catch"
+   ]
+  },
+  {
+   "w": "wiping data",
+   "pos": "verb phrase",
+   "ipa": "/ˈwaɪpɪŋ ˈdeɪtə/",
+   "vi": "xóa sạch dữ liệu",
+   "explain": "Làm mất hoàn toàn dữ liệu, thường là do lỗi hoặc thao tác không cẩn thận.",
+   "example": "The cleanup job kept wiping data that customers still needed.",
+   "exampleVi": "Job dọn dẹp cứ xóa sạch những dữ liệu mà khách hàng vẫn cần.",
+   "collocations": [
+    "wipe the data",
+    "accidentally wipe data",
+    "wipe a table"
+   ]
+  },
+  {
+   "w": "feature flag",
+   "pos": "noun phrase",
+   "ipa": "/ˈfiːtʃər flæɡ/",
+   "vi": "feature flag, cờ bật tắt tính năng",
+   "explain": "Cấu hình cho phép bật hoặc tắt một tính năng mà không cần deploy lại.",
+   "example": "We turned the new search on with a feature flag for five percent of users.",
+   "exampleVi": "Tụi mình bật tính năng tìm kiếm mới bằng feature flag cho năm phần trăm người dùng.",
+   "collocations": [
+    "behind a feature flag",
+    "turn off the feature flag",
+    "roll out with a feature flag"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "RFC 5789: PATCH Method for HTTP",
+   "url": "https://www.rfc-editor.org/rfc/rfc5789.html",
+   "license": "IETF Trust Legal Provisions — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "RFC 7396: JSON Merge Patch",
+   "url": "https://www.rfc-editor.org/rfc/rfc7396.html",
+   "license": "IETF Trust Legal Provisions — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "RFC 9110: HTTP Semantics",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+   "license": "IETF Trust Legal Provisions — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

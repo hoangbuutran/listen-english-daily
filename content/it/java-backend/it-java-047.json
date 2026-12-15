@@ -1,0 +1,274 @@
+{
+ "id": "it-java-047",
+ "area": "it",
+ "group": "java-backend",
+ "order": 47,
+ "level": "upper-intermediate",
+ "topic": "microservices",
+ "title": "Event-Driven Architecture",
+ "titleVi": "Kiến trúc hướng sự kiện",
+ "scenario": "After thin CustomerUpdated events trigger a storm of callbacks to the customer API, a profile team lead and a shipping developer agree to carry state in events, add versions, retire a command disguised as an event and offer a compacted topic.",
+ "tags": [
+  "event-driven",
+  "kafka",
+  "event-carried-state-transfer",
+  "schema-evolution",
+  "coupling"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Megan",
+   "gender": "female",
+   "role": "Tech lead, customer profile team",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Alex",
+   "gender": "male",
+   "role": "Backend developer, shipping team",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Alex, about Monday night's alert. Marketing imported two million profile updates, and our customer API got hammered with ten million calls in an hour.",
+   "vi": "Alex, về cảnh báo tối thứ Hai. Marketing import hai triệu bản cập nhật hồ sơ, và customer API của bên mình bị dội mười triệu lời gọi chỉ trong một tiếng."
+  },
+  {
+   "s": "B",
+   "en": "Sorry, part of that was us. Shipping receives a CustomerUpdated event, and then calls your API to find out what changed.",
+   "say": "Sorry, part of that was us. Shipping receives a customer updated event, and then calls your API to find out what changed.",
+   "vi": "Xin lỗi, một phần là do bên mình. Shipping nhận event CustomerUpdated, rồi gọi API của bạn để xem cái gì đã thay đổi."
+  },
+  {
+   "s": "A",
+   "en": "You and four other teams. The event only carries the customer ID, so everyone comes straight back to us. Our p99 went from forty milliseconds to four seconds.",
+   "say": "You and four other teams. The event only carries the customer ID, so everyone comes straight back to us. Our P ninety-nine went from forty milliseconds to four seconds.",
+   "vi": "Bên bạn và bốn team khác nữa. Event chỉ mang mỗi customer ID, nên ai cũng quay lại hỏi bên mình. p99 của bên mình từ bốn mươi mili giây lên tới bốn giây."
+  },
+  {
+   "s": "B",
+   "en": "So the event tells us something happened, but not what. We basically turned every notification into five extra reads.",
+   "vi": "Vậy event chỉ báo là có chuyện xảy ra, nhưng không nói là chuyện gì. Coi như tụi mình biến mỗi thông báo thành năm lần đọc thêm."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. My plan is to put the changed data in the event. For an address change, the new address, so you can update your copy without calling us.",
+   "vi": "Chính xác. Mình định đưa luôn dữ liệu thay đổi vào trong event. Với thay đổi địa chỉ thì gửi nguyên địa chỉ mới, để bên bạn cập nhật bản sao mà không cần gọi lại."
+  },
+  {
+   "s": "B",
+   "en": "That would help a lot. But then our copy can go stale, can't it? And what if we process events out of order?",
+   "vi": "Vậy thì đỡ nhiều lắm. Nhưng như thế bản sao bên mình có thể bị cũ, đúng không? Mà nếu bên mình xử lý event sai thứ tự thì sao?"
+  },
+  {
+   "s": "A",
+   "en": "Each event carries a version number per customer. If you've already stored version twelve, you simply ignore version eleven.",
+   "vi": "Mỗi event mang một số version theo từng customer. Nếu bên bạn đã lưu version mười hai rồi thì cứ bỏ qua version mười một."
+  },
+  {
+   "s": "B",
+   "en": "And the key is the customer ID, so one customer's events land on the same partition anyway. Fine. But bigger events are harder to evolve, aren't they?",
+   "vi": "Mà key là customer ID, nên event của cùng một customer vốn đã vào chung một partition. Được. Nhưng event càng to thì càng khó thay đổi về sau, phải không?"
+  },
+  {
+   "s": "A",
+   "en": "That's the cost. We'll register the schema and only allow backward-compatible changes: new optional fields, never renamed or removed ones.",
+   "vi": "Đó là cái giá phải trả. Bên mình sẽ đăng ký schema và chỉ cho phép thay đổi tương thích ngược: thêm field tùy chọn, không bao giờ đổi tên hay xóa field."
+  },
+  {
+   "s": "B",
+   "en": "Okay. One more thing. We noticed a SendWelcomeEmail event on the same topic. That's not really an event, is it?",
+   "say": "Okay. One more thing. We noticed a send welcome email event on the same topic. That's not really an event, is it?",
+   "vi": "Okay. Còn một chuyện nữa. Bên mình thấy có event SendWelcomeEmail trên cùng topic. Cái đó đâu thực sự là event, đúng không?"
+  },
+  {
+   "s": "A",
+   "en": "No, you're right. It's a command dressed up as an event. It says who should act, not what happened. It's left over from an old shortcut.",
+   "vi": "Không, bạn nói đúng. Đó là một command đội lốt event. Nó nói ai phải làm gì, chứ không nói chuyện gì đã xảy ra. Nó còn sót lại từ một lối tắt ngày xưa."
+  },
+  {
+   "s": "B",
+   "en": "If it's a fact, I can decide whether shipping cares. If it's a command, it's hidden coupling between your service and the email service.",
+   "vi": "Nếu là một sự kiện đã xảy ra thì bên mình tự quyết có quan tâm hay không. Còn nếu là command thì đó là sự phụ thuộc ngầm giữa service của bạn và service email."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. We'll replace it with CustomerRegistered and let the email service decide what to send.",
+   "say": "Agreed. We'll replace it with customer registered and let the email service decide what to send.",
+   "vi": "Đồng ý. Bên mình sẽ thay nó bằng CustomerRegistered và để service email tự quyết gửi gì."
+  },
+  {
+   "s": "B",
+   "en": "There's a cost on our side too. Keeping a copy of your data means we own that storage and need a way to rebuild it.",
+   "vi": "Bên mình cũng phải trả giá. Giữ bản sao dữ liệu của bạn nghĩa là bên mình phải lo phần lưu trữ đó và cần cách để dựng lại nó."
+  },
+  {
+   "s": "A",
+   "en": "True. We keep thirty days on the topic, and for full rebuilds we'll publish a compacted topic with the latest state of every customer.",
+   "vi": "Đúng. Topic hiện giữ dữ liệu ba mươi ngày, còn để dựng lại toàn bộ thì bên mình sẽ publish một compacted topic chứa trạng thái mới nhất của từng customer."
+  },
+  {
+   "s": "B",
+   "en": "That would make onboarding new consumers much easier as well. When can we start consuming the new events?",
+   "vi": "Như vậy việc thêm consumer mới cũng dễ hơn nhiều. Khi nào bên mình bắt đầu consume event mới được?"
+  },
+  {
+   "s": "A",
+   "en": "We'll publish both formats in parallel from next sprint. Once all five teams have migrated, we'll retire the old ones.",
+   "vi": "Từ sprint sau bên mình sẽ publish song song cả hai định dạng. Khi cả năm team đã chuyển xong thì bỏ hẳn định dạng cũ."
+  },
+  {
+   "s": "B",
+   "en": "Sounds like a plan. I'll remove our callback once the address is in the event, and set up a lag alert on our consumer.",
+   "vi": "Nghe ổn đấy. Khi địa chỉ đã có trong event, mình sẽ bỏ lời gọi ngược, và cài cảnh báo lag cho consumer bên mình."
+  },
+  {
+   "s": "A",
+   "en": "Great. Let's write it up for the architecture channel, so other teams don't copy the callback pattern.",
+   "vi": "Tuyệt. Mình viết lại chuyện này gửi lên kênh architecture nhé, để các team khác không bắt chước kiểu gọi ngược đó."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "got hammered",
+   "pos": "verb phrase",
+   "ipa": "/ɡɑːt ˈhæmərd/",
+   "vi": "bị dội tải dữ dội",
+   "explain": "Một hệ thống phải nhận số lượng request lớn bất thường trong thời gian ngắn.",
+   "example": "The login service got hammered when the mobile app retried every second.",
+   "exampleVi": "Service đăng nhập bị dội tải dữ dội khi app mobile retry mỗi giây.",
+   "collocations": [
+    "got hammered by requests",
+    "get hammered at peak",
+    "the database got hammered"
+   ]
+  },
+  {
+   "w": "go stale",
+   "pos": "verb phrase",
+   "ipa": "/ɡoʊ ˈsteɪl/",
+   "vi": "bị cũ, không còn cập nhật",
+   "explain": "Dữ liệu sao chép không còn khớp với bản gốc vì không được cập nhật kịp.",
+   "example": "Local copies of reference data go stale unless someone refreshes them.",
+   "exampleVi": "Bản sao cục bộ của dữ liệu tham chiếu sẽ bị cũ nếu không ai làm mới chúng.",
+   "collocations": [
+    "data can go stale",
+    "a stale cache",
+    "stale reads"
+   ]
+  },
+  {
+   "w": "out of order",
+   "pos": "adverb phrase",
+   "ipa": "/ˌaʊt əv ˈɔːrdər/",
+   "vi": "sai thứ tự",
+   "explain": "Các sự kiện tới nơi không theo đúng thứ tự chúng đã xảy ra.",
+   "example": "Retries can make status updates arrive out of order.",
+   "exampleVi": "Retry có thể khiến các cập nhật trạng thái tới sai thứ tự.",
+   "collocations": [
+    "arrive out of order",
+    "process events out of order",
+    "out-of-order delivery"
+   ]
+  },
+  {
+   "w": "backward-compatible",
+   "pos": "adjective",
+   "ipa": "/ˌbækwərd kəmˈpætəbəl/",
+   "vi": "tương thích ngược",
+   "explain": "Thay đổi mà các phiên bản cũ của bên dùng vẫn đọc được, không bị lỗi.",
+   "example": "Adding an optional field is a backward-compatible change for most clients.",
+   "exampleVi": "Thêm một field tùy chọn là thay đổi tương thích ngược với hầu hết client.",
+   "collocations": [
+    "backward-compatible change",
+    "stay backward-compatible",
+    "backward-compatible schema"
+   ]
+  },
+  {
+   "w": "dressed up as",
+   "pos": "phrasal verb",
+   "ipa": "/drest ˈʌp əz/",
+   "vi": "đội lốt, ngụy trang thành",
+   "explain": "Trông giống một thứ nhưng thực chất là thứ khác.",
+   "example": "That so-called helper library is a framework dressed up as a few utilities.",
+   "exampleVi": "Cái gọi là thư viện helper đó thật ra là một framework đội lốt vài tiện ích.",
+   "collocations": [
+    "a command dressed up as an event",
+    "dressed up as a feature"
+   ]
+  },
+  {
+   "w": "hidden coupling",
+   "pos": "noun phrase",
+   "ipa": "/ˌhɪdən ˈkʌplɪŋ/",
+   "vi": "sự phụ thuộc ngầm",
+   "explain": "Hai thành phần phụ thuộc nhau mà không thể hiện rõ trong thiết kế, nên dễ gây lỗi bất ngờ.",
+   "example": "Sharing one database table created hidden coupling between the two teams.",
+   "exampleVi": "Dùng chung một bảng database đã tạo ra sự phụ thuộc ngầm giữa hai team.",
+   "collocations": [
+    "introduce hidden coupling",
+    "remove hidden coupling",
+    "a source of hidden coupling"
+   ]
+  },
+  {
+   "w": "compacted topic",
+   "pos": "noun phrase",
+   "ipa": "/kəmˈpæktɪd ˈtɑːpɪk/",
+   "vi": "compacted topic (topic chỉ giữ giá trị mới nhất theo key)",
+   "explain": "Topic Kafka được dọn dẹp để chỉ giữ lại bản ghi mới nhất cho mỗi key.",
+   "example": "New services rebuild their product cache by reading the compacted topic from the start.",
+   "exampleVi": "Các service mới dựng lại cache sản phẩm bằng cách đọc compacted topic từ đầu.",
+   "collocations": [
+    "read a compacted topic",
+    "publish to a compacted topic",
+    "compacted topic per entity"
+   ]
+  },
+  {
+   "w": "retire",
+   "pos": "verb",
+   "ipa": "/rɪˈtaɪər/",
+   "vi": "cho ngừng sử dụng, khai tử",
+   "explain": "Chính thức ngừng hỗ trợ và gỡ bỏ một hệ thống, API hay định dạng cũ.",
+   "example": "We'll retire the old endpoint once traffic drops to zero.",
+   "exampleVi": "Tụi mình sẽ khai tử endpoint cũ khi traffic về không.",
+   "collocations": [
+    "retire an API",
+    "retire the old format",
+    "plan to retire"
+   ]
+  },
+  {
+   "w": "write it up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌraɪt ɪt ˈʌp/",
+   "vi": "viết lại thành tài liệu",
+   "explain": "Ghi lại một quyết định hay bài học thành văn bản để người khác đọc.",
+   "example": "Nice debugging session; can you write it up for the wiki?",
+   "exampleVi": "Buổi debug hay đấy; bạn viết lại thành tài liệu cho wiki được không?",
+   "collocations": [
+    "write it up properly",
+    "write up a postmortem",
+    "write up the decision"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Martin Fowler: What do you mean by “Event-Driven”?",
+   "url": "https://martinfowler.com/articles/201701-event-driven.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

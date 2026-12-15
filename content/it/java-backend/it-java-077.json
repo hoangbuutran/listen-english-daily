@@ -1,0 +1,312 @@
+{
+ "id": "it-java-077",
+ "area": "it",
+ "group": "java-backend",
+ "order": 77,
+ "level": "upper-intermediate",
+ "topic": "security-reliability",
+ "title": "Timeouts and Retry Policies",
+ "titleVi": "Timeout và chính sách retry",
+ "scenario": "An SRE and a developer analyse a payment blip where retries at three layers multiplied traffic twenty-seven times and read timeouts caused double charges; they keep retries only in the payment client with idempotency keys, set a five-second end-to-end timeout budget and add jittered backoff.",
+ "tags": [
+  "reliability",
+  "timeouts",
+  "retries",
+  "resilience4j",
+  "idempotency"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Olivia",
+   "gender": "female",
+   "role": "Site reliability engineer",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Jake",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Jake, I'm writing up Tuesday's payment blip. The provider was slow for about two minutes, but our traffic to them jumped twenty-seven times. Any idea why?",
+   "vi": "Jake, mình đang viết báo cáo về sự cố thanh toán chập chờn hôm thứ Ba. Bên provider chỉ chậm khoảng hai phút, nhưng traffic của mình gửi sang họ tăng gấp hai mươi bảy lần. Bạn có biết tại sao không?"
+  },
+  {
+   "s": "B",
+   "en": "I think so. We retry in three places. The gateway retries three times, the checkout service three times, and the payment client three times.",
+   "vi": "Chắc là mình biết. Tụi mình retry ở ba chỗ. Gateway retry ba lần, service checkout ba lần, và payment client cũng ba lần."
+  },
+  {
+   "s": "A",
+   "en": "Three times three times three. So every slow request turned into twenty-seven, right when they were already struggling.",
+   "vi": "Ba nhân ba nhân ba. Vậy là mỗi request chậm biến thành hai mươi bảy request, đúng lúc họ đang chật vật."
+  },
+  {
+   "s": "B",
+   "en": "Yeah, a textbook retry storm. And there was no jitter, so all the retries arrived in waves at the same moment.",
+   "vi": "Ừ, một ca retry storm kinh điển. Mà lại không có jitter, nên tất cả retry ập tới thành từng đợt cùng một lúc."
+  },
+  {
+   "s": "A",
+   "en": "It gets worse. Finance found eleven customers who were charged twice.",
+   "vi": "Còn tệ hơn nữa. Bên tài chính phát hiện mười một khách hàng bị trừ tiền hai lần."
+  },
+  {
+   "s": "B",
+   "en": "That's the read timeout. The charge went through, but the response came back too late, so we gave up and sent the same request again.",
+   "vi": "Đó là do read timeout. Giao dịch đã thành công, nhưng response về quá trễ, nên mình bỏ cuộc và gửi lại đúng request đó."
+  },
+  {
+   "s": "A",
+   "en": "So the timeout caused the double charge?",
+   "vi": "Vậy timeout gây ra việc trừ tiền hai lần à?"
+  },
+  {
+   "s": "B",
+   "en": "The retry did. Without an idempotency key, the provider can't tell a retry from a new payment. They support one; we just never sent it.",
+   "vi": "Là do retry. Không có idempotency key thì provider không phân biệt được đâu là retry, đâu là thanh toán mới. Họ có hỗ trợ, chỉ là mình chưa bao giờ gửi."
+  },
+  {
+   "s": "A",
+   "en": "Okay, fix number one: one idempotency key per payment attempt, and never retry that request without it. What about the three layers?",
+   "vi": "Ok, sửa thứ nhất: mỗi lần thanh toán có một idempotency key, và không bao giờ retry request đó nếu thiếu nó. Còn ba tầng retry thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Retry in one place only, as close to the failing call as possible. That's the payment client. The gateway and checkout shouldn't retry at all.",
+   "vi": "Chỉ retry ở một chỗ, càng gần call bị lỗi càng tốt. Tức là payment client. Gateway và checkout thì không nên retry gì cả."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. And the timeouts? I noticed the client had no read timeout configured at all.",
+   "vi": "Đồng ý. Còn timeout thì sao? Mình thấy client hoàn toàn không cấu hình read timeout."
+  },
+  {
+   "s": "B",
+   "en": "Right, so it could wait forever. I'd start from the user. Checkout has a five-second budget end to end, and everything has to fit inside it.",
+   "vi": "Đúng, nên nó có thể chờ mãi. Mình sẽ tính từ phía người dùng. Checkout có ngân sách năm giây tính từ đầu đến cuối, và mọi thứ phải nằm gọn trong đó."
+  },
+  {
+   "s": "A",
+   "en": "So how would you split it?",
+   "vi": "Vậy bạn chia thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "A connect timeout of half a second, a read timeout of one and a half seconds, and up to three attempts with exponential backoff and jitter.",
+   "vi": "Connect timeout nửa giây, read timeout một giây rưỡi, và tối đa ba lần thử với exponential backoff có jitter."
+  },
+  {
+   "s": "A",
+   "en": "Let me check the math. Three attempts at one and a half seconds is already four and a half, before any backoff. That's over budget.",
+   "vi": "Để mình tính lại. Ba lần thử, mỗi lần một giây rưỡi là đã bốn giây rưỡi, chưa tính backoff. Vậy là vượt ngân sách rồi."
+  },
+  {
+   "s": "B",
+   "en": "Hmm, you're right. Then two attempts in total, one retry with a random wait of two to four hundred milliseconds. That fits.",
+   "vi": "Hmm, bạn nói đúng. Vậy tổng cộng hai lần thử, tức một lần retry với thời gian chờ ngẫu nhiên từ hai trăm đến bốn trăm mili giây. Vậy là vừa."
+  },
+  {
+   "s": "A",
+   "en": "Better. And what exactly do you retry on? Not everything, I hope.",
+   "vi": "Tốt hơn rồi. Mà cụ thể bạn retry với những lỗi nào? Hy vọng là không phải mọi lỗi."
+  },
+  {
+   "s": "B",
+   "en": "Connection failures, service unavailable, and read timeouts when the key is set. Never client errors; those won't fix themselves.",
+   "vi": "Lỗi kết nối, service unavailable, và read timeout khi đã có key. Không bao giờ retry lỗi phía client, vì chúng không tự hết được."
+  },
+  {
+   "s": "A",
+   "en": "One more thing. By default, Resilience4j puts the retry outside the circuit breaker, so every attempt counts in the breaker's window. Are you okay with that?",
+   "vi": "Thêm một điều. Mặc định Resilience4j đặt retry bọc bên ngoài circuit breaker, nên mỗi lần thử đều được tính vào window của breaker. Bạn thấy ổn không?",
+   "say": "One more thing. By default, resilience four J puts the retry outside the circuit breaker, so every attempt counts in the breaker's window. Are you okay with that?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, the breaker should open sooner if retries keep failing. I'll also make sure we don't retry when the breaker has rejected the call.",
+   "vi": "Ổn, nếu retry cứ thất bại thì breaker nên mở sớm hơn. Mình cũng sẽ đảm bảo không retry khi breaker đã từ chối call."
+  },
+  {
+   "s": "A",
+   "en": "Good. The client changes by Friday, then? And who talks to the platform team about the gateway?",
+   "vi": "Tốt. Vậy thứ Sáu xong phần thay đổi ở client nhé? Còn ai trao đổi với team platform về gateway?"
+  },
+  {
+   "s": "B",
+   "en": "I'll raise a ticket with them today. Removing gateway retries is a config change on their side.",
+   "vi": "Hôm nay mình sẽ tạo ticket cho họ. Bỏ retry ở gateway là thay đổi config bên phía họ."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "writing up",
+   "pos": "phrasal verb (-ing)",
+   "ipa": "/ˈraɪtɪŋ ʌp/",
+   "vi": "viết báo cáo, tổng hợp lại",
+   "explain": "Viết lại một sự việc hay kết quả thành tài liệu cho người khác đọc.",
+   "example": "I'm writing up the findings from the load test this afternoon.",
+   "exampleVi": "Chiều nay mình đang viết lại kết quả của đợt load test.",
+   "collocations": [
+    "write up an incident",
+    "write up the notes",
+    "a short write-up"
+   ]
+  },
+  {
+   "w": "blip",
+   "pos": "noun",
+   "ipa": "/blɪp/",
+   "vi": "sự cố ngắn, trục trặc thoáng qua",
+   "explain": "Một vấn đề nhỏ, xảy ra trong thời gian ngắn rồi tự hết.",
+   "example": "There was a short blip in the database connection around midnight.",
+   "exampleVi": "Có một trục trặc ngắn ở kết nối database vào khoảng nửa đêm.",
+   "collocations": [
+    "a brief blip",
+    "a network blip",
+    "just a blip"
+   ]
+  },
+  {
+   "w": "retry storm",
+   "pos": "noun phrase",
+   "ipa": "/ˈriːtraɪ stɔːrm/",
+   "vi": "cơn bão retry",
+   "explain": "Khi nhiều tầng cùng retry, lượng request nhân lên và đè bẹp dịch vụ đang yếu.",
+   "example": "A retry storm can turn a small slowdown into a full outage.",
+   "exampleVi": "Một cơn bão retry có thể biến một lần chậm nhỏ thành sự cố toàn diện.",
+   "collocations": [
+    "cause a retry storm",
+    "prevent a retry storm"
+   ]
+  },
+  {
+   "w": "textbook",
+   "pos": "adjective",
+   "ipa": "/ˈtekstbʊk/",
+   "vi": "điển hình, kinh điển",
+   "explain": "Một ví dụ chuẩn, giống hệt như trong sách giáo khoa.",
+   "example": "Logging inside the hot loop was a textbook performance mistake.",
+   "exampleVi": "Ghi log trong vòng lặp nóng là một lỗi hiệu năng điển hình.",
+   "collocations": [
+    "a textbook example",
+    "a textbook case",
+    "textbook mistake"
+   ]
+  },
+  {
+   "w": "jitter",
+   "pos": "noun",
+   "ipa": "/ˈdʒɪtər/",
+   "vi": "độ trễ ngẫu nhiên thêm vào",
+   "explain": "Một khoảng thời gian ngẫu nhiên cộng vào thời gian chờ để các client không retry cùng lúc.",
+   "example": "Add some jitter so a thousand clients don't reconnect at the same second.",
+   "exampleVi": "Thêm chút jitter để một nghìn client không kết nối lại cùng một giây.",
+   "collocations": [
+    "add jitter",
+    "backoff with jitter",
+    "random jitter"
+   ]
+  },
+  {
+   "w": "went through",
+   "pos": "phrasal verb (past)",
+   "ipa": "/went θruː/",
+   "vi": "thành công, được xử lý xong",
+   "explain": "Một giao dịch hay yêu cầu đã được chấp nhận và thực hiện.",
+   "example": "The transfer went through, but the confirmation email never arrived.",
+   "exampleVi": "Giao dịch chuyển tiền đã thành công, nhưng email xác nhận không bao giờ tới.",
+   "collocations": [
+    "the payment went through",
+    "the order went through",
+    "finally went through"
+   ]
+  },
+  {
+   "w": "idempotency key",
+   "pos": "noun phrase",
+   "ipa": "/ˌaɪdəmˈpoʊtənsi kiː/",
+   "vi": "khóa idempotency",
+   "explain": "Một mã duy nhất gửi kèm request để server nhận ra request trùng và không xử lý hai lần.",
+   "example": "The mobile app generates an idempotency key before submitting each order.",
+   "exampleVi": "App mobile tạo một khóa idempotency trước khi gửi mỗi đơn hàng.",
+   "collocations": [
+    "send an idempotency key",
+    "idempotency key header",
+    "reuse the idempotency key"
+   ]
+  },
+  {
+   "w": "end to end",
+   "pos": "adverb phrase",
+   "ipa": "/ˌend tə ˈend/",
+   "vi": "từ đầu đến cuối",
+   "explain": "Tính toàn bộ quá trình, từ lúc người dùng gửi request tới lúc nhận kết quả.",
+   "example": "Search must respond in under one second end to end.",
+   "exampleVi": "Tìm kiếm phải phản hồi dưới một giây tính từ đầu đến cuối.",
+   "collocations": [
+    "end to end latency",
+    "test it end to end",
+    "end-to-end budget"
+   ]
+  },
+  {
+   "w": "over budget",
+   "pos": "adjective phrase",
+   "ipa": "/ˈoʊvər ˈbʌdʒɪt/",
+   "vi": "vượt ngân sách",
+   "explain": "Vượt quá giới hạn cho phép, ở đây là giới hạn thời gian.",
+   "example": "Two sequential database calls already put the endpoint over budget.",
+   "exampleVi": "Hai lần gọi database nối tiếp đã khiến endpoint vượt ngân sách thời gian.",
+   "collocations": [
+    "go over budget",
+    "stay within budget",
+    "latency budget"
+   ]
+  },
+  {
+   "w": "raise a ticket",
+   "pos": "verb phrase",
+   "ipa": "/reɪz ə ˈtɪkɪt/",
+   "vi": "tạo ticket yêu cầu",
+   "explain": "Tạo một yêu cầu chính thức trong hệ thống quản lý công việc cho team khác.",
+   "example": "Raise a ticket with the network team if you need a new firewall rule.",
+   "exampleVi": "Tạo ticket cho team network nếu bạn cần một rule firewall mới.",
+   "collocations": [
+    "raise a ticket with",
+    "raise a support ticket",
+    "raise a ticket for"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Resilience4j Documentation: Retry",
+   "url": "https://resilience4j.readme.io/docs/retry",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Resilience4j Documentation: TimeLimiter",
+   "url": "https://resilience4j.readme.io/docs/timeout",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Resilience4j Documentation: Getting Started with Spring Boot 3",
+   "url": "https://resilience4j.readme.io/docs/getting-started-3",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

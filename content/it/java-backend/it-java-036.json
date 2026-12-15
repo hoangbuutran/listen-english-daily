@@ -1,0 +1,298 @@
+{
+ "id": "it-java-036",
+ "area": "it",
+ "group": "java-backend",
+ "order": 36,
+ "level": "upper-intermediate",
+ "topic": "database",
+ "title": "Lazy Loading vs Eager Loading",
+ "titleVi": "Lazy loading và eager loading",
+ "scenario": "After the team turns off open-in-view, QA reports LazyInitializationException errors on the order details page; a junior developer wants to switch the shipments collection to EAGER, and the tech lead explains why an entity graph on one repository method is the safer fix.",
+ "tags": [
+  "jpa",
+  "hibernate",
+  "lazy-loading",
+  "open-in-view",
+  "entity-graph"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Laura",
+   "gender": "female",
+   "role": "QA engineer",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Junior backend developer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "C": {
+   "name": "David",
+   "gender": "male",
+   "role": "Tech lead",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi both. Since this morning's build, the order details page on staging returns a five hundred for some orders. The stack trace is attached to the ticket.",
+   "vi": "Chào hai bạn. Từ bản build sáng nay, trang chi tiết đơn hàng trên staging trả về lỗi năm trăm với một số đơn. Stack trace mình đã đính kèm trong ticket rồi."
+  },
+  {
+   "s": "B",
+   "en": "I saw it. It's a LazyInitializationException: failed to lazily initialize a collection, no session. It fails when the page renders the shipment history.",
+   "vi": "Mình thấy rồi. Là LazyInitializationException: không lazy load được collection, không còn session. Nó lỗi khi trang hiển thị lịch sử giao hàng.",
+   "say": "I saw it. It's a lazy initialization exception: failed to lazily initialize a collection, no session. It fails when the page renders the shipment history."
+  },
+  {
+   "s": "C",
+   "en": "That's from yesterday's change. We turned off open-in-view, because the pool kept running out of connections during slow page renders.",
+   "vi": "Đó là do thay đổi hôm qua. Team mình tắt open-in-view, vì Connection Pool cứ bị cạn connection mỗi khi trang render chậm.",
+   "say": "That's from yesterday's change. We turned off open in view, because the pool kept running out of connections during slow page renders."
+  },
+  {
+   "s": "A",
+   "en": "But why only some orders? That's the part that confused me.",
+   "vi": "Nhưng sao chỉ một số đơn thôi? Đó là chỗ làm mình bối rối."
+  },
+  {
+   "s": "B",
+   "en": "Only orders with more than one shipment show the history tab. Single-shipment orders never touch that collection, so they never fail.",
+   "vi": "Chỉ những đơn có nhiều hơn một lần giao mới hiện tab lịch sử. Đơn giao một lần thì không bao giờ chạm tới collection đó, nên không bao giờ lỗi."
+  },
+  {
+   "s": "A",
+   "en": "Ah, that matches my test data. All the failures were split deliveries.",
+   "vi": "À, khớp với dữ liệu test của mình. Tất cả các ca lỗi đều là đơn giao nhiều lần."
+  },
+  {
+   "s": "B",
+   "en": "So the quick fix is to change the shipments mapping to FetchType.EAGER. I tried it locally, and the error's gone.",
+   "vi": "Vậy cách sửa nhanh là đổi mapping của shipments sang FetchType.EAGER. Em thử ở local rồi, hết lỗi luôn anh.",
+   "say": "So the quick fix is to change the shipments mapping to fetch type eager. I tried it locally, and the error's gone."
+  },
+  {
+   "s": "C",
+   "en": "I'd rather not. Eager is global. Every query that loads an order would drag along the shipments, including the order list that shows two hundred rows.",
+   "vi": "Anh nghĩ không nên. Eager là áp dụng toàn cục. Mọi query load order đều sẽ kéo theo shipments, kể cả trang danh sách order hiển thị hai trăm dòng."
+  },
+  {
+   "s": "B",
+   "en": "But it's only one extra join, isn't it?",
+   "vi": "Nhưng cũng chỉ thêm một câu join thôi mà anh, đúng không?"
+  },
+  {
+   "s": "C",
+   "en": "Not always. For collections, Hibernate often runs one select per order, so you'd create new N+1 problems on other screens. And it's hard to undo per query.",
+   "vi": "Không phải lúc nào cũng vậy. Với collection, Hibernate thường bắn ra một câu select riêng cho mỗi order, nên em sẽ tạo ra N+1 mới ở các màn hình khác. Mà cũng khó tắt nó cho riêng từng query.",
+   "say": "Not always. For collections, Hibernate often runs one select per order, so you'd create new N plus one problems on other screens. And it's hard to undo per query."
+  },
+  {
+   "s": "B",
+   "en": "OK. So we keep the mapping lazy and load the shipments only where the details page needs them?",
+   "vi": "Dạ. Vậy mình giữ mapping là lazy và chỉ load shipments ở chỗ trang chi tiết cần thôi ạ?"
+  },
+  {
+   "s": "C",
+   "en": "Exactly. Put an entity graph on the repository method the details page uses, with attribute paths set to shipments. One query, and nothing else changes.",
+   "vi": "Chính xác. Đặt một entity graph lên method repository mà trang chi tiết dùng, với attribute paths là shipments. Một query thôi, và không có gì khác bị thay đổi."
+  },
+  {
+   "s": "A",
+   "en": "Will that also work for orders with lots of shipments? Some of the wholesale ones have fifteen or more.",
+   "vi": "Cách đó có chạy được với đơn có nhiều lần giao không? Mấy đơn bán sỉ có khi tới mười lăm lần hoặc hơn."
+  },
+  {
+   "s": "C",
+   "en": "Yes, the entity graph turns it into a join, so the number of shipments doesn't really matter. Fifteen extra rows is nothing.",
+   "vi": "Được, entity graph biến nó thành một câu join, nên số lần giao không quan trọng lắm. Thêm mười lăm dòng thì chẳng đáng gì."
+  },
+  {
+   "s": "B",
+   "en": "While we're here, I noticed the customer relation on order is eager too, and nobody set that on purpose.",
+   "vi": "Nhân tiện, em thấy quan hệ customer trên order cũng đang là eager, mà đâu có ai cố ý đặt vậy."
+  },
+  {
+   "s": "C",
+   "en": "Good catch. Many-to-one relations are eager by default in JPA. We should make them lazy explicitly, but in a separate ticket, with performance tests.",
+   "vi": "Phát hiện tốt đó. Trong JPA, quan hệ many-to-one mặc định là eager. Mình nên đặt chúng thành lazy một cách tường minh, nhưng làm ở ticket riêng, kèm performance test."
+  },
+  {
+   "s": "B",
+   "en": "Got it. And we definitely keep open-in-view off?",
+   "vi": "Em hiểu rồi. Còn open-in-view thì mình chắc chắn để tắt luôn hả anh?",
+   "say": "Got it. And we definitely keep open in view off?"
+  },
+  {
+   "s": "C",
+   "en": "Definitely. It hid this problem by holding a database connection for the whole request. Now the error shows us exactly where the data is missing.",
+   "vi": "Chắc chắn. Nó che mất vấn đề này bằng cách giữ một database connection suốt cả request. Giờ lỗi chỉ cho mình thấy chính xác chỗ nào thiếu dữ liệu."
+  },
+  {
+   "s": "A",
+   "en": "Then I'll add split-delivery orders to the regression suite, so this case is always covered.",
+   "vi": "Vậy mình sẽ thêm đơn giao nhiều lần vào bộ regression test, để trường hợp này luôn được kiểm tra."
+  },
+  {
+   "s": "B",
+   "en": "Thanks, Laura. I'll revert the eager change, add the entity graph, and ping you when it's on staging.",
+   "vi": "Cảm ơn Laura. Mình sẽ revert thay đổi eager, thêm entity graph, rồi báo bạn khi nó lên staging nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "stack trace",
+   "pos": "noun phrase",
+   "ipa": "/ˈstæk treɪs/",
+   "vi": "stack trace, vết ngăn xếp lỗi",
+   "explain": "Danh sách các lời gọi method tại thời điểm exception xảy ra, giúp tìm chỗ lỗi.",
+   "example": "The stack trace pointed straight to a null customer in the mapper.",
+   "exampleVi": "Stack trace chỉ thẳng tới một customer bị null trong mapper.",
+   "collocations": [
+    "attach the stack trace",
+    "read a stack trace",
+    "full stack trace"
+   ]
+  },
+  {
+   "w": "running out of",
+   "pos": "phrasal verb",
+   "ipa": "/ˈrʌnɪŋ aʊt əv/",
+   "vi": "cạn, hết dần",
+   "explain": "Tài nguyên như connection, bộ nhớ hay dung lượng sắp hoặc đã dùng hết.",
+   "example": "The worker nodes keep running out of disk space because of old logs.",
+   "exampleVi": "Các worker node cứ bị cạn dung lượng đĩa vì log cũ.",
+   "collocations": [
+    "run out of connections",
+    "running out of memory",
+    "run out of time"
+   ]
+  },
+  {
+   "w": "drag along",
+   "pos": "phrasal verb",
+   "ipa": "/dræɡ əˈlɑːŋ/",
+   "vi": "kéo theo",
+   "explain": "Mang theo thêm thứ không cần thiết, làm việc nặng nề hơn.",
+   "example": "Loading the user shouldn't drag along their entire order history.",
+   "exampleVi": "Load user thì không nên kéo theo toàn bộ lịch sử đơn hàng của họ.",
+   "collocations": [
+    "drag along extra data",
+    "drag along the whole graph"
+   ]
+  },
+  {
+   "w": "entity graph",
+   "pos": "noun phrase",
+   "ipa": "/ˈentəti ɡræf/",
+   "vi": "đồ thị entity cần load (entity graph)",
+   "explain": "Khai báo những association nào cần load cùng entity cho một query cụ thể.",
+   "example": "We added an entity graph so the report loads the author and tags in one query.",
+   "exampleVi": "Tụi mình thêm một entity graph để báo cáo load author và tags trong một query.",
+   "collocations": [
+    "define an entity graph",
+    "use an entity graph",
+    "named entity graph"
+   ]
+  },
+  {
+   "w": "on purpose",
+   "pos": "adverb phrase",
+   "ipa": "/ɑːn ˈpɝːpəs/",
+   "vi": "cố ý",
+   "explain": "Làm một việc có chủ đích, không phải do tình cờ.",
+   "example": "We kept the old endpoint on purpose, so mobile clients have time to upgrade.",
+   "exampleVi": "Tụi mình cố ý giữ endpoint cũ để client mobile có thời gian nâng cấp.",
+   "collocations": [
+    "do it on purpose",
+    "not on purpose",
+    "left it on purpose"
+   ]
+  },
+  {
+   "w": "good catch",
+   "pos": "expression",
+   "ipa": "/ɡʊd kætʃ/",
+   "vi": "phát hiện tốt đó",
+   "explain": "Lời khen khi ai đó tìm ra một lỗi hoặc chi tiết dễ bị bỏ sót.",
+   "example": "Good catch on the time zone, the report would have been off by a day.",
+   "exampleVi": "Phát hiện tốt vụ múi giờ đó, không thì báo cáo đã lệch một ngày.",
+   "collocations": [
+    "good catch on",
+    "that's a good catch",
+    "nice catch"
+   ]
+  },
+  {
+   "w": "by default",
+   "pos": "adverb phrase",
+   "ipa": "/baɪ dɪˈfɑːlt/",
+   "vi": "theo mặc định",
+   "explain": "Hành vi xảy ra khi không ai cấu hình gì khác.",
+   "example": "Spring Boot uses HikariCP as the connection pool by default.",
+   "exampleVi": "Spring Boot dùng HikariCP làm connection pool theo mặc định.",
+   "collocations": [
+    "enabled by default",
+    "by default in",
+    "off by default"
+   ]
+  },
+  {
+   "w": "regression suite",
+   "pos": "noun phrase",
+   "ipa": "/rɪˈɡreʃən swiːt/",
+   "vi": "bộ test hồi quy",
+   "explain": "Tập hợp test chạy lại thường xuyên để đảm bảo lỗi cũ không quay lại.",
+   "example": "The regression suite runs every night against a fresh copy of staging data.",
+   "exampleVi": "Bộ test hồi quy chạy mỗi đêm trên một bản sao mới của dữ liệu staging.",
+   "collocations": [
+    "add to the regression suite",
+    "run the regression suite",
+    "full regression suite"
+   ]
+  },
+  {
+   "w": "revert",
+   "pos": "verb",
+   "ipa": "/rɪˈvɝːt/",
+   "vi": "hoàn tác, revert",
+   "explain": "Gỡ bỏ một thay đổi để trở lại trạng thái trước đó.",
+   "example": "We had to revert the config change because it broke the login flow.",
+   "exampleVi": "Tụi mình phải revert thay đổi cấu hình vì nó làm hỏng luồng đăng nhập.",
+   "collocations": [
+    "revert a commit",
+    "revert the change",
+    "revert to the old version"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Boot Reference: SQL Databases (Open EntityManager in View)",
+   "url": "https://docs.spring.io/spring-boot/reference/data/sql.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Data JPA Reference: Query Methods (Using EntityGraphs)",
+   "url": "https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "An Introduction to Hibernate 6 (Association fetching)",
+   "url": "https://docs.hibernate.org/orm/6.6/introduction/html_single/Hibernate_Introduction.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

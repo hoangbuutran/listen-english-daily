@@ -27,10 +27,11 @@ UNK = "❓"
 _pipes = {}
 
 
-def pipe_for(voice: str) -> KPipeline:
+def pipe_for(voice: str, with_model: bool = True) -> KPipeline:
     lang = voice[0]                       # 'a' = American English, 'b' = British English
     if lang not in _pipes:
-        p = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
+        # g2p mode does not need the acoustic model (saves ~1 GB RAM when several linters run at once)
+        p = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M", model=with_model)
         p.g2p = en.G2P(trf=False, british=lang == "b", fallback=None, unk=UNK)
         _pipes[lang] = p
     return _pipes[lang]
@@ -49,7 +50,7 @@ def main():
     for i, job in enumerate(jobs):
         r = {"out": job.get("out"), "ok": False, "error": None, "oov": []}
         try:
-            pipe = pipe_for(job["voice"])
+            pipe = pipe_for(job["voice"], with_model=mode == "synth")
             r["oov"], r["phonemes"] = oov_words(pipe, job["text"])
             if mode == "g2p":
                 r["ok"] = True

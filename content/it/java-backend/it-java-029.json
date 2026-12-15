@@ -1,0 +1,282 @@
+{
+ "id": "it-java-029",
+ "area": "it",
+ "group": "java-backend",
+ "order": 29,
+ "level": "upper-intermediate",
+ "topic": "rest-api",
+ "title": "API Gateway Architecture",
+ "titleVi": "Kiến trúc API Gateway",
+ "scenario": "A developer proposes aggregating the mobile home screen and checking premium rules inside the Spring Cloud Gateway; an architect keeps the gateway thin, explains why blocking calls hurt its reactive runtime, and steers him to a backend for frontend owned by the mobile team.",
+ "tags": [
+  "api-gateway",
+  "spring-cloud-gateway",
+  "bff",
+  "architecture",
+  "design-review"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Ben",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Software architect",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Thanks for reviewing my proposal, Linh. The idea is to build the mobile home screen response directly in the gateway.",
+   "vi": "Cảm ơn chị đã review đề xuất của em, chị Linh. Ý tưởng là dựng response cho màn hình home của mobile ngay trong gateway."
+  },
+  {
+   "s": "B",
+   "en": "I read it. Just so I understand: the gateway would call profile, orders and recommendations, then merge the results?",
+   "vi": "Chị đọc rồi. Để chị chắc là hiểu đúng: gateway sẽ gọi profile, orders và recommendations, rồi gộp kết quả lại?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. Right now the app makes three calls over mobile networks, and the home screen takes almost two seconds to load.",
+   "vi": "Dạ đúng. Hiện tại app gọi ba lần qua mạng di động, và màn hình home mất gần hai giây mới load xong."
+  },
+  {
+   "s": "B",
+   "en": "The problem is real, I agree. I'm just not sure the gateway is the right place for it.",
+   "vi": "Vấn đề đó có thật, chị đồng ý. Chị chỉ không chắc gateway là chỗ phù hợp để giải quyết."
+  },
+  {
+   "s": "A",
+   "en": "Why not? Every request already goes through it. It seems like the obvious spot.",
+   "vi": "Sao lại không ạ? Request nào cũng đi qua nó rồi. Em thấy đó là chỗ hiển nhiên nhất."
+  },
+  {
+   "s": "B",
+   "en": "That's exactly the risk. Every team shares the gateway. Once it holds business logic, every change needs a gateway release, and it turns into a bottleneck.",
+   "vi": "Đó chính là rủi ro. Mọi team đều dùng chung gateway. Khi nó chứa business logic, thay đổi nào cũng cần release gateway, và nó sẽ thành nút thắt cổ chai."
+  },
+  {
+   "s": "A",
+   "en": "Okay, but I also wanted to check the premium flag there, so free users never reach the premium endpoints.",
+   "vi": "Dạ, nhưng em cũng muốn kiểm tra cờ premium ở đó, để user miễn phí không bao giờ chạm tới các endpoint premium."
+  },
+  {
+   "s": "B",
+   "en": "Validating the token at the edge is fine. Deciding what a premium user may do is business logic, and that belongs in the service.",
+   "vi": "Validate token ở lớp ngoài cùng thì không sao. Còn quyết định user premium được làm gì là business logic, và cái đó thuộc về service."
+  },
+  {
+   "s": "A",
+   "en": "Isn't that duplicated work, though? The gateway checks the token, then the service checks it again.",
+   "vi": "Nhưng vậy chẳng phải làm hai lần sao chị? Gateway kiểm tra token, rồi service lại kiểm tra lần nữa."
+  },
+  {
+   "s": "B",
+   "en": "A little, but it's cheap, and it means no service trusts a request just because it came from inside the network.",
+   "vi": "Có một chút, nhưng nó rẻ, và nhờ vậy không service nào tin một request chỉ vì nó đến từ bên trong mạng nội bộ."
+  },
+  {
+   "s": "A",
+   "en": "Fair enough. So where would the aggregation live instead?",
+   "vi": "Cũng hợp lý ạ. Vậy phần gộp dữ liệu sẽ nằm ở đâu?"
+  },
+  {
+   "s": "B",
+   "en": "In a backend for frontend, owned by the mobile team. It calls the three services in parallel and returns exactly what the screen needs.",
+   "vi": "Trong một backend for frontend, do team mobile sở hữu. Nó gọi song song ba service và trả về đúng những gì màn hình cần.",
+   "say": "In a backend for front end, owned by the mobile team. It calls the three services in parallel and returns exactly what the screen needs."
+  },
+  {
+   "s": "A",
+   "en": "Doesn't that add another hop? I'm worried we'll just move the latency around.",
+   "vi": "Vậy chẳng phải thêm một hop nữa sao chị? Em sợ mình chỉ chuyển độ trễ từ chỗ này sang chỗ khác."
+  },
+  {
+   "s": "B",
+   "en": "An extra hop inside the data center costs a few milliseconds. Three round trips over a phone network cost far more. In parallel, it's a clear win.",
+   "vi": "Thêm một hop trong data center chỉ tốn vài mili giây. Ba lượt đi về qua mạng điện thoại tốn hơn nhiều. Gọi song song thì lợi rõ ràng."
+  },
+  {
+   "s": "A",
+   "en": "There's one more thing I hadn't considered. Our gateway runs on WebFlux, right? My draft used a blocking HTTP client in a filter.",
+   "vi": "Còn một chuyện em chưa nghĩ tới. Gateway của mình chạy trên WebFlux đúng không chị? Bản nháp của em dùng HTTP client kiểu blocking trong một filter.",
+   "say": "There's one more thing I hadn't considered. Our gateway runs on Web Flux, right? My draft used a blocking HTTP client in a filter."
+  },
+  {
+   "s": "B",
+   "en": "Yes, and that would tie up the event loop threads, which hurts every route. In the new service, a blocking client on virtual threads is fine.",
+   "vi": "Đúng, và như vậy sẽ chiếm giữ các thread của event loop, làm ảnh hưởng mọi route. Còn trong service mới, dùng client blocking trên virtual thread thì không sao."
+  },
+  {
+   "s": "A",
+   "en": "That's much easier to write and debug. So the gateway stays thin: routing, TLS, token checks, rate limits and request IDs.",
+   "vi": "Viết và debug như vậy dễ hơn nhiều. Vậy là gateway giữ mỏng: routing, TLS, kiểm tra token, rate limit và request ID."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. Please rewrite the proposal around the new service, with a latency estimate, and we'll review it again on Thursday.",
+   "vi": "Chính xác. Em viết lại đề xuất xoay quanh service mới, kèm ước tính độ trễ, rồi thứ Năm mình review lại nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "the right place for",
+   "pos": "phrase",
+   "ipa": "/ðə raɪt pleɪs fɔːr/",
+   "vi": "chỗ phù hợp cho",
+   "explain": "Nơi hợp lý nhất để đặt một chức năng hay một đoạn logic.",
+   "example": "The controller isn't the right place for pricing rules.",
+   "exampleVi": "Controller không phải chỗ phù hợp cho các quy tắc tính giá.",
+   "collocations": [
+    "not the right place for",
+    "the right place for this logic",
+    "find the right place for"
+   ]
+  },
+  {
+   "w": "bottleneck",
+   "pos": "noun",
+   "ipa": "/ˈbɑːtəlnek/",
+   "vi": "nút thắt cổ chai",
+   "explain": "Điểm làm chậm cả hệ thống hoặc cả quy trình vì mọi thứ phải đi qua nó.",
+   "example": "The single reviewer became a bottleneck for every release.",
+   "exampleVi": "Người review duy nhất đã trở thành nút thắt cổ chai cho mọi lần release.",
+   "collocations": [
+    "turn into a bottleneck",
+    "the main bottleneck",
+    "remove a bottleneck"
+   ]
+  },
+  {
+   "w": "at the edge",
+   "pos": "phrase",
+   "ipa": "/æt ði edʒ/",
+   "vi": "ở lớp ngoài cùng, ở biên hệ thống",
+   "explain": "Ở điểm request đi vào hệ thống, trước khi tới các service bên trong.",
+   "example": "We terminate TLS at the edge and use plain traffic inside the cluster.",
+   "exampleVi": "Tụi mình kết thúc TLS ở lớp ngoài cùng và dùng traffic thường bên trong cluster.",
+   "collocations": [
+    "validate at the edge",
+    "cache at the edge",
+    "block traffic at the edge"
+   ]
+  },
+  {
+   "w": "belongs in",
+   "pos": "verb phrase",
+   "ipa": "/bɪˈlɔːŋz ɪn/",
+   "vi": "thuộc về, nên nằm ở",
+   "explain": "Nên được đặt ở một nơi cụ thể vì đó là chỗ hợp lý.",
+   "example": "Validation of the discount code belongs in the pricing service.",
+   "exampleVi": "Việc kiểm tra mã giảm giá nên nằm ở pricing service.",
+   "collocations": [
+    "belongs in the service",
+    "belongs in the domain layer",
+    "doesn't belong in"
+   ]
+  },
+  {
+   "w": "backend for frontend",
+   "pos": "noun phrase",
+   "ipa": "/ˌbækend fər ˈfrʌntend/",
+   "vi": "backend for frontend (BFF), backend riêng cho từng loại client",
+   "explain": "Một service riêng phục vụ một loại client, gom dữ liệu từ nhiều service thành đúng dạng client cần.",
+   "example": "The web and mobile apps each have their own backend for frontend.",
+   "exampleVi": "App web và app mobile mỗi bên có một backend for frontend riêng.",
+   "collocations": [
+    "build a backend for frontend",
+    "a mobile backend for frontend",
+    "owned by the backend for frontend"
+   ]
+  },
+  {
+   "w": "hop",
+   "pos": "noun",
+   "ipa": "/hɑːp/",
+   "vi": "một chặng mạng",
+   "explain": "Một lần request đi qua thêm một máy hoặc service trên đường tới đích.",
+   "example": "Every extra hop adds a little latency and one more thing that can fail.",
+   "exampleVi": "Mỗi chặng thêm vào lại tăng một chút độ trễ và thêm một chỗ có thể lỗi.",
+   "collocations": [
+    "an extra hop",
+    "a network hop",
+    "add another hop"
+   ]
+  },
+  {
+   "w": "round trips",
+   "pos": "noun phrase",
+   "ipa": "/ˈraʊnd trɪps/",
+   "vi": "lượt đi về",
+   "explain": "Một lượt gửi request và nhận response qua mạng.",
+   "example": "Batching the calls cut the number of round trips from ten to one.",
+   "exampleVi": "Gộp các lời gọi lại đã giảm số lượt đi về từ mười xuống một.",
+   "collocations": [
+    "reduce round trips",
+    "network round trips",
+    "fewer round trips"
+   ]
+  },
+  {
+   "w": "clear win",
+   "pos": "noun phrase",
+   "ipa": "/klɪr wɪn/",
+   "vi": "lợi ích rõ ràng",
+   "explain": "Kết quả tốt hơn hẳn, không cần bàn cãi.",
+   "example": "Switching to compressed responses was a clear win for mobile users.",
+   "exampleVi": "Chuyển sang response có nén là lợi ích rõ ràng cho người dùng mobile.",
+   "collocations": [
+    "a clear win",
+    "a quick win",
+    "an easy win"
+   ]
+  },
+  {
+   "w": "tie up",
+   "pos": "phrasal verb",
+   "ipa": "/taɪ ʌp/",
+   "vi": "chiếm giữ, làm bận",
+   "explain": "Giữ một tài nguyên lâu đến mức không ai khác dùng được.",
+   "example": "Long reports tie up the database connections that checkout needs.",
+   "exampleVi": "Các báo cáo dài chiếm giữ những connection database mà checkout cần.",
+   "collocations": [
+    "tie up threads",
+    "tie up connections",
+    "tie up resources"
+   ]
+  },
+  {
+   "w": "stays thin",
+   "pos": "verb phrase",
+   "ipa": "/steɪz θɪn/",
+   "vi": "giữ mỏng, giữ gọn nhẹ",
+   "explain": "Chỉ làm vài việc chung tối thiểu, không chứa logic nghiệp vụ.",
+   "example": "The controller stays thin and passes all real work to the service.",
+   "exampleVi": "Controller giữ mỏng và chuyển hết việc thật sang service.",
+   "collocations": [
+    "keep the layer thin",
+    "a thin gateway",
+    "stays thin by design"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Cloud Gateway Reference",
+   "url": "https://docs.spring.io/spring-cloud-gateway/reference/index.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

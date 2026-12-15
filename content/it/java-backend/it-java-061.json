@@ -1,0 +1,278 @@
+{
+ "id": "it-java-061",
+ "area": "it",
+ "group": "java-backend",
+ "order": 61,
+ "level": "upper-intermediate",
+ "topic": "performance",
+ "title": "Investigating High CPU Usage",
+ "titleVi": "Điều tra CPU tăng cao",
+ "scenario": "After a release, the pricing service burns CPU on every pod with flat traffic; an SRE and a backend developer rule out GC, match busy OS threads to a thread dump and a JFR recording, and trace it to catastrophic regex backtracking triggered by a bot.",
+ "tags": [
+  "cpu",
+  "thread-dump",
+  "jcmd",
+  "jfr",
+  "regex",
+  "incident"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Grace",
+   "gender": "female",
+   "role": "SRE on call",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Tuan, CPU on the pricing service has been stuck at ninety-five percent on all six pods since the two o'clock release. Traffic is completely flat.",
+   "vi": "Tuấn ơi, CPU của pricing service bị kẹt ở chín mươi lăm phần trăm trên cả sáu pod từ lúc release hai giờ. Traffic thì hoàn toàn không tăng."
+  },
+  {
+   "s": "B",
+   "en": "I'm on it. And p99 jumped from two hundred milliseconds to over two seconds. My first guess was garbage collection, but I think we can rule out GC.",
+   "vi": "Mình đang xem đây. Mà p99 nhảy từ hai trăm mili giây lên hơn hai giây. Lúc đầu mình đoán là Garbage Collection, nhưng chắc là loại được GC rồi.",
+   "say": "I'm on it. And P ninety-nine jumped from two hundred milliseconds to over two seconds. My first guess was garbage collection, but I think we can rule out GC."
+  },
+  {
+   "s": "A",
+   "en": "Already? GC trouble usually looks exactly like this: high CPU and slow requests.",
+   "vi": "Nhanh vậy? Vấn đề GC thường trông y chang thế này mà: CPU cao và request chậm."
+  },
+  {
+   "s": "B",
+   "en": "The GC logs are boring. Young pauses take a few milliseconds, and GC uses under two percent of the time. Our own threads are eating the CPU.",
+   "vi": "Log GC chẳng có gì đáng nói. Young pause chỉ vài mili giây, và GC chiếm chưa tới hai phần trăm thời gian. CPU đang bị chính các thread của mình ăn hết."
+  },
+  {
+   "s": "A",
+   "en": "So which threads are burning it?",
+   "vi": "Vậy thread nào đang đốt CPU?"
+  },
+  {
+   "s": "B",
+   "en": "I ran top in thread mode on one pod. The four busiest threads are all Tomcat request threads, each using almost a full core.",
+   "vi": "Mình chạy top ở chế độ xem theo thread trên một pod. Bốn thread bận nhất đều là thread xử lý request của Tomcat, mỗi cái ăn gần trọn một core."
+  },
+  {
+   "s": "A",
+   "en": "And you've matched them to actual Java code?",
+   "vi": "Rồi bạn đã map chúng với đoạn code Java cụ thể chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. I took a thread dump with jcmd, converted the thread IDs to hex, and found the matching native IDs. All four are deep inside the regex engine.",
+   "vi": "Rồi. Mình lấy thread dump bằng jcmd, đổi thread ID sang hệ hex, rồi tìm native ID tương ứng. Cả bốn thread đều đang nằm sâu trong regex engine.",
+   "say": "Yes. I took a thread dump with J C M D, converted the thread IDs to hex, and found the matching native IDs. All four are deep inside the regex engine."
+  },
+  {
+   "s": "A",
+   "en": "One dump is just a snapshot, though. They could be there by coincidence.",
+   "vi": "Nhưng một lần dump chỉ là một snapshot thôi. Có khi tụi nó nằm đó chỉ là trùng hợp."
+  },
+  {
+   "s": "B",
+   "en": "That's why I took three, ten seconds apart. Same threads, same frames. A two-minute JFR recording agrees: seventy percent of the samples are in regex matching.",
+   "vi": "Vì vậy mình lấy ba lần, cách nhau mười giây. Cùng thread, cùng frame. Một bản ghi JFR hai phút cũng khớp: bảy mươi phần trăm số sample nằm trong phần match regex.",
+   "say": "That's why I took three, ten seconds apart. Same threads, same frames. A two-minute J F R recording agrees: seventy percent of the samples are in regex matching."
+  },
+  {
+   "s": "A",
+   "en": "Regex matching? What did we change in that area?",
+   "vi": "Match regex á? Mình đã đổi gì ở phần đó vậy?"
+  },
+  {
+   "s": "B",
+   "en": "The new promo code check. The pattern has a nested quantifier, so a long input that almost matches makes the engine try millions of paths. Classic catastrophic backtracking.",
+   "vi": "Phần kiểm tra mã khuyến mãi mới. Pattern có quantifier lồng nhau, nên một input dài mà gần khớp sẽ bắt engine thử hàng triệu nhánh. Đúng kiểu catastrophic backtracking kinh điển."
+  },
+  {
+   "s": "A",
+   "en": "But real promo codes are eight characters long. Who's sending long ones?",
+   "vi": "Nhưng mã khuyến mãi thật chỉ dài tám ký tự thôi mà. Ai lại gửi mã dài?"
+  },
+  {
+   "s": "B",
+   "en": "A bot. One client sends codes of about five thousand characters, mostly the same letter, a few times a second. Each request can hold a core for seconds.",
+   "vi": "Một con bot. Có một client gửi mã dài khoảng năm nghìn ký tự, toàn cùng một chữ cái, vài lần mỗi giây. Mỗi request có thể giữ một core tới vài giây."
+  },
+  {
+   "s": "A",
+   "en": "Nasty. Should we just scale out until the fix is ready? Twelve pods instead of six?",
+   "vi": "Khó chịu thật. Hay mình scale out tạm cho tới khi có bản fix? Mười hai pod thay vì sáu?"
+  },
+  {
+   "s": "B",
+   "en": "I'd rather not. The bot keeps retrying, so more pods just means more cores burning on the same requests. We'd pay more and fix nothing.",
+   "vi": "Mình nghĩ không nên. Con bot cứ retry liên tục, nên thêm pod chỉ có nghĩa là thêm core bị đốt vào đúng mấy request đó. Tốn thêm tiền mà chẳng sửa được gì."
+  },
+  {
+   "s": "A",
+   "en": "Fair enough. Then what's the quickest safe fix?",
+   "vi": "Cũng đúng. Vậy cách fix nhanh mà an toàn nhất là gì?"
+  },
+  {
+   "s": "B",
+   "en": "Reject codes over thirty-two characters before the regex runs, and rewrite the pattern without nesting. I'll add a test with a huge input and a timeout.",
+   "vi": "Từ chối các mã dài hơn ba mươi hai ký tự trước khi regex chạy, và viết lại pattern không lồng nhau nữa. Mình sẽ thêm một test với input thật lớn và có timeout."
+  },
+  {
+   "s": "A",
+   "en": "Good. I'll block that client at the gateway for now. Can you ship a hotfix today?",
+   "vi": "Được đó. Trước mắt mình sẽ chặn client đó ở gateway. Hôm nay bạn ra hotfix được không?"
+  },
+  {
+   "s": "B",
+   "en": "Within the hour. And I'd like a low-overhead JFR recording running on every pod, so next time we have data from the moment it starts.",
+   "vi": "Trong vòng một tiếng. Mà mình muốn bật một bản ghi JFR overhead thấp chạy thường trực trên mọi pod, để lần sau có dữ liệu ngay từ lúc sự cố bắt đầu.",
+   "say": "Within the hour. And I'd like a low-overhead J F R recording running on every pod, so next time we have data from the moment it starts."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. I'll also add a CPU alert per pod, so we catch this within minutes next time.",
+   "vi": "Đồng ý. Mình cũng sẽ thêm alert CPU cho từng pod, để lần sau phát hiện trong vài phút."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "rule out",
+   "pos": "phrasal verb",
+   "ipa": "/ruːl aʊt/",
+   "vi": "loại trừ (một khả năng)",
+   "explain": "Kết luận rằng một nguyên nhân nào đó không phải là thủ phạm, dựa trên bằng chứng.",
+   "example": "The database metrics look normal, so we can rule out a slow query.",
+   "exampleVi": "Số liệu database trông bình thường, nên mình có thể loại trừ khả năng query chậm.",
+   "collocations": [
+    "rule out a cause",
+    "rule something out early",
+    "can't rule out"
+   ]
+  },
+  {
+   "w": "thread dump",
+   "pos": "noun phrase",
+   "ipa": "/θred dʌmp/",
+   "vi": "thread dump, ảnh chụp trạng thái các thread",
+   "explain": "Bản in ra stack trace của tất cả thread trong JVM tại một thời điểm, dùng để xem từng thread đang làm gì.",
+   "example": "Take a thread dump while the requests are hanging, not after they recover.",
+   "exampleVi": "Hãy lấy thread dump trong lúc request đang bị treo, đừng đợi nó hồi phục rồi mới lấy.",
+   "collocations": [
+    "take a thread dump",
+    "analyze a thread dump",
+    "thread dump shows"
+   ]
+  },
+  {
+   "w": "snapshot",
+   "pos": "noun",
+   "ipa": "/ˈsnæpʃɑːt/",
+   "vi": "ảnh chụp tại một thời điểm",
+   "explain": "Dữ liệu chỉ phản ánh trạng thái ở một khoảnh khắc, nên có thể không đại diện cho cả quá trình.",
+   "example": "A single snapshot of the queue size won't tell you whether it's growing.",
+   "exampleVi": "Một lần chụp kích thước queue sẽ không cho bạn biết nó có đang tăng hay không.",
+   "collocations": [
+    "a snapshot of",
+    "take a snapshot",
+    "point-in-time snapshot"
+   ]
+  },
+  {
+   "w": "by coincidence",
+   "pos": "phrase",
+   "ipa": "/baɪ koʊˈɪnsɪdəns/",
+   "vi": "do trùng hợp",
+   "explain": "Xảy ra một cách ngẫu nhiên, không phải vì có quan hệ nhân quả.",
+   "example": "The deploy and the outage happened at the same time purely by coincidence.",
+   "exampleVi": "Lần deploy và sự cố xảy ra cùng lúc hoàn toàn là do trùng hợp.",
+   "collocations": [
+    "purely by coincidence",
+    "not by coincidence",
+    "happen by coincidence"
+   ]
+  },
+  {
+   "w": "catastrophic backtracking",
+   "pos": "noun phrase",
+   "ipa": "/ˌkætəˈstrɑːfɪk ˈbækˌtrækɪŋ/",
+   "vi": "backtracking thảm họa (của regex)",
+   "explain": "Khi regex có quantifier lồng nhau, engine phải thử số cách khớp tăng theo cấp số mũ, làm CPU bị đốt rất lâu.",
+   "example": "A pattern like a group repeated inside another repeat is a common cause of catastrophic backtracking.",
+   "exampleVi": "Một pattern có nhóm lặp nằm trong một nhóm lặp khác là nguyên nhân phổ biến gây ra catastrophic backtracking.",
+   "collocations": [
+    "cause catastrophic backtracking",
+    "vulnerable to catastrophic backtracking",
+    "avoid catastrophic backtracking"
+   ]
+  },
+  {
+   "w": "scale out",
+   "pos": "phrasal verb",
+   "ipa": "/skeɪl aʊt/",
+   "vi": "mở rộng theo chiều ngang, thêm instance",
+   "explain": "Tăng năng lực xử lý bằng cách chạy thêm pod hoặc server, thay vì dùng máy mạnh hơn.",
+   "example": "We usually scale out before a big sale and scale back in the next morning.",
+   "exampleVi": "Tụi mình thường scale out trước đợt sale lớn và thu hẹp lại vào sáng hôm sau.",
+   "collocations": [
+    "scale out the service",
+    "scale out automatically",
+    "scale out to ten pods"
+   ]
+  },
+  {
+   "w": "hotfix",
+   "pos": "noun",
+   "ipa": "/ˈhɑːtfɪks/",
+   "vi": "bản sửa lỗi khẩn cấp",
+   "explain": "Một bản sửa nhỏ được đưa lên production ngay, không chờ chu kỳ release bình thường.",
+   "example": "The hotfix only changes one line, but it still goes through code review.",
+   "exampleVi": "Bản hotfix chỉ sửa một dòng, nhưng vẫn phải qua code review.",
+   "collocations": [
+    "ship a hotfix",
+    "hotfix branch",
+    "roll out a hotfix"
+   ]
+  },
+  {
+   "w": "low-overhead",
+   "pos": "adjective",
+   "ipa": "/ˌloʊ ˈoʊvərhed/",
+   "vi": "tốn ít tài nguyên, overhead thấp",
+   "explain": "Chạy mà hầu như không làm chậm hệ thống, nên có thể bật thường xuyên trên production.",
+   "example": "We picked a low-overhead profiler so it can stay on in production.",
+   "exampleVi": "Tụi mình chọn một profiler overhead thấp để có thể bật thường trực trên production.",
+   "collocations": [
+    "low-overhead profiling",
+    "low-overhead recording",
+    "low-overhead monitoring"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Java SE 21 Troubleshooting Guide: Diagnostic Tools",
+   "url": "https://docs.oracle.com/en/java/javase/21/troubleshoot/diagnostic-tools.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Java SE 21 Troubleshooting Guide: Troubleshoot Performance Issues Using JFR",
+   "url": "https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshoot-performance-issues-using-jfr.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

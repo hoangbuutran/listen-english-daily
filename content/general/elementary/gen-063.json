@@ -1,0 +1,242 @@
+{
+ "id": "gen-063",
+ "area": "general",
+ "group": "elementary",
+ "order": 163,
+ "level": "elementary",
+ "topic": "Tôi đổi ý",
+ "title": "I've changed my mind",
+ "titleVi": "Tôi đổi ý rồi",
+ "scenario": "At the hair salon, a customer first asks for a very short cut, then changes her mind and goes for shoulder length.",
+ "tags": [
+  "hair salon",
+  "changing your mind",
+  "decisions"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Customer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Chris",
+   "gender": "male",
+   "role": "Hairdresser",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Hi, Phuong. Have a seat. What are we doing today?",
+   "vi": "Chào chị Phương. Mời chị ngồi. Hôm nay mình làm kiểu gì đây chị?"
+  },
+  {
+   "s": "A",
+   "en": "I want something new. Can you cut it really short? Like this photo.",
+   "vi": "Tôi muốn đổi kiểu mới. Anh cắt thật ngắn được không? Giống trong tấm ảnh này."
+  },
+  {
+   "s": "B",
+   "en": "Wow, that's very short. Your hair is so long now. Are you sure?",
+   "vi": "Ồ, ngắn quá. Tóc chị bây giờ dài thế này. Chị chắc chưa?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, I'm sure. I'm tired of long hair. It takes forever to dry.",
+   "vi": "Chắc rồi. Tôi chán tóc dài lắm rồi. Sấy mãi mới khô."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Let me wash it first, and then we can start.",
+   "vi": "Vâng. Để tôi gội trước rồi mình bắt đầu nhé."
+  },
+  {
+   "s": "A",
+   "en": "Hmm... wait. Can I see the photo again?",
+   "vi": "Ừm... khoan đã. Cho tôi xem lại tấm ảnh được không?"
+  },
+  {
+   "s": "B",
+   "en": "Of course. Here you go.",
+   "vi": "Dạ được. Đây chị."
+  },
+  {
+   "s": "A",
+   "en": "It looks great on her, but I'm not sure it'll suit me.",
+   "vi": "Cô ấy để kiểu này thì đẹp, nhưng tôi không chắc có hợp với tôi không."
+  },
+  {
+   "s": "B",
+   "en": "Take your time. There's no rush.",
+   "vi": "Chị cứ từ từ. Không có gì phải vội."
+  },
+  {
+   "s": "A",
+   "en": "Actually, I've changed my mind. Can you just cut it to my shoulders?",
+   "vi": "Thôi, tôi đổi ý rồi. Anh cắt ngang vai thôi được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. Shoulder length is a nice change, too. And it dries faster.",
+   "vi": "Được chứ. Tóc ngang vai cũng là một thay đổi đẹp. Mà lại mau khô hơn."
+  },
+  {
+   "s": "A",
+   "en": "Yes. And if I like it, maybe I'll go shorter next time.",
+   "vi": "Đúng vậy. Nếu tôi thích thì lần sau có khi tôi cắt ngắn hơn nữa."
+  },
+  {
+   "s": "B",
+   "en": "That's a smart plan. Hair grows slowly, so it's better to go step by step.",
+   "vi": "Tính vậy là khôn đấy. Tóc mọc chậm lắm, nên cứ từng bước một thì hơn."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Sorry for changing my mind, Chris.",
+   "vi": "Chính xác. Xin lỗi anh Chris nhé, tôi đổi ý hoài."
+  },
+  {
+   "s": "B",
+   "en": "Don't worry. People do it all the time. Let's get started.",
+   "vi": "Không sao đâu chị. Khách đổi ý suốt mà. Mình bắt đầu thôi."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Have a seat",
+   "pos": "phrase",
+   "ipa": "/hæv ə ˈsiːt/",
+   "vi": "Mời ngồi",
+   "explain": "Lời mời lịch sự để ai đó ngồi xuống.",
+   "example": "Please have a seat. The doctor will see you in a minute.",
+   "exampleVi": "Mời anh ngồi. Một phút nữa bác sĩ sẽ khám cho anh.",
+   "collocations": [
+    "Have a seat.",
+    "take a seat",
+    "Please sit down."
+   ]
+  },
+  {
+   "w": "Are you sure?",
+   "pos": "phrase",
+   "ipa": "/ɑːr juː ˈʃʊr/",
+   "vi": "Bạn chắc chưa?",
+   "explain": "Hỏi lại để người kia suy nghĩ kỹ trước khi quyết định.",
+   "example": "You want to sell your guitar? Are you sure?",
+   "exampleVi": "Bạn muốn bán cây đàn guitar à? Bạn chắc chưa?",
+   "collocations": [
+    "Are you sure?",
+    "I'm sure.",
+    "I'm not sure about"
+   ]
+  },
+  {
+   "w": "tired of",
+   "pos": "adjective phrase",
+   "ipa": "/ˈtaɪərd əv/",
+   "vi": "chán, ngán",
+   "explain": "Không còn thích một thứ vì đã có nó hoặc làm nó quá lâu.",
+   "example": "I'm tired of eating noodles every night.",
+   "exampleVi": "Tối nào cũng ăn mì, mình chán lắm rồi.",
+   "collocations": [
+    "tired of waiting",
+    "sick and tired of",
+    "get tired of"
+   ]
+  },
+  {
+   "w": "takes forever",
+   "pos": "phrase",
+   "ipa": "/teɪks fərˈevər/",
+   "vi": "mất cả thế kỷ, lâu ơi là lâu",
+   "explain": "Cách nói phóng đại rằng việc gì đó tốn rất nhiều thời gian.",
+   "example": "This old laptop takes forever to start.",
+   "exampleVi": "Cái laptop cũ này khởi động lâu ơi là lâu.",
+   "collocations": [
+    "take forever",
+    "it took forever",
+    "takes ages"
+   ]
+  },
+  {
+   "w": "There's no rush",
+   "pos": "phrase",
+   "ipa": "/ðerz noʊ ˈrʌʃ/",
+   "vi": "Không có gì phải vội",
+   "explain": "Nói để người kia biết họ có thể từ từ.",
+   "example": "Finish your coffee. There's no rush.",
+   "exampleVi": "Bạn uống hết cà phê đi. Không có gì phải vội.",
+   "collocations": [
+    "There's no rush.",
+    "in a rush",
+    "no hurry"
+   ]
+  },
+  {
+   "w": "I've changed my mind",
+   "pos": "phrase",
+   "ipa": "/aɪv tʃeɪndʒd maɪ ˈmaɪnd/",
+   "vi": "Tôi đổi ý rồi",
+   "explain": "Nói khi mình quyết định khác với điều đã nói trước đó.",
+   "example": "I said I wanted tea, but I've changed my mind. Can I have juice?",
+   "exampleVi": "Lúc nãy tôi nói muốn uống trà, nhưng giờ đổi ý rồi. Cho tôi nước ép được không?",
+   "collocations": [
+    "change your mind",
+    "make up your mind",
+    "changed my mind again"
+   ]
+  },
+  {
+   "w": "shoulder length",
+   "pos": "noun phrase",
+   "ipa": "/ˈʃoʊldər leŋθ/",
+   "vi": "(tóc) dài ngang vai",
+   "explain": "Tóc dài vừa chạm tới vai.",
+   "example": "My sister had her hair cut to shoulder length.",
+   "exampleVi": "Chị mình vừa cắt tóc ngang vai.",
+   "collocations": [
+    "shoulder-length hair",
+    "cut it to shoulder length",
+    "chin length"
+   ]
+  },
+  {
+   "w": "step by step",
+   "pos": "phrase",
+   "ipa": "/ˌstep baɪ ˈstep/",
+   "vi": "từng bước một",
+   "explain": "Làm từ từ, mỗi lần một phần nhỏ.",
+   "example": "Learning a language is easier if you go step by step.",
+   "exampleVi": "Học ngoại ngữ sẽ dễ hơn nếu bạn đi từng bước một.",
+   "collocations": [
+    "step by step",
+    "a step-by-step guide",
+    "one step at a time"
+   ]
+  },
+  {
+   "w": "all the time",
+   "pos": "phrase",
+   "ipa": "/ˌɔːl ðə ˈtaɪm/",
+   "vi": "suốt, thường xuyên",
+   "explain": "Rất thường xuyên, lúc nào cũng vậy.",
+   "example": "My little brother asks questions all the time.",
+   "exampleVi": "Em trai mình lúc nào cũng hỏi đủ thứ.",
+   "collocations": [
+    "all the time",
+    "happens all the time",
+    "most of the time"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

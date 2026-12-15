@@ -1,0 +1,304 @@
+{
+ "id": "it-java-030",
+ "area": "it",
+ "group": "java-backend",
+ "order": 30,
+ "level": "advanced",
+ "topic": "rest-api",
+ "title": "Building a Backward-Compatible API",
+ "titleVi": "Xây dựng API tương thích ngược",
+ "scenario": "In an incident review, a tech lead and a developer unpack how adding a new order status value crashed a partner's Jackson-based client, and agree on a separate refund status field, an OpenAPI diff gate in CI, partner contract tests and published guidance on extensible enums.",
+ "tags": [
+  "rest-api",
+  "backward-compatibility",
+  "jackson",
+  "contract-testing",
+  "incident-review",
+  "enums"
+ ],
+ "speakers": {
+  "A": {
+   "name": "David",
+   "gender": "male",
+   "role": "Tech lead",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Let's go through Tuesday's incident. Trang, can you summarize what happened from our side?",
+   "vi": "Mình cùng xem lại sự cố hôm thứ Ba nhé. Trang, em tóm tắt lại những gì đã xảy ra từ phía mình được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. We released partial refunds on Tuesday morning, so orders could now have a new status, partially refunded. Within an hour, our biggest retail partner stopped syncing orders.",
+   "vi": "Dạ. Sáng thứ Ba mình release tính năng hoàn tiền một phần, nên order có thêm một status mới là partially refunded. Chưa tới một tiếng sau, partner bán lẻ lớn nhất của mình ngừng đồng bộ order."
+  },
+  {
+   "s": "A",
+   "en": "And we'd treated it as a safe change, because we only added a value. Nothing was removed or renamed.",
+   "vi": "Mà mình đã coi đó là một thay đổi an toàn, vì chỉ thêm một giá trị. Không có gì bị xóa hay đổi tên cả."
+  },
+  {
+   "s": "B",
+   "en": "That was the assumption. But their client maps status to a Java enum, and by default Jackson fails on enum values it doesn't know. One order crashed their whole sync job.",
+   "vi": "Mình đã giả định như vậy. Nhưng client của họ map status vào một enum Java, mà mặc định Jackson sẽ báo lỗi với giá trị enum nó không biết. Chỉ một order là làm sập cả job đồng bộ của họ.",
+   "say": "That was the assumption. But their client maps status to a Java E-num, and by default Jackson fails on E-num values it doesn't know. One order crashed their whole sync job."
+  },
+  {
+   "s": "A",
+   "en": "Six hours of orders stuck. Does our own code have the same weakness?",
+   "vi": "Sáu tiếng order bị kẹt. Code của chính mình có điểm yếu đó không?"
+  },
+  {
+   "s": "B",
+   "en": "Partly. Spring Boot turns off failing on unknown properties, so new fields are fine. Unknown enum values still blow up, unless you configure a fallback.",
+   "vi": "Một phần thôi anh. Spring Boot tắt việc báo lỗi khi gặp property lạ, nên field mới thì không sao. Nhưng giá trị enum lạ thì vẫn gây lỗi, trừ khi mình cấu hình một giá trị dự phòng.",
+   "say": "Partly. Spring Boot turns off failing on unknown properties, so new fields are fine. Unknown E-num values still blow up, unless you configure a fallback."
+  },
+  {
+   "s": "A",
+   "en": "So for clients, a new enum value can break things just like a removed field. How did we fix it on the day?",
+   "vi": "Vậy với client, một giá trị enum mới cũng có thể làm hỏng mọi thứ y như xóa một field. Hôm đó mình xử lý thế nào?",
+   "say": "So for clients, a new E-num value can break things just like a removed field. How did we fix it on the day?"
+  },
+  {
+   "s": "B",
+   "en": "We rolled back the new value. Partially refunded orders show as completed again, which is what they returned before the release.",
+   "vi": "Mình rollback giá trị mới đó. Order hoàn tiền một phần lại hiện là completed, đúng như những gì API trả về trước khi release."
+  },
+  {
+   "s": "A",
+   "en": "Hmm, isn't that hiding information from partners who could handle it?",
+   "vi": "Hmm, vậy chẳng phải là giấu thông tin với những partner có thể xử lý được nó sao?"
+  },
+  {
+   "s": "B",
+   "en": "A bit, yes. So the plan is to keep the old status field stable and add a separate refund status field with its own values. Old clients simply ignore it.",
+   "vi": "Đúng là có một chút. Nên kế hoạch là giữ nguyên field status cũ, và thêm một field refund status riêng với các giá trị của nó. Client cũ sẽ đơn giản là bỏ qua field này."
+  },
+  {
+   "s": "A",
+   "en": "That works this time. But I don't want to rely on people remembering it. What stops it from happening again?",
+   "vi": "Lần này thì ổn. Nhưng anh không muốn trông vào việc mọi người nhớ chuyện này. Cái gì sẽ ngăn nó xảy ra lần nữa?"
+  },
+  {
+   "s": "B",
+   "en": "Two things. First, an OpenAPI diff in the pipeline that treats new enum values in responses as breaking, so the release needs a sign-off.",
+   "vi": "Hai việc ạ. Thứ nhất, một bước OpenAPI diff trong pipeline coi giá trị enum mới trong response là thay đổi gây hỏng, nên bản release cần có người duyệt.",
+   "say": "Two things. First, an open API diff in the pipeline that treats new E-num values in responses as breaking, so the release needs a sign-off."
+  },
+  {
+   "s": "A",
+   "en": "Wouldn't that flag half our changes? I don't want people bypassing a check that cries wolf.",
+   "vi": "Vậy chẳng phải nó sẽ báo động một nửa số thay đổi sao? Anh không muốn mọi người lách qua một bước kiểm tra cứ báo động giả."
+  },
+  {
+   "s": "B",
+   "en": "It only flags enum changes, removed fields, type changes and new required request fields. That's a short list. Everything else passes.",
+   "vi": "Nó chỉ báo khi đổi enum, xóa field, đổi kiểu dữ liệu, và thêm field bắt buộc trong request thôi. Danh sách đó ngắn. Mọi thứ khác đều qua.",
+   "say": "It only flags E-num changes, removed fields, type changes and new required request fields. That's a short list. Everything else passes."
+  },
+  {
+   "s": "A",
+   "en": "Fine. And the second thing?",
+   "vi": "Được. Còn việc thứ hai?"
+  },
+  {
+   "s": "B",
+   "en": "Contract tests with our three biggest partners. Their expectations run as tests in our build, so we'd see a crash like this before release, not after.",
+   "vi": "Contract test với ba partner lớn nhất. Kỳ vọng của họ chạy thành test trong build của mình, nên mình sẽ thấy lỗi kiểu này trước khi release chứ không phải sau."
+  },
+  {
+   "s": "A",
+   "en": "Will partners actually write contracts for us? That's extra work on their side.",
+   "vi": "Partner có chịu viết contract cho mình thật không? Như vậy là thêm việc cho họ."
+  },
+  {
+   "s": "B",
+   "en": "Two of them already agreed, because Tuesday cost them money. For the rest, we'll publish guidance: treat our enums as open, and map unknown values to a default.",
+   "vi": "Hai bên đã đồng ý rồi, vì hôm thứ Ba họ mất tiền. Với những bên còn lại, mình sẽ đưa ra hướng dẫn: coi enum của mình là mở, và map giá trị lạ về một giá trị mặc định.",
+   "say": "Two of them already agreed, because Tuesday cost them money. For the rest, we'll publish guidance: treat our E-nums as open, and map unknown values to a default."
+  },
+  {
+   "s": "A",
+   "en": "Good. Add that to our API guidelines too: response enums are extensible, and new values are announced two weeks in advance.",
+   "vi": "Tốt. Thêm điều đó vào API guideline của mình luôn: enum trong response có thể mở rộng, và giá trị mới phải được thông báo trước hai tuần.",
+   "say": "Good. Add that to our API guidelines too: response E-nums are extensible, and new values are announced two weeks in advance."
+  },
+  {
+   "s": "B",
+   "en": "Will do. I'll ship the refund status field this sprint, set up the diff check, and send the partner guidance by Friday.",
+   "vi": "Dạ. Em sẽ ship field refund status trong sprint này, cài đặt bước kiểm tra diff, và gửi hướng dẫn cho partner trước thứ Sáu."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "summarize",
+   "pos": "verb",
+   "ipa": "/ˈsʌməraɪz/",
+   "vi": "tóm tắt",
+   "explain": "Nói lại ngắn gọn những ý chính của một sự việc.",
+   "example": "Could you summarize the root cause in two sentences for the status page?",
+   "exampleVi": "Bạn tóm tắt nguyên nhân gốc trong hai câu cho trang trạng thái được không?",
+   "collocations": [
+    "summarize the incident",
+    "briefly summarize",
+    "summarize the findings"
+   ]
+  },
+  {
+   "w": "the assumption",
+   "pos": "noun phrase",
+   "ipa": "/ði əˈsʌmpʃən/",
+   "vi": "giả định",
+   "explain": "Điều mọi người tin là đúng mà chưa kiểm chứng.",
+   "example": "The assumption was that nobody called the old endpoint anymore.",
+   "exampleVi": "Giả định là không còn ai gọi endpoint cũ nữa.",
+   "collocations": [
+    "challenge the assumption",
+    "the assumption was wrong",
+    "based on the assumption"
+   ]
+  },
+  {
+   "w": "blow up",
+   "pos": "phrasal verb",
+   "ipa": "/bloʊ ʌp/",
+   "vi": "gây lỗi, nổ tung",
+   "explain": "Cách nói thân mật khi chương trình ném lỗi hoặc crash.",
+   "example": "The parser will blow up if the date has the wrong format.",
+   "exampleVi": "Parser sẽ nổ lỗi nếu ngày tháng sai định dạng.",
+   "collocations": [
+    "blow up in production",
+    "blow up at runtime",
+    "the job blew up"
+   ]
+  },
+  {
+   "w": "rolled back",
+   "pos": "phrasal verb (past)",
+   "ipa": "/roʊld bæk/",
+   "vi": "đã rollback, đã hoàn tác",
+   "explain": "Quay về phiên bản hoặc trạng thái trước đó sau khi thay đổi gây lỗi.",
+   "example": "We rolled back the release within ten minutes of the first alert.",
+   "exampleVi": "Tụi mình rollback bản release trong vòng mười phút sau cảnh báo đầu tiên.",
+   "collocations": [
+    "roll back a release",
+    "roll back the change",
+    "rolled back quickly"
+   ]
+  },
+  {
+   "w": "rely on",
+   "pos": "phrasal verb",
+   "ipa": "/rɪˈlaɪ ɑːn/",
+   "vi": "trông cậy vào, dựa vào",
+   "explain": "Phụ thuộc vào một người hay một thứ để mọi việc diễn ra đúng.",
+   "example": "We shouldn't rely on manual steps for something this important.",
+   "exampleVi": "Mình không nên dựa vào các bước làm tay cho một việc quan trọng như vậy.",
+   "collocations": [
+    "rely on memory",
+    "rely on a manual check",
+    "can't rely on"
+   ]
+  },
+  {
+   "w": "sign-off",
+   "pos": "noun",
+   "ipa": "/ˈsaɪn ɔːf/",
+   "vi": "sự phê duyệt chính thức",
+   "explain": "Sự đồng ý chính thức của người có trách nhiệm trước khi tiếp tục.",
+   "example": "The schema change needs a sign-off from the data team.",
+   "exampleVi": "Thay đổi schema cần được team dữ liệu phê duyệt.",
+   "collocations": [
+    "get a sign-off",
+    "need a sign-off",
+    "final sign-off"
+   ]
+  },
+  {
+   "w": "cries wolf",
+   "pos": "idiom",
+   "ipa": "/kraɪz wʊlf/",
+   "vi": "báo động giả nhiều lần",
+   "explain": "Cảnh báo quá thường xuyên khi không có vấn đề thật, khiến mọi người không còn tin.",
+   "example": "An alert that cries wolf every night will soon be ignored.",
+   "exampleVi": "Một cảnh báo đêm nào cũng báo động giả thì chẳng mấy chốc sẽ bị phớt lờ.",
+   "collocations": [
+    "an alert that cries wolf",
+    "stop crying wolf",
+    "cry wolf too often"
+   ]
+  },
+  {
+   "w": "contract tests",
+   "pos": "noun phrase",
+   "ipa": "/ˈkɑːntrækt tests/",
+   "vi": "contract test, kiểm thử hợp đồng API",
+   "explain": "Test kiểm tra rằng API của bên cung cấp vẫn đúng với kỳ vọng mà bên sử dụng đã thống nhất.",
+   "example": "Our contract tests caught the renamed field before it reached staging.",
+   "exampleVi": "Contract test của tụi mình đã bắt được field bị đổi tên trước khi nó lên staging.",
+   "collocations": [
+    "write contract tests",
+    "consumer-driven contract tests",
+    "contract tests fail"
+   ]
+  },
+  {
+   "w": "extensible",
+   "pos": "adjective",
+   "ipa": "/ɪkˈstensəbəl/",
+   "vi": "có thể mở rộng",
+   "explain": "Được thiết kế để có thể thêm giá trị hoặc tính năng mới mà không làm hỏng cái cũ.",
+   "example": "Treat the event type list as extensible and ignore types you don't know.",
+   "exampleVi": "Hãy coi danh sách loại sự kiện là có thể mở rộng và bỏ qua những loại bạn không biết.",
+   "collocations": [
+    "an extensible enum",
+    "extensible by design",
+    "keep the format extensible"
+   ]
+  },
+  {
+   "w": "in advance",
+   "pos": "phrase",
+   "ipa": "/ɪn ədˈvæns/",
+   "vi": "trước, sớm",
+   "explain": "Trước khi việc gì đó xảy ra.",
+   "example": "Please book the maintenance window at least a week in advance.",
+   "exampleVi": "Vui lòng đặt lịch bảo trì trước ít nhất một tuần.",
+   "collocations": [
+    "two weeks in advance",
+    "plan in advance",
+    "notify in advance"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Boot 3.5 How-to Guides: Spring MVC (Customize the Jackson ObjectMapper)",
+   "url": "https://docs.spring.io/spring-boot/3.5/how-to/spring-mvc.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Cloud Contract: Introducing Spring Cloud Contract",
+   "url": "https://docs.spring.io/spring-cloud-contract/reference/getting-started/introducing-spring-cloud-contract.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

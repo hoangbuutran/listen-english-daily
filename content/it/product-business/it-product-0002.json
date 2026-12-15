@@ -1,0 +1,277 @@
+{
+ "id": "it-product-0002",
+ "area": "it",
+ "group": "product-business",
+ "order": 2,
+ "level": "intermediate",
+ "topic": "product-business",
+ "title": "Estimating a story with planning poker",
+ "titleVi": "Ước lượng story bằng planning poker",
+ "scenario": "In a refinement session, two developers give very different story point estimates for a spreadsheet export; after the highest and lowest explain their thinking, they re-vote and agree, and talk about why points aren't days.",
+ "tags": [
+  "estimation",
+  "story points",
+  "planning poker",
+  "refinement",
+  "agile"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Anna",
+   "gender": "female",
+   "role": "Product owner (British)",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  },
+  "C": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Next story: users can export their order history as a spreadsheet. Any questions before we vote?",
+   "vi": "Story tiếp theo: người dùng có thể xuất lịch sử đơn hàng ra file bảng tính. Có ai hỏi gì trước khi bỏ phiếu không?"
+  },
+  {
+   "s": "B",
+   "en": "Just one. Is it every order ever, or only a selected date range?",
+   "vi": "Một câu thôi. Là toàn bộ đơn hàng từ trước tới giờ, hay chỉ trong một khoảng thời gian được chọn?"
+  },
+  {
+   "s": "A",
+   "en": "A date range, up to one year. It's written in the story.",
+   "vi": "Một khoảng thời gian, tối đa một năm. Có ghi trong story rồi."
+  },
+  {
+   "s": "C",
+   "en": "OK, I'm ready.",
+   "vi": "OK, mình sẵn sàng rồi."
+  },
+  {
+   "s": "A",
+   "en": "Great. Everyone pick a card. Three, two, one, show.",
+   "vi": "Tốt. Mọi người chọn một lá bài. Ba, hai, một, lật."
+  },
+  {
+   "s": "B",
+   "en": "I've got a three. It's one button and a query we already have.",
+   "vi": "Mình ra ba. Chỉ là một cái nút và một câu query có sẵn thôi."
+  },
+  {
+   "s": "C",
+   "en": "Really? I went with thirteen.",
+   "vi": "Thật hả? Mình chọn mười ba."
+  },
+  {
+   "s": "A",
+   "en": "That's a big gap. Linh, you're the highest, so you go first. What are you seeing that Khoa isn't?",
+   "vi": "Chênh lệch lớn đấy. Linh, bạn cao nhất nên nói trước nhé. Bạn thấy gì mà Khoa chưa thấy?"
+  },
+  {
+   "s": "C",
+   "en": "Some of our big customers have over a hundred thousand orders a year. Building that file during the request would time out.",
+   "vi": "Mấy khách hàng lớn có hơn một trăm nghìn đơn mỗi năm. Tạo file đó ngay trong request thì sẽ bị time out."
+  },
+  {
+   "s": "B",
+   "en": "Hmm, good point. So we'd need a background job, and then email them a download link?",
+   "vi": "Hmm, đúng thật. Vậy mình cần một background job, rồi gửi email link tải về cho họ?"
+  },
+  {
+   "s": "C",
+   "en": "Exactly. Plus storing the file somewhere and deleting it after a few days. That's a lot more than a button.",
+   "vi": "Chính xác. Thêm việc lưu file ở đâu đó và xóa nó sau vài ngày. Nhiều hơn một cái nút nhiều."
+  },
+  {
+   "s": "A",
+   "en": "Khoa, now that you've heard that, why did you go low?",
+   "vi": "Khoa, giờ nghe vậy rồi, sao lúc nãy bạn chọn thấp?"
+  },
+  {
+   "s": "B",
+   "en": "I was comparing it to the invoice download, which was a three. But that's always a single page.",
+   "vi": "Mình so với tính năng tải hóa đơn, cái đó ba điểm. Nhưng hóa đơn thì lúc nào cũng chỉ một trang."
+  },
+  {
+   "s": "A",
+   "en": "Makes sense. Let's vote again with the new information. Three, two, one.",
+   "vi": "Hợp lý. Mình bỏ phiếu lại với thông tin mới nhé. Ba, hai, một."
+  },
+  {
+   "s": "B",
+   "en": "Eight this time.",
+   "vi": "Lần này mình ra tám."
+  },
+  {
+   "s": "C",
+   "en": "Eight from me too. We already have a background job pattern in the reports service, so we can reuse it.",
+   "vi": "Mình cũng tám. Bên reports service đã có sẵn mẫu background job, nên mình dùng lại được."
+  },
+  {
+   "s": "A",
+   "en": "Eight it is. By the way, my manager keeps asking how many days a point is. What should I tell him?",
+   "vi": "Vậy chốt tám. À mà sếp mình cứ hỏi một điểm là bao nhiêu ngày. Mình nên trả lời sao?"
+  },
+  {
+   "s": "B",
+   "en": "Points aren't days. They compare effort, complexity and risk with other stories. Velocity tells us what fits in a sprint.",
+   "vi": "Điểm không phải là ngày. Nó so sánh công sức, độ phức tạp và rủi ro với các story khác. Velocity mới cho biết sprint chứa được bao nhiêu."
+  },
+  {
+   "s": "A",
+   "en": "Got it. I'll use that line. Next story, then.",
+   "vi": "Hiểu rồi. Mình sẽ dùng đúng câu đó. Qua story tiếp theo nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "vote",
+   "pos": "verb",
+   "ipa": "/voʊt/",
+   "vi": "bỏ phiếu, chọn",
+   "explain": "Mỗi người đưa ra lựa chọn của mình, ở đây là chọn số điểm cho story.",
+   "example": "Let's vote on which bug to fix first.",
+   "exampleVi": "Mình bỏ phiếu xem sửa bug nào trước nhé.",
+   "collocations": [
+    "vote again",
+    "vote on something",
+    "a quick vote"
+   ]
+  },
+  {
+   "w": "date range",
+   "pos": "noun phrase",
+   "ipa": "/ˈdeɪt reɪndʒ/",
+   "vi": "khoảng thời gian (từ ngày… đến ngày…)",
+   "explain": "Khoảng thời gian giữa ngày bắt đầu và ngày kết thúc.",
+   "example": "Choose a date range to see your sales for that period.",
+   "exampleVi": "Chọn một khoảng thời gian để xem doanh số trong giai đoạn đó.",
+   "collocations": [
+    "select a date range",
+    "a custom date range",
+    "within the date range"
+   ]
+  },
+  {
+   "w": "gap",
+   "pos": "noun",
+   "ipa": "/ɡæp/",
+   "vi": "khoảng cách, chênh lệch",
+   "explain": "Sự khác biệt lớn giữa hai con số hoặc hai ý kiến.",
+   "example": "There's a big gap between what the client wants and what we can build in a month.",
+   "exampleVi": "Có khoảng cách lớn giữa những gì khách hàng muốn và những gì mình làm được trong một tháng.",
+   "collocations": [
+    "a big gap",
+    "close the gap",
+    "a gap between estimates"
+   ]
+  },
+  {
+   "w": "time out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌtaɪm ˈaʊt/",
+   "vi": "hết thời gian chờ, bị time out",
+   "explain": "Một request bị dừng vì chạy quá lâu, vượt giới hạn thời gian cho phép.",
+   "example": "The upload will time out if the file is bigger than one gigabyte.",
+   "exampleVi": "Upload sẽ bị time out nếu file lớn hơn một gigabyte.",
+   "collocations": [
+    "the request timed out",
+    "time out after thirty seconds",
+    "a timeout error"
+   ]
+  },
+  {
+   "w": "background job",
+   "pos": "noun phrase",
+   "ipa": "/ˈbækɡraʊnd dʒɑːb/",
+   "vi": "tác vụ chạy nền",
+   "explain": "Công việc được xử lý riêng ở phía sau, để người dùng không phải chờ.",
+   "example": "Sending thousands of emails should happen in a background job.",
+   "exampleVi": "Việc gửi hàng nghìn email nên chạy trong một background job.",
+   "collocations": [
+    "run a background job",
+    "queue a background job",
+    "the background job failed"
+   ]
+  },
+  {
+   "w": "go low",
+   "pos": "phrase",
+   "ipa": "/ˌɡoʊ ˈloʊ/",
+   "vi": "chọn (con số) thấp",
+   "explain": "Đưa ra một con số thấp khi ước lượng hoặc trả giá.",
+   "example": "I'd rather not go low on this estimate, because the API is new to us.",
+   "exampleVi": "Mình không muốn ước lượng thấp cái này, vì API này còn mới với tụi mình.",
+   "collocations": [
+    "go too low",
+    "go high",
+    "go low on an estimate"
+   ]
+  },
+  {
+   "w": "reuse",
+   "pos": "verb",
+   "ipa": "/ˌriːˈjuːz/",
+   "vi": "dùng lại, tái sử dụng",
+   "explain": "Dùng lại code hoặc giải pháp đã có thay vì làm mới từ đầu.",
+   "example": "We can reuse the login component in the admin app.",
+   "exampleVi": "Mình có thể dùng lại component login trong app admin.",
+   "collocations": [
+    "reuse code",
+    "reuse a component",
+    "easy to reuse"
+   ]
+  },
+  {
+   "w": "Eight it is",
+   "pos": "phrase",
+   "ipa": "/ˈeɪt ɪt ˈɪz/",
+   "vi": "vậy chốt là tám",
+   "explain": "Cách nói 'X it is' để chốt lại một lựa chọn sau khi mọi người đã đồng ý.",
+   "example": "Everyone voted for eight? Eight it is, then.",
+   "exampleVi": "Mọi người đều chọn tám hả? Vậy chốt là tám.",
+   "collocations": [
+    "Five it is.",
+    "Friday it is.",
+    "Then Monday it is."
+   ]
+  },
+  {
+   "w": "effort",
+   "pos": "noun",
+   "ipa": "/ˈefərt/",
+   "vi": "công sức",
+   "explain": "Lượng thời gian và sức lao động cần để làm xong một việc.",
+   "example": "Fixing the typo takes no effort, but testing the change takes longer.",
+   "exampleVi": "Sửa lỗi chính tả thì không tốn công, nhưng test thay đổi thì lâu hơn.",
+   "collocations": [
+    "a lot of effort",
+    "estimate the effort",
+    "worth the effort"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Planning Poker: How Agile Teams Estimate with Story Points — Mountain Goat Software",
+   "url": "https://www.mountaingoatsoftware.com/agile/planning-poker",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

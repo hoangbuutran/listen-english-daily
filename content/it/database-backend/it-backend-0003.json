@@ -1,0 +1,253 @@
+{
+ "id": "it-backend-0003",
+ "area": "it",
+ "group": "database-backend",
+ "order": 3,
+ "level": "intermediate",
+ "topic": "database-backend",
+ "title": "Versioning a REST API",
+ "titleVi": "Đánh version cho REST API",
+ "scenario": "A mobile lead asks a backend developer to change the address format in the customers API; she explains why it is a breaking change and they agree on a version two endpoint and a deprecation plan.",
+ "tags": [
+  "REST API",
+  "versioning",
+  "breaking change",
+  "deprecation",
+  "HTTP header",
+  "mobile app"
+ ],
+ "speakers": {
+  "A": {
+   "name": "David",
+   "gender": "male",
+   "role": "Mobile team lead",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi Linh, got a minute? The new checkout screen needs the customer address split into street, city and postal code.",
+   "vi": "Chào Linh, bạn rảnh một phút không? Màn hình checkout mới cần tách địa chỉ khách hàng ra thành đường, thành phố và mã bưu điện."
+  },
+  {
+   "s": "B",
+   "en": "Sure. Right now the customers endpoint returns the whole address as one long string, doesn't it?",
+   "vi": "Được chứ. Hiện giờ endpoint customers trả về cả địa chỉ dưới dạng một chuỗi dài, đúng không?"
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Could you just change that field to an object? It would make our parsing code much simpler.",
+   "vi": "Đúng rồi. Bạn đổi field đó thành một object luôn được không? Như vậy code parse bên mình sẽ đơn giản hơn nhiều."
+  },
+  {
+   "s": "B",
+   "en": "I'd love to, but that's a breaking change. Older versions of the app still expect a string, and they'd crash.",
+   "vi": "Mình cũng muốn lắm, nhưng đó là breaking change. Các bản app cũ vẫn đọc field đó như một chuỗi, nên sẽ bị crash."
+  },
+  {
+   "s": "A",
+   "en": "Hmm, good point. About a third of our users never update the app.",
+   "vi": "Ừm, đúng thật. Khoảng một phần ba người dùng của mình chẳng bao giờ cập nhật app."
+  },
+  {
+   "s": "B",
+   "en": "So I'd rather add a version two. Version one keeps the old format, and version two returns the new address object.",
+   "vi": "Nên mình muốn thêm một version hai. Version một giữ định dạng cũ, còn version hai trả về object địa chỉ mới."
+  },
+  {
+   "s": "A",
+   "en": "Do we put the version number in the URL, or in a header?",
+   "vi": "Mình đặt số version trong URL hay trong header?"
+  },
+  {
+   "s": "B",
+   "en": "Our other APIs put it in the path, so let's stay consistent. It's also easier to test and to cache.",
+   "vi": "Các API khác của mình đều để trong path, nên mình cứ làm cho thống nhất. Như vậy cũng dễ test và dễ cache hơn."
+  },
+  {
+   "s": "A",
+   "en": "Makes sense. What if we only add a new field later, like a delivery note? Do we need version three then?",
+   "vi": "Hợp lý. Thế nếu sau này mình chỉ thêm một field mới, ví dụ ghi chú giao hàng, thì có cần version ba không?"
+  },
+  {
+   "s": "B",
+   "en": "No, adding a field is fine. Old clients simply ignore fields they don't know. Removing or renaming things is what breaks them.",
+   "vi": "Không, thêm field thì không sao. Client cũ sẽ bỏ qua những field nó không biết. Xóa hay đổi tên field mới làm client cũ bị lỗi."
+  },
+  {
+   "s": "A",
+   "en": "Good to know. And how long do we have to keep version one running?",
+   "vi": "Biết vậy thì yên tâm. Thế mình phải giữ version một chạy trong bao lâu?"
+  },
+  {
+   "s": "B",
+   "en": "Let's mark it as deprecated now and watch the traffic. Once it drops below one percent, we can switch off version one.",
+   "vi": "Mình đánh dấu nó là deprecated ngay bây giờ rồi theo dõi traffic. Khi nó giảm xuống dưới một phần trăm thì mình tắt version một."
+  },
+  {
+   "s": "A",
+   "en": "Could the old version send some kind of warning, so the app team notices it too?",
+   "vi": "Version cũ có thể gửi kèm một kiểu cảnh báo nào đó để team app cũng để ý được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. I'll add deprecation and sunset headers to every version one response, so you can see the shutdown date.",
+   "vi": "Được chứ. Mình sẽ thêm header Deprecation và Sunset vào mọi response của version một, để bên bạn thấy được ngày tắt."
+  },
+  {
+   "s": "A",
+   "en": "One more thing. When the app creates a new address, what comes back?",
+   "vi": "Còn một chuyện nữa. Khi app tạo một địa chỉ mới thì server trả về gì?"
+  },
+  {
+   "s": "B",
+   "en": "Status two oh one, with the new address in the body. The Location header points to its URL.",
+   "vi": "Status 201, kèm địa chỉ mới trong body. Còn header Location thì trỏ tới URL của địa chỉ đó."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Could you share the API contract before you start coding? I'd like to check the field names.",
+   "vi": "Tuyệt. Bạn gửi mình API contract trước khi bắt đầu code được không? Mình muốn xem lại tên các field."
+  },
+  {
+   "s": "B",
+   "en": "Sure. I'll update the API spec this afternoon and tag you in the pull request.",
+   "vi": "Được. Chiều nay mình sẽ cập nhật API spec rồi tag bạn vào pull request."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "breaking change",
+   "pos": "noun phrase",
+   "ipa": "/ˈbreɪkɪŋ tʃeɪndʒ/",
+   "vi": "thay đổi làm hỏng tương thích",
+   "explain": "Thay đổi khiến các client hoặc hệ thống đang dùng API cũ không còn chạy đúng.",
+   "example": "Renaming the user ID field would be a breaking change for every partner.",
+   "exampleVi": "Đổi tên field user ID sẽ là một breaking change với tất cả đối tác.",
+   "collocations": [
+    "introduce a breaking change",
+    "avoid breaking changes",
+    "a breaking change for clients"
+   ]
+  },
+  {
+   "w": "split",
+   "pos": "verb",
+   "ipa": "/splɪt/",
+   "vi": "tách ra, chia ra",
+   "explain": "Chia một thứ thành nhiều phần nhỏ hơn.",
+   "example": "We should split the full name into first name and last name.",
+   "exampleVi": "Mình nên tách họ tên đầy đủ ra thành tên và họ.",
+   "collocations": [
+    "split into parts",
+    "split a field",
+    "split the work"
+   ]
+  },
+  {
+   "w": "stay consistent",
+   "pos": "verb phrase",
+   "ipa": "/steɪ kənˈsɪstənt/",
+   "vi": "giữ cho thống nhất",
+   "explain": "Làm theo cùng một cách như những phần khác để mọi thứ đồng bộ.",
+   "example": "Let's stay consistent and use camel case for every field name.",
+   "exampleVi": "Mình cứ giữ thống nhất, dùng camel case cho mọi tên field nhé.",
+   "collocations": [
+    "stay consistent with",
+    "keep things consistent",
+    "a consistent naming style"
+   ]
+  },
+  {
+   "w": "header",
+   "pos": "noun",
+   "ipa": "/ˈhedər/",
+   "vi": "header (phần đầu của HTTP request/response)",
+   "explain": "Phần thông tin đi kèm request hoặc response, nằm ngoài nội dung chính.",
+   "example": "The client sends its token in the authorization header.",
+   "exampleVi": "Client gửi token trong header authorization.",
+   "collocations": [
+    "add a header",
+    "a custom header",
+    "read the header"
+   ]
+  },
+  {
+   "w": "deprecated",
+   "pos": "adjective",
+   "ipa": "/ˈdeprəkeɪtɪd/",
+   "vi": "không còn khuyến khích dùng, sắp bị bỏ",
+   "explain": "Vẫn hoạt động nhưng đã được đánh dấu là sẽ bị gỡ bỏ trong tương lai.",
+   "example": "This method is deprecated, so please use the new one instead.",
+   "exampleVi": "Hàm này đã deprecated rồi, bạn dùng hàm mới thay thế nhé.",
+   "collocations": [
+    "mark as deprecated",
+    "a deprecated endpoint",
+    "deprecated since version two"
+   ]
+  },
+  {
+   "w": "drops below",
+   "pos": "phrasal verb",
+   "ipa": "/drɑːps bɪˈloʊ/",
+   "vi": "giảm xuống dưới (mức nào đó)",
+   "explain": "Giảm xuống thấp hơn một con số hoặc ngưỡng nhất định.",
+   "example": "The alert fires when free disk space drops below ten percent.",
+   "exampleVi": "Alert sẽ kêu khi dung lượng đĩa trống giảm xuống dưới mười phần trăm.",
+   "collocations": [
+    "drop below a threshold",
+    "drop below zero",
+    "never drop below"
+   ]
+  },
+  {
+   "w": "switch off",
+   "pos": "phrasal verb",
+   "ipa": "/swɪtʃ ˈɔːf/",
+   "vi": "tắt đi",
+   "explain": "Ngừng cho một hệ thống hoặc tính năng hoạt động.",
+   "example": "We'll switch off the old server after the migration is finished.",
+   "exampleVi": "Tụi mình sẽ tắt server cũ sau khi migration xong.",
+   "collocations": [
+    "switch off a feature",
+    "switch off the old version",
+    "switch it off at night"
+   ]
+  },
+  {
+   "w": "API contract",
+   "pos": "noun phrase",
+   "ipa": "/ˌeɪ piː ˈaɪ ˈkɑːntrækt/",
+   "vi": "bản mô tả/cam kết về API",
+   "explain": "Tài liệu mô tả chính xác request, response và các field mà hai bên thống nhất dùng.",
+   "example": "The frontend team can start work as soon as the API contract is agreed.",
+   "exampleVi": "Team frontend có thể bắt đầu làm ngay khi API contract được thống nhất.",
+   "collocations": [
+    "agree on an API contract",
+    "break the API contract",
+    "review the API contract"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Web API design best practices — Azure Architecture Center",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design",
+   "license": "© Microsoft — reference only (no license stated on page)",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

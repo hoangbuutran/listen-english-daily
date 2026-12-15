@@ -1,0 +1,280 @@
+{
+ "id": "it-java-042",
+ "area": "it",
+ "group": "java-backend",
+ "order": 42,
+ "level": "advanced",
+ "topic": "microservices",
+ "title": "Breaking Down a Monolithic Application",
+ "titleVi": "Chia nhỏ một ứng dụng monolith",
+ "scenario": "An architect and a senior developer plan how to move pricing out of a legacy Java 8 monolith step by step: a seam first, shadow traffic to compare results, then a gradual cut-over behind a feature flag.",
+ "tags": [
+  "strangler-fig",
+  "monolith",
+  "decomposition",
+  "migration",
+  "shadow-traffic"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "Software architect",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Senior backend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Okay Linh, the board finally approved moving pricing out of the legacy shop. It's about forty thousand lines inside a Java 8 monolith, and it changes every week.",
+   "say": "Okay Linh, the board finally approved moving pricing out of the legacy shop. It's about forty thousand lines inside a Java eight monolith, and it changes every week.",
+   "vi": "Okay Linh, ban lãnh đạo cuối cùng cũng duyệt việc tách phần pricing ra khỏi hệ thống shop cũ rồi. Nó khoảng bốn mươi nghìn dòng nằm trong một monolith Java 8, mà tuần nào cũng thay đổi."
+  },
+  {
+   "s": "B",
+   "en": "Good news, but I'm nervous. The last big-bang rewrite here took eighteen months and was quietly cancelled. How do we avoid repeating that?",
+   "vi": "Tin vui đấy, nhưng mình hơi lo. Lần viết lại toàn bộ một lèo gần nhất ở đây kéo dài mười tám tháng rồi bị hủy trong im lặng. Làm sao để không lặp lại chuyện đó?"
+  },
+  {
+   "s": "A",
+   "en": "By not doing a big-bang rewrite at all. We build the new pricing service next to the monolith and move behavior over one slice at a time.",
+   "vi": "Bằng cách không viết lại một lèo gì cả. Mình build pricing service mới đặt cạnh monolith, rồi chuyển dần từng phần logic sang."
+  },
+  {
+   "s": "B",
+   "en": "The strangler fig approach, sure. But pricing isn't a clean module. Checkout, the cart page and the promotions batch job all call pricing classes directly.",
+   "vi": "Cách strangler fig, được thôi. Nhưng pricing đâu phải module gọn gàng. Checkout, trang giỏ hàng và batch job khuyến mãi đều gọi thẳng vào các class pricing."
+  },
+  {
+   "s": "A",
+   "en": "Then that's the first job. Inside the monolith, we introduce a seam: one PricingPort interface, and every caller goes through it. No new service yet.",
+   "say": "Then that's the first job. Inside the monolith, we introduce a seam: one pricing port interface, and every caller goes through it. No new service yet.",
+   "vi": "Vậy đó là việc đầu tiên. Ngay trong monolith, mình tạo một seam: một interface PricingPort, và mọi chỗ gọi đều phải đi qua nó. Chưa cần service mới vội."
+  },
+  {
+   "s": "B",
+   "en": "So step one is pure refactoring in the old code base. Unglamorous, but I see the point. Once every call goes through the interface, we can swap what's behind it.",
+   "vi": "Vậy bước một là refactor thuần túy trong code base cũ. Không hào nhoáng gì, nhưng mình hiểu ý. Khi mọi lời gọi đã đi qua interface rồi thì mình có thể thay phần nằm phía sau nó."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. The second implementation behind the seam is just an HTTP client calling the new Spring Boot 3 service, switched on by a feature flag.",
+   "say": "Exactly. The second implementation behind the seam is just an HTTP client calling the new Spring Boot three service, switched on by a feature flag.",
+   "vi": "Chính xác. Implementation thứ hai phía sau seam chỉ là một HTTP client gọi sang service Spring Boot 3 mới, bật tắt bằng feature flag."
+  },
+  {
+   "s": "B",
+   "en": "What about the data, though? The price rules live in tables that the reporting queries join against. If the new service owns them, reporting breaks.",
+   "vi": "Thế còn dữ liệu? Các rule giá nằm trong những bảng mà query báo cáo đang join vào. Nếu service mới sở hữu các bảng đó thì báo cáo hỏng ngay."
+  },
+  {
+   "s": "A",
+   "en": "Right, and that's where most teams get stuck. For a while, the monolith's tables stay the source of truth, and the new service reads a replicated copy.",
+   "vi": "Đúng, và đó là chỗ phần lớn các team bị kẹt. Trong một thời gian, các bảng của monolith vẫn là nguồn dữ liệu gốc, còn service mới đọc từ một bản sao được replicate."
+  },
+  {
+   "s": "B",
+   "en": "Wait, so the new service doesn't own its data at first? Isn't that just a shared database with extra steps?",
+   "vi": "Khoan, vậy lúc đầu service mới không sở hữu dữ liệu của nó à? Thế chẳng phải chỉ là dùng chung database nhưng rườm rà hơn sao?"
+  },
+  {
+   "s": "A",
+   "en": "For a few months, yes, and I'm fine with that. It's transitional architecture. We delete it once writes move over and reporting reads from an event feed.",
+   "vi": "Trong vài tháng thì đúng vậy, và mình thấy không sao. Đó là kiến trúc chuyển tiếp. Khi phần ghi đã chuyển sang và báo cáo đọc từ luồng event thì mình xóa nó đi."
+  },
+  {
+   "s": "B",
+   "en": "Okay. And how do we prove the new service calculates prices exactly like the old code? There are years of odd discount rules nobody documented.",
+   "vi": "Okay. Vậy làm sao chứng minh service mới tính giá y hệt code cũ? Có cả mấy năm trời rule giảm giá kỳ quặc mà chẳng ai viết tài liệu."
+  },
+  {
+   "s": "A",
+   "en": "Shadow traffic. For two weeks, the monolith calls both implementations, returns the old result, and logs every mismatch together with the cart contents.",
+   "vi": "Shadow traffic. Trong hai tuần, monolith gọi cả hai implementation, trả về kết quả cũ, và log lại mọi chỗ lệch kèm nội dung giỏ hàng."
+  },
+  {
+   "s": "B",
+   "en": "I like that. The mismatches become our missing documentation. But calling both doubles the latency on the cart page, doesn't it?",
+   "vi": "Hay đấy. Mấy chỗ lệch đó sẽ thành phần tài liệu còn thiếu. Nhưng gọi cả hai thì độ trễ trang giỏ hàng tăng gấp đôi, đúng không?"
+  },
+  {
+   "s": "A",
+   "en": "Only if we wait for it. The shadow call runs on a separate thread pool with a short timeout, and its result never reaches customers.",
+   "vi": "Chỉ khi mình chờ nó thôi. Lời gọi shadow chạy trên một thread pool riêng với timeout ngắn, và kết quả của nó không bao giờ tới tay khách hàng."
+  },
+  {
+   "s": "B",
+   "en": "Fair enough. Then we cut over gradually: five percent of carts, then twenty-five, then everyone, watching the mismatch rate and p99 latency at each step.",
+   "say": "Fair enough. Then we cut over gradually: five percent of carts, then twenty-five, then everyone, watching the mismatch rate and P ninety-nine latency at each step.",
+   "vi": "Hợp lý. Sau đó mình chuyển hẳn sang dần dần: năm phần trăm giỏ hàng, rồi hai mươi lăm, rồi tất cả, mỗi bước đều theo dõi tỉ lệ lệch và latency p99."
+  },
+  {
+   "s": "A",
+   "en": "And the flag stays in place for a month, so we can roll back instantly. Only after that do we delete the old pricing classes.",
+   "vi": "Và flag đó giữ nguyên một tháng để có thể rollback ngay lập tức. Chỉ sau đó mình mới xóa các class pricing cũ."
+  },
+  {
+   "s": "B",
+   "en": "Agreed. I'll start on the seam this sprint and list every caller. Can you ask the platform team to set up replication for the price tables?",
+   "vi": "Đồng ý. Sprint này mình bắt đầu làm seam và liệt kê mọi chỗ gọi. Bạn nhờ team platform setup replication cho các bảng giá được không?"
+  },
+  {
+   "s": "A",
+   "en": "I'll talk to them tomorrow. Let's also agree up front what mismatch rate counts as good enough, so we don't argue about it later.",
+   "vi": "Mai mình nói với họ. Mình cũng nên thống nhất từ trước tỉ lệ lệch bao nhiêu thì được coi là đủ tốt, để sau này khỏi cãi nhau."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "big-bang rewrite",
+   "pos": "noun phrase",
+   "ipa": "/ˌbɪɡ ˈbæŋ ˈriːraɪt/",
+   "vi": "viết lại toàn bộ một lèo",
+   "explain": "Viết lại cả hệ thống từ đầu rồi thay thế hệ thống cũ trong một lần, thường rất rủi ro.",
+   "example": "Management wanted a big-bang rewrite, but the team proposed small, safe steps instead.",
+   "exampleVi": "Ban quản lý muốn viết lại toàn bộ một lèo, nhưng team đề xuất đi từng bước nhỏ và an toàn.",
+   "collocations": [
+    "attempt a big-bang rewrite",
+    "avoid a big-bang rewrite",
+    "a failed big-bang rewrite"
+   ]
+  },
+  {
+   "w": "strangler fig",
+   "pos": "noun phrase",
+   "ipa": "/ˈstræŋɡlər fɪɡ/",
+   "vi": "mô hình strangler fig (thay thế dần hệ thống cũ)",
+   "explain": "Cách hiện đại hóa hệ thống bằng cách xây phần mới bên cạnh và chuyển dần chức năng sang, như cây đa bóp nghẹt cây chủ.",
+   "example": "We used the strangler fig pattern to replace the old billing screens one by one.",
+   "exampleVi": "Tụi mình dùng mô hình strangler fig để thay từng màn hình billing cũ một.",
+   "collocations": [
+    "strangler fig pattern",
+    "strangler fig approach",
+    "apply the strangler fig"
+   ]
+  },
+  {
+   "w": "seam",
+   "pos": "noun",
+   "ipa": "/siːm/",
+   "vi": "điểm nối, chỗ có thể tách hoặc thay thế",
+   "explain": "Một chỗ trong code nơi có thể thay đổi hành vi mà không phải sửa code xung quanh, ví dụ một interface.",
+   "example": "Adding an interface around the mail sender gave us a seam for testing.",
+   "exampleVi": "Thêm một interface bọc phần gửi mail cho tụi mình một điểm nối để test.",
+   "collocations": [
+    "introduce a seam",
+    "find a seam",
+    "a seam in the code"
+   ]
+  },
+  {
+   "w": "source of truth",
+   "pos": "noun phrase",
+   "ipa": "/ˌsɔːrs əv ˈtruːθ/",
+   "vi": "nguồn dữ liệu gốc, chuẩn",
+   "explain": "Nơi lưu dữ liệu được coi là đúng nhất; các bản sao khác phải theo nó.",
+   "example": "The billing database is the source of truth for invoices, not the reporting copy.",
+   "exampleVi": "Database billing mới là nguồn dữ liệu gốc của hóa đơn, chứ không phải bản sao dùng cho báo cáo.",
+   "collocations": [
+    "the single source of truth",
+    "remain the source of truth",
+    "act as the source of truth"
+   ]
+  },
+  {
+   "w": "transitional architecture",
+   "pos": "noun phrase",
+   "ipa": "/trænˈzɪʃənəl ˈɑːrkətektʃər/",
+   "vi": "kiến trúc chuyển tiếp",
+   "explain": "Phần code hoặc hạ tầng tạm thời giúp hệ thống cũ và mới cùng chạy, sẽ bị xóa khi chuyển xong.",
+   "example": "The sync job is transitional architecture, and it has a planned removal date.",
+   "exampleVi": "Job đồng bộ đó là kiến trúc chuyển tiếp, và nó đã có ngày dự kiến xóa.",
+   "collocations": [
+    "build transitional architecture",
+    "remove the transitional architecture"
+   ]
+  },
+  {
+   "w": "shadow traffic",
+   "pos": "noun phrase",
+   "ipa": "/ˈʃædoʊ ˈtræfɪk/",
+   "vi": "lưu lượng chạy bóng (chạy song song để so sánh)",
+   "explain": "Gửi request thật tới hệ thống mới song song với hệ thống cũ, chỉ để so sánh kết quả chứ không trả cho người dùng.",
+   "example": "We ran shadow traffic against the new search engine for a week before switching.",
+   "exampleVi": "Tụi mình chạy lưu lượng bóng vào search engine mới một tuần trước khi chuyển hẳn.",
+   "collocations": [
+    "send shadow traffic",
+    "run shadow traffic",
+    "compare shadow traffic results"
+   ]
+  },
+  {
+   "w": "mismatch",
+   "pos": "noun",
+   "ipa": "/ˈmɪsmætʃ/",
+   "vi": "chỗ sai lệch, không khớp",
+   "explain": "Trường hợp hai kết quả lẽ ra phải giống nhau nhưng lại khác.",
+   "example": "The dashboard shows every mismatch between the old and new tax calculation.",
+   "exampleVi": "Dashboard hiển thị mọi chỗ lệch giữa cách tính thuế cũ và mới.",
+   "collocations": [
+    "log a mismatch",
+    "mismatch rate",
+    "investigate a mismatch"
+   ]
+  },
+  {
+   "w": "cut over",
+   "pos": "phrasal verb",
+   "ipa": "/kʌt ˈoʊvər/",
+   "vi": "chuyển hẳn sang hệ thống mới",
+   "explain": "Chuyển lưu lượng hoặc người dùng từ hệ thống cũ sang hệ thống mới.",
+   "example": "We plan to cut over to the new payment gateway on a quiet Sunday morning.",
+   "exampleVi": "Tụi mình định chuyển hẳn sang payment gateway mới vào một sáng Chủ nhật vắng khách.",
+   "collocations": [
+    "cut over gradually",
+    "cut over to the new system",
+    "cut-over plan"
+   ]
+  },
+  {
+   "w": "up front",
+   "pos": "adverb",
+   "ipa": "/ˌʌp ˈfrʌnt/",
+   "vi": "từ trước, ngay từ đầu",
+   "explain": "Làm hoặc thống nhất một việc trước khi bắt đầu, để tránh rắc rối về sau.",
+   "example": "Tell the client up front that the migration needs a short maintenance window.",
+   "exampleVi": "Hãy nói trước với khách hàng là đợt migration cần một khoảng bảo trì ngắn.",
+   "collocations": [
+    "agree up front",
+    "pay up front",
+    "be clear up front"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Martin Fowler: Strangler Fig Application",
+   "url": "https://martinfowler.com/bliki/StranglerFigApplication.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Microservices.io: Pattern: Decompose by business capability",
+   "url": "https://microservices.io/patterns/decomposition/decompose-by-business-capability.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

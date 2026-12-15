@@ -1,0 +1,297 @@
+{
+ "id": "it-interview-0003",
+ "area": "it",
+ "group": "job-interview",
+ "order": 3,
+ "level": "intermediate",
+ "topic": "job-interview",
+ "title": "Frontend developer interview",
+ "titleVi": "Phỏng vấn lập trình viên frontend",
+ "scenario": "A hiring manager interviews a React developer about fixing a slow page with Core Web Vitals, debouncing a search box, accessible buttons and images, and where to keep state.",
+ "tags": [
+  "job interview",
+  "frontend",
+  "react",
+  "web performance",
+  "accessibility"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Hannah",
+   "gender": "female",
+   "role": "Frontend engineering manager (British)",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Candidate, frontend developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi Minh, thanks for joining. I see you've worked with React for about two years. What are you building at the moment?",
+   "vi": "Chào anh Minh, cảm ơn anh đã tham gia. Tôi thấy anh làm React được khoảng hai năm. Hiện anh đang xây dựng sản phẩm gì?"
+  },
+  {
+   "s": "B",
+   "en": "A booking website for a hotel chain. I mostly work on the search page and the checkout form.",
+   "vi": "Một website đặt phòng cho một chuỗi khách sạn. Tôi chủ yếu làm trang tìm kiếm và form thanh toán."
+  },
+  {
+   "s": "A",
+   "en": "Nice. Let's start with performance. Imagine the search page feels slow on mobile. Where would you look first?",
+   "vi": "Hay đấy. Mình bắt đầu với hiệu năng nhé. Giả sử trang tìm kiếm chạy chậm trên điện thoại. Anh sẽ xem chỗ nào trước?"
+  },
+  {
+   "s": "B",
+   "en": "I'd run Lighthouse and check the Core Web Vitals. On our site, the main problem was LCP, the largest contentful paint.",
+   "vi": "Tôi sẽ chạy Lighthouse và xem các chỉ số Core Web Vitals. Ở trang của chúng tôi, vấn đề chính là LCP, tức thời gian hiển thị phần nội dung lớn nhất."
+  },
+  {
+   "s": "A",
+   "en": "What was causing it?",
+   "vi": "Nguyên nhân là gì?"
+  },
+  {
+   "s": "B",
+   "en": "A huge photo of the hotel at the top. We sent the same three-megabyte file to phones and desktops.",
+   "vi": "Một tấm ảnh khách sạn rất to ở đầu trang. Chúng tôi gửi cùng một file ba megabyte cho cả điện thoại lẫn máy tính."
+  },
+  {
+   "s": "A",
+   "en": "How did you fix it?",
+   "vi": "Anh sửa thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "We added responsive images in WebP, so phones get a smaller version. Images further down the page are lazy-loaded.",
+   "vi": "Chúng tôi dùng responsive image định dạng WebP, để điện thoại nhận bản nhỏ hơn. Ảnh ở phía dưới trang thì được lazy-load.",
+   "say": "We added responsive images in web-P, so phones get a smaller version. Images further down the page are lazy-loaded."
+  },
+  {
+   "s": "A",
+   "en": "Did it make a real difference?",
+   "vi": "Có cải thiện rõ không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. LCP on mobile dropped from about four seconds to under two point five, which is the threshold for good.",
+   "vi": "Có. LCP trên điện thoại giảm từ khoảng bốn giây xuống dưới hai phẩy năm giây, đó là ngưỡng được tính là tốt."
+  },
+  {
+   "s": "A",
+   "en": "Great. Now, the search box calls an API on every keystroke. Any concerns?",
+   "vi": "Tốt. Giờ ô tìm kiếm gọi API mỗi lần gõ phím. Anh thấy có vấn đề gì không?"
+  },
+  {
+   "s": "B",
+   "en": "Too many requests. I'd debounce the input, so we only call the API when the user stops typing for a moment.",
+   "vi": "Thế thì quá nhiều request. Tôi sẽ debounce ô nhập, để chỉ gọi API khi người dùng ngừng gõ một chút."
+  },
+  {
+   "s": "A",
+   "en": "Good. Let's talk about accessibility. A teammate makes a clickable div instead of a button. What would you say in review?",
+   "vi": "Tốt. Nói về accessibility nhé. Một đồng nghiệp làm một thẻ div bấm được thay vì dùng button. Khi review anh sẽ góp ý gì?"
+  },
+  {
+   "s": "B",
+   "en": "I'd ask for a real button. A div can't get keyboard focus, and screen readers don't announce it as a button.",
+   "vi": "Tôi sẽ đề nghị dùng button thật. Thẻ div không nhận được keyboard focus, và trình đọc màn hình không đọc nó là một nút."
+  },
+  {
+   "s": "A",
+   "en": "And what about images?",
+   "vi": "Còn hình ảnh thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Meaningful images need alt text that describes them. Decorative ones get an empty alt, so screen readers skip them.",
+   "vi": "Ảnh có ý nghĩa cần alt text mô tả nội dung. Ảnh trang trí thì để alt rỗng, để trình đọc màn hình bỏ qua."
+  },
+  {
+   "s": "A",
+   "en": "Last one. When do you put state in a global store instead of a component?",
+   "vi": "Câu cuối. Khi nào anh đưa state vào global store thay vì để trong component?"
+  },
+  {
+   "s": "B",
+   "en": "Only when many distant components need it, like the logged-in user or the cart. Form inputs usually stay local.",
+   "vi": "Chỉ khi nhiều component ở xa nhau cùng cần nó, như user đang đăng nhập hay giỏ hàng. Dữ liệu nhập trong form thường để local."
+  },
+  {
+   "s": "A",
+   "en": "Thanks, Minh. That's all from me. The next step is a short take-home task. You'll get it by email tomorrow.",
+   "vi": "Cảm ơn anh Minh. Phần của tôi đến đây là hết. Bước tiếp theo là một bài làm ở nhà ngắn. Ngày mai anh sẽ nhận qua email."
+  },
+  {
+   "s": "B",
+   "en": "Great, thank you. I'm looking forward to it.",
+   "vi": "Tuyệt, cảm ơn chị. Tôi rất mong được làm bài."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "threshold",
+   "pos": "noun",
+   "ipa": "/ˈθreʃhoʊld/",
+   "vi": "ngưỡng",
+   "explain": "Mức giới hạn mà vượt qua hay chưa tới thì kết quả được đánh giá khác đi.",
+   "example": "We get an alert when CPU usage goes above the threshold.",
+   "exampleVi": "Chúng tôi nhận cảnh báo khi mức dùng CPU vượt ngưỡng.",
+   "collocations": [
+    "a threshold for",
+    "go above the threshold",
+    "set a threshold"
+   ]
+  },
+  {
+   "w": "responsive images",
+   "pos": "noun phrase",
+   "ipa": "/rɪˈspɑːnsɪv ˈɪmɪdʒɪz/",
+   "vi": "ảnh responsive (đổi theo màn hình)",
+   "explain": "Ảnh có nhiều kích thước để trình duyệt chọn bản phù hợp với màn hình.",
+   "example": "Responsive images save a lot of data on mobile.",
+   "exampleVi": "Ảnh responsive giúp tiết kiệm nhiều dữ liệu trên điện thoại.",
+   "collocations": [
+    "use responsive images",
+    "serve responsive images",
+    "responsive images with srcset"
+   ]
+  },
+  {
+   "w": "lazy-loaded",
+   "pos": "adjective",
+   "ipa": "/ˈleɪzi ˌloʊdɪd/",
+   "vi": "được tải trễ (khi cần mới tải)",
+   "explain": "Chỉ được tải khi người dùng sắp cuộn tới, không tải ngay khi mở trang.",
+   "example": "The comments section is lazy-loaded to make the article open faster.",
+   "exampleVi": "Phần bình luận được tải trễ để bài viết mở nhanh hơn.",
+   "collocations": [
+    "lazy-loaded images",
+    "a lazy-loaded module",
+    "lazy-loaded on scroll"
+   ]
+  },
+  {
+   "w": "keystroke",
+   "pos": "noun",
+   "ipa": "/ˈkiːstroʊk/",
+   "vi": "lần gõ phím",
+   "explain": "Mỗi lần nhấn một phím trên bàn phím.",
+   "example": "The editor saves your work after every keystroke.",
+   "exampleVi": "Trình soạn thảo lưu bài của bạn sau mỗi lần gõ phím.",
+   "collocations": [
+    "on every keystroke",
+    "a single keystroke",
+    "save keystrokes"
+   ]
+  },
+  {
+   "w": "debounce",
+   "pos": "verb",
+   "ipa": "/diːˈbaʊns/",
+   "vi": "chống gọi dồn (đợi người dùng ngừng thao tác)",
+   "explain": "Trì hoãn một hành động cho đến khi người dùng ngừng thao tác một khoảng thời gian ngắn.",
+   "example": "We debounce the resize event so the layout isn't recalculated hundreds of times.",
+   "exampleVi": "Chúng tôi debounce sự kiện resize để layout không bị tính lại hàng trăm lần.",
+   "collocations": [
+    "debounce the input",
+    "debounce a function",
+    "debounce by three hundred milliseconds"
+   ]
+  },
+  {
+   "w": "keyboard focus",
+   "pos": "noun phrase",
+   "ipa": "/ˈkiːbɔːrd ˈfoʊkəs/",
+   "vi": "tiêu điểm bàn phím",
+   "explain": "Trạng thái một phần tử đang được chọn để nhận thao tác từ bàn phím, ví dụ khi nhấn Tab.",
+   "example": "After the dialog closes, move keyboard focus back to the button.",
+   "exampleVi": "Sau khi hộp thoại đóng, hãy đưa tiêu điểm bàn phím về lại nút bấm.",
+   "collocations": [
+    "get keyboard focus",
+    "move keyboard focus",
+    "lose keyboard focus"
+   ]
+  },
+  {
+   "w": "screen reader",
+   "pos": "noun phrase",
+   "ipa": "/ˈskriːn ˌriːdər/",
+   "vi": "trình đọc màn hình",
+   "explain": "Phần mềm đọc to nội dung trên màn hình cho người khiếm thị.",
+   "example": "Test the form with a screen reader before release.",
+   "exampleVi": "Hãy thử form bằng trình đọc màn hình trước khi release.",
+   "collocations": [
+    "screen reader users",
+    "test with a screen reader",
+    "announced by the screen reader"
+   ]
+  },
+  {
+   "w": "decorative",
+   "pos": "adjective",
+   "ipa": "/ˈdekərətɪv/",
+   "vi": "để trang trí",
+   "explain": "Chỉ dùng cho đẹp, không mang thông tin.",
+   "example": "Decorative icons don't need a text description.",
+   "exampleVi": "Biểu tượng trang trí không cần mô tả bằng chữ.",
+   "collocations": [
+    "decorative images",
+    "purely decorative",
+    "a decorative border"
+   ]
+  },
+  {
+   "w": "take-home task",
+   "pos": "noun phrase",
+   "ipa": "/ˈteɪk hoʊm tæsk/",
+   "vi": "bài làm ở nhà",
+   "explain": "Bài tập lập trình ứng viên làm ở nhà trong vài ngày, sau buổi phỏng vấn.",
+   "example": "The take-home task should take about three hours.",
+   "exampleVi": "Bài làm ở nhà này mất khoảng ba tiếng.",
+   "collocations": [
+    "send a take-home task",
+    "finish the take-home task",
+    "review a take-home task"
+   ]
+  },
+  {
+   "w": "looking forward to",
+   "pos": "phrase",
+   "ipa": "/ˈlʊkɪŋ ˈfɔːrwərd tə/",
+   "vi": "mong chờ",
+   "explain": "Háo hức chờ đợi một việc sắp xảy ra.",
+   "example": "I'm looking forward to working with your team.",
+   "exampleVi": "Tôi rất mong được làm việc với team của bạn.",
+   "collocations": [
+    "looking forward to it",
+    "looking forward to hearing from you",
+    "really looking forward to"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Web Vitals — web.dev",
+   "url": "https://web.dev/articles/vitals",
+   "license": "CC BY 4.0 (web.dev content)",
+   "usage": "reference"
+  },
+  {
+   "title": "HTML: A good basis for accessibility — MDN Web Docs",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML",
+   "license": "CC BY-SA 2.5",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

@@ -1,0 +1,253 @@
+{
+ "id": "gen-025",
+ "area": "general",
+ "group": "intermediate",
+ "order": 125,
+ "level": "intermediate",
+ "topic": "Cuộc gọi điện thoại tại nơi làm việc",
+ "title": "Calling about a late order",
+ "titleVi": "Gọi điện về một đơn hàng giao trễ",
+ "scenario": "An office manager phones her furniture supplier about desks that never arrived, and the account manager finds the cause and promises a call back.",
+ "tags": [
+  "work",
+  "phone call",
+  "customer service",
+  "delivery"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Susan",
+   "gender": "female",
+   "role": "Office manager at a design company",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Account manager at an office furniture supplier",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Good morning, Bright Office Furniture, Minh speaking.",
+   "vi": "Chào buổi sáng, Bright Office Furniture xin nghe, tôi là Minh."
+  },
+  {
+   "s": "A",
+   "en": "Hi Minh, this is Susan Walker from Green Leaf Design. I'm calling about an order we placed last month.",
+   "vi": "Chào anh Minh, tôi là Susan Walker bên Green Leaf Design. Tôi gọi về một đơn hàng chúng tôi đặt tháng trước."
+  },
+  {
+   "s": "B",
+   "en": "Of course. Do you have the order number handy?",
+   "vi": "Vâng ạ. Chị có sẵn mã đơn hàng ở đó không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, it's four, seven, two, nine. We were expecting twelve desks last Friday, but nothing's arrived.",
+   "vi": "Có, là bốn, bảy, hai, chín. Chúng tôi chờ mười hai cái bàn từ thứ Sáu tuần trước mà chưa thấy gì cả."
+  },
+  {
+   "s": "B",
+   "en": "I'm sorry to hear that. Could you hold on a moment while I pull up the details?",
+   "vi": "Rất tiếc về chuyện đó. Chị vui lòng chờ một chút để tôi mở thông tin đơn hàng nhé."
+  },
+  {
+   "s": "A",
+   "en": "Sure, no problem.",
+   "vi": "Được, không sao."
+  },
+  {
+   "s": "B",
+   "en": "Thanks for holding. Okay, I can see the problem. The desks went to your old address on Pine Street.",
+   "vi": "Cảm ơn chị đã chờ. Rồi, tôi thấy vấn đề rồi. Bàn đã được giao tới địa chỉ cũ của bên chị ở phố Pine."
+  },
+  {
+   "s": "A",
+   "en": "Oh, no. We moved to the new office in March. I thought we'd updated that.",
+   "vi": "Ôi trời. Chúng tôi chuyển sang văn phòng mới từ tháng Ba. Tôi tưởng chúng tôi cập nhật rồi chứ."
+  },
+  {
+   "s": "B",
+   "en": "It looks like the billing address was changed, but not the delivery address. I'll fix that right now.",
+   "vi": "Có vẻ là địa chỉ thanh toán đã đổi, nhưng địa chỉ giao hàng thì chưa. Tôi sửa ngay bây giờ đây."
+  },
+  {
+   "s": "A",
+   "en": "Thanks. So when can we expect the desks? We've got new staff starting on Monday.",
+   "vi": "Cảm ơn anh. Vậy khi nào chúng tôi nhận được bàn? Thứ Hai này có nhân viên mới bắt đầu đi làm."
+  },
+  {
+   "s": "B",
+   "en": "Let me check with our warehouse and get back to you within the hour. Is this the best number to reach you?",
+   "vi": "Để tôi hỏi bên kho rồi gọi lại cho chị trong vòng một tiếng. Gọi số này là liên lạc được với chị đúng không ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, this is my direct line. I'll be at my desk all morning.",
+   "vi": "Đúng rồi, đây là số máy trực tiếp của tôi. Cả buổi sáng tôi ngồi ở bàn làm việc."
+  },
+  {
+   "s": "B",
+   "en": "Great. I'll call you back by eleven at the latest.",
+   "vi": "Vâng. Muộn nhất là mười một giờ tôi sẽ gọi lại cho chị."
+  },
+  {
+   "s": "A",
+   "en": "Thank you. Could you also follow up with an email, so I have it in writing?",
+   "vi": "Cảm ơn anh. Anh gửi thêm email xác nhận giúp tôi nhé, để tôi có văn bản."
+  },
+  {
+   "s": "B",
+   "en": "Absolutely. I'll send a confirmation with the new delivery date.",
+   "vi": "Chắc chắn rồi. Tôi sẽ gửi email xác nhận kèm ngày giao hàng mới."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. I appreciate your help, Minh.",
+   "vi": "Tốt quá. Cảm ơn anh Minh đã giúp nhé."
+  },
+  {
+   "s": "B",
+   "en": "You're welcome. And sorry again for the trouble. Talk to you soon.",
+   "vi": "Không có gì ạ. Một lần nữa xin lỗi chị vì sự phiền phức này. Lát nữa tôi gọi lại nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "I'm calling about",
+   "pos": "phrase",
+   "ipa": "/aɪm ˈkɔːlɪŋ əˈbaʊt/",
+   "vi": "Tôi gọi về việc...",
+   "explain": "Câu mở đầu cuộc gọi công việc để nói ngay lý do mình gọi.",
+   "example": "Hello, I'm calling about the job ad on your website.",
+   "exampleVi": "Xin chào, tôi gọi về tin tuyển dụng trên trang web của công ty.",
+   "collocations": [
+    "I'm calling about my bill",
+    "I'm calling about the meeting",
+    "I'm calling to ask"
+   ]
+  },
+  {
+   "w": "handy",
+   "pos": "adjective",
+   "ipa": "/ˈhændi/",
+   "vi": "có sẵn trong tay, ở gần",
+   "explain": "Có sẵn ngay bên cạnh để dùng khi cần.",
+   "example": "Keep your passport handy when you go through the airport.",
+   "exampleVi": "Hãy để hộ chiếu ở chỗ dễ lấy khi bạn làm thủ tục ở sân bay.",
+   "collocations": [
+    "keep something handy",
+    "have it handy",
+    "come in handy"
+   ]
+  },
+  {
+   "w": "hold on a moment",
+   "pos": "phrase",
+   "ipa": "/ˌhoʊld ɑːn ə ˈmoʊmənt/",
+   "vi": "chờ máy một chút",
+   "explain": "Lời đề nghị người gọi giữ máy chờ trong khi mình kiểm tra.",
+   "example": "Hold on a moment, please. I'll see if she's in her office.",
+   "exampleVi": "Anh chờ máy một chút nhé. Tôi xem chị ấy có ở văn phòng không.",
+   "collocations": [
+    "hold on a second",
+    "please hold",
+    "Thanks for holding."
+   ]
+  },
+  {
+   "w": "pull up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpʊl ˈʌp/",
+   "vi": "mở ra (thông tin trên máy tính)",
+   "explain": "Tìm và hiển thị thông tin, hồ sơ trên màn hình.",
+   "example": "Let me pull up your account so I can check the payment.",
+   "exampleVi": "Để tôi mở tài khoản của anh lên để kiểm tra khoản thanh toán.",
+   "collocations": [
+    "pull up a file",
+    "pull up the details",
+    "pull up your account"
+   ]
+  },
+  {
+   "w": "get back to you",
+   "pos": "phrase",
+   "ipa": "/ˌɡet ˈbæk tə juː/",
+   "vi": "liên lạc lại, trả lời lại cho bạn",
+   "explain": "Hứa sẽ gọi hoặc trả lời lại sau khi có thêm thông tin.",
+   "example": "I don't know the price yet, but I'll get back to you tomorrow.",
+   "exampleVi": "Tôi chưa biết giá, nhưng mai tôi sẽ báo lại cho anh.",
+   "collocations": [
+    "get back to you soon",
+    "get back to you by Friday",
+    "get back to someone"
+   ]
+  },
+  {
+   "w": "direct line",
+   "pos": "noun phrase",
+   "ipa": "/dəˌrekt ˈlaɪn/",
+   "vi": "số máy trực tiếp",
+   "explain": "Số điện thoại gọi thẳng đến một người, không qua tổng đài.",
+   "example": "You can reach me on my direct line instead of the main number.",
+   "exampleVi": "Anh có thể gọi số máy trực tiếp của tôi thay vì số tổng đài.",
+   "collocations": [
+    "my direct line",
+    "call the direct line",
+    "a direct number"
+   ]
+  },
+  {
+   "w": "at the latest",
+   "pos": "phrase",
+   "ipa": "/æt ðə ˈleɪtɪst/",
+   "vi": "muộn nhất là",
+   "explain": "Chỉ thời hạn cuối cùng, không được trễ hơn.",
+   "example": "Please send me the report by Thursday at the latest.",
+   "exampleVi": "Anh gửi báo cáo cho tôi muộn nhất là thứ Năm nhé.",
+   "collocations": [
+    "by Monday at the latest",
+    "by noon at the latest",
+    "at the earliest"
+   ]
+  },
+  {
+   "w": "follow up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌfɑːloʊ ˈʌp/",
+   "vi": "liên hệ thêm, gửi tiếp để xác nhận",
+   "explain": "Liên lạc thêm sau một cuộc gọi hay cuộc họp để nhắc hoặc xác nhận.",
+   "example": "After the interview, it's a good idea to follow up with a thank-you email.",
+   "exampleVi": "Sau buổi phỏng vấn, nên gửi thêm một email cảm ơn.",
+   "collocations": [
+    "follow up with an email",
+    "follow up on a request",
+    "a follow-up call"
+   ]
+  },
+  {
+   "w": "in writing",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈraɪtɪŋ/",
+   "vi": "bằng văn bản",
+   "explain": "Được ghi lại bằng chữ (email, thư), không chỉ nói miệng.",
+   "example": "Can you put the new price in writing, please?",
+   "exampleVi": "Anh ghi lại giá mới bằng văn bản giúp tôi được không?",
+   "collocations": [
+    "put it in writing",
+    "confirm in writing",
+    "get it in writing"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

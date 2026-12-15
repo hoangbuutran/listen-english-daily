@@ -1,0 +1,277 @@
+{
+ "id": "it-product-0003",
+ "area": "it",
+ "group": "product-business",
+ "order": 3,
+ "level": "upper-intermediate",
+ "topic": "product-business",
+ "title": "Negotiating scope under deadline pressure",
+ "titleVi": "Thương lượng phạm vi khi deadline bị dời sớm",
+ "scenario": "A head of delivery tells a dev lead that a partner launch has moved two weeks earlier; she pushes back on adding people and cutting testing, and proposes must-haves first, a manual workaround, a feature flag and a written decision.",
+ "tags": [
+  "deadline",
+  "scope",
+  "prioritization",
+  "feature flags",
+  "stakeholder management"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Head of delivery (British)",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Development lead",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Trang, I'm afraid I've got some difficult news. The partner launch has been moved forward to the fifteenth, two weeks earlier than planned.",
+   "vi": "Trang, anh e là có tin không vui. Buổi ra mắt với đối tác bị dời lên ngày mười lăm, sớm hơn kế hoạch hai tuần."
+  },
+  {
+   "s": "B",
+   "en": "The fifteenth? That's a big jump. What happened?",
+   "vi": "Ngày mười lăm ạ? Sớm hơn nhiều quá. Có chuyện gì vậy anh?"
+  },
+  {
+   "s": "A",
+   "en": "Their marketing campaign starts that day, and our CEO has already agreed. So the date isn't really up for discussion.",
+   "vi": "Chiến dịch marketing của họ bắt đầu ngày đó, và CEO bên mình đã đồng ý rồi. Nên ngày thì gần như không bàn lại được."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Then I need to be straight with you: we can't deliver everything on the list by then, at least not at a quality I'm comfortable with.",
+   "vi": "Dạ. Vậy em phải nói thẳng với anh: tới lúc đó team không thể giao hết mọi thứ trong danh sách, ít nhất là không với chất lượng mà em thấy yên tâm."
+  },
+  {
+   "s": "A",
+   "en": "I understand. What if I bring in two developers from the mobile team to help?",
+   "vi": "Anh hiểu. Hay anh điều thêm hai developer từ team mobile qua hỗ trợ?"
+  },
+  {
+   "s": "B",
+   "en": "I appreciate that, but it would probably make things slower at first. They'd need a week just to get up to speed with the codebase.",
+   "vi": "Em cảm ơn anh, nhưng lúc đầu có khi còn chậm hơn. Họ cần cả tuần chỉ để nắm được codebase."
+  },
+  {
+   "s": "A",
+   "en": "Fair enough. So what are our options?",
+   "vi": "Cũng đúng. Vậy mình có những lựa chọn nào?"
+  },
+  {
+   "s": "B",
+   "en": "Honestly, the only realistic lever is scope. Of the twelve features, I'd say five are true must-haves for the partner's launch.",
+   "vi": "Thật lòng mà nói, thứ duy nhất mình điều chỉnh được là phạm vi. Trong mười hai tính năng, em thấy năm cái là thật sự bắt buộc cho buổi ra mắt."
+  },
+  {
+   "s": "A",
+   "en": "Which ones would you cut?",
+   "vi": "Em sẽ cắt những cái nào?"
+  },
+  {
+   "s": "B",
+   "en": "I wouldn't cut them, just move them to a second phase. Loyalty points, referrals and custom reports could all follow two weeks later.",
+   "vi": "Em không cắt, chỉ dời sang giai đoạn hai. Điểm thưởng, giới thiệu bạn bè và báo cáo tùy chỉnh đều có thể ra sau đó hai tuần."
+  },
+  {
+   "s": "A",
+   "en": "The reports worry me. The partner's finance team expects them on day one.",
+   "vi": "Phần báo cáo làm anh lo. Đội tài chính của đối tác muốn có nó ngay từ ngày đầu."
+  },
+  {
+   "s": "B",
+   "en": "Then here's a compromise: for the first two weeks, we export the data manually every morning and email it to them. It isn't elegant, but it's reliable.",
+   "vi": "Vậy em đề xuất thế này: hai tuần đầu, team xuất dữ liệu thủ công mỗi sáng rồi email cho họ. Không đẹp, nhưng chắc chắn."
+  },
+  {
+   "s": "A",
+   "en": "I can probably sell that. What about testing? Could we skip some of it to gain a few days?",
+   "vi": "Cái đó chắc anh thuyết phục được. Còn test thì sao? Bỏ bớt một phần để được thêm vài ngày không?"
+  },
+  {
+   "s": "B",
+   "en": "I'd really push back on that. If payments fail in front of their customers, we lose far more than two weeks. Testing and the security review stay.",
+   "vi": "Cái đó em phản đối thật sự. Nếu thanh toán lỗi trước mặt khách hàng của họ, cái giá mình phải trả lớn hơn hai tuần nhiều. Test và review bảo mật phải giữ nguyên."
+  },
+  {
+   "s": "A",
+   "en": "Okay, that's fair. Is there anything else that reduces the risk on launch day?",
+   "vi": "Ừ, hợp lý. Còn gì giảm được rủi ro trong ngày ra mắt nữa không?"
+  },
+  {
+   "s": "B",
+   "en": "We'll put the new features behind a feature flag. If something goes wrong, we can switch it off in seconds, without a redeploy.",
+   "vi": "Team sẽ đặt các tính năng mới sau một feature flag. Có sự cố thì mình tắt nó trong vài giây, không cần deploy lại."
+  },
+  {
+   "s": "A",
+   "en": "Good. Could you write this up as a short proposal, must-haves first and phase two after? I'd like to take it to the CEO today.",
+   "vi": "Tốt. Em viết thành một đề xuất ngắn được không, phần bắt buộc trước, giai đoạn hai sau? Anh muốn trình CEO ngay hôm nay."
+  },
+  {
+   "s": "B",
+   "en": "Sure, you'll have it within the hour. And could we get the final decision in writing? That way nobody's surprised when the reports arrive by email.",
+   "vi": "Dạ, trong vòng một tiếng anh sẽ có. Và mình có thể chốt quyết định cuối bằng văn bản được không anh? Để không ai bất ngờ khi báo cáo được gửi qua email."
+  },
+  {
+   "s": "A",
+   "en": "Absolutely. Thanks for being straight with me, Trang. I'd much rather hear this now than the week before launch.",
+   "vi": "Chắc chắn rồi. Cảm ơn em đã nói thẳng, Trang. Anh thà nghe bây giờ còn hơn là nghe vào tuần trước ngày ra mắt."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "moved forward",
+   "pos": "phrasal verb (passive)",
+   "ipa": "/ˌmuːvd ˈfɔːrwərd/",
+   "vi": "bị dời lên sớm hơn",
+   "explain": "Một sự kiện hoặc deadline được đổi sang ngày sớm hơn.",
+   "example": "The demo has been moved forward to Monday, so we need to finish by Friday.",
+   "exampleVi": "Buổi demo bị dời lên thứ Hai, nên mình phải xong trước thứ Sáu.",
+   "collocations": [
+    "move a meeting forward",
+    "be moved forward",
+    "move the deadline forward"
+   ]
+  },
+  {
+   "w": "up for discussion",
+   "pos": "phrase",
+   "ipa": "/ʌp fər dɪˈskʌʃən/",
+   "vi": "có thể đem ra bàn bạc",
+   "explain": "Vẫn còn có thể thay đổi hoặc thương lượng.",
+   "example": "The budget is fixed, but the timeline is still up for discussion.",
+   "exampleVi": "Ngân sách đã cố định, nhưng tiến độ vẫn có thể bàn lại.",
+   "collocations": [
+    "not up for discussion",
+    "everything is up for discussion",
+    "up for debate"
+   ]
+  },
+  {
+   "w": "straight with you",
+   "pos": "phrase",
+   "ipa": "/ˈstreɪt wɪð juː/",
+   "vi": "thẳng thắn với bạn",
+   "explain": "Nói thật, nói rõ ràng, kể cả khi đó là tin không vui. Dạng chung: be straight with someone.",
+   "example": "I'll be straight with you: the feature won't be ready this week.",
+   "exampleVi": "Mình nói thẳng nhé: tính năng sẽ không xong trong tuần này.",
+   "collocations": [
+    "be straight with someone",
+    "give it to me straight",
+    "a straight answer"
+   ]
+  },
+  {
+   "w": "get up to speed",
+   "pos": "phrase",
+   "ipa": "/ɡet ʌp tə ˈspiːd/",
+   "vi": "nắm bắt kịp, bắt nhịp",
+   "explain": "Học đủ thông tin để làm việc hiệu quả như những người khác.",
+   "example": "It took me two weeks to get up to speed with the payment system.",
+   "exampleVi": "Mình mất hai tuần để nắm được hệ thống thanh toán.",
+   "collocations": [
+    "get up to speed with something",
+    "bring someone up to speed",
+    "up to speed on the project"
+   ]
+  },
+  {
+   "w": "lever",
+   "pos": "noun",
+   "ipa": "/ˈlevər/",
+   "vi": "đòn bẩy, yếu tố có thể điều chỉnh",
+   "explain": "Một yếu tố bạn có thể thay đổi để đạt kết quả, như phạm vi, thời gian hay nhân lực.",
+   "example": "Price is the main lever we have to win more customers.",
+   "exampleVi": "Giá là đòn bẩy chính để mình giành thêm khách hàng.",
+   "collocations": [
+    "the only lever",
+    "pull a lever",
+    "a key lever"
+   ]
+  },
+  {
+   "w": "compromise",
+   "pos": "noun",
+   "ipa": "/ˈkɑːmprəmaɪz/",
+   "vi": "sự thỏa hiệp, giải pháp dung hòa",
+   "explain": "Giải pháp mà mỗi bên nhường một chút để cùng chấp nhận được.",
+   "example": "As a compromise, we'll release on Monday with a smaller feature set.",
+   "exampleVi": "Để dung hòa, mình sẽ release vào thứ Hai với ít tính năng hơn.",
+   "collocations": [
+    "reach a compromise",
+    "a reasonable compromise",
+    "as a compromise"
+   ]
+  },
+  {
+   "w": "sell",
+   "pos": "verb",
+   "ipa": "/sel/",
+   "vi": "thuyết phục (ai đó chấp nhận một ý tưởng)",
+   "explain": "Làm cho người khác đồng ý với một kế hoạch hay ý tưởng.",
+   "example": "If we show the cost savings, we can sell the idea to the board.",
+   "exampleVi": "Nếu cho thấy khoản tiết kiệm chi phí, mình có thể thuyết phục ban giám đốc.",
+   "collocations": [
+    "sell an idea",
+    "sell it to the team",
+    "a hard sell"
+   ]
+  },
+  {
+   "w": "feature flag",
+   "pos": "noun phrase",
+   "ipa": "/ˈfiːtʃər flæɡ/",
+   "vi": "cờ tính năng (feature flag)",
+   "explain": "Công tắc trong cấu hình cho phép bật hoặc tắt một tính năng mà không cần deploy lại.",
+   "example": "We released the new search behind a feature flag for ten percent of users.",
+   "exampleVi": "Tụi mình release tính năng tìm kiếm mới sau feature flag cho mười phần trăm người dùng.",
+   "collocations": [
+    "behind a feature flag",
+    "turn on a feature flag",
+    "remove an old feature flag"
+   ]
+  },
+  {
+   "w": "in writing",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈraɪtɪŋ/",
+   "vi": "bằng văn bản",
+   "explain": "Được ghi lại thành email hay tài liệu, không chỉ nói miệng.",
+   "example": "Please confirm the new deadline in writing.",
+   "exampleVi": "Bạn vui lòng xác nhận deadline mới bằng văn bản.",
+   "collocations": [
+    "put it in writing",
+    "confirm in writing",
+    "get it in writing"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "MoSCoW Prioritization — ProductPlan Glossary",
+   "url": "https://www.productplan.com/glossary/moscow-prioritization/",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Feature Toggles (aka Feature Flags) — martinfowler.com",
+   "url": "https://martinfowler.com/articles/feature-toggles.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

@@ -1,0 +1,296 @@
+{
+ "id": "it-java-058",
+ "area": "it",
+ "group": "java-backend",
+ "order": 58,
+ "level": "advanced",
+ "topic": "messaging",
+ "title": "Kafka Consumer Lag Investigation",
+ "titleVi": "Điều tra lag của Kafka consumer",
+ "scenario": "On a late-night incident call, an SRE, a developer and a tech lead find that fraud scoring lag sits on one hot partition caused by a merchant flash sale, rule out scaling, ship a profile cache and plan re-keying by card ID.",
+ "tags": [
+  "kafka",
+  "consumer-lag",
+  "hot-partition",
+  "incident",
+  "performance"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sam",
+   "gender": "male",
+   "role": "On-call SRE",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_bella"
+  },
+  "C": {
+   "name": "George",
+   "gender": "male",
+   "role": "Tech lead",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Thanks for jumping on. Fraud scoring lag crossed one point eight million twenty minutes ago and it's still climbing. Card payments are being scored about six minutes late.",
+   "vi": "Cảm ơn mọi người đã vào gọi. Lag của fraud scoring vượt một triệu tám từ hai mươi phút trước và vẫn đang tăng. Thanh toán thẻ đang được chấm điểm trễ khoảng sáu phút."
+  },
+  {
+   "s": "C",
+   "en": "Is the consumer group stable? Last time it was a rebalance loop.",
+   "vi": "Consumer Group có ổn định không? Lần trước là do rebalance liên tục."
+  },
+  {
+   "s": "A",
+   "en": "Stable. Same thirty-two members for the last hour, and no rebalances in the logs.",
+   "vi": "Ổn định. Vẫn ba mươi hai member suốt một tiếng qua, và log không có rebalance nào."
+  },
+  {
+   "s": "B",
+   "en": "I just ran describe on the group. The lag isn't spread out. Partition seven alone has about one point seven million; the others are under a thousand.",
+   "vi": "Mình vừa chạy describe cho group. Lag không chia đều. Riêng partition bảy đã khoảng một triệu bảy, các partition khác đều dưới một nghìn."
+  },
+  {
+   "s": "C",
+   "en": "So one hot partition. What's on it?",
+   "vi": "Vậy là một partition nóng. Trên đó có gì?"
+  },
+  {
+   "s": "B",
+   "en": "We key by merchant ID, and a big electronics retailer is running a flash sale tonight. That's roughly three thousand events a second, all on one partition.",
+   "vi": "Mình dùng merchant ID làm key, mà tối nay một chuỗi bán lẻ đồ điện tử lớn đang chạy flash sale. Khoảng ba nghìn event mỗi giây, dồn hết vào một partition."
+  },
+  {
+   "s": "A",
+   "en": "Can't we just add more pods? I can scale the deployment right now.",
+   "vi": "Thêm pod không được à? Mình scale deployment ngay bây giờ được."
+  },
+  {
+   "s": "C",
+   "en": "It won't help. One partition, one consumer in the group. Extra pods would get nothing assigned.",
+   "vi": "Không giúp được đâu. Một partition thì chỉ có một consumer trong group. Pod thêm vào sẽ không được giao gì cả."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Then how fast is that one consumer actually going?",
+   "vi": "Được rồi. Vậy consumer duy nhất đó thực tế chạy nhanh cỡ nào?"
+  },
+  {
+   "s": "B",
+   "en": "About two hundred and fifty records a second. Each record does a database lookup for the merchant profile, and that's most of the four milliseconds.",
+   "vi": "Khoảng hai trăm năm mươi record mỗi giây. Mỗi record tra database để lấy merchant profile, và việc đó chiếm phần lớn trong bốn mili giây."
+  },
+  {
+   "s": "C",
+   "en": "The same merchant, three thousand times a second? That profile doesn't change during a sale. Cache it.",
+   "vi": "Cùng một merchant, ba nghìn lần mỗi giây á? Profile đó đâu có thay đổi trong lúc sale. Cache nó lại đi."
+  },
+  {
+   "s": "B",
+   "en": "A small in-memory cache with a one-minute expiry would remove almost all those lookups. I can ship it behind a feature flag in about thirty minutes.",
+   "vi": "Một cache nhỏ trong bộ nhớ, hết hạn sau một phút, sẽ bỏ được gần hết các lần tra cứu đó. Mình ship sau feature flag trong khoảng ba mươi phút được."
+  },
+  {
+   "s": "A",
+   "en": "And the backlog? Even at full speed it takes a while to drain almost two million records.",
+   "vi": "Còn lượng tồn đọng thì sao? Kể cả chạy hết tốc lực thì xả gần hai triệu record cũng mất một lúc."
+  },
+  {
+   "s": "B",
+   "en": "Honestly, I'm not sure the cache alone is enough. If we reach two thousand a second and the input stays at three thousand, the lag still grows.",
+   "vi": "Nói thật mình không chắc chỉ cache là đủ. Nếu mình đạt hai nghìn mỗi giây mà đầu vào vẫn ba nghìn thì lag vẫn tăng."
+  },
+  {
+   "s": "C",
+   "en": "Fair. Then batch the scoring calls as well. But let's be honest about the root cause: the key. One merchant can saturate a partition every time they run a promotion.",
+   "vi": "Đúng. Vậy gom các lời gọi chấm điểm thành batch luôn. Nhưng nói thẳng về nguyên nhân gốc: là key. Một merchant có thể làm nghẽn một partition mỗi lần họ chạy khuyến mãi."
+  },
+  {
+   "s": "B",
+   "en": "Should we re-key by card ID? Velocity rules need per-card order anyway, and merchant rules could use a separate aggregate.",
+   "vi": "Mình có nên đổi key sang card ID không? Đằng nào velocity rule cũng cần thứ tự theo từng thẻ, còn rule theo merchant có thể dùng một aggregate riêng."
+  },
+  {
+   "s": "C",
+   "en": "That's the long-term fix, but not at eleven at night. Re-keying changes which partition every event lands on, so it needs a proper migration plan.",
+   "vi": "Đó là cách sửa lâu dài, nhưng không phải lúc mười một giờ đêm. Đổi key làm thay đổi partition của mọi event, nên cần một kế hoạch migration đàng hoàng."
+  },
+  {
+   "s": "A",
+   "en": "Meanwhile, I'll tell the payments team that scoring is delayed. Do we fail open or closed for now?",
+   "vi": "Trong lúc đó, mình sẽ báo team payments là việc chấm điểm đang bị trễ. Tạm thời mình fail open hay fail closed?"
+  },
+  {
+   "s": "C",
+   "en": "Open, with the existing limit on high-value payments. Phuong, ship the cache, then we watch partition seven for twenty minutes.",
+   "vi": "Fail open, giữ giới hạn hiện có cho các giao dịch giá trị cao. Phương, ship cache đi, rồi mình theo dõi partition bảy trong hai mươi phút."
+  },
+  {
+   "s": "B",
+   "en": "On it. And tomorrow I'll write up the re-keying proposal, with numbers from tonight.",
+   "vi": "Mình làm ngay. Và mai mình sẽ viết đề xuất đổi key, kèm số liệu từ tối nay."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "jumping on",
+   "pos": "phrasal verb",
+   "ipa": "/ˈdʒʌmpɪŋ ɑːn/",
+   "vi": "nhanh chóng tham gia (cuộc gọi)",
+   "explain": "Vào một cuộc gọi hoặc một việc gấp ngay khi được nhờ.",
+   "example": "Thanks for jumping on so quickly, I know it's late.",
+   "exampleVi": "Cảm ơn bạn đã vào nhanh vậy, mình biết là muộn rồi.",
+   "collocations": [
+    "jump on a call",
+    "jump on the issue"
+   ]
+  },
+  {
+   "w": "climbing",
+   "pos": "verb",
+   "ipa": "/ˈklaɪmɪŋ/",
+   "vi": "đang tăng dần",
+   "explain": "Một chỉ số tiếp tục tăng lên theo thời gian.",
+   "example": "Memory usage kept climbing until the pod was killed.",
+   "exampleVi": "Bộ nhớ cứ tăng dần cho tới khi pod bị kill.",
+   "collocations": [
+    "still climbing",
+    "latency is climbing",
+    "climbing steadily"
+   ]
+  },
+  {
+   "w": "spread out",
+   "pos": "verb phrase",
+   "ipa": "/spred aʊt/",
+   "vi": "được chia đều, trải ra",
+   "explain": "Phân bố đều trên nhiều nơi thay vì dồn vào một chỗ.",
+   "example": "The traffic is spread out across all nodes, so no single one is overloaded.",
+   "exampleVi": "Traffic được chia đều trên các node, nên không node nào bị quá tải.",
+   "collocations": [
+    "spread out evenly",
+    "spread out the load"
+   ]
+  },
+  {
+   "w": "hot partition",
+   "pos": "noun phrase",
+   "ipa": "/hɑːt pɑːrˈtɪʃən/",
+   "vi": "partition nóng, nhận quá nhiều dữ liệu",
+   "explain": "Partition nhận lượng message lớn hơn hẳn các partition khác, thường do một key quá phổ biến.",
+   "example": "A single celebrity account created a hot partition in the likes topic.",
+   "exampleVi": "Một tài khoản người nổi tiếng đã tạo ra partition nóng trong topic lượt thích.",
+   "collocations": [
+    "a hot partition",
+    "avoid hot partitions",
+    "hot key"
+   ]
+  },
+  {
+   "w": "flash sale",
+   "pos": "noun phrase",
+   "ipa": "/flæʃ seɪl/",
+   "vi": "đợt giảm giá chớp nhoáng",
+   "explain": "Chương trình giảm giá trong thời gian ngắn, tạo ra lượng truy cập tăng đột biến.",
+   "example": "We pre-scale the checkout service before every flash sale.",
+   "exampleVi": "Tụi mình scale trước checkout service trước mỗi đợt flash sale.",
+   "collocations": [
+    "run a flash sale",
+    "during a flash sale"
+   ]
+  },
+  {
+   "w": "drain",
+   "pos": "verb",
+   "ipa": "/dreɪn/",
+   "vi": "xả hết, xử lý hết lượng tồn đọng",
+   "explain": "Xử lý hết các message đang chờ cho tới khi lag về gần không.",
+   "example": "It took two hours to drain the queue after the outage.",
+   "exampleVi": "Mất hai tiếng mới xả hết hàng đợi sau sự cố.",
+   "collocations": [
+    "drain the backlog",
+    "drain the queue",
+    "drain a node"
+   ]
+  },
+  {
+   "w": "saturate",
+   "pos": "verb",
+   "ipa": "/ˈsætʃəreɪt/",
+   "vi": "làm bão hòa, làm quá tải",
+   "explain": "Dùng hết năng lực của một tài nguyên, khiến nó không thể nhận thêm.",
+   "example": "The nightly export can saturate the network link to the data center.",
+   "exampleVi": "Job export ban đêm có thể làm nghẽn đường mạng tới data center.",
+   "collocations": [
+    "saturate the CPU",
+    "saturate a partition",
+    "fully saturated"
+   ]
+  },
+  {
+   "w": "re-key",
+   "pos": "verb",
+   "ipa": "/ˌriːˈkiː/",
+   "vi": "đổi key của message",
+   "explain": "Thay đổi giá trị dùng làm key, kéo theo việc message được phân vào partition khác.",
+   "example": "We had to re-key the topic by account ID to keep each account's events in order.",
+   "exampleVi": "Tụi mình phải đổi key của topic sang account ID để giữ thứ tự event của từng tài khoản.",
+   "collocations": [
+    "re-key a topic",
+    "re-key by user ID"
+   ]
+  },
+  {
+   "w": "fail open",
+   "pos": "verb phrase",
+   "ipa": "/feɪl ˈoʊpən/",
+   "vi": "khi lỗi thì vẫn cho qua",
+   "explain": "Khi một kiểm tra không chạy được thì hệ thống vẫn cho phép yêu cầu đi tiếp.",
+   "example": "We chose to fail open, so a Redis outage won't block every request.",
+   "exampleVi": "Tụi mình chọn cách khi lỗi vẫn cho qua, nên Redis sập cũng không chặn mọi request.",
+   "collocations": [
+    "fail open or closed",
+    "fail closed"
+   ]
+  },
+  {
+   "w": "write up",
+   "pos": "phrasal verb",
+   "ipa": "/raɪt ʌp/",
+   "vi": "viết lại thành tài liệu",
+   "explain": "Viết một bản mô tả rõ ràng về sự việc, đề xuất hoặc kết luận.",
+   "example": "Can you write up the timeline for the postmortem?",
+   "exampleVi": "Bạn viết lại dòng thời gian cho buổi postmortem được không?",
+   "collocations": [
+    "write up a proposal",
+    "a short write-up"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Apache Kafka 4.2 Documentation: Basic Kafka Operations",
+   "url": "https://kafka.apache.org/42/operations/basic-kafka-operations/",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Apache Kafka 4.2 Documentation: Design",
+   "url": "https://kafka.apache.org/42/design/design/",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

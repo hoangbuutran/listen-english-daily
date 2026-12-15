@@ -1,0 +1,287 @@
+{
+ "id": "it-java-084",
+ "area": "it",
+ "group": "java-backend",
+ "order": 84,
+ "level": "upper-intermediate",
+ "topic": "testing-cicd",
+ "title": "Testing Spring Boot Applications",
+ "titleVi": "Test ứng dụng Spring Boot",
+ "scenario": "A fourteen-minute build turns out to create twenty-three Spring test contexts because of varied mocked beans and @DirtiesContext; a tech lead and a developer agree on test slices, plain unit tests and a few shared full-context tests, with a six-minute target.",
+ "tags": [
+  "spring-boot",
+  "test-slices",
+  "context-caching",
+  "build-time",
+  "testing-strategy"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sophie",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Sophie, the payment service build takes fourteen minutes now, and twelve of those are tests. Could we just get bigger CI runners?",
+   "vi": "Chị Sophie, build của payment service giờ mất mười bốn phút, mà mười hai phút trong đó là chạy test. Mình xin runner CI to hơn được không chị?"
+  },
+  {
+   "s": "A",
+   "en": "Maybe, but bigger runners might just hide the problem. Did you turn on debug logging for the test context cache?",
+   "vi": "Có thể, nhưng runner to hơn có khi chỉ che giấu vấn đề thôi. Em bật debug log cho test context cache chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, I ran it last night. Spring created twenty-three application contexts in a single build, and each one takes about twenty seconds to start.",
+   "vi": "Dạ rồi, tối qua em chạy thử. Spring tạo hai mươi ba application context trong một lần build, mà mỗi cái mất khoảng hai mươi giây để khởi động."
+  },
+  {
+   "s": "A",
+   "en": "Twenty-three? Most of our tests should share one or two. Why does the cache keep missing?",
+   "vi": "Hai mươi ba á? Phần lớn test của mình lẽ ra chỉ dùng chung một hai cái thôi. Sao cache cứ bị miss vậy?"
+  },
+  {
+   "s": "B",
+   "en": "From what I can see, almost every class uses @SpringBootTest, and each one mocks a different set of beans with @MockitoBean.",
+   "vi": "Theo em thấy thì gần như class nào cũng dùng @SpringBootTest, mà mỗi class lại dùng @MockitoBean để mock một nhóm bean khác nhau.",
+   "say": "From what I can see, almost every class uses Spring Boot test, and each one mocks a different set of beans with Mockito bean."
+  },
+  {
+   "s": "A",
+   "en": "That explains it. The mocked beans are part of the cache key, so every new combination of mocks means a brand-new context.",
+   "vi": "Vậy là rõ rồi. Các bean bị mock là một phần của cache key, nên mỗi tổ hợp mock mới là một context mới tinh."
+  },
+  {
+   "s": "B",
+   "en": "And two classes use @DirtiesContext after every method. That alone forces about ten restarts.",
+   "vi": "Còn hai class dùng @DirtiesContext sau mỗi method nữa. Riêng chỗ đó đã ép khởi động lại khoảng mười lần.",
+   "say": "And two classes use dirties context after every method. That alone forces about ten restarts."
+  },
+  {
+   "s": "A",
+   "en": "Do you know why they were added?",
+   "vi": "Em có biết vì sao người ta thêm vào không?"
+  },
+  {
+   "s": "B",
+   "en": "Someone changed a feature flag bean in one test, and the new value leaked into other tests. Dirties context was the quick fix.",
+   "vi": "Có người đổi một feature flag bean trong một test, và giá trị mới bị rò sang các test khác. Dirties context là cách sửa nhanh lúc đó."
+  },
+  {
+   "s": "A",
+   "en": "Then reset the flag in an @AfterEach method. Throwing away the whole context to undo one value is very expensive.",
+   "vi": "Vậy thì reset flag trong một method @AfterEach. Vứt bỏ cả context chỉ để hoàn tác một giá trị thì tốn kém quá.",
+   "say": "Then reset the flag in an after each method. Throwing away the whole context to undo one value is very expensive."
+  },
+  {
+   "s": "B",
+   "en": "Okay. But I'd push back a bit on removing Spring Boot tests. They're the only thing that proves the whole wiring actually works.",
+   "vi": "Dạ. Nhưng em hơi không đồng ý chuyện bỏ Spring Boot test. Đó là thứ duy nhất chứng minh toàn bộ phần wiring thực sự chạy được."
+  },
+  {
+   "s": "A",
+   "en": "Fair. Keep a few of those, all with the same configuration, so they share one context. But a controller test doesn't need the database or Kafka.",
+   "vi": "Hợp lý. Giữ lại vài cái, tất cả cùng một cấu hình để dùng chung một context. Nhưng test controller thì đâu cần database hay Kafka."
+  },
+  {
+   "s": "B",
+   "en": "So for controllers, @WebMvcTest with MockMvc, and the service mocked?",
+   "vi": "Vậy với controller thì dùng @WebMvcTest với MockMvc, còn service thì mock hả chị?",
+   "say": "So for controllers, web M V C test with mock M V C, and the service mocked?"
+  },
+  {
+   "s": "A",
+   "en": "Exactly. It only loads the web layer, so it starts in a couple of seconds. Repositories get @DataJpaTest.",
+   "vi": "Đúng rồi. Nó chỉ load web layer, nên vài giây là khởi động xong. Còn repository thì dùng @DataJpaTest.",
+   "say": "Exactly. It only loads the web layer, so it starts in a couple of seconds. Repositories get data JPA test."
+  },
+  {
+   "s": "B",
+   "en": "And the validation rules in the fee service? That's currently a full Spring Boot test as well.",
+   "vi": "Còn mấy rule validation trong fee service thì sao chị? Hiện nó cũng là một Spring Boot test đầy đủ."
+  },
+  {
+   "s": "A",
+   "en": "That doesn't need Spring at all. Call the constructor yourself in a plain JUnit test, and it runs in milliseconds.",
+   "vi": "Cái đó không cần Spring luôn. Em tự gọi constructor trong một JUnit test bình thường, chạy mất vài mili giây thôi."
+  },
+  {
+   "s": "B",
+   "en": "Makes sense. What's the target, then?",
+   "vi": "Hợp lý ạ. Vậy mục tiêu là bao nhiêu chị?"
+  },
+  {
+   "s": "A",
+   "en": "Under six minutes for the whole build. Start with the controllers, since that's where most of the contexts come from, and send me the new cache stats.",
+   "vi": "Dưới sáu phút cho cả build. Em bắt đầu từ controller, vì phần lớn context sinh ra từ đó, rồi gửi chị số liệu cache mới nhé."
+  },
+  {
+   "s": "B",
+   "en": "Will do. I'll also add a line to our review checklist: no new Spring Boot test without a reason in the pull request.",
+   "vi": "Dạ em làm. Em cũng sẽ thêm một dòng vào checklist review: không thêm Spring Boot test mới nếu không ghi lý do trong pull request."
+  },
+  {
+   "s": "A",
+   "en": "Good idea. And keep the debug logging in the CI job, so we notice if the context count creeps up again.",
+   "vi": "Ý hay đó. Và giữ debug log trong job CI, để mình biết nếu số context lại tăng dần lên."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "hide the problem",
+   "pos": "phrase",
+   "ipa": "/haɪd ðə ˈprɑːbləm/",
+   "vi": "che giấu vấn đề",
+   "explain": "Làm cho triệu chứng bớt lộ ra nhưng nguyên nhân thật vẫn còn nguyên.",
+   "example": "Raising the timeout would only hide the problem; the query itself is slow.",
+   "exampleVi": "Tăng timeout chỉ che giấu vấn đề thôi; bản thân câu query mới là thứ chậm.",
+   "collocations": [
+    "just hide the problem",
+    "hide the problem instead of fixing it",
+    "mask the problem"
+   ]
+  },
+  {
+   "w": "cache key",
+   "pos": "noun phrase",
+   "ipa": "/kæʃ kiː/",
+   "vi": "khóa của cache",
+   "explain": "Giá trị dùng để xác định một mục trong cache; khác key thì không dùng lại được mục cũ.",
+   "example": "Adding the locale to the cache key fixed the wrong-language responses.",
+   "exampleVi": "Thêm locale vào cache key đã sửa được lỗi trả về sai ngôn ngữ.",
+   "collocations": [
+    "part of the cache key",
+    "build the cache key",
+    "same cache key"
+   ]
+  },
+  {
+   "w": "quick fix",
+   "pos": "noun phrase",
+   "ipa": "/kwɪk fɪks/",
+   "vi": "cách sửa tạm cho nhanh",
+   "explain": "Giải pháp làm nhanh để hết lỗi trước mắt, thường không xử lý nguyên nhân gốc.",
+   "example": "Restarting the pod every night was a quick fix that hid a memory leak.",
+   "exampleVi": "Khởi động lại pod mỗi đêm là cách sửa tạm che giấu một memory leak.",
+   "collocations": [
+    "a quick fix",
+    "just a quick fix",
+    "quick fix for now"
+   ]
+  },
+  {
+   "w": "leaked into",
+   "pos": "verb phrase",
+   "ipa": "/liːkt ˈɪntuː/",
+   "vi": "rò rỉ sang, ảnh hưởng sang",
+   "explain": "Trạng thái của một chỗ vô tình ảnh hưởng tới chỗ khác, ví dụ dữ liệu của test này ảnh hưởng test khác.",
+   "example": "A static variable leaked into the next request and showed another user's name.",
+   "exampleVi": "Một biến static rò sang request tiếp theo và hiện tên của người dùng khác.",
+   "collocations": [
+    "leaked into other tests",
+    "leak into production",
+    "state leaking between tests"
+   ]
+  },
+  {
+   "w": "push back",
+   "pos": "phrasal verb",
+   "ipa": "/pʊʃ bæk/",
+   "vi": "phản đối, không đồng ý",
+   "explain": "Lịch sự bày tỏ ý kiến trái chiều với một đề xuất.",
+   "example": "Don't be afraid to push back on the deadline if the migration is still untested.",
+   "exampleVi": "Đừng ngại phản đối deadline nếu migration vẫn chưa được test.",
+   "collocations": [
+    "push back on",
+    "push back a bit",
+    "get push-back"
+   ]
+  },
+  {
+   "w": "wiring",
+   "pos": "noun",
+   "ipa": "/ˈwaɪərɪŋ/",
+   "vi": "việc nối các bean với nhau",
+   "explain": "Cách các thành phần, như bean trong Spring, được kết nối và inject vào nhau.",
+   "example": "The startup failure came from wiring, not business logic: two beans had the same type.",
+   "exampleVi": "Lỗi khởi động đến từ wiring chứ không phải logic nghiệp vụ: hai bean cùng kiểu.",
+   "collocations": [
+    "the wiring works",
+    "test the wiring",
+    "Spring wiring"
+   ]
+  },
+  {
+   "w": "web layer",
+   "pos": "noun phrase",
+   "ipa": "/web ˈleɪər/",
+   "vi": "tầng web",
+   "explain": "Phần của ứng dụng xử lý HTTP: controller, filter, chuyển đổi JSON và validation đầu vào.",
+   "example": "We test the web layer separately, with the services replaced by mocks.",
+   "exampleVi": "Tụi mình test tầng web riêng, với các service được thay bằng mock.",
+   "collocations": [
+    "test the web layer",
+    "only the web layer",
+    "web layer tests"
+   ]
+  },
+  {
+   "w": "throwing away",
+   "pos": "verb phrase",
+   "ipa": "/ˈθroʊɪŋ əˈweɪ/",
+   "vi": "vứt bỏ",
+   "explain": "Bỏ đi một thứ vẫn còn dùng được, thường để chỉ sự lãng phí.",
+   "example": "Throwing away the connection after every query made the job ten times slower.",
+   "exampleVi": "Vứt bỏ connection sau mỗi query khiến job chậm hơn gấp mười lần.",
+   "collocations": [
+    "throwing away work",
+    "throw away the cache",
+    "throwaway code"
+   ]
+  },
+  {
+   "w": "creeps up",
+   "pos": "phrasal verb",
+   "ipa": "/kriːps ʌp/",
+   "vi": "tăng dần, tăng từ từ",
+   "explain": "Tăng lên chậm rãi, ít ai để ý cho tới khi thành vấn đề.",
+   "example": "Memory usage creeps up during the day and drops after each deploy.",
+   "exampleVi": "Lượng memory tăng dần trong ngày và giảm xuống sau mỗi lần deploy.",
+   "collocations": [
+    "creeps up again",
+    "build time creeps up",
+    "latency creeping up"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Framework Reference: Context Caching",
+   "url": "https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/ctx-management/caching.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Boot Reference: Testing Spring Boot Applications",
+   "url": "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

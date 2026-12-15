@@ -1,0 +1,282 @@
+{
+ "id": "it-java-065",
+ "area": "it",
+ "group": "java-backend",
+ "order": 65,
+ "level": "advanced",
+ "topic": "performance",
+ "title": "Cache Invalidation Problems",
+ "titleVi": "Những rắc rối khi invalidate cache",
+ "scenario": "A developer reproduces stale shipping addresses caused by evicting a Redis key before the transaction commits; with the tech lead he moves eviction to an after-commit listener, discusses the remaining race and a delayed double delete, and finds a second writer that bypasses eviction entirely.",
+ "tags": [
+  "redis",
+  "cache-invalidation",
+  "transactions",
+  "race-condition",
+  "debezium"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Ryan",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Phuong, I think I've finally reproduced the address bug. About one update in two hundred, the confirmation page shows the customer's old shipping address for up to thirty minutes.",
+   "vi": "Chị Phương, em nghĩ cuối cùng em đã tái hiện được bug địa chỉ rồi. Khoảng hai trăm lần cập nhật thì có một lần trang xác nhận hiện địa chỉ giao hàng cũ của khách, kéo dài tới ba mươi phút."
+  },
+  {
+   "s": "A",
+   "en": "Thirty minutes is our cache TTL, so the stale value is coming from Redis. But we evict the key on every update, don't we?",
+   "vi": "Ba mươi phút đúng bằng TTL của cache, vậy giá trị cũ đang đến từ Redis. Nhưng mình có evict key mỗi lần cập nhật mà, đúng không?"
+  },
+  {
+   "s": "B",
+   "en": "We do. The problem is when. The service method is transactional, and the evict call sits right after the update statement, before the transaction commits.",
+   "vi": "Có ạ. Vấn đề là thời điểm. Method của service chạy trong transaction, và lệnh evict nằm ngay sau câu update, trước khi transaction commit."
+  },
+  {
+   "s": "A",
+   "en": "And in that gap, another request misses the cache and goes to the database.",
+   "vi": "Và trong khoảng hở đó, một request khác bị miss cache rồi chạy xuống database."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. Postgres is at read committed, so that reader still sees the old row. It puts the old address back into Redis, and only then does our commit land.",
+   "vi": "Chính xác. Postgres đang ở mức read committed, nên request đọc đó vẫn thấy dòng cũ. Nó ghi lại địa chỉ cũ vào Redis, rồi sau đó commit của mình mới xong."
+  },
+  {
+   "s": "A",
+   "en": "So the eviction ran, but a concurrent read filled the cache again with data that was already out of date. Nice find. How did you prove it?",
+   "vi": "Vậy là evict có chạy, nhưng một lượt đọc đồng thời đã nạp lại cache bằng dữ liệu vốn đã lỗi thời. Phát hiện hay đó. Em chứng minh bằng cách nào?"
+  },
+  {
+   "s": "B",
+   "en": "An integration test with Testcontainers. A latch pauses the update right after the evict, a second thread reads the address, then I let the commit go. It fails every time.",
+   "vi": "Một integration test với Testcontainers. Một cái latch dừng việc update ngay sau evict, một thread thứ hai đọc địa chỉ, rồi em cho commit chạy tiếp. Lần nào cũng fail."
+  },
+  {
+   "s": "A",
+   "en": "Good, that test stays in the suite. What's your fix?",
+   "vi": "Tốt, test đó giữ lại trong bộ test nhé. Em định fix thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "Publish an event inside the transaction and evict in a transactional event listener. Its default phase is after commit, so the database already has the new address.",
+   "vi": "Publish một event bên trong transaction rồi evict trong một transactional event listener. Phase mặc định của nó là sau commit, nên lúc đó database đã có địa chỉ mới."
+  },
+  {
+   "s": "A",
+   "en": "That closes the big window. But there's still a smaller race, isn't there? A reader loads the old row just before the commit and writes it to Redis just after our eviction.",
+   "vi": "Cách đó đóng được khoảng hở lớn. Nhưng vẫn còn một race nhỏ hơn, đúng không? Một request đọc dòng cũ ngay trước commit, rồi ghi nó vào Redis ngay sau khi mình evict."
+  },
+  {
+   "s": "B",
+   "en": "True, but that needs a slow reader and very unlucky timing. I'd lower the TTL from thirty minutes to five as a backstop instead of chasing that last case.",
+   "vi": "Đúng ạ, nhưng trường hợp đó cần một request đọc chậm và thời điểm cực kỳ xui. Em muốn giảm TTL từ ba mươi phút xuống năm phút làm phương án chặn cuối, thay vì đuổi theo trường hợp đó."
+  },
+  {
+   "s": "A",
+   "en": "Five minutes of a wrong address can still send a parcel to the wrong place. What about deleting twice, once after commit and again a second later?",
+   "vi": "Năm phút sai địa chỉ vẫn có thể làm một kiện hàng bị giao nhầm chỗ. Hay mình xóa hai lần, một lần sau commit và thêm một lần nữa sau đó một giây?"
+  },
+  {
+   "s": "B",
+   "en": "A delayed double delete? It narrows the window further, but it's extra scheduling for a rare edge case. Could we decide once we can measure how often it still happens?",
+   "vi": "Kiểu delayed double delete hả chị? Nó thu hẹp khoảng hở thêm, nhưng phải lên lịch thêm cho một edge case hiếm gặp. Mình quyết định sau khi đo được nó còn xảy ra thường xuyên cỡ nào được không ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Fair. Add a metric that compares the cached address with the database on the confirmation page, so we actually see it. One more thing, though: the admin tool.",
+   "vi": "Cũng hợp lý. Thêm một metric so sánh địa chỉ trong cache với database ở trang xác nhận, để mình thực sự thấy được. Mà còn một chuyện nữa: cái admin tool."
+  },
+  {
+   "s": "B",
+   "en": "The support team's tool? It writes addresses straight to the table, doesn't it?",
+   "vi": "Tool của team support ạ? Nó ghi địa chỉ thẳng vào bảng đúng không chị?"
+  },
+  {
+   "s": "A",
+   "en": "It does, through a different service. So none of our eviction code runs at all for those changes.",
+   "vi": "Đúng vậy, qua một service khác. Nên với những thay đổi đó, code evict của mình hoàn toàn không chạy."
+  },
+  {
+   "s": "B",
+   "en": "Then the listener doesn't help there. We'd need invalidation driven by the database itself, like Debezium reading the change log and evicting the key.",
+   "vi": "Vậy thì listener không giúp được chỗ đó. Mình sẽ cần invalidate xuất phát từ chính database, kiểu Debezium đọc change log rồi evict key."
+  },
+  {
+   "s": "A",
+   "en": "That's the long-term answer, and it covers every writer. It's a bigger project, though.",
+   "vi": "Đó là giải pháp lâu dài, và nó bao được mọi nguồn ghi. Có điều đó là một dự án lớn hơn."
+  },
+  {
+   "s": "B",
+   "en": "Then for now, the admin tool could call our API instead of writing directly. That's a small change on their side.",
+   "vi": "Vậy trước mắt, admin tool có thể gọi API của mình thay vì ghi trực tiếp. Phía họ chỉ cần sửa một chút."
+  },
+  {
+   "s": "A",
+   "en": "OK, decision. Evict after commit this sprint, add the mismatch metric, lower the TTL to five minutes, and I'll talk to support about using our API. Debezium goes on the roadmap.",
+   "vi": "OK, chốt nhé. Sprint này evict sau commit, thêm metric phát hiện lệch dữ liệu, giảm TTL xuống năm phút, và chị sẽ nói chuyện với team support về việc dùng API của mình. Debezium đưa vào roadmap."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "reproduce",
+   "pos": "verb",
+   "ipa": "/ˌriːprəˈduːs/",
+   "vi": "tái hiện (lỗi)",
+   "explain": "Làm cho một lỗi xảy ra lại một cách có chủ đích để nghiên cứu và kiểm chứng.",
+   "example": "We couldn't reproduce the crash until we used production data.",
+   "exampleVi": "Tụi mình không tái hiện được lỗi crash cho tới khi dùng dữ liệu production.",
+   "collocations": [
+    "reproduce a bug",
+    "hard to reproduce",
+    "reproduce it locally"
+   ]
+  },
+  {
+   "w": "stale",
+   "pos": "adjective",
+   "ipa": "/steɪl/",
+   "vi": "cũ, lỗi thời (dữ liệu)",
+   "explain": "Dữ liệu trong cache không còn khớp với dữ liệu mới nhất trong database.",
+   "example": "The mobile app kept showing a stale balance after the transfer.",
+   "exampleVi": "Ứng dụng mobile cứ hiển thị số dư cũ sau khi chuyển khoản.",
+   "collocations": [
+    "stale value",
+    "stale data",
+    "serve stale reads"
+   ]
+  },
+  {
+   "w": "out of date",
+   "pos": "adjective phrase",
+   "ipa": "/ˌaʊt əv ˈdeɪt/",
+   "vi": "lỗi thời, không còn đúng",
+   "explain": "Đã cũ so với thông tin hiện tại.",
+   "example": "The architecture diagram on the wiki is two years out of date.",
+   "exampleVi": "Sơ đồ kiến trúc trên wiki đã lỗi thời hai năm rồi.",
+   "collocations": [
+    "already out of date",
+    "out-of-date documentation",
+    "quickly go out of date"
+   ]
+  },
+  {
+   "w": "race",
+   "pos": "noun",
+   "ipa": "/reɪs/",
+   "vi": "race condition, tranh chấp thời điểm",
+   "explain": "Lỗi xảy ra khi kết quả phụ thuộc vào thứ tự chạy của các thao tác đồng thời.",
+   "example": "There's a race between the timeout handler and the response callback.",
+   "exampleVi": "Có một race giữa bộ xử lý timeout và callback nhận response.",
+   "collocations": [
+    "a subtle race",
+    "close the race",
+    "race between two threads"
+   ]
+  },
+  {
+   "w": "backstop",
+   "pos": "noun",
+   "ipa": "/ˈbækstɑːp/",
+   "vi": "phương án chặn cuối",
+   "explain": "Biện pháp cuối cùng giới hạn thiệt hại khi các cơ chế chính bị lọt.",
+   "example": "The nightly reconciliation job is a backstop for missed events.",
+   "exampleVi": "Job đối soát hằng đêm là phương án chặn cuối cho các event bị sót.",
+   "collocations": [
+    "act as a backstop",
+    "a backstop for",
+    "safety backstop"
+   ]
+  },
+  {
+   "w": "narrows the window",
+   "pos": "phrase",
+   "ipa": "/ˈnæroʊz ðə ˈwɪndoʊ/",
+   "vi": "thu hẹp khoảng thời gian xảy ra lỗi",
+   "explain": "Làm cho khoảng thời gian mà lỗi có thể xảy ra ngắn lại, nhưng chưa loại bỏ hoàn toàn.",
+   "example": "Retrying quickly narrows the window, but it doesn't remove the race.",
+   "exampleVi": "Retry nhanh giúp thu hẹp khoảng hở, nhưng không loại bỏ được race.",
+   "collocations": [
+    "narrows the window for",
+    "greatly narrows the window",
+    "narrow the window further"
+   ]
+  },
+  {
+   "w": "edge case",
+   "pos": "noun phrase",
+   "ipa": "/ˈedʒ keɪs/",
+   "vi": "trường hợp biên, hiếm gặp",
+   "explain": "Tình huống bất thường hoặc hiếm, nằm ở rìa của các trường hợp bình thường.",
+   "example": "Leap years are a classic edge case in date calculations.",
+   "exampleVi": "Năm nhuận là một trường hợp biên kinh điển khi tính toán ngày tháng.",
+   "collocations": [
+    "handle an edge case",
+    "rare edge case",
+    "edge case in production"
+   ]
+  },
+  {
+   "w": "long-term",
+   "pos": "adjective",
+   "ipa": "/ˌlɔːŋ ˈtɝːm/",
+   "vi": "lâu dài",
+   "explain": "Hướng tới việc giải quyết triệt để trong thời gian dài, thay vì chữa cháy tạm thời.",
+   "example": "Restarting the pods works, but we need a long-term fix for the leak.",
+   "exampleVi": "Restart pod thì có tác dụng, nhưng mình cần một cách sửa lâu dài cho chỗ leak.",
+   "collocations": [
+    "long-term fix",
+    "long-term answer",
+    "in the long term"
+   ]
+  },
+  {
+   "w": "roadmap",
+   "pos": "noun",
+   "ipa": "/ˈroʊdmæp/",
+   "vi": "lộ trình phát triển",
+   "explain": "Kế hoạch các việc lớn mà team dự định làm trong những quý tới.",
+   "example": "Moving to Java twenty-one is on the roadmap for next quarter.",
+   "exampleVi": "Việc chuyển lên Java hai mươi mốt nằm trong lộ trình quý tới.",
+   "collocations": [
+    "on the roadmap",
+    "product roadmap",
+    "add it to the roadmap"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Framework Reference: Transaction-bound Events",
+   "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/event.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Framework Reference: Declarative Annotation-based Caching",
+   "url": "https://docs.spring.io/spring-framework/reference/integration/cache/annotations.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

@@ -1,0 +1,266 @@
+{
+ "id": "it-java-003",
+ "area": "it",
+ "group": "java-backend",
+ "order": 3,
+ "level": "upper-intermediate",
+ "topic": "core-java-jvm",
+ "title": "How Garbage Collection Works",
+ "titleVi": "Garbage Collection hoạt động như thế nào",
+ "scenario": "An SRE and a backend developer trace regular p99 spikes in a pricing API to G1 full GCs, caused by a rarely used price cache whose objects are promoted to the old generation and die there.",
+ "tags": [
+  "jvm",
+  "garbage-collection",
+  "g1",
+  "latency",
+  "cache",
+  "gc-logs"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Site reliability engineer",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Tuan",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Tuan, I need a second pair of eyes on the pricing API. Every six minutes or so, p99 jumps from eighty milliseconds to almost half a second.",
+   "vi": "Tuấn ơi, mình cần bạn xem giùm cái pricing API. Cứ khoảng sáu phút là p99 lại nhảy từ tám mươi mili giây lên gần nửa giây.",
+   "say": "Tuan, I need a second pair of eyes on the pricing API. Every six minutes or so, P ninety-nine jumps from eighty milliseconds to almost half a second."
+  },
+  {
+   "s": "B",
+   "en": "Every six minutes, like clockwork? That doesn't sound like traffic. Have you pulled the GC logs?",
+   "vi": "Đều sáu phút một lần luôn à? Nghe không giống do traffic. Bạn lấy GC log ra chưa?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. Most pauses are young collections, about fifteen milliseconds every few seconds. But every spike lines up with a full GC of around four hundred.",
+   "vi": "Rồi. Phần lớn các lần pause là young collection, khoảng mười lăm mili giây, vài giây một lần. Nhưng lần spike nào cũng trùng với một lần full GC khoảng bốn trăm mili giây."
+  },
+  {
+   "s": "B",
+   "en": "Fifteen milliseconds is fine. Most objects die young, so G1 only copies the few survivors out of eden. The full GC is the strange part.",
+   "vi": "Mười lăm mili giây thì ổn. Phần lớn object chết sớm, nên G1 chỉ phải copy vài object còn sống ra khỏi eden. Cái lạ là full GC kia."
+  },
+  {
+   "s": "A",
+   "en": "Why strange, though? Isn't a full GC just what happens when the heap gets full?",
+   "vi": "Sao lại lạ? Không phải full GC là chuyện xảy ra khi heap đầy à?"
+  },
+  {
+   "s": "B",
+   "en": "With G1 it's a fallback. Normally it marks the old generation concurrently, then cleans it in mixed collections. A full GC means it couldn't keep up.",
+   "vi": "Với G1 thì đó là phương án dự phòng. Bình thường nó đánh dấu old generation song song với ứng dụng, rồi dọn nó trong các mixed collection. Có full GC tức là nó không theo kịp."
+  },
+  {
+   "s": "A",
+   "en": "Keep up with what? After each full GC, the heap drops back to about one gig out of four, so we're not holding on to much.",
+   "vi": "Không theo kịp cái gì? Sau mỗi lần full GC, heap tụt về khoảng một gig trên bốn gig, vậy là mình đâu có giữ lại nhiều."
+  },
+  {
+   "s": "B",
+   "en": "That's the clue. Lots of objects live long enough to get promoted, then die soon after. The old generation fills with garbage faster than marking can finish.",
+   "vi": "Manh mối là ở đó. Rất nhiều object sống đủ lâu để bị promote, rồi chết ngay sau đó. Old generation đầy rác nhanh hơn tốc độ marking hoàn thành."
+  },
+  {
+   "s": "A",
+   "en": "So something that lives for minutes, not milliseconds. Our price cache keeps entries for ten minutes.",
+   "vi": "Vậy là thứ gì đó sống cả phút chứ không phải mili giây. Cache giá của mình giữ entry mười phút."
+  },
+  {
+   "s": "B",
+   "en": "That would do it. Every refresh creates new price objects. They survive a few young collections, get promoted, and expire in the old generation. What's the hit ratio?",
+   "vi": "Đúng là nó rồi. Mỗi lần refresh tạo ra object giá mới. Chúng sống qua vài lần young collection, bị promote, rồi hết hạn ngay trong old generation. Hit ratio bao nhiêu?"
+  },
+  {
+   "s": "A",
+   "en": "Let me check. Four percent. Wow, so we're paying for a cache that hardly anyone uses.",
+   "vi": "Để mình xem. Bốn phần trăm. Trời, vậy là mình đang trả giá cho một cái cache gần như không ai dùng."
+  },
+  {
+   "s": "B",
+   "en": "Pretty much. We could tell G1 to start marking earlier, but I'd rather fix the allocation pattern than paper over it with flags.",
+   "vi": "Gần như vậy. Mình có thể chỉnh cho G1 bắt đầu marking sớm hơn, nhưng mình thích sửa cách cấp phát bộ nhớ hơn là lấy flag ra che lấp vấn đề."
+  },
+  {
+   "s": "A",
+   "en": "Couldn't we just give it a bigger heap, though? Six gigs would buy the marking cycle more time.",
+   "vi": "Nhưng sao không tăng heap cho xong? Sáu gig sẽ cho chu kỳ marking thêm thời gian."
+  },
+  {
+   "s": "B",
+   "en": "It might hide the problem for a while, but the promotion rate stays the same. I'd cap the cache at the five thousand hottest products instead.",
+   "vi": "Có thể che được vấn đề một thời gian, nhưng tốc độ promote vẫn y như cũ. Mình thì sẽ giới hạn cache chỉ còn năm nghìn sản phẩm được truy cập nhiều nhất."
+  },
+  {
+   "s": "A",
+   "en": "Okay, let's try that first. I'll compare GC logs before and after, and if full GCs still show up, we look at the tuning options.",
+   "vi": "Được, thử cách đó trước. Mình sẽ so GC log trước và sau, nếu vẫn còn full GC thì mình mới tính tới các option tuning."
+  },
+  {
+   "s": "B",
+   "en": "Sounds good. I'll open the PR today, and we can roll it out to one instance first.",
+   "vi": "Nghe ổn đó. Hôm nay mình mở PR, rồi mình roll out lên một instance trước."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "like clockwork",
+   "pos": "idiom",
+   "ipa": "/laɪk ˈklɑːkwɝːk/",
+   "vi": "đều đặn như đồng hồ",
+   "explain": "Xảy ra rất đều, đúng giờ, lặp lại theo một chu kỳ cố định.",
+   "example": "The backup job slows the database every night at two, like clockwork.",
+   "exampleVi": "Đêm nào job backup cũng làm database chậm lúc hai giờ, đều như đồng hồ.",
+   "collocations": [
+    "happens like clockwork",
+    "run like clockwork"
+   ]
+  },
+  {
+   "w": "lines up with",
+   "pos": "phrasal verb",
+   "ipa": "/laɪnz ʌp wɪð/",
+   "vi": "trùng khớp với",
+   "explain": "Hai sự kiện xảy ra cùng thời điểm, gợi ý có liên quan với nhau.",
+   "example": "The error spike lines up with the moment we rotated the certificates.",
+   "exampleVi": "Đợt tăng lỗi trùng đúng lúc mình đổi certificate.",
+   "collocations": [
+    "line up with the deploy",
+    "lines up nicely with"
+   ]
+  },
+  {
+   "w": "die young",
+   "pos": "verb phrase",
+   "ipa": "/daɪ jʌŋ/",
+   "vi": "chết sớm (object bị thu hồi khi còn mới)",
+   "explain": "Ý tưởng cốt lõi của GC thế hệ: phần lớn object chỉ sống rất ngắn rồi thành rác.",
+   "example": "Request objects usually die young, so young collections stay cheap.",
+   "exampleVi": "Object của request thường chết sớm, nên young collection vẫn rẻ.",
+   "collocations": [
+    "most objects die young",
+    "let objects die young"
+   ]
+  },
+  {
+   "w": "fallback",
+   "pos": "noun",
+   "ipa": "/ˈfɔːlbæk/",
+   "vi": "phương án dự phòng",
+   "explain": "Cách xử lý được dùng khi cách chính không thực hiện được.",
+   "example": "If the recommendation service is down, we show the bestseller list as a fallback.",
+   "exampleVi": "Nếu service gợi ý bị sập, mình hiển thị danh sách bán chạy làm phương án dự phòng.",
+   "collocations": [
+    "as a fallback",
+    "fallback option",
+    "fall back to"
+   ]
+  },
+  {
+   "w": "keep up",
+   "pos": "phrasal verb",
+   "ipa": "/kiːp ʌp/",
+   "vi": "theo kịp",
+   "explain": "Xử lý kịp với tốc độ công việc hoặc dữ liệu đổ vào.",
+   "example": "The consumers can't keep up when the producer sends a burst of events.",
+   "exampleVi": "Consumer không theo kịp khi producer gửi một loạt event dồn dập.",
+   "collocations": [
+    "keep up with traffic",
+    "struggle to keep up",
+    "can't keep up"
+   ]
+  },
+  {
+   "w": "promoted",
+   "pos": "verb (past participle)",
+   "ipa": "/prəˈmoʊtɪd/",
+   "vi": "được đẩy lên old generation",
+   "explain": "Object sống sót qua đủ số lần young collection sẽ được chuyển sang vùng old generation.",
+   "example": "Large session objects get promoted quickly and fill the old generation.",
+   "exampleVi": "Các object session lớn bị promote nhanh và làm đầy old generation.",
+   "collocations": [
+    "get promoted",
+    "promotion rate",
+    "premature promotion"
+   ]
+  },
+  {
+   "w": "hit ratio",
+   "pos": "noun phrase",
+   "ipa": "/hɪt ˈreɪʃioʊ/",
+   "vi": "tỉ lệ trúng cache",
+   "explain": "Phần trăm số lần đọc tìm thấy dữ liệu trong cache, không phải đi lấy lại.",
+   "example": "After we changed the cache key, the hit ratio climbed to ninety percent.",
+   "exampleVi": "Sau khi đổi cache key, tỉ lệ hit tăng lên chín mươi phần trăm.",
+   "collocations": [
+    "cache hit ratio",
+    "low hit ratio",
+    "improve the hit ratio"
+   ]
+  },
+  {
+   "w": "paper over",
+   "pos": "phrasal verb",
+   "ipa": "/ˈpeɪpər ˈoʊvər/",
+   "vi": "che lấp, chữa cháy bề ngoài",
+   "explain": "Giấu vấn đề đi thay vì giải quyết nguyên nhân gốc.",
+   "example": "Adding retries would only paper over the bug in the payment client.",
+   "exampleVi": "Thêm retry chỉ che lấp con bug trong payment client thôi.",
+   "collocations": [
+    "paper over the cracks",
+    "paper over a problem"
+   ]
+  },
+  {
+   "w": "roll it out",
+   "pos": "phrasal verb",
+   "ipa": "/roʊl ɪt aʊt/",
+   "vi": "triển khai dần",
+   "explain": "Đưa một thay đổi lên môi trường thật, thường từng phần một.",
+   "example": "Let's roll it out to ten percent of users and watch the error rate.",
+   "exampleVi": "Mình triển khai cho mười phần trăm người dùng rồi theo dõi tỉ lệ lỗi.",
+   "collocations": [
+    "roll it out gradually",
+    "roll out to one region",
+    "rollout plan"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Java SE 21 GC Tuning Guide — Garbage-First (G1) Garbage Collector",
+   "url": "https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-g1-garbage-collector1.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Java SE 21 GC Tuning Guide — Available Collectors",
+   "url": "https://docs.oracle.com/en/java/javase/21/gctuning/available-collectors.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "The java Command, JDK 21",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

@@ -1,0 +1,248 @@
+{
+ "id": "gen-056",
+ "area": "general",
+ "group": "elementary",
+ "order": 156,
+ "level": "elementary",
+ "topic": null,
+ "title": "A Dinner Invitation",
+ "titleVi": "Lời mời ăn tối",
+ "scenario": "Anna invites her coworker David to dinner at her new flat on Saturday and finds out just in time that he is vegetarian.",
+ "tags": [
+  "invitation",
+  "dinner",
+  "coworkers",
+  "weekend"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Anna",
+   "gender": "female",
+   "role": "Coworker, host",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "David",
+   "gender": "male",
+   "role": "Coworker",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "David, are you free on Saturday evening?",
+   "vi": "David ơi, tối thứ Bảy bạn rảnh không?"
+  },
+  {
+   "s": "B",
+   "en": "I think so. Why?",
+   "vi": "Chắc là rảnh. Sao vậy?"
+  },
+  {
+   "s": "A",
+   "en": "I'm having some friends over for dinner at my new flat. Want to come?",
+   "vi": "Mình mời vài người bạn tới ăn tối ở căn hộ mới. Bạn tới không?"
+  },
+  {
+   "s": "B",
+   "en": "I'd love to! Thanks for asking. What time?",
+   "vi": "Thích quá! Cảm ơn bạn đã mời nhé. Mấy giờ vậy?"
+  },
+  {
+   "s": "A",
+   "en": "Around six. Is that okay?",
+   "vi": "Khoảng sáu giờ. Được không?"
+  },
+  {
+   "s": "B",
+   "en": "Oh, I have football until six. Could I come a bit later?",
+   "vi": "Ồ, mình đá bóng đến sáu giờ. Mình tới trễ một chút được không?"
+  },
+  {
+   "s": "A",
+   "en": "No problem. Come at seven. We'll eat at half past.",
+   "vi": "Không sao. Bảy giờ tới nhé. Bảy rưỡi mình ăn."
+  },
+  {
+   "s": "B",
+   "en": "Great. Should I bring anything?",
+   "vi": "Tuyệt. Mình có cần mang gì không?"
+  },
+  {
+   "s": "A",
+   "en": "Just bring yourself. Oh, but is there anything you don't eat?",
+   "vi": "Bạn tới là được rồi. À, mà có món gì bạn không ăn không?"
+  },
+  {
+   "s": "B",
+   "en": "Actually, yes. I'm vegetarian. I hope that's not a problem.",
+   "vi": "Thật ra là có. Mình ăn chay. Mong là không làm khó bạn."
+  },
+  {
+   "s": "A",
+   "en": "Oh! Good thing I asked. I was planning to make steak.",
+   "vi": "Ồ! May mà mình hỏi. Mình đang định làm bít tết."
+  },
+  {
+   "s": "B",
+   "en": "Sorry! Please don't change everything for me.",
+   "vi": "Xin lỗi nhé! Đừng vì mình mà đổi hết thực đơn nha."
+  },
+  {
+   "s": "A",
+   "en": "It's fine. I make a great mushroom pasta. Everyone loves it.",
+   "vi": "Không sao đâu. Mình làm mì Ý sốt nấm ngon lắm. Ai cũng thích."
+  },
+  {
+   "s": "B",
+   "en": "That sounds perfect. Then I'll bring dessert.",
+   "vi": "Nghe tuyệt đấy. Vậy mình sẽ mang món tráng miệng."
+  },
+  {
+   "s": "A",
+   "en": "Lovely. I'll text you my address tonight.",
+   "vi": "Hay quá. Tối nay mình nhắn địa chỉ cho bạn."
+  },
+  {
+   "s": "B",
+   "en": "Thanks, Anna. I'm really looking forward to it.",
+   "vi": "Cảm ơn Anna. Mình mong tới hôm đó lắm."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "are you free",
+   "pos": "question phrase",
+   "ipa": "/ɑːr juː friː/",
+   "vi": "bạn có rảnh không",
+   "explain": "Câu hỏi để biết người khác có thời gian không, thường trước khi mời.",
+   "example": "Are you free for lunch tomorrow?",
+   "exampleVi": "Trưa mai bạn rảnh đi ăn trưa không?",
+   "collocations": [
+    "are you free tonight",
+    "free on Saturday",
+    "a free evening"
+   ]
+  },
+  {
+   "w": "having some friends over",
+   "pos": "phrasal verb",
+   "ipa": "/ˈhævɪŋ sʌm frendz ˈoʊvər/",
+   "vi": "mời vài người bạn đến nhà",
+   "explain": "Have someone over là mời ai đó đến nhà mình chơi hoặc ăn uống.",
+   "example": "We're having some friends over to watch the game tonight.",
+   "exampleVi": "Tối nay nhà mình mời vài người bạn đến xem bóng đá.",
+   "collocations": [
+    "have friends over",
+    "have people over for dinner",
+    "have someone over"
+   ]
+  },
+  {
+   "w": "I'd love to",
+   "pos": "expression",
+   "ipa": "/aɪd lʌv tuː/",
+   "vi": "Mình rất muốn",
+   "explain": "Cách nhận lời mời một cách vui vẻ, nhiệt tình.",
+   "example": "Join us for coffee? I'd love to!",
+   "exampleVi": "Đi cà phê với tụi mình không? Thích quá, đi chứ!",
+   "collocations": [
+    "I'd love to",
+    "I'd love to, but",
+    "I'd love to come"
+   ]
+  },
+  {
+   "w": "Should I bring anything",
+   "pos": "question phrase",
+   "ipa": "/ʃʊd aɪ brɪŋ ˈeniθɪŋ/",
+   "vi": "Mình có cần mang gì không",
+   "explain": "Câu hỏi lịch sự khi được mời đến nhà người khác.",
+   "example": "Thanks for the invitation. Should I bring anything, like drinks?",
+   "exampleVi": "Cảm ơn lời mời. Mình có cần mang gì không, đồ uống chẳng hạn?",
+   "collocations": [
+    "should I bring anything",
+    "bring a bottle",
+    "bring something to eat"
+   ]
+  },
+  {
+   "w": "Just bring yourself",
+   "pos": "expression",
+   "ipa": "/dʒʌst brɪŋ jərˈself/",
+   "vi": "Bạn cứ đến là được",
+   "explain": "Câu đáp thân thiện: khách không cần mang gì cả.",
+   "example": "Don't buy anything for the party. Just bring yourself.",
+   "exampleVi": "Đừng mua gì cho bữa tiệc. Bạn cứ đến là được.",
+   "collocations": [
+    "just bring yourself",
+    "come as you are",
+    "don't bring anything"
+   ]
+  },
+  {
+   "w": "vegetarian",
+   "pos": "adjective",
+   "ipa": "/ˌvedʒəˈteriən/",
+   "vi": "ăn chay",
+   "explain": "Không ăn thịt và cá.",
+   "example": "Do you have any vegetarian dishes on the menu?",
+   "exampleVi": "Thực đơn có món chay nào không?",
+   "collocations": [
+    "I'm vegetarian",
+    "a vegetarian dish",
+    "vegetarian food"
+   ]
+  },
+  {
+   "w": "Good thing I asked",
+   "pos": "expression",
+   "ipa": "/ɡʊd θɪŋ aɪ æskt/",
+   "vi": "May mà mình hỏi",
+   "explain": "Nói khi việc hỏi trước giúp bạn tránh được một sai lầm.",
+   "example": "The museum is closed on Mondays? Good thing I asked!",
+   "exampleVi": "Bảo tàng đóng cửa thứ Hai à? May mà mình hỏi!",
+   "collocations": [
+    "good thing I asked",
+    "good thing you called",
+    "it's a good thing"
+   ]
+  },
+  {
+   "w": "dessert",
+   "pos": "noun",
+   "ipa": "/dɪˈzɜːrt/",
+   "vi": "món tráng miệng",
+   "explain": "Món ngọt ăn sau bữa chính, như bánh, kem, trái cây.",
+   "example": "We had ice cream for dessert.",
+   "exampleVi": "Tụi mình ăn kem tráng miệng.",
+   "collocations": [
+    "for dessert",
+    "bring dessert",
+    "skip dessert"
+   ]
+  },
+  {
+   "w": "looking forward to",
+   "pos": "phrasal verb",
+   "ipa": "/ˈlʊkɪŋ ˈfɔːrwərd tuː/",
+   "vi": "mong chờ",
+   "explain": "Cảm thấy vui và háo hức về một việc sắp diễn ra.",
+   "example": "I'm looking forward to the holidays.",
+   "exampleVi": "Mình đang mong tới kỳ nghỉ lắm.",
+   "collocations": [
+    "looking forward to it",
+    "look forward to seeing you",
+    "really looking forward to"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

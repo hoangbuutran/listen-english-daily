@@ -1,0 +1,287 @@
+{
+ "id": "it-java-013",
+ "area": "it",
+ "group": "java-backend",
+ "order": 13,
+ "level": "upper-intermediate",
+ "topic": "spring",
+ "title": "Spring Bean Lifecycle",
+ "titleVi": "Vòng đời của Spring bean",
+ "scenario": "An on-call SRE and a developer investigate a pricing service stuck in a crash loop because a slow remote warm-up runs in a PostConstruct method, and move it to an application runner with a timeout and a fallback.",
+ "tags": [
+  "spring",
+  "bean-lifecycle",
+  "postconstruct",
+  "kubernetes-probes",
+  "startup"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "SRE on call",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Mark, the new pricing service build is in a crash loop on staging. Kubernetes restarted each pod four times in ten minutes. Did anything change at startup?",
+   "vi": "Mark, bản build mới của pricing service đang bị crash loop trên staging. Kubernetes restart mỗi pod bốn lần trong mười phút. Có gì thay đổi lúc khởi động không?"
+  },
+  {
+   "s": "B",
+   "en": "Yeah, I added a warm-up that loads exchange rates from the rates provider. It runs in a @PostConstruct method on the rate cache bean.",
+   "vi": "Có, mình thêm một bước warm-up để load tỷ giá từ bên cung cấp tỷ giá. Nó chạy trong một method @PostConstruct của bean rate cache.",
+   "say": "Yeah, I added a warm-up that loads exchange rates from the rates provider. It runs in an at Post Construct method on the rate cache bean."
+  },
+  {
+   "s": "A",
+   "en": "How long does that take?",
+   "vi": "Bước đó mất bao lâu?"
+  },
+  {
+   "s": "B",
+   "en": "Locally, about five seconds. But the logs show the provider took almost two minutes to answer from staging.",
+   "vi": "Ở local thì khoảng năm giây. Nhưng log cho thấy từ staging thì bên provider mất gần hai phút mới trả lời."
+  },
+  {
+   "s": "A",
+   "en": "There's your problem. The liveness probe gives up after ninety seconds, so Kubernetes decides the pod is dead and kills it mid-startup.",
+   "vi": "Vấn đề nằm ở đó. Liveness probe bỏ cuộc sau chín mươi giây, nên Kubernetes coi như pod đã chết và kill nó ngay giữa lúc đang khởi động.",
+   "say": "There's your problem. The live-ness probe gives up after ninety seconds, so Kubernetes decides the pod is dead and kills it mid-startup."
+  },
+  {
+   "s": "B",
+   "en": "But it's a cache. Isn't PostConstruct exactly where initialization belongs?",
+   "vi": "Nhưng đây là cache mà. Không phải PostConstruct chính là chỗ để khởi tạo sao?"
+  },
+  {
+   "s": "A",
+   "en": "For light work, sure, like checking config or building a map. But a remote call there blocks the whole context, and the web server isn't even listening yet.",
+   "vi": "Với việc nhẹ thì đúng, như kiểm tra config hay dựng một map. Nhưng gọi remote ở đó sẽ chặn cả context, và web server thậm chí còn chưa lắng nghe request."
+  },
+  {
+   "s": "B",
+   "en": "Okay. So where should it go instead?",
+   "vi": "Ừ. Vậy nên chuyển nó đi đâu?"
+  },
+  {
+   "s": "A",
+   "en": "An application runner. By then the context is refreshed and the app counts as live, but readiness stays at refusing traffic until the runner finishes.",
+   "vi": "Vào một application runner. Lúc đó context đã refresh xong và app được tính là live, nhưng readiness vẫn ở trạng thái refusing traffic cho tới khi runner chạy xong."
+  },
+  {
+   "s": "B",
+   "en": "So liveness passes, and the pod just doesn't get requests until the rates are loaded. That's actually what we want.",
+   "vi": "Vậy liveness vẫn pass, còn pod chỉ không nhận request cho tới khi load xong tỷ giá. Đó đúng là cái mình cần.",
+   "say": "So live-ness passes, and the pod just doesn't get requests until the rates are loaded. That's actually what we want."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Live, but not ready.",
+   "vi": "Chính xác. Còn sống, nhưng chưa sẵn sàng."
+  },
+  {
+   "s": "B",
+   "en": "Couldn't we just raise the probe's initial delay to three minutes, though? That's a one-line change.",
+   "vi": "Nhưng mình chỉ cần tăng initial delay của probe lên ba phút thôi được không? Sửa có một dòng."
+  },
+  {
+   "s": "A",
+   "en": "That only hides it. After every rollout, a pod that hangs at startup would go unnoticed for three minutes. For slow startups, a startup probe fits better.",
+   "vi": "Làm vậy chỉ che giấu vấn đề. Sau mỗi lần rollout, pod nào bị treo lúc khởi động sẽ không ai phát hiện trong suốt ba phút. Khởi động chậm thì dùng startup probe hợp hơn."
+  },
+  {
+   "s": "B",
+   "en": "Fair. But what if the provider is completely down? The runner would hang forever.",
+   "vi": "Cũng đúng. Nhưng nếu provider sập hẳn thì sao? Runner sẽ bị treo mãi."
+  },
+  {
+   "s": "A",
+   "en": "Put a ten-second timeout on that call. If it fails, load the last snapshot from Redis and log a warning.",
+   "vi": "Đặt timeout mười giây cho lời gọi đó. Nếu lỗi thì load snapshot gần nhất từ Redis và ghi log cảnh báo."
+  },
+  {
+   "s": "B",
+   "en": "And if both fail? Should the app refuse to start?",
+   "vi": "Còn nếu cả hai đều lỗi? App có nên từ chối khởi động không?"
+  },
+  {
+   "s": "A",
+   "en": "I'd say yes. Pricing with no rates is worse than a pod that isn't ready. Fail fast and let the alert fire.",
+   "vi": "Mình nghĩ là có. Tính giá mà không có tỷ giá còn tệ hơn một pod chưa sẵn sàng. Fail fast rồi để alert bắn ra."
+  },
+  {
+   "s": "B",
+   "en": "One more thing. I also flush buffered price events in a PreDestroy method. Is that safe on shutdown?",
+   "vi": "Thêm một chuyện. Mình còn flush các price event đang buffer trong một method PreDestroy. Lúc shutdown như vậy có an toàn không?"
+  },
+  {
+   "s": "A",
+   "en": "It's fine, as long as it finishes within the shutdown grace period. Keep the flush short and add a metric, so we notice dropped events.",
+   "vi": "Ổn, miễn là nó xong trong khoảng grace period lúc shutdown. Giữ bước flush thật ngắn và thêm metric để mình biết nếu event bị rơi."
+  },
+  {
+   "s": "B",
+   "en": "Got it. I'll move the warm-up to a runner, add the timeout and the Redis fallback, and redeploy to staging this afternoon.",
+   "vi": "Hiểu rồi. Mình sẽ chuyển warm-up sang runner, thêm timeout và fallback sang Redis, rồi deploy lại lên staging chiều nay."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "crash loop",
+   "pos": "noun phrase",
+   "ipa": "/ˈkræʃ luːp/",
+   "vi": "vòng lặp crash, khởi động lại liên tục",
+   "explain": "Tình trạng ứng dụng vừa khởi động đã bị dừng rồi lại được khởi động lại, lặp đi lặp lại.",
+   "example": "A missing environment variable put the whole deployment into a crash loop.",
+   "exampleVi": "Thiếu một biến môi trường làm cả deployment rơi vào crash loop.",
+   "collocations": [
+    "stuck in a crash loop",
+    "go into a crash loop"
+   ]
+  },
+  {
+   "w": "warm-up",
+   "pos": "noun",
+   "ipa": "/ˈwɔːrm ʌp/",
+   "vi": "bước làm nóng, nạp sẵn dữ liệu",
+   "explain": "Bước chuẩn bị chạy trước, ví dụ nạp cache, để request đầu tiên không bị chậm.",
+   "example": "The cache warm-up now runs in the background after the service starts.",
+   "exampleVi": "Bước warm-up cache giờ chạy ngầm sau khi service khởi động.",
+   "collocations": [
+    "cache warm-up",
+    "run a warm-up",
+    "warm-up phase"
+   ]
+  },
+  {
+   "w": "mid-startup",
+   "pos": "adverb",
+   "ipa": "/ˌmɪd ˈstɑːrtʌp/",
+   "vi": "giữa lúc đang khởi động",
+   "explain": "Xảy ra khi ứng dụng mới khởi động được một nửa.",
+   "example": "The database failover happened mid-startup, so the migration never finished.",
+   "exampleVi": "Database failover xảy ra giữa lúc khởi động, nên migration không bao giờ chạy xong.",
+   "collocations": [
+    "killed mid-startup",
+    "fail mid-startup"
+   ]
+  },
+  {
+   "w": "refusing traffic",
+   "pos": "verb phrase",
+   "ipa": "/rɪˈfjuːzɪŋ ˈtræfɪk/",
+   "vi": "từ chối nhận traffic",
+   "explain": "Trạng thái readiness của Spring Boot khi ứng dụng còn sống nhưng chưa nhận request.",
+   "example": "During the cache rebuild, the instance reports that it is refusing traffic.",
+   "exampleVi": "Trong lúc dựng lại cache, instance báo rằng nó đang từ chối nhận traffic.",
+   "collocations": [
+    "start refusing traffic",
+    "stop refusing traffic"
+   ]
+  },
+  {
+   "w": "rollout",
+   "pos": "noun",
+   "ipa": "/ˈroʊlaʊt/",
+   "vi": "đợt triển khai",
+   "explain": "Quá trình đưa phiên bản mới lên môi trường chạy thật, thường theo từng bước.",
+   "example": "We paused the rollout when the error rate went up on the first two pods.",
+   "exampleVi": "Tụi mình tạm dừng đợt triển khai khi tỷ lệ lỗi tăng ở hai pod đầu tiên.",
+   "collocations": [
+    "a gradual rollout",
+    "pause the rollout",
+    "during the rollout"
+   ]
+  },
+  {
+   "w": "hang",
+   "pos": "verb",
+   "ipa": "/hæŋ/",
+   "vi": "bị treo",
+   "explain": "Chương trình dừng phản hồi vì đang chờ một thứ không bao giờ trả về.",
+   "example": "Without a read timeout, the client can hang for minutes on a dead connection.",
+   "exampleVi": "Không có read timeout thì client có thể bị treo nhiều phút trên một kết nối đã chết.",
+   "collocations": [
+    "hang forever",
+    "the request hangs",
+    "hang on startup"
+   ]
+  },
+  {
+   "w": "snapshot",
+   "pos": "noun",
+   "ipa": "/ˈsnæpʃɑːt/",
+   "vi": "bản chụp dữ liệu tại một thời điểm",
+   "explain": "Bản sao dữ liệu được lưu lại tại một thời điểm, dùng để khôi phục hoặc dự phòng.",
+   "example": "If the config server is down, the service starts from the last saved snapshot.",
+   "exampleVi": "Nếu config server sập, service sẽ khởi động từ bản snapshot được lưu gần nhất.",
+   "collocations": [
+    "the last snapshot",
+    "take a snapshot",
+    "load a snapshot"
+   ]
+  },
+  {
+   "w": "fail fast",
+   "pos": "verb phrase",
+   "ipa": "/ˌfeɪl ˈfæst/",
+   "vi": "báo lỗi sớm và dừng ngay",
+   "explain": "Nguyên tắc dừng ngay khi gặp lỗi nghiêm trọng thay vì tiếp tục chạy với trạng thái sai.",
+   "example": "The importer should fail fast when the file header is invalid.",
+   "exampleVi": "Bộ import nên dừng ngay khi header của file không hợp lệ.",
+   "collocations": [
+    "fail fast on bad config",
+    "fail fast and alert"
+   ]
+  },
+  {
+   "w": "grace period",
+   "pos": "noun phrase",
+   "ipa": "/ˈɡreɪs ˌpɪriəd/",
+   "vi": "khoảng thời gian ân hạn",
+   "explain": "Khoảng thời gian cho phép ứng dụng hoàn tất công việc đang dở trước khi bị dừng hẳn.",
+   "example": "Kubernetes sends a kill signal when the grace period runs out.",
+   "exampleVi": "Kubernetes gửi tín hiệu kill khi hết khoảng thời gian ân hạn.",
+   "collocations": [
+    "shutdown grace period",
+    "within the grace period",
+    "extend the grace period"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Framework Reference: Customizing the Nature of a Bean",
+   "url": "https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Boot Reference: SpringApplication (Application Availability)",
+   "url": "https://docs.spring.io/spring-boot/reference/features/spring-application.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Boot Reference: Graceful Shutdown",
+   "url": "https://docs.spring.io/spring-boot/reference/web/graceful-shutdown.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

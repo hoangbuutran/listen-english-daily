@@ -1,0 +1,273 @@
+{
+ "id": "it-java-071",
+ "area": "it",
+ "group": "java-backend",
+ "order": 71,
+ "level": "intermediate",
+ "topic": "security-reliability",
+ "title": "Preventing SQL Injection",
+ "titleVi": "Phòng chống SQL injection",
+ "scenario": "A senior developer coaches a junior after a security scan finds time-based SQL injection through a sort parameter appended to a native query; they agree on an allow-list for sort keys, bound LIKE parameters and a least-privilege database user.",
+ "tags": [
+  "security",
+  "sql-injection",
+  "jpa",
+  "owasp",
+  "code-review"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Senior developer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Peter",
+   "gender": "male",
+   "role": "Junior developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Peter, the security scan flagged your order search endpoint last night. Have you seen the report yet?",
+   "vi": "Peter, tối qua công cụ quét bảo mật đã flag cái endpoint tìm kiếm order của em. Em xem report chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Just now. It says SQL injection, but I'm using a JPA native query. Isn't that safe by default?",
+   "vi": "Em vừa xem xong ạ. Nó báo SQL injection, nhưng em dùng native query của JPA mà. Vậy không phải mặc định là an toàn sao chị?"
+  },
+  {
+   "s": "A",
+   "en": "Only the parts you bind as parameters. Look at the sorting. You put the sort column straight into the string.",
+   "vi": "Chỉ an toàn ở những chỗ em bind thành parameter thôi. Em nhìn phần sort đi. Em lấy tên cột sort từ request rồi nhét thẳng vào chuỗi SQL."
+  },
+  {
+   "s": "B",
+   "en": "Oh, right. The front end sends a field name, like total, and I just append it after ORDER BY.",
+   "vi": "À, đúng rồi. Frontend gửi lên tên field, ví dụ total, và em chỉ việc nối nó vào sau ORDER BY.",
+   "say": "Oh, right. The front end sends a field name, like total, and I just append it after order by."
+  },
+  {
+   "s": "A",
+   "en": "The scanner put a nested query with a sleep in that value, and responses took five seconds. That's time-based injection.",
+   "vi": "Công cụ quét đã nhét một subquery có lệnh sleep vào giá trị đó, và response mất tới năm giây. Đó là kiểu time-based injection."
+  },
+  {
+   "s": "B",
+   "en": "Hmm. But can't I just bind the sort column the same way as the other values?",
+   "vi": "Hmm. Nhưng em bind cột sort giống như các giá trị khác không được hả chị?"
+  },
+  {
+   "s": "A",
+   "en": "No. Placeholders only work for values. Column names and keywords like ascending or descending can't be bound.",
+   "vi": "Không được em. Placeholder chỉ dùng được cho giá trị. Tên cột và các từ khóa như ascending hay descending thì không bind được."
+  },
+  {
+   "s": "B",
+   "en": "So what's the fix? Should I escape the quotes in the input?",
+   "vi": "Vậy sửa sao chị? Em có nên escape mấy dấu nháy trong input không?"
+  },
+  {
+   "s": "A",
+   "en": "I'd avoid escaping. It's easy to get wrong. Use an allow-list: map each allowed sort key to a fixed column in code.",
+   "vi": "Chị sẽ tránh escape. Rất dễ làm sai. Dùng allow-list đi: map từng sort key mà client được phép gửi sang một tên cột cố định trong code."
+  },
+  {
+   "s": "B",
+   "en": "Like a small lookup map, where newest maps to created at, descending? And anything unknown gets a bad request?",
+   "vi": "Kiểu một cái map tra cứu nhỏ, trong đó newest map sang created at, sắp xếp giảm dần? Còn gì lạ thì trả về bad request ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Reject it with a 400. Don't silently fall back to a default, or nobody will notice the attack.",
+   "vi": "Chính xác. Trả về 400. Đừng âm thầm quay về sort mặc định, không thì sẽ chẳng ai nhận ra có tấn công.",
+   "say": "Exactly. Reject it with a four hundred. Don't silently fall back to a default, or nobody will notice the attack."
+  },
+  {
+   "s": "B",
+   "en": "Got it. The keyword search also builds a LIKE condition by concatenating percent signs around the input. Same problem?",
+   "vi": "Em hiểu rồi. Phần tìm theo từ khóa cũng tạo điều kiện LIKE bằng cách nối dấu phần trăm vào hai đầu input. Cũng bị lỗi tương tự hả chị?"
+  },
+  {
+   "s": "A",
+   "en": "Same problem. Bind the keyword as a parameter, and add the percent signs to the value in Java, not in SQL.",
+   "vi": "Đúng vậy. Bind từ khóa thành parameter, rồi thêm dấu phần trăm vào giá trị ở phía Java, chứ không phải vào chuỗi SQL."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Is there anything we should change on the database side?",
+   "vi": "Dạ. Còn phía database thì mình có cần đổi gì không chị?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. The app connects as the schema owner, so one injection could even drop tables. That breaks least privilege.",
+   "vi": "Có. App đang kết nối bằng user là schema owner, nên chỉ một lỗi injection là có thể drop cả bảng. Vậy là vi phạm nguyên tắc least privilege."
+  },
+  {
+   "s": "B",
+   "en": "That's because Flyway runs migrations with the same user at startup, right?",
+   "vi": "Là vì Flyway chạy migration bằng chính user đó lúc khởi động đúng không chị?"
+  },
+  {
+   "s": "A",
+   "en": "Right. Let's give Flyway its own user and limit the app to select, insert and update on its tables.",
+   "vi": "Đúng rồi. Mình tách cho Flyway một user riêng, còn app chỉ được select, insert và update trên các bảng của nó thôi."
+  },
+  {
+   "s": "B",
+   "en": "I'll ask the DBA team today. And I'll add a test that sends a nasty sort value and expects a 400.",
+   "vi": "Hôm nay em sẽ nhờ team DBA. Em cũng sẽ thêm một test gửi giá trị sort độc hại và kỳ vọng nhận về 400.",
+   "say": "I'll ask the DBA team today. And I'll add a test that sends a nasty sort value and expects a four hundred."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Push the fix today, and let's rerun the scan before Thursday's release.",
+   "vi": "Tốt lắm. Em push bản sửa trong hôm nay, rồi mình chạy lại scan trước bản release thứ Năm nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "flagged",
+   "pos": "verb (past)",
+   "ipa": "/flæɡd/",
+   "vi": "đánh dấu là có vấn đề",
+   "explain": "Công cụ hoặc người review đánh dấu một chỗ cần chú ý vì có thể có lỗi.",
+   "example": "The linter flagged three unused imports in my pull request.",
+   "exampleVi": "Linter đã đánh dấu ba import không dùng trong pull request của mình.",
+   "collocations": [
+    "flag an issue",
+    "get flagged by",
+    "flag something for review"
+   ]
+  },
+  {
+   "w": "straight into",
+   "pos": "phrase",
+   "ipa": "/streɪt ˈɪntuː/",
+   "vi": "thẳng vào, trực tiếp vào",
+   "explain": "Đưa một thứ vào nơi khác mà không qua bước kiểm tra hay xử lý nào.",
+   "example": "Never pass user input straight into a shell command.",
+   "exampleVi": "Đừng bao giờ đưa input của người dùng thẳng vào một lệnh shell.",
+   "collocations": [
+    "go straight into",
+    "write straight into",
+    "copy straight into"
+   ]
+  },
+  {
+   "w": "placeholder",
+   "pos": "noun",
+   "ipa": "/ˈpleɪsˌhoʊldər/",
+   "vi": "chỗ giữ chỗ cho tham số trong câu SQL",
+   "explain": "Ký hiệu trong câu lệnh SQL, ví dụ dấu chấm hỏi, sẽ được driver thay bằng giá trị một cách an toàn.",
+   "example": "Each question mark in the statement is a placeholder for one value.",
+   "exampleVi": "Mỗi dấu chấm hỏi trong câu lệnh là một placeholder cho một giá trị.",
+   "collocations": [
+    "named placeholder",
+    "bind a value to a placeholder",
+    "use placeholders"
+   ]
+  },
+  {
+   "w": "allow-list",
+   "pos": "noun",
+   "ipa": "/əˈlaʊ lɪst/",
+   "vi": "danh sách cho phép",
+   "explain": "Danh sách cố định các giá trị hợp lệ; mọi thứ không có trong danh sách đều bị từ chối.",
+   "example": "We keep an allow-list of file types that users can upload.",
+   "exampleVi": "Tụi mình giữ một danh sách cho phép các loại file mà người dùng được upload.",
+   "collocations": [
+    "an allow-list of",
+    "check against an allow-list",
+    "add to the allow-list"
+   ]
+  },
+  {
+   "w": "fall back to",
+   "pos": "phrasal verb",
+   "ipa": "/fɔːl bæk tuː/",
+   "vi": "quay về dùng (phương án dự phòng)",
+   "explain": "Dùng một lựa chọn mặc định hoặc dự phòng khi lựa chọn chính không dùng được.",
+   "example": "If the config value is missing, the service will fall back to a timeout of two seconds.",
+   "exampleVi": "Nếu thiếu giá trị cấu hình, service sẽ quay về dùng timeout hai giây.",
+   "collocations": [
+    "fall back to a default",
+    "silently fall back",
+    "fall back to the cache"
+   ]
+  },
+  {
+   "w": "concatenating",
+   "pos": "verb (-ing)",
+   "ipa": "/kənˈkætəneɪtɪŋ/",
+   "vi": "nối chuỗi",
+   "explain": "Ghép nhiều chuỗi lại thành một chuỗi; nối input vào câu SQL là nguyên nhân phổ biến của SQL injection.",
+   "example": "Concatenating strings inside a loop can be slow, so use a StringBuilder.",
+   "exampleVi": "Nối chuỗi trong vòng lặp có thể chậm, nên hãy dùng StringBuilder.",
+   "collocations": [
+    "concatenate strings",
+    "concatenate user input",
+    "avoid concatenating"
+   ]
+  },
+  {
+   "w": "schema owner",
+   "pos": "noun phrase",
+   "ipa": "/ˈskiːmə ˈoʊnər/",
+   "vi": "user sở hữu schema",
+   "explain": "Tài khoản database sở hữu các bảng, có quyền tạo, sửa và xóa chúng.",
+   "example": "Only the migration job should connect as the schema owner.",
+   "exampleVi": "Chỉ job migration mới nên kết nối bằng user sở hữu schema.",
+   "collocations": [
+    "connect as the schema owner",
+    "schema owner privileges"
+   ]
+  },
+  {
+   "w": "least privilege",
+   "pos": "noun phrase",
+   "ipa": "/liːst ˈprɪvəlɪdʒ/",
+   "vi": "nguyên tắc quyền tối thiểu",
+   "explain": "Mỗi tài khoản hay thành phần chỉ được cấp đúng những quyền nó cần để làm việc.",
+   "example": "Following least privilege, the reporting service only gets read access.",
+   "exampleVi": "Theo nguyên tắc quyền tối thiểu, service báo cáo chỉ được quyền đọc.",
+   "collocations": [
+    "the principle of least privilege",
+    "apply least privilege",
+    "break least privilege"
+   ]
+  },
+  {
+   "w": "nasty",
+   "pos": "adjective",
+   "ipa": "/ˈnæsti/",
+   "vi": "độc hại, khó chịu",
+   "explain": "Ở đây là giá trị đầu vào cố tình được tạo ra để tấn công hoặc làm hỏng hệ thống.",
+   "example": "QA keeps a list of nasty inputs, like emoji and very long strings.",
+   "exampleVi": "QA có một danh sách các input oái oăm, như emoji và chuỗi rất dài.",
+   "collocations": [
+    "a nasty bug",
+    "nasty input",
+    "a nasty surprise"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "OWASP Cheat Sheet Series: SQL Injection Prevention",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

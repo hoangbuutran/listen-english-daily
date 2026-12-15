@@ -1,0 +1,280 @@
+{
+ "id": "it-swdev-0004",
+ "area": "it",
+ "group": "software-development",
+ "order": 4,
+ "level": "upper-intermediate",
+ "topic": "software-development",
+ "title": "Making the case for paying down technical debt",
+ "titleVi": "Thuyết phục quản lý xử lý nợ kỹ thuật",
+ "scenario": "A tech lead explains to his engineering manager why the messy promotions module is slowing every new feature, and they agree on a gradual, targeted clean-up with measurable results instead of a rewrite.",
+ "tags": [
+  "technical debt",
+  "refactoring",
+  "planning",
+  "stakeholders",
+  "engineering management"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Tech lead",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Laura",
+   "gender": "female",
+   "role": "Engineering manager",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Thanks for making time, Laura. I wanted to talk about the promotions module before we plan next quarter, because it's really starting to slow us down.",
+   "vi": "Cảm ơn chị đã dành thời gian. Em muốn bàn về module khuyến mãi trước khi lên kế hoạch quý tới, vì nó đang bắt đầu làm team chậm lại thật sự."
+  },
+  {
+   "s": "B",
+   "en": "Sure. I've heard the team mention it in a few retros. How bad is it, in terms I can explain to the product side?",
+   "vi": "Ừ, được em. Chị có nghe team nhắc tới trong vài buổi retro. Nó tệ cỡ nào, nói sao cho chị giải thích được với bên product?"
+  },
+  {
+   "s": "A",
+   "en": "Here's a concrete example. The last two features in that area were estimated at three days each, and both took more than a week.",
+   "vi": "Ví dụ cụ thể nhé. Hai tính năng gần nhất ở phần đó được ước lượng ba ngày mỗi cái, mà cả hai đều mất hơn một tuần."
+  },
+  {
+   "s": "B",
+   "en": "And that's because of the code itself, not because the requirements kept changing?",
+   "vi": "Và đó là do chính code, chứ không phải do yêu cầu cứ thay đổi?"
+  },
+  {
+   "s": "A",
+   "en": "Mostly the code. There are no tests, the discount rules are repeated in four places, and every change breaks something we didn't expect.",
+   "vi": "Chủ yếu là do code. Không có test, quy tắc giảm giá bị copy ở bốn chỗ, và mỗi lần sửa là lại hỏng một thứ không ngờ tới."
+  },
+  {
+   "s": "B",
+   "en": "So it's technical debt. But we've lived with it for two years. Why does it need attention now?",
+   "vi": "Vậy là nợ kỹ thuật. Nhưng mình sống chung với nó hai năm rồi. Sao bây giờ lại cần xử lý?"
+  },
+  {
+   "s": "A",
+   "en": "Because marketing wants six new promotion types this year, all in that module. Right now, we'd be paying the interest on every single one.",
+   "vi": "Vì marketing muốn sáu loại khuyến mãi mới trong năm nay, tất cả đều nằm trong module đó. Cứ như hiện tại thì cái nào mình cũng phải trả lãi."
+  },
+  {
+   "s": "B",
+   "en": "Okay, that's a strong argument. But I'll be honest, a full rewrite is a hard sell. The last one we tried ran three months over.",
+   "vi": "Ừ, lý lẽ đó thuyết phục đấy. Nhưng nói thật, viết lại toàn bộ thì rất khó được duyệt. Lần trước mình thử đã trễ ba tháng."
+  },
+  {
+   "s": "A",
+   "en": "I'm not proposing a rewrite. I'd rather pay it down gradually, cleaning up the parts we touch as we build each new promotion type.",
+   "vi": "Em không đề xuất viết lại đâu. Em muốn trả dần, dọn dẹp những phần mình đụng tới mỗi khi làm một loại khuyến mãi mới."
+  },
+  {
+   "s": "B",
+   "en": "How much capacity are we talking about?",
+   "vi": "Vậy cần bao nhiêu nguồn lực?"
+  },
+  {
+   "s": "A",
+   "en": "Roughly twenty percent of each sprint for the next two quarters. First, we'd add tests around the current behavior, so we can refactor safely.",
+   "vi": "Khoảng hai mươi phần trăm mỗi sprint trong hai quý tới. Đầu tiên, team sẽ viết test bao quanh hành vi hiện tại, để refactor an toàn."
+  },
+  {
+   "s": "B",
+   "en": "And what about the old parts that nobody touches? The admin reports, for example.",
+   "vi": "Còn mấy phần cũ không ai đụng tới thì sao? Ví dụ như báo cáo admin."
+  },
+  {
+   "s": "A",
+   "en": "Honestly, we'd leave those alone. They're messy, but they rarely change, so they aren't really costing us anything.",
+   "vi": "Thật ra mình cứ để yên mấy phần đó. Code lộn xộn, nhưng hiếm khi thay đổi, nên thật ra không làm mình tốn thêm gì."
+  },
+  {
+   "s": "B",
+   "en": "I like that it's targeted. What would I show leadership in, say, three months, to prove it's working?",
+   "vi": "Chị thích là nó có trọng tâm. Khoảng ba tháng nữa, chị sẽ đưa gì cho ban lãnh đạo xem để chứng minh là có hiệu quả?"
+  },
+  {
+   "s": "A",
+   "en": "Two numbers: how long promotion features take from start to release, and how many bugs from that module reach production.",
+   "vi": "Hai con số: tính năng khuyến mãi mất bao lâu từ lúc bắt đầu tới lúc release, và có bao nhiêu bug từ module đó lọt lên production."
+  },
+  {
+   "s": "B",
+   "en": "Good, those are numbers they care about. Can you put the debt items in the backlog with rough estimates, so the product owner can weigh them up?",
+   "vi": "Tốt, đó là những con số họ quan tâm. Em đưa các hạng mục nợ vào backlog kèm ước lượng sơ bộ nhé, để product owner cân nhắc."
+  },
+  {
+   "s": "A",
+   "en": "Yes, I'll do that this week, and I'll flag the three items that block the spring campaign.",
+   "vi": "Dạ, tuần này em làm, và em sẽ đánh dấu ba hạng mục đang chặn chiến dịch mùa xuân."
+  },
+  {
+   "s": "B",
+   "en": "Perfect. Let's bring it to quarterly planning together. It'll carry more weight if we present it as a joint proposal.",
+   "vi": "Tuyệt. Mình cùng mang vào buổi lập kế hoạch quý nhé. Trình bày như một đề xuất chung thì sẽ có sức nặng hơn."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "slow us down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌsloʊ ʌs ˈdaʊn/",
+   "vi": "làm chúng ta chậm lại",
+   "explain": "Khiến team làm việc chậm hơn bình thường. Dạng gốc: slow down.",
+   "example": "Long meetings every morning slow us down more than we think.",
+   "exampleVi": "Họp dài mỗi sáng làm team chậm lại nhiều hơn mình tưởng.",
+   "collocations": [
+    "slow someone down",
+    "slow down development",
+    "really slow us down"
+   ]
+  },
+  {
+   "w": "technical debt",
+   "pos": "noun phrase",
+   "ipa": "/ˈteknɪkəl det/",
+   "vi": "nợ kỹ thuật",
+   "explain": "Những chỗ code làm tạm hoặc chưa tốt, khiến mọi thay đổi về sau tốn thêm công sức.",
+   "example": "We took on some technical debt to hit the launch date.",
+   "exampleVi": "Tụi mình chấp nhận một ít nợ kỹ thuật để kịp ngày ra mắt.",
+   "collocations": [
+    "take on technical debt",
+    "reduce technical debt",
+    "a lot of technical debt"
+   ]
+  },
+  {
+   "w": "paying the interest",
+   "pos": "phrase",
+   "ipa": "/ˈpeɪɪŋ ði ˈɪntrəst/",
+   "vi": "trả lãi (tốn thêm công vì nợ kỹ thuật)",
+   "explain": "Ẩn dụ: công sức tốn thêm mỗi lần làm việc với phần code chưa tốt.",
+   "example": "Every bug in that old module means we're paying the interest again.",
+   "exampleVi": "Mỗi bug trong module cũ đó nghĩa là mình lại đang trả lãi.",
+   "collocations": [
+    "pay the interest",
+    "interest on technical debt",
+    "keep paying the interest"
+   ]
+  },
+  {
+   "w": "hard sell",
+   "pos": "noun phrase",
+   "ipa": "/ˌhɑːrd ˈsel/",
+   "vi": "điều khó thuyết phục người khác chấp nhận",
+   "explain": "Một ý tưởng hoặc đề xuất mà người khác khó đồng ý.",
+   "example": "A two-month freeze on new features is a hard sell to the sales team.",
+   "exampleVi": "Ngừng làm tính năng mới hai tháng là chuyện rất khó thuyết phục đội sales.",
+   "collocations": [
+    "a hard sell",
+    "an easy sell",
+    "be a hard sell to someone"
+   ]
+  },
+  {
+   "w": "pay it down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpeɪ ɪt ˈdaʊn/",
+   "vi": "trả dần (nợ)",
+   "explain": "Giảm dần một khoản nợ, ở đây là nợ kỹ thuật, qua từng bước nhỏ.",
+   "example": "We can't fix all the debt at once, but we can pay it down every sprint.",
+   "exampleVi": "Mình không sửa hết nợ một lần được, nhưng có thể trả dần mỗi sprint.",
+   "collocations": [
+    "pay down debt",
+    "pay it down gradually",
+    "pay down technical debt"
+   ]
+  },
+  {
+   "w": "leave those alone",
+   "pos": "phrase",
+   "ipa": "/ˌliːv ðoʊz əˈloʊn/",
+   "vi": "để yên, không đụng vào",
+   "explain": "Không thay đổi hoặc can thiệp vào một thứ. Dạng chung: leave something alone.",
+   "example": "Those old scripts work fine, so let's leave those alone for now.",
+   "exampleVi": "Mấy script cũ đó vẫn chạy tốt, nên tạm thời cứ để yên.",
+   "collocations": [
+    "leave it alone",
+    "leave the code alone",
+    "leave well alone"
+   ]
+  },
+  {
+   "w": "targeted",
+   "pos": "adjective",
+   "ipa": "/ˈtɑːrɡɪtɪd/",
+   "vi": "có trọng tâm, nhắm đúng chỗ",
+   "explain": "Chỉ tập trung vào đúng phần cần thiết, không làm tràn lan.",
+   "example": "We made a few targeted fixes instead of changing the whole system.",
+   "exampleVi": "Tụi mình sửa vài chỗ có trọng tâm thay vì thay đổi cả hệ thống.",
+   "collocations": [
+    "a targeted fix",
+    "targeted refactoring",
+    "highly targeted"
+   ]
+  },
+  {
+   "w": "leadership",
+   "pos": "noun",
+   "ipa": "/ˈliːdərʃɪp/",
+   "vi": "ban lãnh đạo",
+   "explain": "Nhóm những người quản lý cấp cao trong công ty.",
+   "example": "Leadership wants a short update on the project every month.",
+   "exampleVi": "Ban lãnh đạo muốn có một bản cập nhật ngắn về dự án mỗi tháng.",
+   "collocations": [
+    "present to leadership",
+    "senior leadership",
+    "get buy-in from leadership"
+   ]
+  },
+  {
+   "w": "weigh them up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌweɪ ðəm ˈʌp/",
+   "vi": "cân nhắc",
+   "explain": "Suy nghĩ kỹ về ưu và nhược điểm trước khi quyết định. Dạng chung: weigh something up.",
+   "example": "There are three options, so let's weigh them up before the meeting.",
+   "exampleVi": "Có ba phương án, nên mình cân nhắc trước buổi họp nhé.",
+   "collocations": [
+    "weigh up the options",
+    "weigh up the risks",
+    "weigh up pros and cons"
+   ]
+  },
+  {
+   "w": "carry more weight",
+   "pos": "phrase",
+   "ipa": "/ˈkæri mɔːr ˈweɪt/",
+   "vi": "có sức nặng hơn, thuyết phục hơn",
+   "explain": "Được người khác coi trọng và tin hơn.",
+   "example": "Feedback from real users will carry more weight than our opinions.",
+   "exampleVi": "Phản hồi từ người dùng thật sẽ có sức nặng hơn ý kiến của tụi mình.",
+   "collocations": [
+    "carry more weight",
+    "carry a lot of weight",
+    "carry weight with someone"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Technical Debt — Martin Fowler",
+   "url": "https://martinfowler.com/bliki/TechnicalDebt.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

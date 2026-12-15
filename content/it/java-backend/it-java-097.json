@@ -1,0 +1,278 @@
+{
+ "id": "it-java-097",
+ "area": "it",
+ "group": "java-backend",
+ "order": 97,
+ "level": "advanced",
+ "topic": "system-design",
+ "title": "Multi-Tenant Backend Architecture",
+ "titleVi": "Kiến trúc backend multi-tenant",
+ "scenario": "Facing two thousand new self-serve customers, a backend lead and a principal engineer move small tenants from database-per-tenant to a shared schema with a Hibernate tenant discriminator and Postgres row-level security, while enterprise tenants keep dedicated databases.",
+ "tags": [
+  "system-design",
+  "multi-tenancy",
+  "hibernate",
+  "row-level-security",
+  "postgresql",
+  "saas"
+ ],
+ "speakers": {
+  "A": {
+   "name": "David",
+   "gender": "male",
+   "role": "Principal engineer",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Backend lead",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "David, sales just told us the self-serve plan could bring in two thousand small companies by the end of the year. Our current setup won't survive that.",
+   "vi": "David, bên sales vừa báo gói self-serve có thể mang về hai nghìn công ty nhỏ trước cuối năm. Kiến trúc hiện tại của mình sẽ không trụ nổi đâu."
+  },
+  {
+   "s": "A",
+   "en": "Because every customer gets its own database?",
+   "vi": "Vì mỗi khách hàng có một database riêng à?"
+  },
+  {
+   "s": "B",
+   "en": "Right. Forty tenants today, forty databases. Each one has a Hikari pool of ten connections per pod, and we run six pods. Do the math for two thousand.",
+   "vi": "Đúng. Hiện có bốn mươi tenant, tức là bốn mươi database. Mỗi cái có một pool Hikari mười connection trên mỗi pod, mà mình chạy sáu pod. Tính thử với hai nghìn tenant xem."
+  },
+  {
+   "s": "A",
+   "en": "A hundred and twenty thousand potential connections. Postgres would give up long before that. And migrations?",
+   "vi": "Một trăm hai mươi nghìn connection tiềm năng. Postgres sẽ chịu thua từ lâu trước con số đó. Còn migration thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Already painful. Liquibase runs against each database one at a time, and the last release took almost three hours to reach every tenant.",
+   "vi": "Giờ đã khổ rồi. Liquibase chạy lần lượt trên từng database, và lần release gần nhất mất gần ba tiếng mới tới được hết các tenant."
+  },
+  {
+   "s": "A",
+   "en": "So for small tenants, we move to a shared schema with a tenant ID column on every table. Hibernate six supports that with the TenantId annotation.",
+   "say": "So for small tenants, we move to a shared schema with a tenant ID column on every table. Hibernate six supports that with the tenant ID annotation.",
+   "vi": "Vậy với các tenant nhỏ, mình chuyển sang shared schema, bảng nào cũng có cột tenant ID. Hibernate sáu hỗ trợ việc này bằng annotation TenantId."
+  },
+  {
+   "s": "B",
+   "en": "And Hibernate adds the tenant filter to every query automatically, using a resolver we implement from the claim in the access token.",
+   "vi": "Và Hibernate tự động thêm điều kiện lọc tenant vào mọi query, dựa trên một resolver mình tự viết, lấy từ claim trong access token."
+  },
+  {
+   "s": "A",
+   "en": "Mostly automatically. Native SQL queries aren't filtered, and we have about thirty in reporting. One missing condition and a customer sees another company's payroll.",
+   "vi": "Tự động phần lớn thôi. Native SQL query thì không được lọc, mà phần reporting có khoảng ba mươi cái. Chỉ cần thiếu một điều kiện là khách sẽ thấy bảng lương của công ty khác."
+  },
+  {
+   "s": "B",
+   "en": "That's my biggest fear. Could we add row-level security in Postgres as a second line of defense?",
+   "vi": "Đó là nỗi sợ lớn nhất của mình. Mình thêm row-level security trong Postgres làm lớp phòng thủ thứ hai được không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. Each transaction sets the tenant ID as a local setting, and a policy on every table compares against it. Even a buggy native query only sees its own tenant's rows.",
+   "vi": "Được. Mỗi transaction đặt tenant ID vào một setting cục bộ, và policy trên từng bảng sẽ so sánh với giá trị đó. Kể cả native query bị lỗi cũng chỉ thấy dữ liệu của tenant mình."
+  },
+  {
+   "s": "B",
+   "en": "One catch: the application connects as the table owner, and owners bypass those policies by default.",
+   "vi": "Có một vấn đề: ứng dụng đang kết nối bằng user là chủ của bảng, mà chủ bảng thì mặc định bỏ qua các policy đó."
+  },
+  {
+   "s": "A",
+   "en": "Good catch. We'll force row-level security on those tables, or better, connect with a separate role that doesn't own them.",
+   "vi": "Tinh ý đấy. Mình sẽ bật chế độ force row-level security trên các bảng đó, hoặc tốt hơn là kết nối bằng một role riêng không sở hữu bảng."
+  },
+  {
+   "s": "B",
+   "en": "What about our enterprise customers? Two of them have contracts that require their data in a separate database.",
+   "vi": "Còn các khách hàng enterprise thì sao? Có hai bên mà hợp đồng yêu cầu dữ liệu của họ phải nằm ở database riêng."
+  },
+  {
+   "s": "A",
+   "en": "They keep their dedicated databases. So it's a hybrid: a shared schema for the long tail, and a silo for anyone who pays for isolation. A routing data source picks the database per tenant.",
+   "vi": "Họ vẫn giữ database riêng. Vậy đây là mô hình lai: shared schema cho số đông khách nhỏ, và mô hình silo cho ai trả tiền để được tách biệt. Một routing data source sẽ chọn database theo từng tenant."
+  },
+  {
+   "s": "B",
+   "en": "Doesn't that give us two code paths to test?",
+   "vi": "Như vậy mình lại có hai luồng code phải test à?"
+  },
+  {
+   "s": "A",
+   "en": "One code path, two deployment shapes. The entities and queries are identical; only the connection routing differs. We'd run the integration tests against both.",
+   "vi": "Một luồng code, hai kiểu triển khai. Entity và query giống hệt nhau, chỉ khác phần định tuyến connection. Mình sẽ chạy integration test trên cả hai."
+  },
+  {
+   "s": "B",
+   "en": "And noisy neighbors? One tenant running a huge export could slow everyone down in a shared database.",
+   "vi": "Còn chuyện hàng xóm ồn ào? Một tenant chạy export khổng lồ có thể làm chậm tất cả mọi người trong database dùng chung."
+  },
+  {
+   "s": "A",
+   "en": "Per-tenant rate limits on heavy endpoints, and exports go through a queue, one at a time per tenant. We'll also tag metrics by tenant to see who's noisy.",
+   "vi": "Giới hạn tốc độ theo từng tenant cho các endpoint nặng, còn export thì đi qua hàng đợi, mỗi tenant chỉ chạy một cái một lúc. Mình cũng gắn tag tenant cho metrics để biết ai đang ồn."
+  },
+  {
+   "s": "B",
+   "en": "Okay. I'll start with a spike: tenant IDs on three core tables, the policies, and a test proving one tenant can't read another's rows, even through native SQL.",
+   "vi": "Được. Mình sẽ bắt đầu bằng một spike: thêm tenant ID cho ba bảng chính, viết các policy, và một test chứng minh tenant này không đọc được dữ liệu của tenant khác, kể cả qua native SQL."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. And put the tenant ID into cache keys and Kafka message keys from day one. Retrofitting that later is miserable.",
+   "vi": "Tuyệt. Và đưa tenant ID vào cache key với key của message Kafka ngay từ đầu nhé. Để sau này mới thêm vào thì cực lắm."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "tenant",
+   "pos": "noun",
+   "ipa": "/ˈtenənt/",
+   "vi": "tenant, khách hàng thuê hệ thống",
+   "explain": "Một khách hàng (thường là một công ty) dùng chung hệ thống SaaS nhưng dữ liệu phải tách biệt với khách khác.",
+   "example": "Each tenant can configure its own branding and login page.",
+   "exampleVi": "Mỗi tenant có thể tự cấu hình thương hiệu và trang đăng nhập riêng.",
+   "collocations": [
+    "per tenant",
+    "tenant isolation",
+    "onboard a new tenant"
+   ]
+  },
+  {
+   "w": "shared schema",
+   "pos": "noun phrase",
+   "ipa": "/ʃerd ˈskiːmə/",
+   "vi": "schema dùng chung",
+   "explain": "Mô hình multi-tenant mà mọi tenant dùng chung bảng, phân biệt bằng một cột tenant ID.",
+   "example": "A shared schema is cheap to run, but every query must filter by tenant.",
+   "exampleVi": "Schema dùng chung thì vận hành rẻ, nhưng query nào cũng phải lọc theo tenant.",
+   "collocations": [
+    "move to a shared schema",
+    "shared schema model"
+   ]
+  },
+  {
+   "w": "row-level security",
+   "pos": "noun phrase",
+   "ipa": "/ˌroʊ ˈlevəl sɪˈkjʊrəti/",
+   "vi": "row-level security, bảo mật theo dòng",
+   "explain": "Tính năng của database chỉ cho mỗi người dùng thấy hoặc sửa những dòng mà policy cho phép.",
+   "example": "Row-level security lets the database enforce access rules even for ad-hoc queries.",
+   "exampleVi": "Row-level security giúp database tự áp quy tắc truy cập, kể cả với các query viết tay.",
+   "collocations": [
+    "enable row-level security",
+    "row-level security policy"
+   ]
+  },
+  {
+   "w": "line of defense",
+   "pos": "noun phrase",
+   "ipa": "/laɪn əv dɪˈfens/",
+   "vi": "lớp phòng thủ",
+   "explain": "Một biện pháp bảo vệ; thường nói lớp thứ hai để đề phòng lớp đầu tiên thất bại.",
+   "example": "Input validation is the first line of defense, not the only one.",
+   "exampleVi": "Kiểm tra đầu vào là lớp phòng thủ đầu tiên, chứ không phải duy nhất.",
+   "collocations": [
+    "first line of defense",
+    "a second line of defense"
+   ]
+  },
+  {
+   "w": "bypass",
+   "pos": "verb",
+   "ipa": "/ˈbaɪpæs/",
+   "vi": "bỏ qua, vượt qua (quy tắc)",
+   "explain": "Không đi qua một bước kiểm tra hoặc quy tắc mà lẽ ra phải áp dụng.",
+   "example": "Admin tokens bypass the rate limiter, so keep them out of client code.",
+   "exampleVi": "Token admin được bỏ qua rate limiter, nên đừng để chúng trong code phía client.",
+   "collocations": [
+    "bypass the check",
+    "bypass security",
+    "bypass the cache"
+   ]
+  },
+  {
+   "w": "long tail",
+   "pos": "noun phrase",
+   "ipa": "/lɑːŋ teɪl/",
+   "vi": "số đông khách hàng nhỏ",
+   "explain": "Rất nhiều khách hàng nhỏ, mỗi khách đóng góp ít nhưng cộng lại thì đáng kể.",
+   "example": "The long tail of small shops generates more revenue than our top ten clients.",
+   "exampleVi": "Số đông cửa hàng nhỏ mang lại doanh thu nhiều hơn mười khách lớn nhất của tụi mình.",
+   "collocations": [
+    "the long tail of customers",
+    "serve the long tail"
+   ]
+  },
+  {
+   "w": "noisy neighbors",
+   "pos": "noun phrase",
+   "ipa": "/ˈnɔɪzi ˈneɪbərz/",
+   "vi": "hàng xóm ồn ào (tenant chiếm tài nguyên)",
+   "explain": "Các tenant dùng quá nhiều tài nguyên chung, làm chậm các tenant khác.",
+   "example": "We moved heavy reports to a replica to protect users from noisy neighbors.",
+   "exampleVi": "Tụi mình chuyển báo cáo nặng sang replica để bảo vệ người dùng khỏi các tenant chiếm tài nguyên.",
+   "collocations": [
+    "noisy neighbor problem",
+    "isolate noisy neighbors"
+   ]
+  },
+  {
+   "w": "spike",
+   "pos": "noun",
+   "ipa": "/spaɪk/",
+   "vi": "spike, một đợt làm thử ngắn để khám phá",
+   "explain": "Một công việc ngắn, có giới hạn thời gian, để thử nghiệm và trả lời một câu hỏi kỹ thuật trước khi làm thật.",
+   "example": "Let's do a two-day spike on virtual threads before we commit to them.",
+   "exampleVi": "Mình làm một spike hai ngày với virtual thread trước khi quyết định dùng nhé.",
+   "collocations": [
+    "do a spike",
+    "a time-boxed spike",
+    "spike on"
+   ]
+  },
+  {
+   "w": "retrofitting",
+   "pos": "noun",
+   "ipa": "/ˈretroʊˌfɪtɪŋ/",
+   "vi": "việc bổ sung về sau vào hệ thống có sẵn",
+   "explain": "Thêm một tính năng hay thành phần vào hệ thống đã xây xong, thường tốn công hơn làm từ đầu.",
+   "example": "Retrofitting audit logs into an old service took us a whole quarter.",
+   "exampleVi": "Việc thêm audit log vào một service cũ tốn của tụi mình cả một quý.",
+   "collocations": [
+    "retrofitting security",
+    "retrofit something later"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Hibernate ORM 6.6 Introduction: Multi-tenancy",
+   "url": "https://docs.hibernate.org/orm/6.6/introduction/html_single/Hibernate_Introduction.html",
+   "license": "All rights reserved — reference only (no license stated on page)",
+   "usage": "reference"
+  },
+  {
+   "title": "PostgreSQL Documentation: Row Security Policies",
+   "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

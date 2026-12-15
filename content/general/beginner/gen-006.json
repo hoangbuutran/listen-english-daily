@@ -1,0 +1,229 @@
+{
+ "id": "gen-006",
+ "area": "general",
+ "group": "beginner",
+ "order": 106,
+ "level": "beginner",
+ "topic": null,
+ "title": "Can I Get You a Drink?",
+ "titleVi": "Bạn uống gì không?",
+ "scenario": "After helping his new neighbor Emily carry boxes on a hot day, Mike is offered a drink, but she has no ice and only warm juice.",
+ "tags": [
+  "drinks",
+  "neighbors",
+  "hospitality",
+  "moving"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Emily",
+   "gender": "female",
+   "role": "New neighbor",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Mike",
+   "gender": "male",
+   "role": "Neighbor next door",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "That's the last box. Thank you so much, Mike.",
+   "vi": "Đó là thùng cuối cùng rồi. Cảm ơn bạn nhiều lắm, Mike."
+  },
+  {
+   "s": "B",
+   "en": "No problem. Wow, it's really hot today.",
+   "vi": "Không có gì. Chà, hôm nay nóng thật."
+  },
+  {
+   "s": "A",
+   "en": "It is. Can I get you something to drink?",
+   "vi": "Ừ, nóng ghê. Bạn uống gì không, để mình lấy?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, please. I'm really thirsty. What do you have?",
+   "vi": "Có, cho mình xin. Mình khát lắm. Bạn có gì vậy?"
+  },
+  {
+   "s": "A",
+   "en": "Let me check. Orange juice, milk, or coffee.",
+   "vi": "Để mình xem. Có nước cam, sữa, hoặc cà phê."
+  },
+  {
+   "s": "B",
+   "en": "Orange juice sounds great. With ice, please.",
+   "vi": "Nước cam nghe được đấy. Cho mình thêm đá nhé."
+  },
+  {
+   "s": "A",
+   "en": "Oh, sorry. The fridge is new. There's no ice yet.",
+   "vi": "Ôi, xin lỗi. Tủ lạnh mới cắm điện, chưa có đá."
+  },
+  {
+   "s": "B",
+   "en": "That's okay. Is the juice cold?",
+   "vi": "Không sao. Nước cam có lạnh không?"
+  },
+  {
+   "s": "A",
+   "en": "Well, no. It was in my car all day.",
+   "vi": "À, không. Nó nằm trong xe mình cả ngày."
+  },
+  {
+   "s": "B",
+   "en": "Warm orange juice? No, thanks!",
+   "vi": "Nước cam ấm á? Thôi, cảm ơn!"
+  },
+  {
+   "s": "A",
+   "en": "How about a glass of water from the tap?",
+   "vi": "Hay là một ly nước máy nhé?"
+  },
+  {
+   "s": "B",
+   "en": "Wait, I live next door. I have cold lemonade at home.",
+   "vi": "Khoan, nhà mình ngay bên cạnh mà. Nhà mình có nước chanh lạnh."
+  },
+  {
+   "s": "A",
+   "en": "Really? You don't have to do that.",
+   "vi": "Thật à? Bạn không cần phải làm vậy đâu."
+  },
+  {
+   "s": "B",
+   "en": "It's no trouble. I'll bring two glasses and lots of ice.",
+   "vi": "Không phiền gì đâu. Mình sẽ mang hai ly và thật nhiều đá."
+  },
+  {
+   "s": "A",
+   "en": "You're the best neighbor ever. Thank you!",
+   "vi": "Bạn đúng là người hàng xóm tuyệt nhất. Cảm ơn nhé!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "something to drink",
+   "pos": "noun phrase",
+   "ipa": "/ˈsʌmθɪŋ tə drɪŋk/",
+   "vi": "đồ uống, cái gì đó để uống",
+   "explain": "Cụm từ hay dùng khi mời hoặc hỏi xin đồ uống.",
+   "example": "We stopped at a shop to buy something to drink.",
+   "exampleVi": "Tụi mình dừng ở một cửa hàng để mua gì đó uống.",
+   "collocations": [
+    "get you something to drink",
+    "something cold to drink",
+    "something hot to drink"
+   ]
+  },
+  {
+   "w": "thirsty",
+   "pos": "adjective",
+   "ipa": "/ˈθɜːrsti/",
+   "vi": "khát nước",
+   "explain": "Cảm giác muốn uống nước.",
+   "example": "Running in the sun makes me really thirsty.",
+   "exampleVi": "Chạy dưới nắng làm mình khát nước kinh khủng.",
+   "collocations": [
+    "really thirsty",
+    "feel thirsty",
+    "hungry and thirsty"
+   ]
+  },
+  {
+   "w": "sounds great",
+   "pos": "expression",
+   "ipa": "/saʊndz ɡreɪt/",
+   "vi": "nghe hay đấy, được đấy",
+   "explain": "Câu đồng ý vui vẻ với một gợi ý.",
+   "example": "A movie tonight? That sounds great.",
+   "exampleVi": "Tối nay đi xem phim à? Nghe hay đấy.",
+   "collocations": [
+    "that sounds great",
+    "sounds great to me",
+    "sounds good"
+   ]
+  },
+  {
+   "w": "with ice",
+   "pos": "phrase",
+   "ipa": "/wɪð aɪs/",
+   "vi": "có đá, thêm đá",
+   "explain": "Dùng khi gọi đồ uống muốn bỏ đá vào.",
+   "example": "Can I have a cola with ice, please?",
+   "exampleVi": "Cho tôi một lon cola có đá nhé.",
+   "collocations": [
+    "with ice",
+    "no ice",
+    "lots of ice"
+   ]
+  },
+  {
+   "w": "tap",
+   "pos": "noun",
+   "ipa": "/tæp/",
+   "vi": "vòi nước",
+   "explain": "Vòi nước trong nhà; water from the tap là nước máy.",
+   "example": "Don't leave the tap on while you brush your teeth.",
+   "exampleVi": "Đừng mở vòi nước suốt lúc đánh răng.",
+   "collocations": [
+    "water from the tap",
+    "turn on the tap",
+    "tap water"
+   ]
+  },
+  {
+   "w": "next door",
+   "pos": "adverb",
+   "ipa": "/ˌnekst ˈdɔːr/",
+   "vi": "ngay nhà bên cạnh",
+   "explain": "Ở căn nhà hoặc căn phòng sát bên.",
+   "example": "A nice old couple lives next door to us.",
+   "exampleVi": "Một cặp vợ chồng già dễ thương sống ngay cạnh nhà tụi mình.",
+   "collocations": [
+    "live next door",
+    "the girl next door",
+    "next-door neighbor"
+   ]
+  },
+  {
+   "w": "It's no trouble",
+   "pos": "expression",
+   "ipa": "/ɪts noʊ ˈtrʌbəl/",
+   "vi": "Không phiền gì đâu",
+   "explain": "Câu đáp lịch sự khi ai đó ngại vì bạn giúp họ.",
+   "example": "I can drive you home. It's no trouble at all.",
+   "exampleVi": "Mình chở bạn về được mà. Không phiền gì đâu.",
+   "collocations": [
+    "it's no trouble at all",
+    "no trouble",
+    "it's no bother"
+   ]
+  },
+  {
+   "w": "neighbor",
+   "pos": "noun",
+   "ipa": "/ˈneɪbər/",
+   "vi": "hàng xóm",
+   "explain": "Người sống gần nhà bạn.",
+   "example": "Our neighbor waters our plants when we travel.",
+   "exampleVi": "Hàng xóm tưới cây giúp nhà mình khi cả nhà đi du lịch.",
+   "collocations": [
+    "a good neighbor",
+    "new neighbors",
+    "next-door neighbor"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

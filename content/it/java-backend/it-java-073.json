@@ -1,0 +1,291 @@
+{
+ "id": "it-java-073",
+ "area": "it",
+ "group": "java-backend",
+ "order": 73,
+ "level": "upper-intermediate",
+ "topic": "security-reliability",
+ "title": "Secure Password Storage",
+ "titleVi": "Lưu trữ mật khẩu an toàn",
+ "scenario": "A backend developer and a security engineer plan the migration of two million inherited unsalted SHA-256 password hashes: wrapping them with Argon2id now, upgrading on login with Spring's delegating password encoder, sizing the cost on real pods and expiring dormant accounts.",
+ "tags": [
+  "security",
+  "password-hashing",
+  "argon2",
+  "spring-security",
+  "migration"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Priya",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Oliver",
+   "gender": "male",
+   "role": "Security engineer",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Oliver, I've been going through the user table we inherited from the loyalty app. Two point three million accounts, and every password is unsalted SHA-256.",
+   "vi": "Oliver, mình đang xem bảng user mà tụi mình tiếp quản từ app loyalty. Hai triệu ba trăm nghìn tài khoản, và mọi mật khẩu đều là SHA-256 không có salt.",
+   "say": "Oliver, I've been going through the user table we inherited from the loyalty app. Two point three million accounts, and every password is unsalted S H A two fifty-six."
+  },
+  {
+   "s": "B",
+   "en": "Unsalted and fast. If that table ever leaks, most of those passwords get cracked within days on a single rented GPU server.",
+   "vi": "Không salt mà lại còn nhanh. Nếu bảng đó bị lộ, phần lớn mật khẩu sẽ bị crack trong vài ngày chỉ với một server GPU đi thuê.",
+   "say": "Unsalted and fast. If that table ever leaks, most of those passwords get cracked within days on a single rented G P U server."
+  },
+  {
+   "s": "A",
+   "en": "That's why I want to move them to our standard setup before we merge the two login flows. My plan was to rehash on login.",
+   "vi": "Vì vậy mình muốn chuyển chúng sang cấu hình chuẩn của tụi mình trước khi gộp hai luồng login. Kế hoạch của mình là rehash khi user đăng nhập."
+  },
+  {
+   "s": "B",
+   "en": "That's fine as one part of it, but think about the people who never log in. Their hashes could stay on SHA-256 for years.",
+   "vi": "Đó là một phần ổn, nhưng nghĩ tới những người không bao giờ đăng nhập lại xem. Hash của họ có thể nằm ở SHA-256 thêm nhiều năm.",
+   "say": "That's fine as one part of it, but think about the people who never log in. Their hashes could stay on S H A two fifty-six for years."
+  },
+  {
+   "s": "A",
+   "en": "True. Our numbers say only about forty percent of them logged in during the last six months.",
+   "vi": "Đúng thật. Số liệu cho thấy chỉ khoảng bốn mươi phần trăm trong số đó đăng nhập trong sáu tháng qua."
+  },
+  {
+   "s": "B",
+   "en": "So wrap the old hashes now. A batch job runs Argon2id over each existing hash. You don't need the password, and every account is protected from day one.",
+   "vi": "Vậy thì bọc các hash cũ ngay bây giờ. Một batch job chạy Argon2id lên từng hash hiện có. Không cần mật khẩu gốc, và mọi tài khoản được bảo vệ ngay từ ngày đầu.",
+   "say": "So wrap the old hashes now. A batch job runs argon two I D over each existing hash. You don't need the password, and every account is protected from day one."
+  },
+  {
+   "s": "A",
+   "en": "And at the next successful login, we replace the wrapped hash with a direct Argon2id hash of the real password?",
+   "vi": "Rồi tới lần đăng nhập thành công tiếp theo, mình thay hash đã bọc bằng một hash Argon2id trực tiếp từ mật khẩu thật?",
+   "say": "And at the next successful login, we replace the wrapped hash with a direct argon two I D hash of the real password?"
+  },
+  {
+   "s": "B",
+   "en": "Exactly. Spring's delegating password encoder makes that easy. Each hash starts with an ID in curly braces, so several formats can live side by side.",
+   "vi": "Chính xác. DelegatingPasswordEncoder của Spring giúp việc đó dễ dàng. Mỗi hash bắt đầu bằng một ID trong dấu ngoặc nhọn, nên nhiều định dạng có thể tồn tại song song."
+  },
+  {
+   "s": "A",
+   "en": "So we register a custom encoder for the wrapped ones, and make Argon2 the default for new hashes.",
+   "vi": "Vậy mình đăng ký một encoder tùy chỉnh cho các hash đã bọc, và đặt Argon2 làm mặc định cho hash mới.",
+   "say": "So we register a custom encoder for the wrapped ones, and make argon two the default for new hashes."
+  },
+  {
+   "s": "B",
+   "en": "Right. Then implement the user details password service, and Spring upgrades the hash for you right after a successful login.",
+   "vi": "Đúng. Sau đó implement UserDetailsPasswordService, và Spring sẽ tự nâng cấp hash ngay sau khi đăng nhập thành công."
+  },
+  {
+   "s": "A",
+   "en": "What about the cost settings? I don't want login latency to explode. Each login pod only has two CPU cores.",
+   "vi": "Còn mấy thông số cost thì sao? Mình không muốn latency của login tăng vọt. Mỗi pod login chỉ có hai core CPU.",
+   "say": "What about the cost settings? I don't want login latency to explode. Each login pod only has two C P U cores."
+  },
+  {
+   "s": "B",
+   "en": "OWASP's minimum for Argon2id is nineteen megabytes of memory and two iterations. Benchmark it on a real pod. Around fifty milliseconds per hash would be in good shape.",
+   "vi": "Mức tối thiểu OWASP khuyến nghị cho Argon2id là mười chín megabyte bộ nhớ và hai vòng lặp. Benchmark trên pod thật đi. Khoảng năm mươi mili giây mỗi hash là ổn.",
+   "say": "Oh wasp's minimum for argon two I D is nineteen megabytes of memory and two iterations. Benchmark it on a real pod. Around fifty milliseconds per hash would be in good shape."
+  },
+  {
+   "s": "A",
+   "en": "Nineteen megabytes per login, though. At our peak of three hundred logins a second, won't memory spike?",
+   "vi": "Nhưng mười chín megabyte cho mỗi lần login. Lúc cao điểm ba trăm lượt login mỗi giây thì bộ nhớ không tăng vọt sao?"
+  },
+  {
+   "s": "B",
+   "en": "Do the math. Three hundred a second at fifty milliseconds is about fifteen hashes in flight across the whole fleet. That's under three hundred megabytes in total.",
+   "vi": "Tính thử đi. Ba trăm lượt mỗi giây, mỗi lượt năm mươi mili giây, thì chỉ khoảng mười lăm hash đang chạy cùng lúc trên toàn bộ cụm. Tổng cộng chưa tới ba trăm megabyte."
+  },
+  {
+   "s": "A",
+   "en": "Fair. Why not just stick with BCrypt, though? Everyone on the team knows it.",
+   "vi": "Cũng phải. Nhưng sao không dùng luôn BCrypt? Cả team ai cũng biết nó mà."
+  },
+  {
+   "s": "B",
+   "en": "BCrypt is still acceptable, but it ignores everything past seventy-two bytes, and Argon2id is OWASP's first choice. Since we're migrating anyway, let's take the better one.",
+   "vi": "BCrypt vẫn chấp nhận được, nhưng nó bỏ qua mọi thứ sau byte thứ bảy mươi hai, còn Argon2id là lựa chọn hàng đầu của OWASP. Đằng nào cũng migrate, thì chọn cái tốt hơn.",
+   "say": "BCrypt is still acceptable, but it ignores everything past seventy-two bytes, and argon two I D is Oh wasp's first choice. Since we're migrating anyway, let's take the better one."
+  },
+  {
+   "s": "A",
+   "en": "Okay. And the dormant accounts, the ones nobody has used for over two years?",
+   "vi": "Ok. Còn mấy tài khoản không hoạt động, những tài khoản hơn hai năm không ai dùng thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Wrap them like the rest, but also expire their passwords. If those users come back, they go through a reset.",
+   "vi": "Cứ bọc như các tài khoản khác, nhưng cho mật khẩu của họ hết hạn luôn. Nếu họ quay lại thì phải đi qua bước đặt lại mật khẩu."
+  },
+  {
+   "s": "A",
+   "en": "So: wrap everything this sprint, upgrade on login, and force resets for dormant accounts. I'll write the batch job and the benchmark.",
+   "vi": "Vậy chốt: bọc toàn bộ trong sprint này, nâng cấp khi login, và bắt reset với tài khoản không hoạt động. Mình sẽ viết batch job và phần benchmark."
+  },
+  {
+   "s": "B",
+   "en": "Sounds good. And make sure that job never writes the old hashes to the logs.",
+   "vi": "Nghe ổn đấy. Và nhớ đảm bảo job đó không bao giờ ghi hash cũ ra log nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "inherited",
+   "pos": "verb (past)",
+   "ipa": "/ɪnˈherɪtɪd/",
+   "vi": "tiếp quản, thừa hưởng (hệ thống cũ)",
+   "explain": "Nhận lại một hệ thống, code hay dữ liệu do người khác hoặc công ty khác làm ra trước đó.",
+   "example": "We inherited a billing service with no tests and no documentation.",
+   "exampleVi": "Tụi mình tiếp quản một service billing không có test và không có tài liệu.",
+   "collocations": [
+    "inherit a codebase",
+    "inherited system",
+    "inherit technical debt"
+   ]
+  },
+  {
+   "w": "unsalted",
+   "pos": "adjective",
+   "ipa": "/ʌnˈsɔːltɪd/",
+   "vi": "không có salt",
+   "explain": "Hash mật khẩu được tạo mà không thêm chuỗi ngẫu nhiên riêng cho từng user, nên dễ bị tấn công hàng loạt.",
+   "example": "Unsalted hashes let attackers crack identical passwords all at once.",
+   "exampleVi": "Hash không có salt cho phép kẻ tấn công crack các mật khẩu giống nhau cùng một lúc.",
+   "collocations": [
+    "unsalted hash",
+    "unsalted MD5",
+    "store passwords unsalted"
+   ]
+  },
+  {
+   "w": "cracked",
+   "pos": "verb (past participle)",
+   "ipa": "/krækt/",
+   "vi": "bị bẻ khóa",
+   "explain": "Mật khẩu bị tìm ra từ giá trị hash bằng cách thử rất nhiều khả năng.",
+   "example": "Weak passwords were cracked within minutes during the security exercise.",
+   "exampleVi": "Các mật khẩu yếu bị bẻ khóa chỉ trong vài phút trong buổi diễn tập bảo mật.",
+   "collocations": [
+    "get cracked",
+    "crack a password",
+    "cracked hashes"
+   ]
+  },
+  {
+   "w": "rehash on login",
+   "pos": "verb phrase",
+   "ipa": "/riːˈhæʃ ɑːn ˈlɔːɡɪn/",
+   "vi": "băm lại khi đăng nhập",
+   "explain": "Khi user đăng nhập thành công, dùng mật khẩu vừa nhập để tạo lại hash bằng thuật toán mới.",
+   "example": "If we rehash on login, active users move to the new algorithm within weeks.",
+   "exampleVi": "Nếu băm lại khi đăng nhập, user hoạt động thường xuyên sẽ chuyển sang thuật toán mới trong vài tuần.",
+   "collocations": [
+    "rehash on login",
+    "rehash the password",
+    "rehash with a higher cost"
+   ]
+  },
+  {
+   "w": "side by side",
+   "pos": "adverb phrase",
+   "ipa": "/ˌsaɪd baɪ ˈsaɪd/",
+   "vi": "song song, cùng tồn tại",
+   "explain": "Hai hay nhiều thứ cùng tồn tại hoặc chạy cùng lúc trong một hệ thống.",
+   "example": "During the migration, the old and new APIs ran side by side for a month.",
+   "exampleVi": "Trong lúc migrate, API cũ và mới chạy song song suốt một tháng.",
+   "collocations": [
+    "run side by side",
+    "live side by side",
+    "compare side by side"
+   ]
+  },
+  {
+   "w": "in good shape",
+   "pos": "phrase",
+   "ipa": "/ɪn ɡʊd ʃeɪp/",
+   "vi": "ở trạng thái tốt, ổn",
+   "explain": "Mọi thứ đang ổn, đạt yêu cầu.",
+   "example": "With all tests green, the release branch is in good shape.",
+   "exampleVi": "Test đều xanh hết, branch release đang ở trạng thái tốt.",
+   "collocations": [
+    "be in good shape",
+    "in good shape for the release",
+    "get it in good shape"
+   ]
+  },
+  {
+   "w": "do the math",
+   "pos": "phrase",
+   "ipa": "/duː ðə mæθ/",
+   "vi": "tính toán thử",
+   "explain": "Tính nhanh các con số để kiểm tra một giả định có đúng không.",
+   "example": "Do the math before buying bigger servers; we might just need fewer queries.",
+   "exampleVi": "Tính thử đi trước khi mua server lớn hơn; có khi mình chỉ cần bớt query.",
+   "collocations": [
+    "do the math on",
+    "let's do the math",
+    "the math doesn't work"
+   ]
+  },
+  {
+   "w": "in flight",
+   "pos": "adjective phrase",
+   "ipa": "/ɪn flaɪt/",
+   "vi": "đang được xử lý",
+   "explain": "Đang chạy dở, chưa hoàn tất tại một thời điểm.",
+   "example": "We wait until no requests are in flight before shutting down the pod.",
+   "exampleVi": "Tụi mình đợi đến khi không còn request nào đang xử lý rồi mới tắt pod.",
+   "collocations": [
+    "requests in flight",
+    "in-flight messages",
+    "work in flight"
+   ]
+  },
+  {
+   "w": "dormant",
+   "pos": "adjective",
+   "ipa": "/ˈdɔːrmənt/",
+   "vi": "không hoạt động, ngủ đông",
+   "explain": "Tồn tại nhưng không được sử dụng trong một thời gian dài.",
+   "example": "We disable dormant admin accounts after ninety days.",
+   "exampleVi": "Tụi mình vô hiệu hóa các tài khoản admin không hoạt động sau chín mươi ngày.",
+   "collocations": [
+    "dormant account",
+    "dormant user",
+    "lie dormant"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "OWASP Cheat Sheet Series: Password Storage",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Security Reference: Password Storage",
+   "url": "https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

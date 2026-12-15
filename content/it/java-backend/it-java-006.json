@@ -1,0 +1,275 @@
+{
+ "id": "it-java-006",
+ "area": "it",
+ "group": "java-backend",
+ "order": 6,
+ "level": "upper-intermediate",
+ "topic": "core-java-jvm",
+ "title": "Understanding Java Thread Pools",
+ "titleVi": "Hiểu về Thread Pool trong Java",
+ "scenario": "After a report service dies at month-end with thousands of threads from a cached thread pool, an on-call developer and his tech lead design a bounded ThreadPoolExecutor with clear rejection handling instead of a fixed pool or virtual threads.",
+ "tags": [
+  "concurrency",
+  "thread-pool",
+  "executor",
+  "incident",
+  "cpu-bound",
+  "backpressure"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "On-call backend developer",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Kate",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Kate, quick update on the report service. It went down twice during month-end, and both times the log ends with OutOfMemoryError, unable to create native thread.",
+   "vi": "Chị Kate, em cập nhật nhanh về report service. Dịp cuối tháng nó sập hai lần, lần nào log cũng kết thúc bằng OutOfMemoryError, unable to create native thread.",
+   "say": "Kate, quick update on the report service. It went down twice during month-end, and both times the log ends with out of memory error, unable to create native thread."
+  },
+  {
+   "s": "B",
+   "en": "Native thread, not heap space. So we're creating threads faster than the operating system allows. How many did we have?",
+   "vi": "Native thread chứ không phải heap space. Vậy là mình tạo thread nhanh hơn mức hệ điều hành cho phép. Lúc đó có bao nhiêu thread em?"
+  },
+  {
+   "s": "A",
+   "en": "The last thread dump shows just over four thousand. Almost all of them are rendering PDF reports.",
+   "vi": "Thread dump cuối cùng cho thấy hơn bốn nghìn một chút. Gần như tất cả đang render báo cáo PDF."
+  },
+  {
+   "s": "B",
+   "en": "Four thousand on an eight-core machine? Let me guess: the executor is newCachedThreadPool.",
+   "vi": "Bốn nghìn thread trên máy tám core à? Để chị đoán: executor là newCachedThreadPool đúng không?",
+   "say": "Four thousand on an eight-core machine? Let me guess: the executor is new cached thread pool."
+  },
+  {
+   "s": "A",
+   "en": "Yes. Every report request submits a task, and if no thread is idle, the pool just creates another one. There's no upper limit at all.",
+   "vi": "Đúng ạ. Mỗi request báo cáo submit một task, nếu không có thread nào rảnh thì pool cứ thế tạo thêm. Hoàn toàn không có giới hạn trên."
+  },
+  {
+   "s": "B",
+   "en": "That's fine for quick tasks. But a big PDF takes ten seconds of pure CPU, so threads pile up and fight over eight cores.",
+   "vi": "Kiểu đó ổn với các task nhanh. Nhưng một file PDF lớn tốn mười giây CPU thuần, nên thread dồn đống lại và tranh nhau tám core."
+  },
+  {
+   "s": "A",
+   "en": "So should I switch to newFixedThreadPool with eight threads? That's a one-line change.",
+   "vi": "Vậy em chuyển sang newFixedThreadPool với tám thread nhé? Sửa có một dòng thôi.",
+   "say": "So should I switch to new fixed thread pool with eight threads? That's a one-line change."
+  },
+  {
+   "s": "B",
+   "en": "Careful. The fixed pool sits on an unbounded queue. You'd just move the problem from threads to memory, with thousands of tasks waiting and nobody noticing.",
+   "vi": "Cẩn thận. Fixed pool dùng một queue không giới hạn. Em chỉ chuyển vấn đề từ thread sang bộ nhớ, hàng nghìn task nằm chờ mà không ai hay."
+  },
+  {
+   "s": "A",
+   "en": "Hmm. Then I'd build a ThreadPoolExecutor directly, with a bounded queue. What size were you thinking?",
+   "vi": "Hừm. Vậy em tự tạo ThreadPoolExecutor với bounded queue. Chị nghĩ kích thước bao nhiêu?",
+   "say": "Hmm. Then I'd build a thread pool executor directly, with a bounded queue. What size were you thinking?"
+  },
+  {
+   "s": "B",
+   "en": "Eight threads to match the cores, and a queue of about two hundred. Beyond that, we reject new work instead of accepting jobs we can't finish.",
+   "vi": "Tám thread cho khớp số core, và queue khoảng hai trăm. Quá mức đó thì mình từ chối việc mới, thay vì nhận những job mà mình không làm xong nổi."
+  },
+  {
+   "s": "A",
+   "en": "Reject it how, though? The default policy throws an exception, and the user would just see a five hundred.",
+   "vi": "Nhưng từ chối kiểu gì chị? Policy mặc định ném exception, người dùng sẽ chỉ thấy lỗi năm trăm."
+  },
+  {
+   "s": "B",
+   "en": "Catch the RejectedExecutionException and return a four twenty-nine with a retry-after header. The front end already shows a friendly message for that.",
+   "vi": "Bắt RejectedExecutionException rồi trả về bốn trăm hai mươi chín kèm header retry-after. Frontend đã có sẵn thông báo thân thiện cho trường hợp đó.",
+   "say": "Catch the rejected execution exception and return a four twenty-nine with a retry-after header. The front end already shows a friendly message for that."
+  },
+  {
+   "s": "A",
+   "en": "What about CallerRunsPolicy? It slows down whoever is submitting, automatically.",
+   "vi": "Còn CallerRunsPolicy thì sao chị? Nó tự động làm chậm bên đang submit mà.",
+   "say": "What about the caller runs policy? It slows down whoever is submitting, automatically."
+  },
+  {
+   "s": "B",
+   "en": "Here the caller is a web request thread, so it would render the PDF itself and tie up the web server. I'd rather fail fast.",
+   "vi": "Ở đây bên gọi là request thread của web, nên nó sẽ tự render PDF và chiếm luôn web server. Chị thà fail fast còn hơn."
+  },
+  {
+   "s": "A",
+   "en": "One more idea. Wouldn't virtual threads solve this? They're cheap, so four thousand of them wouldn't hurt.",
+   "vi": "Em còn một ý nữa. Virtual thread có giải quyết được không chị? Nó rẻ mà, bốn nghìn cái cũng chẳng sao."
+  },
+  {
+   "s": "B",
+   "en": "They're cheap when they block, not faster at computing. This work is CPU-bound, so they wouldn't add any throughput. A small pool is the right tool here.",
+   "vi": "Virtual thread rẻ khi bị block, chứ không tính toán nhanh hơn. Việc này là CPU-bound, nên chẳng tăng được throughput. Ở đây một pool nhỏ mới là công cụ đúng."
+  },
+  {
+   "s": "A",
+   "en": "Got it. I'll expose queue size and active thread count as metrics, and alert when the queue stays above eighty percent.",
+   "vi": "Em hiểu rồi. Em sẽ đưa kích thước queue và số thread đang chạy ra metrics, và alert khi queue nằm trên tám mươi phần trăm một thời gian."
+  },
+  {
+   "s": "B",
+   "en": "Great. Load test it with month-end volume before Friday, and name the threads, so the next thread dump is easier to read.",
+   "vi": "Tốt. Load test với lưu lượng cuối tháng trước thứ Sáu nhé, và đặt tên cho các thread để lần thread dump sau dễ đọc hơn."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "went down",
+   "pos": "phrasal verb",
+   "ipa": "/went daʊn/",
+   "vi": "bị sập, ngừng hoạt động",
+   "explain": "Hệ thống hoặc service ngừng phục vụ người dùng.",
+   "example": "The login page went down for ten minutes during the database failover.",
+   "exampleVi": "Trang đăng nhập bị sập mười phút trong lúc database failover.",
+   "collocations": [
+    "the site went down",
+    "go down hard"
+   ]
+  },
+  {
+   "w": "idle",
+   "pos": "adjective",
+   "ipa": "/ˈaɪdəl/",
+   "vi": "đang rảnh, không làm gì",
+   "explain": "Thread hay kết nối đang tồn tại nhưng không xử lý việc gì.",
+   "example": "Idle connections are closed after thirty seconds to save resources.",
+   "exampleVi": "Các kết nối rảnh sẽ bị đóng sau ba mươi giây để tiết kiệm tài nguyên.",
+   "collocations": [
+    "idle thread",
+    "idle timeout",
+    "sit idle"
+   ]
+  },
+  {
+   "w": "upper limit",
+   "pos": "noun phrase",
+   "ipa": "/ˈʌpər ˈlɪmɪt/",
+   "vi": "giới hạn trên",
+   "explain": "Mức tối đa mà một giá trị không được vượt qua.",
+   "example": "Set an upper limit on retries, or one bad message can loop forever.",
+   "exampleVi": "Hãy đặt giới hạn trên cho số lần retry, không thì một message lỗi có thể lặp mãi.",
+   "collocations": [
+    "set an upper limit",
+    "hard upper limit"
+   ]
+  },
+  {
+   "w": "pile up",
+   "pos": "phrasal verb",
+   "ipa": "/paɪl ʌp/",
+   "vi": "dồn đống, ùn lại",
+   "explain": "Công việc hoặc request tích tụ nhanh hơn tốc độ được xử lý.",
+   "example": "When the database slows down, requests pile up in the web tier.",
+   "exampleVi": "Khi database chậm lại, request dồn đống ở tầng web.",
+   "collocations": [
+    "tasks pile up",
+    "messages pile up",
+    "let work pile up"
+   ]
+  },
+  {
+   "w": "bounded queue",
+   "pos": "noun phrase",
+   "ipa": "/ˈbaʊndɪd kjuː/",
+   "vi": "hàng đợi có giới hạn",
+   "explain": "Queue có sức chứa tối đa; khi đầy thì việc mới bị từ chối hoặc phải chờ.",
+   "example": "A bounded queue protects the service from accepting more work than it can handle.",
+   "exampleVi": "Bounded queue giúp service không nhận nhiều việc hơn mức nó xử lý được.",
+   "collocations": [
+    "use a bounded queue",
+    "queue capacity",
+    "unbounded queue"
+   ]
+  },
+  {
+   "w": "tie up",
+   "pos": "phrasal verb",
+   "ipa": "/taɪ ʌp/",
+   "vi": "chiếm giữ, làm kẹt (tài nguyên)",
+   "explain": "Khiến một tài nguyên bị bận và không dùng cho việc khác được.",
+   "example": "Long uploads can tie up every worker in the pool.",
+   "exampleVi": "Các lần upload dài có thể chiếm hết mọi worker trong pool.",
+   "collocations": [
+    "tie up a thread",
+    "tie up resources",
+    "tied up waiting"
+   ]
+  },
+  {
+   "w": "fail fast",
+   "pos": "verb phrase",
+   "ipa": "/feɪl fæst/",
+   "vi": "báo lỗi sớm, thất bại nhanh",
+   "explain": "Từ chối hoặc báo lỗi ngay khi biết không làm được, thay vì để người dùng chờ lâu.",
+   "example": "The client should fail fast when the downstream service is unavailable.",
+   "exampleVi": "Client nên báo lỗi ngay khi service phía sau không sẵn sàng.",
+   "collocations": [
+    "fail fast and clearly",
+    "fail-fast behavior"
+   ]
+  },
+  {
+   "w": "CPU-bound",
+   "pos": "adjective",
+   "ipa": "/ˌsiːpiːˈjuː baʊnd/",
+   "vi": "nặng về CPU",
+   "explain": "Công việc bị giới hạn bởi sức tính toán của CPU, không phải do chờ I/O.",
+   "example": "Image resizing is CPU-bound, so more threads than cores won't help.",
+   "exampleVi": "Resize ảnh là việc nặng CPU, nên nhiều thread hơn số core cũng chẳng giúp gì.",
+   "collocations": [
+    "CPU-bound work",
+    "I/O-bound",
+    "CPU-bound task"
+   ]
+  },
+  {
+   "w": "the right tool",
+   "pos": "noun phrase",
+   "ipa": "/ðə raɪt tuːl/",
+   "vi": "công cụ phù hợp",
+   "explain": "Giải pháp đúng cho đúng loại vấn đề.",
+   "example": "A message queue is the right tool when the work can happen later.",
+   "exampleVi": "Message queue là công cụ phù hợp khi công việc có thể làm sau.",
+   "collocations": [
+    "the right tool for the job",
+    "pick the right tool"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Java SE 21 API — ThreadPoolExecutor",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Java SE 21 Core Libraries — Virtual Threads",
+   "url": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

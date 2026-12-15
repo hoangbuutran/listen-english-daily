@@ -1,0 +1,260 @@
+{
+ "id": "it-java-002",
+ "area": "it",
+ "group": "java-backend",
+ "order": 2,
+ "level": "intermediate",
+ "topic": "core-java-jvm",
+ "title": "Heap vs Stack in Java",
+ "titleVi": "Heap và Stack trong Java",
+ "scenario": "A tech lead helps a developer understand why the catalog breadcrumb endpoint throws StackOverflowError while the heap looks healthy, finds a category cycle created by an import, and rejects simply raising the thread stack size.",
+ "tags": [
+  "jvm",
+  "stack",
+  "heap",
+  "recursion",
+  "incident",
+  "data-quality"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Tech lead",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Emma",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Emma, the catalog alerts are in your area, right? The breadcrumb endpoint has been returning five hundreds since this morning's import.",
+   "vi": "Emma, mấy alert của catalog thuộc phần em phụ trách đúng không? Endpoint breadcrumb trả về lỗi năm trăm từ sau đợt import sáng nay."
+  },
+  {
+   "s": "B",
+   "en": "Yes, I'm on it. The logs show StackOverflowError, and the stack trace is the same method repeated hundreds of times.",
+   "vi": "Dạ, em đang xử lý. Log báo StackOverflowError, mà stack trace toàn là một method lặp đi lặp lại hàng trăm lần.",
+   "say": "Yes, I'm on it. The logs show stack overflow error, and the stack trace is the same method repeated hundreds of times."
+  },
+  {
+   "s": "A",
+   "en": "The same method? That sounds like the recursive call that walks up to the parent category.",
+   "vi": "Cùng một method à? Nghe giống cái hàm đệ quy đi ngược lên category cha."
+  },
+  {
+   "s": "B",
+   "en": "That's my guess too. But I'm confused, because the heap dashboard looks totally normal. It's around forty percent.",
+   "vi": "Em cũng đoán vậy. Nhưng em thấy khó hiểu, vì dashboard heap trông hoàn toàn bình thường. Chỉ khoảng bốn mươi phần trăm."
+  },
+  {
+   "s": "A",
+   "en": "That's expected. The category objects live on the heap, which all threads share. Each recursive call uses the thread's own stack instead.",
+   "vi": "Vậy là đúng thôi. Các object category nằm trên heap, chỗ mà mọi thread dùng chung. Còn mỗi lần gọi đệ quy lại dùng stack riêng của thread."
+  },
+  {
+   "s": "B",
+   "en": "So every call pushes a new frame with its local variables, and eventually the stack runs out?",
+   "vi": "Vậy mỗi lần gọi là đẩy thêm một frame chứa biến cục bộ, rồi tới lúc stack hết chỗ ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Each request thread gets about one megabyte of stack by default on our Linux images. A half-empty heap doesn't help it.",
+   "vi": "Chính xác. Trên image Linux của mình, mặc định mỗi request thread có khoảng một megabyte stack. Heap còn trống một nửa cũng chẳng giúp gì được."
+  },
+  {
+   "s": "B",
+   "en": "Then the quick fix is a bigger stack, isn't it? We could set -Xss4m and redeploy.",
+   "vi": "Vậy cách sửa nhanh là tăng stack lên phải không anh? Mình set -Xss4m rồi deploy lại.",
+   "say": "Then the quick fix is a bigger stack, isn't it? We could set X S S to four megabytes and redeploy."
+  },
+  {
+   "s": "A",
+   "en": "No. That changes every thread in the JVM, and our tree is only eight levels deep. Nothing normal needs that many frames.",
+   "vi": "Không nên. Nó thay đổi mọi thread trong JVM, trong khi cây category của mình chỉ sâu tám cấp. Không trường hợp bình thường nào cần nhiều frame tới vậy."
+  },
+  {
+   "s": "B",
+   "en": "Hmm. You think the data itself is broken?",
+   "vi": "Hừm. Anh nghĩ là bản thân dữ liệu bị lỗi ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Check whether the import created a loop, like a category that ends up as its own grandparent.",
+   "vi": "Em kiểm tra xem đợt import có tạo ra vòng lặp không, kiểu một category cuối cùng lại thành ông của chính nó."
+  },
+  {
+   "s": "B",
+   "en": "You're right. Garden Tools points to Outdoor, and Outdoor points back to Garden Tools. The method never reaches the root.",
+   "vi": "Anh nói đúng. Garden Tools trỏ tới Outdoor, còn Outdoor lại trỏ ngược về Garden Tools. Method không bao giờ tới được root."
+  },
+  {
+   "s": "A",
+   "en": "So a bigger stack would only make it fail a little later, while reserving more memory for every thread.",
+   "vi": "Vậy tăng stack chỉ làm nó lỗi chậm hơn một chút, mà còn phải dành sẵn thêm bộ nhớ cho mọi thread."
+  },
+  {
+   "s": "B",
+   "en": "Right. I'll rewrite it as a plain loop that keeps visited IDs in a set and stops if it sees one twice.",
+   "vi": "Đúng ạ. Em sẽ viết lại thành một vòng lặp bình thường, lưu các ID đã đi qua vào một set và dừng nếu gặp lại ID nào."
+  },
+  {
+   "s": "A",
+   "en": "Good. Add a depth limit of fifty too, and log the category ID when we hit it.",
+   "vi": "Tốt. Thêm cả giới hạn độ sâu là năm mươi, và log category ID khi chạm giới hạn."
+  },
+  {
+   "s": "B",
+   "en": "And the import job? It shouldn't accept a cycle in the first place.",
+   "vi": "Còn job import thì sao anh? Lẽ ra ngay từ đầu nó không được chấp nhận vòng lặp."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. Add a validation step there, and fix the two bad rows by hand today. Can the hotfix go out before lunch?",
+   "vi": "Đồng ý. Thêm bước validate ở đó, còn hôm nay sửa tay hai dòng lỗi kia. Hotfix có kịp lên trước giờ ăn trưa không em?"
+  },
+  {
+   "s": "B",
+   "en": "Should be fine. I'll also add a test with a cyclic tree, so this can't come back quietly.",
+   "vi": "Chắc kịp anh. Em sẽ thêm một test với cây có vòng lặp, để lỗi này không âm thầm quay lại được."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "stack trace",
+   "pos": "noun phrase",
+   "ipa": "/stæk treɪs/",
+   "vi": "stack trace (dấu vết các lời gọi hàm)",
+   "explain": "Danh sách các method đang được gọi tại thời điểm xảy ra exception, giúp lần ra chỗ lỗi.",
+   "example": "Paste the full stack trace into the ticket, not just the first line.",
+   "exampleVi": "Dán nguyên stack trace vào ticket nhé, đừng chỉ dán dòng đầu.",
+   "collocations": [
+    "print the stack trace",
+    "read the stack trace",
+    "a long stack trace"
+   ]
+  },
+  {
+   "w": "recursive",
+   "pos": "adjective",
+   "ipa": "/rɪˈkɝːsɪv/",
+   "vi": "đệ quy",
+   "explain": "Một hàm tự gọi lại chính nó để xử lý phần nhỏ hơn của bài toán.",
+   "example": "The recursive version is shorter, but the loop is safer for deep trees.",
+   "exampleVi": "Bản đệ quy ngắn hơn, nhưng dùng vòng lặp thì an toàn hơn với cây sâu.",
+   "collocations": [
+    "recursive call",
+    "recursive function",
+    "make it non-recursive"
+   ]
+  },
+  {
+   "w": "frame",
+   "pos": "noun",
+   "ipa": "/freɪm/",
+   "vi": "frame (khung ngăn xếp)",
+   "explain": "Vùng nhớ trên stack dành cho một lần gọi method, chứa biến cục bộ và kết quả trung gian.",
+   "example": "Every method call adds a frame, and returning from the method removes it.",
+   "exampleVi": "Mỗi lần gọi method sẽ thêm một frame, và khi method return thì frame đó bị gỡ đi.",
+   "collocations": [
+    "stack frame",
+    "push a frame",
+    "pop a frame"
+   ]
+  },
+  {
+   "w": "runs out",
+   "pos": "phrasal verb",
+   "ipa": "/rʌnz aʊt/",
+   "vi": "cạn, hết",
+   "explain": "Dùng hết một tài nguyên như bộ nhớ, thời gian hay dung lượng.",
+   "example": "If the disk runs out of space, the database stops accepting writes.",
+   "exampleVi": "Nếu ổ đĩa hết chỗ, database sẽ ngừng nhận ghi.",
+   "collocations": [
+    "run out of memory",
+    "run out of time",
+    "run out of connections"
+   ]
+  },
+  {
+   "w": "by default",
+   "pos": "phrase",
+   "ipa": "/baɪ dɪˈfɔːlt/",
+   "vi": "theo mặc định",
+   "explain": "Giá trị hoặc hành vi được dùng khi mình không cấu hình gì khác.",
+   "example": "Spring Boot uses HikariCP as the connection pool by default.",
+   "exampleVi": "Spring Boot mặc định dùng HikariCP làm connection pool.",
+   "collocations": [
+    "enabled by default",
+    "off by default",
+    "change the default"
+   ]
+  },
+  {
+   "w": "depth limit",
+   "pos": "noun phrase",
+   "ipa": "/depθ ˈlɪmɪt/",
+   "vi": "giới hạn độ sâu",
+   "explain": "Số cấp tối đa cho phép khi duyệt cây hoặc đồ thị, để tránh chạy mãi.",
+   "example": "The crawler has a depth limit of three, so it never wanders too far.",
+   "exampleVi": "Crawler có giới hạn độ sâu là ba, nên không bao giờ đi quá xa.",
+   "collocations": [
+    "set a depth limit",
+    "hit the depth limit",
+    "maximum depth"
+   ]
+  },
+  {
+   "w": "in the first place",
+   "pos": "phrase",
+   "ipa": "/ɪn ðə fɝːst pleɪs/",
+   "vi": "ngay từ đầu",
+   "explain": "Nhấn mạnh rằng việc gì đó lẽ ra không nên xảy ra từ lúc bắt đầu.",
+   "example": "We should never have stored plain passwords in the first place.",
+   "exampleVi": "Lẽ ra ngay từ đầu mình không bao giờ nên lưu mật khẩu dạng thô.",
+   "collocations": [
+    "why did we do it in the first place",
+    "shouldn't happen in the first place"
+   ]
+  },
+  {
+   "w": "hotfix",
+   "pos": "noun",
+   "ipa": "/ˈhɑːtfɪks/",
+   "vi": "bản vá khẩn cấp",
+   "explain": "Bản sửa lỗi nhỏ, deploy nhanh lên production ngoài lịch release thường.",
+   "example": "The hotfix went out at noon, and the errors stopped right away.",
+   "exampleVi": "Hotfix lên lúc trưa, và lỗi dừng ngay lập tức.",
+   "collocations": [
+    "ship a hotfix",
+    "hotfix branch",
+    "roll out a hotfix"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "The Java Virtual Machine Specification, Java SE 21 — Chapter 2: Run-Time Data Areas",
+   "url": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "The java Command, JDK 21",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

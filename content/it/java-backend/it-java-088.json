@@ -1,0 +1,294 @@
+{
+ "id": "it-java-088",
+ "area": "it",
+ "group": "java-backend",
+ "order": 88,
+ "level": "upper-intermediate",
+ "topic": "testing-cicd",
+ "title": "Rolling Deployment and Rollback",
+ "titleVi": "Rolling deployment và rollback",
+ "scenario": "In release planning, a tech lead and a database engineer show a developer that renaming a column in one release breaks old pods during a rolling update and makes rollback useless; they switch to expand and contract over three reversible releases with zero max unavailable.",
+ "tags": [
+  "kubernetes",
+  "rolling-update",
+  "rollback",
+  "schema-migration",
+  "release-planning"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Hannah",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  },
+  "C": {
+   "name": "David",
+   "gender": "male",
+   "role": "Database engineer",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Okay, release planning for the order service. Tuan, your pull request renames customer email to contact email. How were you planning to ship it?",
+   "vi": "Ok, mình lên kế hoạch release cho order service. Tuấn, pull request của em đổi tên cột customer email thành contact email. Em định đưa nó lên thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "In one release. The Flyway migration renames the column at startup, and the entity mapping changes in the same build.",
+   "vi": "Trong một lần release ạ. Flyway migration đổi tên cột lúc khởi động, và mapping của entity cũng đổi trong cùng build đó."
+  },
+  {
+   "s": "C",
+   "en": "The rename itself is quick in Postgres, it's only a catalog change. My worry is everything around it.",
+   "vi": "Bản thân việc đổi tên trong Postgres thì nhanh, chỉ là thay đổi catalog. Cái tôi lo là mọi thứ xung quanh nó."
+  },
+  {
+   "s": "A",
+   "en": "Same here. We roll out pod by pod, so for a few minutes, old pods and new pods serve traffic against one database.",
+   "vi": "Chị cũng vậy. Mình roll out từng pod một, nên trong vài phút, pod cũ và pod mới cùng phục vụ traffic trên một database."
+  },
+  {
+   "s": "B",
+   "en": "Oh. And the moment the first new pod migrates, the old ones are still selecting customer email, which no longer exists.",
+   "vi": "Ồ. Vậy ngay khi pod mới đầu tiên chạy migration, mấy pod cũ vẫn đang select customer email, mà cột đó đâu còn nữa."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Every request on an old pod fails until the rollout finishes. Now think about rollback.",
+   "vi": "Chính xác. Mọi request vào pod cũ đều fail cho tới khi rollout xong. Giờ em nghĩ tới chuyện rollback đi."
+  },
+  {
+   "s": "B",
+   "en": "We'd run kubectl rollout undo, and Kubernetes brings back the previous version.",
+   "vi": "Thì mình chạy kubectl rollout undo, và Kubernetes đưa phiên bản trước quay lại."
+  },
+  {
+   "s": "C",
+   "en": "It brings back the old image, not the old schema. The previous version would start against a renamed column and fail on every query.",
+   "vi": "Nó đưa image cũ quay lại, chứ không đưa schema cũ. Phiên bản trước sẽ khởi động trên một cột đã đổi tên và lỗi ở mọi query."
+  },
+  {
+   "s": "B",
+   "en": "So the rollback is as broken as the release. What's the safer way?",
+   "vi": "Vậy rollback cũng hỏng y như release. Cách nào an toàn hơn ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Expand and contract. First release, add the new column and write to both. Nothing old breaks, so rolling back stays safe.",
+   "vi": "Expand and contract. Release đầu tiên, thêm cột mới và ghi vào cả hai. Không có gì cũ bị vỡ, nên rollback vẫn an toàn."
+  },
+  {
+   "s": "C",
+   "en": "Then I backfill the existing rows. About twelve million, so I'll do it in batches of ten thousand, to keep locks short and replicas from lagging.",
+   "vi": "Sau đó tôi backfill các dòng có sẵn. Khoảng mười hai triệu dòng, nên tôi sẽ làm theo từng đợt mười nghìn dòng, để lock ngắn và replica không bị trễ."
+  },
+  {
+   "s": "B",
+   "en": "The second release reads from the new column, but still writes both. And the third one finally drops the old column?",
+   "vi": "Release thứ hai đọc từ cột mới nhưng vẫn ghi cả hai. Và release thứ ba cuối cùng mới drop cột cũ ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Right, once we're sure nobody needs it, including the reporting jobs. Three small releases, and each one is reversible.",
+   "vi": "Đúng, khi chắc chắn không ai còn cần nó, kể cả các job báo cáo. Ba release nhỏ, và cái nào cũng đảo ngược được."
+  },
+  {
+   "s": "B",
+   "en": "Honestly, it feels slow for a rename. Three releases instead of one?",
+   "vi": "Nói thật là em thấy chậm quá cho một lần đổi tên. Ba release thay vì một?"
+  },
+  {
+   "s": "A",
+   "en": "It's slower on paper, but every step is boring. A failed rollback at peak time costs us far more than two extra deploys.",
+   "vi": "Trên giấy thì chậm hơn, nhưng bước nào cũng nhàm chán, không có bất ngờ. Một lần rollback hỏng vào giờ cao điểm tốn kém hơn nhiều so với hai lần deploy thêm."
+  },
+  {
+   "s": "C",
+   "en": "And adding a nullable column without a default doesn't rewrite the table in Postgres, so step one is quick, as long as we set a short lock timeout.",
+   "vi": "Với lại trong Postgres, thêm một cột nullable không có default thì không phải ghi lại bảng, nên bước một chạy rất nhanh, miễn là mình đặt lock timeout ngắn.",
+   "say": "And adding a null able column without a default doesn't rewrite the table in Postgres, so step one is quick, as long as we set a short lock timeout."
+  },
+  {
+   "s": "B",
+   "en": "Fair. Should we change the rollout settings too? Right now it's the default, twenty-five percent surge and twenty-five percent unavailable.",
+   "vi": "Hợp lý ạ. Mình có nên đổi cấu hình rollout luôn không? Hiện đang để mặc định, surge hai mươi lăm phần trăm và unavailable hai mươi lăm phần trăm."
+  },
+  {
+   "s": "A",
+   "en": "Set max unavailable to zero, so we never drop below full capacity. And let's watch the error rate after the first new pod, ready to pause the rollout.",
+   "vi": "Đặt max unavailable bằng không, để mình không bao giờ tụt dưới full capacity. Và theo dõi error rate sau pod mới đầu tiên, sẵn sàng pause rollout."
+  },
+  {
+   "s": "B",
+   "en": "Okay. I'll split the pull request into three, starting with the new column and the dual writes.",
+   "vi": "Dạ. Em sẽ tách pull request thành ba, bắt đầu với cột mới và việc ghi song song vào hai cột."
+  },
+  {
+   "s": "C",
+   "en": "Send me the backfill query before Thursday, and I'll check the plan on a replica.",
+   "vi": "Gửi tôi câu query backfill trước thứ Năm, tôi sẽ kiểm tra execution plan trên replica."
+  },
+  {
+   "s": "A",
+   "en": "Great. So it's expand and contract, and let's add it to our release checklist for any column change.",
+   "vi": "Tốt. Vậy chốt là expand and contract, và mình thêm nó vào checklist release cho mọi thay đổi về cột."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "ship it",
+   "pos": "verb phrase",
+   "ipa": "/ʃɪp ɪt/",
+   "vi": "đưa lên production, phát hành",
+   "explain": "Cách nói thân mật của dân phần mềm khi đưa một thay đổi tới người dùng.",
+   "example": "The feature is ready, but we'll ship it behind a flag.",
+   "exampleVi": "Tính năng đã xong, nhưng tụi mình sẽ phát hành nó sau một feature flag.",
+   "collocations": [
+    "ship it today",
+    "ready to ship",
+    "ship it behind a flag"
+   ]
+  },
+  {
+   "w": "expand and contract",
+   "pos": "noun phrase",
+   "ipa": "/ɪkˈspænd ən ˈkɑːntrækt/",
+   "vi": "mô hình mở rộng rồi thu gọn schema",
+   "explain": "Cách đổi schema qua nhiều bước: thêm cấu trúc mới, chuyển dần sang dùng nó, cuối cùng mới xóa cấu trúc cũ.",
+   "example": "We split the table using expand and contract, so no release needed downtime.",
+   "exampleVi": "Tụi mình tách bảng theo kiểu expand and contract, nên không release nào cần downtime.",
+   "collocations": [
+    "use expand and contract",
+    "the expand and contract pattern",
+    "expand phase"
+   ]
+  },
+  {
+   "w": "backfill",
+   "pos": "verb",
+   "ipa": "/ˈbækfɪl/",
+   "vi": "điền dữ liệu cho các dòng cũ",
+   "explain": "Chạy một lần để điền giá trị cho cột mới ở những dòng đã có sẵn.",
+   "example": "We need to backfill the region code for orders created before March.",
+   "exampleVi": "Tụi mình cần điền mã khu vực cho các đơn tạo trước tháng Ba.",
+   "collocations": [
+    "backfill the data",
+    "run a backfill",
+    "backfill job"
+   ]
+  },
+  {
+   "w": "in batches",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈbætʃɪz/",
+   "vi": "theo từng đợt, từng lô",
+   "explain": "Xử lý dữ liệu thành từng phần nhỏ thay vì một lần, để giảm tải và thời gian giữ lock.",
+   "example": "The cleanup job deletes old events in batches of five thousand.",
+   "exampleVi": "Job dọn dẹp xóa event cũ theo từng lô năm nghìn dòng.",
+   "collocations": [
+    "process in batches",
+    "in small batches",
+    "batch size"
+   ]
+  },
+  {
+   "w": "lagging",
+   "pos": "adjective",
+   "ipa": "/ˈlæɡɪŋ/",
+   "vi": "bị trễ, chậm theo kịp",
+   "explain": "Replica nhận và áp dụng thay đổi chậm hơn so với node chính.",
+   "example": "Reports showed old numbers because the read replica was lagging.",
+   "exampleVi": "Báo cáo hiển thị số liệu cũ vì read replica đang bị trễ.",
+   "collocations": [
+    "replica lagging",
+    "lagging behind",
+    "replication lag"
+   ]
+  },
+  {
+   "w": "reversible",
+   "pos": "adjective",
+   "ipa": "/rɪˈvɝːsəbəl/",
+   "vi": "đảo ngược được",
+   "explain": "Có thể quay lại trạng thái trước mà không mất dữ liệu hay gây lỗi.",
+   "example": "Keep each migration reversible until the new code has run for a week.",
+   "exampleVi": "Giữ mỗi migration có thể đảo ngược được cho tới khi code mới chạy ổn một tuần.",
+   "collocations": [
+    "fully reversible",
+    "a reversible change",
+    "not reversible"
+   ]
+  },
+  {
+   "w": "on paper",
+   "pos": "phrase",
+   "ipa": "/ɑːn ˈpeɪpər/",
+   "vi": "trên lý thuyết, trên giấy",
+   "explain": "Nhìn qua kế hoạch hoặc con số thì có vẻ như vậy, nhưng thực tế có thể khác.",
+   "example": "On paper the new instance type is cheaper, but it has less memory.",
+   "exampleVi": "Trên giấy thì loại instance mới rẻ hơn, nhưng nó có ít memory hơn.",
+   "collocations": [
+    "looks good on paper",
+    "slower on paper",
+    "on paper, at least"
+   ]
+  },
+  {
+   "w": "full capacity",
+   "pos": "noun phrase",
+   "ipa": "/fʊl kəˈpæsəti/",
+   "vi": "công suất đầy đủ",
+   "explain": "Số lượng pod hoặc tài nguyên đủ để phục vụ toàn bộ traffic bình thường.",
+   "example": "During the migration, the cluster ran below full capacity for an hour.",
+   "exampleVi": "Trong lúc migration, cluster chạy dưới công suất đầy đủ suốt một tiếng.",
+   "collocations": [
+    "run at full capacity",
+    "drop below full capacity",
+    "spare capacity"
+   ]
+  },
+  {
+   "w": "dual writes",
+   "pos": "noun phrase",
+   "ipa": "/ˈduːəl raɪts/",
+   "vi": "ghi song song vào hai nơi",
+   "explain": "Ghi cùng một dữ liệu vào cả chỗ cũ và chỗ mới trong giai đoạn chuyển đổi.",
+   "example": "Dual writes kept the old and new tables in sync during the switch.",
+   "exampleVi": "Việc ghi song song giữ bảng cũ và bảng mới đồng bộ trong lúc chuyển đổi.",
+   "collocations": [
+    "enable dual writes",
+    "remove the dual writes",
+    "dual write period"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Kubernetes Documentation: Deployments (Rolling Update, Rolling Back)",
+   "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+   "license": "CC BY 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "PostgreSQL Documentation: ALTER TABLE",
+   "url": "https://www.postgresql.org/docs/current/sql-altertable.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

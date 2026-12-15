@@ -1,0 +1,275 @@
+{
+ "id": "it-java-019",
+ "area": "it",
+ "group": "java-backend",
+ "order": 19,
+ "level": "upper-intermediate",
+ "topic": "spring",
+ "title": "Implementing JWT Authentication",
+ "titleVi": "Triển khai xác thực bằng JWT",
+ "scenario": "A tech lead reviews a developer's hand-written JWT filter with a shared secret and steers the design to Spring Security's resource server with asymmetric keys, audience checks, short-lived tokens and no personal data in claims.",
+ "tags": [
+  "spring-security",
+  "jwt",
+  "resource-server",
+  "key-rotation",
+  "design-review"
+ ],
+ "speakers": {
+  "A": {
+   "name": "David",
+   "gender": "male",
+   "role": "Tech lead",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Emma",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "David, I've started token auth for the partner API. My filter parses the JWT with a shared secret and puts the user in the security context.",
+   "vi": "Anh David, em đã bắt đầu làm phần xác thực bằng token cho partner API. Em viết một filter parse JWT bằng shared secret rồi đưa user vào security context.",
+   "say": "David, I've started token auth for the partner API. My filter parses the J W T with a shared secret and puts the user in the security context."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Where does the token come from?",
+   "vi": "Ừ. Token đó lấy từ đâu ra em?"
+  },
+  {
+   "s": "B",
+   "en": "Our login service signs it with HMAC, and every service that validates it has the same secret in its config. Six services so far.",
+   "vi": "Login service của mình ký nó bằng HMAC, và service nào validate token cũng có cùng secret đó trong config. Tới giờ là sáu service.",
+   "say": "Our login service signs it with H mac, and every service that validates it has the same secret in its config. Six services so far."
+  },
+  {
+   "s": "A",
+   "en": "That's my main concern. With a shared secret, any of those six services can also mint valid tokens. One leaked config, and someone can sign tokens as anyone.",
+   "vi": "Đó là điều anh lo nhất. Với shared secret, bất kỳ service nào trong sáu cái đó cũng có thể tự tạo token hợp lệ. Lộ một file config thôi là người ta ký token dưới danh nghĩa bất kỳ ai."
+  },
+  {
+   "s": "B",
+   "en": "Hmm. So you'd use asymmetric keys?",
+   "vi": "Hừm. Vậy anh muốn dùng khóa bất đối xứng?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. The identity provider signs with a private key, and services only fetch the public keys from its key set endpoint. They can verify, but never sign.",
+   "vi": "Đúng. Identity provider ký bằng private key, còn các service chỉ lấy public key từ endpoint key set của nó. Chúng xác minh được nhưng không bao giờ ký được."
+  },
+  {
+   "s": "B",
+   "en": "And key rotation? Do we redeploy every service when the key changes?",
+   "vi": "Còn key rotation thì sao anh? Mỗi lần đổi khóa mình phải deploy lại mọi service à?"
+  },
+  {
+   "s": "A",
+   "en": "No. If we use Spring Security's resource server support instead of a custom filter, it caches the key set and picks up new keys automatically.",
+   "vi": "Không. Nếu dùng resource server của Spring Security thay vì filter tự viết, nó sẽ cache key set và tự nhận khóa mới."
+  },
+  {
+   "s": "B",
+   "en": "So I'd delete my filter? It's about two hundred lines.",
+   "vi": "Vậy em xóa filter của em đi ạ? Nó khoảng hai trăm dòng."
+  },
+  {
+   "s": "A",
+   "en": "Mostly. Point the issuer URI at the provider, and it checks the signature, expiry and issuer for you. That's less code we have to get right.",
+   "vi": "Phần lớn là vậy. Trỏ issuer URI về provider, rồi resource server tự kiểm tra chữ ký, thời hạn và issuer giúp em. Bớt được bao nhiêu code mà mình phải viết cho đúng.",
+   "say": "Mostly. Point the issuer U R I at the provider, and it checks the signature, expiry and issuer for you. That's less code we have to get right."
+  },
+  {
+   "s": "B",
+   "en": "What doesn't it check by default?",
+   "vi": "Còn mặc định nó không kiểm tra gì ạ?"
+  },
+  {
+   "s": "A",
+   "en": "The audience. A token issued for the reporting app would be accepted by the partner API. Set the audiences property, so we reject tokens meant for someone else.",
+   "vi": "Audience. Một token cấp cho app báo cáo vẫn sẽ được partner API chấp nhận. Em đặt thuộc tính audiences, để mình từ chối token dành cho người khác."
+  },
+  {
+   "s": "B",
+   "en": "Got it. What lifetime were you thinking? The partners asked for twenty-four hours, so their jobs don't need to refresh.",
+   "vi": "Em hiểu rồi. Anh tính thời hạn token bao lâu? Bên đối tác xin hai mươi bốn tiếng để job của họ khỏi phải refresh."
+  },
+  {
+   "s": "A",
+   "en": "Far too long. We can't revoke a JWT once it's out. Fifteen minutes, and their jobs use the client credentials flow to fetch a new token.",
+   "vi": "Vậy là quá dài. Một khi JWT đã phát ra thì mình không thu hồi được. Mười lăm phút thôi, còn job của họ dùng client credentials flow để tự lấy token mới.",
+   "say": "Far too long. We can't revoke a J W T once it's out. Fifteen minutes, and their jobs use the client credentials flow to fetch a new token."
+  },
+  {
+   "s": "B",
+   "en": "Fair. And the claims? Right now I put the partner's roles, contact email and phone number in there.",
+   "vi": "Hợp lý ạ. Còn claim thì sao? Hiện giờ em đang để role, email liên hệ và số điện thoại của đối tác trong đó."
+  },
+  {
+   "s": "A",
+   "en": "Keep the roles, drop the email and phone. The payload is only encoded, not encrypted. Anyone who gets the token can read it.",
+   "vi": "Giữ role, bỏ email và số điện thoại đi. Payload chỉ được encode chứ không được mã hóa. Ai có token cũng đọc được."
+  },
+  {
+   "s": "B",
+   "en": "Oh, right. And in a quick test, the authorities came out with a scope prefix, so my has role checks failed.",
+   "vi": "À đúng rồi. Mà lúc test nhanh, các authority bị gắn tiền tố scope, nên mấy chỗ kiểm tra hasRole của em bị fail."
+  },
+  {
+   "s": "A",
+   "en": "That's the default mapping. Configure the authentication converter to read our roles claim with the role prefix, so the existing checks keep working.",
+   "vi": "Đó là cách map mặc định. Em cấu hình authentication converter đọc claim roles của mình với tiền tố role, để các chỗ kiểm tra hiện có vẫn chạy."
+  },
+  {
+   "s": "B",
+   "en": "Okay. So: the resource server instead of my filter, asymmetric keys, an audience check, fifteen-minute tokens, and no personal data in the claims.",
+   "vi": "Dạ. Vậy là: resource server thay cho filter của em, khóa bất đối xứng, kiểm tra audience, token mười lăm phút, và không có dữ liệu cá nhân trong claim."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Write it up as a short decision record, and let's run it past the security team on Friday.",
+   "vi": "Chính xác. Em viết lại thành một decision record ngắn, rồi thứ Sáu mình đưa team security xem qua."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "mint",
+   "pos": "verb",
+   "ipa": "/mɪnt/",
+   "vi": "phát hành, tạo ra (token)",
+   "explain": "Tạo ra một token hay khóa mới có giá trị hợp lệ.",
+   "example": "Only the auth service should be able to mint tokens for our users.",
+   "exampleVi": "Chỉ auth service mới nên có quyền tạo token cho user của mình.",
+   "collocations": [
+    "mint tokens",
+    "mint a new key"
+   ]
+  },
+  {
+   "w": "leaked",
+   "pos": "adjective",
+   "ipa": "/liːkt/",
+   "vi": "bị lộ",
+   "explain": "Thông tin bí mật bị lộ ra ngoài, ví dụ qua log hoặc repo công khai.",
+   "example": "We rotated the database password right after the leaked credentials were found.",
+   "exampleVi": "Tụi mình đổi mật khẩu database ngay khi phát hiện thông tin đăng nhập bị lộ.",
+   "collocations": [
+    "a leaked secret",
+    "leaked credentials",
+    "leaked key"
+   ]
+  },
+  {
+   "w": "asymmetric keys",
+   "pos": "noun phrase",
+   "ipa": "/ˌeɪsɪˈmetrɪk kiːz/",
+   "vi": "khóa bất đối xứng",
+   "explain": "Cặp khóa gồm private key để ký và public key để xác minh.",
+   "example": "With asymmetric keys, the verifying services never hold anything that can sign.",
+   "exampleVi": "Với khóa bất đối xứng, các service xác minh không bao giờ giữ thứ gì có thể ký.",
+   "collocations": [
+    "use asymmetric keys",
+    "sign with asymmetric keys"
+   ]
+  },
+  {
+   "w": "key rotation",
+   "pos": "noun phrase",
+   "ipa": "/ˈkiː roʊˌteɪʃən/",
+   "vi": "xoay vòng khóa",
+   "explain": "Việc định kỳ thay khóa mới để giảm thiệt hại nếu khóa cũ bị lộ.",
+   "example": "Automatic key rotation runs every ninety days without downtime.",
+   "exampleVi": "Việc xoay vòng khóa tự động chạy chín mươi ngày một lần mà không gây downtime.",
+   "collocations": [
+    "automatic key rotation",
+    "support key rotation"
+   ]
+  },
+  {
+   "w": "get right",
+   "pos": "verb phrase",
+   "ipa": "/ɡet raɪt/",
+   "vi": "làm cho đúng",
+   "explain": "Làm đúng một việc khó, nơi dễ mắc lỗi.",
+   "example": "Time zones are hard to get right, so use the library instead.",
+   "exampleVi": "Múi giờ rất khó làm cho đúng, nên hãy dùng thư viện.",
+   "collocations": [
+    "hard to get right",
+    "get it right the first time"
+   ]
+  },
+  {
+   "w": "audience",
+   "pos": "noun",
+   "ipa": "/ˈɔːdiəns/",
+   "vi": "audience, đối tượng nhận token",
+   "explain": "Claim cho biết token được cấp cho service nào; service khác nên từ chối nó.",
+   "example": "The gateway rejects any token whose audience doesn't match its own name.",
+   "exampleVi": "Gateway từ chối mọi token có audience không khớp với tên của nó.",
+   "collocations": [
+    "check the audience",
+    "audience claim",
+    "wrong audience"
+   ]
+  },
+  {
+   "w": "revoke",
+   "pos": "verb",
+   "ipa": "/rɪˈvoʊk/",
+   "vi": "thu hồi",
+   "explain": "Làm cho một token, quyền hay khóa không còn hiệu lực trước khi hết hạn.",
+   "example": "When an employee leaves, we revoke all of their sessions immediately.",
+   "exampleVi": "Khi nhân viên nghỉ việc, tụi mình thu hồi ngay tất cả session của họ.",
+   "collocations": [
+    "revoke a token",
+    "revoke access",
+    "revoke on the server"
+   ]
+  },
+  {
+   "w": "encrypted",
+   "pos": "adjective",
+   "ipa": "/ɪnˈkrɪptɪd/",
+   "vi": "được mã hóa",
+   "explain": "Dữ liệu đã bị biến đổi bằng khóa, chỉ người có khóa mới đọc được; khác với chỉ encode.",
+   "example": "The backups are encrypted, so a stolen disk doesn't expose customer data.",
+   "exampleVi": "Các bản backup đều được mã hóa, nên mất ổ đĩa cũng không lộ dữ liệu khách hàng.",
+   "collocations": [
+    "encrypted at rest",
+    "encrypted payload",
+    "not encrypted"
+   ]
+  },
+  {
+   "w": "run it past",
+   "pos": "phrasal verb",
+   "ipa": "/rʌn ɪt pæst/",
+   "vi": "đưa cho ai xem qua để góp ý",
+   "explain": "Trình bày ý tưởng cho ai đó để họ kiểm tra hoặc đồng ý trước khi làm.",
+   "example": "Let me run it past the DBA before we change the index.",
+   "exampleVi": "Để mình đưa DBA xem qua trước khi đổi index.",
+   "collocations": [
+    "run it past the team",
+    "run the idea past"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Security Reference: OAuth 2.0 Resource Server JWT",
+   "url": "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

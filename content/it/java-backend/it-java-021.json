@@ -1,0 +1,281 @@
+{
+ "id": "it-java-021",
+ "area": "it",
+ "group": "java-backend",
+ "order": 21,
+ "level": "intermediate",
+ "topic": "rest-api",
+ "title": "Designing RESTful APIs",
+ "titleVi": "Thiết kế RESTful API",
+ "scenario": "A tech lead reviews a junior developer's endpoint draft for a voucher feature in a Spring Boot service, replacing verb-style paths and a success flag with a redemptions sub-resource, proper status codes and a filtered collection.",
+ "tags": [
+  "rest-api",
+  "api-design",
+  "http-status-codes",
+  "spring-mvc",
+  "code-review"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Tech lead",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Junior backend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Trang, I went through your API draft for the voucher feature. The flow makes sense, but the endpoint names need some work.",
+   "vi": "Trang, anh đọc qua bản nháp API cho tính năng voucher của em rồi. Luồng xử lý thì hợp lý, nhưng tên các endpoint cần chỉnh lại một chút."
+  },
+  {
+   "s": "B",
+   "en": "Oh, okay. Which ones? I tried to keep them short and easy to read.",
+   "vi": "Dạ, vậy ạ. Những cái nào anh? Em đã cố đặt tên cho ngắn và dễ đọc."
+  },
+  {
+   "s": "A",
+   "en": "Take getVouchers and redeemVoucher. The HTTP method already says what you're doing, so the path should only name the thing.",
+   "vi": "Ví dụ getVouchers với redeemVoucher. HTTP method đã nói lên mình đang làm gì rồi, nên path chỉ cần gọi tên đối tượng thôi.",
+   "say": "Take get vouchers and redeem voucher. The HTTP method already says what you're doing, so the path should only name the thing."
+  },
+  {
+   "s": "B",
+   "en": "So a GET on vouchers instead? That's easy. But redeeming isn't really a thing, it's an action.",
+   "vi": "Vậy là GET lên vouchers thôi hả anh? Cái đó dễ. Nhưng redeem đâu phải là một đối tượng, nó là một hành động mà."
+  },
+  {
+   "s": "A",
+   "en": "Fair question. I'd model it as a redemption. The client posts to the voucher's redemptions collection, and we create a redemption record.",
+   "vi": "Câu hỏi hợp lý. Anh sẽ mô hình hóa nó thành một redemption. Client gửi POST vào collection redemptions của voucher đó, và mình tạo ra một bản ghi redemption."
+  },
+  {
+   "s": "B",
+   "en": "Hmm, isn't that just renaming the action so it looks RESTful?",
+   "vi": "Hmm, vậy chẳng phải chỉ là đổi tên hành động cho nó trông RESTful thôi sao anh?"
+  },
+  {
+   "s": "A",
+   "en": "A bit, but it pays off. Each redemption gets an ID, so support can see who used a voucher and when.",
+   "vi": "Cũng có phần đúng, nhưng nó đáng công. Mỗi redemption có một ID, nên bên support xem được ai đã dùng voucher và dùng lúc nào."
+  },
+  {
+   "s": "B",
+   "en": "Okay, that's actually useful. What should the response be? Right now I return two hundred with a success flag in the body.",
+   "vi": "Dạ, vậy thì có ích thật. Thế response nên trả về gì ạ? Hiện tại em trả hai trăm kèm một cờ success trong body."
+  },
+  {
+   "s": "A",
+   "en": "Return two oh one, Created, with a Location header pointing to the new redemption. Clients shouldn't dig for a flag.",
+   "vi": "Trả về hai không một, Created, kèm Location header trỏ tới redemption mới. Client không nên phải đi lục tìm một cái cờ."
+  },
+  {
+   "s": "B",
+   "en": "And when the voucher has already been used? I was going to send two hundred with success set to false.",
+   "vi": "Còn khi voucher đã được dùng rồi thì sao anh? Em định gửi hai trăm với success bằng false."
+  },
+  {
+   "s": "A",
+   "en": "That hides the failure from our monitoring. Use four oh nine, Conflict, because the request clashes with the voucher's current state.",
+   "vi": "Làm vậy thì monitoring của mình không thấy được lỗi. Dùng bốn không chín, Conflict, vì request mâu thuẫn với trạng thái hiện tại của voucher."
+  },
+  {
+   "s": "B",
+   "en": "What about an expired voucher? Wouldn't four twenty-two fit better there?",
+   "vi": "Còn voucher hết hạn thì sao anh? Dùng bốn hai hai có hợp hơn không?"
+  },
+  {
+   "s": "A",
+   "en": "Some teams do. This service already uses four oh nine for state problems, so let's stick with that, plus an error code.",
+   "vi": "Có team dùng thật. Nhưng service này vốn đã dùng bốn không chín cho các lỗi về trạng thái, nên mình cứ giữ cách đó, kèm thêm một mã lỗi."
+  },
+  {
+   "s": "B",
+   "en": "Got it. And for listing, should customers see every voucher, or only their own?",
+   "vi": "Em hiểu rồi. Còn phần liệt kê, khách hàng được xem tất cả voucher hay chỉ voucher của họ ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Only their own. One GET on the customer's vouchers, with an optional status query parameter, not one endpoint per status.",
+   "vi": "Chỉ của họ thôi. Một GET lên vouchers của khách hàng đó, có query parameter status tùy chọn để lọc, chứ không phải mỗi status một endpoint."
+  },
+  {
+   "s": "B",
+   "en": "So no more getActiveVouchers and getExpiredVouchers. That cuts my controller in half.",
+   "vi": "Vậy là bỏ luôn getActiveVouchers với getExpiredVouchers. Controller của em gọn đi một nửa.",
+   "say": "So no more get active vouchers and get expired vouchers. That cuts my controller in half."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. In Spring, it's one GetMapping with a RequestParam that isn't required.",
+   "vi": "Đúng vậy. Trong Spring, chỉ cần một GetMapping với một RequestParam không bắt buộc.",
+   "say": "Exactly. In Spring, it's one get mapping with a request parameter that isn't required."
+  },
+  {
+   "s": "B",
+   "en": "Okay. I'll rewrite the OpenAPI spec today and push the controller skeleton tomorrow morning.",
+   "vi": "Dạ. Hôm nay em sẽ viết lại OpenAPI spec và sáng mai push bộ khung controller lên.",
+   "say": "Okay. I'll rewrite the open API spec today and push the controller skeleton tomorrow morning."
+  },
+  {
+   "s": "A",
+   "en": "Sounds good. Tag me on the pull request, and add a few example responses so the mobile team can review too.",
+   "vi": "Được đó. Tag anh vào pull request nhé, và thêm vài response mẫu để team mobile cùng review."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "went through",
+   "pos": "phrasal verb (past)",
+   "ipa": "/went θruː/",
+   "vi": "đã xem kỹ, đọc qua",
+   "explain": "Đọc hoặc kiểm tra một tài liệu, đoạn code từ đầu đến cuối.",
+   "example": "I went through the logs twice before I found the first error.",
+   "exampleVi": "Mình đã đọc log hai lần trước khi tìm ra lỗi đầu tiên.",
+   "collocations": [
+    "go through a document",
+    "go through the code",
+    "go through it line by line"
+   ]
+  },
+  {
+   "w": "need some work",
+   "pos": "phrase",
+   "ipa": "/niːdz sʌm wɝːk/",
+   "vi": "cần chỉnh sửa thêm",
+   "explain": "Cách nói lịch sự rằng một thứ chưa đạt và cần cải thiện.",
+   "example": "The tests pass, but the naming and error handling still need some work.",
+   "exampleVi": "Test pass hết rồi, nhưng cách đặt tên và xử lý lỗi vẫn cần chỉnh thêm.",
+   "collocations": [
+    "still need some work",
+    "needs a bit of work",
+    "needs more work"
+   ]
+  },
+  {
+   "w": "collection",
+   "pos": "noun",
+   "ipa": "/kəˈlekʃən/",
+   "vi": "collection, tập hợp resource",
+   "explain": "Trong REST, một URL đại diện cho danh sách các resource cùng loại, ví dụ orders hoặc users.",
+   "example": "Posting to the orders collection creates a new order with its own URL.",
+   "exampleVi": "Gửi POST vào collection orders sẽ tạo một order mới có URL riêng.",
+   "collocations": [
+    "a resource collection",
+    "post to a collection",
+    "filter a collection"
+   ]
+  },
+  {
+   "w": "pays off",
+   "pos": "phrasal verb",
+   "ipa": "/peɪz ɔːf/",
+   "vi": "đáng công, mang lại lợi ích",
+   "explain": "Một việc tốn công lúc đầu nhưng về sau mang lại kết quả tốt.",
+   "example": "Writing clear API docs takes time, but it pays off when new clients integrate.",
+   "exampleVi": "Viết tài liệu API rõ ràng tốn thời gian, nhưng sẽ đáng công khi có client mới tích hợp.",
+   "collocations": [
+    "it pays off",
+    "pay off in the long run",
+    "the effort paid off"
+   ]
+  },
+  {
+   "w": "Location header",
+   "pos": "noun phrase",
+   "ipa": "/loʊˈkeɪʃən ˈhedər/",
+   "vi": "Location header, header chỉ vị trí resource mới",
+   "explain": "Header trong response trỏ tới URL của resource vừa được tạo, thường đi kèm mã hai không một.",
+   "example": "The client reads the Location header to find the URL of the new invoice.",
+   "exampleVi": "Client đọc Location header để biết URL của hóa đơn mới.",
+   "collocations": [
+    "return a Location header",
+    "set the Location header",
+    "the Location header points to"
+   ]
+  },
+  {
+   "w": "clashes with",
+   "pos": "verb phrase",
+   "ipa": "/ˈklæʃɪz wɪð/",
+   "vi": "mâu thuẫn với, xung đột với",
+   "explain": "Không phù hợp hoặc trái ngược với một thứ khác.",
+   "example": "The new rule clashes with the way the billing service rounds amounts.",
+   "exampleVi": "Quy tắc mới xung đột với cách billing service làm tròn số tiền.",
+   "collocations": [
+    "clash with the current state",
+    "clash with existing rules",
+    "clash with each other"
+   ]
+  },
+  {
+   "w": "stick with",
+   "pos": "phrasal verb",
+   "ipa": "/stɪk wɪð/",
+   "vi": "giữ nguyên, tiếp tục dùng",
+   "explain": "Tiếp tục dùng một lựa chọn hay cách làm thay vì đổi sang cái khác.",
+   "example": "We decided to stick with Maven because the whole team knows it well.",
+   "exampleVi": "Tụi mình quyết định giữ Maven vì cả team đều rành nó.",
+   "collocations": [
+    "stick with the plan",
+    "stick with what works",
+    "stick with the current approach"
+   ]
+  },
+  {
+   "w": "query parameter",
+   "pos": "noun phrase",
+   "ipa": "/ˈkwɪri pəˈræmətər/",
+   "vi": "query parameter, tham số truy vấn",
+   "explain": "Tham số gắn sau dấu chấm hỏi trong URL, thường dùng để lọc, sắp xếp hoặc phân trang.",
+   "example": "Add a query parameter for the date range instead of a new endpoint.",
+   "exampleVi": "Thêm một query parameter cho khoảng ngày thay vì tạo endpoint mới.",
+   "collocations": [
+    "an optional query parameter",
+    "pass a query parameter",
+    "filter by a query parameter"
+   ]
+  },
+  {
+   "w": "skeleton",
+   "pos": "noun",
+   "ipa": "/ˈskelətən/",
+   "vi": "bộ khung",
+   "explain": "Phiên bản đầu tiên chỉ có cấu trúc chính, chưa có logic chi tiết.",
+   "example": "She pushed a skeleton of the service so others could start on the tests.",
+   "exampleVi": "Cô ấy push bộ khung của service để mọi người bắt đầu viết test.",
+   "collocations": [
+    "a project skeleton",
+    "a skeleton implementation",
+    "push the skeleton"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "RFC 9110: HTTP Semantics",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+   "license": "IETF Trust Legal Provisions — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Framework Reference: Mapping Requests",
+   "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-requestmapping.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

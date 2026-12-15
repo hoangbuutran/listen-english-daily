@@ -1,0 +1,274 @@
+{
+ "id": "gen-100",
+ "area": "general",
+ "group": "intermediate",
+ "order": 200,
+ "level": "intermediate",
+ "topic": "books",
+ "title": "My first book club meeting",
+ "titleVi": "Buổi đầu tiên ở câu lạc bộ sách",
+ "scenario": "Linh joins her neighbor's book club having read only half the novel; the members avoid spoilers, disagree about a character, vote on a short story collection, and ask her to host.",
+ "tags": [
+  "books",
+  "book club",
+  "reading",
+  "neighbors",
+  "opinions"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Margaret",
+   "gender": "female",
+   "role": "Book club host, neighbor",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "New member",
+   "voice": "kokoro:af_bella"
+  },
+  "C": {
+   "name": "Peter",
+   "gender": "male",
+   "role": "Book club member",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Everyone, this is Linh, my neighbor. It's her first time at book club.",
+   "vi": "Mọi người ơi, đây là Linh, hàng xóm của mình. Hôm nay là lần đầu bạn ấy đến câu lạc bộ sách."
+  },
+  {
+   "s": "B",
+   "en": "Hi, everyone. Thanks for having me. I have to confess something, though.",
+   "vi": "Chào mọi người. Cảm ơn đã cho mình tham gia. Nhưng mình phải thú nhận một chuyện."
+  },
+  {
+   "s": "C",
+   "en": "Let me guess. You didn't finish the book?",
+   "vi": "Để mình đoán nhé. Bạn chưa đọc xong cuốn sách à?"
+  },
+  {
+   "s": "B",
+   "en": "I'm only halfway through. So please, no spoilers!",
+   "vi": "Mình mới đọc được một nửa. Nên làm ơn đừng tiết lộ gì nhé!"
+  },
+  {
+   "s": "A",
+   "en": "Don't worry, it happens to all of us. We'll keep the ending a secret.",
+   "vi": "Đừng lo, ai cũng từng bị vậy. Tụi mình sẽ giữ bí mật cái kết."
+  },
+  {
+   "s": "C",
+   "en": "So far, what do you think of it?",
+   "vi": "Đến giờ bạn thấy cuốn này thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "It was slow at first, but now I can't put it down. I love the grandmother.",
+   "vi": "Lúc đầu hơi chậm, nhưng giờ mình không rời tay được. Mình mê nhân vật người bà lắm."
+  },
+  {
+   "s": "A",
+   "en": "Me too! She's the heart of the story. Funny, but also really wise.",
+   "vi": "Mình cũng vậy! Bà là linh hồn của câu chuyện. Hài hước mà lại rất sâu sắc."
+  },
+  {
+   "s": "C",
+   "en": "Personally, I found her a bit unrealistic. Nobody's that patient with their family.",
+   "vi": "Riêng mình thì thấy bà hơi thiếu thực tế. Có ai kiên nhẫn với gia đình đến thế đâu."
+  },
+  {
+   "s": "B",
+   "en": "Really? She reminds me of my own grandmother, actually.",
+   "vi": "Thật à? Bà làm mình nhớ đến bà của mình đấy."
+  },
+  {
+   "s": "A",
+   "en": "That's what I love about book club. Everyone sees the same book differently.",
+   "vi": "Mình thích câu lạc bộ sách ở chỗ đó. Cùng một cuốn sách mà mỗi người nhìn một kiểu."
+  },
+  {
+   "s": "C",
+   "en": "True. Okay, we also need to choose next month's book. Any suggestions?",
+   "vi": "Đúng thế. Rồi, mình còn phải chọn sách cho tháng sau nữa. Ai có gợi ý không?"
+  },
+  {
+   "s": "B",
+   "en": "How about something shorter? Some of us are slow readers.",
+   "vi": "Hay chọn cuốn nào ngắn hơn đi? Có người đọc chậm lắm đó."
+  },
+  {
+   "s": "A",
+   "en": "Ha! Fair enough. What about a short story collection? We could read a few each week.",
+   "vi": "Haha! Cũng phải. Một tập truyện ngắn thì sao? Mỗi tuần mình đọc vài truyện."
+  },
+  {
+   "s": "C",
+   "en": "I'm in. Let's put it to a vote. Hands up if you agree.",
+   "vi": "Mình đồng ý. Biểu quyết đi. Ai đồng ý thì giơ tay."
+  },
+  {
+   "s": "A",
+   "en": "That's everyone. Decided! Linh, would you like to host next time?",
+   "vi": "Mọi người đều giơ tay. Chốt! Linh, lần sau bạn làm chủ nhà nhé?"
+  },
+  {
+   "s": "B",
+   "en": "I'd love to. I'll bake something, and I promise I'll finish the book.",
+   "vi": "Mình rất sẵn lòng. Mình sẽ nướng bánh, và hứa là sẽ đọc hết sách."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "confess",
+   "pos": "verb",
+   "ipa": "/kənˈfes/",
+   "vi": "thú nhận",
+   "explain": "Thừa nhận một điều mà bạn hơi ngại nói ra.",
+   "example": "I have to confess, I've never seen that film.",
+   "exampleVi": "Mình phải thú nhận là mình chưa xem phim đó bao giờ.",
+   "collocations": [
+    "confess something",
+    "I must confess",
+    "confess to a friend"
+   ]
+  },
+  {
+   "w": "halfway through",
+   "pos": "adverb phrase",
+   "ipa": "/ˌhæfweɪ ˈθruː/",
+   "vi": "được nửa chừng",
+   "explain": "Đã làm hoặc đọc được khoảng một nửa.",
+   "example": "We were halfway through dinner when the lights went out.",
+   "exampleVi": "Tụi mình đang ăn tối được nửa chừng thì cúp điện.",
+   "collocations": [
+    "halfway through the book",
+    "halfway through the film",
+    "halfway through the year"
+   ]
+  },
+  {
+   "w": "spoilers",
+   "pos": "noun",
+   "ipa": "/ˈspɔɪlərz/",
+   "vi": "tiết lộ nội dung (spoiler)",
+   "explain": "Thông tin tiết lộ tình tiết hoặc cái kết, làm người chưa xem hay chưa đọc mất hứng.",
+   "example": "Don't read the comments, they're full of spoilers.",
+   "exampleVi": "Đừng đọc bình luận, toàn spoiler đấy.",
+   "collocations": [
+    "no spoilers",
+    "spoiler alert",
+    "full of spoilers"
+   ]
+  },
+  {
+   "w": "can't put it down",
+   "pos": "idiom",
+   "ipa": "/kænt pʊt ɪt daʊn/",
+   "vi": "không rời tay được (sách quá hay)",
+   "explain": "Nói về một cuốn sách hay đến mức bạn không muốn ngừng đọc.",
+   "example": "This thriller is so good, I can't put it down.",
+   "exampleVi": "Cuốn trinh thám này hay quá, mình không rời tay được.",
+   "collocations": [
+    "can't put a book down",
+    "couldn't put it down",
+    "a book you can't put down"
+   ]
+  },
+  {
+   "w": "unrealistic",
+   "pos": "adjective",
+   "ipa": "/ˌʌnriːəˈlɪstɪk/",
+   "vi": "thiếu thực tế, không giống thật",
+   "explain": "Không giống đời thực hoặc khó có thể xảy ra.",
+   "example": "The ending felt a bit unrealistic to me.",
+   "exampleVi": "Mình thấy cái kết hơi thiếu thực tế.",
+   "collocations": [
+    "a bit unrealistic",
+    "unrealistic characters",
+    "unrealistic expectations"
+   ]
+  },
+  {
+   "w": "reminds me of",
+   "pos": "verb phrase",
+   "ipa": "/rɪˈmaɪndz miː əv/",
+   "vi": "làm mình nhớ đến",
+   "explain": "Khiến bạn nghĩ đến một người hoặc một điều giống như vậy.",
+   "example": "This song reminds me of my school days.",
+   "exampleVi": "Bài hát này làm mình nhớ thời đi học.",
+   "collocations": [
+    "remind someone of something",
+    "that reminds me",
+    "it reminds me of home"
+   ]
+  },
+  {
+   "w": "short story collection",
+   "pos": "noun phrase",
+   "ipa": "/ˌʃɔːrt ˈstɔːri kəˌlekʃən/",
+   "vi": "tập truyện ngắn",
+   "explain": "Một cuốn sách gồm nhiều truyện ngắn.",
+   "example": "Her first book was a short story collection.",
+   "exampleVi": "Cuốn sách đầu tay của cô ấy là một tập truyện ngắn.",
+   "collocations": [
+    "publish a short story collection",
+    "read a short story collection",
+    "a new short story collection"
+   ]
+  },
+  {
+   "w": "put it to a vote",
+   "pos": "idiom",
+   "ipa": "/pʊt ɪt tuː ə voʊt/",
+   "vi": "đem ra biểu quyết",
+   "explain": "Để mọi người giơ tay hoặc bỏ phiếu để quyết định.",
+   "example": "We couldn't agree on a restaurant, so we put it to a vote.",
+   "exampleVi": "Tụi mình không thống nhất được nhà hàng nên đem ra biểu quyết.",
+   "collocations": [
+    "put something to a vote",
+    "take a vote",
+    "a show of hands"
+   ]
+  },
+  {
+   "w": "host",
+   "pos": "verb",
+   "ipa": "/hoʊst/",
+   "vi": "làm chủ nhà, đứng ra tổ chức",
+   "explain": "Mời mọi người đến nhà mình và tổ chức buổi gặp.",
+   "example": "My sister will host the party this year.",
+   "exampleVi": "Năm nay chị mình sẽ tổ chức tiệc ở nhà chị ấy.",
+   "collocations": [
+    "host a party",
+    "host a meeting",
+    "host dinner"
+   ]
+  },
+  {
+   "w": "slow readers",
+   "pos": "noun phrase",
+   "ipa": "/sloʊ ˈriːdərz/",
+   "vi": "người đọc chậm",
+   "explain": "Những người cần nhiều thời gian để đọc xong một cuốn sách.",
+   "example": "Audiobooks are great for slow readers.",
+   "exampleVi": "Sách nói rất hợp với người đọc chậm.",
+   "collocations": [
+    "a slow reader",
+    "a fast reader",
+    "a keen reader"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

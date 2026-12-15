@@ -1,0 +1,268 @@
+{
+ "id": "it-sec-0003",
+ "area": "it",
+ "group": "cybersecurity",
+ "order": 3,
+ "level": "elementary",
+ "topic": "cybersecurity",
+ "title": "Is this email really from IT?",
+ "titleVi": "Email này có thật là của phòng IT không?",
+ "scenario": "A new tester shows a colleague an email that asks her to confirm her password; together they spot the signs of phishing, report it, and decide what to do because she already clicked the link.",
+ "tags": [
+  "security",
+  "phishing",
+  "email",
+  "awareness"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Software tester",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Ben",
+   "gender": "male",
+   "role": "Developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi Ben. Can you look at this email? It says it's from IT.",
+   "vi": "Ben ơi. Bạn xem giúp mình email này được không? Nó ghi là từ phòng IT.",
+   "say": "Hi Ben. Can you look at this email? It says it's from I.T."
+  },
+  {
+   "s": "B",
+   "en": "Sure. What does it want?",
+   "vi": "Được. Nó yêu cầu gì vậy?"
+  },
+  {
+   "s": "A",
+   "en": "It says my password expires today. I need to click this link and confirm it.",
+   "vi": "Nó bảo mật khẩu của mình hết hạn hôm nay. Mình phải bấm vào link này để xác nhận."
+  },
+  {
+   "s": "B",
+   "en": "Hmm. IT never asks for passwords by email. Who sent it?",
+   "vi": "Hmm. Phòng IT không bao giờ hỏi mật khẩu qua email. Ai gửi vậy?",
+   "say": "Hmm. I.T. never asks for passwords by email. Who sent it?"
+  },
+  {
+   "s": "A",
+   "en": "IT Support. Look, it has our company logo.",
+   "vi": "IT Support. Bạn xem này, có cả logo công ty mình."
+  },
+  {
+   "s": "B",
+   "en": "Logos are easy to copy. Check the sender's address.",
+   "vi": "Logo thì dễ copy lắm. Bạn kiểm tra địa chỉ người gửi xem."
+  },
+  {
+   "s": "A",
+   "en": "Oh. Our company name is spelled wrong. There's an extra letter.",
+   "vi": "Ồ. Tên công ty mình bị viết sai. Có thừa một chữ cái."
+  },
+  {
+   "s": "B",
+   "en": "Right. And it says your account will be locked in two hours. That's a common trick.",
+   "vi": "Đúng rồi. Còn nó bảo tài khoản của bạn sẽ bị khóa sau hai tiếng. Đó là chiêu quen thuộc."
+  },
+  {
+   "s": "A",
+   "en": "Why do they do that?",
+   "vi": "Sao họ lại làm vậy?"
+  },
+  {
+   "s": "B",
+   "en": "They want you to panic and click without thinking.",
+   "vi": "Họ muốn bạn hoảng lên và bấm mà không suy nghĩ."
+  },
+  {
+   "s": "A",
+   "en": "Actually, I already clicked the link. But I didn't type anything.",
+   "vi": "Thật ra mình bấm vào link rồi. Nhưng mình chưa gõ gì cả."
+  },
+  {
+   "s": "B",
+   "en": "Okay, don't worry. It's good that you told me.",
+   "vi": "Ok, đừng lo. Bạn kể với mình là tốt rồi."
+  },
+  {
+   "s": "A",
+   "en": "What should I do now?",
+   "vi": "Giờ mình nên làm gì?"
+  },
+  {
+   "s": "B",
+   "en": "Don't click it again. Report it as phishing in Outlook. The security team will check it.",
+   "vi": "Đừng bấm vào nữa. Bạn báo nó là phishing trong Outlook đi. Team bảo mật sẽ kiểm tra."
+  },
+  {
+   "s": "A",
+   "en": "Okay, done. Should I change my password too?",
+   "vi": "Ok, xong rồi. Mình có nên đổi mật khẩu luôn không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, just to be safe. And let's ask IT to scan your laptop.",
+   "vi": "Có, cho chắc ăn. Và mình nhờ IT quét laptop của bạn luôn nhé.",
+   "say": "Yes, just to be safe. And let's ask I.T. to scan your laptop."
+  },
+  {
+   "s": "A",
+   "en": "Thanks, Ben. Next time I'll check the sender first.",
+   "vi": "Cảm ơn Ben. Lần sau mình sẽ kiểm tra người gửi trước."
+  },
+  {
+   "s": "B",
+   "en": "Good. And hover over links before you click. You'll see where they really go.",
+   "vi": "Tốt. Và rê chuột lên link trước khi bấm. Bạn sẽ thấy nó thật sự dẫn đến đâu."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "sender",
+   "pos": "noun",
+   "ipa": "/ˈsendər/",
+   "vi": "người gửi",
+   "explain": "Người hoặc địa chỉ đã gửi email hay tin nhắn.",
+   "example": "I don't know the sender, so I won't open the attachment.",
+   "exampleVi": "Tôi không biết người gửi nên tôi sẽ không mở file đính kèm.",
+   "collocations": [
+    "the sender's address",
+    "check the sender",
+    "unknown sender"
+   ]
+  },
+  {
+   "w": "spelled wrong",
+   "pos": "phrase",
+   "ipa": "/speld ˈrɑːŋ/",
+   "vi": "bị viết sai chính tả",
+   "explain": "Một từ hoặc một cái tên được viết không đúng.",
+   "example": "The variable name is spelled wrong, so the code doesn't run.",
+   "exampleVi": "Tên biến bị viết sai nên code không chạy.",
+   "collocations": [
+    "a name spelled wrong",
+    "a word spelled wrong",
+    "be spelled wrong"
+   ]
+  },
+  {
+   "w": "locked",
+   "pos": "adjective",
+   "ipa": "/lɑːkt/",
+   "vi": "bị khóa",
+   "explain": "Không dùng được vì hệ thống đã chặn lại.",
+   "example": "My account is locked after five wrong passwords.",
+   "exampleVi": "Tài khoản của tôi bị khóa sau năm lần nhập sai mật khẩu.",
+   "collocations": [
+    "be locked",
+    "a locked account",
+    "get locked out"
+   ]
+  },
+  {
+   "w": "trick",
+   "pos": "noun",
+   "ipa": "/trɪk/",
+   "vi": "mánh khóe, chiêu lừa",
+   "explain": "Cách làm khéo léo để lừa người khác.",
+   "example": "A fake prize is an old trick to get your bank details.",
+   "exampleVi": "Giải thưởng giả là chiêu cũ để lấy thông tin ngân hàng của bạn.",
+   "collocations": [
+    "a common trick",
+    "fall for a trick",
+    "an old trick"
+   ]
+  },
+  {
+   "w": "panic",
+   "pos": "verb",
+   "ipa": "/ˈpænɪk/",
+   "vi": "hoảng loạn",
+   "explain": "Sợ hãi đột ngột đến mức không suy nghĩ bình tĩnh được.",
+   "example": "Don't panic if the build fails. Read the error first.",
+   "exampleVi": "Đừng hoảng nếu build bị lỗi. Đọc thông báo lỗi trước đã.",
+   "collocations": [
+    "don't panic",
+    "start to panic",
+    "panic and click"
+   ]
+  },
+  {
+   "w": "report",
+   "pos": "verb",
+   "ipa": "/rɪˈpɔːrt/",
+   "vi": "báo cáo, báo lại",
+   "explain": "Thông báo cho người có trách nhiệm biết về một vấn đề.",
+   "example": "Please report any strange messages to the security team.",
+   "exampleVi": "Hãy báo cho team bảo mật về bất kỳ tin nhắn lạ nào.",
+   "collocations": [
+    "report a bug",
+    "report phishing",
+    "report something to someone"
+   ]
+  },
+  {
+   "w": "just to be safe",
+   "pos": "phrase",
+   "ipa": "/dʒʌst tə bi ˈseɪf/",
+   "vi": "cho chắc ăn, phòng khi",
+   "explain": "Làm thêm một việc để tránh rủi ro, dù có thể không cần thiết.",
+   "example": "I saved a copy of the database just to be safe.",
+   "exampleVi": "Tôi lưu một bản sao database cho chắc ăn.",
+   "collocations": [
+    "do it just to be safe",
+    "just to be safe, let's",
+    "back it up just to be safe"
+   ]
+  },
+  {
+   "w": "scan",
+   "pos": "verb",
+   "ipa": "/skæn/",
+   "vi": "quét (virus)",
+   "explain": "Kiểm tra máy tính hoặc file để tìm phần mềm độc hại.",
+   "example": "The antivirus scans every file you download.",
+   "exampleVi": "Phần mềm diệt virus quét mọi file bạn tải về.",
+   "collocations": [
+    "scan a laptop",
+    "scan for viruses",
+    "run a scan"
+   ]
+  },
+  {
+   "w": "hover over",
+   "pos": "phrasal verb",
+   "ipa": "/ˈhʌvər ˈoʊvər/",
+   "vi": "rê chuột lên",
+   "explain": "Đặt con trỏ chuột lên một thứ mà không bấm vào.",
+   "example": "Hover over the icon to see what it does.",
+   "exampleVi": "Rê chuột lên biểu tượng để xem nó dùng để làm gì.",
+   "collocations": [
+    "hover over a link",
+    "hover over the button",
+    "hover over an icon"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "How To Recognize and Avoid Phishing Scams — FTC Consumer Advice",
+   "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+   "license": "No license stated (U.S. government site) — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

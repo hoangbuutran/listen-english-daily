@@ -1,0 +1,253 @@
+{
+ "id": "gen-075",
+ "area": "general",
+ "group": "elementary",
+ "order": 175,
+ "level": "elementary",
+ "topic": "school",
+ "title": "I dropped your calculator",
+ "titleVi": "Mình làm rơi máy tính bỏ túi của bạn",
+ "scenario": "Khoa borrowed his classmate Lucy's calculator for homework and dropped it on the stairs; it won't turn on, but they find the battery under a bench and it works again.",
+ "tags": [
+  "school",
+  "classmates",
+  "apologizing",
+  "borrowing"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Student",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Lucy",
+   "gender": "female",
+   "role": "Classmate",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Lucy, thanks for lending me your calculator. But I have some bad news.",
+   "vi": "Lucy, cảm ơn bạn đã cho mình mượn máy tính bỏ túi. Nhưng mình có tin không vui."
+  },
+  {
+   "s": "B",
+   "en": "Oh no. What happened?",
+   "vi": "Ôi không. Chuyện gì vậy?"
+  },
+  {
+   "s": "A",
+   "en": "I dropped it on the stairs just now. It slipped out of my hand.",
+   "vi": "Mình vừa làm rơi nó ở cầu thang. Nó tuột khỏi tay mình."
+  },
+  {
+   "s": "B",
+   "en": "Is it broken? We have a math test this afternoon!",
+   "vi": "Nó hỏng rồi hả? Chiều nay tụi mình kiểm tra toán đó!"
+  },
+  {
+   "s": "A",
+   "en": "It won't turn on. And the back cover came off.",
+   "vi": "Nó không lên nguồn. Mà nắp sau cũng bung ra rồi."
+  },
+  {
+   "s": "B",
+   "en": "Let me see. Hmm, the screen looks okay.",
+   "vi": "Để mình xem. Hừm, màn hình trông vẫn ổn."
+  },
+  {
+   "s": "A",
+   "en": "I'll buy you a new one, I promise. It was my fault.",
+   "vi": "Mình sẽ mua cho bạn cái mới, mình hứa. Lỗi là của mình mà."
+  },
+  {
+   "s": "B",
+   "en": "Don't worry about that yet. Did you find the battery?",
+   "vi": "Chuyện đó tính sau. Bạn có tìm thấy cục pin không?"
+  },
+  {
+   "s": "A",
+   "en": "The battery? Oh, maybe it fell out too.",
+   "vi": "Pin á? À, chắc nó cũng văng ra rồi."
+  },
+  {
+   "s": "B",
+   "en": "Look, there it is, under that bench.",
+   "vi": "Nhìn kìa, nó nằm dưới cái ghế băng kia."
+  },
+  {
+   "s": "A",
+   "en": "Got it. Okay, battery in, cover on.",
+   "vi": "Lấy được rồi. Rồi, lắp pin vào, đóng nắp lại."
+  },
+  {
+   "s": "B",
+   "en": "Now hold down the power button.",
+   "vi": "Giờ bạn nhấn giữ nút nguồn đi."
+  },
+  {
+   "s": "A",
+   "en": "It works! Oh, thank goodness.",
+   "vi": "Nó chạy rồi! Ôi, may quá."
+  },
+  {
+   "s": "B",
+   "en": "See? No harm done.",
+   "vi": "Thấy chưa? Không sao hết mà."
+  },
+  {
+   "s": "A",
+   "en": "Thanks for not getting angry. I'll be more careful next time.",
+   "vi": "Cảm ơn bạn đã không giận. Lần sau mình sẽ cẩn thận hơn."
+  },
+  {
+   "s": "B",
+   "en": "Next time? Ha, maybe you should buy your own calculator.",
+   "vi": "Lần sau á? Haha, có lẽ bạn nên mua một cái máy tính riêng đi."
+  },
+  {
+   "s": "A",
+   "en": "You're right. I'll get one this weekend.",
+   "vi": "Bạn nói đúng. Cuối tuần này mình sẽ mua một cái."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "lend",
+   "pos": "verb",
+   "ipa": "/lend/",
+   "vi": "cho mượn",
+   "explain": "Đưa đồ của mình cho người khác dùng một thời gian rồi họ trả lại.",
+   "example": "Can you lend me your umbrella? I'll bring it back tomorrow.",
+   "exampleVi": "Bạn cho mình mượn cây dù được không? Mai mình trả.",
+   "collocations": [
+    "lend me your pen",
+    "lend someone money",
+    "lend a hand"
+   ]
+  },
+  {
+   "w": "drop",
+   "pos": "verb",
+   "ipa": "/drɑːp/",
+   "vi": "làm rơi, đánh rơi",
+   "explain": "Vô ý để một vật rơi khỏi tay xuống đất.",
+   "example": "Be careful not to drop your phone in the water.",
+   "exampleVi": "Cẩn thận đừng làm rơi điện thoại xuống nước.",
+   "collocations": [
+    "drop a glass",
+    "drop it on the floor",
+    "drop your keys"
+   ]
+  },
+  {
+   "w": "slipped out of",
+   "pos": "phrase",
+   "ipa": "/slɪpt aʊt əv/",
+   "vi": "tuột khỏi",
+   "explain": "Một vật trượt ra khỏi tay hoặc túi mà bạn không muốn.",
+   "example": "The soap slipped out of my hand in the shower.",
+   "exampleVi": "Cục xà phòng tuột khỏi tay tôi lúc đang tắm.",
+   "collocations": [
+    "slipped out of my hand",
+    "slipped out of my pocket",
+    "slipped out of my bag"
+   ]
+  },
+  {
+   "w": "turn on",
+   "pos": "phrasal verb",
+   "ipa": "/tɜːrn ɑːn/",
+   "vi": "bật, lên nguồn",
+   "explain": "Làm cho một thiết bị bắt đầu chạy.",
+   "example": "My laptop won't turn on this morning.",
+   "exampleVi": "Sáng nay máy tính xách tay của tôi không lên nguồn.",
+   "collocations": [
+    "won't turn on",
+    "turn on the light",
+    "turn it on again"
+   ]
+  },
+  {
+   "w": "came off",
+   "pos": "phrase",
+   "ipa": "/keɪm ɔːf/",
+   "vi": "bị bung ra, rời ra",
+   "explain": "Một phần của đồ vật rời khỏi chỗ của nó (quá khứ của come off).",
+   "example": "A button came off my coat on the bus.",
+   "exampleVi": "Một cái cúc trên áo khoác của tôi bị bung ra lúc đi xe buýt.",
+   "collocations": [
+    "the handle came off",
+    "the lid came off",
+    "a button came off"
+   ]
+  },
+  {
+   "w": "my fault",
+   "pos": "phrase",
+   "ipa": "/maɪ fɑːlt/",
+   "vi": "lỗi của tôi",
+   "explain": "Cách nhận trách nhiệm khi điều gì đó xảy ra vì mình.",
+   "example": "Sorry we're late. It's my fault, I took the wrong road.",
+   "exampleVi": "Xin lỗi vì tụi mình đến trễ. Lỗi của mình, mình đi nhầm đường.",
+   "collocations": [
+    "it was my fault",
+    "not your fault",
+    "all my fault"
+   ]
+  },
+  {
+   "w": "hold down",
+   "pos": "phrasal verb",
+   "ipa": "/hoʊld daʊn/",
+   "vi": "nhấn giữ",
+   "explain": "Nhấn một nút và giữ yên tay trong vài giây.",
+   "example": "Hold down the button for five seconds to restart the phone.",
+   "exampleVi": "Nhấn giữ nút trong năm giây để khởi động lại điện thoại.",
+   "collocations": [
+    "hold down the button",
+    "hold down the key",
+    "hold it down"
+   ]
+  },
+  {
+   "w": "no harm done",
+   "pos": "phrase",
+   "ipa": "/noʊ hɑːrm dʌn/",
+   "vi": "không sao cả, chẳng hỏng gì",
+   "explain": "Câu trấn an khi một sự cố nhỏ không gây hậu quả gì.",
+   "example": "You spilled a little water, but no harm done.",
+   "exampleVi": "Bạn làm đổ chút nước, nhưng không sao cả.",
+   "collocations": [
+    "no harm done, really",
+    "don't worry, no harm done",
+    "no real harm done"
+   ]
+  },
+  {
+   "w": "careful",
+   "pos": "adjective",
+   "ipa": "/ˈkerfəl/",
+   "vi": "cẩn thận",
+   "explain": "Chú ý để không làm hỏng, làm sai hoặc bị thương.",
+   "example": "Be careful, the floor is wet.",
+   "exampleVi": "Cẩn thận, sàn nhà ướt đó.",
+   "collocations": [
+    "be careful",
+    "more careful",
+    "careful with"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

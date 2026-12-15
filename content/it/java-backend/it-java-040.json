@@ -1,0 +1,281 @@
+{
+ "id": "it-java-040",
+ "area": "it",
+ "group": "java-backend",
+ "order": 40,
+ "level": "upper-intermediate",
+ "topic": "database",
+ "title": "Designing Database Migrations",
+ "titleVi": "Thiết kế database migration",
+ "scenario": "In a retro after staging went down, a tech lead and a developer set Flyway rules for the team: never edit an applied migration, block duplicate versions in CI, run migrations as a pipeline job instead of on pod startup, keep them backward compatible, and test them on real Postgres with Testcontainers.",
+ "tags": [
+  "flyway",
+  "migrations",
+  "spring-boot",
+  "testcontainers",
+  "retro"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Tech lead",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "OK, first retro item: staging was down for forty minutes on Tuesday because the service wouldn't start. Phuong, can you sum up what happened?",
+   "vi": "Được rồi, mục retro đầu tiên: staging bị sập bốn mươi phút hôm thứ Ba vì service không khởi động được. Phương, bạn tóm tắt lại chuyện gì đã xảy ra nhé?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. Flyway refused to migrate because of a checksum mismatch on version thirty-seven. Someone had fixed a typo in a migration that was already applied.",
+   "vi": "Được. Flyway từ chối chạy migrate vì checksum mismatch ở version ba mươi bảy. Có người đã sửa một lỗi chính tả trong một migration đã được áp dụng rồi."
+  },
+  {
+   "s": "A",
+   "en": "And it worked on their laptop, because their local database was brand new.",
+   "vi": "Và trên laptop của người đó thì vẫn chạy được, vì database local của họ hoàn toàn mới tinh."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. So rule one for our guidelines: never edit a migration once it's merged. If it's wrong, write a new one that corrects it.",
+   "vi": "Chính xác. Vậy quy tắc số một trong guideline: không bao giờ sửa một migration sau khi đã merge. Nếu nó sai, viết một migration mới để sửa lại."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. What about the second issue, the two version thirty-eights?",
+   "vi": "Đồng ý. Còn vấn đề thứ hai, vụ hai version ba mươi tám thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Two branches each added a version thirty-eight. Once both were merged, Flyway found two migrations with the same version and stopped.",
+   "vi": "Hai branch mỗi bên đều thêm một version ba mươi tám. Khi cả hai được merge, Flyway thấy hai migration trùng version và dừng lại."
+  },
+  {
+   "s": "A",
+   "en": "Could we switch to timestamps for versions? Then two branches would almost never clash.",
+   "vi": "Mình chuyển sang dùng timestamp làm version được không? Vậy thì hai branch gần như không bao giờ đụng nhau."
+  },
+  {
+   "s": "B",
+   "en": "That helps, but the order gets harder to read. I'd rather keep numbers and add a CI check that fails a pull request whose version isn't the highest.",
+   "vi": "Cách đó có giúp, nhưng thứ tự sẽ khó đọc hơn. Mình muốn giữ số thứ tự và thêm một bước kiểm tra trong CI để fail pull request nào có version không phải cao nhất."
+  },
+  {
+   "s": "A",
+   "en": "Fine by me. Now the bigger question: should migrations still run on application startup?",
+   "vi": "Mình thấy ổn. Giờ tới câu hỏi lớn hơn: migration có nên tiếp tục chạy lúc ứng dụng khởi động không?"
+  },
+  {
+   "s": "B",
+   "en": "With six pods starting at once, I'm not comfortable. Only one pod migrates, the others sit waiting, and a long migration makes them fail their health checks.",
+   "vi": "Với sáu pod khởi động cùng lúc, mình không yên tâm. Chỉ một pod chạy migrate, các pod khác phải ngồi chờ, và một migration chạy lâu sẽ khiến chúng fail health check."
+  },
+  {
+   "s": "A",
+   "en": "So Kubernetes restarts them halfway through a migration. Lovely.",
+   "vi": "Vậy là Kubernetes restart chúng ngay giữa lúc đang migrate. Tuyệt vời ghê."
+  },
+  {
+   "s": "B",
+   "en": "Right. I'd run Flyway as a separate job in the pipeline before the rollout, and switch it off in the app with spring.flyway.enabled set to false.",
+   "vi": "Đúng. Mình muốn chạy Flyway như một job riêng trong pipeline trước khi rollout, và tắt nó trong ứng dụng bằng cách set spring.flyway.enabled thành false.",
+   "say": "Right. I'd run Flyway as a separate job in the pipeline before the rollout, and switch it off in the app with spring dot flyway dot enabled set to false."
+  },
+  {
+   "s": "A",
+   "en": "Doesn't that mean new code could start against an old schema if the job fails?",
+   "vi": "Như vậy chẳng phải code mới có thể chạy trên schema cũ nếu job đó fail sao?"
+  },
+  {
+   "s": "B",
+   "en": "No, the pipeline stops if the job fails. The opposite case matters more: old pods keep running against the new schema during the rollout.",
+   "vi": "Không, job fail thì pipeline dừng lại. Trường hợp ngược lại mới quan trọng hơn: các pod cũ vẫn chạy trên schema mới trong suốt quá trình rollout."
+  },
+  {
+   "s": "A",
+   "en": "So every migration has to be backward compatible with the previous release. No drops or renames in the same deploy.",
+   "vi": "Vậy mọi migration đều phải tương thích ngược với bản release trước. Không drop hay rename trong cùng một lần deploy."
+  },
+  {
+   "s": "B",
+   "en": "Yes, and that goes on the review checklist. Last point: our tests run migrations against H2, which accepted syntax that Postgres rejected.",
+   "vi": "Đúng, và điều đó sẽ được đưa vào review checklist. Điểm cuối cùng: test của mình chạy migration trên H2, mà H2 lại chấp nhận một cú pháp Postgres từ chối.",
+   "say": "Yes, and that goes on the review checklist. Last point: our tests run migrations against H two, which accepted syntax that Postgres rejected."
+  },
+  {
+   "s": "A",
+   "en": "Then let's use Testcontainers with the same Postgres version as production, so the migrations run for real in CI.",
+   "vi": "Vậy mình dùng Testcontainers với đúng version Postgres như production, để migration được chạy thật trong CI."
+  },
+  {
+   "s": "B",
+   "en": "It adds about twenty seconds to the build. I think it's worth it.",
+   "vi": "Nó làm build lâu thêm khoảng hai mươi giây. Mình nghĩ đáng mà."
+  },
+  {
+   "s": "A",
+   "en": "Definitely. Can you turn all this into a one-page guideline and share it in the channel by Friday?",
+   "vi": "Chắc chắn rồi. Bạn gom hết những điều này thành một guideline một trang rồi chia sẻ lên channel trước thứ Sáu được không?"
+  },
+  {
+   "s": "B",
+   "en": "Will do. And I'll add the version check to CI this sprint, since that one's quick.",
+   "vi": "Được. Mình cũng sẽ thêm bước kiểm tra version vào CI trong sprint này, vì cái đó làm nhanh."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "sum up",
+   "pos": "phrasal verb",
+   "ipa": "/sʌm ʌp/",
+   "vi": "tóm tắt",
+   "explain": "Nói lại ngắn gọn những điểm chính.",
+   "example": "Let me sum up the options before we vote.",
+   "exampleVi": "Để mình tóm tắt các phương án trước khi mọi người bỏ phiếu.",
+   "collocations": [
+    "sum up the discussion",
+    "to sum up",
+    "sum it up"
+   ]
+  },
+  {
+   "w": "checksum mismatch",
+   "pos": "noun phrase",
+   "ipa": "/ˈtʃeksʌm ˈmɪsmætʃ/",
+   "vi": "checksum không khớp",
+   "explain": "Nội dung một file đã thay đổi nên giá trị kiểm tra không còn giống giá trị được lưu trước đó.",
+   "example": "The artifact upload failed with a checksum mismatch, so we downloaded it again.",
+   "exampleVi": "Lần upload artifact bị lỗi vì checksum không khớp, nên tụi mình tải lại.",
+   "collocations": [
+    "checksum mismatch on",
+    "fail with a checksum mismatch",
+    "detect a checksum mismatch"
+   ]
+  },
+  {
+   "w": "already applied",
+   "pos": "adjective phrase",
+   "ipa": "/ɑːlˈredi əˈplaɪd/",
+   "vi": "đã được áp dụng",
+   "explain": "Ở đây là migration đã chạy trên database và được ghi vào bảng lịch sử.",
+   "example": "Flyway skips any script that is already applied to the target database.",
+   "exampleVi": "Flyway bỏ qua mọi script đã được áp dụng trên database đích.",
+   "collocations": [
+    "already applied migration",
+    "already applied to production"
+   ]
+  },
+  {
+   "w": "clash",
+   "pos": "verb",
+   "ipa": "/klæʃ/",
+   "vi": "xung đột, đụng nhau",
+   "explain": "Hai thứ trùng nhau hoặc mâu thuẫn, không thể cùng tồn tại.",
+   "example": "Our port numbers clash with another service on the same host.",
+   "exampleVi": "Số port của mình đụng với một service khác trên cùng host.",
+   "collocations": [
+    "versions clash",
+    "clash with",
+    "a naming clash"
+   ]
+  },
+  {
+   "w": "fine by me",
+   "pos": "expression",
+   "ipa": "/faɪn baɪ miː/",
+   "vi": "tôi thấy ổn",
+   "explain": "Cách nói thân mật để đồng ý với đề xuất.",
+   "example": "If you want to move the demo to Thursday, that's fine by me.",
+   "exampleVi": "Nếu bạn muốn dời buổi demo sang thứ Năm thì mình thấy ổn.",
+   "collocations": [
+    "that's fine by me",
+    "fine by me if"
+   ]
+  },
+  {
+   "w": "rollout",
+   "pos": "noun",
+   "ipa": "/ˈroʊlaʊt/",
+   "vi": "quá trình triển khai dần",
+   "explain": "Quá trình đưa phiên bản mới lên từng pod hoặc từng nhóm người dùng.",
+   "example": "We paused the rollout when the error rate went up on the first two pods.",
+   "exampleVi": "Tụi mình tạm dừng triển khai khi tỷ lệ lỗi tăng trên hai pod đầu tiên.",
+   "collocations": [
+    "during the rollout",
+    "pause the rollout",
+    "gradual rollout"
+   ]
+  },
+  {
+   "w": "backward compatible",
+   "pos": "adjective phrase",
+   "ipa": "/ˈbækwərd kəmˈpætəbəl/",
+   "vi": "tương thích ngược",
+   "explain": "Thay đổi mới vẫn hoạt động được với phiên bản cũ của code hoặc client.",
+   "example": "The new API field is optional, so the change is backward compatible.",
+   "exampleVi": "Field API mới là tùy chọn, nên thay đổi này tương thích ngược.",
+   "collocations": [
+    "stay backward compatible",
+    "backward compatible change",
+    "break backward compatibility"
+   ]
+  },
+  {
+   "w": "review checklist",
+   "pos": "noun phrase",
+   "ipa": "/rɪˈvjuː ˈtʃeklɪst/",
+   "vi": "danh sách kiểm tra khi review",
+   "explain": "Danh sách các điểm reviewer phải kiểm tra trước khi duyệt một pull request.",
+   "example": "Security headers are now part of our review checklist for every new endpoint.",
+   "exampleVi": "Security header giờ đã nằm trong danh sách kiểm tra review cho mọi endpoint mới.",
+   "collocations": [
+    "add to the review checklist",
+    "follow the review checklist"
+   ]
+  },
+  {
+   "w": "worth it",
+   "pos": "adjective phrase",
+   "ipa": "/wɝːθ ɪt/",
+   "vi": "đáng công",
+   "explain": "Lợi ích lớn hơn chi phí bỏ ra.",
+   "example": "The migration took two sprints, but the faster builds made it worth it.",
+   "exampleVi": "Việc chuyển đổi mất hai sprint, nhưng build nhanh hơn khiến nó đáng công.",
+   "collocations": [
+    "totally worth it",
+    "not worth it",
+    "worth it in the end"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Flyway Documentation: Migrations",
+   "url": "https://documentation.red-gate.com/fd/migrations-271585107.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Boot How-to: Database Initialization (Flyway)",
+   "url": "https://docs.spring.io/spring-boot/how-to/data-initialization.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

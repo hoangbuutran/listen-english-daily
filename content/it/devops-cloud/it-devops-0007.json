@@ -1,0 +1,292 @@
+{
+ "id": "it-devops-0007",
+ "area": "it",
+ "group": "devops-cloud",
+ "order": 7,
+ "level": "upper-intermediate",
+ "topic": "devops-cloud",
+ "title": "A certificate expires at night",
+ "titleVi": "Chứng chỉ hết hạn lúc nửa đêm",
+ "scenario": "An on-call engineer is paged in the middle of the night because the mobile API is down; he calls his manager, they find an expired TLS certificate, declare an incident, renew it, and plan follow-up actions.",
+ "tags": [
+  "on-call",
+  "incident",
+  "TLS certificate",
+  "incident commander",
+  "status page",
+  "monitoring"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend engineer, on call",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Laura",
+   "gender": "female",
+   "role": "Engineering manager",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Laura, sorry to call you at this hour. I was paged at two forty. The mobile API is failing for almost every user.",
+   "vi": "Chị Laura, em xin lỗi vì gọi chị giờ này. Em bị page lúc hai giờ bốn mươi. Mobile API đang lỗi với gần như mọi người dùng."
+  },
+  {
+   "s": "B",
+   "en": "No problem, that's what the escalation policy is for. What do we know so far?",
+   "vi": "Không sao, escalation policy có ra là để cho những lúc thế này mà. Đến giờ mình biết được gì rồi?"
+  },
+  {
+   "s": "A",
+   "en": "The error rate jumped to ninety-five percent. The servers look healthy, but the app can't connect. The TLS handshake with the load balancer is failing.",
+   "vi": "Tỷ lệ lỗi tăng vọt lên chín mươi lăm phần trăm. Server trông vẫn ổn, nhưng app không kết nối được. TLS handshake với load balancer đang bị lỗi."
+  },
+  {
+   "s": "B",
+   "en": "TLS? Has the certificate expired?",
+   "vi": "TLS à? Có phải chứng chỉ hết hạn rồi không?"
+  },
+  {
+   "s": "A",
+   "en": "Checking... yes. It expired at two thirty-eight, two minutes before the first alert.",
+   "vi": "Em đang kiểm tra... đúng rồi chị. Nó hết hạn lúc hai giờ ba mươi tám, hai phút trước alert đầu tiên."
+  },
+  {
+   "s": "B",
+   "en": "OK. Let's declare an incident. I'll be incident commander and handle the communication, and you focus on the fix. What do you need from me?",
+   "vi": "Được. Mình công bố sự cố đi. Chị sẽ làm incident commander và lo phần thông báo, còn em tập trung sửa lỗi. Em cần chị hỗ trợ gì?"
+  },
+  {
+   "s": "A",
+   "en": "I can renew the certificate manually, but I need approval for an emergency change on production.",
+   "vi": "Em có thể gia hạn chứng chỉ bằng tay, nhưng em cần được duyệt cho một thay đổi khẩn cấp trên production."
+  },
+  {
+   "s": "B",
+   "en": "Approved. I'll note it in the incident doc. I'm also posting on the status page that logins and payments are down.",
+   "vi": "Chị duyệt. Chị sẽ ghi lại trong tài liệu sự cố. Chị cũng đang đăng lên status page là đăng nhập và thanh toán đang bị gián đoạn."
+  },
+  {
+   "s": "A",
+   "en": "Thanks. Strange, though. Our renewal job should have renewed it automatically a month ago.",
+   "vi": "Cảm ơn chị. Nhưng lạ thật. Job gia hạn của mình lẽ ra phải tự động gia hạn nó từ một tháng trước rồi."
+  },
+  {
+   "s": "B",
+   "en": "Let's fix it first and find out why in the morning. How long will the renewal take?",
+   "vi": "Mình cứ sửa trước, sáng mai tìm nguyên nhân sau. Gia hạn sẽ mất bao lâu em?"
+  },
+  {
+   "s": "A",
+   "en": "About ten minutes, if the domain check goes through. I'll stay on the call and keep you posted.",
+   "vi": "Khoảng mười phút, nếu bước kiểm tra domain thành công. Em sẽ ở lại trong cuộc gọi và cập nhật cho chị liên tục."
+  },
+  {
+   "s": "B",
+   "en": "Perfect. I'll let the support team know, so they can reply to customers who are writing in.",
+   "vi": "Tốt. Chị sẽ báo cho team hỗ trợ để họ trả lời những khách hàng đang nhắn tới."
+  },
+  {
+   "s": "A",
+   "en": "Done. The new certificate is in place, the error rate is dropping, and I can log in from my phone again.",
+   "vi": "Xong rồi chị. Chứng chỉ mới đã được cài, tỷ lệ lỗi đang giảm, và em đã đăng nhập lại được trên điện thoại."
+  },
+  {
+   "s": "B",
+   "en": "Great work. Let's watch it for fifteen minutes before we call it resolved.",
+   "vi": "Làm tốt lắm. Mình theo dõi thêm mười lăm phút rồi mới tuyên bố là đã khắc phục xong."
+  },
+  {
+   "s": "A",
+   "en": "I found something in the meantime. The renewal job has been failing for a month. The DNS credentials were rotated, and nobody updated them.",
+   "vi": "Trong lúc chờ em tìm ra một chuyện. Job gia hạn đã fail suốt một tháng nay. Thông tin đăng nhập DNS đã được đổi, mà không ai cập nhật lại."
+  },
+  {
+   "s": "B",
+   "en": "And no one noticed, because the job fails quietly. That's going straight into the incident review.",
+   "vi": "Và không ai để ý, vì job đó fail mà chẳng báo gì. Chuyện này sẽ được đưa thẳng vào buổi review sự cố."
+  },
+  {
+   "s": "A",
+   "en": "We should also alert when any certificate is less than fourteen days from expiring, no matter how it's renewed.",
+   "vi": "Mình cũng nên có alert khi bất kỳ chứng chỉ nào còn dưới mười bốn ngày là hết hạn, bất kể nó được gia hạn bằng cách nào."
+  },
+  {
+   "s": "B",
+   "en": "Agreed. The error rate is back to normal, so I'll mark it resolved and update the status page. Now go and get some sleep, Khoa.",
+   "vi": "Đồng ý. Tỷ lệ lỗi đã về bình thường, nên chị sẽ đánh dấu là đã khắc phục và cập nhật status page. Giờ em đi ngủ đi, Khoa."
+  },
+  {
+   "s": "A",
+   "en": "Thanks, Laura. I'll write up the timeline before stand-up, while it's still fresh.",
+   "vi": "Cảm ơn chị Laura. Em sẽ viết lại timeline trước buổi stand-up, khi mọi chuyện còn nhớ rõ."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "paged",
+   "pos": "verb (past participle)",
+   "ipa": "/peɪdʒd/",
+   "vi": "bị gọi/báo động (khi trực)",
+   "explain": "Nhận cảnh báo khẩn từ hệ thống giám sát, thường qua điện thoại, khi đang trực on-call.",
+   "example": "I got paged twice last night because of the same disk alert.",
+   "exampleVi": "Tối qua mình bị gọi dậy hai lần vì cùng một alert về ổ đĩa.",
+   "collocations": [
+    "get paged",
+    "be paged at night",
+    "page the on-call engineer"
+   ]
+  },
+  {
+   "w": "escalation policy",
+   "pos": "noun phrase",
+   "ipa": "/ˌeskəˈleɪʃən ˌpɑːləsi/",
+   "vi": "quy trình leo thang (báo lên cấp trên)",
+   "explain": "Quy định ai sẽ được gọi tiếp theo khi người trực không xử lý được sự cố.",
+   "example": "Our escalation policy calls the team lead if nobody answers in ten minutes.",
+   "exampleVi": "Quy trình leo thang của tụi mình sẽ gọi team lead nếu sau mười phút không ai trả lời.",
+   "collocations": [
+    "follow the escalation policy",
+    "update the escalation policy",
+    "escalate to"
+   ]
+  },
+  {
+   "w": "declare an incident",
+   "pos": "verb phrase",
+   "ipa": "/dɪˈkler ən ˈɪnsɪdənt/",
+   "vi": "công bố sự cố",
+   "explain": "Chính thức xác nhận đây là sự cố để bắt đầu quy trình xử lý.",
+   "example": "If customers are affected, don't wait, declare an incident.",
+   "exampleVi": "Nếu khách hàng bị ảnh hưởng thì đừng chờ, hãy công bố sự cố.",
+   "collocations": [
+    "declare an incident early",
+    "declare a major incident",
+    "close the incident"
+   ]
+  },
+  {
+   "w": "incident commander",
+   "pos": "noun phrase",
+   "ipa": "/ˈɪnsɪdənt kəˌmændər/",
+   "vi": "người chỉ huy xử lý sự cố",
+   "explain": "Người điều phối toàn bộ việc xử lý sự cố và phân công nhiệm vụ.",
+   "example": "The incident commander decides who works on what during an outage.",
+   "exampleVi": "Người chỉ huy sự cố quyết định ai làm việc gì trong lúc hệ thống sập.",
+   "collocations": [
+    "act as incident commander",
+    "hand over to the incident commander",
+    "the incident commander role"
+   ]
+  },
+  {
+   "w": "status page",
+   "pos": "noun phrase",
+   "ipa": "/ˈsteɪtəs peɪdʒ/",
+   "vi": "trang trạng thái hệ thống",
+   "explain": "Trang công khai thông báo cho khách hàng biết hệ thống đang hoạt động hay gặp sự cố.",
+   "example": "Customers can check the status page instead of calling support.",
+   "exampleVi": "Khách hàng có thể xem trang trạng thái thay vì gọi bộ phận hỗ trợ.",
+   "collocations": [
+    "post on the status page",
+    "update the status page",
+    "a public status page"
+   ]
+  },
+  {
+   "w": "keep you posted",
+   "pos": "expression",
+   "ipa": "/kiːp juː ˈpoʊstɪd/",
+   "vi": "cập nhật tình hình cho bạn",
+   "explain": "Hứa sẽ thông báo tiến triển thường xuyên.",
+   "example": "I'm still testing the fix, but I'll keep you posted.",
+   "exampleVi": "Mình vẫn đang test bản sửa, nhưng mình sẽ cập nhật cho bạn.",
+   "collocations": [
+    "keep someone posted",
+    "I'll keep you posted",
+    "keep the team posted"
+   ]
+  },
+  {
+   "w": "in the meantime",
+   "pos": "adverb phrase",
+   "ipa": "/ɪn ðə ˈmiːntaɪm/",
+   "vi": "trong lúc đó",
+   "explain": "Trong khoảng thời gian chờ một việc khác xảy ra.",
+   "example": "The fix is coming tomorrow. In the meantime, please use the old page.",
+   "exampleVi": "Ngày mai sẽ có bản sửa. Trong lúc đó, bạn dùng trang cũ nhé.",
+   "collocations": [
+    "in the meantime, ...",
+    "work on something else in the meantime",
+    "and in the meantime"
+   ]
+  },
+  {
+   "w": "rotated",
+   "pos": "verb (past participle)",
+   "ipa": "/ˈroʊteɪtɪd/",
+   "vi": "đã được thay mới (khóa, mật khẩu)",
+   "explain": "Thay khóa, mật khẩu hoặc thông tin đăng nhập cũ bằng cái mới theo định kỳ.",
+   "example": "All API keys are rotated every ninety days.",
+   "exampleVi": "Tất cả API key đều được thay mới sau mỗi chín mươi ngày.",
+   "collocations": [
+    "rotate a key",
+    "rotate credentials",
+    "key rotation"
+   ]
+  },
+  {
+   "w": "fails quietly",
+   "pos": "verb phrase",
+   "ipa": "/feɪlz ˈkwaɪətli/",
+   "vi": "lỗi mà không báo gì",
+   "explain": "Bị hỏng nhưng không gửi cảnh báo hay báo lỗi nào ra ngoài.",
+   "example": "The backup script fails quietly if the disk is full.",
+   "exampleVi": "Script backup sẽ lỗi mà không báo gì nếu ổ đĩa bị đầy.",
+   "collocations": [
+    "fail quietly",
+    "fail silently",
+    "a quiet failure"
+   ]
+  },
+  {
+   "w": "while it's still fresh",
+   "pos": "expression",
+   "ipa": "/waɪl ɪts stɪl ˈfreʃ/",
+   "vi": "khi còn nhớ rõ",
+   "explain": "Làm ngay khi mọi chi tiết vẫn còn trong trí nhớ.",
+   "example": "Let's write the meeting notes now, while it's still fresh.",
+   "exampleVi": "Mình viết biên bản cuộc họp ngay đi, khi còn nhớ rõ.",
+   "collocations": [
+    "while it's fresh in my mind",
+    "write it down while it's still fresh",
+    "fresh in memory"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Site Reliability Engineering, Chapter 14: Managing Incidents",
+   "url": "https://sre.google/sre-book/managing-incidents/",
+   "license": "CC BY-NC-ND 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Certificate resource — cert-manager documentation",
+   "url": "https://cert-manager.io/docs/usage/certificate/",
+   "license": "© The cert-manager Authors — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

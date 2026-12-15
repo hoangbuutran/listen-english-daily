@@ -1,0 +1,251 @@
+{
+ "id": "gen-071",
+ "area": "general",
+ "group": "elementary",
+ "order": 171,
+ "level": "elementary",
+ "topic": "transport",
+ "title": "A taxi ride in the rain",
+ "titleVi": "Đi taxi trong trời mưa",
+ "scenario": "On a rainy evening, a woman takes a taxi to meet her parents at a restaurant; the card machine is broken, so the driver stops at an ATM on the way.",
+ "tags": [
+  "taxi",
+  "paying",
+  "rain",
+  "transport"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Lisa",
+   "gender": "female",
+   "role": "Passenger",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Frank",
+   "gender": "male",
+   "role": "Taxi driver",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Evening! Where to?",
+   "vi": "Chào chị! Chị đi đâu ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Hi. The Blue Moon restaurant on King Street, please.",
+   "vi": "Chào anh. Cho tôi đến nhà hàng Blue Moon trên đường King."
+  },
+  {
+   "s": "B",
+   "en": "King Street. Do you want the highway or the city streets?",
+   "vi": "Đường King. Chị muốn đi cao tốc hay đi đường trong phố?"
+  },
+  {
+   "s": "A",
+   "en": "Whichever is faster. I'm meeting my parents at seven.",
+   "vi": "Đường nào nhanh hơn thì đi. Tôi hẹn bố mẹ lúc bảy giờ."
+  },
+  {
+   "s": "B",
+   "en": "The highway, then. In this rain, the city streets are really slow.",
+   "vi": "Vậy đi cao tốc. Mưa thế này, đường trong phố đi chậm lắm."
+  },
+  {
+   "s": "A",
+   "en": "Great. Roughly how much will it be?",
+   "vi": "Được. Khoảng bao nhiêu tiền vậy anh?"
+  },
+  {
+   "s": "B",
+   "en": "Around twenty-five dollars. The meter's running now.",
+   "vi": "Tầm hai mươi lăm đô. Đồng hồ tính tiền bắt đầu chạy rồi."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Can I pay by card?",
+   "vi": "Vâng. Tôi trả bằng thẻ được không?"
+  },
+  {
+   "s": "B",
+   "en": "Usually, yes. But my card machine isn't working tonight. Sorry.",
+   "vi": "Bình thường thì được. Nhưng tối nay máy quẹt thẻ của tôi bị hỏng. Xin lỗi chị."
+  },
+  {
+   "s": "A",
+   "en": "Oh no. I only have twenty in cash.",
+   "vi": "Trời ơi. Tôi chỉ có hai mươi đô tiền mặt."
+  },
+  {
+   "s": "B",
+   "en": "No problem. There's an ATM on King Street. I can stop there.",
+   "vi": "Không sao. Trên đường King có cây ATM. Tôi dừng ở đó cho chị."
+  },
+  {
+   "s": "A",
+   "en": "Thank you. That would be great.",
+   "vi": "Cảm ơn anh. Vậy thì tốt quá."
+  },
+  {
+   "s": "B",
+   "en": "Here's the ATM. Take your time, I'll wait.",
+   "vi": "Cây ATM đây rồi. Chị cứ từ từ, tôi đợi."
+  },
+  {
+   "s": "A",
+   "en": "Okay, I'm back. Could you pull over by the red door, please?",
+   "vi": "Xong rồi. Anh tấp vào chỗ cái cửa màu đỏ giúp tôi nhé?"
+  },
+  {
+   "s": "B",
+   "en": "This is it. That's twenty-six fifty, please.",
+   "vi": "Tới rồi. Hết hai mươi sáu đô năm mươi xu ạ."
+  },
+  {
+   "s": "A",
+   "en": "Here's thirty. Could I have a receipt?",
+   "vi": "Gửi anh ba mươi. Cho tôi xin hóa đơn nhé."
+  },
+  {
+   "s": "B",
+   "en": "Of course. Here you go. Stay dry out there!",
+   "vi": "Dạ được. Của chị đây. Đi cẩn thận kẻo ướt nhé!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Where to",
+   "pos": "question phrase",
+   "ipa": "/wer tuː/",
+   "vi": "đi đâu ạ?",
+   "explain": "Câu tài xế taxi hay dùng để hỏi khách muốn đi đến đâu.",
+   "example": "The driver smiled and asked, \"Where to, sir?\"",
+   "exampleVi": "Tài xế mỉm cười và hỏi: \"Anh đi đâu ạ?\"",
+   "collocations": [
+    "Where to, madam?",
+    "So, where to?"
+   ]
+  },
+  {
+   "w": "highway",
+   "pos": "noun",
+   "ipa": "/ˈhaɪweɪ/",
+   "vi": "đường cao tốc",
+   "explain": "Con đường lớn, xe chạy nhanh, nối các thành phố.",
+   "example": "There was an accident on the highway this morning.",
+   "exampleVi": "Sáng nay có một vụ tai nạn trên đường cao tốc.",
+   "collocations": [
+    "take the highway",
+    "get off the highway",
+    "a busy highway"
+   ]
+  },
+  {
+   "w": "Whichever",
+   "pos": "determiner / pronoun",
+   "ipa": "/wɪtʃˈevər/",
+   "vi": "cái nào cũng được, bất cứ cái nào",
+   "explain": "Dùng khi bạn không quan tâm chọn cái nào, miễn là thỏa điều kiện.",
+   "example": "Take whichever seat you like.",
+   "exampleVi": "Bạn thích ghế nào thì cứ ngồi ghế đó.",
+   "collocations": [
+    "whichever is cheaper",
+    "whichever you prefer",
+    "whichever comes first"
+   ]
+  },
+  {
+   "w": "meter",
+   "pos": "noun",
+   "ipa": "/ˈmiːtər/",
+   "vi": "đồng hồ tính tiền (taxi)",
+   "explain": "Thiết bị trong taxi tính tiền theo quãng đường và thời gian.",
+   "example": "Please make sure the driver turns on the meter.",
+   "exampleVi": "Nhớ kiểm tra tài xế có bật đồng hồ tính tiền không nhé.",
+   "collocations": [
+    "turn on the meter",
+    "the meter is running",
+    "pay what's on the meter"
+   ]
+  },
+  {
+   "w": "pay by card",
+   "pos": "verb phrase",
+   "ipa": "/peɪ baɪ kɑːrd/",
+   "vi": "trả bằng thẻ",
+   "explain": "Thanh toán bằng thẻ ngân hàng thay vì tiền mặt.",
+   "example": "Most shops here let you pay by card.",
+   "exampleVi": "Hầu hết cửa hàng ở đây cho bạn trả bằng thẻ.",
+   "collocations": [
+    "pay by card",
+    "pay in cash",
+    "pay by phone"
+   ]
+  },
+  {
+   "w": "in cash",
+   "pos": "phrase",
+   "ipa": "/ɪn kæʃ/",
+   "vi": "bằng tiền mặt",
+   "explain": "Trả tiền bằng tiền giấy hoặc tiền xu.",
+   "example": "The market only takes payment in cash.",
+   "exampleVi": "Chợ đó chỉ nhận thanh toán bằng tiền mặt.",
+   "collocations": [
+    "pay in cash",
+    "fifty dollars in cash",
+    "keep some money in cash"
+   ]
+  },
+  {
+   "w": "Take your time",
+   "pos": "expression",
+   "ipa": "/teɪk jʊr taɪm/",
+   "vi": "cứ từ từ",
+   "explain": "Câu nói để người khác không phải vội.",
+   "example": "Take your time with the menu. I'll come back in a minute.",
+   "exampleVi": "Anh chị cứ từ từ xem thực đơn. Lát nữa tôi quay lại.",
+   "collocations": [
+    "take your time",
+    "no rush, take your time"
+   ]
+  },
+  {
+   "w": "pull over",
+   "pos": "phrasal verb",
+   "ipa": "/pʊl ˈoʊvər/",
+   "vi": "tấp xe vào lề",
+   "explain": "Lái xe vào sát lề đường và dừng lại.",
+   "example": "The police officer asked me to pull over.",
+   "exampleVi": "Anh cảnh sát yêu cầu tôi tấp xe vào lề.",
+   "collocations": [
+    "pull over here",
+    "pull over to the side",
+    "pull over for a minute"
+   ]
+  },
+  {
+   "w": "receipt",
+   "pos": "noun",
+   "ipa": "/rɪˈsiːt/",
+   "vi": "hóa đơn, biên lai",
+   "explain": "Tờ giấy ghi số tiền bạn đã trả.",
+   "example": "Keep the receipt in case you want to return the shoes.",
+   "exampleVi": "Giữ hóa đơn lại phòng khi bạn muốn trả đôi giày.",
+   "collocations": [
+    "ask for a receipt",
+    "keep the receipt",
+    "print a receipt"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

@@ -1,0 +1,305 @@
+{
+ "id": "it-java-066",
+ "area": "it",
+ "group": "java-backend",
+ "order": 66,
+ "level": "advanced",
+ "topic": "performance",
+ "title": "Cache Stampede and Cache Penetration",
+ "titleVi": "Cache stampede và cache penetration",
+ "scenario": "An SRE, a senior developer and an architect tackle a database sawtooth caused by a hot key expiring every ten minutes, and a scraper requesting non-existent product IDs; they weigh synchronized loading, a distributed lock, scheduled refresh, null caching, ID validation and a Bloom filter.",
+ "tags": [
+  "redis",
+  "cache-stampede",
+  "cache-penetration",
+  "hot-key",
+  "rate-limiting"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Emma",
+   "gender": "female",
+   "role": "SRE",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Senior backend developer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "C": {
+   "name": "David",
+   "gender": "male",
+   "role": "Software architect",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Every ten minutes, the products database jumps to a hundred percent CPU for about twenty seconds. It's a perfect sawtooth on the dashboard, and checkout latency spikes with it.",
+   "vi": "Cứ mười phút một lần, database products lại vọt lên một trăm phần trăm CPU trong khoảng hai mươi giây. Trên dashboard là một hình răng cưa hoàn hảo, và latency của checkout cũng tăng vọt theo."
+  },
+  {
+   "s": "B",
+   "en": "Ten minutes is the TTL on the top deals key. The homepage reads it on every visit, about three thousand times a second.",
+   "vi": "Mười phút chính là TTL của key top deals. Trang chủ đọc nó mỗi lượt truy cập, khoảng ba nghìn lần mỗi giây."
+  },
+  {
+   "s": "C",
+   "en": "So when it expires, every request misses at the same moment, and they all run the aggregation query.",
+   "vi": "Vậy khi nó hết hạn, mọi request đều miss cùng một lúc, và tất cả đều chạy câu query tổng hợp."
+  },
+  {
+   "s": "B",
+   "en": "Right, and that query takes two seconds, so every new request in those two seconds piles on too. It's a textbook cache stampede.",
+   "vi": "Đúng, mà query đó mất hai giây, nên mọi request mới trong hai giây đó cũng dồn vào luôn. Đúng là một ca cache stampede kinh điển."
+  },
+  {
+   "s": "A",
+   "en": "That's not all I'm seeing. There's a steady eight hundred requests a second for product IDs that don't exist. Those never come from the cache at all.",
+   "vi": "Mình còn thấy chuyện khác nữa. Có đều đặn tám trăm request mỗi giây cho những product ID không tồn tại. Mấy request đó không bao giờ được trả từ cache."
+  },
+  {
+   "s": "C",
+   "en": "Sounds like the scraper we blocked last month, back with new IP addresses. Every random ID is a miss, and every miss is a database query.",
+   "vi": "Nghe giống con scraper mà tụi mình chặn tháng trước, giờ quay lại với địa chỉ IP mới. Mỗi ID ngẫu nhiên là một lần miss, và mỗi lần miss là một query xuống database."
+  },
+  {
+   "s": "B",
+   "en": "That's cache penetration. Our Redis config disables caching null values, so a missing product is never remembered.",
+   "vi": "Đó là cache penetration. Config Redis của mình tắt việc cache giá trị null, nên một sản phẩm không tồn tại sẽ không bao giờ được ghi nhớ."
+  },
+  {
+   "s": "A",
+   "en": "Let's start with the stampede. Can't we just turn on sync in the Cacheable annotation?",
+   "vi": "Mình xử lý stampede trước đã. Không bật sync trong annotation Cacheable là xong sao?"
+  },
+  {
+   "s": "B",
+   "en": "It helps, but only inside one JVM. With twelve pods, we'd still run that two-second query twelve times instead of thousands. Better, but not solved.",
+   "vi": "Nó có giúp, nhưng chỉ trong phạm vi một JVM. Với mười hai pod, mình vẫn chạy query hai giây đó mười hai lần thay vì hàng nghìn lần. Đỡ hơn, nhưng chưa giải quyết hết."
+  },
+  {
+   "s": "C",
+   "en": "We could take a distributed lock in Redis, a set with NX and an expiry, so only one pod rebuilds the value.",
+   "vi": "Mình có thể dùng distributed lock trên Redis, một lệnh set với NX và thời gian hết hạn, để chỉ một pod dựng lại giá trị.",
+   "say": "We could take a distributed lock in Redis, a set with N X and an expiry, so only one pod rebuilds the value."
+  },
+  {
+   "s": "B",
+   "en": "Possible, but then every other pod has to wait or retry, and if the lock holder dies, we wait for the lock to expire. For one hot key, I'd rather it never expired.",
+   "vi": "Được, nhưng khi đó mọi pod khác phải chờ hoặc retry, và nếu pod giữ lock chết thì phải chờ lock hết hạn. Với một hot key duy nhất, mình muốn nó không bao giờ hết hạn thì hơn."
+  },
+  {
+   "s": "A",
+   "en": "Meaning what, exactly?",
+   "vi": "Cụ thể là sao?"
+  },
+  {
+   "s": "B",
+   "en": "A scheduled job refreshes top deals every five minutes, well before the ten-minute TTL. Readers always find a value, and sync stays as a backstop if the job ever fails.",
+   "vi": "Một job định kỳ làm mới top deals mỗi năm phút, trước hạn TTL mười phút khá xa. Người đọc lúc nào cũng có giá trị, còn sync vẫn giữ làm phương án dự phòng nếu job có lỗi."
+  },
+  {
+   "s": "C",
+   "en": "I like that. I assume the refresh runs on one pod only?",
+   "vi": "Mình thích cách đó. Chắc job làm mới chỉ chạy trên một pod thôi nhỉ?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, behind a scheduler lock. Even if two pods ran it, that's two queries every five minutes, not a stampede.",
+   "vi": "Đúng, có scheduler lock. Mà kể cả hai pod cùng chạy thì cũng chỉ là hai query mỗi năm phút, không phải stampede."
+  },
+  {
+   "s": "A",
+   "en": "OK. Now the scraper. If we start caching nulls, won't random IDs fill Redis with junk?",
+   "vi": "OK. Giờ tới con scraper. Nếu mình bắt đầu cache null, ID ngẫu nhiên có làm Redis đầy rác không?"
+  },
+  {
+   "s": "B",
+   "en": "Some, so we give them a short TTL, a minute or so. But you're right: with truly random IDs, almost every request is still a first miss.",
+   "vi": "Có một ít, nên mình cho chúng TTL ngắn, khoảng một phút. Nhưng bạn nói đúng: với ID ngẫu nhiên thật sự, gần như request nào cũng vẫn là lần miss đầu tiên."
+  },
+  {
+   "s": "C",
+   "en": "Then null caching is the wrong tool on its own. Our IDs follow a fixed format. Reject malformed ones in the controller, and rate-limit that client at the gateway.",
+   "vi": "Vậy riêng việc cache null là sai công cụ. ID của mình có format cố định. Từ chối các ID sai format ngay ở controller, và rate-limit client đó ở gateway."
+  },
+  {
+   "s": "A",
+   "en": "And if they switch to well-formed IDs that simply don't exist?",
+   "vi": "Còn nếu tụi nó chuyển sang dùng ID đúng format nhưng đơn giản là không tồn tại thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Then a Bloom filter of existing IDs in front of the database. It never turns away a real product; it just lets a few fake ones through.",
+   "vi": "Khi đó đặt một Bloom filter chứa các ID đang tồn tại trước database. Nó không bao giờ chặn nhầm sản phẩm thật, chỉ để lọt một vài ID giả thôi."
+  },
+  {
+   "s": "C",
+   "en": "Let's keep that in reserve. This week: the refresh job, sync as a backstop, short-lived null entries, ID validation and the rate limit. Emma, can you watch the sawtooth after the deploy?",
+   "vi": "Cái đó để dự phòng đã. Tuần này làm: job làm mới, sync làm dự phòng, entry null với TTL ngắn, kiểm tra ID và rate limit. Emma, bạn theo dõi hình răng cưa sau khi deploy nhé?"
+  },
+  {
+   "s": "A",
+   "en": "Will do. If the graph is flat by Friday, we close the incident.",
+   "vi": "Được. Nếu tới thứ Sáu biểu đồ phẳng lại thì mình đóng incident."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "sawtooth",
+   "pos": "noun",
+   "ipa": "/ˈsɑːtuːθ/",
+   "vi": "hình răng cưa (trên biểu đồ)",
+   "explain": "Biểu đồ tăng giảm đều đặn theo chu kỳ, thường là dấu hiệu của một việc lặp lại theo thời gian.",
+   "example": "The heap graph shows a sawtooth, which is normal for a healthy JVM.",
+   "exampleVi": "Biểu đồ heap có hình răng cưa, điều này bình thường với một JVM khỏe mạnh.",
+   "collocations": [
+    "a sawtooth pattern",
+    "perfect sawtooth",
+    "sawtooth on the graph"
+   ]
+  },
+  {
+   "w": "piles on",
+   "pos": "phrasal verb",
+   "ipa": "/paɪlz ɑːn/",
+   "vi": "dồn thêm vào",
+   "explain": "Thêm vào một tình huống vốn đã quá tải, làm nó tệ hơn.",
+   "example": "When the API slows down, every client retry piles on more load.",
+   "exampleVi": "Khi API chậm lại, mỗi lần client retry lại dồn thêm tải.",
+   "collocations": [
+    "piles on more load",
+    "everyone piles on",
+    "piles on top of"
+   ]
+  },
+  {
+   "w": "textbook",
+   "pos": "adjective",
+   "ipa": "/ˈtekstbʊk/",
+   "vi": "kinh điển, đúng như sách giáo khoa",
+   "explain": "Một ví dụ điển hình, giống hệt như mô tả trong tài liệu.",
+   "example": "That deadlock is a textbook example of locking rows in different orders.",
+   "exampleVi": "Cái deadlock đó là ví dụ kinh điển của việc khóa các dòng theo thứ tự khác nhau.",
+   "collocations": [
+    "a textbook case",
+    "textbook example",
+    "textbook mistake"
+   ]
+  },
+  {
+   "w": "cache stampede",
+   "pos": "noun phrase",
+   "ipa": "/kæʃ stæmˈpiːd/",
+   "vi": "cache stampede, nhiều request cùng ập vào khi cache hết hạn",
+   "explain": "Khi một key được dùng nhiều hết hạn, rất nhiều request cùng lúc bị miss và cùng tính lại giá trị từ database.",
+   "example": "Adding random jitter to TTLs helps prevent a cache stampede.",
+   "exampleVi": "Thêm jitter ngẫu nhiên vào TTL giúp tránh cache stampede.",
+   "collocations": [
+    "prevent a cache stampede",
+    "cause a cache stampede",
+    "cache stampede protection"
+   ]
+  },
+  {
+   "w": "cache penetration",
+   "pos": "noun phrase",
+   "ipa": "/kæʃ ˌpenəˈtreɪʃən/",
+   "vi": "cache penetration, request xuyên qua cache",
+   "explain": "Request cho dữ liệu không tồn tại nên không bao giờ có trong cache, lần nào cũng chạy xuống database.",
+   "example": "Caching empty results for a short time is a simple defense against cache penetration.",
+   "exampleVi": "Cache kết quả rỗng trong thời gian ngắn là cách phòng vệ đơn giản trước cache penetration.",
+   "collocations": [
+    "prevent cache penetration",
+    "cache penetration attack",
+    "defend against cache penetration"
+   ]
+  },
+  {
+   "w": "distributed lock",
+   "pos": "noun phrase",
+   "ipa": "/dɪˈstrɪbjuːtɪd lɑːk/",
+   "vi": "khóa phân tán",
+   "explain": "Một cơ chế khóa dùng chung giữa nhiều instance, để chỉ một instance được làm một việc tại một thời điểm.",
+   "example": "A distributed lock must have an expiry, or a crashed pod can hold it forever.",
+   "exampleVi": "Distributed lock phải có thời gian hết hạn, nếu không một pod bị crash có thể giữ nó mãi.",
+   "collocations": [
+    "take a distributed lock",
+    "release a distributed lock",
+    "distributed lock in Redis"
+   ]
+  },
+  {
+   "w": "malformed",
+   "pos": "adjective",
+   "ipa": "/ˌmælˈfɔːrmd/",
+   "vi": "sai định dạng",
+   "explain": "Dữ liệu không theo đúng format quy định, nên có thể từ chối ngay.",
+   "example": "The parser rejects malformed dates before they reach the database.",
+   "exampleVi": "Parser từ chối các ngày sai định dạng trước khi chúng tới database.",
+   "collocations": [
+    "malformed request",
+    "malformed input",
+    "reject malformed IDs"
+   ]
+  },
+  {
+   "w": "rate-limit",
+   "pos": "verb",
+   "ipa": "/ˈreɪt ˌlɪmɪt/",
+   "vi": "giới hạn tần suất request",
+   "explain": "Chỉ cho phép một client gửi một số request nhất định trong một khoảng thời gian.",
+   "example": "We rate-limit the public search API to fifty requests a minute per key.",
+   "exampleVi": "Tụi mình giới hạn API tìm kiếm công khai ở năm mươi request mỗi phút cho mỗi key.",
+   "collocations": [
+    "rate-limit a client",
+    "rate-limit at the gateway",
+    "get rate-limited"
+   ]
+  },
+  {
+   "w": "in reserve",
+   "pos": "phrase",
+   "ipa": "/ɪn rɪˈzɝːv/",
+   "vi": "để dành, dự phòng",
+   "explain": "Giữ lại một phương án để dùng sau nếu cần, chưa triển khai ngay.",
+   "example": "We keep two extra nodes in reserve for the holiday season.",
+   "exampleVi": "Tụi mình giữ hai node dự phòng cho mùa lễ.",
+   "collocations": [
+    "keep in reserve",
+    "hold in reserve",
+    "a plan in reserve"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Framework Reference: Declarative Annotation-based Caching (synchronized caching)",
+   "url": "https://docs.spring.io/spring-framework/reference/integration/cache/annotations.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Data Redis Reference: Redis Cache",
+   "url": "https://docs.spring.io/spring-data/redis/reference/redis/redis-cache.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Redis Docs: SET command",
+   "url": "https://redis.io/docs/latest/commands/set/",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

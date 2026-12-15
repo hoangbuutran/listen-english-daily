@@ -1,0 +1,235 @@
+{
+ "id": "gen-028",
+ "area": "general",
+ "group": "beginner",
+ "order": 128,
+ "level": "beginner",
+ "topic": "music",
+ "title": "What music do you like?",
+ "titleVi": "Bạn thích loại nhạc gì?",
+ "scenario": "On the bus, Tom asks his classmate Linh what she is listening to; she likes jazz, he plays rock drums, and she invites him to a free concert.",
+ "tags": [
+  "music",
+  "jazz",
+  "rock",
+  "concert",
+  "hobbies"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tom",
+   "gender": "male",
+   "role": "Classmate",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Classmate",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi, Linh. What are you listening to?",
+   "vi": "Chào Linh. Bạn đang nghe gì thế?"
+  },
+  {
+   "s": "B",
+   "en": "Oh, hi, Tom. It's jazz. Do you want to listen?",
+   "vi": "Ồ, chào Tom. Nhạc jazz đấy. Bạn muốn nghe thử không?"
+  },
+  {
+   "s": "A",
+   "en": "Sure. Hmm, it's slow, but I like it.",
+   "vi": "Ừ. Hừm, hơi chậm, nhưng mình thích."
+  },
+  {
+   "s": "B",
+   "en": "My grandpa loves jazz. I listen with him on Sundays.",
+   "vi": "Ông mình mê jazz lắm. Chủ nhật nào mình cũng nghe cùng ông."
+  },
+  {
+   "s": "A",
+   "en": "That's sweet. I usually listen to rock music.",
+   "vi": "Dễ thương ghê. Mình thì hay nghe nhạc rock."
+  },
+  {
+   "s": "B",
+   "en": "Really? Loud guitars and drums?",
+   "vi": "Thật à? Kiểu guitar với trống ầm ầm ấy hả?"
+  },
+  {
+   "s": "A",
+   "en": "Yes! I play the drums in a small band.",
+   "vi": "Đúng rồi! Mình chơi trống trong một ban nhạc nhỏ."
+  },
+  {
+   "s": "B",
+   "en": "No way! That's so cool. Do you sing too?",
+   "vi": "Thật hả! Ngầu quá. Bạn có hát luôn không?"
+  },
+  {
+   "s": "A",
+   "en": "No, I'm a terrible singer. What's your favorite song?",
+   "vi": "Không, mình hát dở tệ. Bài bạn thích nhất là bài nào?"
+  },
+  {
+   "s": "B",
+   "en": "It changes every week. Right now, it's this one.",
+   "vi": "Tuần nào cũng đổi. Bây giờ là bài này nè."
+  },
+  {
+   "s": "A",
+   "en": "Who's the singer?",
+   "vi": "Ai hát vậy?"
+  },
+  {
+   "s": "B",
+   "en": "Nobody. It's just piano and saxophone.",
+   "vi": "Không ai hát cả. Chỉ có piano với saxophone thôi."
+  },
+  {
+   "s": "A",
+   "en": "I want to hear more jazz. Any ideas?",
+   "vi": "Mình muốn nghe thêm jazz. Bạn có gợi ý gì không?"
+  },
+  {
+   "s": "B",
+   "en": "There's a free concert in the park on Saturday.",
+   "vi": "Thứ Bảy này có buổi hòa nhạc miễn phí trong công viên đó."
+  },
+  {
+   "s": "A",
+   "en": "Great! Can I come with you?",
+   "vi": "Hay quá! Mình đi cùng bạn được không?"
+  },
+  {
+   "s": "B",
+   "en": "Of course. And next time, you play me some rock!",
+   "vi": "Tất nhiên rồi. Lần sau bạn cho mình nghe rock nhé!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "listen to",
+   "pos": "phrasal verb",
+   "ipa": "/ˈlɪsən tuː/",
+   "vi": "nghe (nhạc, ai đó)",
+   "explain": "Dùng khi bạn chú ý nghe nhạc, âm thanh hoặc người khác nói; nhớ có \"to\" trước tân ngữ.",
+   "example": "I listen to the radio in the kitchen.",
+   "exampleVi": "Mình nghe radio trong bếp.",
+   "collocations": [
+    "listen to music",
+    "listen to the radio",
+    "listen to a podcast"
+   ]
+  },
+  {
+   "w": "jazz",
+   "pos": "noun",
+   "ipa": "/dʒæz/",
+   "vi": "nhạc jazz",
+   "explain": "Một thể loại nhạc bắt nguồn từ Mỹ, thường có piano, kèn và nhịp điệu khá tự do.",
+   "example": "My dad plays jazz on the piano.",
+   "exampleVi": "Bố mình chơi nhạc jazz bằng đàn piano.",
+   "collocations": [
+    "jazz music",
+    "a jazz club",
+    "a jazz singer"
+   ]
+  },
+  {
+   "w": "rock music",
+   "pos": "noun phrase",
+   "ipa": "/ˈrɑːk ˌmjuːzɪk/",
+   "vi": "nhạc rock",
+   "explain": "Thể loại nhạc mạnh, thường có guitar điện và trống.",
+   "example": "My brother plays rock music very loud.",
+   "exampleVi": "Anh mình mở nhạc rock rất to.",
+   "collocations": [
+    "listen to rock music",
+    "a rock band",
+    "a rock concert"
+   ]
+  },
+  {
+   "w": "play the drums",
+   "pos": "verb phrase",
+   "ipa": "/pleɪ ðə drʌmz/",
+   "vi": "chơi trống",
+   "explain": "Dùng \"play the\" + tên nhạc cụ để nói ai đó chơi nhạc cụ đó.",
+   "example": "She wants to learn to play the drums.",
+   "exampleVi": "Cô ấy muốn học chơi trống.",
+   "collocations": [
+    "play the guitar",
+    "play the piano",
+    "play the violin"
+   ]
+  },
+  {
+   "w": "band",
+   "pos": "noun",
+   "ipa": "/bænd/",
+   "vi": "ban nhạc",
+   "explain": "Một nhóm người cùng chơi nhạc với nhau.",
+   "example": "His band plays at a café every Friday.",
+   "exampleVi": "Ban nhạc của anh ấy chơi ở một quán cà phê mỗi thứ Sáu.",
+   "collocations": [
+    "a rock band",
+    "join a band",
+    "start a band"
+   ]
+  },
+  {
+   "w": "singer",
+   "pos": "noun",
+   "ipa": "/ˈsɪŋər/",
+   "vi": "ca sĩ, người hát",
+   "explain": "Người hát, có thể là ca sĩ chuyên nghiệp hoặc chỉ là người hát hay hay dở.",
+   "example": "Her mom is a great singer.",
+   "exampleVi": "Mẹ cô ấy hát rất hay.",
+   "collocations": [
+    "a great singer",
+    "a famous singer",
+    "the lead singer"
+   ]
+  },
+  {
+   "w": "favorite song",
+   "pos": "noun phrase",
+   "ipa": "/ˌfeɪvərɪt ˈsɔːŋ/",
+   "vi": "bài hát yêu thích",
+   "explain": "Bài hát mà bạn thích nhất.",
+   "example": "This is my favorite song from the movie.",
+   "exampleVi": "Đây là bài mình thích nhất trong bộ phim.",
+   "collocations": [
+    "my favorite song",
+    "play your favorite song",
+    "an old favorite song"
+   ]
+  },
+  {
+   "w": "concert",
+   "pos": "noun",
+   "ipa": "/ˈkɑːnsərt/",
+   "vi": "buổi hòa nhạc",
+   "explain": "Buổi biểu diễn âm nhạc trước khán giả.",
+   "example": "We have tickets for a concert in March.",
+   "exampleVi": "Tụi mình có vé một buổi hòa nhạc vào tháng Ba.",
+   "collocations": [
+    "a free concert",
+    "go to a concert",
+    "a concert ticket"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

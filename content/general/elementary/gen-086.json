@@ -1,0 +1,253 @@
+{
+ "id": "gen-086",
+ "area": "general",
+ "group": "elementary",
+ "order": 186,
+ "level": "elementary",
+ "topic": "Cuộc gọi lỡ",
+ "title": "Calling back a missed call",
+ "titleVi": "Gọi lại một cuộc gọi nhỡ",
+ "scenario": "A woman calls back an unknown number after a meeting and finds a delivery driver waiting outside her building with a parcel.",
+ "tags": [
+  "missed call",
+  "phone call",
+  "delivery",
+  "parcel"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Amy",
+   "gender": "female",
+   "role": "Office worker",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Tony",
+   "gender": "male",
+   "role": "Delivery driver",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Hello?",
+   "vi": "Alo?"
+  },
+  {
+   "s": "A",
+   "en": "Hi. I've got a missed call from this number. Who's this, please?",
+   "vi": "Chào anh. Tôi có một cuộc gọi nhỡ từ số này. Cho hỏi ai vậy ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Oh, hi! This is Tony from Quick Parcel. Are you Amy Clark?",
+   "vi": "À, chào chị! Tôi là Tony bên Quick Parcel. Chị là Amy Clark phải không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, that's me. Sorry I missed your call. I was in a meeting.",
+   "vi": "Vâng, tôi đây. Xin lỗi đã không nghe máy. Lúc nãy tôi đang họp."
+  },
+  {
+   "s": "B",
+   "en": "No problem. I have a package for you. I'm outside your building now.",
+   "vi": "Không sao. Tôi có một gói hàng cho chị. Tôi đang ở trước tòa nhà của chị."
+  },
+  {
+   "s": "A",
+   "en": "Oh no, I'm at work. I won't be home until six.",
+   "vi": "Ôi, tôi đang ở chỗ làm. Sáu giờ tôi mới về nhà."
+  },
+  {
+   "s": "B",
+   "en": "I see. It needs a signature, so I can't leave it at the door.",
+   "vi": "Vậy à. Gói này cần ký nhận, nên tôi không để trước cửa được."
+  },
+  {
+   "s": "A",
+   "en": "Could my neighbor sign for it? She's in apartment four.",
+   "vi": "Hàng xóm của tôi ký nhận thay được không? Cô ấy ở căn hộ số bốn."
+  },
+  {
+   "s": "B",
+   "en": "Sure, if she's home. Hold on, I'll knock on her door.",
+   "vi": "Được chứ, nếu cô ấy có nhà. Chờ chút, tôi gõ cửa nhà cô ấy."
+  },
+  {
+   "s": "A",
+   "en": "Thank you so much.",
+   "vi": "Cảm ơn anh nhiều."
+  },
+  {
+   "s": "B",
+   "en": "Hmm, nobody's answering. I'm sorry.",
+   "vi": "Hừm, không ai ra mở cửa. Tiếc quá."
+  },
+  {
+   "s": "A",
+   "en": "Oh dear. So what happens now?",
+   "vi": "Trời ơi. Vậy giờ tính sao anh?"
+  },
+  {
+   "s": "B",
+   "en": "I'll take it to the Main Street post office. You can pick it up tomorrow.",
+   "vi": "Tôi sẽ gửi nó ở bưu điện đường Main. Mai chị qua đó lấy nhé."
+  },
+  {
+   "s": "A",
+   "en": "That's fine. What time does it open?",
+   "vi": "Vậy cũng được. Bưu điện mấy giờ mở cửa anh?"
+  },
+  {
+   "s": "B",
+   "en": "At nine. Just bring your ID.",
+   "vi": "Chín giờ. Chị nhớ mang theo giấy tờ tùy thân là được."
+  },
+  {
+   "s": "A",
+   "en": "Great. Thanks for calling me, Tony.",
+   "vi": "Tốt quá. Cảm ơn anh đã gọi cho tôi nhé, anh Tony."
+  },
+  {
+   "s": "B",
+   "en": "You're welcome. Enjoy the rest of your day.",
+   "vi": "Không có gì. Chúc chị một ngày vui vẻ nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "missed call",
+   "pos": "noun phrase",
+   "ipa": "/ˌmɪst ˈkɔːl/",
+   "vi": "cuộc gọi nhỡ",
+   "explain": "Cuộc gọi đến mà mình không kịp nghe máy.",
+   "example": "I had three missed calls from my mom this morning.",
+   "exampleVi": "Sáng nay mình có ba cuộc gọi nhỡ của mẹ.",
+   "collocations": [
+    "a missed call",
+    "check your missed calls",
+    "return a missed call"
+   ]
+  },
+  {
+   "w": "Sorry I missed your call",
+   "pos": "phrase",
+   "ipa": "/ˈsɑːri aɪ mɪst jɔːr ˈkɔːl/",
+   "vi": "Xin lỗi tôi đã không nghe máy",
+   "explain": "Câu mở đầu lịch sự khi mình gọi lại cho ai đó.",
+   "example": "Hi, Paul. Sorry I missed your call. I was driving.",
+   "exampleVi": "Chào Paul. Xin lỗi mình không nghe máy được. Lúc nãy mình đang lái xe.",
+   "collocations": [
+    "miss a call",
+    "Sorry I missed you.",
+    "return someone's call"
+   ]
+  },
+  {
+   "w": "package",
+   "pos": "noun",
+   "ipa": "/ˈpækɪdʒ/",
+   "vi": "gói hàng, bưu kiện",
+   "explain": "Hộp hoặc gói đồ được gửi qua đường bưu điện hay giao hàng.",
+   "example": "My package arrived two days early.",
+   "exampleVi": "Gói hàng của mình tới sớm hai ngày.",
+   "collocations": [
+    "deliver a package",
+    "send a package",
+    "track a package"
+   ]
+  },
+  {
+   "w": "won't be home until",
+   "pos": "phrase",
+   "ipa": "/woʊnt bi ˈhoʊm ənˈtɪl/",
+   "vi": "phải đến ... mới về nhà",
+   "explain": "Nói thời điểm sớm nhất mình có mặt ở nhà.",
+   "example": "I won't be home until late, so don't wait for me for dinner.",
+   "exampleVi": "Tối nay mình về muộn, nên đừng đợi mình ăn cơm nhé.",
+   "collocations": [
+    "won't be back until",
+    "not until six",
+    "home by six"
+   ]
+  },
+  {
+   "w": "signature",
+   "pos": "noun",
+   "ipa": "/ˈsɪɡnətʃər/",
+   "vi": "chữ ký",
+   "explain": "Tên của mình được ký bằng tay để xác nhận.",
+   "example": "Please put your signature at the bottom of the form.",
+   "exampleVi": "Vui lòng ký tên ở cuối tờ đơn.",
+   "collocations": [
+    "need a signature",
+    "put your signature",
+    "a digital signature"
+   ]
+  },
+  {
+   "w": "sign for",
+   "pos": "phrasal verb",
+   "ipa": "/saɪn fɔːr/",
+   "vi": "ký nhận (hàng)",
+   "explain": "Ký tên để xác nhận đã nhận được gói hàng.",
+   "example": "The receptionist can sign for any packages while I'm away.",
+   "exampleVi": "Lễ tân có thể ký nhận mọi gói hàng khi tôi đi vắng.",
+   "collocations": [
+    "sign for a package",
+    "sign for a delivery",
+    "someone has to sign for it"
+   ]
+  },
+  {
+   "w": "knock on",
+   "pos": "verb phrase",
+   "ipa": "/ˈnɑːk ɑːn/",
+   "vi": "gõ (cửa)",
+   "explain": "Dùng tay gõ vào cửa để người bên trong biết.",
+   "example": "Please knock on the door before you come in.",
+   "exampleVi": "Làm ơn gõ cửa trước khi vào.",
+   "collocations": [
+    "knock on the door",
+    "knock twice",
+    "knock loudly"
+   ]
+  },
+  {
+   "w": "pick it up",
+   "pos": "phrasal verb",
+   "ipa": "/pɪk ɪt ˈʌp/",
+   "vi": "đến lấy (đồ, hàng)",
+   "explain": "Đến một chỗ để nhận lại hoặc lấy đồ của mình.",
+   "example": "Your dry cleaning is ready. You can pick it up after three.",
+   "exampleVi": "Đồ giặt khô của anh xong rồi. Sau ba giờ anh qua lấy nhé.",
+   "collocations": [
+    "pick up a parcel",
+    "pick it up tomorrow",
+    "ready to pick up"
+   ]
+  },
+  {
+   "w": "ID",
+   "pos": "noun",
+   "ipa": "/ˌaɪˈdiː/",
+   "vi": "giấy tờ tùy thân",
+   "explain": "Giấy tờ có ảnh và tên để chứng minh bạn là ai, như căn cước, hộ chiếu.",
+   "example": "You need to show your ID at the bank.",
+   "exampleVi": "Ở ngân hàng bạn phải xuất trình giấy tờ tùy thân.",
+   "collocations": [
+    "show your ID",
+    "a photo ID",
+    "bring your ID"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

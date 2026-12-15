@@ -1,0 +1,274 @@
+{
+ "id": "it-java-007",
+ "area": "it",
+ "group": "java-backend",
+ "order": 7,
+ "level": "upper-intermediate",
+ "topic": "core-java-jvm",
+ "title": "Synchronization and Thread Safety",
+ "titleVi": "Đồng bộ hóa và Thread Safety",
+ "scenario": "In a code review, a senior developer shows a teammate why a HashMap of usage counters in a singleton Spring service loses billing updates, and they compare synchronized, volatile and a ConcurrentHashMap of LongAdder.",
+ "tags": [
+  "concurrency",
+  "thread-safety",
+  "code-review",
+  "spring",
+  "atomic",
+  "billing"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Anna",
+   "gender": "female",
+   "role": "Senior backend developer",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Sam",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Sam, I'm reviewing your usage counter PR. Before I approve it, can we talk about the HashMap in UsageTracker?",
+   "vi": "Sam, mình đang review PR usage counter của bạn. Trước khi approve, mình nói chuyện về cái HashMap trong UsageTracker chút được không?",
+   "say": "Sam, I'm reviewing your usage counter PR. Before I approve it, can we talk about the hash map in the usage tracker?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. It just counts API calls per customer, so we can bill them at the end of the month. What's wrong with it?",
+   "vi": "Được chứ. Nó chỉ đếm số lần gọi API của từng khách hàng, để cuối tháng tính tiền thôi. Có vấn đề gì à?"
+  },
+  {
+   "s": "A",
+   "en": "UsageTracker is a Spring service, so it's a singleton. Every request thread shares that one map.",
+   "vi": "UsageTracker là một Spring service, nên nó là singleton. Mọi request thread đều dùng chung cái map đó.",
+   "say": "The usage tracker is a Spring service, so it's a singleton. Every request thread shares that one map."
+  },
+  {
+   "s": "B",
+   "en": "Right, but each call only does a get and a put. It's a tiny operation.",
+   "vi": "Ừ, nhưng mỗi lần gọi chỉ có một lệnh get và một lệnh put. Thao tác bé tí mà."
+  },
+  {
+   "s": "A",
+   "en": "Tiny, but not atomic. Two threads can both read forty-two, both write forty-three, and one call simply vanishes.",
+   "vi": "Bé thật, nhưng không atomic. Hai thread có thể cùng đọc được bốn mươi hai, cùng ghi bốn mươi ba, và một lần gọi biến mất luôn."
+  },
+  {
+   "s": "B",
+   "en": "Hmm. That might explain the QA ticket. They sent ten thousand requests in a test, and we counted about nine thousand eight hundred and seventy.",
+   "vi": "Hừm. Vậy chắc giải thích được cái ticket của QA. Họ gửi mười nghìn request trong một bài test, còn mình đếm được khoảng chín nghìn tám trăm bảy mươi."
+  },
+  {
+   "s": "A",
+   "en": "There you go. And a plain HashMap can do worse than that: concurrent puts during a resize can corrupt the map itself.",
+   "vi": "Đúng nó rồi. Mà HashMap thường còn có thể tệ hơn: put đồng thời trong lúc resize có thể làm hỏng luôn cấu trúc của map."
+  },
+  {
+   "s": "B",
+   "en": "Okay, what if I mark the increment method synchronized? Then only one thread at a time can touch the map.",
+   "vi": "Thế nếu mình đánh dấu method increment là synchronized thì sao? Khi đó mỗi lúc chỉ có một thread được đụng vào map."
+  },
+  {
+   "s": "A",
+   "en": "That's correct, and probably fast enough today. But every request thread would queue up behind one global lock, and that becomes a bottleneck as traffic grows.",
+   "vi": "Như vậy thì đúng, và chắc giờ vẫn đủ nhanh. Nhưng mọi request thread sẽ phải xếp hàng chờ sau một cái lock chung duy nhất, và khi traffic tăng thì nó thành nút cổ chai."
+  },
+  {
+   "s": "B",
+   "en": "What about making the field volatile? I've seen that in a few places in our codebase.",
+   "vi": "Còn khai báo field là volatile thì sao? Mình thấy trong codebase có vài chỗ làm vậy."
+  },
+  {
+   "s": "A",
+   "en": "Volatile only guarantees that other threads see the latest write. It doesn't turn read, add and write into one step, so you'd still lose updates.",
+   "vi": "Volatile chỉ đảm bảo các thread khác thấy được lần ghi mới nhất. Nó không gộp đọc, cộng và ghi thành một bước, nên bạn vẫn bị mất update."
+  },
+  {
+   "s": "B",
+   "en": "So I need something that's thread-safe by design. ConcurrentHashMap?",
+   "vi": "Vậy mình cần thứ gì đó thread-safe ngay từ thiết kế. ConcurrentHashMap nhé?",
+   "say": "So I need something that's thread-safe by design. A concurrent hash map?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, with a LongAdder as the value. computeIfAbsent creates each counter once, and increment stays safe and cheap, even under heavy contention.",
+   "vi": "Đúng, với value là một LongAdder. computeIfAbsent tạo mỗi counter đúng một lần, còn increment vẫn an toàn và rẻ, kể cả khi contention cao.",
+   "say": "Yes, with a long adder as the value. Compute if absent creates each counter once, and increment stays safe and cheap, even under heavy contention."
+  },
+  {
+   "s": "B",
+   "en": "Why LongAdder and not AtomicLong?",
+   "vi": "Sao lại là LongAdder mà không phải AtomicLong?",
+   "say": "Why a long adder and not an atomic long?"
+  },
+  {
+   "s": "A",
+   "en": "Both are correct. LongAdder spreads updates across internal cells, so it scales better when many threads hit one customer. Reading the total costs a little more.",
+   "vi": "Cả hai đều đúng. LongAdder chia update ra nhiều ô bên trong, nên scale tốt hơn khi nhiều thread cùng cập nhật một khách hàng. Đọc tổng thì tốn hơn một chút.",
+   "say": "Both are correct. A long adder spreads updates across internal cells, so it scales better when many threads hit one customer. Reading the total costs a little more."
+  },
+  {
+   "s": "B",
+   "en": "Makes sense. And I should prove it, not just trust it. I'll add a test with thirty-two threads hammering the same customer.",
+   "vi": "Hợp lý. Mà mình nên chứng minh chứ không chỉ tin. Mình sẽ thêm test với ba mươi hai thread cùng dồn dập gọi cho một khách hàng."
+  },
+  {
+   "s": "A",
+   "en": "Good. Assert the exact total, not something roughly right. For billing, being off by a hundred and thirty calls is a bug, not noise.",
+   "vi": "Tốt. Assert đúng con số tổng chính xác, đừng chấp nhận gần đúng. Với chuyện tính tiền, lệch một trăm ba mươi lần gọi là bug chứ không phải sai số."
+  },
+  {
+   "s": "B",
+   "en": "Agreed. I'll push the fix and ask you to review again this afternoon.",
+   "vi": "Đồng ý. Chiều nay mình push bản sửa rồi nhờ bạn review lại nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "singleton",
+   "pos": "noun",
+   "ipa": "/ˈsɪŋɡəltən/",
+   "vi": "singleton (chỉ có một instance)",
+   "explain": "Bean mặc định trong Spring chỉ có một instance, dùng chung cho mọi request.",
+   "example": "Because the controller is a singleton, never store request data in its fields.",
+   "exampleVi": "Vì controller là singleton, đừng bao giờ lưu dữ liệu của request vào field của nó.",
+   "collocations": [
+    "singleton bean",
+    "singleton scope"
+   ]
+  },
+  {
+   "w": "atomic",
+   "pos": "adjective",
+   "ipa": "/əˈtɑːmɪk/",
+   "vi": "nguyên tử, không thể chia nhỏ",
+   "explain": "Thao tác diễn ra trọn vẹn một lần, không thread nào chen vào giữa được.",
+   "example": "Incrementing a plain int field is not atomic in Java.",
+   "exampleVi": "Tăng giá trị một field int thường trong Java không phải là thao tác atomic.",
+   "collocations": [
+    "atomic operation",
+    "atomic update",
+    "atomic counter"
+   ]
+  },
+  {
+   "w": "lose updates",
+   "pos": "verb phrase",
+   "ipa": "/luːz ˈʌpdeɪts/",
+   "vi": "mất cập nhật",
+   "explain": "Khi hai thread ghi đè lên nhau, một trong hai thay đổi bị mất mà không báo lỗi.",
+   "example": "Without locking, two editors saving at once will lose updates.",
+   "exampleVi": "Không có lock thì hai người cùng lưu một lúc sẽ bị mất cập nhật.",
+   "collocations": [
+    "lost update problem",
+    "silently lose updates"
+   ]
+  },
+  {
+   "w": "queue up",
+   "pos": "phrasal verb",
+   "ipa": "/kjuː ʌp/",
+   "vi": "xếp hàng chờ",
+   "explain": "Các thread hay request phải đợi lần lượt để dùng một tài nguyên.",
+   "example": "During the sale, requests queue up behind the slow payment call.",
+   "exampleVi": "Trong đợt sale, request xếp hàng chờ sau lời gọi thanh toán chậm.",
+   "collocations": [
+    "queue up behind",
+    "requests queue up"
+   ]
+  },
+  {
+   "w": "bottleneck",
+   "pos": "noun",
+   "ipa": "/ˈbɑːtəlnek/",
+   "vi": "nút cổ chai",
+   "explain": "Điểm chậm nhất trong hệ thống, giới hạn tốc độ của toàn bộ luồng xử lý.",
+   "example": "The single database writer became the bottleneck once traffic doubled.",
+   "exampleVi": "Khi traffic tăng gấp đôi, con database ghi duy nhất trở thành nút cổ chai.",
+   "collocations": [
+    "become a bottleneck",
+    "find the bottleneck",
+    "performance bottleneck"
+   ]
+  },
+  {
+   "w": "thread-safe",
+   "pos": "adjective",
+   "ipa": "/ˈθred seɪf/",
+   "vi": "an toàn khi dùng đa luồng",
+   "explain": "Có thể được nhiều thread dùng cùng lúc mà vẫn cho kết quả đúng.",
+   "example": "DateTimeFormatter is thread-safe, unlike the old SimpleDateFormat.",
+   "exampleVi": "DateTimeFormatter thread-safe, không như SimpleDateFormat cũ.",
+   "collocations": [
+    "thread-safe class",
+    "not thread-safe",
+    "make it thread-safe"
+   ]
+  },
+  {
+   "w": "by design",
+   "pos": "phrase",
+   "ipa": "/baɪ dɪˈzaɪn/",
+   "vi": "do thiết kế, có chủ đích",
+   "explain": "Một tính chất có được ngay từ cách thiết kế, không phải tình cờ.",
+   "example": "The event log is append-only by design, so nothing is ever overwritten.",
+   "exampleVi": "Event log chỉ cho ghi thêm theo thiết kế, nên không có gì bị ghi đè.",
+   "collocations": [
+    "safe by design",
+    "slow by design"
+   ]
+  },
+  {
+   "w": "contention",
+   "pos": "noun",
+   "ipa": "/kənˈtenʃən/",
+   "vi": "tranh chấp tài nguyên",
+   "explain": "Nhiều thread cùng cố truy cập một tài nguyên dùng chung, như lock hay biến đếm.",
+   "example": "Lock contention went up sharply after we added more worker threads.",
+   "exampleVi": "Tranh chấp lock tăng vọt sau khi bọn mình thêm worker thread.",
+   "collocations": [
+    "lock contention",
+    "high contention",
+    "reduce contention"
+   ]
+  },
+  {
+   "w": "hammering",
+   "pos": "verb",
+   "ipa": "/ˈhæmərɪŋ/",
+   "vi": "dồn dập gọi, nã liên tục",
+   "explain": "Gửi rất nhiều request hoặc thao tác liên tục vào cùng một chỗ.",
+   "example": "A buggy client was hammering our search endpoint all night.",
+   "exampleVi": "Một client bị lỗi đã nã liên tục vào endpoint search của mình suốt đêm.",
+   "collocations": [
+    "hammering the database",
+    "hammer the API"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Java SE 21 API — LongAdder",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "The Java Tutorials — Memory Consistency Errors",
+   "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/memconsist.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

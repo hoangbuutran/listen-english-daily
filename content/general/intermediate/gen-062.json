@@ -1,0 +1,259 @@
+{
+ "id": "gen-062",
+ "area": "general",
+ "group": "intermediate",
+ "order": 162,
+ "level": "intermediate",
+ "topic": "travel",
+ "title": "Booking rooms for an anniversary trip",
+ "titleVi": "Đặt phòng khách sạn cho chuyến đi mừng kỷ niệm",
+ "scenario": "A woman phones a seaside hotel to book two rooms for her parents' fortieth wedding anniversary, asks about a sea view, cancellation and a surprise cake, and adds an extra night.",
+ "tags": [
+  "travel",
+  "hotel",
+  "booking",
+  "phone call",
+  "family"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Oliver",
+   "gender": "male",
+   "role": "Hotel receptionist",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Megan",
+   "gender": "female",
+   "role": "Caller booking rooms",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Good afternoon, Sunset Bay Hotel, Oliver speaking. How can I help?",
+   "vi": "Xin chào, khách sạn Sunset Bay xin nghe, tôi là Oliver. Tôi có thể giúp gì ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Hi, I'd like to book two rooms for the weekend of the twelfth. It's my parents' fortieth anniversary.",
+   "vi": "Chào anh, tôi muốn đặt hai phòng vào cuối tuần ngày mười hai. Đó là kỷ niệm bốn mươi năm ngày cưới của bố mẹ tôi."
+  },
+  {
+   "s": "A",
+   "en": "How lovely! Let me check availability. Is that Friday and Saturday night?",
+   "vi": "Tuyệt quá! Để tôi kiểm tra phòng trống. Vậy là tối thứ Sáu và thứ Bảy phải không chị?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, two nights. Ideally, I'd like a room with a sea view for my parents.",
+   "vi": "Vâng, hai đêm. Nếu được thì tôi muốn một phòng nhìn ra biển cho bố mẹ tôi."
+  },
+  {
+   "s": "A",
+   "en": "We have one sea view room left. It's a bit pricier, a hundred and eighty dollars a night.",
+   "vi": "Chúng tôi còn đúng một phòng hướng biển. Giá hơi cao hơn một chút, một trăm tám mươi đô một đêm."
+  },
+  {
+   "s": "B",
+   "en": "That's fine, it's a special occasion. And a standard room for me and my husband.",
+   "vi": "Không sao, dịp đặc biệt mà. Thêm một phòng tiêu chuẩn cho tôi và chồng tôi nữa."
+  },
+  {
+   "s": "A",
+   "en": "No problem. Would you like the rooms next to each other?",
+   "vi": "Không vấn đề gì. Chị có muốn hai phòng sát nhau không?"
+  },
+  {
+   "s": "B",
+   "en": "Close by would be nice, but not connecting. My dad snores like a train.",
+   "vi": "Gần nhau thì tốt, nhưng đừng thông nhau. Bố tôi ngáy to như tàu hỏa."
+  },
+  {
+   "s": "A",
+   "en": "Ha, understood. I'll put you on the same floor, a few doors apart.",
+   "vi": "Haha, tôi hiểu rồi. Tôi sẽ xếp cùng tầng, cách nhau vài phòng."
+  },
+  {
+   "s": "B",
+   "en": "Perfect. Does the price include breakfast?",
+   "vi": "Tuyệt. Giá phòng đã gồm bữa sáng chưa anh?"
+  },
+  {
+   "s": "A",
+   "en": "It does. And if you tell us when they're having dinner, our restaurant can bring out a small cake.",
+   "vi": "Có ạ. Và nếu chị cho chúng tôi biết khi nào hai bác ăn tối, nhà hàng có thể mang ra một chiếc bánh nhỏ."
+  },
+  {
+   "s": "B",
+   "en": "Oh, that would be wonderful. They'll love that. What's your cancellation policy?",
+   "vi": "Ôi, vậy thì tuyệt quá. Bố mẹ tôi sẽ thích lắm. Chính sách hủy phòng bên anh thế nào?"
+  },
+  {
+   "s": "A",
+   "en": "You can cancel free of charge up to forty-eight hours before you arrive.",
+   "vi": "Chị có thể hủy miễn phí nếu báo trước giờ nhận phòng ít nhất bốn mươi tám tiếng."
+  },
+  {
+   "s": "B",
+   "en": "Great. Do you need a deposit now?",
+   "vi": "Tốt quá. Bây giờ tôi có cần đặt cọc không?"
+  },
+  {
+   "s": "A",
+   "en": "Just a card to secure the booking. We won't charge it until you check out.",
+   "vi": "Chỉ cần thông tin thẻ để giữ chỗ thôi. Khi chị trả phòng chúng tôi mới trừ tiền."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Actually, wait. Could we make it Thursday to Sunday instead? Three nights?",
+   "vi": "Được. À, khoan đã. Tôi đổi thành từ thứ Năm đến Chủ nhật được không? Ba đêm ấy?"
+  },
+  {
+   "s": "A",
+   "en": "Let me see... Yes, both rooms are available on Thursday as well. You're in luck.",
+   "vi": "Để tôi xem... Vâng, tối thứ Năm cả hai phòng cũng còn trống. Chị may đấy."
+  },
+  {
+   "s": "B",
+   "en": "Fantastic. Okay, I've got my card ready.",
+   "vi": "Tuyệt vời. Được rồi, tôi cầm sẵn thẻ đây."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "availability",
+   "pos": "noun",
+   "ipa": "/əˌveɪləˈbɪləti/",
+   "vi": "tình trạng còn trống (phòng, chỗ)",
+   "explain": "Việc phòng, vé hay chỗ ngồi còn trống để đặt hay không.",
+   "example": "Can you check availability for the first week of May?",
+   "exampleVi": "Anh kiểm tra giúp tôi còn phòng trống tuần đầu tháng Năm không?",
+   "collocations": [
+    "check availability",
+    "subject to availability",
+    "room availability"
+   ]
+  },
+  {
+   "w": "sea view",
+   "pos": "noun phrase",
+   "ipa": "/ˌsiː ˈvjuː/",
+   "vi": "hướng biển, nhìn ra biển",
+   "explain": "Phòng hoặc chỗ ngồi có thể nhìn thấy biển.",
+   "example": "We paid a little more for a room with a sea view.",
+   "exampleVi": "Tụi mình trả thêm chút tiền để lấy phòng hướng biển.",
+   "collocations": [
+    "a room with a sea view",
+    "a sea view balcony",
+    "ask for a sea view"
+   ]
+  },
+  {
+   "w": "pricier",
+   "pos": "adjective",
+   "ipa": "/ˈpraɪsiər/",
+   "vi": "đắt hơn",
+   "explain": "Dạng so sánh của pricey, cách nói thân mật của expensive.",
+   "example": "The restaurants near the beach are pricier than the ones in town.",
+   "exampleVi": "Nhà hàng gần biển đắt hơn mấy quán trong thị trấn.",
+   "collocations": [
+    "a bit pricier",
+    "much pricier",
+    "pricier than expected"
+   ]
+  },
+  {
+   "w": "special occasion",
+   "pos": "noun phrase",
+   "ipa": "/ˌspeʃəl əˈkeɪʒən/",
+   "vi": "dịp đặc biệt",
+   "explain": "Một sự kiện quan trọng như sinh nhật, kỷ niệm ngày cưới.",
+   "example": "We only open this bottle of wine for a special occasion.",
+   "exampleVi": "Nhà mình chỉ mở chai rượu này vào dịp đặc biệt.",
+   "collocations": [
+    "for a special occasion",
+    "celebrate a special occasion",
+    "dress up for a special occasion"
+   ]
+  },
+  {
+   "w": "connecting",
+   "pos": "adjective",
+   "ipa": "/kəˈnektɪŋ/",
+   "vi": "thông nhau (phòng)",
+   "explain": "Connecting rooms là hai phòng khách sạn có cửa thông sang nhau bên trong.",
+   "example": "Families with kids often ask for connecting rooms.",
+   "exampleVi": "Các gia đình có con nhỏ thường xin phòng thông nhau.",
+   "collocations": [
+    "connecting rooms",
+    "a connecting door",
+    "a connecting flight"
+   ]
+  },
+  {
+   "w": "cancellation policy",
+   "pos": "noun phrase",
+   "ipa": "/ˌkænsəˈleɪʃən ˌpɑːləsi/",
+   "vi": "chính sách hủy (đặt chỗ)",
+   "explain": "Các quy định về việc hủy đặt phòng, đặt vé và có mất tiền hay không.",
+   "example": "Read the cancellation policy before you pay for the tour.",
+   "exampleVi": "Hãy đọc chính sách hủy trước khi trả tiền tour.",
+   "collocations": [
+    "a flexible cancellation policy",
+    "a strict cancellation policy",
+    "check the cancellation policy"
+   ]
+  },
+  {
+   "w": "free of charge",
+   "pos": "phrase",
+   "ipa": "/ˌfriː əv ˈtʃɑːrdʒ/",
+   "vi": "miễn phí",
+   "explain": "Không mất tiền, cách nói hơi trang trọng của free.",
+   "example": "Children under five can travel free of charge.",
+   "exampleVi": "Trẻ em dưới năm tuổi được đi miễn phí.",
+   "collocations": [
+    "completely free of charge",
+    "repair it free of charge",
+    "delivered free of charge"
+   ]
+  },
+  {
+   "w": "secure the booking",
+   "pos": "phrase",
+   "ipa": "/sɪˈkjʊr ðə ˈbʊkɪŋ/",
+   "vi": "giữ chỗ, đảm bảo việc đặt chỗ",
+   "explain": "Đưa thông tin thẻ hoặc tiền cọc để chắc chắn chỗ đã đặt được giữ cho mình.",
+   "example": "You need to pay ten percent to secure the booking.",
+   "exampleVi": "Bạn cần trả mười phần trăm để giữ chỗ.",
+   "collocations": [
+    "secure a table",
+    "secure a place",
+    "secure the booking with a card"
+   ]
+  },
+  {
+   "w": "you're in luck",
+   "pos": "expression",
+   "ipa": "/jʊr ɪn ˈlʌk/",
+   "vi": "bạn may đấy",
+   "explain": "Nói với ai đó rằng họ gặp may, điều họ muốn vẫn còn hoặc vẫn làm được.",
+   "example": "You're in luck, we have one table left by the window.",
+   "exampleVi": "Anh chị may đấy, chúng tôi còn đúng một bàn cạnh cửa sổ.",
+   "collocations": [
+    "you're in luck today",
+    "be out of luck",
+    "try your luck"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

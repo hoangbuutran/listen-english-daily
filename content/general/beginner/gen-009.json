@@ -1,0 +1,229 @@
+{
+ "id": "gen-009",
+ "area": "general",
+ "group": "beginner",
+ "order": 109,
+ "level": "beginner",
+ "topic": "Khi nào bạn muốn đi?",
+ "title": "Visiting Grandma this weekend",
+ "titleVi": "Cuối tuần này đi thăm bà",
+ "scenario": "A sister and her younger brother choose the day, the time and the train for a visit to their grandmother.",
+ "tags": [
+  "plans",
+  "family",
+  "weekend",
+  "train"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sophie",
+   "gender": "female",
+   "role": "Older sister",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Jack",
+   "gender": "male",
+   "role": "Younger brother",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Jack, let's visit Grandma this weekend.",
+   "vi": "Jack, cuối tuần này mình đi thăm bà đi."
+  },
+  {
+   "s": "B",
+   "en": "Good idea. When do you want to go?",
+   "vi": "Ý hay đó chị. Chị muốn đi khi nào?"
+  },
+  {
+   "s": "A",
+   "en": "Saturday morning, maybe?",
+   "vi": "Sáng thứ Bảy được không em?"
+  },
+  {
+   "s": "B",
+   "en": "I can't. I have football training in the morning.",
+   "vi": "Em không đi được. Buổi sáng em có buổi tập bóng đá."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Then Saturday afternoon?",
+   "vi": "Ừ. Vậy chiều thứ Bảy nhé?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, the afternoon is better for me.",
+   "vi": "Dạ, buổi chiều thì tiện cho em hơn."
+  },
+  {
+   "s": "A",
+   "en": "Should we take the bus or the train?",
+   "vi": "Mình đi xe buýt hay đi tàu?"
+  },
+  {
+   "s": "B",
+   "en": "The train. It's faster, and I like the view.",
+   "vi": "Đi tàu đi chị. Nhanh hơn, mà em thích ngắm cảnh."
+  },
+  {
+   "s": "A",
+   "en": "There's a train at one fifteen.",
+   "vi": "Có một chuyến tàu lúc một giờ mười lăm."
+  },
+  {
+   "s": "B",
+   "en": "Great. Let's buy the tickets online tonight.",
+   "vi": "Tuyệt. Tối nay mình mua vé trên mạng luôn nhé."
+  },
+  {
+   "s": "A",
+   "en": "Should we bring something for Grandma?",
+   "vi": "Mình có nên mang gì cho bà không?"
+  },
+  {
+   "s": "B",
+   "en": "She loves flowers. Let's get some at the station.",
+   "vi": "Bà thích hoa lắm. Mình mua ít hoa ở ga nhé."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. And let's call her first.",
+   "vi": "Tuyệt. À, mình gọi điện cho bà trước đã."
+  },
+  {
+   "s": "B",
+   "en": "Yes. She always bakes a cake when we visit.",
+   "vi": "Dạ. Lần nào mình đến bà cũng nướng bánh."
+  },
+  {
+   "s": "A",
+   "en": "Then we definitely need to call her!",
+   "vi": "Vậy thì nhất định phải gọi cho bà rồi!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "When do you want to go?",
+   "pos": "phrase",
+   "ipa": "/wen də juː ˈwɑːnt tə ɡoʊ/",
+   "vi": "Bạn muốn đi khi nào?",
+   "explain": "Câu hỏi để hai người chọn ngày giờ cho một chuyến đi.",
+   "example": "The new museum is open now. When do you want to go?",
+   "exampleVi": "Bảo tàng mới mở rồi đấy. Bạn muốn đi khi nào?",
+   "collocations": [
+    "When do you want to leave?",
+    "Where do you want to go?",
+    "want to go on Sunday"
+   ]
+  },
+  {
+   "w": "this weekend",
+   "pos": "phrase",
+   "ipa": "/ðɪs ˈwiːkend/",
+   "vi": "cuối tuần này",
+   "explain": "Thứ Bảy và Chủ nhật sắp tới.",
+   "example": "It's going to be sunny this weekend, so let's go to the lake.",
+   "exampleVi": "Cuối tuần này trời nắng, nên mình đi hồ chơi nhé.",
+   "collocations": [
+    "this weekend",
+    "next weekend",
+    "busy this weekend"
+   ]
+  },
+  {
+   "w": "training",
+   "pos": "noun",
+   "ipa": "/ˈtreɪnɪŋ/",
+   "vi": "buổi tập (thể thao)",
+   "explain": "Buổi luyện tập thể thao đều đặn; người Anh hay nói football training.",
+   "example": "I'm tired today. Basketball training was really hard.",
+   "exampleVi": "Hôm nay mình mệt quá. Buổi tập bóng rổ vất vả thật.",
+   "collocations": [
+    "football training",
+    "miss training",
+    "a training session"
+   ]
+  },
+  {
+   "w": "better for me",
+   "pos": "phrase",
+   "ipa": "/ˈbetər fɔːr miː/",
+   "vi": "tiện cho mình hơn",
+   "explain": "Nói lựa chọn nào phù hợp với lịch hoặc ý thích của mình hơn.",
+   "example": "Can we meet after lunch? That's better for me.",
+   "exampleVi": "Mình gặp sau bữa trưa được không? Như vậy tiện cho mình hơn.",
+   "collocations": [
+    "better for me",
+    "easier for me",
+    "too early for me"
+   ]
+  },
+  {
+   "w": "take the bus",
+   "pos": "verb phrase",
+   "ipa": "/teɪk ðə bʌs/",
+   "vi": "đi xe buýt",
+   "explain": "Dùng xe buýt (hoặc tàu, taxi...) làm phương tiện đi lại.",
+   "example": "We can take the bus to the beach. It stops right outside.",
+   "exampleVi": "Tụi mình có thể đi xe buýt ra biển. Nó dừng ngay trước cửa.",
+   "collocations": [
+    "take the bus",
+    "take the train",
+    "take a taxi"
+   ]
+  },
+  {
+   "w": "view",
+   "pos": "noun",
+   "ipa": "/vjuː/",
+   "vi": "cảnh, quang cảnh",
+   "explain": "Những gì bạn nhìn thấy từ một chỗ, như qua cửa sổ.",
+   "example": "Our hotel room has a beautiful view of the sea.",
+   "exampleVi": "Phòng khách sạn của tụi mình nhìn ra biển rất đẹp.",
+   "collocations": [
+    "a great view",
+    "enjoy the view",
+    "a view of the mountains"
+   ]
+  },
+  {
+   "w": "buy the tickets online",
+   "pos": "verb phrase",
+   "ipa": "/baɪ ðə ˈtɪkɪts ˌɑːnˈlaɪn/",
+   "vi": "mua vé trên mạng",
+   "explain": "Đặt và trả tiền vé qua internet thay vì mua ở quầy.",
+   "example": "It's cheaper to buy the tickets online before the concert.",
+   "exampleVi": "Mua vé trên mạng trước buổi hòa nhạc thì rẻ hơn.",
+   "collocations": [
+    "book online",
+    "buy tickets at the station",
+    "pay online"
+   ]
+  },
+  {
+   "w": "bakes",
+   "pos": "verb",
+   "ipa": "/beɪks/",
+   "vi": "nướng (bánh)",
+   "explain": "Làm bánh bằng cách cho vào lò nướng.",
+   "example": "My dad bakes bread every Sunday morning.",
+   "exampleVi": "Sáng Chủ nhật nào bố mình cũng nướng bánh mì.",
+   "collocations": [
+    "bake a cake",
+    "bake cookies",
+    "freshly baked"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

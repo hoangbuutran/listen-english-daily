@@ -1,0 +1,285 @@
+{
+ "id": "it-java-069",
+ "area": "it",
+ "group": "java-backend",
+ "order": 69,
+ "level": "upper-intermediate",
+ "topic": "performance",
+ "title": "Load Testing a Backend Service",
+ "titleVi": "Load test một backend service",
+ "scenario": "A performance engineer and a backend lead plan a checkout load test after last year's misleading one: an open arrival-rate model instead of looping users, realistic data, a stub with real latency, JIT warm-up, a soak test, p99-based pass criteria and a watched load generator.",
+ "tags": [
+  "load-testing",
+  "open-model",
+  "p99",
+  "soak-test",
+  "staging"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sophie",
+   "gender": "female",
+   "role": "Performance engineer",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Jason",
+   "gender": "male",
+   "role": "Backend lead",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "The spring campaign starts in three weeks, and marketing expects two hundred checkout requests a second. Last year our load test passed, and production still fell over.",
+   "vi": "Ba tuần nữa là chiến dịch mùa xuân bắt đầu, và marketing dự kiến hai trăm request checkout mỗi giây. Năm ngoái load test của mình pass, vậy mà production vẫn sập."
+  },
+  {
+   "s": "A",
+   "en": "I read the post-mortem. Honestly, the test measured the wrong thing. Two hundred virtual users ran in a loop, each waiting for a response before sending another request.",
+   "vi": "Mình đọc post-mortem rồi. Nói thật, bài test đo sai thứ. Nó dùng hai trăm virtual user chạy vòng lặp, mỗi user chờ response rồi mới gửi request tiếp theo."
+  },
+  {
+   "s": "B",
+   "en": "Isn't that realistic? Real users also wait for the page to load.",
+   "vi": "Vậy không thực tế sao? Người dùng thật cũng chờ trang load mà."
+  },
+  {
+   "s": "A",
+   "en": "Individually, yes. But new users keep arriving whether we're slow or not. In that closed model, when the service slows down, the test politely sends less traffic.",
+   "vi": "Xét từng người thì đúng. Nhưng người dùng mới vẫn tiếp tục kéo tới dù mình chậm hay không. Trong closed model đó, khi service chậm lại, bài test lại lịch sự gửi ít traffic hơn."
+  },
+  {
+   "s": "B",
+   "en": "So the numbers looked fine because the load backed off exactly when it mattered.",
+   "vi": "Vậy là số liệu trông ổn vì tải tự giảm đúng lúc quan trọng nhất."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. This time I want an open model with a fixed arrival rate. We start at the expected two hundred per second and ramp up to triple that.",
+   "vi": "Chính xác. Lần này mình muốn dùng open model với tốc độ request đến cố định. Bắt đầu ở mức dự kiến hai trăm mỗi giây rồi tăng dần lên gấp ba."
+  },
+  {
+   "s": "B",
+   "en": "Six hundred a second? That feels aggressive.",
+   "vi": "Sáu trăm mỗi giây á? Nghe hơi mạnh tay."
+  },
+  {
+   "s": "A",
+   "en": "That's the point. I want to know where it breaks, not just that it survives a normal day. What else went wrong last year?",
+   "vi": "Mục đích là vậy. Mình muốn biết nó gãy ở đâu, chứ không chỉ biết nó sống sót qua một ngày bình thường. Năm ngoái còn sai chỗ nào nữa?"
+  },
+  {
+   "s": "B",
+   "en": "The test data. Every virtual user bought the same ten products, so everything came from cache, and the database was basically idle.",
+   "vi": "Dữ liệu test. Virtual user nào cũng mua đúng mười sản phẩm, nên mọi thứ đều lấy từ cache, và database gần như ngồi chơi."
+  },
+  {
+   "s": "A",
+   "en": "Then we'll use a realistic spread of products and customers, based on anonymized production data. What about the payment provider?",
+   "vi": "Vậy mình sẽ dùng một phân bố sản phẩm và khách hàng sát thực tế, dựa trên dữ liệu production đã ẩn danh. Còn payment provider thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Their sandbox allows five requests a second, so we can't call it at this rate. Can we just stub it out?",
+   "vi": "Sandbox của họ chỉ cho năm request mỗi giây, nên không gọi được với tốc độ này. Mình thay nó bằng stub được không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, with a WireMock stub, but with realistic latency. If it answers in one millisecond, we're testing a fantasy. Let's give it three hundred milliseconds, with some variation.",
+   "vi": "Được, dùng stub WireMock, nhưng phải có latency thực tế. Nếu nó trả lời trong một mili giây là mình đang test một thế giới tưởng tượng. Cho nó ba trăm mili giây, có dao động một chút.",
+   "say": "Yes, with a Wire Mock stub, but with realistic latency. If it answers in one millisecond, we're testing a fantasy. Let's give it three hundred milliseconds, with some variation."
+  },
+  {
+   "s": "B",
+   "en": "Fair. And the JVM needs warming up. The first few minutes are always slower because of JIT compilation.",
+   "vi": "Hợp lý. Mà JVM cũng cần làm nóng. Mấy phút đầu lúc nào cũng chậm hơn vì JIT compilation.",
+   "say": "Fair. And the JVM needs warming up. The first few minutes are always slower because of J I T compilation."
+  },
+  {
+   "s": "A",
+   "en": "We'll run a five-minute warm-up and leave it out of the results. Then a two-hour soak at expected peak, to catch slow leaks and pool exhaustion.",
+   "vi": "Mình sẽ chạy năm phút warm-up và loại phần đó ra khỏi kết quả. Sau đó soak hai tiếng ở mức cao điểm dự kiến, để bắt các memory leak chậm và tình trạng cạn pool."
+  },
+  {
+   "s": "B",
+   "en": "And what counts as a pass?",
+   "vi": "Vậy thế nào thì được tính là pass?"
+  },
+  {
+   "s": "A",
+   "en": "P99 under five hundred milliseconds at two hundred a second, errors under zero point one percent, and no request waiting for a database connection longer than a second.",
+   "vi": "P99 dưới năm trăm mili giây ở mức hai trăm request mỗi giây, lỗi dưới không phẩy một phần trăm, và không request nào phải chờ connection database quá một giây.",
+   "say": "P ninety-nine under five hundred milliseconds at two hundred a second, errors under zero point one percent, and no request waiting for a database connection longer than a second."
+  },
+  {
+   "s": "B",
+   "en": "Not the average, then.",
+   "vi": "Vậy là không dùng số trung bình."
+  },
+  {
+   "s": "A",
+   "en": "Never the average. And we watch the load generator itself. If its CPU maxes out, the results tell us about the generator, not the service.",
+   "vi": "Không bao giờ dùng trung bình. Và mình phải theo dõi cả máy tạo tải. Nếu CPU của nó chạm trần, kết quả chỉ nói về máy tạo tải chứ không phải service."
+  },
+  {
+   "s": "B",
+   "en": "Good thinking. I'll get staging scaled to match production, same pod count and same database size, by next Wednesday.",
+   "vi": "Tính kỹ đấy. Mình sẽ scale staging cho giống production, cùng số pod và cùng cấu hình database, trước thứ Tư tuần sau."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. I'll write the scenarios and share the first results on Thursday.",
+   "vi": "Tuyệt. Mình sẽ viết các kịch bản và chia sẻ kết quả đầu tiên vào thứ Năm."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "fell over",
+   "pos": "phrasal verb",
+   "ipa": "/fel ˈoʊvər/",
+   "vi": "sập, ngừng hoạt động",
+   "explain": "Cách nói thân mật khi hệ thống bị quá tải và không phục vụ được nữa.",
+   "example": "The search cluster fell over as soon as the newsletter went out.",
+   "exampleVi": "Cụm search sập ngay khi bản tin được gửi đi.",
+   "collocations": [
+    "fell over under load",
+    "the site fell over",
+    "fall over completely"
+   ]
+  },
+  {
+   "w": "post-mortem",
+   "pos": "noun",
+   "ipa": "/ˌpoʊstˈmɔːrtəm/",
+   "vi": "bản phân tích sau sự cố",
+   "explain": "Tài liệu phân tích nguyên nhân và bài học sau một sự cố, thường không đổ lỗi cá nhân.",
+   "example": "The post-mortem listed three action items with clear owners.",
+   "exampleVi": "Bản phân tích sau sự cố liệt kê ba việc cần làm với người phụ trách rõ ràng.",
+   "collocations": [
+    "write a post-mortem",
+    "blameless post-mortem",
+    "post-mortem meeting"
+   ]
+  },
+  {
+   "w": "backed off",
+   "pos": "phrasal verb",
+   "ipa": "/bækt ɔːf/",
+   "vi": "giảm bớt, lùi lại",
+   "explain": "Giảm cường độ, ở đây là tải giảm xuống khi hệ thống chậm lại.",
+   "example": "The client backed off after each failure, so the server could recover.",
+   "exampleVi": "Client giảm tốc sau mỗi lần lỗi, nhờ đó server có thể hồi phục.",
+   "collocations": [
+    "load backed off",
+    "backed off and retried",
+    "back off exponentially"
+   ]
+  },
+  {
+   "w": "ramp up",
+   "pos": "phrasal verb",
+   "ipa": "/ræmp ʌp/",
+   "vi": "tăng dần",
+   "explain": "Tăng tải hoặc số lượng từ từ theo thời gian.",
+   "example": "We ramp up traffic to the new version over two hours.",
+   "exampleVi": "Tụi mình tăng dần traffic sang phiên bản mới trong hai tiếng.",
+   "collocations": [
+    "ramp up traffic",
+    "ramp up slowly",
+    "ramp up to peak"
+   ]
+  },
+  {
+   "w": "stub it out",
+   "pos": "phrasal verb",
+   "ipa": "/stʌb ɪt aʊt/",
+   "vi": "thay bằng stub giả lập",
+   "explain": "Thay một hệ thống bên ngoài bằng bản giả trả về phản hồi định sẵn khi test.",
+   "example": "The email service is slow in tests, so we stub it out.",
+   "exampleVi": "Email service chạy chậm trong test, nên tụi mình thay nó bằng stub.",
+   "collocations": [
+    "stub it out in tests",
+    "stub out the client",
+    "stub out a dependency"
+   ]
+  },
+  {
+   "w": "warm-up",
+   "pos": "noun",
+   "ipa": "/ˈwɔːrm ʌp/",
+   "vi": "giai đoạn làm nóng",
+   "explain": "Khoảng thời gian đầu để JVM biên dịch JIT và cache được nạp, chưa phản ánh hiệu năng ổn định.",
+   "example": "Discard the first minutes of data; they're just the warm-up.",
+   "exampleVi": "Hãy bỏ dữ liệu mấy phút đầu; đó chỉ là giai đoạn làm nóng.",
+   "collocations": [
+    "warm-up period",
+    "run a warm-up",
+    "exclude the warm-up"
+   ]
+  },
+  {
+   "w": "soak",
+   "pos": "noun",
+   "ipa": "/soʊk/",
+   "vi": "soak test, chạy tải dài hạn",
+   "explain": "Bài test giữ tải ổn định trong nhiều giờ để phát hiện leak và suy giảm dần.",
+   "example": "The soak found a slow leak that a short test would never show.",
+   "exampleVi": "Bài soak test tìm ra một leak chậm mà test ngắn không bao giờ thấy được.",
+   "collocations": [
+    "soak test",
+    "overnight soak",
+    "run a soak"
+   ]
+  },
+  {
+   "w": "maxes out",
+   "pos": "phrasal verb",
+   "ipa": "/ˈmæksɪz aʊt/",
+   "vi": "chạm mức tối đa",
+   "explain": "Sử dụng hết toàn bộ năng lực của một tài nguyên.",
+   "example": "If the network card maxes out, adding CPU won't help.",
+   "exampleVi": "Nếu card mạng chạm mức tối đa thì thêm CPU cũng không giúp được.",
+   "collocations": [
+    "CPU maxes out",
+    "maxes out the pool",
+    "max out the bandwidth"
+   ]
+  },
+  {
+   "w": "spread",
+   "pos": "noun",
+   "ipa": "/spred/",
+   "vi": "sự phân bố",
+   "explain": "Cách dữ liệu hay giá trị được trải ra trên nhiều loại khác nhau.",
+   "example": "Use a wide spread of user accounts so the cache doesn't hide the database load.",
+   "exampleVi": "Hãy dùng nhiều loại tài khoản đa dạng để cache không che mất tải của database.",
+   "collocations": [
+    "a realistic spread",
+    "a wide spread of",
+    "even spread"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Grafana k6 Documentation: Open and closed models",
+   "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/",
+   "license": "All rights reserved — reference only (no license stated on page)",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Boot Reference: Metrics",
+   "url": "https://docs.spring.io/spring-boot/reference/actuator/metrics.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

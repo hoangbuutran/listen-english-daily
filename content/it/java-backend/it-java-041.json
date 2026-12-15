@@ -1,0 +1,275 @@
+{
+ "id": "it-java-041",
+ "area": "it",
+ "group": "java-backend",
+ "order": 41,
+ "level": "upper-intermediate",
+ "topic": "microservices",
+ "title": "Monolith vs Microservices",
+ "titleVi": "Monolith hay Microservices",
+ "scenario": "A tech lead pushes back on a developer's plan to start a new loyalty platform as six microservices, and they agree on one deployable with separate schemas and written triggers for splitting later.",
+ "tags": [
+  "microservices",
+  "monolith",
+  "architecture",
+  "greenfield",
+  "spring-boot"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Jack",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Jack, I went through your proposal for the loyalty platform. Six services on day one, each with its own database and pipeline. Walk me through why.",
+   "vi": "Jack, chị xem kỹ proposal của em cho nền tảng loyalty rồi. Sáu service ngay từ ngày đầu, cái nào cũng có database và pipeline riêng. Em giải thích cho chị nghe lý do đi."
+  },
+  {
+   "s": "B",
+   "en": "Well, the company standard is microservices, and the platform team already gives us Kubernetes templates. Splitting now feels cheaper than splitting later.",
+   "vi": "Dạ, chuẩn chung của công ty là microservices, mà team platform cũng có sẵn template Kubernetes cho mình rồi. Em thấy tách bây giờ rẻ hơn là để sau mới tách."
+  },
+  {
+   "s": "A",
+   "en": "I get the instinct. But we're five developers, and the product team still changes the points rules every sprint. Do we even know where the boundaries are?",
+   "vi": "Chị hiểu vì sao em nghĩ vậy. Nhưng mình chỉ có năm developer, mà team product vẫn đổi luật tính điểm mỗi sprint. Mình đã thật sự biết ranh giới nằm ở đâu chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Roughly. Accounts, points, rewards, campaigns, notifications and reporting. Those look like separate business capabilities to me.",
+   "vi": "Cũng tương đối ạ. Account, điểm, phần thưởng, campaign, notification và báo cáo. Em thấy đó là những năng lực nghiệp vụ tách biệt."
+  },
+  {
+   "s": "A",
+   "en": "They look separate on a whiteboard. But earning points touches accounts, campaigns and rewards in a single request. That's three network hops instead of three method calls.",
+   "vi": "Trên bảng trắng thì trông tách biệt thật. Nhưng chỉ một request cộng điểm thôi đã đụng tới account, campaign và phần thưởng. Tức là ba lần gọi qua mạng thay vì ba lần gọi method."
+  },
+  {
+   "s": "B",
+   "en": "Sure, but each hop inside the cluster is a few milliseconds. Is that really a problem?",
+   "vi": "Đúng ạ, nhưng mỗi lần gọi trong cluster chỉ mất vài mili giây. Vậy có thật là vấn đề không chị?"
+  },
+  {
+   "s": "A",
+   "en": "Latency isn't my main worry. Any of those calls can fail halfway, so we'd need retries, timeouts, and a way to keep data consistent without one local transaction.",
+   "vi": "Chị không lo nhất về latency. Lần gọi nào cũng có thể lỗi giữa chừng, nên mình sẽ cần retry, timeout, và cách giữ dữ liệu nhất quán khi không còn một transaction cục bộ nữa."
+  },
+  {
+   "s": "B",
+   "en": "Okay, that's fair. But wouldn't a single Spring Boot app turn into a big ball of mud within a year?",
+   "vi": "Dạ, cái đó hợp lý. Nhưng một app Spring Boot duy nhất thì chưa tới một năm có biến thành một mớ hỗn độn không chị?"
+  },
+  {
+   "s": "A",
+   "en": "It can, if nobody owns the structure. That's a design problem, though, and microservices don't fix bad design. They just spread it across the network.",
+   "vi": "Có thể chứ, nếu không ai chịu trách nhiệm giữ cấu trúc. Nhưng đó là vấn đề thiết kế, mà microservices đâu có sửa được thiết kế tệ. Nó chỉ rải cái tệ đó ra khắp network thôi."
+  },
+  {
+   "s": "B",
+   "en": "Hmm. What about deployments? With one artifact, a bug in reporting blocks the release for everything else.",
+   "vi": "Hmm. Còn deploy thì sao chị? Chỉ có một artifact thì một bug ở phần báo cáo sẽ chặn release của mọi phần khác."
+  },
+  {
+   "s": "A",
+   "en": "With five people on one team, we release together anyway. Independent deployments pay off when several teams keep blocking each other, and we're not there yet.",
+   "vi": "Năm người trong một team thì đằng nào mình cũng release cùng nhau. Deploy độc lập chỉ thật sự đáng khi nhiều team cứ chặn nhau, mà mình chưa tới mức đó."
+  },
+  {
+   "s": "B",
+   "en": "So you're saying we'd pay the microservice premium without getting the benefits.",
+   "vi": "Vậy ý chị là mình sẽ phải trả cái giá của microservices mà không nhận được lợi ích gì."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. The templates make the first deploy cheap, but not the tracing, the on-call rotation, or the contract tests between six services.",
+   "vi": "Chính xác. Template giúp lần deploy đầu tiên rẻ, nhưng tracing, lịch trực on-call, hay contract test giữa sáu service thì không rẻ chút nào."
+  },
+  {
+   "s": "B",
+   "en": "Alright, I'm convinced on the timing. But I don't want us to paint ourselves into a corner. Can we keep the option to split later?",
+   "vi": "Dạ, em bị thuyết phục về thời điểm rồi. Nhưng em không muốn mình tự đẩy mình vào thế kẹt. Mình có giữ được khả năng tách sau này không chị?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. One deployable, but each domain gets its own package and its own Postgres schema, with no foreign keys across schemas.",
+   "vi": "Được. Chỉ một deployable, nhưng mỗi domain có package riêng và schema Postgres riêng, không có foreign key nào đi xuyên qua các schema."
+  },
+  {
+   "s": "B",
+   "en": "So moving a domain out later is mostly about copying a schema, not untangling joins.",
+   "vi": "Vậy sau này muốn tách một domain ra thì chủ yếu là copy một schema, chứ không phải gỡ rối mấy câu join."
+  },
+  {
+   "s": "A",
+   "en": "Right. And let's write down the triggers in an architecture decision record: a second team joining, very different scaling needs, or builds taking over fifteen minutes.",
+   "vi": "Đúng rồi. Mình ghi các điều kiện để tách vào một architecture decision record nhé: có team thứ hai tham gia, nhu cầu scale khác hẳn nhau, hoặc build mất hơn mười lăm phút."
+  },
+  {
+   "s": "B",
+   "en": "Sounds good. I'll rewrite the proposal as a single service with those boundaries, and add the split triggers at the end.",
+   "vi": "Nghe ổn ạ. Em sẽ viết lại proposal thành một service duy nhất với các ranh giới đó, và thêm các điều kiện tách ở cuối."
+  },
+  {
+   "s": "A",
+   "en": "Great. Send it to me by Thursday, and we'll review it with the product team on Friday.",
+   "vi": "Tốt. Thứ Năm em gửi chị nhé, rồi thứ Sáu mình review cùng team product."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "walk me through",
+   "pos": "phrasal verb",
+   "ipa": "/wɑːk miː θruː/",
+   "vi": "giải thích từng bước cho tôi",
+   "explain": "Cách lịch sự để nhờ ai đó trình bày lần lượt lý do hoặc các bước của một việc.",
+   "example": "Can you walk me through how the release pipeline works before I touch it?",
+   "exampleVi": "Bạn giải thích từng bước pipeline release hoạt động thế nào trước khi mình đụng vào được không?",
+   "collocations": [
+    "walk me through the code",
+    "walk someone through a process",
+    "walk me through your reasoning"
+   ]
+  },
+  {
+   "w": "business capabilities",
+   "pos": "noun phrase",
+   "ipa": "/ˈbɪznɪs ˌkeɪpəˈbɪlətiz/",
+   "vi": "các năng lực nghiệp vụ",
+   "explain": "Những việc doanh nghiệp làm để tạo ra giá trị, như quản lý đơn hàng hay thanh toán; thường dùng để chia service.",
+   "example": "We grouped the code by business capabilities instead of by technical layers.",
+   "exampleVi": "Tụi mình nhóm code theo năng lực nghiệp vụ thay vì theo tầng kỹ thuật.",
+   "collocations": [
+    "map business capabilities",
+    "split by business capabilities",
+    "core business capabilities"
+   ]
+  },
+  {
+   "w": "network hops",
+   "pos": "noun phrase",
+   "ipa": "/ˈnetwɝːk hɑːps/",
+   "vi": "các lần gọi qua mạng",
+   "explain": "Mỗi lần request phải đi qua mạng sang một service hoặc máy khác, có thêm độ trễ và rủi ro lỗi.",
+   "example": "The page loads slowly because one click causes five network hops.",
+   "exampleVi": "Trang tải chậm vì một cú click gây ra năm lần gọi qua mạng.",
+   "collocations": [
+    "add network hops",
+    "extra network hops",
+    "reduce network hops"
+   ]
+  },
+  {
+   "w": "big ball of mud",
+   "pos": "idiom",
+   "ipa": "/bɪɡ bɑːl əv mʌd/",
+   "vi": "mớ code hỗn độn, không có cấu trúc",
+   "explain": "Một hệ thống mà code dính chặt vào nhau lộn xộn, không còn ranh giới rõ ràng.",
+   "example": "After years of quick fixes, the billing module became a big ball of mud.",
+   "exampleVi": "Sau nhiều năm vá tạm, module billing đã thành một mớ code hỗn độn.",
+   "collocations": [
+    "turn into a big ball of mud",
+    "avoid a big ball of mud",
+    "a classic big ball of mud"
+   ]
+  },
+  {
+   "w": "pay off",
+   "pos": "phrasal verb",
+   "ipa": "/peɪ ɑːf/",
+   "vi": "đáng công, mang lại lợi ích",
+   "explain": "Một khoản đầu tư hay nỗ lực cuối cùng mang lại kết quả tốt.",
+   "example": "Writing contract tests felt slow at first, but it will pay off during the migration.",
+   "exampleVi": "Viết contract test lúc đầu thấy chậm, nhưng nó sẽ rất đáng công trong đợt migration.",
+   "collocations": [
+    "really pay off",
+    "pay off in the long run",
+    "the effort paid off"
+   ]
+  },
+  {
+   "w": "microservice premium",
+   "pos": "noun phrase",
+   "ipa": "/ˈmaɪkroʊˌsɝːvɪs ˈpriːmiəm/",
+   "vi": "chi phí phụ trội của microservices",
+   "explain": "Chi phí thêm về vận hành, giám sát và phối hợp mà kiến trúc microservices đòi hỏi.",
+   "example": "For a small internal tool, the microservice premium is rarely worth it.",
+   "exampleVi": "Với một công cụ nội bộ nhỏ, chi phí phụ trội của microservices hiếm khi đáng.",
+   "collocations": [
+    "pay the microservice premium",
+    "worth the microservice premium"
+   ]
+  },
+  {
+   "w": "on-call rotation",
+   "pos": "noun phrase",
+   "ipa": "/ˈɑːn kɑːl roʊˈteɪʃən/",
+   "vi": "lịch trực on-call luân phiên",
+   "explain": "Lịch phân công người trực xử lý sự cố ngoài giờ, thay nhau theo tuần.",
+   "example": "Every new service needs an owner on the on-call rotation.",
+   "exampleVi": "Mỗi service mới đều cần một người phụ trách trong lịch trực on-call.",
+   "collocations": [
+    "join the on-call rotation",
+    "a weekly on-call rotation",
+    "on-call rotation schedule"
+   ]
+  },
+  {
+   "w": "paint ourselves into a corner",
+   "pos": "idiom",
+   "ipa": "/peɪnt ˌaʊərˈselvz ˈɪntuː ə ˈkɔːrnər/",
+   "vi": "tự đẩy mình vào thế kẹt",
+   "explain": "Tự đưa ra quyết định khiến sau này không còn lựa chọn nào khác.",
+   "example": "Let's not paint ourselves into a corner by choosing a vendor-specific queue.",
+   "exampleVi": "Mình đừng tự đẩy mình vào thế kẹt bằng cách chọn một hàng đợi gắn chặt với một nhà cung cấp.",
+   "collocations": [
+    "paint yourself into a corner",
+    "avoid painting ourselves into a corner"
+   ]
+  },
+  {
+   "w": "deployable",
+   "pos": "noun",
+   "ipa": "/dɪˈplɔɪəbəl/",
+   "vi": "một đơn vị deploy (một artifact chạy độc lập)",
+   "explain": "Một gói ứng dụng được build và deploy như một khối duy nhất.",
+   "example": "The whole back office ships as one deployable, so releases are simple.",
+   "exampleVi": "Toàn bộ back office được đóng gói thành một đơn vị deploy, nên release rất đơn giản.",
+   "collocations": [
+    "a single deployable",
+    "one deployable per team",
+    "independent deployables"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Microservices.io: Pattern: Microservice Architecture",
+   "url": "https://microservices.io/patterns/microservices.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Martin Fowler: MonolithFirst",
+   "url": "https://martinfowler.com/bliki/MonolithFirst.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

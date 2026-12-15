@@ -1,0 +1,261 @@
+{
+ "id": "it-devops-0003",
+ "area": "it",
+ "group": "devops-cloud",
+ "order": 3,
+ "level": "intermediate",
+ "topic": "devops-cloud",
+ "title": "Shrinking a Docker image",
+ "titleVi": "Thu nhỏ Docker image",
+ "scenario": "A DevOps engineer helps a developer cut the size and build time of his first Docker image with a smaller base image, a dockerignore file, better layer order and a multi-stage build.",
+ "tags": [
+  "Docker",
+  "Dockerfile",
+  "image size",
+  "multi-stage build",
+  "layer cache",
+  "Node.js"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "DevOps engineer (British)",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Rachel, I finally got the notification service running in Docker. But the image is one point two gigabytes. Is that normal?",
+   "vi": "Rachel ơi, cuối cùng mình cũng chạy được notification service trong Docker. Nhưng image nặng tới một phẩy hai gigabyte. Vậy có bình thường không?"
+  },
+  {
+   "s": "A",
+   "en": "For a small Node app? Not really. Which base image are you using?",
+   "vi": "Với một app Node nhỏ á? Không bình thường lắm. Bạn đang dùng base image nào?"
+  },
+  {
+   "s": "B",
+   "en": "Just the default Node image. I took the Dockerfile from a tutorial.",
+   "vi": "Chỉ là image Node mặc định thôi. Mình lấy Dockerfile từ một bài hướng dẫn.",
+   "say": "Just the default Node image. I took the Docker file from a tutorial."
+  },
+  {
+   "s": "A",
+   "en": "That one includes a whole operating system and build tools. Try the slim or Alpine version. It's a fraction of the size.",
+   "vi": "Image đó chứa cả một hệ điều hành đầy đủ và các công cụ build. Thử bản slim hoặc Alpine xem. Dung lượng chỉ bằng một phần nhỏ thôi."
+  },
+  {
+   "s": "B",
+   "en": "OK. Anything else I should change?",
+   "vi": "Được. Còn gì khác mình nên sửa không?"
+  },
+  {
+   "s": "A",
+   "en": "Do you have a dockerignore file? Without one, Docker sends your whole folder to the build, even node modules and git history.",
+   "vi": "Bạn có file dockerignore không? Không có nó thì Docker gửi cả thư mục vào quá trình build, kể cả node modules và lịch sử git.",
+   "say": "Do you have a docker-ignore file? Without one, Docker sends your whole folder to the build, even node modules and git history."
+  },
+  {
+   "s": "B",
+   "en": "No, I don't. So my local node modules end up inside the image?",
+   "vi": "Không, mình chưa có. Vậy là node modules trên máy mình cũng bị chép vào image luôn à?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, and they might not even work on Linux. Let the build install them instead.",
+   "vi": "Đúng, mà chưa chắc chúng chạy được trên Linux. Cứ để bước build tự cài thì hơn."
+  },
+  {
+   "s": "B",
+   "en": "Got it. I also noticed that every build takes about four minutes, even when I change one line.",
+   "vi": "Hiểu rồi. Mình cũng để ý là lần build nào cũng mất khoảng bốn phút, kể cả khi chỉ sửa một dòng."
+  },
+  {
+   "s": "A",
+   "en": "That's the layer cache. If you copy all your code before running npm install, any change breaks the cache and reinstalls everything.",
+   "vi": "Đó là do layer cache. Nếu bạn copy toàn bộ code trước khi chạy npm install, thì bất kỳ thay đổi nào cũng làm mất cache và cài lại mọi thứ."
+  },
+  {
+   "s": "B",
+   "en": "So I should copy the package files first, run the install, and then copy the rest of the code?",
+   "vi": "Vậy mình nên copy các file package trước, chạy install, rồi mới copy phần code còn lại?"
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Then the install step stays cached unless your dependencies change.",
+   "vi": "Chính xác. Khi đó bước install sẽ được cache, trừ khi dependencies của bạn thay đổi."
+  },
+  {
+   "s": "B",
+   "en": "Nice. We also compile TypeScript first. Do the compiler and the dev packages have to stay in the image?",
+   "vi": "Hay đấy. Tụi mình còn compile TypeScript trước nữa. Compiler và các package dev có cần nằm lại trong image không?"
+  },
+  {
+   "s": "A",
+   "en": "No, that's what a multi-stage build is for. You build in one stage, then copy just the output into the final stage.",
+   "vi": "Không, multi-stage build sinh ra chính là để giải quyết chuyện đó. Bạn build ở một stage, rồi chỉ copy kết quả sang stage cuối cùng."
+  },
+  {
+   "s": "B",
+   "en": "So the final image only has the runtime, the production packages and our code.",
+   "vi": "Vậy image cuối cùng chỉ có runtime, các package production và code của tụi mình."
+  },
+  {
+   "s": "A",
+   "en": "Right. And while you're editing it, run the app as a non-root user. It's an easy security win.",
+   "vi": "Đúng. Và tiện đang sửa thì bạn cho app chạy bằng một user không phải root. Đó là một cải thiện bảo mật rất dễ làm."
+  },
+  {
+   "s": "B",
+   "en": "I'll try all of that this afternoon and let you know the new size.",
+   "vi": "Chiều nay mình sẽ thử hết mấy cái đó rồi báo bạn kích thước mới."
+  },
+  {
+   "s": "A",
+   "en": "Great. My guess is you'll get it under two hundred megabytes.",
+   "vi": "Tuyệt. Mình đoán là bạn sẽ đưa nó xuống dưới hai trăm megabyte."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "base image",
+   "pos": "noun phrase",
+   "ipa": "/ˈbeɪs ˌɪmɪdʒ/",
+   "vi": "image nền",
+   "explain": "Image có sẵn mà Dockerfile dùng làm điểm bắt đầu để xây image của mình.",
+   "example": "We switched to a smaller base image and saved half a gigabyte.",
+   "exampleVi": "Tụi mình đổi sang một base image nhỏ hơn và tiết kiệm được nửa gigabyte.",
+   "collocations": [
+    "choose a base image",
+    "a slim base image",
+    "update the base image"
+   ]
+  },
+  {
+   "w": "a fraction of",
+   "pos": "expression",
+   "ipa": "/ə ˈfrækʃən əv/",
+   "vi": "chỉ bằng một phần nhỏ của",
+   "explain": "Nhỏ hơn rất nhiều so với cái được đem ra so sánh.",
+   "example": "The new server costs a fraction of what we paid before.",
+   "exampleVi": "Server mới chỉ tốn một phần nhỏ so với số tiền tụi mình trả trước đây.",
+   "collocations": [
+    "a fraction of the size",
+    "a fraction of the cost",
+    "a fraction of the time"
+   ]
+  },
+  {
+   "w": "end up",
+   "pos": "phrasal verb",
+   "ipa": "/end ˈʌp/",
+   "vi": "rốt cuộc, cuối cùng lại (ở đâu/thế nào)",
+   "explain": "Cuối cùng rơi vào một trạng thái hay vị trí, thường là ngoài dự định.",
+   "example": "Test files sometimes end up in the production bundle by mistake.",
+   "exampleVi": "File test đôi khi lại vô tình nằm trong bản bundle production.",
+   "collocations": [
+    "end up in",
+    "end up with",
+    "end up doing"
+   ]
+  },
+  {
+   "w": "layer cache",
+   "pos": "noun phrase",
+   "ipa": "/ˈleɪər kæʃ/",
+   "vi": "cache theo từng layer của image",
+   "explain": "Docker lưu lại kết quả của từng bước build để dùng lại khi bước đó không đổi.",
+   "example": "Our CI keeps the layer cache, so most builds finish in a minute.",
+   "exampleVi": "CI của tụi mình giữ lại layer cache, nên hầu hết các lần build xong trong một phút.",
+   "collocations": [
+    "use the layer cache",
+    "break the layer cache",
+    "a warm layer cache"
+   ]
+  },
+  {
+   "w": "dependencies",
+   "pos": "noun (plural)",
+   "ipa": "/dɪˈpendənsiz/",
+   "vi": "các thư viện phụ thuộc",
+   "explain": "Các package bên ngoài mà dự án cần để chạy.",
+   "example": "Please don't add new dependencies without asking the team.",
+   "exampleVi": "Đừng thêm dependency mới khi chưa hỏi team nhé.",
+   "collocations": [
+    "install dependencies",
+    "update dependencies",
+    "dev dependencies"
+   ]
+  },
+  {
+   "w": "multi-stage build",
+   "pos": "noun phrase",
+   "ipa": "/ˌmʌlti steɪdʒ ˈbɪld/",
+   "vi": "build nhiều giai đoạn",
+   "explain": "Cách viết Dockerfile có nhiều stage để image cuối chỉ chứa những gì cần để chạy.",
+   "example": "With a multi-stage build, the Go compiler never reaches production.",
+   "exampleVi": "Với multi-stage build, compiler Go không bao giờ lọt vào production.",
+   "collocations": [
+    "use a multi-stage build",
+    "a two-stage build",
+    "the final stage"
+   ]
+  },
+  {
+   "w": "non-root user",
+   "pos": "noun phrase",
+   "ipa": "/ˌnɑːn ruːt ˈjuːzər/",
+   "vi": "user không có quyền root",
+   "explain": "Tài khoản hệ thống không có quyền quản trị cao nhất, giúp giảm rủi ro bảo mật.",
+   "example": "The container runs as a non-root user, so an attacker has fewer permissions.",
+   "exampleVi": "Container chạy bằng user không phải root, nên kẻ tấn công có ít quyền hơn.",
+   "collocations": [
+    "run as a non-root user",
+    "create a non-root user",
+    "switch to a non-root user"
+   ]
+  },
+  {
+   "w": "security win",
+   "pos": "noun phrase",
+   "ipa": "/sɪˈkjʊrəti wɪn/",
+   "vi": "cải thiện bảo mật",
+   "explain": "Một thay đổi giúp hệ thống an toàn hơn, thường là dễ làm.",
+   "example": "Turning on two-factor login for admins was a quick security win.",
+   "exampleVi": "Bật đăng nhập hai lớp cho admin là một cải thiện bảo mật nhanh gọn.",
+   "collocations": [
+    "an easy security win",
+    "a quick security win",
+    "a big security win"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Multi-stage builds — Docker Docs",
+   "url": "https://docs.docker.com/build/building/multi-stage/",
+   "license": "All rights reserved — reference only (no license stated on page)",
+   "usage": "reference"
+  },
+  {
+   "title": "Building best practices — Docker Docs",
+   "url": "https://docs.docker.com/build/building/best-practices/",
+   "license": "All rights reserved — reference only (no license stated on page)",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

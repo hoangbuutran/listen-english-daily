@@ -1,0 +1,286 @@
+{
+ "id": "it-java-035",
+ "area": "it",
+ "group": "java-backend",
+ "order": 35,
+ "level": "advanced",
+ "topic": "database",
+ "title": "JPA and Hibernate Performance",
+ "titleVi": "Hiệu năng JPA và Hibernate",
+ "scenario": "A software architect and a developer profile a product-catalog import that takes forty minutes for two hundred thousand rows, and find that IDENTITY keys disable JDBC insert batching and an ever-growing persistence context slows every flush.",
+ "tags": [
+  "jpa",
+  "hibernate",
+  "jdbc-batching",
+  "sequence",
+  "batch-import"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sophie",
+   "gender": "female",
+   "role": "Software architect",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Sophie, the catalog import is getting out of hand. Two hundred thousand products now take forty minutes, and the supplier wants hourly updates from next quarter.",
+   "vi": "Chị Sophie, job import catalog đang vượt tầm kiểm soát rồi. Hai trăm nghìn sản phẩm giờ mất bốn mươi phút, mà từ quý sau nhà cung cấp muốn cập nhật mỗi giờ."
+  },
+  {
+   "s": "A",
+   "en": "Forty minutes for two hundred thousand rows is about eighty rows a second. Postgres can do far better than that. Have you profiled it?",
+   "vi": "Bốn mươi phút cho hai trăm nghìn dòng là khoảng tám mươi dòng mỗi giây. Postgres làm tốt hơn thế nhiều. Em đã profile nó chưa?"
+  },
+  {
+   "s": "B",
+   "en": "I turned on Hibernate statistics. It reports over four hundred thousand JDBC statements and zero batches, even though I set the batch size to fifty.",
+   "vi": "Em đã bật Hibernate statistics. Nó báo hơn bốn trăm nghìn câu lệnh JDBC và không có batch nào, dù em đã đặt batch size là năm mươi."
+  },
+  {
+   "s": "A",
+   "en": "What's the ID generation strategy on the product entity?",
+   "vi": "Chiến lược sinh ID trên entity product là gì?"
+  },
+  {
+   "s": "B",
+   "en": "IDENTITY, backed by a bigserial column.",
+   "vi": "IDENTITY ạ, dùng cột bigserial.",
+   "say": "Identity, backed by a big serial column."
+  },
+  {
+   "s": "A",
+   "en": "There's your first problem. With IDENTITY, Hibernate has to execute each insert immediately to learn the new ID, so it silently gives up on batching those inserts.",
+   "vi": "Vấn đề đầu tiên nằm ở đó. Với IDENTITY, Hibernate phải chạy từng câu insert ngay lập tức để biết ID mới, nên nó lặng lẽ bỏ luôn việc gom batch cho các câu insert đó.",
+   "say": "There's your first problem. With identity, Hibernate has to execute each insert immediately to learn the new ID, so it silently gives up on batching those inserts."
+  },
+  {
+   "s": "B",
+   "en": "Silently? I'd have expected a warning at least. So we switch to a sequence?",
+   "vi": "Lặng lẽ luôn ạ? Em tưởng ít nhất cũng có warning. Vậy mình chuyển sang sequence?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, a sequence generator with an allocation size of fifty. Hibernate reserves fifty IDs per round trip, and the inserts can finally be grouped into batches.",
+   "vi": "Đúng, một sequence generator với allocation size năm mươi. Hibernate giữ trước năm mươi ID cho mỗi lượt round trip, và cuối cùng các câu insert mới được gom thành batch."
+  },
+  {
+   "s": "B",
+   "en": "Wouldn't changing the ID strategy on a live table be risky? The pricing service inserts products too.",
+   "vi": "Đổi chiến lược ID trên một bảng đang chạy production không rủi ro sao chị? Service pricing cũng insert product mà."
+  },
+  {
+   "s": "A",
+   "en": "Fair question. The bigserial already uses a sequence behind the scenes. We raise its increment to fifty, so every value the other service draws is still unique. It just sees gaps.",
+   "vi": "Hỏi hay đó. Cột bigserial vốn đã dùng một sequence ở phía sau rồi. Mình tăng increment của nó lên năm mươi, nên mọi giá trị service kia lấy ra vẫn là duy nhất. Chỉ là nó sẽ thấy ID bị nhảy cóc.",
+   "say": "Fair question. The big serial already uses a sequence behind the scenes. We raise its increment to fifty, so every value the other service draws is still unique. It just sees gaps."
+  },
+  {
+   "s": "B",
+   "en": "Gaps are fine, nobody should rely on IDs being consecutive. What's the second problem?",
+   "vi": "Nhảy cóc thì không sao, đâu ai nên dựa vào việc ID liên tục. Vậy vấn đề thứ hai là gì chị?"
+  },
+  {
+   "s": "A",
+   "en": "The persistence context. You save all two hundred thousand entities in one transaction, so Hibernate keeps every one of them managed and dirty-checks the whole lot on each flush.",
+   "vi": "Là persistence context. Em lưu cả hai trăm nghìn entity trong một transaction, nên Hibernate giữ tất cả ở trạng thái managed và dirty-check toàn bộ mỗi lần flush."
+  },
+  {
+   "s": "B",
+   "en": "That explains why the heap climbs to three gigabytes and the job keeps getting slower towards the end.",
+   "vi": "Thảo nào heap leo lên tới ba gigabyte và job càng về cuối càng chậm."
+  },
+  {
+   "s": "A",
+   "en": "Right. Flush and clear the entity manager after every batch of fifty, so memory stays flat and each flush only checks fifty entities.",
+   "vi": "Đúng vậy. Flush và clear entity manager sau mỗi batch năm mươi, để bộ nhớ không tăng và mỗi lần flush chỉ phải kiểm tra năm mươi entity."
+  },
+  {
+   "s": "B",
+   "en": "What about order_inserts? Each product has prices in a child table, so the statements keep alternating between two tables.",
+   "vi": "Còn order_inserts thì sao chị? Mỗi product có giá nằm ở bảng con, nên các câu lệnh cứ xen kẽ giữa hai bảng.",
+   "say": "What about order inserts? Each product has prices in a child table, so the statements keep alternating between two tables."
+  },
+  {
+   "s": "A",
+   "en": "Turn it on. Without it, every switch between tables closes the current batch. With it, Hibernate sorts the inserts by entity type first.",
+   "vi": "Bật nó lên. Không có nó thì mỗi lần chuyển bảng là batch hiện tại bị đóng lại. Có nó thì Hibernate sắp xếp các câu insert theo loại entity trước."
+  },
+  {
+   "s": "B",
+   "en": "Honestly, should we even use JPA for this? JdbcTemplate with batchUpdate would skip all that overhead.",
+   "vi": "Nói thật, mình có nên dùng JPA cho việc này không chị? JdbcTemplate với batchUpdate sẽ bỏ qua hết mấy chi phí phụ đó.",
+   "say": "Honestly, should we even use JPA for this? JDBC template with batch update would skip all that overhead."
+  },
+  {
+   "s": "A",
+   "en": "It's a valid option, but the import relies on our entity listeners for validation and auditing. Let's fix the setup and measure. If it's still too slow, we drop down to plain JDBC.",
+   "vi": "Đó là một lựa chọn hợp lý, nhưng job import đang dựa vào các listener validation và audit trên entity. Mình sửa cấu hình rồi đo trước đã. Nếu vẫn quá chậm thì mình chuyển xuống JDBC thuần."
+  },
+  {
+   "s": "B",
+   "en": "OK. Sequence with allocation size fifty, flush and clear every fifty, ordered inserts. I'll run it against a copy of production data tomorrow.",
+   "vi": "Dạ. Sequence với allocation size năm mươi, flush và clear mỗi năm mươi, bật sắp xếp insert. Mai em sẽ chạy thử trên một bản sao dữ liệu production."
+  },
+  {
+   "s": "A",
+   "en": "And log the statistics summary at the end of each run, so we can see the batch count every night, not just tomorrow.",
+   "vi": "Và log bản tóm tắt statistics ở cuối mỗi lần chạy nhé, để đêm nào mình cũng thấy được số batch, chứ không chỉ ngày mai."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "getting out of hand",
+   "pos": "idiom",
+   "ipa": "/ˈɡetɪŋ aʊt əv hænd/",
+   "vi": "vượt tầm kiểm soát",
+   "explain": "Một vấn đề lớn dần tới mức khó xử lý.",
+   "example": "The number of feature flags in our code is getting out of hand.",
+   "exampleVi": "Số lượng feature flag trong code của mình đang vượt tầm kiểm soát rồi.",
+   "collocations": [
+    "get out of hand",
+    "before it gets out of hand",
+    "quickly get out of hand"
+   ]
+  },
+  {
+   "w": "profiled",
+   "pos": "verb",
+   "ipa": "/ˈproʊfaɪld/",
+   "vi": "đã đo và phân tích hiệu năng",
+   "explain": "Dùng công cụ để đo xem chương trình tốn thời gian và tài nguyên ở đâu.",
+   "example": "We profiled the service under load and found most of the time in JSON parsing.",
+   "exampleVi": "Tụi mình đã profile service khi chịu tải và thấy phần lớn thời gian nằm ở việc parse JSON.",
+   "collocations": [
+    "profile the code",
+    "profile under load",
+    "profiling session"
+   ]
+  },
+  {
+   "w": "round trip",
+   "pos": "noun phrase",
+   "ipa": "/ˈraʊnd ˌtrɪp/",
+   "vi": "một lượt gửi và nhận",
+   "explain": "Một lần ứng dụng gửi yêu cầu tới database và chờ kết quả trả về.",
+   "example": "Each round trip to the database in another region adds about forty milliseconds.",
+   "exampleVi": "Mỗi lượt gửi nhận tới database ở region khác tốn thêm khoảng bốn mươi mili giây.",
+   "collocations": [
+    "a database round trip",
+    "save a round trip",
+    "per round trip"
+   ]
+  },
+  {
+   "w": "behind the scenes",
+   "pos": "idiom",
+   "ipa": "/bɪˈhaɪnd ðə siːnz/",
+   "vi": "ở phía sau, ngầm bên dưới",
+   "explain": "Việc diễn ra bên trong mà người dùng hoặc code bên ngoài không trực tiếp thấy.",
+   "example": "Spring creates a proxy behind the scenes to start the transaction.",
+   "exampleVi": "Spring tạo một proxy ngầm bên dưới để bắt đầu transaction.",
+   "collocations": [
+    "work behind the scenes",
+    "what happens behind the scenes"
+   ]
+  },
+  {
+   "w": "persistence context",
+   "pos": "noun phrase",
+   "ipa": "/pərˈsɪstəns ˈkɑːntekst/",
+   "vi": "ngữ cảnh lưu trữ (persistence context)",
+   "explain": "Vùng nhớ nơi Hibernate theo dõi các entity đang được quản lý trong một session.",
+   "example": "Clearing the persistence context after each chunk kept the batch job under one gigabyte.",
+   "exampleVi": "Xóa persistence context sau mỗi đoạn dữ liệu giúp batch job giữ dưới một gigabyte.",
+   "collocations": [
+    "clear the persistence context",
+    "managed by the persistence context",
+    "a large persistence context"
+   ]
+  },
+  {
+   "w": "dirty-checks",
+   "pos": "verb",
+   "ipa": "/ˈdɝːti tʃeks/",
+   "vi": "kiểm tra thay đổi của entity",
+   "explain": "Hibernate so sánh trạng thái hiện tại của từng entity với bản chụp ban đầu để biết cần update gì.",
+   "example": "Hibernate dirty-checks every managed entity before it commits the transaction.",
+   "exampleVi": "Hibernate kiểm tra thay đổi của mọi entity đang được quản lý trước khi commit transaction.",
+   "collocations": [
+    "dirty checking",
+    "dirty-check the entities",
+    "skip dirty checking"
+   ]
+  },
+  {
+   "w": "flush",
+   "pos": "verb",
+   "ipa": "/flʌʃ/",
+   "vi": "đẩy thay đổi xuống database",
+   "explain": "Gửi các thay đổi đang chờ trong bộ nhớ xuống database dưới dạng câu SQL.",
+   "example": "Call flush before the native query so it sees the rows you just saved.",
+   "exampleVi": "Gọi flush trước native query để nó thấy được những dòng bạn vừa lưu.",
+   "collocations": [
+    "flush and clear",
+    "flush the session",
+    "on each flush"
+   ]
+  },
+  {
+   "w": "overhead",
+   "pos": "noun",
+   "ipa": "/ˈoʊvərhed/",
+   "vi": "chi phí phụ",
+   "explain": "Tài nguyên hoặc thời gian tốn thêm ngoài phần việc chính.",
+   "example": "The logging overhead was small compared to the time spent waiting on the network.",
+   "exampleVi": "Chi phí phụ của logging rất nhỏ so với thời gian chờ mạng.",
+   "collocations": [
+    "add overhead",
+    "reduce the overhead",
+    "performance overhead"
+   ]
+  },
+  {
+   "w": "drop down to",
+   "pos": "phrasal verb",
+   "ipa": "/drɑːp daʊn tuː/",
+   "vi": "chuyển xuống dùng tầng thấp hơn",
+   "explain": "Bỏ lớp trừu tượng để dùng trực tiếp công cụ cấp thấp hơn khi cần.",
+   "example": "For the bulk delete, we had to drop down to native SQL.",
+   "exampleVi": "Với thao tác xóa hàng loạt, tụi mình phải chuyển xuống dùng SQL thuần.",
+   "collocations": [
+    "drop down to SQL",
+    "drop down to JDBC",
+    "drop down a level"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Hibernate ORM 6.6 User Guide (Identifier generators and batching)",
+   "url": "https://docs.hibernate.org/orm/6.6/userguide/html_single/Hibernate_User_Guide.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "An Introduction to Hibernate 6 (Tuning and performance)",
+   "url": "https://docs.hibernate.org/orm/6.6/introduction/html_single/Hibernate_Introduction.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

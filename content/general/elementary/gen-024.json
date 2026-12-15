@@ -1,0 +1,258 @@
+{
+ "id": "gen-024",
+ "area": "general",
+ "group": "elementary",
+ "order": 124,
+ "level": "elementary",
+ "topic": "lost-items",
+ "title": "I lost my wallet on the bus",
+ "titleVi": "Tôi bị mất ví trên xe buýt",
+ "scenario": "A woman reports her lost wallet at the bus company's lost and found office; the clerk tells her to cancel her cards and fill out a form, and then a driver messages that he has found it.",
+ "tags": [
+  "lost items",
+  "wallet",
+  "bus",
+  "lost and found"
+ ],
+ "speakers": {
+  "A": {
+   "name": "David",
+   "gender": "male",
+   "role": "Lost and found clerk",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Passenger",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Good morning, lost and found. How can I help?",
+   "vi": "Chào chị, đây là phòng đồ thất lạc. Tôi giúp gì được cho chị?"
+  },
+  {
+   "s": "B",
+   "en": "Hi. I think I left my wallet on the number twelve bus yesterday.",
+   "vi": "Chào anh. Tôi nghĩ hôm qua tôi để quên ví trên xe buýt số mười hai."
+  },
+  {
+   "s": "A",
+   "en": "I'm sorry to hear that. Can you describe it?",
+   "vi": "Rất tiếc chị ạ. Chị mô tả cái ví được không?"
+  },
+  {
+   "s": "B",
+   "en": "It's small and brown, made of leather. It has a zipper on the side.",
+   "vi": "Ví nhỏ, màu nâu, bằng da. Bên hông có dây kéo."
+  },
+  {
+   "s": "A",
+   "en": "And what was inside?",
+   "vi": "Thế bên trong có gì?"
+  },
+  {
+   "s": "B",
+   "en": "My ID card, two bank cards and about forty dollars in cash.",
+   "vi": "Thẻ căn cước, hai thẻ ngân hàng và khoảng bốn mươi đô tiền mặt."
+  },
+  {
+   "s": "A",
+   "en": "Okay, let me check. Sorry, nobody has brought in a brown wallet yet.",
+   "vi": "Được, để tôi kiểm tra. Xin lỗi chị, vẫn chưa có ai mang tới cái ví nâu nào."
+  },
+  {
+   "s": "B",
+   "en": "Oh no. What should I do now?",
+   "vi": "Ôi không. Giờ tôi nên làm gì?"
+  },
+  {
+   "s": "A",
+   "en": "First, call your bank and cancel your cards, just to be safe.",
+   "vi": "Trước hết, chị gọi ngân hàng để khóa thẻ, cho chắc ăn."
+  },
+  {
+   "s": "B",
+   "en": "Good idea. I'll do it right away.",
+   "vi": "Ý hay đấy. Tôi sẽ làm ngay."
+  },
+  {
+   "s": "A",
+   "en": "Then please fill out this form. Write your phone number at the bottom.",
+   "vi": "Sau đó chị điền vào mẫu đơn này. Ghi số điện thoại ở cuối nhé."
+  },
+  {
+   "s": "B",
+   "en": "Here you go. Do lost wallets usually turn up?",
+   "vi": "Đây ạ. Ví bị mất thường có tìm lại được không anh?"
+  },
+  {
+   "s": "A",
+   "en": "Quite often, actually. Oh, look. A driver just messaged me about a brown wallet.",
+   "vi": "Thật ra là khá thường xuyên. Ồ, xem này. Một tài xế vừa nhắn cho tôi về một cái ví nâu."
+  },
+  {
+   "s": "B",
+   "en": "Really? Is there a photo of a little dog inside?",
+   "vi": "Thật sao? Bên trong có tấm ảnh một chú chó nhỏ không?"
+  },
+  {
+   "s": "A",
+   "en": "Let me ask him. Yes! He's bringing it here at three o'clock.",
+   "vi": "Để tôi hỏi anh ấy. Có! Ba giờ anh ấy sẽ mang nó tới đây."
+  },
+  {
+   "s": "B",
+   "en": "Thank you so much! I'll come back at three.",
+   "vi": "Cảm ơn anh nhiều lắm! Ba giờ tôi sẽ quay lại."
+  },
+  {
+   "s": "A",
+   "en": "Great. Just bring something with your name on it.",
+   "vi": "Tốt. Chị nhớ mang theo giấy tờ gì đó có tên của chị nhé."
+  },
+  {
+   "s": "B",
+   "en": "No problem. My ID's in the wallet, but I'll bring my passport.",
+   "vi": "Không sao. Thẻ căn cước thì nằm trong ví rồi, nhưng tôi sẽ mang hộ chiếu theo."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "lost and found",
+   "pos": "noun phrase",
+   "ipa": "/ˌlɑːst ən ˈfaʊnd/",
+   "vi": "nơi giữ đồ thất lạc",
+   "explain": "Văn phòng hoặc chỗ cất giữ những đồ vật người khác đánh rơi, bỏ quên.",
+   "example": "I asked at the lost and found, but my umbrella wasn't there.",
+   "exampleVi": "Tôi đã hỏi ở chỗ giữ đồ thất lạc, nhưng cây dù của tôi không có ở đó.",
+   "collocations": [
+    "the lost and found office",
+    "check the lost and found",
+    "take it to the lost and found"
+   ]
+  },
+  {
+   "w": "describe",
+   "pos": "verb",
+   "ipa": "/dɪˈskraɪb/",
+   "vi": "mô tả",
+   "explain": "Nói cho người khác biết một thứ trông như thế nào.",
+   "example": "Can you describe the man you saw?",
+   "exampleVi": "Anh có thể mô tả người đàn ông anh đã thấy không?",
+   "collocations": [
+    "describe it",
+    "describe in detail",
+    "hard to describe"
+   ]
+  },
+  {
+   "w": "leather",
+   "pos": "noun",
+   "ipa": "/ˈleðər/",
+   "vi": "da (thuộc)",
+   "explain": "Chất liệu làm từ da động vật, dùng làm ví, giày, túi.",
+   "example": "These shoes are made of real leather.",
+   "exampleVi": "Đôi giày này được làm bằng da thật.",
+   "collocations": [
+    "made of leather",
+    "a leather jacket",
+    "real leather"
+   ]
+  },
+  {
+   "w": "in cash",
+   "pos": "phrase",
+   "ipa": "/ɪn kæʃ/",
+   "vi": "bằng tiền mặt",
+   "explain": "Dạng tiền giấy và tiền xu, không phải thẻ.",
+   "example": "The taxi driver wants us to pay in cash.",
+   "exampleVi": "Tài xế taxi muốn chúng tôi trả bằng tiền mặt.",
+   "collocations": [
+    "pay in cash",
+    "fifty dollars in cash",
+    "keep some money in cash"
+   ]
+  },
+  {
+   "w": "cancel",
+   "pos": "verb",
+   "ipa": "/ˈkænsəl/",
+   "vi": "hủy, khóa (thẻ)",
+   "explain": "Làm cho một thứ không còn hiệu lực, ví dụ khóa thẻ để người khác không dùng được.",
+   "example": "I had to cancel my credit card after I lost it.",
+   "exampleVi": "Tôi phải khóa thẻ tín dụng sau khi làm mất nó.",
+   "collocations": [
+    "cancel a card",
+    "cancel an order",
+    "cancel a meeting"
+   ]
+  },
+  {
+   "w": "to be safe",
+   "pos": "phrase",
+   "ipa": "/tuː biː seɪf/",
+   "vi": "cho chắc ăn, cho an toàn",
+   "explain": "Làm thêm một việc để tránh rủi ro, dù có thể không cần.",
+   "example": "Take an umbrella, just to be safe.",
+   "exampleVi": "Mang theo cây dù đi, cho chắc ăn.",
+   "collocations": [
+    "just to be safe",
+    "to be on the safe side",
+    "better to be safe"
+   ]
+  },
+  {
+   "w": "right away",
+   "pos": "phrase",
+   "ipa": "/raɪt əˈweɪ/",
+   "vi": "ngay lập tức",
+   "explain": "Làm ngay bây giờ, không chờ đợi.",
+   "example": "Please call me right away if you hear any news.",
+   "exampleVi": "Có tin gì thì gọi tôi ngay nhé.",
+   "collocations": [
+    "do it right away",
+    "start right away",
+    "answer right away"
+   ]
+  },
+  {
+   "w": "fill out",
+   "pos": "phrasal verb",
+   "ipa": "/fɪl aʊt/",
+   "vi": "điền (đơn, mẫu)",
+   "explain": "Viết thông tin cần thiết vào các ô trống của một mẫu đơn.",
+   "example": "You need to fill out this form before you see the doctor.",
+   "exampleVi": "Bạn cần điền vào mẫu này trước khi gặp bác sĩ.",
+   "collocations": [
+    "fill out a form",
+    "fill out an application",
+    "fill it out online"
+   ]
+  },
+  {
+   "w": "turn up",
+   "pos": "phrasal verb",
+   "ipa": "/tɜːrn ʌp/",
+   "vi": "được tìm thấy, xuất hiện lại",
+   "explain": "Một vật bị mất được tìm thấy lại, thường là bất ngờ.",
+   "example": "Don't worry, your keys will turn up somewhere.",
+   "exampleVi": "Đừng lo, chìa khóa của bạn rồi sẽ tìm thấy ở đâu đó thôi.",
+   "collocations": [
+    "turn up later",
+    "finally turn up",
+    "turn up somewhere"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

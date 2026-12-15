@@ -1,0 +1,259 @@
+{
+ "id": "gen-093",
+ "area": "general",
+ "group": "intermediate",
+ "order": 193,
+ "level": "intermediate",
+ "topic": "news",
+ "title": "Have you seen the news today?",
+ "titleVi": "Bạn đã xem tin tức hôm nay chưa?",
+ "scenario": "Tuan panics about a post saying a bridge will close for three months; Sophie checks the city's website and finds it only closes at night, so he posts a correction.",
+ "tags": [
+  "news",
+  "local news",
+  "social media",
+  "checking facts",
+  "coworkers"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Coworker",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Sophie",
+   "gender": "female",
+   "role": "Coworker",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Morning, Sophie. Have you seen the news today?",
+   "vi": "Chào buổi sáng, Sophie. Bạn xem tin tức hôm nay chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Not yet. I overslept, so I just ran for the bus. What happened?",
+   "vi": "Chưa. Mình ngủ quên, chỉ kịp chạy ra bắt xe buýt. Có chuyện gì thế?"
+  },
+  {
+   "s": "A",
+   "en": "The Riverside Bridge is closing for repairs. For three whole months!",
+   "vi": "Cầu Riverside sắp đóng để sửa chữa. Tận ba tháng liền!"
+  },
+  {
+   "s": "B",
+   "en": "What? That's my way to work. Where did you hear that?",
+   "vi": "Hả? Đó là đường mình đi làm mà. Bạn nghe ở đâu vậy?"
+  },
+  {
+   "s": "A",
+   "en": "Someone shared a post in our neighborhood group. Everyone's freaking out.",
+   "vi": "Có người chia sẻ một bài đăng trong nhóm khu phố. Ai cũng đang cuống lên."
+  },
+  {
+   "s": "B",
+   "en": "Hang on. Posts like that aren't always accurate. Let me check the city's website.",
+   "vi": "Khoan đã. Mấy bài kiểu đó không phải lúc nào cũng chính xác. Để mình xem trang web của thành phố."
+  },
+  {
+   "s": "A",
+   "en": "Good idea. To be honest, I only saw the headline.",
+   "vi": "Ý hay đó. Nói thật là mình mới chỉ đọc cái tiêu đề."
+  },
+  {
+   "s": "B",
+   "en": "Here it is. The bridge will close, but only at night, from ten PM to five AM.",
+   "vi": "Đây rồi. Cầu có đóng, nhưng chỉ vào ban đêm, từ mười giờ tối đến năm giờ sáng."
+  },
+  {
+   "s": "A",
+   "en": "Oh, so it's not a full closure. That's a relief.",
+   "vi": "Ồ, vậy là không đóng hẳn. Nhẹ cả người."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. And night buses will take a different route while the work is going on.",
+   "vi": "Đúng thế. Còn xe buýt đêm sẽ đi đường khác trong thời gian sửa."
+  },
+  {
+   "s": "A",
+   "en": "So the post was completely wrong?",
+   "vi": "Vậy là bài đăng đó sai hoàn toàn à?"
+  },
+  {
+   "s": "B",
+   "en": "Not completely, just exaggerated. Somebody probably skipped the details.",
+   "vi": "Không hẳn, chỉ là phóng đại thôi. Chắc ai đó bỏ qua phần chi tiết."
+  },
+  {
+   "s": "A",
+   "en": "Well, I'm going to post a correction in the group before people panic.",
+   "vi": "Thôi, mình sẽ đăng đính chính trong nhóm trước khi mọi người hoảng lên."
+  },
+  {
+   "s": "B",
+   "en": "Good. Add the link to the official announcement, so they can see it for themselves.",
+   "vi": "Hay đấy. Bạn gắn thêm link thông báo chính thức, để mọi người tự xem."
+  },
+  {
+   "s": "A",
+   "en": "Will do. Where do you usually get your news, anyway?",
+   "vi": "Ừ, để mình làm. Mà bình thường bạn hay xem tin ở đâu?"
+  },
+  {
+   "s": "B",
+   "en": "Mostly from a news app. I also listen to the radio while I cook.",
+   "vi": "Chủ yếu từ một app tin tức. Mình cũng hay nghe radio lúc nấu ăn."
+  },
+  {
+   "s": "A",
+   "en": "Maybe I should try that, instead of trusting random posts.",
+   "vi": "Chắc mình cũng nên thử, thay vì tin mấy bài đăng linh tinh."
+  },
+  {
+   "s": "B",
+   "en": "Ha! Lesson learned. Now, coffee?",
+   "vi": "Haha! Rút kinh nghiệm nhé. Giờ thì, đi uống cà phê không?"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "overslept",
+   "pos": "verb (past of oversleep)",
+   "ipa": "/ˌoʊvərˈslept/",
+   "vi": "ngủ quên, ngủ quá giờ",
+   "explain": "Ngủ lâu hơn dự định nên dậy muộn.",
+   "example": "He overslept and missed his flight.",
+   "exampleVi": "Anh ấy ngủ quên nên lỡ chuyến bay.",
+   "collocations": [
+    "overslept again",
+    "overslept and missed the bus",
+    "oversleep by an hour"
+   ]
+  },
+  {
+   "w": "for repairs",
+   "pos": "prepositional phrase",
+   "ipa": "/fər rɪˈperz/",
+   "vi": "để sửa chữa",
+   "explain": "Dùng khi một nơi đóng cửa hoặc một vật ngừng hoạt động vì đang được sửa.",
+   "example": "The museum is closed for repairs until May.",
+   "exampleVi": "Bảo tàng đóng cửa để sửa chữa đến tháng Năm.",
+   "collocations": [
+    "closed for repairs",
+    "send something for repairs",
+    "shut for repairs"
+   ]
+  },
+  {
+   "w": "accurate",
+   "pos": "adjective",
+   "ipa": "/ˈækjərət/",
+   "vi": "chính xác",
+   "explain": "Đúng với sự thật, không sai lệch.",
+   "example": "Is this weather app accurate?",
+   "exampleVi": "App thời tiết này có chính xác không?",
+   "collocations": [
+    "accurate information",
+    "fairly accurate",
+    "not always accurate"
+   ]
+  },
+  {
+   "w": "closure",
+   "pos": "noun",
+   "ipa": "/ˈkloʊʒər/",
+   "vi": "việc đóng (đường, cầu)",
+   "explain": "Việc đóng một con đường, cây cầu hoặc một nơi nào đó.",
+   "example": "The road closure caused long delays.",
+   "exampleVi": "Việc đóng đường gây ùn tắc kéo dài.",
+   "collocations": [
+    "a road closure",
+    "a full closure",
+    "a temporary closure"
+   ]
+  },
+  {
+   "w": "That's a relief",
+   "pos": "expression",
+   "ipa": "/ðæts ə rɪˈliːf/",
+   "vi": "nhẹ cả người",
+   "explain": "Nói khi bạn hết lo vì mọi chuyện không tệ như mình nghĩ.",
+   "example": "You found your keys? That's a relief!",
+   "exampleVi": "Bạn tìm thấy chìa khóa rồi à? Nhẹ cả người!",
+   "collocations": [
+    "what a relief",
+    "such a relief",
+    "a huge relief"
+   ]
+  },
+  {
+   "w": "exaggerated",
+   "pos": "adjective",
+   "ipa": "/ɪɡˈzædʒəreɪtɪd/",
+   "vi": "phóng đại, cường điệu",
+   "explain": "Được nói quá lên so với sự thật.",
+   "example": "His story about the giant fish was a little exaggerated.",
+   "exampleVi": "Chuyện con cá khổng lồ của anh ấy hơi phóng đại.",
+   "collocations": [
+    "greatly exaggerated",
+    "a bit exaggerated",
+    "an exaggerated story"
+   ]
+  },
+  {
+   "w": "correction",
+   "pos": "noun",
+   "ipa": "/kəˈrekʃən/",
+   "vi": "lời đính chính",
+   "explain": "Thông tin đưa ra để sửa một điều sai trước đó.",
+   "example": "The newspaper printed a correction the next day.",
+   "exampleVi": "Hôm sau tờ báo đăng lời đính chính.",
+   "collocations": [
+    "post a correction",
+    "make a correction",
+    "issue a correction"
+   ]
+  },
+  {
+   "w": "official announcement",
+   "pos": "noun phrase",
+   "ipa": "/əˌfɪʃəl əˈnaʊnsmənt/",
+   "vi": "thông báo chính thức",
+   "explain": "Thông tin được cơ quan hoặc tổ chức công bố chính thức.",
+   "example": "We're still waiting for an official announcement from the school.",
+   "exampleVi": "Tụi mình vẫn đang chờ thông báo chính thức từ nhà trường.",
+   "collocations": [
+    "make an official announcement",
+    "wait for an official announcement",
+    "an official announcement from the city"
+   ]
+  },
+  {
+   "w": "lesson learned",
+   "pos": "expression",
+   "ipa": "/ˌlesən ˈlɜːrnd/",
+   "vi": "rút kinh nghiệm",
+   "explain": "Nói khi bạn đã học được điều gì đó từ một lỗi nhỏ.",
+   "example": "I forgot my umbrella again. Lesson learned.",
+   "exampleVi": "Mình lại quên ô. Rút kinh nghiệm.",
+   "collocations": [
+    "lesson learned",
+    "learn a lesson",
+    "a hard lesson"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

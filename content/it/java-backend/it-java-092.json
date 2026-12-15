@@ -1,0 +1,276 @@
+{
+ "id": "it-java-092",
+ "area": "it",
+ "group": "java-backend",
+ "order": 92,
+ "level": "advanced",
+ "topic": "system-design",
+ "title": "Designing an Order Management System",
+ "titleVi": "Thiết kế hệ thống quản lý đơn hàng",
+ "scenario": "After hundreds of orders got stuck in payment pending because an event was lost in a dual write, a tech lead and a developer redesign the order service around a transactional outbox, idempotent consumers, an orchestrated saga and an explicit state machine.",
+ "tags": [
+  "system-design",
+  "orders",
+  "saga",
+  "outbox",
+  "state-machine",
+  "kafka"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Daniel, thanks for the incident write-up. So, three hundred and twelve orders stuck in payment pending since Tuesday night. Customers were charged, but their orders never moved on.",
+   "vi": "Daniel, cảm ơn em đã viết báo cáo sự cố. Vậy là có ba trăm mười hai order bị kẹt ở trạng thái payment pending từ tối thứ Ba. Khách đã bị trừ tiền, nhưng order của họ không chạy tiếp."
+  },
+  {
+   "s": "B",
+   "en": "Right. The payment service committed the charge, then tried to publish the payment-succeeded event. The send timed out during a broker restart, and nothing ever retried it.",
+   "vi": "Dạ đúng. Payment service đã commit giao dịch trừ tiền, rồi mới publish event payment succeeded. Lúc đó broker đang restart nên lệnh gửi bị timeout, và không có gì retry lại nó cả."
+  },
+  {
+   "s": "A",
+   "en": "A classic dual write. And honestly, our side made it worse, because nothing in the order service notices an order sitting in one state for two days.",
+   "vi": "Đúng kiểu dual write kinh điển. Mà nói thật, phía mình còn làm nó tệ hơn, vì order service không có gì phát hiện ra một order nằm im ở một trạng thái suốt hai ngày."
+  },
+  {
+   "s": "B",
+   "en": "I was going to suggest wrapping the database commit and the Kafka send together. Couldn't we use Kafka transactions for that?",
+   "vi": "Em định đề xuất gói việc commit database và gửi Kafka lại với nhau. Mình dùng Kafka transaction cho việc đó được không chị?"
+  },
+  {
+   "s": "A",
+   "en": "Not across Postgres and Kafka. Kafka's exactly-once only covers reads and writes inside Kafka. The moment a database is involved, you're back to two separate commits.",
+   "vi": "Giữa Postgres và Kafka thì không được. Exactly-once của Kafka chỉ áp dụng cho việc đọc ghi bên trong Kafka thôi. Hễ có database tham gia là em lại quay về hai lần commit riêng biệt."
+  },
+  {
+   "s": "B",
+   "en": "Then the outbox pattern. We write the event into an outbox table in the same local transaction, and a separate relay publishes it.",
+   "vi": "Vậy thì dùng outbox pattern. Mình ghi event vào bảng outbox trong cùng một local transaction, rồi một relay riêng sẽ publish nó."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. We already run Debezium for the search index, so tailing the outbox table is cheap. The catch is that the relay can publish the same event twice.",
+   "vi": "Chính xác. Mình đang chạy Debezium cho search index rồi, nên đọc theo bảng outbox cũng chẳng tốn bao nhiêu. Có điều relay có thể publish cùng một event hai lần."
+  },
+  {
+   "s": "B",
+   "en": "Which means every consumer has to be idempotent. We'd record processed event IDs in the same transaction as the business update and skip anything we've seen.",
+   "vi": "Nghĩa là consumer nào cũng phải idempotent. Mình sẽ lưu ID của các event đã xử lý trong cùng transaction với phần cập nhật nghiệp vụ, và bỏ qua những event đã gặp rồi."
+  },
+  {
+   "s": "A",
+   "en": "Yes. Now the bigger question. Today the flow is choreographed: order emits an event, then inventory, payment and shipping each react. Nobody owns the whole picture.",
+   "vi": "Đúng. Giờ tới câu hỏi lớn hơn. Hiện tại luồng xử lý theo kiểu choreography: order phát event, rồi inventory, payment và shipping lần lượt phản ứng. Không ai nắm toàn bộ bức tranh cả."
+  },
+  {
+   "s": "B",
+   "en": "Isn't that the point, though? The services stay decoupled. If we add an orchestrator, doesn't the order service turn into a god service?",
+   "vi": "Nhưng mục đích chẳng phải là vậy sao chị? Các service tách biệt nhau. Nếu thêm orchestrator thì order service có biến thành một god service không?"
+  },
+  {
+   "s": "A",
+   "en": "It's a fair worry. But our flow has five steps and three compensations. When something fails, I want one place that knows where each order is and what to undo.",
+   "vi": "Lo vậy cũng có lý. Nhưng luồng của mình có năm bước và ba bước bù trừ. Khi có lỗi, chị muốn có một chỗ biết rõ từng order đang ở đâu và cần hoàn tác cái gì."
+  },
+  {
+   "s": "B",
+   "en": "Okay, so the order service orchestrates the saga. If shipping can't book a carrier, it sends a refund command and a release-stock command.",
+   "vi": "Dạ, vậy order service sẽ điều phối saga. Nếu shipping không đặt được đơn vị vận chuyển, nó gửi lệnh hoàn tiền và lệnh nhả tồn kho."
+  },
+  {
+   "s": "A",
+   "en": "Right, and design those compensations as real business actions. A refund isn't a rollback; the customer sees it on their bank statement.",
+   "vi": "Đúng rồi, và phải thiết kế các bước bù trừ đó như những hành động nghiệp vụ thật. Hoàn tiền không phải là rollback; khách sẽ thấy nó trên sao kê ngân hàng."
+  },
+  {
+   "s": "B",
+   "en": "What about the status itself? Right now it's a free-text column, and any consumer can set it to anything.",
+   "vi": "Còn bản thân status thì sao chị? Giờ nó là một cột text tự do, consumer nào cũng set được bất kỳ giá trị gì."
+  },
+  {
+   "s": "A",
+   "en": "Let's make it an explicit state machine: an enum of states, a table of allowed transitions, and anything else throws. Plus a version column, so two consumers can't both move the same order.",
+   "say": "Let's make it an explicit state machine: an E num of states, a table of allowed transitions, and anything else throws. Plus a version column, so two consumers can't both move the same order.",
+   "vi": "Mình làm nó thành một state machine rõ ràng: một enum các trạng thái, một bảng các bước chuyển hợp lệ, còn lại thì ném exception. Thêm cột version nữa, để hai consumer không thể cùng lúc chuyển trạng thái một order."
+  },
+  {
+   "s": "B",
+   "en": "And for stuck orders, a scheduled sweeper that finds orders past a deadline in each state, say fifteen minutes in payment pending, and retries or escalates them.",
+   "vi": "Còn order bị kẹt thì có một job định kỳ quét các order quá hạn ở từng trạng thái, ví dụ mười lăm phút ở payment pending, rồi retry hoặc báo lên cho người xử lý."
+  },
+  {
+   "s": "A",
+   "en": "Good. So: an outbox with Debezium, idempotent consumers, an orchestrated saga, a strict state machine, and a timeout sweeper. Can you draft the state diagram by Friday?",
+   "vi": "Tốt. Vậy chốt: outbox với Debezium, consumer idempotent, saga có điều phối, state machine chặt chẽ, và job quét timeout. Em phác thảo state diagram trước thứ Sáu được không?"
+  },
+  {
+   "s": "B",
+   "en": "Will do. I'll also script a fix for the stuck orders, checking each one against the payment provider before we move it forward.",
+   "vi": "Dạ được. Em cũng sẽ viết script xử lý các order đang kẹt, đối chiếu từng cái với bên cung cấp thanh toán trước khi chuyển nó sang bước tiếp."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "dual write",
+   "pos": "noun phrase",
+   "ipa": "/ˈduːəl raɪt/",
+   "vi": "ghi kép vào hai hệ thống",
+   "explain": "Ghi cùng một thay đổi vào hai nơi (như database và message broker) mà không có transaction chung, nên một bên có thể thất bại.",
+   "example": "The cache got out of sync because of a dual write that failed halfway.",
+   "exampleVi": "Cache bị lệch dữ liệu vì một lần ghi kép thất bại giữa chừng.",
+   "collocations": [
+    "a classic dual write",
+    "avoid dual writes",
+    "the dual write problem"
+   ]
+  },
+  {
+   "w": "outbox pattern",
+   "pos": "noun phrase",
+   "ipa": "/ˈaʊtbɑːks ˈpætərn/",
+   "vi": "mẫu thiết kế outbox",
+   "explain": "Lưu event vào một bảng outbox trong cùng transaction với dữ liệu nghiệp vụ, rồi một tiến trình khác publish nó ra broker.",
+   "example": "With the outbox pattern, an event is only published if the order really saved.",
+   "exampleVi": "Với outbox pattern, event chỉ được publish khi order thật sự đã được lưu.",
+   "collocations": [
+    "use the outbox pattern",
+    "implement the outbox pattern"
+   ]
+  },
+  {
+   "w": "idempotent",
+   "pos": "adjective",
+   "ipa": "/ˌaɪdemˈpoʊtənt/",
+   "vi": "idempotent, xử lý nhiều lần vẫn cho cùng kết quả",
+   "explain": "Một thao tác idempotent có thể chạy lặp lại mà không gây thêm tác dụng phụ.",
+   "example": "Make the handler idempotent, because the broker may deliver a message more than once.",
+   "exampleVi": "Hãy làm handler idempotent, vì broker có thể giao một message nhiều hơn một lần.",
+   "collocations": [
+    "idempotent consumer",
+    "make it idempotent",
+    "idempotent operation"
+   ]
+  },
+  {
+   "w": "choreographed",
+   "pos": "adjective",
+   "ipa": "/ˈkɔːriəɡræft/",
+   "vi": "phối hợp theo kiểu choreography",
+   "explain": "Các service tự phản ứng với event của nhau mà không có bên trung tâm điều khiển.",
+   "example": "In a choreographed flow, it's hard to see where a single order is stuck.",
+   "exampleVi": "Trong một luồng choreography, rất khó thấy một order cụ thể đang kẹt ở đâu.",
+   "collocations": [
+    "choreographed saga",
+    "a choreographed flow"
+   ]
+  },
+  {
+   "w": "god service",
+   "pos": "noun phrase",
+   "ipa": "/ɡɑːd ˈsɝːvɪs/",
+   "vi": "god service, service ôm đồm mọi thứ",
+   "explain": "Một service biết và điều khiển quá nhiều thứ, khiến mọi thay đổi đều phải đi qua nó.",
+   "example": "We split the customer module because it was turning into a god service.",
+   "exampleVi": "Tụi mình tách module customer vì nó đang thành một service ôm đồm mọi thứ.",
+   "collocations": [
+    "turn into a god service",
+    "avoid a god service"
+   ]
+  },
+  {
+   "w": "fair worry",
+   "pos": "noun phrase",
+   "ipa": "/fer ˈwɝːi/",
+   "vi": "mối lo có cơ sở",
+   "explain": "Cách thừa nhận lịch sự rằng mối lo của người khác là hợp lý trước khi đưa ra quan điểm của mình.",
+   "example": "Vendor lock-in is a fair worry, but the migration path is well documented.",
+   "exampleVi": "Bị phụ thuộc vào nhà cung cấp là mối lo có cơ sở, nhưng cách migrate đã có tài liệu đầy đủ.",
+   "collocations": [
+    "that's a fair worry",
+    "a fair worry about"
+   ]
+  },
+  {
+   "w": "compensations",
+   "pos": "noun",
+   "ipa": "/ˌkɑːmpenˈseɪʃənz/",
+   "vi": "các bước bù trừ (trong saga)",
+   "explain": "Các hành động nghiệp vụ dùng để hoàn tác bước trước đó khi một saga thất bại, ví dụ hoàn tiền.",
+   "example": "Compensations must be safe to retry, because the saga may send them more than once.",
+   "exampleVi": "Các bước bù trừ phải retry được an toàn, vì saga có thể gửi chúng nhiều hơn một lần.",
+   "collocations": [
+    "run compensations",
+    "design compensations",
+    "compensating transaction"
+   ]
+  },
+  {
+   "w": "state machine",
+   "pos": "noun phrase",
+   "ipa": "/steɪt məˈʃiːn/",
+   "vi": "state machine, máy trạng thái",
+   "explain": "Mô hình chỉ cho phép đối tượng chuyển giữa các trạng thái theo những bước chuyển đã được định nghĩa.",
+   "example": "The refund flow is modelled as a state machine, so invalid jumps are rejected.",
+   "exampleVi": "Luồng hoàn tiền được mô hình hóa thành state machine, nên những bước nhảy không hợp lệ đều bị từ chối.",
+   "collocations": [
+    "explicit state machine",
+    "state machine transition",
+    "model it as a state machine"
+   ]
+  },
+  {
+   "w": "escalates",
+   "pos": "verb",
+   "ipa": "/ˈeskəleɪts/",
+   "vi": "báo lên cấp cao hơn để xử lý",
+   "explain": "Chuyển một vấn đề cho người hoặc team có thẩm quyền khi hệ thống không tự giải quyết được.",
+   "example": "If the job can't fix a record after three tries, it escalates it to the support team.",
+   "exampleVi": "Nếu job không sửa được bản ghi sau ba lần thử, nó chuyển lên team support.",
+   "collocations": [
+    "escalates to on-call",
+    "escalate an issue",
+    "escalates automatically"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Pattern: Saga",
+   "url": "https://microservices.io/patterns/data/saga.html",
+   "license": "Copyright © Chris Richardson. All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Pattern: Transactional outbox",
+   "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+   "license": "Copyright © Chris Richardson. All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Pattern: Idempotent Consumer",
+   "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html",
+   "license": "Copyright © Chris Richardson. All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

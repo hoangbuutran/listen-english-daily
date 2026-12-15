@@ -1,0 +1,271 @@
+{
+ "id": "it-java-044",
+ "area": "it",
+ "group": "java-backend",
+ "order": 44,
+ "level": "upper-intermediate",
+ "topic": "microservices",
+ "title": "Synchronous vs Asynchronous Communication",
+ "titleVi": "Giao tiếp đồng bộ và bất đồng bộ",
+ "scenario": "After a loyalty-service outage blocked checkout, a tech lead, a developer and a product manager decide which downstream calls stay synchronous and which move to an OrderPlaced event on Kafka.",
+ "tags": [
+  "asynchronous",
+  "kafka",
+  "events",
+  "coupling",
+  "design-meeting"
+ ],
+ "speakers": {
+  "A": {
+   "name": "David",
+   "gender": "male",
+   "role": "Tech lead",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  },
+  "C": {
+   "name": "Olivia",
+   "gender": "female",
+   "role": "Product manager",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "C",
+   "en": "So, the question for today: why did a loyalty outage stop people from paying on Friday? Points are a nice extra, not the core purchase.",
+   "vi": "Vậy câu hỏi hôm nay là: tại sao sự cố của loyalty lại khiến khách không thanh toán được hôm thứ Sáu? Điểm thưởng chỉ là phần thêm, đâu phải việc mua hàng chính."
+  },
+  {
+   "s": "A",
+   "en": "Because checkout calls loyalty synchronously, after payment but inside the same request. When loyalty returned errors, about eight percent of orders failed for twenty-five minutes.",
+   "vi": "Vì checkout gọi loyalty theo kiểu đồng bộ, sau bước thanh toán nhưng vẫn nằm trong cùng một request. Khi loyalty trả lỗi, khoảng tám phần trăm đơn hàng bị fail trong hai mươi lăm phút."
+  },
+  {
+   "s": "B",
+   "en": "And for some of those, the payment had already gone through. Support spent Monday refunding people who'd paid twice.",
+   "vi": "Mà có những đơn tiền đã bị trừ rồi. Team support mất nguyên ngày thứ Hai để hoàn tiền cho những người bị trả hai lần."
+  },
+  {
+   "s": "C",
+   "en": "That's painful. How do we make checkout less fragile?",
+   "vi": "Đau thật. Làm sao để checkout bớt mong manh như vậy?"
+  },
+  {
+   "s": "A",
+   "en": "My proposal: stop calling loyalty, email and analytics directly. Checkout publishes an OrderPlaced event to Kafka, and those services react whenever they're ready.",
+   "say": "My proposal: stop calling loyalty, email and analytics directly. Checkout publishes an order placed event to Kafka, and those services react whenever they're ready.",
+   "vi": "Đề xuất của mình là: thôi gọi trực tiếp loyalty, email và analytics. Checkout publish một event OrderPlaced lên Kafka, rồi các service đó xử lý khi nào sẵn sàng."
+  },
+  {
+   "s": "B",
+   "en": "I agree for email and analytics. But for loyalty, the confirmation page shows the points you just earned. With an event, they might not be there yet.",
+   "vi": "Mình đồng ý với email và analytics. Nhưng với loyalty, trang xác nhận có hiện số điểm vừa được cộng. Dùng event thì lúc đó điểm có thể chưa có."
+  },
+  {
+   "s": "C",
+   "en": "How long a delay are we talking about?",
+   "vi": "Mình đang nói tới độ trễ khoảng bao lâu?"
+  },
+  {
+   "s": "A",
+   "en": "Normally under a second. During an incident, maybe hours. But the order still goes through, and that's what matters.",
+   "vi": "Bình thường dưới một giây. Lúc có sự cố thì có thể vài tiếng. Nhưng đơn hàng vẫn được đặt thành công, đó mới là điều quan trọng."
+  },
+  {
+   "s": "C",
+   "en": "Then I'm happy to show a points-on-their-way message on the confirmation page. Customers care much more about the order than the points.",
+   "vi": "Vậy mình đồng ý hiện thông báo kiểu điểm đang được cộng trên trang xác nhận. Khách quan tâm tới đơn hàng hơn nhiều so với điểm."
+  },
+  {
+   "s": "B",
+   "en": "Okay. What about fraud screening, though? That's also a call to another service. Should it go async too?",
+   "vi": "Okay. Còn kiểm tra gian lận thì sao? Đó cũng là gọi sang service khác. Có nên chuyển sang async luôn không?"
+  },
+  {
+   "s": "A",
+   "en": "No, that one stays synchronous. We need the answer before we take the money, so there's nothing useful checkout can do without it.",
+   "vi": "Không, cái đó vẫn đồng bộ. Mình cần câu trả lời trước khi trừ tiền, nên thiếu nó thì checkout chẳng làm được gì có ích."
+  },
+  {
+   "s": "B",
+   "en": "Then that dependency still needs a strict timeout and a fallback. If fraud screening is down, do we block orders or let them through?",
+   "vi": "Vậy phụ thuộc đó vẫn cần timeout chặt và một phương án dự phòng. Nếu service kiểm tra gian lận sập, mình chặn đơn hay cho qua?"
+  },
+  {
+   "s": "C",
+   "en": "Let small orders through, and hold anything above five hundred dollars for manual review. I'll confirm that with the risk team.",
+   "vi": "Cho các đơn nhỏ đi qua, còn đơn nào trên năm trăm đô thì giữ lại để kiểm tra thủ công. Mình sẽ xác nhận lại với team risk."
+  },
+  {
+   "s": "B",
+   "en": "One more worry. If we save the order and then publish to Kafka, a crash in between loses the event, and nobody gets their points.",
+   "vi": "Còn một nỗi lo nữa. Nếu mình lưu đơn rồi mới publish lên Kafka, mà crash ngay giữa hai bước thì event mất, và chẳng ai được cộng điểm."
+  },
+  {
+   "s": "A",
+   "en": "Good catch. We'll write the event to an outbox table in the same transaction and let a relay publish it. There's a separate ticket for that design.",
+   "vi": "Bắt lỗi hay đấy. Mình sẽ ghi event vào bảng outbox trong cùng transaction, rồi để một relay publish nó. Có ticket riêng cho phần thiết kế đó rồi."
+  },
+  {
+   "s": "B",
+   "en": "And consumers will see duplicates now and then, so loyalty has to ignore an order it has already credited.",
+   "vi": "Và thỉnh thoảng consumer sẽ nhận trùng, nên loyalty phải bỏ qua những đơn nó đã cộng điểm rồi."
+  },
+  {
+   "s": "A",
+   "en": "Yes, skip any order ID it has already seen. So, the decision: fraud stays synchronous with a two-second timeout; loyalty, email and analytics move to the event.",
+   "say": "Yes, skip any order ID it has already seen. So, the decision: fraud stays synchronous with a two-second timeout. Loyalty, email and analytics move to the event.",
+   "vi": "Đúng, order ID nào đã thấy rồi thì bỏ qua. Vậy chốt lại: kiểm tra gian lận vẫn đồng bộ với timeout hai giây; loyalty, email và analytics chuyển sang nghe event."
+  },
+  {
+   "s": "C",
+   "en": "Great. Can I tell support that a loyalty outage won't block checkout once this ships?",
+   "vi": "Tuyệt. Vậy mình báo với support là sau khi tính năng này lên production, loyalty có sập cũng không chặn checkout nữa được chứ?"
+  },
+  {
+   "s": "A",
+   "en": "You can. Minh will draft the event schema this week, and we're aiming to release before the December sale.",
+   "vi": "Được chứ. Tuần này Minh sẽ soạn schema cho event, và tụi mình nhắm release trước đợt sale tháng Mười Hai."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "synchronously",
+   "pos": "adverb",
+   "ipa": "/ˈsɪŋkrənəsli/",
+   "vi": "một cách đồng bộ",
+   "explain": "Bên gọi phải chờ bên kia trả lời xong mới làm tiếp.",
+   "example": "The report is generated synchronously, so the browser waits until it's ready.",
+   "exampleVi": "Báo cáo được tạo đồng bộ, nên trình duyệt phải chờ tới khi xong.",
+   "collocations": [
+    "call synchronously",
+    "run synchronously",
+    "respond synchronously"
+   ]
+  },
+  {
+   "w": "gone through",
+   "pos": "phrasal verb",
+   "ipa": "/ɡɑːn θruː/",
+   "vi": "đã được thực hiện thành công (giao dịch)",
+   "explain": "Một giao dịch như thanh toán đã được xử lý xong.",
+   "example": "The customer called because the payment had gone through but no email arrived.",
+   "exampleVi": "Khách gọi lên vì thanh toán đã thành công nhưng không nhận được email nào.",
+   "collocations": [
+    "the payment has gone through",
+    "the order went through",
+    "the transfer has gone through"
+   ]
+  },
+  {
+   "w": "fragile",
+   "pos": "adjective",
+   "ipa": "/ˈfrædʒəl/",
+   "vi": "mong manh, dễ hỏng",
+   "explain": "Dễ bị lỗi hoặc sụp khi một phần nhỏ gặp sự cố.",
+   "example": "The test suite is fragile because it depends on the system clock.",
+   "exampleVi": "Bộ test rất mong manh vì nó phụ thuộc vào đồng hồ hệ thống.",
+   "collocations": [
+    "a fragile system",
+    "fragile tests",
+    "make it less fragile"
+   ]
+  },
+  {
+   "w": "fallback",
+   "pos": "noun",
+   "ipa": "/ˈfɑːlbæk/",
+   "vi": "phương án dự phòng",
+   "explain": "Cách xử lý thay thế khi thành phần chính không hoạt động.",
+   "example": "If the recommendation service is slow, the page shows best sellers as a fallback.",
+   "exampleVi": "Nếu service gợi ý chậm, trang sẽ hiện các sản phẩm bán chạy làm phương án dự phòng.",
+   "collocations": [
+    "a fallback response",
+    "fall back to",
+    "a sensible fallback"
+   ]
+  },
+  {
+   "w": "let them through",
+   "pos": "phrasal verb",
+   "ipa": "/let ðem ˈθruː/",
+   "vi": "cho đi qua",
+   "explain": "Cho phép request hoặc giao dịch tiếp tục mà không chặn lại.",
+   "example": "The gateway checks every request and will only let them through if the token is valid.",
+   "exampleVi": "Gateway kiểm tra mọi request và chỉ cho đi qua nếu token hợp lệ.",
+   "collocations": [
+    "let requests through",
+    "let it through",
+    "let them through unchecked"
+   ]
+  },
+  {
+   "w": "manual review",
+   "pos": "noun phrase",
+   "ipa": "/ˈmænjuəl rɪˈvjuː/",
+   "vi": "kiểm tra thủ công",
+   "explain": "Một người phải xem xét và quyết định, thay vì hệ thống tự động duyệt.",
+   "example": "Refunds above a certain amount go to manual review.",
+   "exampleVi": "Các khoản hoàn tiền trên một mức nhất định sẽ được kiểm tra thủ công.",
+   "collocations": [
+    "send for manual review",
+    "hold for manual review",
+    "a manual review queue"
+   ]
+  },
+  {
+   "w": "good catch",
+   "pos": "expression",
+   "ipa": "/ˌɡʊd ˈkætʃ/",
+   "vi": "phát hiện hay đấy, bắt lỗi chuẩn",
+   "explain": "Câu khen khi đồng nghiệp chỉ ra một lỗi hoặc rủi ro mà người khác bỏ sót.",
+   "example": "Good catch on the missing index; that query would have been slow in production.",
+   "exampleVi": "Bắt lỗi chuẩn vụ thiếu index đấy; query đó lên production chắc chắn chậm.",
+   "collocations": [
+    "good catch on",
+    "that's a good catch",
+    "nice catch"
+   ]
+  },
+  {
+   "w": "outbox",
+   "pos": "noun",
+   "ipa": "/ˈaʊtbɑːks/",
+   "vi": "bảng outbox (lưu event chờ gửi)",
+   "explain": "Bảng lưu event trong cùng transaction với dữ liệu nghiệp vụ, để một tiến trình khác gửi đi sau.",
+   "example": "The relay reads new rows from the outbox every second and sends them to the broker.",
+   "exampleVi": "Relay đọc các dòng mới trong bảng outbox mỗi giây và gửi chúng lên broker.",
+   "collocations": [
+    "outbox table",
+    "outbox pattern",
+    "write to the outbox"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Microservices.io: Pattern: Messaging",
+   "url": "https://microservices.io/patterns/communication-style/messaging.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Microservices.io: Pattern: Transactional outbox",
+   "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

@@ -1,0 +1,245 @@
+{
+ "id": "gen-040",
+ "area": "general",
+ "group": "elementary",
+ "order": 140,
+ "level": "elementary",
+ "topic": "movies",
+ "title": "At the cinema ticket counter",
+ "titleVi": "Mua vé ở rạp chiếu phim",
+ "scenario": "On a busy Friday night, two friends find the seven o'clock show sold out, take the late show with a student discount, and go to dinner first.",
+ "tags": [
+  "movies",
+  "cinema",
+  "tickets",
+  "going out"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Friend",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Friend",
+   "voice": "kokoro:am_fenrir"
+  },
+  "C": {
+   "name": "Kate",
+   "gender": "female",
+   "role": "Cinema cashier",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Oh no, look at the line. Half the city is here.",
+   "vi": "Ôi trời, nhìn hàng người kìa. Nửa thành phố kéo đến đây rồi."
+  },
+  {
+   "s": "B",
+   "en": "It's Friday night. Everyone wants to see the new space movie.",
+   "vi": "Tối thứ Sáu mà. Ai cũng muốn xem phim vũ trụ mới."
+  },
+  {
+   "s": "A",
+   "en": "I hope it isn't sold out.",
+   "vi": "Mong là chưa hết vé."
+  },
+  {
+   "s": "C",
+   "en": "Hi there. What would you like to see?",
+   "vi": "Xin chào. Anh chị muốn xem phim gì ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Two tickets for the space movie at seven, please.",
+   "vi": "Cho tôi hai vé phim vũ trụ suất bảy giờ."
+  },
+  {
+   "s": "C",
+   "en": "Sorry, the seven o'clock show is sold out. There's one at nine fifteen.",
+   "vi": "Xin lỗi, suất bảy giờ hết vé rồi ạ. Còn suất chín giờ mười lăm."
+  },
+  {
+   "s": "A",
+   "en": "Nine fifteen? That's a bit late. What do you think, Khoa?",
+   "vi": "Chín giờ mười lăm à? Hơi muộn nhỉ. Bạn thấy sao, Khoa?"
+  },
+  {
+   "s": "B",
+   "en": "It's fine. We can get dinner first.",
+   "vi": "Được mà. Mình đi ăn tối trước."
+  },
+  {
+   "s": "A",
+   "en": "Okay, let's do it. Are there any seats in the middle?",
+   "vi": "Ừ, vậy đi. Chị ơi, còn ghế ở giữa không ạ?"
+  },
+  {
+   "s": "C",
+   "en": "Yes, row G, seats ten and eleven. Is that okay?",
+   "vi": "Dạ còn, hàng G, ghế số mười và mười một. Được không ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Perfect. And do you have a student discount?",
+   "vi": "Tuyệt. À, ở đây có giảm giá cho sinh viên không chị?"
+  },
+  {
+   "s": "C",
+   "en": "Yes, with a student card it's eight dollars each.",
+   "vi": "Có ạ, có thẻ sinh viên thì mỗi vé tám đô."
+  },
+  {
+   "s": "A",
+   "en": "Great. Here are our cards.",
+   "vi": "Tốt quá. Thẻ của chúng tôi đây ạ."
+  },
+  {
+   "s": "C",
+   "en": "Thanks. Would you like popcorn? The combo comes with two drinks.",
+   "vi": "Cảm ơn. Anh chị có lấy bắp rang không ạ? Combo có kèm hai ly nước."
+  },
+  {
+   "s": "B",
+   "en": "Maybe later. We'll buy it when we come back.",
+   "vi": "Để lát nữa chị ạ. Lúc quay lại chúng tôi mua."
+  },
+  {
+   "s": "C",
+   "en": "Sure. Your movie is in screen four. Enjoy!",
+   "vi": "Vâng. Phim của anh chị chiếu ở phòng số bốn. Chúc xem phim vui vẻ!"
+  },
+  {
+   "s": "A",
+   "en": "Thanks! Now, dinner. I'm starving.",
+   "vi": "Cảm ơn chị! Giờ thì đi ăn thôi. Mình đói lả rồi."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "line",
+   "pos": "noun",
+   "ipa": "/laɪn/",
+   "vi": "hàng (người xếp hàng)",
+   "explain": "Một hàng người đứng chờ đến lượt; người Anh hay gọi là \"queue\".",
+   "example": "There was a long line outside the bakery.",
+   "exampleVi": "Trước tiệm bánh có một hàng người dài.",
+   "collocations": [
+    "a long line",
+    "wait in line",
+    "stand in line"
+   ]
+  },
+  {
+   "w": "sold out",
+   "pos": "adjective",
+   "ipa": "/ˌsoʊld ˈaʊt/",
+   "vi": "bán hết (vé, hàng)",
+   "explain": "Không còn vé hoặc hàng để bán nữa.",
+   "example": "The concert was sold out in one hour.",
+   "exampleVi": "Buổi hòa nhạc bán hết vé trong một tiếng.",
+   "collocations": [
+    "completely sold out",
+    "sold out quickly",
+    "a sold-out show"
+   ]
+  },
+  {
+   "w": "show",
+   "pos": "noun",
+   "ipa": "/ʃoʊ/",
+   "vi": "suất chiếu, buổi diễn",
+   "explain": "Một lần chiếu phim hoặc biểu diễn vào một giờ cụ thể.",
+   "example": "Let's go to the early show, it's cheaper.",
+   "exampleVi": "Mình đi suất sớm đi, rẻ hơn.",
+   "collocations": [
+    "the late show",
+    "the next show",
+    "an evening show"
+   ]
+  },
+  {
+   "w": "in the middle",
+   "pos": "prepositional phrase",
+   "ipa": "/ɪn ðə ˈmɪdəl/",
+   "vi": "ở giữa",
+   "explain": "Ở vị trí chính giữa, không ở đầu hay ở cuối.",
+   "example": "I like to sit in the middle of the bus.",
+   "exampleVi": "Mình thích ngồi ở giữa xe buýt.",
+   "collocations": [
+    "right in the middle",
+    "sit in the middle",
+    "in the middle of the room"
+   ]
+  },
+  {
+   "w": "student discount",
+   "pos": "noun phrase",
+   "ipa": "/ˌstuːdənt ˈdɪskaʊnt/",
+   "vi": "giảm giá cho sinh viên",
+   "explain": "Mức giá rẻ hơn dành cho người có thẻ học sinh, sinh viên.",
+   "example": "Many museums give a student discount.",
+   "exampleVi": "Nhiều bảo tàng có giảm giá cho sinh viên.",
+   "collocations": [
+    "get a student discount",
+    "ask for a student discount",
+    "show your student card"
+   ]
+  },
+  {
+   "w": "popcorn",
+   "pos": "noun",
+   "ipa": "/ˈpɑːpkɔːrn/",
+   "vi": "bắp rang bơ",
+   "explain": "Món ăn vặt làm từ hạt bắp nổ, thường ăn khi xem phim.",
+   "example": "We shared a big bowl of popcorn at home.",
+   "exampleVi": "Tụi mình ăn chung một tô bắp rang bơ ở nhà.",
+   "collocations": [
+    "salted popcorn",
+    "sweet popcorn",
+    "a bag of popcorn"
+   ]
+  },
+  {
+   "w": "combo",
+   "pos": "noun",
+   "ipa": "/ˈkɑːmboʊ/",
+   "vi": "combo, phần ăn trọn gói",
+   "explain": "Một gói gồm nhiều món bán chung, rẻ hơn mua lẻ từng món.",
+   "example": "The lunch combo comes with a drink and fries.",
+   "exampleVi": "Combo bữa trưa có kèm nước và khoai tây chiên.",
+   "collocations": [
+    "a combo deal",
+    "a meal combo",
+    "order a combo"
+   ]
+  },
+  {
+   "w": "starving",
+   "pos": "adjective",
+   "ipa": "/ˈstɑːrvɪŋ/",
+   "vi": "đói lả, đói meo",
+   "explain": "Cách nói thân mật, nghĩa là rất đói.",
+   "example": "I skipped lunch, so I'm starving.",
+   "exampleVi": "Mình bỏ bữa trưa nên giờ đói lả.",
+   "collocations": [
+    "I'm starving",
+    "absolutely starving",
+    "starving after work"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

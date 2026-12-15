@@ -1,0 +1,253 @@
+{
+ "id": "gen-084",
+ "area": "general",
+ "group": "elementary",
+ "order": 184,
+ "level": "elementary",
+ "topic": "transport",
+ "title": "I'll drive you to work",
+ "titleVi": "Mình chở bạn đi làm nhé",
+ "scenario": "Ryan's bike has a flat tire and he has an early meeting, so his roommate Trang drives him to work and they avoid an accident on the way.",
+ "tags": [
+  "giving a ride",
+  "roommates",
+  "commute",
+  "car"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Ryan",
+   "gender": "male",
+   "role": "Roommate",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Roommate with a car",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Oh no, not again. My bike has a flat tire!",
+   "vi": "Ôi không, lại nữa rồi. Xe đạp mình bị xẹp lốp!"
+  },
+  {
+   "s": "B",
+   "en": "Again? Can you take the bus?",
+   "vi": "Lại nữa à? Bạn đi xe buýt được không?"
+  },
+  {
+   "s": "A",
+   "en": "The next bus is in thirty minutes. My meeting starts at eight thirty.",
+   "vi": "Chuyến xe buýt tới còn ba mươi phút nữa. Cuộc họp của mình bắt đầu lúc tám giờ rưỡi."
+  },
+  {
+   "s": "B",
+   "en": "Relax. I'll drive you to work.",
+   "vi": "Bình tĩnh. Mình chở bạn đi làm."
+  },
+  {
+   "s": "A",
+   "en": "Really? But won't you be late for work?",
+   "vi": "Thật à? Nhưng bạn có bị trễ giờ làm không?"
+  },
+  {
+   "s": "B",
+   "en": "No, your building is on my way. I'll drop you off at the front door.",
+   "vi": "Không đâu, tòa nhà của bạn nằm ngay trên đường mình đi mà. Mình thả bạn ngay trước cửa."
+  },
+  {
+   "s": "A",
+   "en": "You're a lifesaver! Give me two minutes to grab my laptop.",
+   "vi": "Bạn đúng là cứu tinh! Cho mình hai phút lấy laptop."
+  },
+  {
+   "s": "B",
+   "en": "Okay, but hurry. The roads get busy after eight.",
+   "vi": "Ừ, nhưng nhanh lên. Sau tám giờ đường đông lắm."
+  },
+  {
+   "s": "A",
+   "en": "Thanks again for this. I owe you one.",
+   "vi": "Cảm ơn bạn lần nữa nhé. Mình nợ bạn một lần."
+  },
+  {
+   "s": "B",
+   "en": "No problem. Can you check the traffic on your phone?",
+   "vi": "Không có gì. Bạn xem tình hình giao thông trên điện thoại giúp mình được không?"
+  },
+  {
+   "s": "A",
+   "en": "There's an accident on Bridge Road. Let's take Park Avenue.",
+   "vi": "Có tai nạn trên đường Bridge. Mình đi đường Park Avenue đi."
+  },
+  {
+   "s": "B",
+   "en": "Good call. Okay, here's your building. It's only eight twenty.",
+   "vi": "Hay đó. Rồi, tới tòa nhà của bạn rồi. Mới tám giờ hai mươi thôi."
+  },
+  {
+   "s": "A",
+   "en": "Perfect timing! Can I give you some money for gas?",
+   "vi": "Vừa kịp luôn! Mình gửi bạn ít tiền xăng nhé?"
+  },
+  {
+   "s": "B",
+   "en": "No way. Just buy me a coffee sometime.",
+   "vi": "Thôi khỏi. Hôm nào mời mình một ly cà phê là được."
+  },
+  {
+   "s": "A",
+   "en": "Sure thing. And I'll fix my bike tonight, I promise.",
+   "vi": "Chắc chắn rồi. Mà tối nay mình sẽ sửa xe, hứa luôn."
+  },
+  {
+   "s": "B",
+   "en": "Do you need a ride home later?",
+   "vi": "Lát nữa bạn có cần mình chở về không?"
+  },
+  {
+   "s": "A",
+   "en": "No thanks. My coworker lives near us. See you tonight!",
+   "vi": "Thôi khỏi. Đồng nghiệp mình ở gần nhà mình. Tối gặp nhé!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "flat tire",
+   "pos": "noun phrase",
+   "ipa": "/ˌflæt ˈtaɪər/",
+   "vi": "lốp xe bị xẹp",
+   "explain": "Lốp xe bị mất hơi, không đi được.",
+   "example": "We got a flat tire on the way to the beach.",
+   "exampleVi": "Chúng tôi bị xẹp lốp trên đường ra biển.",
+   "collocations": [
+    "get a flat tire",
+    "fix a flat tire",
+    "change a flat tire"
+   ]
+  },
+  {
+   "w": "on my way",
+   "pos": "phrase",
+   "ipa": "/ɑːn maɪ weɪ/",
+   "vi": "trên đường tôi đi",
+   "explain": "Nằm trên tuyến đường mình vẫn đi, không phải đi vòng.",
+   "example": "The post office is on my way, so I can mail your letter.",
+   "exampleVi": "Bưu điện nằm trên đường mình đi, nên mình gửi thư giúp bạn được.",
+   "collocations": [
+    "on my way home",
+    "on my way to work",
+    "I'm on my way"
+   ]
+  },
+  {
+   "w": "drop you off",
+   "pos": "phrasal verb",
+   "ipa": "/drɑːp juː ɔːf/",
+   "vi": "thả bạn xuống (xe)",
+   "explain": "Chở ai đó đến một nơi rồi để họ xuống xe.",
+   "example": "I'll drop you off at the station and then go to work.",
+   "exampleVi": "Mình sẽ thả bạn ở ga rồi mới đi làm.",
+   "collocations": [
+    "drop the kids off at school",
+    "drop someone off",
+    "pick up and drop off"
+   ]
+  },
+  {
+   "w": "lifesaver",
+   "pos": "noun",
+   "ipa": "/ˈlaɪfseɪvər/",
+   "vi": "cứu tinh",
+   "explain": "Cách nói thân mật để cảm ơn người đã giúp mình đúng lúc cần.",
+   "example": "Thanks for the umbrella. You're a lifesaver!",
+   "exampleVi": "Cảm ơn cái ô nhé. Bạn đúng là cứu tinh!",
+   "collocations": [
+    "you're a lifesaver",
+    "a real lifesaver",
+    "this app is a lifesaver"
+   ]
+  },
+  {
+   "w": "I owe you one",
+   "pos": "expression",
+   "ipa": "/aɪ oʊ juː wʌn/",
+   "vi": "tôi nợ bạn một lần",
+   "explain": "Câu cảm ơn thân mật, hứa sẽ giúp lại người kia sau.",
+   "example": "Thanks for covering my shift. I owe you one.",
+   "exampleVi": "Cảm ơn bạn đã làm thay ca cho mình. Mình nợ bạn một lần.",
+   "collocations": [
+    "I owe you one",
+    "I owe you a coffee",
+    "you owe me"
+   ]
+  },
+  {
+   "w": "Good call",
+   "pos": "expression",
+   "ipa": "/ɡʊd kɔːl/",
+   "vi": "quyết định hay đấy",
+   "explain": "Cách nói thân mật để khen một lựa chọn hay quyết định đúng.",
+   "example": "Bringing jackets was a good call. It's freezing up here.",
+   "exampleVi": "Mang áo khoác là quyết định đúng đấy. Trên này lạnh cóng.",
+   "collocations": [
+    "good call",
+    "bad call",
+    "it's your call"
+   ]
+  },
+  {
+   "w": "Perfect timing",
+   "pos": "expression",
+   "ipa": "/ˈpɜːrfɪkt ˈtaɪmɪŋ/",
+   "vi": "vừa đúng lúc",
+   "explain": "Nói khi một việc xảy ra đúng thời điểm tốt nhất.",
+   "example": "You arrived just as the food came out. Perfect timing!",
+   "exampleVi": "Bạn tới đúng lúc đồ ăn vừa ra. Vừa đúng lúc luôn!",
+   "collocations": [
+    "perfect timing",
+    "bad timing",
+    "good timing"
+   ]
+  },
+  {
+   "w": "gas",
+   "pos": "noun",
+   "ipa": "/ɡæs/",
+   "vi": "xăng",
+   "explain": "Nhiên liệu cho ô tô, xe máy (tiếng Anh-Mỹ; tiếng Anh-Anh là petrol).",
+   "example": "We need to stop for gas before the highway.",
+   "exampleVi": "Mình cần ghé đổ xăng trước khi lên cao tốc.",
+   "collocations": [
+    "pay for gas",
+    "run out of gas",
+    "a gas station"
+   ]
+  },
+  {
+   "w": "a ride home",
+   "pos": "noun phrase",
+   "ipa": "/ə raɪd hoʊm/",
+   "vi": "chở về nhà",
+   "explain": "Việc được ai đó chở về nhà bằng xe.",
+   "example": "Can I give you a ride home after the party?",
+   "exampleVi": "Sau bữa tiệc để mình chở bạn về nhà nhé?",
+   "collocations": [
+    "give someone a ride home",
+    "need a ride home",
+    "get a ride home"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

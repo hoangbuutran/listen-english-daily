@@ -1,0 +1,254 @@
+{
+ "id": "gen-032",
+ "area": "general",
+ "group": "elementary",
+ "order": 132,
+ "level": "elementary",
+ "topic": null,
+ "title": "Who's Paying for Dinner?",
+ "titleVi": "Ai trả tiền bữa tối?",
+ "scenario": "After dinner, two friends argue politely about who should pay, then find out the restaurant only takes cash.",
+ "tags": [
+  "restaurant",
+  "paying",
+  "friends",
+  "money"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Chris",
+   "gender": "male",
+   "role": "Friend",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Friend",
+   "voice": "kokoro:af_bella"
+  },
+  "C": {
+   "name": "Leo",
+   "gender": "male",
+   "role": "Waiter",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "That was lovely. Excuse me, could we have the bill, please?",
+   "vi": "Ngon thật đấy. Anh ơi, cho tính tiền nhé."
+  },
+  {
+   "s": "C",
+   "en": "Of course. Here's your bill.",
+   "vi": "Dạ vâng. Hóa đơn của anh chị đây ạ."
+  },
+  {
+   "s": "B",
+   "en": "Give it to me, Chris. Tonight is my treat.",
+   "vi": "Đưa đây cho mình, Chris. Tối nay mình mời."
+  },
+  {
+   "s": "A",
+   "en": "No way. You paid last time. Let's split it.",
+   "vi": "Không được. Lần trước bạn trả rồi. Mình chia đôi đi."
+  },
+  {
+   "s": "B",
+   "en": "But you helped me move last weekend. I owe you.",
+   "vi": "Nhưng cuối tuần trước bạn giúp mình chuyển nhà. Mình nợ bạn mà."
+  },
+  {
+   "s": "A",
+   "en": "Okay, fine. Then at least let me leave the tip.",
+   "vi": "Thôi được rồi. Vậy ít nhất để mình trả tiền tip."
+  },
+  {
+   "s": "B",
+   "en": "All right. Excuse me, do you take cards?",
+   "vi": "Được thôi. Anh ơi, ở đây có nhận thẻ không ạ?"
+  },
+  {
+   "s": "C",
+   "en": "I'm sorry, our card machine isn't working tonight. It's cash only.",
+   "vi": "Xin lỗi chị, máy quẹt thẻ tối nay bị hỏng. Chỉ nhận tiền mặt thôi ạ."
+  },
+  {
+   "s": "B",
+   "en": "Oh no. I've only got about twenty pounds in cash.",
+   "vi": "Ôi thôi. Mình chỉ có khoảng hai mươi bảng tiền mặt."
+  },
+  {
+   "s": "A",
+   "en": "How much is the bill?",
+   "vi": "Hóa đơn hết bao nhiêu vậy?"
+  },
+  {
+   "s": "B",
+   "en": "Fifty-six pounds. Is there a cash machine nearby?",
+   "vi": "Năm mươi sáu bảng. Gần đây có cây rút tiền không anh?"
+  },
+  {
+   "s": "C",
+   "en": "Yes, there's one by the bank, about two minutes away.",
+   "vi": "Dạ có, có một cây cạnh ngân hàng, đi chừng hai phút thôi ạ."
+  },
+  {
+   "s": "A",
+   "en": "Don't worry, I've got cash. I'll pay, and you can transfer it to me later.",
+   "vi": "Đừng lo, mình có tiền mặt. Mình trả trước, rồi bạn chuyển khoản lại cho mình sau."
+  },
+  {
+   "s": "B",
+   "en": "Are you sure? Okay, I'll send it to you tonight.",
+   "vi": "Chắc không? Vậy tối nay mình chuyển lại cho bạn nhé."
+  },
+  {
+   "s": "A",
+   "en": "Fine. But next time, dinner's on me.",
+   "vi": "Được. Nhưng lần sau là mình bao đấy nhé."
+  },
+  {
+   "s": "B",
+   "en": "Ha! We'll see about that.",
+   "vi": "Ha! Để rồi xem."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "the bill",
+   "pos": "noun",
+   "ipa": "/ðə bɪl/",
+   "vi": "hóa đơn (ở nhà hàng)",
+   "explain": "Tờ giấy ghi số tiền phải trả sau khi ăn; người Mỹ hay gọi là the check.",
+   "example": "Can we get the bill? We have to catch a train.",
+   "exampleVi": "Cho bọn tôi tính tiền nhé? Bọn tôi phải bắt tàu.",
+   "collocations": [
+    "ask for the bill",
+    "pay the bill",
+    "split the bill"
+   ]
+  },
+  {
+   "w": "my treat",
+   "pos": "expression",
+   "ipa": "/maɪ triːt/",
+   "vi": "mình mời, mình bao",
+   "explain": "Nói khi bạn muốn trả tiền cho người khác.",
+   "example": "Put your money away. This coffee is my treat.",
+   "exampleVi": "Cất tiền đi. Ly cà phê này mình mời.",
+   "collocations": [
+    "my treat",
+    "it's my treat",
+    "treat someone to dinner"
+   ]
+  },
+  {
+   "w": "split",
+   "pos": "verb",
+   "ipa": "/splɪt/",
+   "vi": "chia (tiền)",
+   "explain": "Chia số tiền phải trả cho mỗi người một phần.",
+   "example": "There are four of us, so let's split the cost.",
+   "exampleVi": "Có bốn người, mình chia nhau chi phí nhé.",
+   "collocations": [
+    "split the bill",
+    "split it three ways",
+    "split the cost"
+   ]
+  },
+  {
+   "w": "I owe you",
+   "pos": "expression",
+   "ipa": "/aɪ oʊ juː/",
+   "vi": "mình nợ bạn (một ân tình)",
+   "explain": "Nói khi ai đó đã giúp bạn và bạn muốn đền đáp.",
+   "example": "Thanks for fixing my bike. I owe you one.",
+   "exampleVi": "Cảm ơn bạn sửa xe giúp mình. Mình nợ bạn một lần.",
+   "collocations": [
+    "I owe you one",
+    "how much do I owe you",
+    "I owe you a coffee"
+   ]
+  },
+  {
+   "w": "leave the tip",
+   "pos": "verb phrase",
+   "ipa": "/liːv ðə tɪp/",
+   "vi": "để lại tiền boa",
+   "explain": "Để lại một ít tiền thêm cho người phục vụ.",
+   "example": "You paid for the food, so I'll leave the tip.",
+   "exampleVi": "Bạn trả tiền đồ ăn rồi, nên để mình để lại tiền boa.",
+   "collocations": [
+    "leave a tip",
+    "a big tip",
+    "include the tip"
+   ]
+  },
+  {
+   "w": "cash only",
+   "pos": "phrase",
+   "ipa": "/kæʃ ˈoʊnli/",
+   "vi": "chỉ nhận tiền mặt",
+   "explain": "Cửa hàng chỉ nhận tiền mặt, không nhận thẻ.",
+   "example": "The little noodle shop near my office is cash only.",
+   "exampleVi": "Quán mì nhỏ gần công ty mình chỉ nhận tiền mặt.",
+   "collocations": [
+    "cash only",
+    "pay in cash",
+    "take cards"
+   ]
+  },
+  {
+   "w": "cash machine",
+   "pos": "noun phrase",
+   "ipa": "/ˈkæʃ məˌʃiːn/",
+   "vi": "cây rút tiền, ATM",
+   "explain": "Cách người Anh gọi máy ATM.",
+   "example": "The cash machine at the station is out of order.",
+   "exampleVi": "Cây rút tiền ở nhà ga đang bị hỏng.",
+   "collocations": [
+    "use a cash machine",
+    "the nearest cash machine",
+    "get money from a cash machine"
+   ]
+  },
+  {
+   "w": "transfer",
+   "pos": "verb",
+   "ipa": "/trænsˈfɜːr/",
+   "vi": "chuyển khoản",
+   "explain": "Chuyển tiền từ tài khoản này sang tài khoản khác.",
+   "example": "I'll transfer the money to your account tonight.",
+   "exampleVi": "Tối nay mình chuyển tiền vào tài khoản bạn nhé.",
+   "collocations": [
+    "transfer money",
+    "bank transfer",
+    "transfer it to me"
+   ]
+  },
+  {
+   "w": "dinner's on me",
+   "pos": "expression",
+   "ipa": "/ˈdɪnərz ɑːn miː/",
+   "vi": "bữa tối để mình trả",
+   "explain": "It's on me nghĩa là mình sẽ trả tiền.",
+   "example": "You got the job? Great! Dinner's on me tonight.",
+   "exampleVi": "Bạn được nhận việc rồi à? Tuyệt! Tối nay bữa tối để mình trả.",
+   "collocations": [
+    "it's on me",
+    "drinks are on me",
+    "this one's on me"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

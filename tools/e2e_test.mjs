@@ -81,7 +81,8 @@ const section = (t) => { console.log(`\n== ${t}`); results.push({ section: t });
 
 // v3 helpers available in the page after each navigation
 const HELPERS = `window.A=__app; window.P=__app.P; window.player=__app.player; window.audio=__app.player.audio;
-  window.lessonsIn=(g)=>__app.content.catalog.lessons.filter(l=>l.group===g);
+  window.lessonsIn=(g)=>__app.content.catalog.lessons.filter(l=>l.area==='general'&&l.group===g);
+  window.legacyIn=(g)=>lessonsIn(g).filter(l=>/^\\d-\\d\\d$/.test(l.id));
   window.logHas=async(re)=>(await __app.logEntries()).some(l=>re.test(l)); true`;
 const nav = async (url = BASE) => {
   await send('Page.navigate', { url });
@@ -117,7 +118,7 @@ await waitFor(`__app.offline.records.size >= 15`, 10000);
 check('Migrate: vị trí nghe v2 {lv,ls} → id bài, đúng câu',
   await ev(`player.id === '3-05' && player.line === 6`), await ev(`player.id + ' câu ' + (player.line + 1)`));
 check('Migrate: 15 bài offline của v2 thành bản tải v3 (không tải lại)',
-  await ev(`lessonsIn('beginner').every(l => __app.offline.records.has(l.id))`), `${await ev('__app.offline.records.size')} bài`);
+  await ev(`legacyIn('beginner').length === 15 && legacyIn('beginner').every(l => __app.offline.records.has(l.id))`), `${await ev('__app.offline.records.size')} bài`);
 check('Migrate: không còn khóa cache kiểu v2 (?v=)', await ev(`caches.open('audio-v1').then(c=>c.keys()).then(k=>k.filter(r=>/\\.mp3\\?v=/.test(r.url)).length===0)`));
 check('Migrate: nhật ký v2 chuyển sang IndexedDB', await ev(`__app.db.count('log').then(n => n >= ${v2log})`), `${await ev(`__app.db.count('log')`)} dòng`);
 check('Migrate: cài đặt đánh dấu schema 3, giữ bản sao vị trí cũ', await ev(`__app.store.get('schema')===3 && !!__app.store.get('migrated.pos.v2')`));
@@ -138,7 +139,8 @@ await nav();
 /* ======================= A. regression suite (31 tests from v2) ======================= */
 section('A. Hồi quy (31 test của v2)');
 /* 1. first load */
-check('Trang chủ hiển thị 15 bài level 1', (await ev(`A.ui.group='beginner'; A.renderHome(); document.querySelectorAll('#lessonList li').length`)) === 15);
+const nBeg = await ev(`lessonsIn('beginner').length`);
+check(`Trang chủ hiển thị đủ ${nBeg} bài level 1`, (await ev(`A.ui.group='beginner'; A.renderHome(); document.querySelectorAll('#lessonList li').length`)) === nBeg);
 check('Không tràn ngang (mobile 390px)', (await ev(`document.documentElement.scrollWidth`)) <= 390);
 check('Service worker điều khiển trang', await waitFor(`!!navigator.serviceWorker.controller`, 8000));
 await shot('01-home');
@@ -187,14 +189,15 @@ check('Lặp bài: hết bài phát lại từ đầu', await ev(`player.id === 
 /* 7. repeat all → auto next lesson, across level boundary */
 await ev(`P.setRepeat('all'); audio.currentTime = audio.duration - 0.6`);
 check('Lặp tất cả: tự chuyển bài kế tiếp', await waitFor(`player.id === '1-04' && !audio.paused && audio.currentTime > 0.2`, 6000));
-await ev(`P.loadLesson('1-15', {autoplay:true})`); await waitFor(`audio.readyState >= 1`);
+const lastBeg = await ev(`lessonsIn('beginner').at(-1).id`), firstElem = await ev(`lessonsIn('elementary')[0].id`);
+await ev(`P.loadLesson('${lastBeg}', {autoplay:true})`); await waitFor(`audio.readyState >= 1`);
 await ev(`audio.currentTime = audio.duration - 0.6`);
-check('Hết level 1 → sang bài 1 level 2', await waitFor(`player.id === '2-01' && !audio.paused`, 6000));
+check(`Hết level 1 (${lastBeg}) → sang bài đầu level 2 (${firstElem})`, await waitFor(`player.id === '${firstElem}' && !audio.paused`, 6000));
 
 /* 8. off: stops at the end */
 await ev(`P.setRepeat('off'); audio.currentTime = audio.duration - 0.6`);
 await sleep(2000);
-check('Không lặp: dừng khi hết bài', await ev(`audio.paused && player.id === '2-01'`));
+check('Không lặp: dừng khi hết bài', await ev(`audio.paused && player.id === '${firstElem}'`));
 await ev(`P.setRepeat('all')`);
 
 /* 9. remember lesson + sentence after closing */
@@ -212,9 +215,9 @@ await ev(`audio.pause()`);
 /* 10. download level 1, size shown */
 await ev(`A.ui.group='beginner'; A.renderHome(); document.querySelector('#dlLevel').click()`);
 check('Tải level 1', await waitFor(`lessonsIn('beginner').every(l => __app.offline.records.has(l.id))`, 30000));
-await sleep(500);
+await waitFor(`/offline ${nBeg}\\/${nBeg} /.test(document.querySelector('#levelInfo').textContent)`, 10000);
 const info = await ev(`document.querySelector('#levelInfo').textContent`);
-check('Hiển thị dung lượng đã tải của level', /offline 15\/15 \(\d+\.\d MB\)/.test(info), info);
+check('Hiển thị dung lượng đã tải của level', new RegExp(`offline ${nBeg}/${nBeg} \\(\\d+\\.\\d MB\\)`).test(info), info);
 await ev(`A.openSettings()`); await sleep(500);
 const oinfo = await ev(`document.querySelector('#offlineInfo').innerText`);
 check('Cài đặt hiển thị tổng dung lượng', /MB/.test(oinfo), oinfo.replace(/\n/g, ' | '));
@@ -351,8 +354,9 @@ const cancelRes = await ev(`window.__dl.then(r => JSON.stringify(r))`);
 srv.audioDelay = 0;
 const cr = JSON.parse(cancelRes);
 const kept = await ev(`lessonsIn('intermediate').filter(l => __app.offline.records.has(l.id)).length`);
-check('Hủy tải: dừng giữa chừng, giữ lại các bài đã tải xong', cr.cancelled && cr.done > 0 && cr.done < ungot && kept === 15 - ungot + cr.done,
-  `${ungot} bài cần tải, dừng sau ${cr.done}, level có ${kept}/15; lúc hủy: ${msAtCancel} ms, ${reqsAtCancel} request audio; ${cancelRes}`);
+const nInt = await ev(`lessonsIn('intermediate').length`);
+check('Hủy tải: dừng giữa chừng, giữ lại các bài đã tải xong', cr.cancelled && cr.done > 0 && cr.done < ungot && kept === nInt - ungot + cr.done,
+  `${ungot} bài cần tải, dừng sau ${cr.done}, level có ${kept}/${nInt}; lúc hủy: ${msAtCancel} ms, ${reqsAtCancel} request audio; ${cancelRes}`);
 
 section('B6. Media Session (lệnh từ màn hình khóa / tai nghe — gọi trực tiếp handler)');
 await ev(`P.loadLesson('2-03', {autoplay:true})`); await waitFor(`!audio.paused`);

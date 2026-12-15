@@ -1,0 +1,285 @@
+{
+ "id": "it-java-054",
+ "area": "it",
+ "group": "java-backend",
+ "order": 54,
+ "level": "advanced",
+ "topic": "messaging",
+ "title": "At-Least-Once vs Exactly-Once Delivery",
+ "titleVi": "Giao nhận ít nhất một lần và đúng một lần",
+ "scenario": "After a double payout caused by a rebalance, a developer proposes Kafka exactly-once for a payout consumer; a staff engineer shows why transactions stop at Kafka's edge and they split the design between an idempotency key for the bank call and transactions for a Kafka-to-Kafka fee calculator.",
+ "tags": [
+  "kafka",
+  "delivery-semantics",
+  "exactly-once",
+  "transactions",
+  "idempotency"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "Staff engineer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "So, the proposal is in the doc. After last month's double payout, I want to turn on exactly-once in the payout consumer: the idempotent producer, transactions, and read committed.",
+   "vi": "Vậy là đề xuất em để trong doc rồi. Sau vụ chi trả hai lần tháng trước, em muốn bật exactly-once cho payout consumer: idempotent producer, transaction, và read committed."
+  },
+  {
+   "s": "B",
+   "en": "I read it. Before we get into config, walk me through what actually happened that night.",
+   "vi": "Chị đọc rồi. Trước khi bàn config, em kể lại từng bước chuyện thật sự xảy ra đêm đó đi."
+  },
+  {
+   "s": "A",
+   "en": "The consumer called the bank API for one payout, the transfer went through, and then the pod was killed by a deployment before the offset was committed.",
+   "vi": "Consumer gọi API ngân hàng cho một khoản chi trả, giao dịch chuyển tiền đã thành công, rồi pod bị kill do deploy trước khi offset kịp commit."
+  },
+  {
+   "s": "B",
+   "en": "So after the rebalance, another consumer got the partition, started from the last committed offset, and paid it again.",
+   "vi": "Vậy là sau khi rebalance, một consumer khác nhận partition đó, bắt đầu từ offset đã commit gần nhất, và trả tiền lần nữa."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. That's at-least-once doing what it says on the tin. Which is why I want exactly-once instead.",
+   "vi": "Đúng vậy. Đó là at-least-once hoạt động đúng như tên gọi của nó. Nên em mới muốn chuyển sang exactly-once."
+  },
+  {
+   "s": "B",
+   "en": "Here's my concern. Kafka transactions commit the consumed offsets and the produced messages atomically. But a bank transfer isn't a Kafka write. It's outside the transaction.",
+   "vi": "Chị lo thế này. Transaction của Kafka commit offset đã đọc và message đã gửi một cách atomic. Nhưng chuyển khoản ngân hàng đâu phải là ghi vào Kafka. Nó nằm ngoài transaction."
+  },
+  {
+   "s": "A",
+   "en": "Wait, so even with transactions, if the pod dies right after the bank call, the transaction aborts and...",
+   "vi": "Khoan, vậy là kể cả có transaction, nếu pod chết ngay sau khi gọi ngân hàng thì transaction bị abort và..."
+  },
+  {
+   "s": "B",
+   "en": "And the next consumer calls the bank again. The abort rolls back Kafka, not the bank. Exactly-once stops at the edge of Kafka.",
+   "vi": "Và consumer tiếp theo lại gọi ngân hàng lần nữa. Abort chỉ rollback phía Kafka, không rollback được ngân hàng. Exactly-once chỉ có hiệu lực tới ranh giới của Kafka."
+  },
+  {
+   "s": "A",
+   "en": "Okay, fair point. So for the bank call, we still need something on our side.",
+   "vi": "Dạ, chị nói có lý. Vậy với lời gọi ngân hàng, mình vẫn phải tự xử lý phía mình."
+  },
+  {
+   "s": "B",
+   "en": "Two things. First, send the payout ID as the idempotency key. Their API supports it, so a retried transfer returns the original result instead of moving money twice.",
+   "vi": "Hai việc. Thứ nhất, gửi payout ID làm idempotency key. API của họ có hỗ trợ, nên một lần chuyển khoản bị gửi lại sẽ trả về kết quả cũ thay vì chuyển tiền hai lần."
+  },
+  {
+   "s": "A",
+   "en": "And second, a local record? Insert the payout as pending before calling the bank, with a unique constraint on the payout ID.",
+   "vi": "Còn thứ hai là lưu bản ghi phía mình ạ? Insert khoản chi trả với trạng thái pending trước khi gọi ngân hàng, có unique constraint trên payout ID."
+  },
+  {
+   "s": "B",
+   "en": "Yes. Then a redelivered message finds the existing row and either skips or resumes, depending on its status. Accept at-least-once delivery, and make the effect idempotent.",
+   "vi": "Đúng. Khi đó một message bị giao lại sẽ thấy dòng đã có và bỏ qua hoặc làm tiếp, tùy trạng thái. Chấp nhận giao nhận at-least-once, và làm cho kết quả có tính idempotent."
+  },
+  {
+   "s": "A",
+   "en": "Then is exactly-once still worth it anywhere? It feels like we're throwing the whole idea away.",
+   "vi": "Vậy exactly-once còn đáng dùng ở đâu không chị? Em thấy như mình đang vứt bỏ cả ý tưởng."
+  },
+  {
+   "s": "B",
+   "en": "The fee calculator, actually. It reads approved payouts and writes fee entries to another topic. Kafka in, Kafka out. That's exactly the case transactions were built for.",
+   "vi": "Thật ra là fee calculator. Nó đọc các khoản chi trả đã duyệt rồi ghi các dòng phí vào một topic khác. Vào từ Kafka, ra cũng Kafka. Đó đúng là trường hợp transaction được thiết kế ra để giải quyết."
+  },
+  {
+   "s": "A",
+   "en": "And the ledger service reading the fee topic needs isolation level read committed. Otherwise it could see entries from aborted transactions.",
+   "vi": "Và ledger service đọc topic phí phải để isolation level là read committed. Không thì nó có thể đọc phải các dòng từ những transaction đã bị abort."
+  },
+  {
+   "s": "B",
+   "en": "Right. One cost to keep in mind: downstream consumers only see the entries when the transaction commits, so their latency depends on how often we commit.",
+   "vi": "Đúng. Có một cái giá cần nhớ: consumer phía sau chỉ thấy dữ liệu khi transaction commit, nên độ trễ của họ phụ thuộc vào việc mình commit thường xuyên cỡ nào."
+  },
+  {
+   "s": "A",
+   "en": "That's fine for fees; they're settled daily anyway. What about the duplicate we already paid?",
+   "vi": "Với phí thì không sao, đằng nào cũng quyết toán theo ngày. Còn khoản bị trả trùng hôm trước thì sao chị?"
+  },
+  {
+   "s": "B",
+   "en": "Finance has reclaimed it. So let's split your proposal: the idempotency key and the payout table for the bank call, and transactions only for the fee calculator.",
+   "vi": "Bên tài chính đã thu hồi rồi. Vậy mình tách đề xuất của em ra: idempotency key và bảng payout cho lời gọi ngân hàng, còn transaction chỉ dùng cho fee calculator."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. I'll rewrite the doc tonight and add a chaos test that kills the pod right after the bank call.",
+   "vi": "Em đồng ý. Tối nay em viết lại doc và thêm một chaos test kill pod ngay sau khi gọi ngân hàng."
+  },
+  {
+   "s": "B",
+   "en": "Perfect. If that test ends with exactly one transfer, I'll sign off.",
+   "vi": "Tuyệt. Nếu test đó kết thúc với đúng một lần chuyển khoản thì chị sẽ duyệt."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "walk me through",
+   "pos": "phrasal verb",
+   "ipa": "/wɑːk miː θruː/",
+   "vi": "giải thích cho tôi từng bước",
+   "explain": "Nhờ ai đó trình bày lần lượt từng bước của một sự việc hay một quy trình.",
+   "example": "Can you walk me through how the token gets refreshed?",
+   "exampleVi": "Bạn giải thích từng bước cho mình xem token được làm mới thế nào được không?",
+   "collocations": [
+    "walk me through it",
+    "walk someone through the code"
+   ]
+  },
+  {
+   "w": "went through",
+   "pos": "phrasal verb",
+   "ipa": "/went θruː/",
+   "vi": "đã thành công, đã được thực hiện",
+   "explain": "Dùng cho giao dịch hoặc yêu cầu đã được xử lý xong, ví dụ thanh toán đã qua.",
+   "example": "The payment went through, but the confirmation page never loaded.",
+   "exampleVi": "Thanh toán đã thành công, nhưng trang xác nhận không bao giờ hiện ra.",
+   "collocations": [
+    "the payment went through",
+    "the request went through",
+    "the deal went through"
+   ]
+  },
+  {
+   "w": "atomically",
+   "pos": "adverb",
+   "ipa": "/əˈtɑːmɪkli/",
+   "vi": "một cách nguyên tử, tất cả hoặc không gì cả",
+   "explain": "Nhiều thao tác cùng thành công hoặc cùng thất bại, không có trạng thái làm dở dang.",
+   "example": "The two balance updates must happen atomically, or money disappears.",
+   "exampleVi": "Hai lần cập nhật số dư phải diễn ra theo kiểu tất cả hoặc không, nếu không tiền sẽ biến mất.",
+   "collocations": [
+    "commit atomically",
+    "update atomically",
+    "happen atomically"
+   ]
+  },
+  {
+   "w": "aborts",
+   "pos": "verb",
+   "ipa": "/əˈbɔːrts/",
+   "vi": "bị hủy giữa chừng (transaction)",
+   "explain": "Transaction dừng lại và mọi thay đổi trong nó bị loại bỏ.",
+   "example": "If any write fails, the transaction aborts and nothing becomes visible.",
+   "exampleVi": "Nếu có lần ghi nào lỗi thì transaction bị hủy và không có gì được nhìn thấy.",
+   "collocations": [
+    "a transaction aborts",
+    "abort the transaction",
+    "aborted messages"
+   ]
+  },
+  {
+   "w": "at the edge of",
+   "pos": "prepositional phrase",
+   "ipa": "/æt ði ˈedʒ əv/",
+   "vi": "ở ranh giới của",
+   "explain": "Điểm mà một hệ thống kết thúc và hệ thống khác bắt đầu.",
+   "example": "Our retry logic sits at the edge of the service, in the HTTP client.",
+   "exampleVi": "Logic retry của tụi mình nằm ở ranh giới của service, trong HTTP client.",
+   "collocations": [
+    "at the edge of the system",
+    "edge of the network"
+   ]
+  },
+  {
+   "w": "idempotency key",
+   "pos": "noun phrase",
+   "ipa": "/ˌaɪdemˈpoʊtənsi kiː/",
+   "vi": "khóa chống xử lý trùng",
+   "explain": "Giá trị duy nhất gửi kèm yêu cầu để phía nhận nhận ra yêu cầu lặp lại và trả kết quả cũ.",
+   "example": "The mobile app sends an idempotency key with every order so double taps are harmless.",
+   "exampleVi": "App mobile gửi idempotency key kèm mỗi đơn hàng nên bấm hai lần cũng không sao.",
+   "collocations": [
+    "send an idempotency key",
+    "reuse the idempotency key"
+   ]
+  },
+  {
+   "w": "redelivered",
+   "pos": "adjective",
+   "ipa": "/ˌriːdɪˈlɪvərd/",
+   "vi": "được giao lại",
+   "explain": "Message được gửi tới consumer thêm lần nữa, thường sau lỗi hoặc rebalance.",
+   "example": "A redelivered event should produce the same result as the first delivery.",
+   "exampleVi": "Một event được giao lại phải cho ra cùng kết quả như lần giao đầu tiên.",
+   "collocations": [
+    "redelivered message",
+    "get redelivered",
+    "redelivery after a crash"
+   ]
+  },
+  {
+   "w": "worth it",
+   "pos": "expression",
+   "ipa": "/wɝːθ ɪt/",
+   "vi": "đáng công, đáng bỏ ra",
+   "explain": "Lợi ích nhận được lớn hơn chi phí hoặc độ phức tạp phải trả.",
+   "example": "Adding a second cache layer wasn't worth it for such a small gain.",
+   "exampleVi": "Thêm một lớp cache nữa không đáng với mức cải thiện nhỏ như vậy.",
+   "collocations": [
+    "is it worth it",
+    "well worth it",
+    "not worth the effort"
+   ]
+  },
+  {
+   "w": "sign off",
+   "pos": "phrasal verb",
+   "ipa": "/saɪn ɔːf/",
+   "vi": "duyệt, chấp thuận chính thức",
+   "explain": "Đồng ý chính thức để một thay đổi hay thiết kế được triển khai.",
+   "example": "Security has to sign off on the new login flow before release.",
+   "exampleVi": "Bên security phải duyệt luồng đăng nhập mới trước khi release.",
+   "collocations": [
+    "sign off on",
+    "get sign-off",
+    "final sign-off"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Apache Kafka 4.2 Documentation: Design",
+   "url": "https://kafka.apache.org/42/design/design/",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Apache Kafka 4.2 Documentation: Consumer Configs",
+   "url": "https://kafka.apache.org/42/configuration/consumer-configs/",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Apache Kafka 4.2 Documentation: Producer Configs",
+   "url": "https://kafka.apache.org/42/configuration/producer-configs/",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

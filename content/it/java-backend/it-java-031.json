@@ -1,0 +1,281 @@
+{
+ "id": "it-java-031",
+ "area": "it",
+ "group": "java-backend",
+ "order": 31,
+ "level": "intermediate",
+ "topic": "database",
+ "title": "Understanding Database Indexes",
+ "titleVi": "Hiểu đúng về index trong database",
+ "scenario": "A senior developer coaches a junior whose new index on the email column is never used by the login query, because the query compares lower(email); they agree on a unique expression index and skip an index on a low-selectivity flag.",
+ "tags": [
+  "postgresql",
+  "indexing",
+  "expression-index",
+  "selectivity",
+  "coaching"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Senior backend developer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Ben",
+   "gender": "male",
+   "role": "Junior backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Trang, do you have a minute? I added an index on the email column yesterday, but login is still slow.",
+   "vi": "Chị Trang, chị rảnh một phút không ạ? Hôm qua em đã thêm index cho cột email, mà login vẫn chậm."
+  },
+  {
+   "s": "A",
+   "en": "Sure. How slow are we talking? And how big is the users table these days?",
+   "vi": "Ừ, được. Chậm cỡ nào em? Mà bảng users dạo này lớn cỡ nào rồi?"
+  },
+  {
+   "s": "B",
+   "en": "About two and a half million rows. The login lookup takes around eight hundred milliseconds at peak, same as before the index.",
+   "vi": "Khoảng hai triệu rưỡi dòng ạ. Câu lookup lúc login mất khoảng tám trăm mili giây vào giờ cao điểm, y như trước khi có index."
+  },
+  {
+   "s": "A",
+   "en": "Then the index probably isn't being used at all. Can you show me the query in the repository?",
+   "vi": "Vậy chắc là index không hề được dùng. Em cho chị xem query trong repository được không?"
+  },
+  {
+   "s": "B",
+   "en": "Here. It searches where lower(email) equals the input, because some people type their address in capital letters.",
+   "vi": "Đây chị. Nó tìm với điều kiện lower(email) bằng giá trị nhập vào, vì có người gõ địa chỉ email bằng chữ hoa.",
+   "say": "Here. It searches where lower email equals the input, because some people type their address in capital letters."
+  },
+  {
+   "s": "A",
+   "en": "That's the catch. Your index stores the email exactly as saved. It can't help you look up a lowercased value.",
+   "vi": "Vấn đề nằm ở đó. Index của em lưu email đúng y như lúc lưu. Nó không giúp em tra một giá trị đã chuyển sang chữ thường được."
+  },
+  {
+   "s": "B",
+   "en": "Oh. So it reads every single row and lowercases each one? That explains the numbers.",
+   "vi": "Ồ. Vậy là nó đọc từng dòng một rồi chuyển từng cái sang chữ thường hả chị? Thảo nào số liệu như vậy."
+  },
+  {
+   "s": "A",
+   "en": "Exactly, a full scan on every login. The fix is an index on the expression itself, lower(email). Then they match.",
+   "vi": "Chính xác, mỗi lần login là một lần full scan. Cách sửa là tạo index trên chính biểu thức lower(email). Khi đó hai bên mới khớp nhau.",
+   "say": "Exactly, a full scan on every login. The fix is an index on the expression itself, lower email. Then they match."
+  },
+  {
+   "s": "B",
+   "en": "Got it. Should I make it a unique index too? Right now two accounts could differ only in capital letters.",
+   "vi": "Em hiểu rồi. Em có nên làm nó thành unique index luôn không ạ? Giờ hai tài khoản vẫn có thể chỉ khác nhau ở chữ hoa chữ thường."
+  },
+  {
+   "s": "A",
+   "en": "Good thinking. It would block those duplicates as well. But check the existing data first, or the migration will fail.",
+   "vi": "Em nghĩ hay đó. Nó sẽ chặn luôn mấy bản trùng đó. Nhưng kiểm tra dữ liệu hiện có trước đã, không thì migration sẽ fail."
+  },
+  {
+   "s": "B",
+   "en": "I'll check for duplicates. Oh, and I was planning to index the active flag too. Almost every query filters on it.",
+   "vi": "Em sẽ kiểm tra bản trùng. À, em cũng định đánh index cho cờ active nữa. Gần như query nào cũng lọc theo nó."
+  },
+  {
+   "s": "A",
+   "en": "I wouldn't bother with that one. What share of our users are active?",
+   "vi": "Cái đó chị nghĩ không đáng đâu. Tỉ lệ user active của mình là bao nhiêu?"
+  },
+  {
+   "s": "B",
+   "en": "Around ninety-five percent, I think.",
+   "vi": "Khoảng chín mươi lăm phần trăm, em nghĩ vậy."
+  },
+  {
+   "s": "A",
+   "en": "Then it hardly helps you narrow down the search. The planner would ignore it, but every insert would still update it.",
+   "vi": "Vậy thì nó gần như không giúp thu hẹp phạm vi tìm kiếm. Planner sẽ bỏ qua nó, nhưng lần insert nào cũng vẫn phải cập nhật nó."
+  },
+  {
+   "s": "B",
+   "en": "So an index only starts to pay off when it filters out most of the rows.",
+   "vi": "Vậy index chỉ bắt đầu đáng giá khi nó lọc bỏ được phần lớn số dòng."
+  },
+  {
+   "s": "A",
+   "en": "Mostly, yes. Low selectivity means little benefit. And indexes aren't free: they take disk space and slow down writes.",
+   "vi": "Phần lớn là vậy. Độ chọn lọc thấp thì lợi ích ít. Mà index đâu có miễn phí: nó tốn dung lượng đĩa và làm chậm việc ghi."
+  },
+  {
+   "s": "B",
+   "en": "OK. So I drop my plain email index, add a unique one on lower(email), and leave the active flag alone.",
+   "vi": "Dạ. Vậy em drop index email thường, thêm một unique index trên lower(email), và để yên cờ active.",
+   "say": "OK. So I drop my plain email index, add a unique one on lower email, and leave the active flag alone."
+  },
+  {
+   "s": "A",
+   "en": "Yes. Before you open the pull request, run EXPLAIN on staging and paste the plan. I want to see an index scan.",
+   "vi": "Đúng rồi. Trước khi mở pull request, em chạy EXPLAIN trên staging rồi dán plan vào nhé. Chị muốn thấy index scan.",
+   "say": "Yes. Before you open the pull request, run explain on staging and paste the plan. I want to see an index scan."
+  },
+  {
+   "s": "B",
+   "en": "Will do. I'll have it ready right after lunch.",
+   "vi": "Dạ, em làm ngay. Ăn trưa xong là em có ạ."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "the catch",
+   "pos": "noun phrase",
+   "ipa": "/ðə kætʃ/",
+   "vi": "điểm mấu chốt, cái bẫy ẩn",
+   "explain": "Một vấn đề ẩn khiến việc tưởng đơn giản lại không chạy như mong đợi.",
+   "example": "The new library looks great, but the catch is that it only supports Java 21.",
+   "exampleVi": "Thư viện mới trông rất ổn, nhưng cái bẫy là nó chỉ hỗ trợ Java 21.",
+   "collocations": [
+    "that's the catch",
+    "there's a catch",
+    "what's the catch?"
+   ]
+  },
+  {
+   "w": "look up",
+   "pos": "phrasal verb",
+   "ipa": "/lʊk ʌp/",
+   "vi": "tra cứu, tìm",
+   "explain": "Tìm một bản ghi hoặc giá trị cụ thể, ví dụ tìm user theo email.",
+   "example": "The service has to look up the customer's plan before every request.",
+   "exampleVi": "Service phải tra cứu gói dịch vụ của khách hàng trước mỗi request.",
+   "collocations": [
+    "look up a user",
+    "look up a value",
+    "fast lookup"
+   ]
+  },
+  {
+   "w": "full scan",
+   "pos": "noun phrase",
+   "ipa": "/fʊl skæn/",
+   "vi": "quét toàn bộ bảng",
+   "explain": "Khi database phải đọc mọi dòng trong bảng vì không dùng được index.",
+   "example": "A missing index turned the nightly job into a full scan of the orders table.",
+   "exampleVi": "Thiếu một index đã biến job hằng đêm thành một lần quét toàn bộ bảng orders.",
+   "collocations": [
+    "do a full scan",
+    "avoid a full scan",
+    "full table scan"
+   ]
+  },
+  {
+   "w": "expression",
+   "pos": "noun",
+   "ipa": "/ɪkˈspreʃən/",
+   "vi": "biểu thức",
+   "explain": "Một phép tính trên cột, như lower(email); PostgreSQL có thể đánh index trên chính kết quả của nó.",
+   "example": "We created an index on the expression so the case-insensitive search became instant.",
+   "exampleVi": "Tụi mình tạo index trên biểu thức đó nên việc tìm kiếm không phân biệt hoa thường chạy gần như tức thì.",
+   "collocations": [
+    "index on an expression",
+    "expression index",
+    "match the expression"
+   ]
+  },
+  {
+   "w": "unique index",
+   "pos": "noun phrase",
+   "ipa": "/juːˈniːk ˈɪndeks/",
+   "vi": "index duy nhất",
+   "explain": "Index không cho phép hai dòng có cùng giá trị khóa, vừa tăng tốc tìm kiếm vừa chặn dữ liệu trùng.",
+   "example": "The import failed because a unique index rejected two rows with the same order number.",
+   "exampleVi": "Lần import bị lỗi vì một unique index đã từ chối hai dòng có cùng mã đơn hàng.",
+   "collocations": [
+    "add a unique index",
+    "violate a unique index",
+    "unique index on"
+   ]
+  },
+  {
+   "w": "narrow down",
+   "pos": "phrasal verb",
+   "ipa": "/ˈneroʊ daʊn/",
+   "vi": "thu hẹp phạm vi",
+   "explain": "Giảm số khả năng hoặc số dòng cần xét xuống còn ít hơn.",
+   "example": "Filtering by region first helps narrow down the list of suspicious payments.",
+   "exampleVi": "Lọc theo khu vực trước giúp thu hẹp danh sách các giao dịch đáng ngờ.",
+   "collocations": [
+    "narrow down the search",
+    "narrow down the cause",
+    "narrow it down"
+   ]
+  },
+  {
+   "w": "pay off",
+   "pos": "phrasal verb",
+   "ipa": "/peɪ ˈɑːf/",
+   "vi": "mang lại lợi ích, đáng công sức",
+   "explain": "Một khoản đầu tư (thời gian, tài nguyên) bắt đầu cho kết quả tốt.",
+   "example": "Writing those integration tests took a week, but it started to pay off during the upgrade.",
+   "exampleVi": "Viết mấy integration test đó mất một tuần, nhưng nó bắt đầu có lợi trong đợt nâng cấp.",
+   "collocations": [
+    "really pay off",
+    "pay off in the long run",
+    "the effort paid off"
+   ]
+  },
+  {
+   "w": "selectivity",
+   "pos": "noun",
+   "ipa": "/səˌlekˈtɪvəti/",
+   "vi": "độ chọn lọc",
+   "explain": "Mức độ một điều kiện lọc bỏ được bao nhiêu dòng; độ chọn lọc cao nghĩa là chỉ giữ lại rất ít dòng.",
+   "example": "An order number has high selectivity, while a country column usually does not.",
+   "exampleVi": "Mã đơn hàng có độ chọn lọc cao, còn cột quốc gia thường thì không.",
+   "collocations": [
+    "high selectivity",
+    "low selectivity",
+    "column selectivity"
+   ]
+  },
+  {
+   "w": "slow down writes",
+   "pos": "verb phrase",
+   "ipa": "/sloʊ daʊn raɪts/",
+   "vi": "làm chậm thao tác ghi",
+   "explain": "Mỗi index phải được cập nhật khi insert hay update, nên càng nhiều index thì ghi càng chậm.",
+   "example": "Too many indexes on the events table started to slow down writes at peak time.",
+   "exampleVi": "Quá nhiều index trên bảng events bắt đầu làm chậm thao tác ghi vào giờ cao điểm.",
+   "collocations": [
+    "slow down writes",
+    "speed up reads",
+    "write overhead"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "PostgreSQL Documentation: Indexes on Expressions",
+   "url": "https://www.postgresql.org/docs/current/indexes-expressional.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  },
+  {
+   "title": "PostgreSQL Documentation: Index Types",
+   "url": "https://www.postgresql.org/docs/current/indexes-types.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

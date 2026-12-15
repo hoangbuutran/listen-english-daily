@@ -1,0 +1,277 @@
+{
+ "id": "it-daily-0005",
+ "area": "it",
+ "group": "daily-communication",
+ "order": 5,
+ "level": "beginner",
+ "topic": "daily-communication",
+ "title": "Asking for help on Slack",
+ "titleVi": "Nhờ đồng nghiệp giúp qua Slack",
+ "scenario": "A junior frontend developer is stuck on a 401 error from the staging API and asks a backend developer for help on Slack; he explains that her token has expired and suggests asking in the team channel next time.",
+ "tags": [
+  "slack",
+  "asking for help",
+  "api",
+  "401 unauthorized",
+  "token"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Junior frontend developer",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Jake",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi Jake, sorry to bother you. Do you have a minute?",
+   "vi": "Chào Jake, xin lỗi làm phiền bạn. Bạn rảnh một chút không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure, Linh. What's up?",
+   "vi": "Được chứ, Linh. Có chuyện gì vậy?"
+  },
+  {
+   "s": "A",
+   "en": "I'm stuck on the profile page. The API keeps returning an error.",
+   "vi": "Mình đang bị kẹt ở trang profile. API cứ trả về lỗi hoài."
+  },
+  {
+   "s": "B",
+   "en": "Which error? Can you send me the message?",
+   "vi": "Lỗi gì vậy? Bạn gửi mình xem thông báo lỗi được không?"
+  },
+  {
+   "s": "A",
+   "en": "It says four oh one, Unauthorized.",
+   "vi": "Nó báo bốn trăm lẻ một, Unauthorized."
+  },
+  {
+   "s": "B",
+   "en": "OK. That usually means your token is wrong or too old.",
+   "vi": "OK. Lỗi đó thường là do token của bạn bị sai hoặc cũ quá rồi."
+  },
+  {
+   "s": "A",
+   "en": "Hmm. I got my token from the wiki last week.",
+   "vi": "Hmm. Tuần trước mình lấy token từ wiki mà."
+  },
+  {
+   "s": "B",
+   "en": "Ah, those tokens expire after seven days. You need a new one.",
+   "vi": "À, mấy token đó hết hạn sau bảy ngày. Bạn cần lấy cái mới."
+  },
+  {
+   "s": "A",
+   "en": "Oh, I didn't know that. How do I get a new one?",
+   "vi": "Ồ, mình không biết luôn. Làm sao để lấy cái mới vậy?"
+  },
+  {
+   "s": "B",
+   "en": "Log in to staging and create one on the settings page.",
+   "vi": "Bạn đăng nhập vào staging rồi tạo token mới ở trang settings."
+  },
+  {
+   "s": "A",
+   "en": "Got it. Let me try now.",
+   "vi": "Hiểu rồi. Để mình thử liền."
+  },
+  {
+   "s": "B",
+   "en": "Sure, I'll wait.",
+   "vi": "Ừ, mình chờ."
+  },
+  {
+   "s": "A",
+   "en": "It works! Thank you so much.",
+   "vi": "Chạy rồi! Cảm ơn bạn nhiều nha."
+  },
+  {
+   "s": "B",
+   "en": "Great. Next time, you can post in the team channel too.",
+   "vi": "Tốt quá. Lần sau bạn cũng có thể đăng lên channel của team nữa."
+  },
+  {
+   "s": "A",
+   "en": "Why? Is it a problem to message you directly?",
+   "vi": "Sao vậy? Nhắn riêng cho bạn có sao không?"
+  },
+  {
+   "s": "B",
+   "en": "Not at all. But others can help, and they learn too.",
+   "vi": "Không sao đâu. Nhưng người khác cũng giúp được, mà mọi người cũng học được luôn."
+  },
+  {
+   "s": "A",
+   "en": "Good idea. I'll add the seven days to the wiki.",
+   "vi": "Ý hay đó. Mình sẽ ghi thêm vụ hết hạn sau bảy ngày vào wiki."
+  },
+  {
+   "s": "B",
+   "en": "Perfect. And please reply in a thread to keep the channel clean.",
+   "vi": "Tuyệt. Với lại nhớ trả lời trong thread để channel gọn gàng nha."
+  },
+  {
+   "s": "A",
+   "en": "Will do. Thanks again, Jake!",
+   "vi": "OK, mình nhớ rồi. Cảm ơn Jake lần nữa nha!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "sorry to bother you",
+   "pos": "phrase",
+   "ipa": "/ˈsɑːri tə ˈbɑːðər juː/",
+   "vi": "xin lỗi đã làm phiền",
+   "explain": "Câu mở đầu lịch sự khi bạn muốn nhờ ai đó đang bận.",
+   "example": "Sorry to bother you, but the build is failing again.",
+   "exampleVi": "Xin lỗi làm phiền bạn, nhưng build lại bị lỗi nữa rồi.",
+   "collocations": [
+    "sorry to bother you, but…",
+    "sorry to bother you again",
+    "I hate to bother you"
+   ]
+  },
+  {
+   "w": "What's up?",
+   "pos": "phrase",
+   "ipa": "/wʌts ˈʌp/",
+   "vi": "có chuyện gì vậy?",
+   "explain": "Cách hỏi thân mật khi ai đó gọi hoặc nhắn tin cho bạn.",
+   "example": "Hey Tom, what's up? You look worried.",
+   "exampleVi": "Này Tom, có chuyện gì vậy? Trông bạn lo lắng quá.",
+   "collocations": [
+    "Hey, what's up?",
+    "So, what's up?",
+    "What's up with the server?"
+   ]
+  },
+  {
+   "w": "stuck",
+   "pos": "adjective",
+   "ipa": "/stʌk/",
+   "vi": "bị kẹt, bế tắc",
+   "explain": "Không thể làm tiếp vì gặp một vấn đề chưa giải quyết được.",
+   "example": "I was stuck on this test for an hour before I asked for help.",
+   "exampleVi": "Mình bị kẹt ở cái test này cả tiếng trước khi nhờ người giúp.",
+   "collocations": [
+    "get stuck",
+    "stuck on a bug",
+    "feel stuck"
+   ]
+  },
+  {
+   "w": "token",
+   "pos": "noun",
+   "ipa": "/ˈtoʊkən/",
+   "vi": "mã token (chuỗi dùng để xác thực)",
+   "explain": "Một chuỗi ký tự bí mật chứng minh bạn đã đăng nhập, gửi kèm mỗi lần gọi API.",
+   "example": "The app sends the token with every request to the server.",
+   "exampleVi": "Ứng dụng gửi token kèm theo mỗi request lên server.",
+   "collocations": [
+    "access token",
+    "a new token",
+    "the token is invalid"
+   ]
+  },
+  {
+   "w": "expire",
+   "pos": "verb",
+   "ipa": "/ɪkˈspaɪər/",
+   "vi": "hết hạn",
+   "explain": "Không còn dùng được nữa sau một khoảng thời gian nhất định.",
+   "example": "Your password will expire in three days, so please change it.",
+   "exampleVi": "Mật khẩu của bạn sẽ hết hạn sau ba ngày, nên hãy đổi nó nhé.",
+   "collocations": [
+    "expire after a week",
+    "the link has expired",
+    "expire soon"
+   ]
+  },
+  {
+   "w": "Got it.",
+   "pos": "phrase",
+   "ipa": "/ˈɡɑːt ɪt/",
+   "vi": "hiểu rồi",
+   "explain": "Cách nói ngắn, tự nhiên để cho biết bạn đã hiểu.",
+   "example": "Got it. I'll send you the file after lunch.",
+   "exampleVi": "Hiểu rồi. Mình sẽ gửi bạn file sau bữa trưa.",
+   "collocations": [
+    "OK, got it",
+    "Got it, thanks",
+    "I think I've got it"
+   ]
+  },
+  {
+   "w": "post",
+   "pos": "verb",
+   "ipa": "/poʊst/",
+   "vi": "đăng (tin nhắn, bài viết)",
+   "explain": "Đưa một tin nhắn lên nơi nhiều người cùng xem, như channel hoặc diễn đàn.",
+   "example": "Can you post the meeting notes in the project channel?",
+   "exampleVi": "Bạn đăng biên bản cuộc họp lên channel dự án được không?",
+   "collocations": [
+    "post a question",
+    "post in the channel",
+    "post an update"
+   ]
+  },
+  {
+   "w": "message",
+   "pos": "verb",
+   "ipa": "/ˈmesɪdʒ/",
+   "vi": "nhắn tin",
+   "explain": "Gửi tin nhắn cho ai đó qua ứng dụng chat.",
+   "example": "I'll message you when the review is done.",
+   "exampleVi": "Review xong mình sẽ nhắn cho bạn.",
+   "collocations": [
+    "message someone directly",
+    "message me on Slack",
+    "message the team"
+   ]
+  },
+  {
+   "w": "thread",
+   "pos": "noun",
+   "ipa": "/θred/",
+   "vi": "luồng trả lời (thread)",
+   "explain": "Chuỗi trả lời gắn với một tin nhắn, giúp cuộc trò chuyện không làm rối cả channel.",
+   "example": "Let's continue this discussion in the thread, not in the main channel.",
+   "exampleVi": "Mình tiếp tục bàn chuyện này trong thread nhé, đừng ở channel chính.",
+   "collocations": [
+    "reply in a thread",
+    "start a thread",
+    "follow a thread"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Use threads to organize discussions — Slack Help Center",
+   "url": "https://slack.com/help/articles/115000769927-Use-threads-to-organize-discussions-",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "401 Unauthorized — HTTP | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/401",
+   "license": "CC BY-SA 2.5",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

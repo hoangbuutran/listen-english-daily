@@ -1,0 +1,283 @@
+{
+ "id": "it-java-014",
+ "area": "it",
+ "group": "java-backend",
+ "order": 14,
+ "level": "advanced",
+ "topic": "spring",
+ "title": "Understanding Spring AOP and Proxies",
+ "titleVi": "Hiểu về Spring AOP và proxy",
+ "scenario": "A staff engineer helps a developer explain a NullPointerException on an injected field and missing audit records after a cleanup PR made methods final, so the CGLIB proxy could no longer intercept them.",
+ "tags": [
+  "spring",
+  "aop",
+  "proxies",
+  "cglib",
+  "audit",
+  "incident"
+ ],
+ "speakers": {
+  "A": {
+   "name": "James",
+   "gender": "male",
+   "role": "Staff engineer",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Phuong",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "James, can I steal you for a few minutes? Refund approvals are throwing a NullPointerException on staging, and the stack trace makes no sense to me.",
+   "vi": "Anh James, em mượn anh vài phút được không? Phần duyệt hoàn tiền đang bắn NullPointerException trên staging, mà em đọc stack trace không hiểu gì cả.",
+   "say": "James, can I steal you for a few minutes? Refund approvals are throwing a null pointer exception on staging, and the stack trace makes no sense to me."
+  },
+  {
+   "s": "A",
+   "en": "Sure. Which line?",
+   "vi": "Được em. Dòng nào?"
+  },
+  {
+   "s": "B",
+   "en": "Inside the approve method, on the call to the refund repository. But that field is final and set in the constructor. It can't be null.",
+   "vi": "Trong method approve, ở chỗ gọi refund repository. Nhưng field đó là final và được gán trong constructor. Không thể nào null được."
+  },
+  {
+   "s": "A",
+   "en": "Interesting. Did anything change in that class recently?",
+   "vi": "Thú vị đấy. Gần đây class đó có thay đổi gì không?"
+  },
+  {
+   "s": "B",
+   "en": "Only a cleanup PR. The static analysis tool suggested marking methods final where nothing overrides them, so I did that across the service.",
+   "vi": "Chỉ có một PR dọn dẹp code. Tool static analysis gợi ý đánh dấu final cho những method không bị override, nên em làm vậy cho cả service."
+  },
+  {
+   "s": "A",
+   "en": "That's it, then. The refund service is advised by our audit aspect, and Spring Boot wraps it in a CGLIB proxy, which is a generated subclass.",
+   "vi": "Vậy là ra rồi. Refund service đang được audit aspect can thiệp vào, và Spring Boot bọc nó trong một CGLIB proxy, tức là một subclass được sinh ra lúc chạy.",
+   "say": "That's it, then. The refund service is advised by our audit aspect, and Spring Boot wraps it in a C G lib proxy, which is a generated subclass."
+  },
+  {
+   "s": "B",
+   "en": "And a subclass can't override a final method.",
+   "vi": "Mà subclass thì không override được method final."
+  },
+  {
+   "s": "A",
+   "en": "Right. So the proxy can't intercept it. The call runs directly on the proxy object, and the proxy's own fields were never set, because Spring creates it without running your constructor.",
+   "vi": "Đúng. Nên proxy không chặn được lời gọi đó. Lời gọi chạy thẳng trên chính object proxy, mà các field của proxy chưa bao giờ được gán, vì Spring tạo nó mà không chạy constructor của em."
+  },
+  {
+   "s": "B",
+   "en": "Wow. So the real bean has the repository, but we're calling the method on an empty shell.",
+   "vi": "Trời. Vậy bean thật thì có repository, còn mình lại đang gọi method trên một cái vỏ rỗng."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. And that suggests a second symptom: the audit advice never ran either. I'd bet there are no refund entries in the audit table since Tuesday's deploy.",
+   "vi": "Chính xác. Và điều đó gợi ra triệu chứng thứ hai: advice audit cũng không hề chạy. Anh cá là bảng audit không có dòng hoàn tiền nào từ đợt deploy hôm thứ Ba."
+  },
+  {
+   "s": "B",
+   "en": "Let me check... You're right. Nothing since Tuesday. That's a compliance problem, not just a bug.",
+   "vi": "Để em kiểm tra... Anh nói đúng. Từ thứ Ba tới giờ không có gì. Đây là vấn đề compliance chứ không chỉ là bug nữa."
+  },
+  {
+   "s": "A",
+   "en": "It is. First, remove final from every advised method and ship a hotfix today.",
+   "vi": "Đúng vậy. Trước hết, bỏ final khỏi mọi method có advice và ship hotfix ngay hôm nay."
+  },
+  {
+   "s": "B",
+   "en": "Should we switch to interface-based proxies instead? Then final wouldn't matter, would it?",
+   "vi": "Hay mình chuyển sang proxy dựa trên interface? Khi đó final đâu còn ảnh hưởng gì, phải không anh?"
+  },
+  {
+   "s": "A",
+   "en": "It wouldn't, but anything injected by the concrete class would fail at startup, and methods that aren't on the interface would lose their advice silently. That just moves the trap.",
+   "vi": "Không ảnh hưởng thật, nhưng chỗ nào inject theo class cụ thể sẽ lỗi lúc khởi động, còn method không nằm trong interface sẽ âm thầm mất advice. Như vậy chỉ là dời cái bẫy sang chỗ khác."
+  },
+  {
+   "s": "B",
+   "en": "What about full AspectJ weaving? No proxies at all.",
+   "vi": "Thế dùng hẳn AspectJ weaving thì sao anh? Không cần proxy luôn.",
+   "say": "What about full Aspect J weaving? No proxies at all."
+  },
+  {
+   "s": "A",
+   "en": "Weaving means either a Java agent at load time or an AspectJ compiler step in the build, for a single aspect. I doubt that's worth it. I'd rather guard against this with tests.",
+   "vi": "Weaving thì hoặc phải thêm Java agent lúc load class, hoặc thêm bước compile AspectJ vào build, chỉ vì một aspect. Anh nghi là không đáng. Anh muốn chặn lỗi này bằng test hơn.",
+   "say": "Weaving means either a Java agent at load time or an Aspect J compiler step in the build, for a single aspect. I doubt that's worth it. I'd rather guard against this with tests."
+  },
+  {
+   "s": "B",
+   "en": "What kind of tests?",
+   "vi": "Test kiểu gì ạ?"
+  },
+  {
+   "s": "A",
+   "en": "An integration test that calls approve through the application context and asserts an audit row exists. Plus an architecture rule: no final methods in classes that use the audit annotation.",
+   "vi": "Một integration test gọi approve thông qua application context và kiểm tra có dòng audit được ghi. Thêm một rule kiến trúc: không có method final trong các class dùng annotation audit."
+  },
+  {
+   "s": "B",
+   "en": "And the static analysis rule that started all this?",
+   "vi": "Còn cái rule static analysis gây ra chuyện này thì sao anh?"
+  },
+  {
+   "s": "A",
+   "en": "Suppress it for Spring components and add a note to the PR template. The tool isn't wrong in general; it just doesn't know about proxies.",
+   "vi": "Tắt nó cho các Spring component và ghi chú vào PR template. Tool đó nói chung không sai, chỉ là nó không biết gì về proxy thôi."
+  },
+  {
+   "s": "B",
+   "en": "Okay. I'll ship the hotfix this afternoon, backfill the missing audit entries from the refund table, and write the tests tomorrow.",
+   "vi": "Dạ. Chiều nay em ship hotfix, bổ sung lại các dòng audit bị thiếu từ bảng refund, và mai em viết test."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "steal you for",
+   "pos": "verb phrase",
+   "ipa": "/stiːl juː fɔːr/",
+   "vi": "mượn bạn một chút (thời gian)",
+   "explain": "Cách nói lịch sự, thân mật khi muốn nhờ ai dành ra ít phút giúp mình.",
+   "example": "Can I steal you for five minutes after standup to look at this query?",
+   "exampleVi": "Sau standup em mượn anh năm phút xem câu query này được không?",
+   "collocations": [
+    "steal you for a minute",
+    "can I steal you for"
+   ]
+  },
+  {
+   "w": "advised",
+   "pos": "adjective",
+   "ipa": "/ədˈvaɪzd/",
+   "vi": "được advice của AOP áp vào",
+   "explain": "Trong AOP, method hay bean được advised là có thêm logic chạy trước, sau hoặc xung quanh nó.",
+   "example": "Only public methods on the advised bean are logged by the timing aspect.",
+   "exampleVi": "Chỉ các method public trên bean được advised mới được aspect đo thời gian ghi log.",
+   "collocations": [
+    "advised method",
+    "advised bean",
+    "is advised by"
+   ]
+  },
+  {
+   "w": "proxy",
+   "pos": "noun",
+   "ipa": "/ˈprɑːksi/",
+   "vi": "đối tượng proxy, lớp bọc trung gian",
+   "explain": "Đối tượng đứng giữa người gọi và bean thật, chặn lời gọi để chạy thêm logic như transaction hay audit.",
+   "example": "Printing the bean's class name showed that we were holding a proxy, not the real object.",
+   "exampleVi": "In ra tên class của bean cho thấy mình đang giữ một proxy, không phải object thật.",
+   "collocations": [
+    "CGLIB proxy",
+    "go through the proxy",
+    "bypass the proxy"
+   ]
+  },
+  {
+   "w": "intercept",
+   "pos": "verb",
+   "ipa": "/ˌɪntərˈsept/",
+   "vi": "chặn lại (lời gọi)",
+   "explain": "Bắt lấy một lời gọi trước khi nó tới đích để xử lý thêm.",
+   "example": "The aspect intercepts every call to the payment client and records its latency.",
+   "exampleVi": "Aspect chặn mọi lời gọi tới payment client và ghi lại độ trễ.",
+   "collocations": [
+    "intercept a call",
+    "intercept requests",
+    "fail to intercept"
+   ]
+  },
+  {
+   "w": "empty shell",
+   "pos": "noun phrase",
+   "ipa": "/ˈempti ʃel/",
+   "vi": "cái vỏ rỗng",
+   "explain": "Thứ có hình thức bên ngoài nhưng bên trong không có nội dung thật.",
+   "example": "Without the data migration, the new table is just an empty shell.",
+   "exampleVi": "Không có data migration thì bảng mới chỉ là một cái vỏ rỗng.",
+   "collocations": [
+    "just an empty shell",
+    "an empty shell of"
+   ]
+  },
+  {
+   "w": "symptom",
+   "pos": "noun",
+   "ipa": "/ˈsɪmptəm/",
+   "vi": "triệu chứng, biểu hiện",
+   "explain": "Dấu hiệu bên ngoài cho thấy có vấn đề, khác với nguyên nhân gốc.",
+   "example": "The timeouts were only a symptom; the real cause was a full connection pool.",
+   "exampleVi": "Timeout chỉ là triệu chứng, nguyên nhân thật là connection pool bị đầy.",
+   "collocations": [
+    "the first symptom",
+    "treat the symptom",
+    "a symptom of"
+   ]
+  },
+  {
+   "w": "compliance",
+   "pos": "noun",
+   "ipa": "/kəmˈplaɪəns/",
+   "vi": "tuân thủ quy định",
+   "explain": "Việc đáp ứng các quy định pháp lý hoặc nội bộ, ví dụ phải lưu vết mọi giao dịch hoàn tiền.",
+   "example": "Deleting the logs early would be a compliance issue for the payments team.",
+   "exampleVi": "Xóa log sớm sẽ là vấn đề tuân thủ quy định với team payments.",
+   "collocations": [
+    "compliance problem",
+    "compliance requirements",
+    "for compliance reasons"
+   ]
+  },
+  {
+   "w": "guard against",
+   "pos": "phrasal verb",
+   "ipa": "/ɡɑːrd əˈɡenst/",
+   "vi": "phòng tránh, đề phòng",
+   "explain": "Thực hiện biện pháp để một lỗi hay rủi ro không thể xảy ra lần nữa.",
+   "example": "We added a contract test to guard against breaking changes in the API.",
+   "exampleVi": "Tụi mình thêm contract test để phòng tránh các thay đổi làm hỏng API.",
+   "collocations": [
+    "guard against regressions",
+    "guard against mistakes"
+   ]
+  },
+  {
+   "w": "backfill",
+   "pos": "verb",
+   "ipa": "/ˈbækfɪl/",
+   "vi": "bổ sung lại dữ liệu còn thiếu",
+   "explain": "Ghi bù dữ liệu cho một khoảng thời gian bị thiếu, thường bằng script.",
+   "example": "We need to backfill the reporting table for the three days the job was down.",
+   "exampleVi": "Mình cần bổ sung dữ liệu cho bảng báo cáo trong ba ngày job bị dừng.",
+   "collocations": [
+    "backfill the data",
+    "backfill missing records",
+    "run a backfill"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Framework Reference: Proxying Mechanisms",
+   "url": "https://docs.spring.io/spring-framework/reference/core/aop/proxying.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

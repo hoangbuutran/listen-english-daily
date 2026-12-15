@@ -1,0 +1,263 @@
+{
+ "id": "gen-002",
+ "area": "general",
+ "group": "beginner",
+ "order": 102,
+ "level": "beginner",
+ "topic": "language",
+ "title": "A little English at the pharmacy",
+ "titleVi": "Chút tiếng Anh ở hiệu thuốc",
+ "scenario": "A tourist with a stomach ache asks at a pharmacy if anyone speaks English; the young assistant speaks a little and calls his sister, the pharmacist, to help.",
+ "tags": [
+  "language",
+  "pharmacy",
+  "health",
+  "tourist"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "Tourist (British)",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Pharmacy assistant",
+   "voice": "kokoro:am_puck"
+  },
+  "C": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Pharmacist, Tuan's older sister",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Excuse me. Do you speak English?",
+   "vi": "Xin lỗi. Anh có nói được tiếng Anh không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, a little. Please speak slowly.",
+   "vi": "Có, một chút thôi. Anh nói chậm giúp tôi nhé."
+  },
+  {
+   "s": "A",
+   "en": "Sure. I need some medicine. My stomach hurts.",
+   "vi": "Vâng. Tôi cần mua thuốc. Tôi bị đau bụng."
+  },
+  {
+   "s": "B",
+   "en": "Sorry, what hurts?",
+   "vi": "Xin lỗi, anh đau ở đâu?"
+  },
+  {
+   "s": "A",
+   "en": "My stomach. Here.",
+   "vi": "Bụng tôi. Chỗ này này."
+  },
+  {
+   "s": "B",
+   "en": "Ah, I see. Wait a moment, please. My sister speaks English well.",
+   "vi": "À, tôi hiểu rồi. Anh đợi một chút nhé. Chị tôi nói tiếng Anh giỏi."
+  },
+  {
+   "s": "C",
+   "en": "Hello! I'm the pharmacist. What's the problem?",
+   "vi": "Chào anh! Tôi là dược sĩ ở đây. Anh bị sao vậy?"
+  },
+  {
+   "s": "A",
+   "en": "I have a stomach ache. I think it was the street food.",
+   "vi": "Tôi bị đau bụng. Chắc tại tôi ăn đồ ăn đường phố."
+  },
+  {
+   "s": "C",
+   "en": "I see. Do you have a fever?",
+   "vi": "Tôi hiểu rồi. Anh có bị sốt không?"
+  },
+  {
+   "s": "A",
+   "en": "No, I don't. But I feel sick.",
+   "vi": "Không. Nhưng tôi thấy buồn nôn."
+  },
+  {
+   "s": "C",
+   "en": "Okay. Take these tablets three times a day, after meals.",
+   "vi": "Được rồi. Anh uống thuốc này ngày ba lần, sau bữa ăn."
+  },
+  {
+   "s": "A",
+   "en": "Three times a day. Got it. How much is that?",
+   "vi": "Ngày ba lần. Tôi nhớ rồi. Bao nhiêu tiền vậy chị?"
+  },
+  {
+   "s": "C",
+   "en": "Fifty thousand dong. And drink lots of water.",
+   "vi": "Năm mươi nghìn đồng. Và anh nhớ uống nhiều nước nhé."
+  },
+  {
+   "s": "A",
+   "en": "Here you are. Thank you both so much.",
+   "vi": "Tiền đây chị. Cảm ơn hai anh chị nhiều lắm."
+  },
+  {
+   "s": "B",
+   "en": "You're welcome. Get well soon!",
+   "vi": "Không có gì. Anh mau khỏe nhé!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "a little",
+   "pos": "phrase",
+   "ipa": "/ə ˈlɪtəl/",
+   "vi": "một chút, một ít",
+   "explain": "Dùng để nói bạn biết hoặc có một lượng nhỏ, không nhiều.",
+   "example": "I can cook a little, but only simple dishes.",
+   "exampleVi": "Mình biết nấu chút chút, nhưng chỉ món đơn giản thôi.",
+   "collocations": [
+    "speak a little English",
+    "a little tired",
+    "just a little"
+   ]
+  },
+  {
+   "w": "speak slowly",
+   "pos": "phrase",
+   "ipa": "/spiːk ˈsloʊli/",
+   "vi": "nói chậm",
+   "explain": "Lời nhờ người khác nói chậm lại để mình nghe kịp.",
+   "example": "Could you speak slowly? I'm still learning.",
+   "exampleVi": "Bạn nói chậm được không? Mình vẫn đang học.",
+   "collocations": [
+    "please speak slowly",
+    "speak more slowly",
+    "speak slowly and clearly"
+   ]
+  },
+  {
+   "w": "hurt",
+   "pos": "verb",
+   "ipa": "/hɝːt/",
+   "vi": "đau",
+   "explain": "Một bộ phận trên cơ thể bị đau.",
+   "example": "My feet hurt after the long walk.",
+   "exampleVi": "Đi bộ xa xong chân mình đau quá.",
+   "collocations": [
+    "my back hurts",
+    "it hurts",
+    "hurt a lot"
+   ]
+  },
+  {
+   "w": "wait a moment",
+   "pos": "phrase",
+   "ipa": "/weɪt ə ˈmoʊmənt/",
+   "vi": "đợi một chút",
+   "explain": "Câu lịch sự nhờ người khác chờ trong thời gian ngắn.",
+   "example": "Wait a moment, I'll get the manager.",
+   "exampleVi": "Anh đợi một chút, tôi đi gọi quản lý.",
+   "collocations": [
+    "wait a moment, please",
+    "just a moment",
+    "one moment"
+   ]
+  },
+  {
+   "w": "stomach ache",
+   "pos": "noun phrase",
+   "ipa": "/ˈstʌmək eɪk/",
+   "vi": "đau bụng",
+   "explain": "Cảm giác đau ở vùng bụng, thường do ăn uống.",
+   "example": "Too much ice cream gave me a stomach ache.",
+   "exampleVi": "Ăn nhiều kem quá làm mình đau bụng.",
+   "collocations": [
+    "have a stomach ache",
+    "a bad stomach ache",
+    "get a stomach ache"
+   ]
+  },
+  {
+   "w": "fever",
+   "pos": "noun",
+   "ipa": "/ˈfiːvər/",
+   "vi": "sốt",
+   "explain": "Khi thân nhiệt cao hơn bình thường vì bị bệnh.",
+   "example": "The baby has a fever, so we're staying home.",
+   "exampleVi": "Em bé bị sốt nên cả nhà ở nhà.",
+   "collocations": [
+    "have a fever",
+    "a high fever",
+    "run a fever"
+   ]
+  },
+  {
+   "w": "feel sick",
+   "pos": "phrase",
+   "ipa": "/fiːl sɪk/",
+   "vi": "buồn nôn, thấy khó chịu",
+   "explain": "Cảm giác muốn nôn hoặc người không khỏe.",
+   "example": "I always feel sick on long bus rides.",
+   "exampleVi": "Đi xe buýt đường dài là mình lại buồn nôn.",
+   "collocations": [
+    "feel sick",
+    "feel a bit sick",
+    "make me feel sick"
+   ]
+  },
+  {
+   "w": "three times a day",
+   "pos": "phrase",
+   "ipa": "/θriː taɪmz ə deɪ/",
+   "vi": "ngày ba lần",
+   "explain": "Cách nói số lần làm việc gì đó trong một ngày, hay dùng khi uống thuốc.",
+   "example": "The doctor told me to take this medicine three times a day.",
+   "exampleVi": "Bác sĩ dặn tôi uống thuốc này ngày ba lần.",
+   "collocations": [
+    "three times a day",
+    "once a day",
+    "twice a day"
+   ]
+  },
+  {
+   "w": "Get well soon",
+   "pos": "phrase",
+   "ipa": "/ɡet wel suːn/",
+   "vi": "mau khỏe nhé",
+   "explain": "Lời chúc dành cho người đang bị ốm.",
+   "example": "I heard you were sick. Get well soon!",
+   "exampleVi": "Nghe nói bạn bị ốm. Mau khỏe nhé!",
+   "collocations": [
+    "Get well soon!",
+    "a get well soon card",
+    "hope you get well soon"
+   ]
+  },
+  {
+   "w": "Here you are",
+   "pos": "phrase",
+   "ipa": "/hɪr juː ɑːr/",
+   "vi": "đây ạ, của bạn đây",
+   "explain": "Câu nói khi đưa cho ai đó một thứ, như tiền hay đồ vật.",
+   "example": "Here you are, your change and the receipt.",
+   "exampleVi": "Đây ạ, tiền thối và hóa đơn của anh.",
+   "collocations": [
+    "Here you are.",
+    "here it is",
+    "there you go"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

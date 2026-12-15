@@ -1,0 +1,321 @@
+{
+ "id": "it-java-080",
+ "area": "it",
+ "group": "java-backend",
+ "order": 80,
+ "level": "advanced",
+ "topic": "security-reliability",
+ "title": "Designing Highly Available Services",
+ "titleVi": "Thiết kế service có tính sẵn sàng cao",
+ "scenario": "An architect, an SRE and a backend developer explain why a booking API used fifty-two minutes of a twenty-two-minute monthly error budget, and agree on a pre-stop sleep with a longer grace period, three zone-spread replicas with a disruption budget, probes that ignore the database and driver socket timeouts.",
+ "tags": [
+  "reliability",
+  "high-availability",
+  "kubernetes",
+  "spring-boot",
+  "slo"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Claire",
+   "gender": "female",
+   "role": "Software architect",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "Site reliability engineer",
+   "voice": "kokoro:bm_george"
+  },
+  "C": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "We've promised partners ninety-nine point nine five percent for the booking API. That's about twenty-two minutes of downtime a month, and last month we used fifty-two. Mark, where did the minutes go?",
+   "vi": "Tụi mình đã cam kết với đối tác chín mươi chín phẩy chín lăm phần trăm cho API booking. Tức là khoảng hai mươi hai phút downtime mỗi tháng, mà tháng trước mình dùng mất năm mươi hai phút. Mark, số phút đó đi đâu hết vậy?"
+  },
+  {
+   "s": "B",
+   "en": "Three buckets. Thirty deploys cost us about a minute of errors each. A node upgrade took both pods down at once for twelve minutes. And a database failover cost ten.",
+   "vi": "Ba nhóm. Ba mươi lần deploy, mỗi lần gây lỗi khoảng một phút. Một lần nâng cấp node làm sập cả hai pod cùng lúc trong mười hai phút. Và một lần failover database mất mười phút."
+  },
+  {
+   "s": "C",
+   "en": "Wait, deploys? I thought rolling updates gave us zero downtime.",
+   "vi": "Khoan, deploy á? Mình tưởng rolling update là không có downtime chứ."
+  },
+  {
+   "s": "B",
+   "en": "Rolling, yes. Zero downtime, no. A terminating pod keeps getting traffic for a few seconds after the stop signal, because removing it from the load balancer happens in parallel.",
+   "vi": "Rolling thì đúng. Không downtime thì không. Pod đang bị tắt vẫn nhận traffic thêm vài giây sau khi có tín hiệu dừng, vì việc gỡ nó khỏi load balancer diễn ra song song."
+  },
+  {
+   "s": "C",
+   "en": "But Spring Boot shuts down gracefully by default. Doesn't that cover it?",
+   "vi": "Nhưng Spring Boot mặc định đã shutdown một cách graceful rồi. Vậy chưa đủ sao?"
+  },
+  {
+   "s": "B",
+   "en": "Graceful shutdown lets in-flight requests finish. It doesn't stop new ones from arriving. We need a pre-stop sleep of about ten seconds, so routing catches up first.",
+   "vi": "Graceful shutdown cho các request đang chạy được hoàn tất. Nó không ngăn request mới đi tới. Mình cần một preStop sleep khoảng mười giây để phần routing cập nhật kịp trước đã."
+  },
+  {
+   "s": "A",
+   "en": "And the termination grace period has to cover both, the sleep plus Spring's thirty-second shutdown phase, or Kubernetes kills the process midway. Let's set it to forty-five.",
+   "vi": "Và termination grace period phải đủ cho cả hai, thời gian sleep cộng với pha shutdown ba mươi giây của Spring, không thì Kubernetes sẽ kill process giữa chừng. Mình đặt bốn mươi lăm giây nhé."
+  },
+  {
+   "s": "C",
+   "en": "Got it. What about the node upgrade? We do run two replicas.",
+   "vi": "Hiểu rồi. Còn vụ nâng cấp node thì sao? Mình có chạy hai replica mà."
+  },
+  {
+   "s": "B",
+   "en": "Both replicas landed on the same node, in the same zone. There was no spread constraint and no disruption budget, so draining one node took out the whole service.",
+   "vi": "Cả hai replica đều nằm trên cùng một node, cùng một zone. Không có spread constraint, cũng không có disruption budget, nên drain một node là sập cả service."
+  },
+  {
+   "s": "A",
+   "en": "So three replicas, spread across zones, with a pod disruption budget that allows only one to be unavailable. That alone removes the twelve-minute bucket.",
+   "vi": "Vậy là ba replica, trải đều qua các zone, kèm một pod disruption budget chỉ cho phép một pod không sẵn sàng. Chỉ riêng việc đó đã xóa được nhóm mười hai phút."
+  },
+  {
+   "s": "C",
+   "en": "Three replicas also means more database connections. Our pool is thirty per pod, and the primary allows two hundred.",
+   "vi": "Ba replica cũng có nghĩa là nhiều connection tới database hơn. Pool của mình là ba mươi mỗi pod, và primary cho phép hai trăm."
+  },
+  {
+   "s": "B",
+   "en": "Ninety is fine, but keep an eye on it when the autoscaler adds pods under load.",
+   "vi": "Chín mươi thì ổn, nhưng để mắt tới nó khi autoscaler thêm pod lúc tải cao.",
+   "say": "Ninety is fine, but keep an eye on it when the auto scaler adds pods under load."
+  },
+  {
+   "s": "A",
+   "en": "Now the database. Ten minutes sounds long for a managed failover. It should be done in under two.",
+   "vi": "Giờ tới database. Mười phút nghe quá lâu cho một lần failover có quản lý. Lẽ ra nó phải xong trong chưa tới hai phút."
+  },
+  {
+   "s": "B",
+   "en": "The failover itself took about ninety seconds. The rest was on us. Pods kept queries hanging on the dead primary, and our liveness probe checked the database.",
+   "vi": "Bản thân failover chỉ mất khoảng chín mươi giây. Phần còn lại là lỗi của mình. Các pod để query treo trên primary đã chết, và liveness probe của mình lại kiểm tra database.",
+   "say": "The failover itself took about ninety seconds. The rest was on us. Pods kept queries hanging on the dead primary, and our live ness probe checked the database."
+  },
+  {
+   "s": "C",
+   "en": "So when the database went away, Kubernetes restarted every pod, again and again?",
+   "vi": "Vậy là khi database mất kết nối, Kubernetes restart mọi pod, hết lần này tới lần khác?"
+  },
+  {
+   "s": "B",
+   "en": "Exactly, a restart loop on top of an outage. Liveness should only tell whether the application itself is broken. External systems don't belong there.",
+   "vi": "Chính xác, một vòng restart chồng lên sự cố. Liveness chỉ nên cho biết bản thân ứng dụng có bị hỏng không. Các hệ thống bên ngoài không nên nằm trong đó.",
+   "say": "Exactly, a restart loop on top of an outage. Live ness should only tell whether the application itself is broken. External systems don't belong there."
+  },
+  {
+   "s": "A",
+   "en": "I'd keep the database out of readiness too. If every pod goes unready together, we serve nothing at all, instead of fast errors for writes and cached reads.",
+   "vi": "Mình sẽ để database ngoài readiness luôn. Nếu mọi pod cùng chuyển sang unready, mình không phục vụ được gì cả, thay vì trả lỗi nhanh cho thao tác ghi và đọc từ cache."
+  },
+  {
+   "s": "C",
+   "en": "And the hanging queries? I assumed Hikari would replace broken connections by itself.",
+   "vi": "Còn mấy query bị treo thì sao? Mình cứ nghĩ Hikari sẽ tự thay các connection bị hỏng."
+  },
+  {
+   "s": "B",
+   "en": "Only when it notices they're broken. Set the driver's socket timeout so queries fail in seconds, and connect to the cluster endpoint, not one specific instance.",
+   "vi": "Chỉ khi nó nhận ra chúng bị hỏng thôi. Đặt socket timeout của driver để query lỗi trong vài giây, và kết nối tới endpoint của cluster, chứ không phải một instance cụ thể."
+  },
+  {
+   "s": "A",
+   "en": "Let me sum up: pre-stop sleep and a longer grace period, three replicas across zones with a disruption budget, probes without the database, and the driver timeouts. Khoa, can you take the app side?",
+   "vi": "Để mình tổng kết: preStop sleep và grace period dài hơn, ba replica trải qua các zone kèm disruption budget, probe không kiểm tra database, và timeout cho driver. Khoa, bạn nhận phần ứng dụng nhé?"
+  },
+  {
+   "s": "C",
+   "en": "Sure, the probes, the shutdown settings and the driver config. Mark, can you handle the deployment manifests?",
+   "vi": "Được, mình lo phần probe, cấu hình shutdown và config của driver. Mark, bạn lo phần deployment manifest được không?"
+  },
+  {
+   "s": "B",
+   "en": "Will do. And let's rehearse a failover in staging next week, so we measure the numbers instead of guessing.",
+   "vi": "Được. Và tuần sau mình diễn tập failover trên staging nhé, để đo số liệu thật thay vì đoán."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "buckets",
+   "pos": "noun (plural)",
+   "ipa": "/ˈbʌkɪts/",
+   "vi": "nhóm, hạng mục",
+   "explain": "Cách nói thân mật khi chia một tổng số thành vài nhóm nguyên nhân.",
+   "example": "We sorted last quarter's incidents into three buckets.",
+   "exampleVi": "Tụi mình chia các sự cố quý trước thành ba nhóm.",
+   "collocations": [
+    "put it in buckets",
+    "the biggest bucket",
+    "three buckets"
+   ]
+  },
+  {
+   "w": "in parallel",
+   "pos": "adverb phrase",
+   "ipa": "/ɪn ˈpærəlel/",
+   "vi": "song song, cùng lúc",
+   "explain": "Nhiều việc xảy ra đồng thời, không theo thứ tự trước sau.",
+   "example": "The two migrations ran in parallel and locked the same table.",
+   "exampleVi": "Hai migration chạy song song và cùng khóa một bảng.",
+   "collocations": [
+    "run in parallel",
+    "happen in parallel",
+    "in parallel with"
+   ]
+  },
+  {
+   "w": "catches up",
+   "pos": "phrasal verb",
+   "ipa": "/ˈkætʃɪz ʌp/",
+   "vi": "cập nhật kịp, đuổi kịp",
+   "explain": "Hoàn tất phần việc còn chậm để theo kịp trạng thái hiện tại.",
+   "example": "Wait until the replica catches up before you switch traffic.",
+   "exampleVi": "Đợi replica cập nhật kịp rồi hãy chuyển traffic.",
+   "collocations": [
+    "catch up with",
+    "let it catch up",
+    "the replica catches up"
+   ]
+  },
+  {
+   "w": "midway",
+   "pos": "adverb",
+   "ipa": "/ˌmɪdˈweɪ/",
+   "vi": "giữa chừng",
+   "explain": "Đang làm được một nửa thì bị dừng.",
+   "example": "The batch job crashed midway and left half the rows updated.",
+   "exampleVi": "Batch job bị crash giữa chừng và để lại một nửa số dòng đã cập nhật.",
+   "collocations": [
+    "stop midway",
+    "fail midway",
+    "midway through"
+   ]
+  },
+  {
+   "w": "landed on",
+   "pos": "phrasal verb (past)",
+   "ipa": "/ˈlændɪd ɑːn/",
+   "vi": "rơi vào, được xếp vào",
+   "explain": "Được scheduler đặt chạy trên một máy hay vị trí cụ thể.",
+   "example": "All the new pods landed on the same overloaded node.",
+   "exampleVi": "Tất cả pod mới đều được xếp vào cùng một node đang quá tải.",
+   "collocations": [
+    "land on a node",
+    "end up on",
+    "landed on the same host"
+   ]
+  },
+  {
+   "w": "disruption budget",
+   "pos": "noun phrase",
+   "ipa": "/dɪsˈrʌpʃən ˈbʌdʒɪt/",
+   "vi": "giới hạn số pod bị gián đoạn",
+   "explain": "Quy định của Kubernetes về số pod tối đa được phép tắt cùng lúc khi bảo trì.",
+   "example": "The disruption budget stopped the upgrade from draining two nodes at once.",
+   "exampleVi": "Disruption budget đã ngăn đợt nâng cấp drain hai node cùng lúc.",
+   "collocations": [
+    "pod disruption budget",
+    "set a disruption budget",
+    "respect the budget"
+   ]
+  },
+  {
+   "w": "keep an eye on",
+   "pos": "phrase",
+   "ipa": "/kiːp ən aɪ ɑːn/",
+   "vi": "để mắt tới, theo dõi",
+   "explain": "Theo dõi thường xuyên để phát hiện vấn đề sớm.",
+   "example": "Keep an eye on disk usage after we turn on debug logging.",
+   "exampleVi": "Để mắt tới dung lượng ổ đĩa sau khi bật debug logging.",
+   "collocations": [
+    "keep an eye on it",
+    "keep a close eye on",
+    "keep an eye out for"
+   ]
+  },
+  {
+   "w": "on us",
+   "pos": "phrase",
+   "ipa": "/ɑːn ʌs/",
+   "vi": "do lỗi của chúng tôi",
+   "explain": "Nhận trách nhiệm: phần lỗi đó là do mình gây ra.",
+   "example": "The provider fixed their side quickly; the long recovery was on us.",
+   "exampleVi": "Bên provider sửa phía họ rất nhanh; việc phục hồi lâu là do lỗi của mình.",
+   "collocations": [
+    "that's on us",
+    "the rest was on us",
+    "on me"
+   ]
+  },
+  {
+   "w": "restart loop",
+   "pos": "noun phrase",
+   "ipa": "/ˈriːstɑːrt luːp/",
+   "vi": "vòng lặp restart",
+   "explain": "Tình trạng ứng dụng bị khởi động lại liên tục vì lần nào cũng fail kiểm tra.",
+   "example": "A missing config value put the new pods into a restart loop.",
+   "exampleVi": "Một giá trị config bị thiếu khiến các pod mới rơi vào vòng lặp restart.",
+   "collocations": [
+    "stuck in a restart loop",
+    "cause a restart loop",
+    "crash loop"
+   ]
+  },
+  {
+   "w": "rehearse",
+   "pos": "verb",
+   "ipa": "/rɪˈhɝːs/",
+   "vi": "diễn tập",
+   "explain": "Thực hành trước một tình huống để biết chính xác điều gì sẽ xảy ra.",
+   "example": "We rehearse the disaster recovery plan twice a year.",
+   "exampleVi": "Tụi mình diễn tập kế hoạch khôi phục thảm họa hai lần mỗi năm.",
+   "collocations": [
+    "rehearse a failover",
+    "rehearse the rollback",
+    "a full rehearsal"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Boot Reference: Graceful Shutdown",
+   "url": "https://docs.spring.io/spring-boot/reference/web/graceful-shutdown.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Boot How-to: Deploying to the Cloud (Kubernetes Container Lifecycle)",
+   "url": "https://docs.spring.io/spring-boot/how-to/deployment/cloud.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Boot Reference: SpringApplication (Application Availability)",
+   "url": "https://docs.spring.io/spring-boot/reference/features/spring-application.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

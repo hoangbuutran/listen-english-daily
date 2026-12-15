@@ -1,0 +1,248 @@
+{
+ "id": "gen-035",
+ "area": "general",
+ "group": "elementary",
+ "order": 135,
+ "level": "elementary",
+ "topic": null,
+ "title": "The Wrong Dish",
+ "titleVi": "Mang nhầm món",
+ "scenario": "Phuong has a meeting soon, waits too long for her lunch at a restaurant, and then gets the wrong dish; the waiter fixes it.",
+ "tags": [
+  "restaurant",
+  "problem",
+  "service",
+  "lunch"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Customer",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Waiter",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Excuse me. I've been waiting for my food for forty minutes.",
+   "vi": "Anh ơi. Tôi chờ món ăn bốn mươi phút rồi đấy."
+  },
+  {
+   "s": "B",
+   "en": "I'm so sorry. What did you order?",
+   "vi": "Tôi thành thật xin lỗi. Chị đã gọi món gì ạ?"
+  },
+  {
+   "s": "A",
+   "en": "The grilled salmon with salad.",
+   "vi": "Món cá hồi nướng ăn kèm salad."
+  },
+  {
+   "s": "B",
+   "en": "Let me check with the kitchen. I'll be right back.",
+   "vi": "Để tôi hỏi lại bếp. Tôi quay lại ngay ạ."
+  },
+  {
+   "s": "A",
+   "en": "Thanks. Please be quick. I have to leave at two.",
+   "vi": "Cảm ơn anh. Nhanh giúp tôi nhé. Hai giờ tôi phải đi rồi."
+  },
+  {
+   "s": "B",
+   "en": "Here's your salmon. Sorry about the wait.",
+   "vi": "Món cá hồi của chị đây ạ. Xin lỗi vì để chị chờ lâu."
+  },
+  {
+   "s": "A",
+   "en": "Thank you. Oh, wait. This is chicken, not salmon.",
+   "vi": "Cảm ơn anh. Ơ, khoan đã. Đây là gà mà, đâu phải cá hồi."
+  },
+  {
+   "s": "B",
+   "en": "Oh no, you're right. The kitchen mixed up two orders.",
+   "vi": "Ôi, chị nói đúng. Bếp làm lẫn hai đơn rồi."
+  },
+  {
+   "s": "A",
+   "en": "Seriously? Now I really don't have time.",
+   "vi": "Thật hả trời? Giờ thì tôi hết thời gian thật rồi."
+  },
+  {
+   "s": "B",
+   "en": "I can pack the salmon to go. It'll take five minutes.",
+   "vi": "Tôi gói món cá hồi cho chị mang đi nhé. Mất năm phút thôi ạ."
+  },
+  {
+   "s": "A",
+   "en": "Okay, that works. But I'm not paying for the chicken.",
+   "vi": "Thôi được, vậy cũng ổn. Nhưng tôi không trả tiền món gà đâu nhé."
+  },
+  {
+   "s": "B",
+   "en": "Of course not. And the salmon is on the house today.",
+   "vi": "Dĩ nhiên rồi ạ. Còn món cá hồi hôm nay nhà hàng xin mời chị."
+  },
+  {
+   "s": "A",
+   "en": "Really? That's very kind of you.",
+   "vi": "Thật à? Anh chu đáo quá."
+  },
+  {
+   "s": "B",
+   "en": "It's the least we can do. Here's a cookie for the road, too.",
+   "vi": "Đó là điều tối thiểu bên tôi có thể làm mà chị. Chị cầm thêm cái bánh quy này ăn dọc đường nhé."
+  },
+  {
+   "s": "A",
+   "en": "Ha, thank you. I'll come back on a quieter day.",
+   "vi": "Ha, cảm ơn anh. Hôm nào vắng khách tôi sẽ quay lại."
+  },
+  {
+   "s": "B",
+   "en": "Please do. Next time, we'll be much faster.",
+   "vi": "Chị nhớ ghé nhé. Lần sau chúng tôi sẽ phục vụ nhanh hơn nhiều."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "check with the kitchen",
+   "pos": "verb phrase",
+   "ipa": "/tʃek wɪð ðə ˈkɪtʃən/",
+   "vi": "hỏi lại nhà bếp",
+   "explain": "Check with someone là hỏi người đó để xác nhận thông tin.",
+   "example": "I'm not sure if we have any soup left. Let me check with the kitchen.",
+   "exampleVi": "Tôi không chắc còn súp không. Để tôi hỏi lại bếp.",
+   "collocations": [
+    "check with the kitchen",
+    "check with my boss",
+    "check with the manager"
+   ]
+  },
+  {
+   "w": "I'll be right back",
+   "pos": "expression",
+   "ipa": "/aɪl bi raɪt bæk/",
+   "vi": "Tôi quay lại ngay",
+   "explain": "Câu nói khi bạn rời đi một chút và sẽ trở lại nhanh.",
+   "example": "Wait here. I'll be right back with your coat.",
+   "exampleVi": "Chờ ở đây nhé. Tôi lấy áo khoác cho anh rồi quay lại ngay.",
+   "collocations": [
+    "I'll be right back",
+    "be back in a minute",
+    "come right back"
+   ]
+  },
+  {
+   "w": "Sorry about the wait",
+   "pos": "expression",
+   "ipa": "/ˈsɑːri əˈbaʊt ðə weɪt/",
+   "vi": "Xin lỗi vì để quý khách chờ",
+   "explain": "Câu xin lỗi khi để khách phải đợi lâu.",
+   "example": "Sorry about the wait. We're very busy this evening.",
+   "exampleVi": "Xin lỗi vì để anh chờ. Tối nay quán đông quá.",
+   "collocations": [
+    "sorry about the wait",
+    "a long wait",
+    "worth the wait"
+   ]
+  },
+  {
+   "w": "mixed up",
+   "pos": "phrasal verb",
+   "ipa": "/mɪkst ʌp/",
+   "vi": "làm lẫn, nhầm lẫn",
+   "explain": "Nhầm hai thứ với nhau, ví dụ đưa món của bàn này cho bàn khác.",
+   "example": "The teacher mixed up our names again.",
+   "exampleVi": "Cô giáo lại nhầm tên tụi mình với nhau.",
+   "collocations": [
+    "mixed up the orders",
+    "get mixed up",
+    "a mix-up"
+   ]
+  },
+  {
+   "w": "to go",
+   "pos": "phrase",
+   "ipa": "/tə ɡoʊ/",
+   "vi": "mang đi",
+   "explain": "Đồ ăn hoặc đồ uống gói lại để mang đi, không ăn tại chỗ.",
+   "example": "Two coffees to go, please.",
+   "exampleVi": "Cho tôi hai ly cà phê mang đi.",
+   "collocations": [
+    "to go",
+    "a coffee to go",
+    "for here or to go"
+   ]
+  },
+  {
+   "w": "That works",
+   "pos": "expression",
+   "ipa": "/ðæt wɜːrks/",
+   "vi": "Vậy cũng được",
+   "explain": "Câu đồng ý khi một giải pháp phù hợp với bạn.",
+   "example": "Can we meet at three instead? Yes, that works.",
+   "exampleVi": "Mình gặp lúc ba giờ được không? Ừ, vậy cũng được.",
+   "collocations": [
+    "that works",
+    "that works for me",
+    "does that work for you"
+   ]
+  },
+  {
+   "w": "on the house",
+   "pos": "phrase",
+   "ipa": "/ɑːn ðə haʊs/",
+   "vi": "nhà hàng mời, miễn phí",
+   "explain": "Món ăn hoặc đồ uống được quán tặng, khách không phải trả tiền.",
+   "example": "It's your birthday? Then dessert is on the house.",
+   "exampleVi": "Hôm nay sinh nhật chị à? Vậy món tráng miệng quán mời nhé.",
+   "collocations": [
+    "on the house",
+    "drinks on the house",
+    "dessert is on the house"
+   ]
+  },
+  {
+   "w": "the least we can do",
+   "pos": "expression",
+   "ipa": "/ðə liːst wi kən duː/",
+   "vi": "việc tối thiểu chúng tôi có thể làm",
+   "explain": "Câu khiêm tốn khi bạn bù đắp cho người khác sau một lỗi.",
+   "example": "You helped us so much. Buying you lunch is the least we can do.",
+   "exampleVi": "Bạn giúp tụi mình nhiều quá. Mời bạn bữa trưa là điều tối thiểu tụi mình làm được.",
+   "collocations": [
+    "it's the least we can do",
+    "the least I can do",
+    "it's the least I could do"
+   ]
+  },
+  {
+   "w": "for the road",
+   "pos": "phrase",
+   "ipa": "/fər ðə roʊd/",
+   "vi": "để ăn uống dọc đường",
+   "explain": "Đồ ăn hoặc đồ uống mang theo để dùng trên đường đi.",
+   "example": "Take an apple for the road.",
+   "exampleVi": "Cầm theo quả táo ăn dọc đường nhé.",
+   "collocations": [
+    "one for the road",
+    "a snack for the road",
+    "something for the road"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

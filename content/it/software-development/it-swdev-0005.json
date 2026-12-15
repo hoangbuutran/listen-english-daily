@@ -1,0 +1,278 @@
+{
+ "id": "it-swdev-0005",
+ "area": "it",
+ "group": "software-development",
+ "order": 5,
+ "level": "intermediate",
+ "topic": "software-development",
+ "title": "Pair debugging a React state bug",
+ "titleVi": "Cùng debug lỗi state trong React",
+ "scenario": "A developer asks a senior frontend engineer to pair on a wishlist that doesn't update; they find he mutated the state array, fix it with a new array, and clear up why a console log shows the old value.",
+ "tags": [
+  "react",
+  "frontend",
+  "state",
+  "debugging",
+  "pair programming"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Frontend developer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Senior frontend engineer",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Sarah, could you pair with me for ten minutes? I've got a React bug that makes no sense.",
+   "vi": "Sarah, bạn pair với mình mười phút được không? Mình gặp một bug React vô lý lắm."
+  },
+  {
+   "s": "B",
+   "en": "Sure, share your screen. What's happening?",
+   "vi": "Được, bạn share màn hình đi. Có chuyện gì vậy?"
+  },
+  {
+   "s": "A",
+   "en": "On the product page, when I click the heart icon, the item should appear in the wish list panel. But nothing happens.",
+   "vi": "Ở trang sản phẩm, khi mình bấm icon trái tim, sản phẩm phải hiện trong khung wishlist. Nhưng chẳng có gì xảy ra."
+  },
+  {
+   "s": "B",
+   "en": "Nothing at all? Or does it show up later?",
+   "vi": "Không có gì luôn hả? Hay lát sau nó mới hiện?"
+  },
+  {
+   "s": "A",
+   "en": "That's the weird part. If I click something else, like a filter, suddenly all the items appear at once.",
+   "vi": "Đó mới là chỗ lạ. Nếu mình bấm cái khác, như một bộ lọc, thì đột nhiên tất cả sản phẩm hiện ra cùng lúc."
+  },
+  {
+   "s": "B",
+   "en": "Ah, that sounds familiar. Show me the click handler.",
+   "vi": "À, nghe quen quá. Cho mình xem click handler."
+  },
+  {
+   "s": "A",
+   "en": "Here. I push the item into the wish list array, then I call set wish list with that same array.",
+   "vi": "Đây. Mình push sản phẩm vào mảng wishlist, rồi gọi set wishlist với chính mảng đó."
+  },
+  {
+   "s": "B",
+   "en": "There it is. You're mutating the state directly. React sees the same array reference, so it skips the re-render.",
+   "vi": "Đây rồi. Bạn đang sửa trực tiếp state. React thấy vẫn là tham chiếu mảng cũ, nên nó bỏ qua việc re-render."
+  },
+  {
+   "s": "A",
+   "en": "But the array has a new item in it. Doesn't React notice that?",
+   "vi": "Nhưng mảng có thêm phần tử mới mà. React không nhận ra sao?"
+  },
+  {
+   "s": "B",
+   "en": "No, it only checks whether it's the same array. Clicking the filter causes a re-render, so then you see everything.",
+   "vi": "Không, nó chỉ kiểm tra có phải cùng một mảng hay không thôi. Bấm bộ lọc gây ra re-render, nên lúc đó bạn mới thấy hết."
+  },
+  {
+   "s": "A",
+   "en": "That explains it. So how should I write it instead?",
+   "vi": "Hiểu rồi. Vậy mình nên viết lại thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "Create a new array. Use the spread syntax to copy the old items, and add the new one at the end.",
+   "vi": "Tạo một mảng mới. Dùng spread syntax để copy các phần tử cũ, rồi thêm phần tử mới vào cuối."
+  },
+  {
+   "s": "A",
+   "en": "OK, changed it. Yes! It shows up straight away now.",
+   "vi": "OK, sửa rồi. Được rồi! Giờ nó hiện ra ngay lập tức."
+  },
+  {
+   "s": "B",
+   "en": "Nice. And when you remove items, use filter, not splice, for the same reason.",
+   "vi": "Tốt. Còn khi xóa phần tử thì dùng filter, đừng dùng splice, cũng vì lý do đó."
+  },
+  {
+   "s": "A",
+   "en": "Good to know. One more thing. I added a console log right after the setter, and it still prints the old list.",
+   "vi": "Cái này hay nè, mình ghi nhớ. Còn một chuyện nữa. Mình thêm console log ngay sau hàm setter, mà nó vẫn in ra danh sách cũ."
+  },
+  {
+   "s": "B",
+   "en": "That's expected. State works like a snapshot for each render. The new value only arrives on the next render.",
+   "vi": "Chuyện đó bình thường. State giống như một bức ảnh chụp cho mỗi lần render. Giá trị mới chỉ có ở lần render sau."
+  },
+  {
+   "s": "A",
+   "en": "So the log was confusing me even more. I thought the update was failing.",
+   "vi": "Vậy là cái log càng làm mình rối thêm. Mình cứ tưởng việc cập nhật bị lỗi."
+  },
+  {
+   "s": "B",
+   "en": "Classic. If you want to check the new state, use React DevTools, or log it in the component body instead.",
+   "vi": "Kinh điển luôn. Muốn kiểm tra state mới thì dùng React DevTools, hoặc log nó trong thân component.",
+   "say": "Classic. If you want to check the new state, use the React developer tools, or log it in the component body instead."
+  },
+  {
+   "s": "A",
+   "en": "Thanks, Sarah. I'll add a test so this doesn't come back, and then push the fix.",
+   "vi": "Cảm ơn Sarah. Mình sẽ thêm test để bug này không quay lại, rồi push bản sửa."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "pair with",
+   "pos": "phrasal verb",
+   "ipa": "/ˈper wɪð/",
+   "vi": "làm cặp với, pair với",
+   "explain": "Cùng một người khác ngồi code hoặc debug chung trên một màn hình.",
+   "example": "New developers usually pair with a senior engineer in their first week.",
+   "exampleVi": "Lập trình viên mới thường pair với một kỹ sư senior trong tuần đầu.",
+   "collocations": [
+    "pair with someone",
+    "pair on a bug",
+    "pair programming"
+   ]
+  },
+  {
+   "w": "share your screen",
+   "pos": "phrase",
+   "ipa": "/ˌʃer jɔːr ˈskriːn/",
+   "vi": "chia sẻ màn hình",
+   "explain": "Cho người khác xem màn hình của bạn trong cuộc gọi trực tuyến.",
+   "example": "Can you share your screen so we can all see the error?",
+   "exampleVi": "Bạn chia sẻ màn hình để mọi người cùng thấy lỗi được không?",
+   "collocations": [
+    "share your screen",
+    "stop sharing",
+    "screen sharing"
+   ]
+  },
+  {
+   "w": "click handler",
+   "pos": "noun phrase",
+   "ipa": "/ˈklɪk ˌhændlər/",
+   "vi": "hàm xử lý sự kiện click",
+   "explain": "Hàm chạy khi người dùng bấm vào một nút hoặc phần tử trên giao diện.",
+   "example": "The click handler sends the form data to the server.",
+   "exampleVi": "Click handler gửi dữ liệu form lên server.",
+   "collocations": [
+    "add a click handler",
+    "the click handler fires",
+    "write a click handler"
+   ]
+  },
+  {
+   "w": "mutating",
+   "pos": "verb (-ing)",
+   "ipa": "/ˈmjuːteɪtɪŋ/",
+   "vi": "sửa trực tiếp (dữ liệu gốc)",
+   "explain": "Thay đổi chính đối tượng gốc thay vì tạo bản mới. Dạng gốc: mutate.",
+   "example": "Mutating props inside a component can cause strange bugs.",
+   "exampleVi": "Sửa trực tiếp props bên trong component có thể gây ra bug kỳ lạ.",
+   "collocations": [
+    "mutate state",
+    "mutating an array",
+    "avoid mutating objects"
+   ]
+  },
+  {
+   "w": "reference",
+   "pos": "noun",
+   "ipa": "/ˈrefərəns/",
+   "vi": "tham chiếu",
+   "explain": "Địa chỉ trỏ tới một đối tượng trong bộ nhớ; hai biến có thể cùng trỏ tới một đối tượng.",
+   "example": "Both variables point to the same reference, so changing one changes the other.",
+   "exampleVi": "Cả hai biến cùng trỏ tới một tham chiếu, nên sửa cái này thì cái kia cũng đổi.",
+   "collocations": [
+    "the same reference",
+    "a new reference",
+    "pass by reference"
+   ]
+  },
+  {
+   "w": "re-render",
+   "pos": "noun / verb",
+   "ipa": "/ˌriːˈrendər/",
+   "vi": "render lại (vẽ lại giao diện)",
+   "explain": "Khi React chạy lại component để cập nhật giao diện theo dữ liệu mới.",
+   "example": "Typing in the search box causes a re-render on every key press.",
+   "exampleVi": "Gõ vào ô tìm kiếm gây ra re-render sau mỗi lần nhấn phím.",
+   "collocations": [
+    "trigger a re-render",
+    "skip the re-render",
+    "unnecessary re-renders"
+   ]
+  },
+  {
+   "w": "spread syntax",
+   "pos": "noun phrase",
+   "ipa": "/ˈspred ˌsɪntæks/",
+   "vi": "cú pháp spread (ba dấu chấm)",
+   "explain": "Cú pháp JavaScript dùng để sao chép các phần tử của mảng hoặc thuộc tính của object sang cái mới.",
+   "example": "You can use the spread syntax to copy an object and change one field.",
+   "exampleVi": "Bạn có thể dùng spread syntax để copy một object và đổi một trường.",
+   "collocations": [
+    "use the spread syntax",
+    "spread syntax for arrays",
+    "spread an object"
+   ]
+  },
+  {
+   "w": "straight away",
+   "pos": "adverb",
+   "ipa": "/ˌstreɪt əˈweɪ/",
+   "vi": "ngay lập tức",
+   "explain": "Xảy ra liền, không chờ đợi.",
+   "example": "If you see a security alert, report it straight away.",
+   "exampleVi": "Nếu thấy cảnh báo bảo mật, báo cáo ngay lập tức nhé.",
+   "collocations": [
+    "start straight away",
+    "fix it straight away",
+    "reply straight away"
+   ]
+  },
+  {
+   "w": "snapshot",
+   "pos": "noun",
+   "ipa": "/ˈsnæpʃɑːt/",
+   "vi": "ảnh chụp nhanh (trạng thái tại một thời điểm)",
+   "explain": "Dữ liệu được giữ cố định tại một thời điểm, không thay đổi sau đó.",
+   "example": "We take a snapshot of the database every night.",
+   "exampleVi": "Tối nào tụi mình cũng chụp một bản snapshot của database.",
+   "collocations": [
+    "take a snapshot",
+    "a snapshot of the data",
+    "like a snapshot"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Updating Arrays in State — React",
+   "url": "https://react.dev/learn/updating-arrays-in-state",
+   "license": "CC BY 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "State as a Snapshot — React",
+   "url": "https://react.dev/learn/state-as-a-snapshot",
+   "license": "CC BY 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

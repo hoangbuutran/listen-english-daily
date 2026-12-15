@@ -1,0 +1,287 @@
+{
+ "id": "it-java-087",
+ "area": "it",
+ "group": "java-backend",
+ "order": 87,
+ "level": "upper-intermediate",
+ "topic": "testing-cicd",
+ "title": "Kubernetes Deployment for Spring Boot",
+ "titleVi": "Deploy Spring Boot lên Kubernetes",
+ "scenario": "Before a new Spring Boot service goes live, an SRE and a developer review probes copied from a service whose database-dependent liveness check caused mass restarts; they agree on actuator liveness and readiness groups, a startup probe and memory and CPU settings.",
+ "tags": [
+  "kubernetes",
+  "spring-boot-actuator",
+  "probes",
+  "resources",
+  "design-review"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Marcus",
+   "gender": "male",
+   "role": "Site reliability engineer",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Phuong, before the loyalty service goes live, I'd like to walk through the deployment manifest with you. Mostly the probes.",
+   "vi": "Phương, trước khi loyalty service lên production, mình muốn cùng bạn xem qua deployment manifest. Chủ yếu là phần probe."
+  },
+  {
+   "s": "B",
+   "en": "Sure. I took them from the account service, so they should be battle-tested.",
+   "vi": "Được thôi. Mình copy từ account service sang, nên chắc là đã được kiểm chứng thực tế rồi."
+  },
+  {
+   "s": "A",
+   "en": "That's exactly what worries me. Remember last month, when Postgres failed over and every account service pod restarted at once?",
+   "vi": "Chính chỗ đó làm mình lo. Nhớ tháng trước không, lúc Postgres failover và mọi pod của account service khởi động lại cùng lúc?"
+  },
+  {
+   "s": "B",
+   "en": "Vaguely. The failover only took about forty seconds, but the outage lasted almost ten minutes, right?",
+   "vi": "Mang máng. Failover chỉ mất khoảng bốn mươi giây, mà sự cố kéo dài gần mười phút đúng không?"
+  },
+  {
+   "s": "A",
+   "en": "Right. Their liveness probe pointed at the main health endpoint, which includes the database check. Database down, liveness fails, Kubernetes kills every pod.",
+   "vi": "Đúng. Liveness probe của họ trỏ vào health endpoint chính, mà endpoint đó có kiểm tra database. Database chết, liveness fail, Kubernetes kill hết pod.",
+   "say": "Right. Their live ness probe pointed at the main health endpoint, which includes the database check. Database down, live ness fails, Kubernetes kills every pod."
+  },
+  {
+   "s": "B",
+   "en": "And restarting doesn't fix a database, so the pods came back into the same broken world and failed again.",
+   "vi": "Mà restart thì đâu có sửa được database, nên pod sống lại vẫn gặp đúng tình trạng hỏng đó rồi fail tiếp."
+  },
+  {
+   "s": "A",
+   "en": "Plus all those cold starts at once. So liveness should answer one question only: is this JVM stuck and does it need a restart?",
+   "vi": "Chưa kể bao nhiêu lần khởi động lạnh cùng một lúc. Nên liveness chỉ nên trả lời một câu hỏi: JVM này có bị treo và cần restart không?",
+   "say": "Plus all those cold starts at once. So live ness should answer one question only: is this JVM stuck and does it need a restart?"
+  },
+  {
+   "s": "B",
+   "en": "So we point it at the liveness group, actuator health liveness. That one doesn't check external systems by default.",
+   "vi": "Vậy mình trỏ nó vào liveness group, actuator health liveness. Group đó mặc định không kiểm tra hệ thống bên ngoài.",
+   "say": "So we point it at the live ness group, actuator health live ness. That one doesn't check external systems by default."
+  },
+  {
+   "s": "A",
+   "en": "Correct. Now readiness. Do you want the database in the readiness group?",
+   "vi": "Đúng rồi. Giờ tới readiness. Bạn có muốn đưa database vào readiness group không?"
+  },
+  {
+   "s": "B",
+   "en": "My instinct says yes. If a pod can't reach the database, it shouldn't get traffic.",
+   "vi": "Theo cảm tính thì mình muốn. Pod nào không kết nối được database thì không nên nhận traffic."
+  },
+  {
+   "s": "A",
+   "en": "I'm not so sure. The database is shared. If it goes down, every pod turns unready at once, and clients get errors from the ingress, not us.",
+   "vi": "Mình không chắc lắm. Database là dùng chung. Nếu nó sập thì mọi pod cùng lúc thành unready, và client nhận lỗi từ ingress chứ không phải từ mình."
+  },
+  {
+   "s": "B",
+   "en": "Hmm. Our reads fall back to the Redis cache, so we could still serve balances during a failover. Okay, the database stays out of readiness.",
+   "vi": "Ừm. Các lệnh đọc của mình có fallback sang Redis cache, nên vẫn trả được số dư trong lúc failover. Ok, database không nằm trong readiness."
+  },
+  {
+   "s": "A",
+   "en": "Good. Next, startup. How long does the service take to start in staging?",
+   "vi": "Tốt. Tiếp theo là startup. Trên staging service mất bao lâu để khởi động?"
+  },
+  {
+   "s": "B",
+   "en": "Between fifty and seventy seconds. Flyway migrations first, then we warm up the reward rules cache.",
+   "vi": "Khoảng năm mươi tới bảy mươi giây. Chạy Flyway migration trước, rồi warm up cache cho các rule tích điểm."
+  },
+  {
+   "s": "A",
+   "en": "Then the current thirty-second initial delay lets liveness kill it mid-startup. Let's add a startup probe: every five seconds, thirty failures allowed.",
+   "vi": "Vậy với initial delay ba mươi giây hiện tại, liveness sẽ kill nó giữa lúc đang khởi động. Mình thêm startup probe: năm giây một lần, cho phép ba mươi lần fail.",
+   "say": "Then the current thirty-second initial delay lets live ness kill it mid-startup. Let's add a startup probe: every five seconds, thirty failures allowed."
+  },
+  {
+   "s": "B",
+   "en": "That gives us two and a half minutes, and liveness only starts once the startup probe passes. What about resources?",
+   "vi": "Vậy là có hai phút rưỡi, và liveness chỉ bắt đầu khi startup probe pass. Còn resource thì sao?",
+   "say": "That gives us two and a half minutes, and live ness only starts once the startup probe passes. What about resources?"
+  },
+  {
+   "s": "A",
+   "en": "Memory request and limit both at one gig, so the scheduler places pods honestly. For CPU, half a core requested and no limit.",
+   "vi": "Memory request và limit đều một gig, để scheduler xếp pod cho đúng thực tế. Còn CPU thì request nửa core và không đặt limit."
+  },
+  {
+   "s": "B",
+   "en": "No CPU limit? Isn't that risky on a shared node?",
+   "vi": "Không có CPU limit à? Vậy không rủi ro sao, trên một node dùng chung?"
+  },
+  {
+   "s": "A",
+   "en": "The request still guarantees each pod its share, and a limit would cause throttling while the JVM starts up. We'll watch it for two weeks and revisit.",
+   "vi": "Request vẫn đảm bảo phần của mỗi pod, còn limit sẽ gây throttling lúc JVM khởi động. Mình theo dõi hai tuần rồi xem lại."
+  },
+  {
+   "s": "B",
+   "en": "Fair enough. I'll update the manifest today and test it in staging by blocking the database port during a deploy.",
+   "vi": "Hợp lý. Hôm nay mình sẽ cập nhật manifest, rồi test trên staging bằng cách chặn port database trong lúc deploy."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "walk through",
+   "pos": "phrasal verb",
+   "ipa": "/wɔːk θruː/",
+   "vi": "cùng xem qua từng bước",
+   "explain": "Giải thích hoặc cùng nhau xem lần lượt từng phần của một thứ.",
+   "example": "Can you walk through the rollback steps with me before the release?",
+   "exampleVi": "Bạn cùng mình xem qua từng bước rollback trước khi release được không?",
+   "collocations": [
+    "walk through the manifest",
+    "walk me through",
+    "a quick walk-through"
+   ]
+  },
+  {
+   "w": "battle-tested",
+   "pos": "adjective",
+   "ipa": "/ˈbætəl ˌtestɪd/",
+   "vi": "đã được kiểm chứng thực tế",
+   "explain": "Đã chạy ổn định lâu ngày trong môi trường thật nên được tin tưởng.",
+   "example": "We picked a battle-tested library instead of writing our own parser.",
+   "exampleVi": "Tụi mình chọn một thư viện đã được kiểm chứng thay vì tự viết parser.",
+   "collocations": [
+    "battle-tested code",
+    "battle-tested in production",
+    "a battle-tested setup"
+   ]
+  },
+  {
+   "w": "failed over",
+   "pos": "verb phrase",
+   "ipa": "/feɪld ˈoʊvər/",
+   "vi": "đã chuyển sang node dự phòng",
+   "explain": "Hệ thống tự chuyển từ node chính bị lỗi sang node dự phòng.",
+   "example": "The cluster failed over to the replica in under a minute.",
+   "exampleVi": "Cluster đã chuyển sang replica trong chưa tới một phút.",
+   "collocations": [
+    "failed over to the replica",
+    "fail over automatically",
+    "a failover test"
+   ]
+  },
+  {
+   "w": "cold starts",
+   "pos": "noun phrase",
+   "ipa": "/koʊld stɑːrts/",
+   "vi": "khởi động lạnh",
+   "explain": "Lần khởi động khi ứng dụng chưa có gì trong cache, JIT chưa tối ưu, nên chậm và tốn tài nguyên.",
+   "example": "Cold starts make the first requests after a deploy noticeably slower.",
+   "exampleVi": "Khởi động lạnh làm các request đầu tiên sau deploy chậm hẳn.",
+   "collocations": [
+    "avoid cold starts",
+    "slow cold starts",
+    "cold start time"
+   ]
+  },
+  {
+   "w": "my instinct says",
+   "pos": "phrase",
+   "ipa": "/maɪ ˈɪnstɪŋkt sez/",
+   "vi": "theo cảm tính của mình thì",
+   "explain": "Cách nói trước khi đưa ra ý kiến dựa trên cảm giác chứ chưa phân tích kỹ.",
+   "example": "My instinct says it's the new driver, but let's check the logs first.",
+   "exampleVi": "Cảm tính của mình là do driver mới, nhưng xem log trước đã.",
+   "collocations": [
+    "my instinct says yes",
+    "go with your instinct",
+    "first instinct"
+   ]
+  },
+  {
+   "w": "unready",
+   "pos": "adjective",
+   "ipa": "/ʌnˈredi/",
+   "vi": "chưa sẵn sàng (không qua readiness)",
+   "explain": "Trạng thái pod không qua readiness probe nên bị rút khỏi danh sách nhận traffic của Service.",
+   "example": "The pod stays unready until its reference data is loaded.",
+   "exampleVi": "Pod vẫn ở trạng thái unready cho tới khi dữ liệu tham chiếu được load xong.",
+   "collocations": [
+    "turn unready",
+    "mark a pod unready",
+    "unready endpoints"
+   ]
+  },
+  {
+   "w": "scheduler",
+   "pos": "noun",
+   "ipa": "/ˈskedʒuːlər/",
+   "vi": "bộ xếp lịch của Kubernetes",
+   "explain": "Thành phần quyết định pod sẽ chạy trên node nào, dựa vào resource request.",
+   "example": "The scheduler couldn't place the new pods because every node was full.",
+   "exampleVi": "Scheduler không xếp được pod mới vì node nào cũng đầy.",
+   "collocations": [
+    "the scheduler places pods",
+    "Kubernetes scheduler",
+    "scheduler decisions"
+   ]
+  },
+  {
+   "w": "throttling",
+   "pos": "noun",
+   "ipa": "/ˈθrɑːtlɪŋ/",
+   "vi": "bị bóp CPU, bị giới hạn",
+   "explain": "Khi container dùng tới CPU limit, nó bị tạm dừng trong một khoảng thời gian, làm ứng dụng chậm đi.",
+   "example": "CPU throttling explained the random latency spikes on the API pods.",
+   "exampleVi": "Việc bị bóp CPU giải thích các lần latency tăng vọt ngẫu nhiên trên pod API.",
+   "collocations": [
+    "CPU throttling",
+    "cause throttling",
+    "throttling metrics"
+   ]
+  },
+  {
+   "w": "revisit",
+   "pos": "verb",
+   "ipa": "/ˌriːˈvɪzɪt/",
+   "vi": "xem xét lại",
+   "explain": "Quay lại đánh giá một quyết định sau khi có thêm dữ liệu.",
+   "example": "Let's revisit the pool size after Black Friday.",
+   "exampleVi": "Mình xem xét lại kích thước pool sau đợt Black Friday nhé.",
+   "collocations": [
+    "revisit the decision",
+    "revisit it later",
+    "worth revisiting"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Boot Reference: Actuator Endpoints (Kubernetes Probes)",
+   "url": "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Kubernetes Documentation: Liveness, Readiness, and Startup Probes",
+   "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+   "license": "CC BY 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

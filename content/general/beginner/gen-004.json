@@ -1,0 +1,228 @@
+{
+ "id": "gen-004",
+ "area": "general",
+ "group": "beginner",
+ "order": 104,
+ "level": "beginner",
+ "topic": "directions",
+ "title": "The way to the museum",
+ "titleVi": "Hỏi đường đến bảo tàng",
+ "scenario": "A tourist asks a local man how to get to the art museum; he explains the way and then offers to walk there with her.",
+ "tags": [
+  "directions",
+  "walking",
+  "tourist",
+  "city"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Tourist",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Peter",
+   "gender": "male",
+   "role": "Local man",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Excuse me, sir. Can you help me?",
+   "vi": "Xin lỗi anh. Anh giúp tôi một chút được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. Are you lost?",
+   "vi": "Được chứ. Chị bị lạc à?"
+  },
+  {
+   "s": "A",
+   "en": "A little. I'm looking for the art museum.",
+   "vi": "Hơi lạc một chút. Tôi đang tìm bảo tàng mỹ thuật."
+  },
+  {
+   "s": "B",
+   "en": "Oh, it's close. Do you see those traffic lights?",
+   "vi": "À, gần thôi. Chị thấy cái đèn giao thông đằng kia không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, by the flower shop?",
+   "vi": "Có, chỗ tiệm hoa phải không?"
+  },
+  {
+   "s": "B",
+   "en": "That's right. Cross the street there.",
+   "vi": "Đúng rồi. Chị băng qua đường ở chỗ đó."
+  },
+  {
+   "s": "A",
+   "en": "Okay. And then?",
+   "vi": "Vâng. Rồi sao nữa anh?"
+  },
+  {
+   "s": "B",
+   "en": "Then walk along the river for about ten minutes.",
+   "vi": "Rồi đi dọc bờ sông chừng mười phút."
+  },
+  {
+   "s": "A",
+   "en": "Along the river. Got it.",
+   "vi": "Đi dọc bờ sông. Tôi nhớ rồi."
+  },
+  {
+   "s": "B",
+   "en": "The museum is opposite a big bridge. You can't miss it.",
+   "vi": "Bảo tàng nằm đối diện một cây cầu lớn. Chị sẽ thấy ngay thôi."
+  },
+  {
+   "s": "A",
+   "en": "Is it open on Mondays?",
+   "vi": "Thứ Hai bảo tàng có mở cửa không anh?"
+  },
+  {
+   "s": "B",
+   "en": "Let me check my phone. Yes, it's open until five.",
+   "vi": "Để tôi xem điện thoại. Có, mở cửa đến năm giờ."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Thanks a lot!",
+   "vi": "Tuyệt quá. Cảm ơn anh nhiều!"
+  },
+  {
+   "s": "B",
+   "en": "Actually, I'm going that way too. Let's walk together.",
+   "vi": "Thật ra tôi cũng đi hướng đó. Mình đi chung luôn đi."
+  },
+  {
+   "s": "A",
+   "en": "Really? That's so kind of you!",
+   "vi": "Thật ạ? Anh tốt bụng quá!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "lost",
+   "pos": "adjective",
+   "ipa": "/lɔːst/",
+   "vi": "bị lạc",
+   "explain": "Không biết mình đang ở đâu hoặc không tìm được đường.",
+   "example": "I was lost, so I asked a police officer for help.",
+   "exampleVi": "Tôi bị lạc nên đã nhờ một chú cảnh sát giúp.",
+   "collocations": [
+    "be lost",
+    "get lost",
+    "feel lost"
+   ]
+  },
+  {
+   "w": "looking for",
+   "pos": "phrasal verb",
+   "ipa": "/ˈlʊkɪŋ fɔːr/",
+   "vi": "đang tìm",
+   "explain": "Đang cố tìm một người, một vật hay một nơi nào đó.",
+   "example": "We're looking for a good place to eat.",
+   "exampleVi": "Chúng tôi đang tìm một chỗ ăn ngon.",
+   "collocations": [
+    "look for a hotel",
+    "look for my keys",
+    "look for a job"
+   ]
+  },
+  {
+   "w": "traffic lights",
+   "pos": "noun phrase",
+   "ipa": "/ˈtræfɪk laɪts/",
+   "vi": "đèn giao thông",
+   "explain": "Hệ thống đèn xanh, vàng, đỏ ở ngã tư để điều khiển xe cộ.",
+   "example": "Turn left at the next traffic lights.",
+   "exampleVi": "Đến cột đèn giao thông kế tiếp thì rẽ trái.",
+   "collocations": [
+    "at the traffic lights",
+    "stop at the traffic lights",
+    "the next traffic lights"
+   ]
+  },
+  {
+   "w": "cross the street",
+   "pos": "verb phrase",
+   "ipa": "/krɔːs ðə striːt/",
+   "vi": "băng qua đường",
+   "explain": "Đi từ bên này sang bên kia của con đường.",
+   "example": "Hold my hand when we cross the street.",
+   "exampleVi": "Nắm tay mẹ khi mình băng qua đường nhé.",
+   "collocations": [
+    "cross the road",
+    "cross at the corner",
+    "cross carefully"
+   ]
+  },
+  {
+   "w": "walk along",
+   "pos": "phrasal verb",
+   "ipa": "/wɔːk əˈlɔːŋ/",
+   "vi": "đi bộ dọc theo",
+   "explain": "Đi bộ theo chiều dài của một con đường, bờ sông hay bãi biển.",
+   "example": "We like to walk along the beach after dinner.",
+   "exampleVi": "Chúng tôi thích đi dạo dọc bãi biển sau bữa tối.",
+   "collocations": [
+    "walk along the river",
+    "walk along the street",
+    "walk along the beach"
+   ]
+  },
+  {
+   "w": "opposite",
+   "pos": "preposition",
+   "ipa": "/ˈɑːpəzɪt/",
+   "vi": "đối diện",
+   "explain": "Ở phía bên kia, quay mặt về phía một vật hay một nơi khác.",
+   "example": "The bus stop is opposite the post office.",
+   "exampleVi": "Trạm xe buýt nằm đối diện bưu điện.",
+   "collocations": [
+    "opposite the station",
+    "directly opposite",
+    "sit opposite someone"
+   ]
+  },
+  {
+   "w": "You can't miss it",
+   "pos": "expression",
+   "ipa": "/juː kænt ˈmɪs ɪt/",
+   "vi": "Bạn sẽ thấy ngay thôi",
+   "explain": "Câu nói khi chỉ đường, nghĩa là nơi đó rất dễ nhận ra.",
+   "example": "It's a huge yellow building. You can't miss it.",
+   "exampleVi": "Đó là một tòa nhà màu vàng rất to. Bạn sẽ thấy ngay thôi.",
+   "collocations": [
+    "It's big, you can't miss it",
+    "It's on the corner, you can't miss it"
+   ]
+  },
+  {
+   "w": "going that way",
+   "pos": "phrase",
+   "ipa": "/ˈɡoʊɪŋ ðæt weɪ/",
+   "vi": "đi về hướng đó",
+   "explain": "Cũng đang đi theo cùng hướng với người kia.",
+   "example": "Are you going that way? Can I come with you?",
+   "exampleVi": "Bạn đi hướng đó à? Mình đi cùng được không?",
+   "collocations": [
+    "I'm going that way",
+    "going the same way",
+    "go this way"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

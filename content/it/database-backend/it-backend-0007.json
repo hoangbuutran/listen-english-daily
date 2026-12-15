@@ -1,0 +1,285 @@
+{
+ "id": "it-backend-0007",
+ "area": "it",
+ "group": "database-backend",
+ "order": 7,
+ "level": "advanced",
+ "topic": "database-backend",
+ "title": "Should we split the monolith?",
+ "titleVi": "Có nên tách hệ thống monolith không?",
+ "scenario": "A CTO challenges a staff engineer who opposes a big move to microservices; he explains the costs of distributed systems and proposes a modular monolith with one low-risk service extraction as a pilot.",
+ "tags": [
+  "system design",
+  "architecture",
+  "microservices",
+  "monolith",
+  "trade-offs"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Anna",
+   "gender": "female",
+   "role": "CTO (British)",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "James",
+   "gender": "male",
+   "role": "Staff engineer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "James, I've read your doc, but I want to hear it in your own words. Half the team wants to move to microservices this year. Why are you against it?",
+   "vi": "James, tôi đọc tài liệu của anh rồi, nhưng tôi muốn nghe anh tự nói. Nửa team muốn chuyển sang microservices trong năm nay. Sao anh lại phản đối?"
+  },
+  {
+   "s": "B",
+   "en": "I'm not against microservices. I'm against splitting the system before we know where the boundaries are. Get those wrong, and we end up with a distributed monolith.",
+   "vi": "Tôi không phản đối microservices. Tôi phản đối việc tách hệ thống khi chưa biết ranh giới nằm ở đâu. Xác định sai thì mình sẽ thành một cái monolith phân tán."
+  },
+  {
+   "s": "A",
+   "en": "But the pain is real. Four teams share one codebase, and every release turns into a negotiation over who gets to merge first.",
+   "vi": "Nhưng cái khổ là có thật. Bốn team dùng chung một codebase, và lần release nào cũng thành một cuộc mặc cả xem ai được merge trước."
+  },
+  {
+   "s": "B",
+   "en": "Agreed, but that's mostly a deployment and ownership problem. Microservices would solve it, but at a price we're not ready to pay yet.",
+   "vi": "Đồng ý, nhưng đó chủ yếu là vấn đề về deploy và quyền sở hữu code. Microservices sẽ giải quyết được, nhưng với cái giá mà mình chưa sẵn sàng trả."
+  },
+  {
+   "s": "A",
+   "en": "What price, specifically? I'll have to explain this to the board, so give me something concrete.",
+   "vi": "Cái giá cụ thể là gì? Tôi sẽ phải giải thích với hội đồng quản trị, nên anh cho tôi vài điểm cụ thể."
+  },
+  {
+   "s": "B",
+   "en": "Every function call that becomes a network call can fail or time out. And anything that's one database transaction today turns into a saga, with retries and compensating steps.",
+   "vi": "Mỗi lời gọi hàm biến thành lời gọi qua mạng đều có thể lỗi hoặc bị timeout. Và những gì hôm nay chỉ là một transaction trong database sẽ thành một saga, với retry và các bước bù trừ."
+  },
+  {
+   "s": "A",
+   "en": "And operationally?",
+   "vi": "Còn về mặt vận hành?"
+  },
+  {
+   "s": "B",
+   "en": "We'd need distributed tracing, on-call for every service, and versioned APIs between them. With twelve engineers, that overhead would eat most of our time.",
+   "vi": "Mình sẽ cần distributed tracing, trực on-call cho từng service, và API có version giữa các service. Với mười hai kỹ sư, phần chi phí phụ đó sẽ ngốn gần hết thời gian."
+  },
+  {
+   "s": "A",
+   "en": "Fair. So what's the alternative? I can't just tell everyone to put up with the merge queue.",
+   "vi": "Cũng có lý. Vậy phương án thay thế là gì? Tôi không thể cứ bảo mọi người chịu đựng hàng đợi merge mãi được."
+  },
+  {
+   "s": "B",
+   "en": "A modular monolith. We split the code into modules that match our business domains, like ordering, payments and restaurants, and they only talk through clear interfaces.",
+   "vi": "Một monolith dạng module. Mình chia code thành các module theo từng nghiệp vụ, như đặt hàng, thanh toán và nhà hàng, và chúng chỉ giao tiếp qua những interface rõ ràng."
+  },
+  {
+   "s": "A",
+   "en": "How do you enforce that? When there's a deadline, people will import whatever they need.",
+   "vi": "Anh bắt buộc điều đó bằng cách nào? Khi bị deadline dí, người ta sẽ import bất cứ thứ gì họ cần."
+  },
+  {
+   "s": "B",
+   "en": "With architecture tests in the pipeline. If the ordering module tries to reach into the payments tables directly, the build fails.",
+   "vi": "Bằng các bài test kiến trúc trong pipeline. Nếu module đặt hàng cố truy cập thẳng vào các bảng của thanh toán thì build sẽ fail."
+  },
+  {
+   "s": "A",
+   "en": "Okay. And when would we actually pull a service out?",
+   "vi": "Được. Vậy khi nào mình mới thật sự tách một service ra?"
+  },
+  {
+   "s": "B",
+   "en": "When a module has a clear reason to live on its own: different scaling needs, a different release cycle, or a team that owns it end to end.",
+   "vi": "Khi một module có lý do rõ ràng để đứng riêng: nhu cầu scale khác, chu kỳ release khác, hoặc có một team chịu trách nhiệm toàn bộ từ đầu đến cuối."
+  },
+  {
+   "s": "A",
+   "en": "Do we have a candidate right now?",
+   "vi": "Hiện giờ mình có ứng viên nào chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Notifications. It's mostly asynchronous, it spikes at dinner time, and it barely touches the rest of the data. That makes it a low-risk pilot.",
+   "vi": "Phần thông báo. Nó chủ yếu chạy bất đồng bộ, tải tăng vọt vào giờ ăn tối, và gần như không đụng tới dữ liệu khác. Thế nên nó là một dự án thử nghiệm ít rủi ro."
+  },
+  {
+   "s": "A",
+   "en": "I like that. We learn the operational side on something that won't take down ordering if it goes wrong.",
+   "vi": "Tôi thích ý đó. Mình học phần vận hành trên một thứ mà nếu có trục trặc cũng không làm sập chức năng đặt hàng."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. And if the boundaries hold up after six months, we'll have real evidence before we pull out the next one.",
+   "vi": "Chính xác. Và nếu sau sáu tháng các ranh giới vẫn đứng vững, mình sẽ có bằng chứng thật trước khi tách service tiếp theo."
+  },
+  {
+   "s": "A",
+   "en": "Alright. Write up the pilot with success metrics, like deploy frequency and lead time, and I'll take it to the board next month.",
+   "vi": "Được rồi. Anh viết đề xuất cho dự án thử nghiệm kèm các chỉ số thành công, như tần suất deploy và lead time, rồi tháng sau tôi trình hội đồng."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "in your own words",
+   "pos": "phrase",
+   "ipa": "/ɪn jʊr oʊn wɜːrdz/",
+   "vi": "bằng lời của chính bạn",
+   "explain": "Tự diễn đạt lại ý của mình thay vì đọc từ tài liệu.",
+   "example": "Can you explain the bug in your own words, without the stack trace?",
+   "exampleVi": "Bạn giải thích lỗi bằng lời của mình được không, đừng đọc stack trace?",
+   "collocations": [
+    "explain in your own words",
+    "describe it in your own words",
+    "put it in your own words"
+   ]
+  },
+  {
+   "w": "distributed monolith",
+   "pos": "noun phrase",
+   "ipa": "/dɪˈstrɪbjuːtɪd ˈmɑːnəlɪθ/",
+   "vi": "monolith phân tán",
+   "explain": "Hệ thống bị chia thành nhiều service nhưng vẫn phụ thuộc chặt vào nhau, nên mang nhược điểm của cả hai kiểu.",
+   "example": "If every release needs all ten services deployed together, you have a distributed monolith.",
+   "exampleVi": "Nếu lần release nào cũng phải deploy cả mười service cùng lúc thì bạn đang có một monolith phân tán.",
+   "collocations": [
+    "end up with a distributed monolith",
+    "avoid a distributed monolith",
+    "turn into a distributed monolith"
+   ]
+  },
+  {
+   "w": "at a price",
+   "pos": "phrase",
+   "ipa": "/æt ə praɪs/",
+   "vi": "phải trả giá",
+   "explain": "Đạt được điều gì đó nhưng kèm theo chi phí hoặc bất lợi.",
+   "example": "Strong consistency comes at a price: higher latency.",
+   "exampleVi": "Tính nhất quán mạnh phải trả giá bằng độ trễ cao hơn.",
+   "collocations": [
+    "come at a price",
+    "at a high price",
+    "at a price we can afford"
+   ]
+  },
+  {
+   "w": "time out",
+   "pos": "phrasal verb",
+   "ipa": "/taɪm ˈaʊt/",
+   "vi": "hết thời gian chờ, bị timeout",
+   "explain": "Dừng lại vì chờ phản hồi quá lâu.",
+   "example": "Requests to the payment provider sometimes time out after thirty seconds.",
+   "exampleVi": "Request gửi tới bên cung cấp thanh toán đôi khi bị timeout sau ba mươi giây.",
+   "collocations": [
+    "a request times out",
+    "time out after",
+    "the connection timed out"
+   ]
+  },
+  {
+   "w": "put up with",
+   "pos": "phrasal verb",
+   "ipa": "/pʊt ˈʌp wɪð/",
+   "vi": "chịu đựng",
+   "explain": "Chấp nhận một điều khó chịu mà không phàn nàn.",
+   "example": "We put up with slow builds for months before fixing the cache.",
+   "exampleVi": "Chúng tôi chịu đựng build chậm suốt mấy tháng rồi mới sửa cache.",
+   "collocations": [
+    "put up with slow builds",
+    "put up with the noise",
+    "can't put up with it anymore"
+   ]
+  },
+  {
+   "w": "modular monolith",
+   "pos": "noun phrase",
+   "ipa": "/ˈmɑːdʒələr ˈmɑːnəlɪθ/",
+   "vi": "monolith dạng module",
+   "explain": "Một ứng dụng triển khai như một khối nhưng bên trong chia thành các module có ranh giới rõ ràng.",
+   "example": "A modular monolith is easier to split later than a tangled one.",
+   "exampleVi": "Một monolith dạng module dễ tách ra sau này hơn một monolith rối rắm.",
+   "collocations": [
+    "build a modular monolith",
+    "start with a modular monolith",
+    "a well-structured modular monolith"
+   ]
+  },
+  {
+   "w": "enforce",
+   "pos": "verb",
+   "ipa": "/ɪnˈfɔːrs/",
+   "vi": "bắt buộc tuân thủ, thực thi",
+   "explain": "Làm cho một quy tắc được tuân theo, thường bằng công cụ tự động.",
+   "example": "We use a linter to enforce the naming rules.",
+   "exampleVi": "Chúng tôi dùng linter để bắt buộc tuân thủ quy tắc đặt tên.",
+   "collocations": [
+    "enforce a rule",
+    "enforce boundaries",
+    "strictly enforce"
+   ]
+  },
+  {
+   "w": "reach into",
+   "pos": "phrasal verb",
+   "ipa": "/riːtʃ ˈɪntuː/",
+   "vi": "thò tay vào, truy cập thẳng vào",
+   "explain": "Ở đây: một phần code truy cập trực tiếp vào dữ liệu của phần khác thay vì qua interface.",
+   "example": "The billing code shouldn't reach into the user module's database.",
+   "exampleVi": "Code tính tiền không nên truy cập thẳng vào database của module người dùng.",
+   "collocations": [
+    "reach into another module",
+    "reach into the database",
+    "reach into internals"
+   ]
+  },
+  {
+   "w": "end to end",
+   "pos": "phrase",
+   "ipa": "/ˌend tə ˈend/",
+   "vi": "từ đầu đến cuối, toàn bộ",
+   "explain": "Chịu trách nhiệm hoặc bao quát toàn bộ quy trình, không chỉ một phần.",
+   "example": "Our team owns the checkout flow end to end, from the UI to the database.",
+   "exampleVi": "Team chúng tôi phụ trách luồng thanh toán từ đầu đến cuối, từ giao diện đến database.",
+   "collocations": [
+    "own something end to end",
+    "end-to-end tests",
+    "test it end to end"
+   ]
+  },
+  {
+   "w": "hold up",
+   "pos": "phrasal verb",
+   "ipa": "/hoʊld ˈʌp/",
+   "vi": "đứng vững, vẫn đúng",
+   "explain": "Vẫn hoạt động tốt hoặc vẫn đúng khi bị thử thách.",
+   "example": "Let's see whether the design can hold up under real traffic.",
+   "exampleVi": "Hãy xem thiết kế này có trụ được với traffic thật không.",
+   "collocations": [
+    "hold up under load",
+    "the argument holds up",
+    "hold up well"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Monolith First — Martin Fowler",
+   "url": "https://martinfowler.com/bliki/MonolithFirst.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

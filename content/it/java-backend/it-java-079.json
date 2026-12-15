@@ -1,0 +1,298 @@
+{
+ "id": "it-java-079",
+ "area": "it",
+ "group": "java-backend",
+ "order": 79,
+ "level": "upper-intermediate",
+ "topic": "security-reliability",
+ "title": "Graceful Degradation",
+ "titleVi": "Suy giảm chức năng có kiểm soát",
+ "scenario": "A tech lead, a product manager and a backend developer decide, after a recommendation outage broke the product page, how each dependency degrades: hidden recommendations, stale reviews, a softer stock message, no faked prices, kill switches during sales and alerts on fallback rates.",
+ "tags": [
+  "reliability",
+  "graceful-degradation",
+  "fallbacks",
+  "feature-flags",
+  "product"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Lucy",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Anna",
+   "gender": "female",
+   "role": "Product manager",
+   "voice": "kokoro:af_heart"
+  },
+  "C": {
+   "name": "Sam",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Thanks for coming, both of you. Quick context: on Friday the recommendation service was down for twenty-five minutes, and our product page returned errors the whole time.",
+   "vi": "Cảm ơn hai bạn đã tới. Bối cảnh nhanh: hôm thứ Sáu service gợi ý sản phẩm bị sập hai mươi lăm phút, và suốt thời gian đó trang sản phẩm toàn trả về lỗi."
+  },
+  {
+   "s": "B",
+   "en": "Which really hurt. The product page is where about thirty percent of our orders start. Why did one widget break the whole page?",
+   "vi": "Chuyện đó thiệt hại thật sự. Khoảng ba mươi phần trăm đơn hàng bắt đầu từ trang sản phẩm. Sao một widget lại làm hỏng cả trang?"
+  },
+  {
+   "s": "C",
+   "en": "Because the page API calls five services and waits for all of them. If any call throws, the controller returns a 500. Nothing is treated as optional.",
+   "vi": "Vì API của trang gọi năm service và chờ tất cả. Chỉ cần một call ném exception là controller trả về 500. Không có phần nào được coi là tùy chọn cả.",
+   "say": "Because the page API calls five services and waits for all of them. If any call throws, the controller returns a five hundred. Nothing is treated as optional."
+  },
+  {
+   "s": "A",
+   "en": "That's the point of today. For each dependency, let's agree what the page does when it's unavailable. Anna, much of this is a product decision.",
+   "vi": "Đó chính là mục đích hôm nay. Với từng dependency, mình muốn thống nhất trang sẽ làm gì khi nó không dùng được. Anna, phần lớn chuyện này là quyết định về sản phẩm."
+  },
+  {
+   "s": "B",
+   "en": "Fine. Recommendations are easy: hide the carousel. I'd much rather lose that than the whole page.",
+   "vi": "Được. Phần gợi ý thì dễ: ẩn carousel đi. Mất cái đó còn hơn mất cả trang."
+  },
+  {
+   "s": "C",
+   "en": "That's a fallback method that returns an empty list. What about reviews?",
+   "vi": "Vậy là một fallback method trả về danh sách rỗng. Còn phần đánh giá thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Show the last known reviews, even if they're a few hours old. Nobody minds slightly stale reviews.",
+   "vi": "Hiển thị các đánh giá gần nhất mình có, dù đã cũ vài tiếng. Chẳng ai để ý đánh giá hơi cũ một chút đâu."
+  },
+  {
+   "s": "C",
+   "en": "We already cache them in Redis for an hour. I can keep a stale copy for a day and serve it whenever the service fails.",
+   "vi": "Mình đã cache chúng trong Redis một tiếng rồi. Mình có thể giữ thêm một bản cũ trong một ngày và trả về mỗi khi service lỗi."
+  },
+  {
+   "s": "A",
+   "en": "Stock is trickier. If inventory is down, do we show in stock?",
+   "vi": "Tồn kho thì phức tạp hơn. Nếu service inventory sập, mình có hiển thị còn hàng không?"
+  },
+  {
+   "s": "B",
+   "en": "Can't we just assume it's in stock? Blocking sales costs us more than anything else.",
+   "vi": "Mình cứ giả định là còn hàng được không? Chặn bán hàng là thiệt hại lớn nhất."
+  },
+  {
+   "s": "C",
+   "en": "I'd push back there. If we oversell a limited item, support has to cancel orders. How about a softer message, like availability confirmed at checkout?",
+   "vi": "Chỗ này mình không đồng ý. Nếu bán vượt số lượng một món hàng giới hạn, support sẽ phải hủy đơn. Hay là dùng một thông báo nhẹ nhàng hơn, kiểu tình trạng hàng sẽ được xác nhận khi thanh toán?"
+  },
+  {
+   "s": "B",
+   "en": "I can live with that, as long as checkout really does check.",
+   "vi": "Vậy mình chấp nhận được, miễn là bước thanh toán thật sự có kiểm tra."
+  },
+  {
+   "s": "A",
+   "en": "It does. Checkout reserves stock and fails hard if inventory is down. And pricing?",
+   "vi": "Có chứ. Checkout giữ hàng trong kho và báo lỗi luôn nếu inventory sập. Còn giá thì sao?"
+  },
+  {
+   "s": "C",
+   "en": "Pricing is the one we shouldn't fake. If it's down, we show the page without a price and disable the add to cart button.",
+   "vi": "Giá là thứ mình không được làm giả. Nếu service giá sập, mình hiển thị trang không có giá và khóa nút thêm vào giỏ."
+  },
+  {
+   "s": "B",
+   "en": "Ouch. But a wrong price could become a legal problem, so okay, agreed.",
+   "vi": "Đau thật. Nhưng giá sai có thể thành vấn đề pháp lý, nên thôi, đồng ý."
+  },
+  {
+   "s": "A",
+   "en": "There's a second kind of degradation, too. During a big sale, we could switch off expensive features on purpose, before anything breaks.",
+   "vi": "Còn một kiểu giảm chức năng nữa. Trong đợt sale lớn, mình có thể chủ động tắt bớt các tính năng tốn tài nguyên trước khi có gì bị hỏng."
+  },
+  {
+   "s": "C",
+   "en": "Feature flags as kill switches, yes. Recommendations and the recently viewed block are the heaviest ones.",
+   "vi": "Dùng feature flag làm kill switch, đúng rồi. Phần gợi ý và khối sản phẩm vừa xem là nặng nhất."
+  },
+  {
+   "s": "B",
+   "en": "Who decides to flip them, though? I don't want features quietly disappearing without anyone telling me.",
+   "vi": "Nhưng ai quyết định bật tắt chúng? Mình không muốn tính năng lặng lẽ biến mất mà không ai báo."
+  },
+  {
+   "s": "A",
+   "en": "The on-call engineer can flip them during an incident and posts in the product channel straight away. Does that work for you?",
+   "vi": "Kỹ sư on-call được bật tắt trong lúc có sự cố, và phải đăng ngay vào kênh của team product. Bạn thấy vậy được không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, as long as I hear about it within minutes.",
+   "vi": "Được, miễn là mình biết trong vòng vài phút."
+  },
+  {
+   "s": "C",
+   "en": "One more risk. If fallbacks quietly kick in, a degraded page can hide a real outage for hours. I'll add a metric and an alert per fallback.",
+   "vi": "Thêm một rủi ro. Nếu fallback lặng lẽ được kích hoạt, một trang đã giảm chức năng có thể che giấu sự cố thật suốt nhiều giờ. Mình sẽ thêm metric và cảnh báo cho từng fallback."
+  },
+  {
+   "s": "A",
+   "en": "Good. Sam, please get the fallbacks done this sprint, and Anna, write up the agreed behavior so QA can test each case.",
+   "vi": "Tốt. Sam, làm xong các fallback trong sprint này nhé, còn Anna viết lại các hành vi đã thống nhất để QA test từng trường hợp."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "widget",
+   "pos": "noun",
+   "ipa": "/ˈwɪdʒɪt/",
+   "vi": "thành phần giao diện nhỏ",
+   "explain": "Một khối nhỏ trên trang web, như ô gợi ý hay khung chat.",
+   "example": "The weather widget loads slowly, but the rest of the page is fine.",
+   "exampleVi": "Widget thời tiết tải chậm, nhưng phần còn lại của trang vẫn ổn.",
+   "collocations": [
+    "a small widget",
+    "embed a widget",
+    "widget fails to load"
+   ]
+  },
+  {
+   "w": "stale",
+   "pos": "adjective",
+   "ipa": "/steɪl/",
+   "vi": "cũ, không còn mới nhất",
+   "explain": "Dữ liệu đã cũ so với nguồn gốc nhưng vẫn có thể dùng tạm.",
+   "example": "The cache served stale prices for a few minutes after the update.",
+   "exampleVi": "Cache trả về giá cũ trong vài phút sau khi cập nhật.",
+   "collocations": [
+    "stale data",
+    "serve stale",
+    "a stale copy"
+   ]
+  },
+  {
+   "w": "oversell",
+   "pos": "verb",
+   "ipa": "/ˌoʊvərˈsel/",
+   "vi": "bán vượt số lượng hàng có",
+   "explain": "Bán nhiều hơn số lượng hàng thực tế trong kho.",
+   "example": "Without a stock reservation, two customers could oversell the last ticket.",
+   "exampleVi": "Nếu không giữ chỗ trong kho, hai khách hàng có thể làm bán vượt chiếc vé cuối cùng.",
+   "collocations": [
+    "oversell an item",
+    "risk of overselling",
+    "oversold stock"
+   ]
+  },
+  {
+   "w": "I can live with that",
+   "pos": "phrase",
+   "ipa": "/aɪ kən lɪv wɪð ðæt/",
+   "vi": "tôi chấp nhận được",
+   "explain": "Nói khi một phương án không hoàn hảo nhưng vẫn chấp nhận được.",
+   "example": "It's not my favourite design, but I can live with that for now.",
+   "exampleVi": "Không phải thiết kế mình thích nhất, nhưng tạm thời mình chấp nhận được.",
+   "collocations": [
+    "I can live with that",
+    "something we can live with"
+   ]
+  },
+  {
+   "w": "fails hard",
+   "pos": "verb phrase",
+   "ipa": "/feɪlz hɑːrd/",
+   "vi": "báo lỗi ngay, dừng hẳn",
+   "explain": "Dừng xử lý và trả lỗi rõ ràng thay vì cố chạy tiếp với dữ liệu không chắc chắn.",
+   "example": "The payment step fails hard when the fraud check is unavailable.",
+   "exampleVi": "Bước thanh toán báo lỗi ngay khi kiểm tra gian lận không dùng được.",
+   "collocations": [
+    "fail hard",
+    "fail fast",
+    "fail closed"
+   ]
+  },
+  {
+   "w": "on purpose",
+   "pos": "adverb phrase",
+   "ipa": "/ɑːn ˈpɝːpəs/",
+   "vi": "cố ý, chủ động",
+   "explain": "Làm một cách có chủ đích, không phải do tai nạn.",
+   "example": "We turned off the export feature on purpose during the migration.",
+   "exampleVi": "Tụi mình cố ý tắt tính năng export trong lúc migrate.",
+   "collocations": [
+    "do it on purpose",
+    "on purpose",
+    "by accident"
+   ]
+  },
+  {
+   "w": "kill switches",
+   "pos": "noun (plural)",
+   "ipa": "/ˈkɪl ˌswɪtʃɪz/",
+   "vi": "công tắc tắt khẩn cấp",
+   "explain": "Cờ cấu hình cho phép tắt ngay một tính năng mà không cần deploy lại.",
+   "example": "Every new feature ships with kill switches for each risky part.",
+   "exampleVi": "Mọi tính năng mới đều đi kèm công tắc tắt khẩn cấp cho từng phần rủi ro.",
+   "collocations": [
+    "add a kill switch",
+    "flip the kill switch",
+    "kill switch for"
+   ]
+  },
+  {
+   "w": "flip",
+   "pos": "verb",
+   "ipa": "/flɪp/",
+   "vi": "bật/tắt (cờ, công tắc)",
+   "explain": "Đổi trạng thái của một feature flag hay công tắc.",
+   "example": "Ops can flip the flag back if error rates go up.",
+   "exampleVi": "Bên vận hành có thể bật lại cờ nếu tỉ lệ lỗi tăng.",
+   "collocations": [
+    "flip a flag",
+    "flip the switch",
+    "flip it back"
+   ]
+  },
+  {
+   "w": "kick in",
+   "pos": "phrasal verb",
+   "ipa": "/kɪk ɪn/",
+   "vi": "bắt đầu có tác dụng, được kích hoạt",
+   "explain": "Bắt đầu hoạt động tự động khi một điều kiện xảy ra.",
+   "example": "Autoscaling should kick in when CPU stays above seventy percent.",
+   "exampleVi": "Autoscaling sẽ được kích hoạt khi CPU duy trì trên bảy mươi phần trăm.",
+   "collocations": [
+    "the fallback kicks in",
+    "kick in automatically",
+    "kick in after"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Resilience4j Documentation: Getting Started with Spring Boot 3 (fallback methods)",
+   "url": "https://resilience4j.readme.io/docs/getting-started-3",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Resilience4j Documentation: CircuitBreaker",
+   "url": "https://resilience4j.readme.io/docs/circuitbreaker",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

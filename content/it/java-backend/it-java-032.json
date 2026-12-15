@@ -1,0 +1,295 @@
+{
+ "id": "it-java-032",
+ "area": "it",
+ "group": "java-backend",
+ "order": 32,
+ "level": "upper-intermediate",
+ "topic": "database",
+ "title": "Investigating Slow SQL Queries",
+ "titleVi": "Điều tra các câu SQL chậm",
+ "scenario": "An SRE and a Java developer use pg_stat_statements to rank queries by total time, find that a cheap tenant-settings lookup called thirty million times outweighs a slow report, and agree on a cache with eviction plus auto_explain without the analyze option.",
+ "tags": [
+  "postgresql",
+  "pg-stat-statements",
+  "auto-explain",
+  "caching",
+  "incident"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "SRE",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Mark, database CPU on the ticketing cluster has been above eighty percent since Thursday. Nothing's down, but p99 on the ticket API has doubled to nine hundred milliseconds.",
+   "vi": "Mark, CPU của database cluster ticketing cứ nằm trên tám mươi phần trăm từ thứ Năm tới giờ. Chưa có gì sập, nhưng p99 của ticket API đã tăng gấp đôi, lên chín trăm mili giây.",
+   "say": "Mark, database CPU on the ticketing cluster has been above eighty percent since Thursday. Nothing's down, but P ninety-nine on the ticket API has doubled to nine hundred milliseconds."
+  },
+  {
+   "s": "B",
+   "en": "I saw that. My first guess is the new SLA report. It takes about twelve seconds, and the logs are full of it.",
+   "vi": "Mình thấy rồi. Đoán đầu tiên của mình là cái báo cáo SLA mới. Nó mất khoảng mười hai giây, mà log thì toàn là nó."
+  },
+  {
+   "s": "A",
+   "en": "Maybe, but the slow query log only catches statements over one second. It can't tell us what's eating the CPU overall. Let's open pg_stat_statements instead.",
+   "vi": "Có thể, nhưng slow query log chỉ bắt các câu lệnh trên một giây. Nó không cho biết tổng thể cái gì đang ngốn CPU. Mình mở pg_stat_statements xem đi.",
+   "say": "Maybe, but the slow query log only catches statements over one second. It can't tell us what's eating the CPU overall. Let's open P G stat statements instead."
+  },
+  {
+   "s": "B",
+   "en": "Sorted by mean execution time?",
+   "vi": "Sắp xếp theo thời gian chạy trung bình hả?"
+  },
+  {
+   "s": "A",
+   "en": "By total time. The mean tells you which query is slow. The total tells you which one is actually costing us the most.",
+   "vi": "Theo tổng thời gian. Trung bình cho biết query nào chậm. Còn tổng mới cho biết query nào thực sự tốn của mình nhiều nhất."
+  },
+  {
+   "s": "B",
+   "en": "OK, here we go. The report is only number four. It's slow, but it ran just forty times this week.",
+   "vi": "Được, đây rồi. Báo cáo chỉ đứng thứ tư thôi. Nó chậm thật, nhưng tuần này chỉ chạy có bốn mươi lần."
+  },
+  {
+   "s": "A",
+   "en": "And what's number one?",
+   "vi": "Thế đứng đầu là gì?"
+  },
+  {
+   "s": "B",
+   "en": "Wait, really? It's the tenant settings lookup. Three milliseconds on average, but it's been called about three hundred million times since Thursday.",
+   "vi": "Khoan, thật hả? Là câu lookup tenant settings. Trung bình có ba mili giây, nhưng từ thứ Năm tới giờ nó bị gọi khoảng ba trăm triệu lần."
+  },
+  {
+   "s": "A",
+   "en": "Three hundred million calls for a table that barely changes. What did we ship on Thursday?",
+   "vi": "Ba trăm triệu lần gọi cho một bảng gần như không đổi. Thứ Năm mình đã ship cái gì vậy?"
+  },
+  {
+   "s": "B",
+   "en": "We moved the permission check into a servlet filter. I bet it now loads the settings on every request, even health checks.",
+   "vi": "Tụi mình chuyển phần kiểm tra quyền vào một servlet filter. Mình cá là giờ nó load settings ở mọi request, kể cả health check."
+  },
+  {
+   "s": "A",
+   "en": "That would add up fast. Can you confirm it from the application side, not just from the database?",
+   "vi": "Vậy thì cộng dồn nhanh lắm. Bạn xác nhận được từ phía ứng dụng không, chứ không chỉ nhìn từ database?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. I'll turn on Hibernate's slow query logging and SQL comments in staging, so every statement shows which query in our code produced it.",
+   "vi": "Được. Mình sẽ bật slow query logging và SQL comments của Hibernate trên staging, để mỗi câu lệnh cho biết query nào trong code đã sinh ra nó."
+  },
+  {
+   "s": "A",
+   "en": "Good. And for the fix, are you thinking of a cache?",
+   "vi": "Tốt. Còn cách sửa thì bạn đang nghĩ tới cache à?"
+  },
+  {
+   "s": "B",
+   "en": "A small in-memory cache with a short expiry, maybe sixty seconds. Settings changes can wait a minute to show up.",
+   "vi": "Một cache in-memory nhỏ với thời gian hết hạn ngắn, chắc sáu mươi giây. Thay đổi settings chờ một phút mới có hiệu lực cũng được."
+  },
+  {
+   "s": "A",
+   "en": "Are you sure nobody needs them instantly? Support toggles features for customers while they're on the phone.",
+   "vi": "Bạn chắc là không ai cần chúng có hiệu lực ngay không? Đội support hay bật tắt tính năng cho khách ngay lúc đang nói chuyện điện thoại đó."
+  },
+  {
+   "s": "B",
+   "en": "Fair point. I'll evict the entry whenever settings are saved, so the delay only affects other pods. I'll double-check with the support lead.",
+   "vi": "Cũng đúng. Mình sẽ evict entry mỗi khi settings được lưu, nên độ trễ chỉ ảnh hưởng các pod khác. Mình sẽ hỏi lại trưởng nhóm support cho chắc."
+  },
+  {
+   "s": "A",
+   "en": "Deal. On my side, I'll enable auto_explain so we get plans automatically next time. Threshold of five hundred milliseconds, but without the analyze option.",
+   "vi": "Chốt. Về phía mình, mình sẽ bật auto_explain để lần sau tự động có plan. Ngưỡng năm trăm mili giây, nhưng không bật tùy chọn analyze.",
+   "say": "Deal. On my side, I'll enable auto explain so we get plans automatically next time. Threshold of five hundred milliseconds, but without the analyze option."
+  },
+  {
+   "s": "B",
+   "en": "Why not analyze? The actual row counts would be really useful.",
+   "vi": "Sao không bật analyze? Số dòng thực tế sẽ hữu ích lắm mà."
+  },
+  {
+   "s": "A",
+   "en": "Because then every statement gets timed, not just the ones we write to the log. On a cluster already at eighty percent, that's the last thing we need.",
+   "vi": "Vì khi đó mọi câu lệnh đều bị đo thời gian, chứ không riêng câu được log. Cluster đang ở mức tám mươi phần trăm thì đó là điều mình không cần nhất."
+  },
+  {
+   "s": "B",
+   "en": "Makes sense. And the report? I'd still like to tune it this sprint.",
+   "vi": "Hợp lý. Còn cái báo cáo thì sao? Mình vẫn muốn tối ưu nó trong sprint này."
+  },
+  {
+   "s": "A",
+   "en": "Sure, but after the cache fix. Let's reset the statistics once it's deployed and compare the totals next Monday.",
+   "vi": "Được, nhưng sau khi sửa cache xong. Deploy xong thì mình reset thống kê rồi so sánh tổng thời gian vào thứ Hai tới."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "slow query log",
+   "pos": "noun phrase",
+   "ipa": "/sloʊ ˈkwɪri lɑːɡ/",
+   "vi": "log các query chậm",
+   "explain": "Log ghi lại những câu lệnh chạy lâu hơn một ngưỡng nhất định.",
+   "example": "The slow query log showed the same report query every morning at nine.",
+   "exampleVi": "Slow query log cho thấy cùng một câu query báo cáo lúc chín giờ sáng mỗi ngày.",
+   "collocations": [
+    "check the slow query log",
+    "enable the slow query log",
+    "show up in the slow query log"
+   ]
+  },
+  {
+   "w": "execution time",
+   "pos": "noun phrase",
+   "ipa": "/ˌeksɪˈkjuːʃən taɪm/",
+   "vi": "thời gian thực thi",
+   "explain": "Thời gian database cần để chạy một câu lệnh, có thể xem theo trung bình hoặc tổng.",
+   "example": "After the new index, the mean execution time dropped from forty to two milliseconds.",
+   "exampleVi": "Sau khi có index mới, thời gian thực thi trung bình giảm từ bốn mươi xuống hai mili giây.",
+   "collocations": [
+    "mean execution time",
+    "total execution time",
+    "reduce execution time"
+   ]
+  },
+  {
+   "w": "add up",
+   "pos": "phrasal verb",
+   "ipa": "/æd ʌp/",
+   "vi": "cộng dồn lại thành nhiều",
+   "explain": "Những thứ nhỏ lặp lại nhiều lần tạo thành một con số lớn.",
+   "example": "Each retry only costs a few milliseconds, but at our traffic it can add up quickly.",
+   "exampleVi": "Mỗi lần retry chỉ tốn vài mili giây, nhưng với lượng traffic của mình thì cộng dồn rất nhanh.",
+   "collocations": [
+    "add up fast",
+    "it all adds up",
+    "small costs add up"
+   ]
+  },
+  {
+   "w": "servlet filter",
+   "pos": "noun phrase",
+   "ipa": "/ˈsɝːvlət ˈfɪltər/",
+   "vi": "bộ lọc servlet (servlet filter)",
+   "explain": "Thành phần chạy trước controller cho mọi request đi qua, thường dùng cho xác thực hoặc logging.",
+   "example": "We added a servlet filter that attaches a correlation ID to every request.",
+   "exampleVi": "Tụi mình thêm một servlet filter gắn correlation ID vào mỗi request.",
+   "collocations": [
+    "register a servlet filter",
+    "run in a servlet filter",
+    "filter chain"
+   ]
+  },
+  {
+   "w": "expiry",
+   "pos": "noun",
+   "ipa": "/ɪkˈspaɪri/",
+   "vi": "thời gian hết hạn",
+   "explain": "Khoảng thời gian sau đó một mục trong cache bị coi là cũ và bị xóa.",
+   "example": "We set a ten-minute expiry on the exchange rates cache.",
+   "exampleVi": "Tụi mình đặt thời gian hết hạn mười phút cho cache tỷ giá.",
+   "collocations": [
+    "short expiry",
+    "set an expiry",
+    "expiry time"
+   ]
+  },
+  {
+   "w": "evict",
+   "pos": "verb",
+   "ipa": "/ɪˈvɪkt/",
+   "vi": "xóa khỏi cache",
+   "explain": "Chủ động loại một mục ra khỏi cache để lần sau phải đọc lại dữ liệu mới.",
+   "example": "The service should evict the product entry as soon as its price changes.",
+   "exampleVi": "Service nên xóa entry của sản phẩm khỏi cache ngay khi giá thay đổi.",
+   "collocations": [
+    "evict an entry",
+    "evict from the cache",
+    "cache eviction"
+   ]
+  },
+  {
+   "w": "threshold",
+   "pos": "noun",
+   "ipa": "/ˈθreʃhoʊld/",
+   "vi": "ngưỡng",
+   "explain": "Giá trị giới hạn; vượt qua nó thì hệ thống mới ghi log hoặc cảnh báo.",
+   "example": "Alerts fire when the error rate stays above the threshold for five minutes.",
+   "exampleVi": "Cảnh báo bật lên khi tỷ lệ lỗi nằm trên ngưỡng trong năm phút.",
+   "collocations": [
+    "set a threshold",
+    "above the threshold",
+    "alert threshold"
+   ]
+  },
+  {
+   "w": "fair point",
+   "pos": "expression",
+   "ipa": "/fer pɔɪnt/",
+   "vi": "ý đúng đấy",
+   "explain": "Cách lịch sự để công nhận lập luận của người khác trước khi điều chỉnh ý mình.",
+   "example": "Fair point, we should check the rollback plan before we schedule the release.",
+   "exampleVi": "Ý đúng đấy, mình nên kiểm tra kế hoạch rollback trước khi lên lịch release.",
+   "collocations": [
+    "that's a fair point",
+    "fair point, but",
+    "you make a fair point"
+   ]
+  },
+  {
+   "w": "the last thing we need",
+   "pos": "expression",
+   "ipa": "/ðə læst θɪŋ wi niːd/",
+   "vi": "điều mình không muốn chút nào",
+   "explain": "Cách nói nhấn mạnh rằng một việc sẽ làm tình hình tệ hơn.",
+   "example": "With the launch on Friday, a risky database upgrade is the last thing we need.",
+   "exampleVi": "Thứ Sáu ra mắt rồi, một đợt nâng cấp database rủi ro là điều mình không muốn chút nào.",
+   "collocations": [
+    "the last thing we need is",
+    "the last thing anyone wants"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "PostgreSQL Documentation: pg_stat_statements",
+   "url": "https://www.postgresql.org/docs/current/pgstatstatements.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  },
+  {
+   "title": "PostgreSQL Documentation: auto_explain",
+   "url": "https://www.postgresql.org/docs/current/auto-explain.html",
+   "license": "PostgreSQL License",
+   "usage": "reference"
+  },
+  {
+   "title": "An Introduction to Hibernate 6 (Tuning and performance)",
+   "url": "https://docs.hibernate.org/orm/6.6/introduction/html_single/Hibernate_Introduction.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

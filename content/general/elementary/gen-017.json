@@ -1,0 +1,232 @@
+{
+ "id": "gen-017",
+ "area": "general",
+ "group": "elementary",
+ "order": 117,
+ "level": "elementary",
+ "topic": "directions",
+ "title": "Do you know the address?",
+ "titleVi": "Bạn có biết địa chỉ không?",
+ "scenario": "Driving to a friend's party, Khoa calls Sarah because he forgot the new address; she gives him the street, building, floor and how to get in.",
+ "tags": [
+  "address",
+  "phone call",
+  "apartment",
+  "party"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Friend driving to a party",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Friend at the party",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi Sarah, it's Khoa. Are you at Ben's party yet?",
+   "vi": "Chào Sarah, Khoa đây. Bạn tới tiệc nhà Ben chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Yeah, I got here ten minutes ago. Where are you?",
+   "vi": "Rồi, mình tới được mười phút rồi. Bạn đang ở đâu?"
+  },
+  {
+   "s": "A",
+   "en": "In my car. Do you know Ben's new address? I forgot to write it down.",
+   "vi": "Mình đang ở trong xe. Bạn có biết địa chỉ mới của Ben không? Mình quên ghi lại mất rồi."
+  },
+  {
+   "s": "B",
+   "en": "Sure. It's forty-two Maple Street.",
+   "vi": "Có chứ. Số bốn mươi hai đường Maple."
+  },
+  {
+   "s": "A",
+   "en": "Forty-two Maple Street. Is that near the hospital?",
+   "vi": "Bốn mươi hai đường Maple. Có gần bệnh viện không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, it's the street right behind it.",
+   "vi": "Ừ, là con đường ngay phía sau bệnh viện."
+  },
+  {
+   "s": "A",
+   "en": "Great. Is it a house or an apartment?",
+   "vi": "Được rồi. Là nhà riêng hay căn hộ vậy?"
+  },
+  {
+   "s": "B",
+   "en": "An apartment. It's a tall gray building with a bakery downstairs.",
+   "vi": "Căn hộ. Là một tòa nhà cao màu xám, tầng dưới có tiệm bánh."
+  },
+  {
+   "s": "A",
+   "en": "Which floor is he on?",
+   "vi": "Ben ở tầng mấy?"
+  },
+  {
+   "s": "B",
+   "en": "The fourth floor. Apartment four oh six.",
+   "vi": "Lầu ba. Căn hộ bốn lẻ sáu."
+  },
+  {
+   "s": "A",
+   "en": "And how do I get in? Is there a code for the door?",
+   "vi": "Rồi làm sao mình vào? Cửa có mã số không?"
+  },
+  {
+   "s": "B",
+   "en": "No, just ring the buzzer. Ben will let you in.",
+   "vi": "Không, bạn cứ bấm chuông cửa. Ben sẽ mở cho bạn vào."
+  },
+  {
+   "s": "A",
+   "en": "Okay. What about parking?",
+   "vi": "Ừ. Còn chỗ đậu xe thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Parking on the street is free after six.",
+   "vi": "Sau sáu giờ thì đậu xe dọc đường miễn phí."
+  },
+  {
+   "s": "A",
+   "en": "Nice. Could you text me the address too, just in case?",
+   "vi": "Tốt quá. Bạn nhắn địa chỉ cho mình luôn được không, để phòng hờ?"
+  },
+  {
+   "s": "B",
+   "en": "Sure, I'm sending it now. Hurry up, the pizza's almost gone!",
+   "vi": "Ừ, mình gửi liền đây. Nhanh lên nhé, pizza sắp hết rồi đó!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "address",
+   "pos": "noun",
+   "ipa": "/ˈædres/",
+   "vi": "địa chỉ",
+   "explain": "Số nhà, tên đường và thành phố nơi một người sống hoặc làm việc.",
+   "example": "Please write your address on the envelope.",
+   "exampleVi": "Vui lòng ghi địa chỉ của bạn lên phong bì.",
+   "collocations": [
+    "home address",
+    "email address",
+    "change your address"
+   ]
+  },
+  {
+   "w": "write it down",
+   "pos": "phrasal verb",
+   "ipa": "/raɪt ɪt daʊn/",
+   "vi": "ghi lại",
+   "explain": "Viết thông tin ra giấy hoặc vào điện thoại để khỏi quên.",
+   "example": "Can you say the number again? I want to write it down.",
+   "exampleVi": "Bạn đọc lại số đó được không? Mình muốn ghi lại.",
+   "collocations": [
+    "write down a number",
+    "write down the address",
+    "write it down somewhere"
+   ]
+  },
+  {
+   "w": "right behind",
+   "pos": "phrase",
+   "ipa": "/raɪt bɪˈhaɪnd/",
+   "vi": "ngay phía sau",
+   "explain": "Ở sát phía sau một vật hay một nơi nào đó.",
+   "example": "The parking lot is right behind the cinema.",
+   "exampleVi": "Bãi đậu xe nằm ngay phía sau rạp chiếu phim.",
+   "collocations": [
+    "right behind you",
+    "right behind the building",
+    "right in front of"
+   ]
+  },
+  {
+   "w": "building",
+   "pos": "noun",
+   "ipa": "/ˈbɪldɪŋ/",
+   "vi": "tòa nhà",
+   "explain": "Một công trình có tường và mái, như nhà ở, văn phòng hay chung cư.",
+   "example": "Our building has twenty floors and two elevators.",
+   "exampleVi": "Tòa nhà của chúng tôi có hai mươi tầng và hai thang máy.",
+   "collocations": [
+    "apartment building",
+    "office building",
+    "a tall building"
+   ]
+  },
+  {
+   "w": "Which floor",
+   "pos": "question phrase",
+   "ipa": "/wɪtʃ flɔːr/",
+   "vi": "tầng mấy",
+   "explain": "Câu hỏi về tầng nơi một người ở hoặc một nơi nằm.",
+   "example": "Which floor is the doctor's office on?",
+   "exampleVi": "Phòng khám bác sĩ ở tầng mấy?",
+   "collocations": [
+    "which floor is it on",
+    "which floor do you live on"
+   ]
+  },
+  {
+   "w": "ring the buzzer",
+   "pos": "verb phrase",
+   "ipa": "/rɪŋ ðə ˈbʌzər/",
+   "vi": "bấm chuông cửa (chung cư)",
+   "explain": "Bấm nút chuông ở cửa tòa nhà để người bên trong mở cửa cho mình.",
+   "example": "Ring the buzzer twice so I know it's you.",
+   "exampleVi": "Bấm chuông hai lần để mình biết là bạn nhé.",
+   "collocations": [
+    "ring the doorbell",
+    "press the buzzer",
+    "ring the buzzer for apartment five"
+   ]
+  },
+  {
+   "w": "let you in",
+   "pos": "phrasal verb",
+   "ipa": "/let juː ɪn/",
+   "vi": "mở cửa cho bạn vào",
+   "explain": "Cho phép hoặc mở cửa để ai đó vào trong.",
+   "example": "Knock on the window and I'll let you in.",
+   "exampleVi": "Gõ vào cửa sổ đi, mình sẽ mở cửa cho bạn vào.",
+   "collocations": [
+    "let someone in",
+    "let the dog in",
+    "let you in early"
+   ]
+  },
+  {
+   "w": "just in case",
+   "pos": "expression",
+   "ipa": "/dʒʌst ɪn keɪs/",
+   "vi": "để phòng hờ",
+   "explain": "Làm một việc để chuẩn bị trước, phòng khi có chuyện xảy ra.",
+   "example": "Take an umbrella, just in case it rains.",
+   "exampleVi": "Mang theo ô đi, để phòng hờ trời mưa.",
+   "collocations": [
+    "just in case it rains",
+    "bring some cash just in case"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

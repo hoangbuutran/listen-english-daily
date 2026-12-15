@@ -1,0 +1,285 @@
+{
+ "id": "it-java-023",
+ "area": "it",
+ "group": "java-backend",
+ "order": 23,
+ "level": "upper-intermediate",
+ "topic": "rest-api",
+ "title": "API Versioning Strategies",
+ "titleVi": "Các chiến lược versioning cho API",
+ "scenario": "Before a partner API goes public, an architect, a backend developer and a partner manager compare path, header, media-type and date-pinned versioning, then agree on a major version in the path, a two-version limit and a twelve-month notice period.",
+ "tags": [
+  "rest-api",
+  "api-versioning",
+  "partner-api",
+  "design-meeting",
+  "spring-boot"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Software architect",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "C": {
+   "name": "Oliver",
+   "gender": "male",
+   "role": "Partner integration manager",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Okay, let's settle versioning before the partner API goes public in March. Tuan, you looked at the options?",
+   "vi": "Ok, mình chốt chuyện versioning trước khi API cho partner public vào tháng Ba nhé. Tuấn, bạn đã xem qua các phương án rồi phải không?"
+  },
+  {
+   "s": "B",
+   "en": "I did. Basically four: a version in the URL path, a custom header, a version inside the media type, or date-based versions per partner.",
+   "vi": "Rồi. Về cơ bản có bốn cách: version trong path của URL, một custom header, version nằm trong media type, hoặc version theo ngày cho từng partner."
+  },
+  {
+   "s": "C",
+   "en": "From the partner side, what matters most is that nothing breaks without warning. Some of them only deploy twice a year.",
+   "vi": "Từ phía partner, quan trọng nhất là không có gì bị hỏng mà không báo trước. Có bên một năm chỉ deploy hai lần."
+  },
+  {
+   "s": "A",
+   "en": "Twice a year? Then whatever we pick, we'll be running old versions for a long time. Tuan, what's your preference?",
+   "vi": "Hai lần một năm á? Vậy thì chọn cách nào đi nữa, mình cũng sẽ phải chạy các version cũ rất lâu. Tuấn, bạn thích cách nào?"
+  },
+  {
+   "s": "B",
+   "en": "The path. It shows up in every access log, it's easy to route at the gateway, and partners can't forget to send it.",
+   "vi": "Đặt trong path. Nó hiện trong mọi access log, dễ route ở gateway, và partner không thể quên gửi nó."
+  },
+  {
+   "s": "A",
+   "en": "The header option is cleaner in theory, though. The URL names the resource, and the resource itself doesn't change between versions.",
+   "vi": "Nhưng về lý thuyết thì dùng header sạch hơn. URL là tên của resource, mà bản thân resource đâu có thay đổi giữa các version."
+  },
+  {
+   "s": "B",
+   "en": "In theory, yes. But custom headers get stripped by some proxies, and support rarely sees them in tickets. I'd rather be pragmatic here.",
+   "vi": "Về lý thuyết thì đúng. Nhưng custom header hay bị một số proxy bỏ mất, và team support hiếm khi thấy được nó trong ticket. Ở đây mình muốn thực tế một chút."
+  },
+  {
+   "s": "C",
+   "en": "What about the date-based idea? A partner is pinned to the version from the day they signed up, and nothing changes until they opt in.",
+   "vi": "Thế còn ý tưởng version theo ngày? Mỗi partner được gắn cố định với version tại ngày họ đăng ký, và không có gì thay đổi cho tới khi họ chủ động nâng cấp."
+  },
+  {
+   "s": "B",
+   "en": "It's lovely for partners, but every change needs a small transformer that turns new responses into old shapes. That's a lot for a team of four.",
+   "vi": "Với partner thì tuyệt, nhưng mỗi thay đổi lại cần một transformer nhỏ để biến response mới về dạng cũ. Với team bốn người thì quá nhiều việc."
+  },
+  {
+   "s": "A",
+   "en": "Agreed, that's overkill for now. So, a major version in the path. What actually counts as a reason to go to version two?",
+   "vi": "Đồng ý, lúc này làm vậy là quá tay. Vậy chốt major version trong path. Còn thế nào mới đáng để lên version hai?"
+  },
+  {
+   "s": "B",
+   "en": "Removing a field, changing its type, or changing what a status code means. New optional fields and new endpoints stay in version one.",
+   "vi": "Xóa một field, đổi kiểu dữ liệu của nó, hoặc đổi ý nghĩa của một status code. Field tùy chọn mới và endpoint mới thì vẫn nằm trong version một."
+  },
+  {
+   "s": "C",
+   "en": "And how many versions would you run side by side? I need to promise something concrete in the partner agreement.",
+   "vi": "Còn các bạn sẽ chạy song song bao nhiêu version? Mình cần cam kết điều gì đó cụ thể trong hợp đồng với partner."
+  },
+  {
+   "s": "A",
+   "en": "Two majors at most. When version two ships, version one gets a twelve-month sunset period, and we announce it with Deprecation and Sunset response headers.",
+   "vi": "Tối đa hai major version. Khi version hai ra mắt, version một có thời gian sunset mười hai tháng, và mình báo trước bằng hai response header Deprecation và Sunset."
+  },
+  {
+   "s": "B",
+   "en": "In the code, I'd keep separate controllers and DTOs per major version, but one shared service layer. Mappers handle the translation.",
+   "vi": "Về code, mình sẽ tách controller và DTO riêng cho từng major version, nhưng dùng chung một service layer. Mapper lo phần chuyển đổi."
+  },
+  {
+   "s": "A",
+   "en": "Doesn't Spring have built-in versioning now? I'm sure I saw it in some release notes.",
+   "vi": "Giờ Spring có sẵn versioning rồi mà nhỉ? Mình nhớ là đã thấy nó trong release notes ở đâu đó."
+  },
+  {
+   "s": "B",
+   "en": "Spring Framework 7 added it, but we're still on Boot 3.5. Our approach maps cleanly onto it, so moving over later should be easy.",
+   "vi": "Spring Framework 7 mới thêm tính năng đó, mà tụi mình vẫn đang dùng Boot 3.5. Cách làm của mình khớp khá gọn với nó, nên sau này chuyển qua chắc sẽ dễ.",
+   "say": "Spring Framework seven added it, but we're still on Boot three point five. Our approach maps cleanly onto it, so moving over later should be easy."
+  },
+  {
+   "s": "C",
+   "en": "Fine by me, as long as partners get the twelve months in writing.",
+   "vi": "Mình thấy ổn, miễn là partner được cam kết mười hai tháng đó bằng văn bản."
+  },
+  {
+   "s": "A",
+   "en": "Then it's decided. Tuan writes up the decision record this week, and Oliver adds the versioning policy to the agreement draft.",
+   "vi": "Vậy chốt nhé. Tuấn viết decision record trong tuần này, còn Oliver thêm chính sách versioning vào bản nháp hợp đồng."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "settle",
+   "pos": "verb",
+   "ipa": "/ˈsetəl/",
+   "vi": "chốt, giải quyết dứt điểm",
+   "explain": "Đưa ra quyết định cuối cùng cho một vấn đề còn đang bàn.",
+   "example": "Let's settle the naming question before anyone writes more code.",
+   "exampleVi": "Mình chốt chuyện đặt tên trước khi có ai viết thêm code nhé.",
+   "collocations": [
+    "settle a question",
+    "settle on an approach",
+    "settle it once and for all"
+   ]
+  },
+  {
+   "w": "media type",
+   "pos": "noun phrase",
+   "ipa": "/ˈmiːdiə taɪp/",
+   "vi": "media type, kiểu nội dung",
+   "explain": "Chuỗi mô tả định dạng dữ liệu, ví dụ application/json, dùng trong header Accept và Content-Type.",
+   "example": "The client asks for a specific media type, and the server picks the matching format.",
+   "exampleVi": "Client yêu cầu một media type cụ thể, và server chọn định dạng tương ứng.",
+   "collocations": [
+    "a custom media type",
+    "negotiate the media type",
+    "unsupported media type"
+   ]
+  },
+  {
+   "w": "pragmatic",
+   "pos": "adjective",
+   "ipa": "/præɡˈmætɪk/",
+   "vi": "thực tế, thực dụng",
+   "explain": "Chọn giải pháp chạy tốt trong thực tế thay vì giải pháp đẹp nhất về lý thuyết.",
+   "example": "A pragmatic fix today is better than a perfect redesign next year.",
+   "exampleVi": "Một bản sửa thực tế hôm nay tốt hơn một bản thiết kế lại hoàn hảo vào năm sau.",
+   "collocations": [
+    "a pragmatic choice",
+    "take a pragmatic approach",
+    "be pragmatic about"
+   ]
+  },
+  {
+   "w": "pinned to",
+   "pos": "verb phrase",
+   "ipa": "/pɪnd tuː/",
+   "vi": "được gắn cố định vào",
+   "explain": "Bị giữ cố định ở một version hay giá trị cụ thể, không tự động thay đổi.",
+   "example": "The build is pinned to an older JDK until the library supports the new one.",
+   "exampleVi": "Bản build bị gắn cố định với JDK cũ cho tới khi thư viện hỗ trợ bản mới.",
+   "collocations": [
+    "pinned to a version",
+    "keep it pinned to",
+    "pinned to a release"
+   ]
+  },
+  {
+   "w": "opt in",
+   "pos": "phrasal verb",
+   "ipa": "/ɑːpt ɪn/",
+   "vi": "chủ động chọn tham gia",
+   "explain": "Tự mình chọn bật hoặc dùng một thứ mới, thay vì bị áp dụng tự động.",
+   "example": "Customers can opt in to the beta from their account settings.",
+   "exampleVi": "Khách hàng có thể tự chọn tham gia bản beta trong phần cài đặt tài khoản.",
+   "collocations": [
+    "opt in to a feature",
+    "let users opt in",
+    "opt in early"
+   ]
+  },
+  {
+   "w": "overkill",
+   "pos": "noun",
+   "ipa": "/ˈoʊvərkɪl/",
+   "vi": "quá tay, làm quá mức cần thiết",
+   "explain": "Giải pháp phức tạp hoặc tốn kém hơn nhiều so với nhu cầu thực tế.",
+   "example": "A full message broker is overkill for two services that talk once a day.",
+   "exampleVi": "Dùng hẳn một message broker là quá tay cho hai service chỉ gọi nhau mỗi ngày một lần.",
+   "collocations": [
+    "complete overkill",
+    "a bit of overkill",
+    "overkill for now"
+   ]
+  },
+  {
+   "w": "side by side",
+   "pos": "adverb phrase",
+   "ipa": "/ˌsaɪd baɪ ˈsaɪd/",
+   "vi": "song song, cùng lúc",
+   "explain": "Hai hoặc nhiều thứ cùng tồn tại và hoạt động trong cùng thời gian.",
+   "example": "During the migration, both payment flows ran side by side for a month.",
+   "exampleVi": "Trong thời gian migrate, cả hai luồng thanh toán chạy song song suốt một tháng.",
+   "collocations": [
+    "run side by side",
+    "work side by side",
+    "compare side by side"
+   ]
+  },
+  {
+   "w": "sunset period",
+   "pos": "noun phrase",
+   "ipa": "/ˈsʌnset ˈpɪriəd/",
+   "vi": "giai đoạn ngừng hỗ trợ dần",
+   "explain": "Khoảng thời gian từ khi thông báo ngừng một tính năng hay version cho tới khi tắt hẳn nó.",
+   "example": "The old login endpoint has a six-month sunset period before it goes away.",
+   "exampleVi": "Endpoint đăng nhập cũ có sáu tháng ngừng hỗ trợ dần trước khi bị gỡ bỏ.",
+   "collocations": [
+    "a twelve-month sunset period",
+    "announce a sunset period",
+    "extend the sunset period"
+   ]
+  },
+  {
+   "w": "in writing",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈraɪtɪŋ/",
+   "vi": "bằng văn bản",
+   "explain": "Được ghi lại chính thức trên giấy hoặc tài liệu, không chỉ hứa miệng.",
+   "example": "Please get the approval in writing before we change the production limits.",
+   "exampleVi": "Làm ơn lấy xác nhận bằng văn bản trước khi tụi mình đổi giới hạn trên production.",
+   "collocations": [
+    "put it in writing",
+    "confirm in writing",
+    "get it in writing"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Framework Reference: API Versioning",
+   "url": "https://docs.spring.io/spring-framework/reference/web/webmvc-versioning.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "RFC 9745: The Deprecation HTTP Response Header Field",
+   "url": "https://www.rfc-editor.org/rfc/rfc9745.html",
+   "license": "IETF Trust Legal Provisions — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "RFC 8594: The Sunset HTTP Header Field",
+   "url": "https://www.rfc-editor.org/rfc/rfc8594.html",
+   "license": "IETF Trust Legal Provisions — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

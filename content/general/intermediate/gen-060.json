@@ -1,0 +1,263 @@
+{
+ "id": "gen-060",
+ "area": "general",
+ "group": "intermediate",
+ "order": 160,
+ "level": "intermediate",
+ "topic": null,
+ "title": "A minor car accident",
+ "titleVi": "Một vụ va chạm xe nhỏ",
+ "scenario": "On a rainy day Jake slides into the back of Susan's car at a red light; they check that nobody is hurt, move to the side, look at the damage and exchange details for the insurance.",
+ "tags": [
+  "car accident",
+  "driving",
+  "insurance",
+  "strangers"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Jake",
+   "gender": "male",
+   "role": "Driver who caused the accident",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Susan",
+   "gender": "female",
+   "role": "Driver of the car in front",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Are you okay? I'm so sorry. I didn't stop in time.",
+   "vi": "Chị có sao không? Tôi xin lỗi lắm. Tôi phanh không kịp."
+  },
+  {
+   "s": "B",
+   "en": "I think I'm fine. Just a little shaken up. What happened?",
+   "vi": "Chắc tôi không sao. Chỉ hơi hoảng thôi. Chuyện gì vậy?"
+  },
+  {
+   "s": "A",
+   "en": "The light turned red and I braked, but the road was wet and my car just slid.",
+   "vi": "Đèn chuyển đỏ, tôi đạp phanh, nhưng đường ướt nên xe cứ thế trượt tới."
+  },
+  {
+   "s": "B",
+   "en": "Well, at least nobody's hurt. Let's pull over so we're not blocking traffic.",
+   "vi": "Thôi, may là không ai bị thương. Mình tấp vào lề đi, kẻo chắn đường người ta."
+  },
+  {
+   "s": "A",
+   "en": "Good idea. Okay, let's have a look at the damage.",
+   "vi": "Ý hay đấy. Rồi, giờ mình xem xe hư hại thế nào."
+  },
+  {
+   "s": "B",
+   "en": "There's a big dent in my bumper, and one of the taillights is broken.",
+   "vi": "Cản sau xe tôi bị móp một chỗ to, và một đèn hậu bị vỡ."
+  },
+  {
+   "s": "A",
+   "en": "Mine's just scratched. Look, this was clearly my fault. I'll take full responsibility.",
+   "vi": "Xe tôi chỉ bị trầy thôi. Mà nói thật, lỗi rõ ràng là của tôi. Tôi sẽ chịu hoàn toàn trách nhiệm."
+  },
+  {
+   "s": "B",
+   "en": "Thank you for being honest. Should we call the police?",
+   "vi": "Cảm ơn anh đã thẳng thắn. Mình có nên gọi cảnh sát không?"
+  },
+  {
+   "s": "A",
+   "en": "Since no one's injured, I don't think we have to. But we should exchange details.",
+   "vi": "Vì không ai bị thương nên tôi nghĩ không cần đâu. Nhưng mình nên trao đổi thông tin với nhau."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Here's my license and my insurance information. Can I take a photo of yours?",
+   "vi": "Được. Đây là bằng lái và thông tin bảo hiểm của tôi. Tôi chụp lại giấy tờ của anh được không?"
+  },
+  {
+   "s": "A",
+   "en": "Of course. Take photos of both cars and the street too, just in case.",
+   "vi": "Tất nhiên rồi. Chị chụp luôn cả hai xe và hiện trường nữa, để phòng khi cần."
+  },
+  {
+   "s": "B",
+   "en": "Good point. My insurance company will probably ask for them when I file a claim.",
+   "vi": "Đúng rồi. Chắc công ty bảo hiểm sẽ yêu cầu mấy tấm ảnh đó khi tôi nộp hồ sơ bồi thường."
+  },
+  {
+   "s": "A",
+   "en": "Here's my phone number as well. If there's any problem with the claim, just call me.",
+   "vi": "Đây là số điện thoại của tôi nữa. Nếu hồ sơ bồi thường có vấn đề gì thì chị cứ gọi tôi."
+  },
+  {
+   "s": "B",
+   "en": "I appreciate that. Honestly, I was expecting you to argue with me.",
+   "vi": "Cảm ơn anh. Nói thật, tôi cứ tưởng anh sẽ cãi với tôi."
+  },
+  {
+   "s": "A",
+   "en": "No way. I was the one who hit you. I'm just glad it wasn't worse.",
+   "vi": "Đâu có. Tôi là người đâm vào xe chị mà. Tôi chỉ mừng là không tệ hơn."
+  },
+  {
+   "s": "B",
+   "en": "Me too. My son usually sits in the back. Thank goodness he wasn't with me today.",
+   "vi": "Tôi cũng vậy. Con trai tôi hay ngồi ở ghế sau. May quá hôm nay cháu không đi cùng."
+  },
+  {
+   "s": "A",
+   "en": "Oh, that makes me feel even worse. Please drive safely.",
+   "vi": "Trời, nghe vậy tôi càng thấy áy náy hơn. Chị lái xe cẩn thận nhé."
+  },
+  {
+   "s": "B",
+   "en": "You too. And maybe slow down when it rains, okay?",
+   "vi": "Anh cũng vậy. Mà lần sau trời mưa thì chạy chậm lại chút nhé?"
+  },
+  {
+   "s": "A",
+   "en": "Believe me, I will.",
+   "vi": "Chị yên tâm, chắc chắn rồi."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "shaken up",
+   "pos": "adjective phrase",
+   "ipa": "/ˌʃeɪkən ˈʌp/",
+   "vi": "bị hoảng, bị sốc",
+   "explain": "Cảm thấy run và sợ sau một chuyện bất ngờ hoặc nguy hiểm.",
+   "example": "She wasn't hurt in the fall, but she was pretty shaken up.",
+   "exampleVi": "Cô ấy bị ngã không sao, nhưng khá là hoảng.",
+   "collocations": [
+    "a bit shaken up",
+    "feel shaken up",
+    "still shaken up"
+   ]
+  },
+  {
+   "w": "braked",
+   "pos": "verb (past)",
+   "ipa": "/breɪkt/",
+   "vi": "đạp phanh, thắng xe",
+   "explain": "Dùng phanh để làm xe chậm lại hoặc dừng.",
+   "example": "A cat ran onto the road, and the bus driver braked hard.",
+   "exampleVi": "Một con mèo chạy ra đường, và tài xế xe buýt phanh gấp.",
+   "collocations": [
+    "brake hard",
+    "brake suddenly",
+    "brake in time"
+   ]
+  },
+  {
+   "w": "pull over",
+   "pos": "phrasal verb",
+   "ipa": "/pʊl ˈoʊvər/",
+   "vi": "tấp xe vào lề",
+   "explain": "Lái xe vào sát lề đường và dừng lại.",
+   "example": "The police officer asked me to pull over.",
+   "exampleVi": "Anh cảnh sát yêu cầu tôi tấp xe vào lề.",
+   "collocations": [
+    "pull over to the side",
+    "pull over for a minute",
+    "get pulled over"
+   ]
+  },
+  {
+   "w": "dent",
+   "pos": "noun",
+   "ipa": "/dent/",
+   "vi": "vết móp",
+   "explain": "Chỗ bị lõm vào trên bề mặt kim loại sau khi va đập.",
+   "example": "Someone left a small dent in my car door at the supermarket.",
+   "exampleVi": "Ai đó để lại một vết móp nhỏ trên cửa xe tôi ở siêu thị.",
+   "collocations": [
+    "a big dent",
+    "a dent in the door",
+    "fix a dent"
+   ]
+  },
+  {
+   "w": "fault",
+   "pos": "noun",
+   "ipa": "/fɑːlt/",
+   "vi": "lỗi (trách nhiệm)",
+   "explain": "Trách nhiệm của một người khi có chuyện xấu xảy ra.",
+   "example": "It's not your fault that the train was late.",
+   "exampleVi": "Tàu trễ đâu phải lỗi của bạn.",
+   "collocations": [
+    "my fault",
+    "whose fault",
+    "not your fault"
+   ]
+  },
+  {
+   "w": "take full responsibility",
+   "pos": "verb phrase",
+   "ipa": "/teɪk fʊl rɪˌspɑːnsəˈbɪləti/",
+   "vi": "chịu hoàn toàn trách nhiệm",
+   "explain": "Nhận rằng mình phải chịu trách nhiệm cho một việc, không đổ cho ai.",
+   "example": "The manager said he would take full responsibility for the mistake.",
+   "exampleVi": "Người quản lý nói anh ấy sẽ chịu hoàn toàn trách nhiệm về sai sót đó.",
+   "collocations": [
+    "take responsibility for",
+    "accept full responsibility",
+    "full responsibility for the damage"
+   ]
+  },
+  {
+   "w": "exchange details",
+   "pos": "verb phrase",
+   "ipa": "/ɪksˈtʃeɪndʒ ˈdiːteɪlz/",
+   "vi": "trao đổi thông tin (liên lạc, bảo hiểm)",
+   "explain": "Đưa cho nhau tên, số điện thoại, thông tin bảo hiểm sau một sự việc.",
+   "example": "Did you exchange details with the other driver?",
+   "exampleVi": "Anh đã trao đổi thông tin với tài xế kia chưa?",
+   "collocations": [
+    "exchange contact details",
+    "exchange insurance details",
+    "exchange numbers"
+   ]
+  },
+  {
+   "w": "just in case",
+   "pos": "phrase",
+   "ipa": "/dʒʌst ɪn keɪs/",
+   "vi": "để phòng khi cần",
+   "explain": "Làm một việc để chuẩn bị cho tình huống có thể xảy ra.",
+   "example": "Take an umbrella, just in case it rains.",
+   "exampleVi": "Mang theo ô đi, phòng khi trời mưa.",
+   "collocations": [
+    "just in case it rains",
+    "bring it just in case",
+    "just in case you need it"
+   ]
+  },
+  {
+   "w": "file a claim",
+   "pos": "verb phrase",
+   "ipa": "/faɪl ə kleɪm/",
+   "vi": "nộp hồ sơ yêu cầu bồi thường",
+   "explain": "Chính thức yêu cầu công ty bảo hiểm trả tiền cho thiệt hại.",
+   "example": "You have thirty days to file a claim after the accident.",
+   "exampleVi": "Bạn có ba mươi ngày để nộp hồ sơ bồi thường sau vụ tai nạn.",
+   "collocations": [
+    "file an insurance claim",
+    "make a claim",
+    "the claim was approved"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

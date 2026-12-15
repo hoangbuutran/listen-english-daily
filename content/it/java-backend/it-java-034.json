@@ -1,0 +1,286 @@
+{
+ "id": "it-java-034",
+ "area": "it",
+ "group": "java-backend",
+ "order": 34,
+ "level": "upper-intermediate",
+ "topic": "database",
+ "title": "Solving the N+1 Query Problem",
+ "titleVi": "Giải quyết vấn đề N+1 query",
+ "scenario": "In a code review of a monthly invoice export job, a reviewer uses a Hibernate statistics test to expose an N+1 problem on lazy line items; a join fetch with paging turns out to be applied in memory, so they choose a two-step ID query and keep a query-count assertion.",
+ "tags": [
+  "jpa",
+  "hibernate",
+  "n-plus-one",
+  "code-review",
+  "pagination"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Senior developer (reviewer)",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Rachel, I left a comment on your invoice export PR. Before you merge it, can we talk through the query count?",
+   "vi": "Rachel, mình có để lại comment trong PR export hóa đơn của bạn. Trước khi merge, mình nói qua về số lượng query được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. It looked fine locally, though. It exported ten thousand invoices to CSV in about a minute.",
+   "vi": "Được chứ. Nhưng ở local thì trông ổn mà. Nó export mười nghìn hóa đơn ra CSV trong khoảng một phút."
+  },
+  {
+   "s": "A",
+   "en": "Locally you have ten thousand. Production creates about one point two million a month. So I wrote a small test with Hibernate statistics on, to count the statements.",
+   "vi": "Ở local bạn có mười nghìn. Production thì mỗi tháng tạo khoảng một triệu hai. Nên mình viết một test nhỏ bật Hibernate statistics lên để đếm số câu lệnh."
+  },
+  {
+   "s": "B",
+   "en": "And what did it find?",
+   "vi": "Rồi nó tìm ra gì?"
+  },
+  {
+   "s": "A",
+   "en": "For one page of five hundred invoices, five hundred and one queries. One for the page, then one per invoice when the loop calls getLineItems().",
+   "vi": "Với một trang năm trăm hóa đơn là năm trăm lẻ một query. Một cho cả trang, rồi mỗi hóa đơn thêm một query khi vòng lặp gọi getLineItems().",
+   "say": "For one page of five hundred invoices, five hundred and one queries. One for the page, then one per invoice when the loop calls get line items."
+  },
+  {
+   "s": "B",
+   "en": "Oh no, the classic N+1. I missed it because the line items are lazy, and the loop looks completely innocent.",
+   "vi": "Trời, đúng kiểu N+1 kinh điển. Mình không để ý vì line items là lazy, mà vòng lặp trông hoàn toàn vô hại.",
+   "say": "Oh no, the classic N plus one. I missed it because the line items are lazy, and the loop looks completely innocent."
+  },
+  {
+   "s": "A",
+   "en": "That's what makes it so sneaky. Nothing in that code mentions the database. The proxy fires a query the first time you touch the collection.",
+   "vi": "Đó chính là chỗ nó khó thấy. Không có gì trong đoạn code đó nhắc tới database cả. Proxy bắn ra một query ngay lần đầu bạn chạm vào collection."
+  },
+  {
+   "s": "B",
+   "en": "OK, easy fix then. I'll add a JOIN FETCH on the line items to the page query.",
+   "vi": "Được, vậy sửa dễ thôi. Mình sẽ thêm JOIN FETCH cho line items vào query lấy trang.",
+   "say": "OK, easy fix then. I'll add a join fetch on the line items to the page query."
+  },
+  {
+   "s": "A",
+   "en": "That's what I'd try first, too. But you're paging with a limit of five hundred. Did you check the log after that change?",
+   "vi": "Mình cũng sẽ thử cách đó đầu tiên. Nhưng bạn đang phân trang với limit năm trăm. Bạn đã xem log sau khi sửa chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Let me see. There's a warning: firstResult and maxResults specified with collection fetch, applying in memory. What does that mean in practice?",
+   "vi": "Để mình xem. Có một warning: firstResult và maxResults được chỉ định cùng collection fetch, áp dụng trong bộ nhớ. Thực tế điều đó nghĩa là sao?",
+   "say": "Let me see. There's a warning: first result and max results given with a collection fetch, applying in memory. What does that mean in practice?"
+  },
+  {
+   "s": "A",
+   "en": "Hibernate can't put the limit into the SQL, because one invoice now spans several rows. So it loads every matching invoice and does the paging in Java.",
+   "vi": "Hibernate không đưa limit vào SQL được, vì giờ một hóa đơn trải ra nhiều dòng. Nên nó load hết mọi hóa đơn khớp điều kiện rồi phân trang trong Java."
+  },
+  {
+   "s": "B",
+   "en": "Every matching invoice? That's over a million objects on the heap. That's worse than the original problem.",
+   "vi": "Mọi hóa đơn khớp điều kiện? Vậy là hơn một triệu object trên heap. Còn tệ hơn vấn đề ban đầu."
+  },
+  {
+   "s": "A",
+   "en": "Much worse. Five hundred and one queries make the job slow, but a full heap takes the whole pod down.",
+   "vi": "Tệ hơn nhiều. Năm trăm lẻ một query làm job chạy chậm, còn heap đầy thì kéo sập cả pod."
+  },
+  {
+   "s": "B",
+   "en": "So what are the options? Batch fetching?",
+   "vi": "Vậy có những lựa chọn nào? Batch fetching à?"
+  },
+  {
+   "s": "A",
+   "en": "That's one. With a batch size of a hundred, Hibernate loads line items for a hundred invoices at once. Six queries per page, not five hundred and one.",
+   "vi": "Đó là một cách. Với batch size một trăm, Hibernate load line items cho một trăm hóa đơn mỗi lần. Mỗi trang sáu query thay vì năm trăm lẻ một."
+  },
+  {
+   "s": "B",
+   "en": "Not bad. And the other option?",
+   "vi": "Không tệ. Còn lựa chọn kia?"
+  },
+  {
+   "s": "A",
+   "en": "Two steps. First, select only the invoice IDs for the page, with the limit. Then load those invoices with a join fetch by that ID list.",
+   "vi": "Hai bước. Đầu tiên chỉ select ID của hóa đơn cho trang đó, kèm limit. Sau đó load các hóa đơn đó bằng join fetch theo danh sách ID vừa lấy."
+  },
+  {
+   "s": "B",
+   "en": "So two queries per page, and the paging stays in the database. I prefer that, it's explicit. Batch fetching feels like a global setting someone could quietly change.",
+   "vi": "Vậy mỗi trang hai query, và việc phân trang vẫn nằm ở database. Mình thích cách này hơn, nó rõ ràng. Batch fetching giống một setting toàn cục mà ai đó có thể lặng lẽ thay đổi."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. And please keep my statistics test in the PR, with an assertion on the query count.",
+   "vi": "Đồng ý. Và bạn giữ lại cái test statistics của mình trong PR nhé, kèm assertion cho số lượng query."
+  },
+  {
+   "s": "B",
+   "en": "Good idea. If someone breaks it later, the build fails instead of production. I'll push the changes this afternoon.",
+   "vi": "Ý hay. Nếu sau này ai làm hỏng thì build fail chứ không phải production. Chiều nay mình sẽ push thay đổi."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "talk through",
+   "pos": "phrasal verb",
+   "ipa": "/tɑːk θruː/",
+   "vi": "nói qua, giải thích từng bước",
+   "explain": "Cùng nhau đi qua một vấn đề hoặc kế hoạch một cách chi tiết.",
+   "example": "Can you talk through the rollback steps before we start the release?",
+   "exampleVi": "Bạn nói qua các bước rollback trước khi mình bắt đầu release được không?",
+   "collocations": [
+    "talk through the plan",
+    "talk someone through",
+    "talk it through"
+   ]
+  },
+  {
+   "w": "query count",
+   "pos": "noun phrase",
+   "ipa": "/ˈkwɪri kaʊnt/",
+   "vi": "số lượng query",
+   "explain": "Số câu SQL mà một request hoặc một job gửi xuống database.",
+   "example": "Our integration test fails if the query count for the endpoint goes above three.",
+   "exampleVi": "Integration test của tụi mình sẽ fail nếu số lượng query của endpoint vượt quá ba.",
+   "collocations": [
+    "assert the query count",
+    "high query count",
+    "reduce the query count"
+   ]
+  },
+  {
+   "w": "sneaky",
+   "pos": "adjective",
+   "ipa": "/ˈsniːki/",
+   "vi": "khó phát hiện, lén lút",
+   "explain": "Chỉ một lỗi ẩn kín, không lộ ra khi đọc code bình thường.",
+   "example": "Time zone bugs are sneaky because they only show up around midnight.",
+   "exampleVi": "Bug múi giờ rất khó phát hiện vì nó chỉ xuất hiện quanh nửa đêm.",
+   "collocations": [
+    "a sneaky bug",
+    "sneaky problem",
+    "pretty sneaky"
+   ]
+  },
+  {
+   "w": "proxy",
+   "pos": "noun",
+   "ipa": "/ˈprɑːksi/",
+   "vi": "proxy, đối tượng đại diện",
+   "explain": "Đối tượng giả Hibernate tạo ra thay cho dữ liệu thật, chỉ chạy query khi được truy cập lần đầu.",
+   "example": "The debugger showed a proxy instead of the real customer object.",
+   "exampleVi": "Debugger hiện ra một proxy thay vì object customer thật.",
+   "collocations": [
+    "a Hibernate proxy",
+    "initialize the proxy",
+    "uninitialized proxy"
+   ]
+  },
+  {
+   "w": "join fetch",
+   "pos": "noun phrase",
+   "ipa": "/dʒɔɪn fetʃ/",
+   "vi": "load kèm bằng câu join (join fetch)",
+   "explain": "Cú pháp trong JPQL để load luôn association bằng một câu join, thay vì query riêng.",
+   "example": "A join fetch on the author removed hundreds of extra queries from the feed.",
+   "exampleVi": "Một join fetch trên author đã loại bỏ hàng trăm query thừa khỏi feed.",
+   "collocations": [
+    "use a join fetch",
+    "left join fetch",
+    "join fetch the collection"
+   ]
+  },
+  {
+   "w": "in memory",
+   "pos": "prepositional phrase",
+   "ipa": "/ɪn ˈmeməri/",
+   "vi": "trong bộ nhớ",
+   "explain": "Xử lý dữ liệu trong RAM của ứng dụng thay vì để database làm.",
+   "example": "Sorting ten million rows in memory is a fast way to crash the service.",
+   "exampleVi": "Sắp xếp mười triệu dòng trong bộ nhớ là cách nhanh nhất để làm sập service.",
+   "collocations": [
+    "apply in memory",
+    "sort in memory",
+    "keep it in memory"
+   ]
+  },
+  {
+   "w": "batch fetching",
+   "pos": "noun phrase",
+   "ipa": "/bætʃ ˈfetʃɪŋ/",
+   "vi": "batch fetching, load theo lô",
+   "explain": "Hibernate gom nhiều ID lại và load association của chúng trong một query với điều kiện IN.",
+   "example": "Batch fetching cut the number of queries on the dashboard from two hundred to five.",
+   "exampleVi": "Batch fetching giảm số query trên dashboard từ hai trăm xuống còn năm.",
+   "collocations": [
+    "enable batch fetching",
+    "set a batch size",
+    "rely on batch fetching"
+   ]
+  },
+  {
+   "w": "explicit",
+   "pos": "adjective",
+   "ipa": "/ɪkˈsplɪsɪt/",
+   "vi": "rõ ràng, tường minh",
+   "explain": "Được viết ra trực tiếp trong code, không phụ thuộc vào cấu hình ẩn.",
+   "example": "I prefer an explicit timeout in the client instead of relying on the library default.",
+   "exampleVi": "Mình thích đặt timeout tường minh trong client hơn là dựa vào giá trị mặc định của thư viện.",
+   "collocations": [
+    "make it explicit",
+    "explicit about",
+    "explicit configuration"
+   ]
+  },
+  {
+   "w": "assertion",
+   "pos": "noun",
+   "ipa": "/əˈsɝːʃən/",
+   "vi": "assertion, câu kiểm tra trong test",
+   "explain": "Câu lệnh trong test khẳng định một điều kiện phải đúng, nếu sai thì test fail.",
+   "example": "The test passed because it had no assertion on the response body.",
+   "exampleVi": "Test pass vì nó không có assertion nào cho response body.",
+   "collocations": [
+    "add an assertion",
+    "assertion fails",
+    "an assertion on"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "An Introduction to Hibernate 6 (Tuning and performance)",
+   "url": "https://docs.hibernate.org/orm/6.6/introduction/html_single/Hibernate_Introduction.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Hibernate ORM 6.6 User Guide",
+   "url": "https://docs.hibernate.org/orm/6.6/userguide/html_single/Hibernate_User_Guide.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

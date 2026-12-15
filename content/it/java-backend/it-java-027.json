@@ -1,0 +1,292 @@
+{
+ "id": "it-java-027",
+ "area": "it",
+ "group": "java-backend",
+ "order": 27,
+ "level": "advanced",
+ "topic": "rest-api",
+ "title": "Handling Concurrent API Requests",
+ "titleVi": "Xử lý các request API đồng thời",
+ "scenario": "Two support agents overwrite each other's edits to a customer address; a tech lead and a developer rule out row locks and add ETags with If-Match, four twelve and four twenty-eight responses, an explicit version check before the update, and a UI that asks agents to reapply their change.",
+ "tags": [
+  "rest-api",
+  "concurrency",
+  "lost-update",
+  "etag",
+  "optimistic-locking",
+  "spring-boot"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sophie",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Minh, about yesterday's support ticket. Two agents edited the same customer's address, and one of the changes just vanished.",
+   "vi": "Minh, về cái ticket support hôm qua. Hai nhân viên cùng sửa địa chỉ của một khách hàng, và một trong hai thay đổi biến mất luôn."
+  },
+  {
+   "s": "B",
+   "en": "I saw it. The first agent fixed the zip code, the second added an apartment number a minute later, and only the apartment number survived.",
+   "vi": "Em thấy rồi chị. Người thứ nhất sửa mã bưu điện, người thứ hai thêm số căn hộ một phút sau đó, và chỉ có số căn hộ là còn lại."
+  },
+  {
+   "s": "A",
+   "en": "A classic lost update. Both forms loaded the old address, and the second save overwrote everything the first one changed.",
+   "vi": "Một ca lost update kinh điển. Cả hai form đều load địa chỉ cũ, và lần lưu thứ hai ghi đè lên mọi thứ lần đầu đã sửa."
+  },
+  {
+   "s": "B",
+   "en": "I'm a bit surprised, though. The customer entity has a version column. Shouldn't optimistic locking have caught that?",
+   "vi": "Nhưng em hơi bất ngờ. Entity customer có cột version mà. Lẽ ra optimistic locking phải bắt được chứ ạ?"
+  },
+  {
+   "s": "A",
+   "en": "It only protects the few milliseconds inside one request. Our PUT handler loads the entity fresh, copies the form over it and saves, so the version always matches.",
+   "vi": "Nó chỉ bảo vệ vài mili giây bên trong một request thôi. Handler PUT của mình load entity mới, chép dữ liệu form lên rồi lưu, nên version lúc nào cũng khớp.",
+   "say": "It only protects the few milliseconds inside one request. Our put handler loads the entity fresh, copies the form over it and saves, so the version always matches."
+  },
+  {
+   "s": "B",
+   "en": "Right, the conflict happened in the minutes between opening the form and pressing save. The server never saw the old version.",
+   "vi": "Đúng rồi, xung đột xảy ra trong mấy phút giữa lúc mở form và lúc bấm lưu. Server chưa bao giờ thấy version cũ."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. So the client has to send back the version it started from.",
+   "vi": "Chính xác. Vậy client phải gửi lại version mà nó bắt đầu chỉnh sửa."
+  },
+  {
+   "s": "B",
+   "en": "What about locking the row instead? A select for update when the agent opens the form?",
+   "vi": "Hay mình lock dòng đó luôn hả chị? Chạy select for update khi nhân viên mở form?"
+  },
+  {
+   "s": "A",
+   "en": "A database lock only lives as long as the transaction. We'd have to hold one open while someone goes for coffee. That doesn't scale.",
+   "vi": "Lock trong database chỉ tồn tại trong suốt transaction thôi. Mình sẽ phải giữ transaction mở trong lúc ai đó đi pha cà phê. Cách đó không scale được."
+  },
+  {
+   "s": "B",
+   "en": "Fair enough. So we put the version in an ETag on the GET response, and the client sends it back in an If-Match header?",
+   "vi": "Cũng phải. Vậy mình đặt version vào ETag trong response của GET, rồi client gửi lại nó trong header If-Match?",
+   "say": "Fair enough. So we put the version in an E tag on the get response, and the client sends it back in an if match header?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. If it doesn't match the current version, we return four twelve, Precondition Failed, and change nothing.",
+   "vi": "Đúng. Nếu nó không khớp với version hiện tại, mình trả bốn một hai, Precondition Failed, và không thay đổi gì cả."
+  },
+  {
+   "s": "B",
+   "en": "And if a client doesn't send If-Match at all? A few older scripts call this endpoint too.",
+   "vi": "Còn nếu client không gửi If-Match thì sao? Có vài script cũ cũng gọi endpoint này.",
+   "say": "And if a client doesn't send if match at all? A few older scripts call this endpoint too."
+  },
+  {
+   "s": "A",
+   "en": "For this resource I'd require it and answer four twenty-eight. If the check is optional, someone will skip it.",
+   "vi": "Với resource này chị sẽ bắt buộc nó và trả bốn hai tám. Nếu bước kiểm tra là tùy chọn, kiểu gì cũng có người bỏ qua."
+  },
+  {
+   "s": "B",
+   "en": "One detail in the code. I shouldn't just copy the client's version into the managed entity, should I? Hibernate expects to own that field.",
+   "vi": "Có một chi tiết trong code. Em không nên chép thẳng version của client vào managed entity đúng không chị? Hibernate muốn tự quản lý field đó."
+  },
+  {
+   "s": "A",
+   "en": "Right. Compare it explicitly and throw before touching anything. The version annotation still guards the tiny window between our read and our update.",
+   "vi": "Đúng. So sánh một cách tường minh và throw exception trước khi đụng vào bất cứ thứ gì. Annotation version vẫn bảo vệ khoảng thời gian rất ngắn giữa lúc mình đọc và lúc mình update."
+  },
+  {
+   "s": "B",
+   "en": "And if a save still slips through that window, we get an optimistic locking failure. We should map that to four twelve too, not a five hundred.",
+   "vi": "Còn nếu một lần lưu vẫn lọt qua khoảng đó thì mình sẽ gặp lỗi optimistic locking. Mình cũng nên map nó sang bốn một hai, chứ không phải năm trăm."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. The last piece is the UI. When an agent gets a four twelve, show the latest address and let them reapply their change.",
+   "vi": "Đồng ý. Phần cuối là UI. Khi nhân viên nhận bốn một hai, hiện địa chỉ mới nhất và để họ áp dụng lại thay đổi của mình."
+  },
+  {
+   "s": "B",
+   "en": "I'll talk to the front-end team. Product might ask why we don't merge the changes automatically, though.",
+   "vi": "Em sẽ nói với team frontend. Nhưng bên product có thể sẽ hỏi sao mình không tự động gộp các thay đổi."
+  },
+  {
+   "s": "A",
+   "en": "Merging addresses field by field sounds clever, but it can produce an address nobody actually typed. Let's keep it simple and explicit.",
+   "vi": "Gộp địa chỉ theo từng field nghe thì hay, nhưng có thể tạo ra một địa chỉ mà chẳng ai thực sự gõ. Mình cứ giữ cho đơn giản và rõ ràng."
+  },
+  {
+   "s": "B",
+   "en": "Makes sense. I'll start with the customer endpoints, then check order notes, since they follow the same pattern.",
+   "vi": "Hợp lý ạ. Em sẽ làm các endpoint customer trước, rồi kiểm tra phần ghi chú order, vì nó cũng theo đúng kiểu đó."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "vanished",
+   "pos": "verb (past)",
+   "ipa": "/ˈvænɪʃt/",
+   "vi": "biến mất",
+   "explain": "Biến mất hoàn toàn mà không để lại dấu vết, thường là bất ngờ.",
+   "example": "After the restart, the queued jobs had vanished from the dashboard.",
+   "exampleVi": "Sau khi khởi động lại, các job đang chờ đã biến mất khỏi dashboard.",
+   "collocations": [
+    "vanished without a trace",
+    "simply vanished",
+    "the data vanished"
+   ]
+  },
+  {
+   "w": "lost update",
+   "pos": "noun phrase",
+   "ipa": "/lɔːst ˈʌpdeɪt/",
+   "vi": "lost update, mất cập nhật do ghi đè",
+   "explain": "Lỗi khi hai người cùng sửa một dữ liệu và lần lưu sau âm thầm ghi đè lần lưu trước.",
+   "example": "Without a version check, two quick edits can cause a lost update.",
+   "exampleVi": "Nếu không kiểm tra version, hai lần sửa nhanh liên tiếp có thể gây mất cập nhật.",
+   "collocations": [
+    "prevent a lost update",
+    "the lost update problem",
+    "a silent lost update"
+   ]
+  },
+  {
+   "w": "overwrote",
+   "pos": "verb (past)",
+   "ipa": "/ˌoʊvərˈroʊt/",
+   "vi": "ghi đè lên",
+   "explain": "Thay dữ liệu cũ bằng dữ liệu mới, làm mất dữ liệu cũ.",
+   "example": "The import overwrote the prices that the team had fixed by hand.",
+   "exampleVi": "Đợt import đã ghi đè lên những giá mà team đã sửa bằng tay.",
+   "collocations": [
+    "overwrite a file",
+    "overwrite someone's changes",
+    "accidentally overwrote"
+   ]
+  },
+  {
+   "w": "doesn't scale",
+   "pos": "verb phrase",
+   "ipa": "/ˈdʌzənt skeɪl/",
+   "vi": "không mở rộng được",
+   "explain": "Cách làm chạy được khi nhỏ nhưng sẽ hỏng hoặc quá tốn kém khi số người dùng hay dữ liệu tăng lên.",
+   "example": "Checking every order by hand works today, but it doesn't scale.",
+   "exampleVi": "Kiểm tra từng order bằng tay thì hôm nay còn được, nhưng sẽ không mở rộng được.",
+   "collocations": [
+    "that doesn't scale",
+    "an approach that doesn't scale",
+    "won't scale"
+   ]
+  },
+  {
+   "w": "precondition",
+   "pos": "noun",
+   "ipa": "/ˌpriːkənˈdɪʃən/",
+   "vi": "điều kiện tiên quyết",
+   "explain": "Điều kiện phải đúng thì thao tác mới được thực hiện, ví dụ version phải khớp.",
+   "example": "The request includes a precondition, so the server only updates an unchanged record.",
+   "exampleVi": "Request có kèm một điều kiện tiên quyết, nên server chỉ cập nhật bản ghi chưa bị đổi.",
+   "collocations": [
+    "a precondition fails",
+    "check a precondition",
+    "precondition required"
+   ]
+  },
+  {
+   "w": "managed entity",
+   "pos": "noun phrase",
+   "ipa": "/ˈmænɪdʒd ˈentəti/",
+   "vi": "managed entity, entity đang được quản lý",
+   "explain": "Entity đang nằm trong persistence context, mọi thay đổi trên nó sẽ được Hibernate theo dõi và ghi xuống.",
+   "example": "Changing a managed entity inside a transaction is enough to trigger an update.",
+   "exampleVi": "Chỉ cần sửa một managed entity trong transaction là đủ để sinh ra lệnh update.",
+   "collocations": [
+    "a managed entity",
+    "detach a managed entity",
+    "modify a managed entity"
+   ]
+  },
+  {
+   "w": "slips through",
+   "pos": "phrasal verb",
+   "ipa": "/slɪps θruː/",
+   "vi": "lọt qua",
+   "explain": "Đi qua được một lớp kiểm tra mà lẽ ra phải bị chặn lại.",
+   "example": "An invalid order slips through whenever the validator skips empty fields.",
+   "exampleVi": "Order không hợp lệ sẽ lọt qua mỗi khi validator bỏ qua các field rỗng.",
+   "collocations": [
+    "slip through the cracks",
+    "slip through validation",
+    "let a bug slip through"
+   ]
+  },
+  {
+   "w": "reapply",
+   "pos": "verb",
+   "ipa": "/ˌriːəˈplaɪ/",
+   "vi": "áp dụng lại",
+   "explain": "Thực hiện lại thay đổi của mình trên phiên bản dữ liệu mới nhất.",
+   "example": "After the rebase, you'll need to reapply your config changes.",
+   "exampleVi": "Sau khi rebase, bạn sẽ cần áp dụng lại các thay đổi config của mình.",
+   "collocations": [
+    "reapply a change",
+    "reapply the patch",
+    "reapply the settings"
+   ]
+  },
+  {
+   "w": "keep it simple",
+   "pos": "expression",
+   "ipa": "/kiːp ɪt ˈsɪmpəl/",
+   "vi": "giữ cho đơn giản",
+   "explain": "Lời khuyên chọn giải pháp dễ hiểu, dễ bảo trì thay vì phức tạp.",
+   "example": "We could build a plugin system, but let's keep it simple for version one.",
+   "exampleVi": "Mình có thể làm hệ thống plugin, nhưng cứ giữ cho đơn giản ở version một.",
+   "collocations": [
+    "keep it simple for now",
+    "let's keep it simple",
+    "keep things simple"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "RFC 9110: HTTP Semantics (Conditional Requests)",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+   "license": "IETF Trust Legal Provisions — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "RFC 6585: Additional HTTP Status Codes (428 Precondition Required)",
+   "url": "https://www.rfc-editor.org/rfc/rfc6585.html",
+   "license": "IETF Trust Legal Provisions — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Framework Reference: HTTP Caching (ETag)",
+   "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-caching.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

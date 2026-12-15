@@ -1,0 +1,234 @@
+{
+ "id": "gen-010",
+ "area": "general",
+ "group": "beginner",
+ "order": 110,
+ "level": "beginner",
+ "topic": null,
+ "title": "Ordering a Pizza by Phone",
+ "titleVi": "Gọi điện đặt pizza",
+ "scenario": "Kate calls a pizza shop to order a large pizza for delivery, but the wait is long, so she decides to pick it up herself.",
+ "tags": [
+  "food",
+  "ordering",
+  "phone",
+  "delivery"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sam",
+   "gender": "male",
+   "role": "Pizza shop worker",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Kate",
+   "gender": "female",
+   "role": "Customer",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi, Tony's Pizza. Pickup or delivery?",
+   "vi": "Xin chào, tiệm pizza Tony nghe ạ. Chị lấy tại tiệm hay giao tận nơi ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Delivery, please. I'd like a large pizza.",
+   "vi": "Giao tận nơi nhé. Cho tôi một cái pizza cỡ lớn."
+  },
+  {
+   "s": "A",
+   "en": "Sure. What kind would you like?",
+   "vi": "Dạ vâng. Chị muốn loại nào ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Half chicken and half vegetable, please.",
+   "vi": "Một nửa gà, một nửa rau củ nhé."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Any extra toppings?",
+   "vi": "Dạ. Chị có muốn thêm topping gì không ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Extra cheese, please. But no onions on the chicken side.",
+   "vi": "Thêm phô mai nhé. Nhưng nửa gà thì đừng bỏ hành."
+  },
+  {
+   "s": "A",
+   "en": "Got it. Would you like garlic bread with that?",
+   "vi": "Dạ rõ. Chị có muốn thêm bánh mì bơ tỏi không ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Sure, one garlic bread. How much is that?",
+   "vi": "Được, một phần bánh mì bơ tỏi. Hết bao nhiêu vậy anh?"
+  },
+  {
+   "s": "A",
+   "en": "Twenty-two dollars. And what's your address?",
+   "vi": "Dạ, hai mươi hai đô. Địa chỉ của chị là gì ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Fifteen Maple Street, apartment six.",
+   "vi": "Số mười lăm đường Maple, căn hộ số sáu."
+  },
+  {
+   "s": "A",
+   "en": "Thank you. It'll be there in about forty minutes.",
+   "vi": "Cảm ơn chị. Khoảng bốn mươi phút nữa bánh sẽ tới ạ."
+  },
+  {
+   "s": "B",
+   "en": "Forty minutes? That's a long time. My kids are hungry.",
+   "vi": "Bốn mươi phút á? Lâu quá. Mấy đứa nhỏ nhà tôi đói rồi."
+  },
+  {
+   "s": "A",
+   "en": "Sorry, it's a busy night. Pickup is only fifteen minutes.",
+   "vi": "Xin lỗi chị, tối nay đông khách quá. Nếu chị tự qua lấy thì chỉ mười lăm phút thôi."
+  },
+  {
+   "s": "B",
+   "en": "Your shop is close to me. Okay, I'll pick it up.",
+   "vi": "Tiệm cũng gần nhà tôi. Được, tôi sẽ qua lấy."
+  },
+  {
+   "s": "A",
+   "en": "Great. Then it's twenty dollars. There's no delivery fee.",
+   "vi": "Dạ vâng. Vậy chị chỉ trả hai mươi đô thôi, không mất phí giao hàng ạ."
+  },
+  {
+   "s": "B",
+   "en": "Even better. See you soon!",
+   "vi": "Vậy thì càng tốt. Lát gặp anh nhé!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "pickup",
+   "pos": "noun",
+   "ipa": "/ˈpɪkʌp/",
+   "vi": "tự đến lấy (đồ đặt trước)",
+   "explain": "Khách tự đến cửa hàng để lấy món đã đặt, không cần giao.",
+   "example": "The shop offers pickup and delivery.",
+   "exampleVi": "Cửa hàng có cả dịch vụ tự đến lấy và giao tận nơi.",
+   "collocations": [
+    "pickup or delivery",
+    "order for pickup",
+    "ready for pickup"
+   ]
+  },
+  {
+   "w": "delivery",
+   "pos": "noun",
+   "ipa": "/dɪˈlɪvəri/",
+   "vi": "giao hàng tận nơi",
+   "explain": "Dịch vụ mang đồ ăn hoặc hàng hóa đến tận nhà.",
+   "example": "Is delivery free if I order two pizzas?",
+   "exampleVi": "Đặt hai cái pizza thì có được giao miễn phí không?",
+   "collocations": [
+    "free delivery",
+    "order for delivery",
+    "home delivery"
+   ]
+  },
+  {
+   "w": "What kind",
+   "pos": "question phrase",
+   "ipa": "/wʌt kaɪnd/",
+   "vi": "loại nào",
+   "explain": "Dùng để hỏi người khác chọn loại gì.",
+   "example": "What kind of music do you like?",
+   "exampleVi": "Bạn thích loại nhạc nào?",
+   "collocations": [
+    "what kind of",
+    "what kind would you like",
+    "any kind"
+   ]
+  },
+  {
+   "w": "toppings",
+   "pos": "noun",
+   "ipa": "/ˈtɑːpɪŋz/",
+   "vi": "nhân phủ bên trên (topping)",
+   "explain": "Những thứ rắc hoặc phủ lên mặt pizza, kem, trà sữa…",
+   "example": "My favorite pizza toppings are mushrooms and ham.",
+   "exampleVi": "Topping pizza mình thích nhất là nấm và giăm bông.",
+   "collocations": [
+    "extra toppings",
+    "pizza toppings",
+    "choose your toppings"
+   ]
+  },
+  {
+   "w": "extra cheese",
+   "pos": "noun phrase",
+   "ipa": "/ˌekstrə ˈtʃiːz/",
+   "vi": "thêm phô mai",
+   "explain": "Extra nghĩa là thêm nhiều hơn mức bình thường.",
+   "example": "Can I get a burger with extra cheese?",
+   "exampleVi": "Cho tôi một cái burger thêm phô mai nhé.",
+   "collocations": [
+    "extra cheese",
+    "extra sauce",
+    "for an extra dollar"
+   ]
+  },
+  {
+   "w": "garlic bread",
+   "pos": "noun phrase",
+   "ipa": "/ˌɡɑːrlɪk ˈbred/",
+   "vi": "bánh mì bơ tỏi",
+   "explain": "Bánh mì nướng với bơ và tỏi, thường ăn kèm pizza hoặc mì Ý.",
+   "example": "We shared some garlic bread before the pasta came.",
+   "exampleVi": "Tụi mình ăn chung ít bánh mì bơ tỏi trong lúc chờ mì Ý.",
+   "collocations": [
+    "a side of garlic bread",
+    "cheesy garlic bread",
+    "warm garlic bread"
+   ]
+  },
+  {
+   "w": "pick it up",
+   "pos": "phrasal verb",
+   "ipa": "/pɪk ɪt ʌp/",
+   "vi": "đến lấy",
+   "explain": "Tự đi đến một nơi để lấy món đồ.",
+   "example": "Your jacket is ready. You can pick it up after five.",
+   "exampleVi": "Áo khoác của chị xong rồi. Sau năm giờ chị đến lấy được.",
+   "collocations": [
+    "pick it up",
+    "pick up an order",
+    "pick up the kids"
+   ]
+  },
+  {
+   "w": "delivery fee",
+   "pos": "noun phrase",
+   "ipa": "/dɪˈlɪvəri fiː/",
+   "vi": "phí giao hàng",
+   "explain": "Số tiền trả thêm để được giao đồ tận nơi.",
+   "example": "The delivery fee is three dollars on weekends.",
+   "exampleVi": "Cuối tuần phí giao hàng là ba đô.",
+   "collocations": [
+    "no delivery fee",
+    "pay a delivery fee",
+    "add a delivery fee"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

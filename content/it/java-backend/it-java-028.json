@@ -1,0 +1,286 @@
+{
+ "id": "it-java-028",
+ "area": "it",
+ "group": "java-backend",
+ "order": 28,
+ "level": "upper-intermediate",
+ "topic": "rest-api",
+ "title": "Designing Consistent API Responses",
+ "titleVi": "Thiết kế response API nhất quán",
+ "scenario": "A frontend lead tells a backend lead that every service formats dates, money, wrappers and null fields differently; they agree on ISO dates in UTC, integer minor units with a currency, plain single resources, a common list shape, explicit nulls and a shared Jackson starter with CI checks.",
+ "tags": [
+  "rest-api",
+  "api-design",
+  "json",
+  "jackson",
+  "consistency",
+  "frontend"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "Frontend lead",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Backend lead",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Tuan, before we start the new checkout screens, can we talk about API responses? My team spends half its time writing adapters.",
+   "vi": "Tuấn, trước khi bắt đầu các màn hình checkout mới, mình bàn chuyện response của API được không? Team mình mất nửa thời gian chỉ để viết adapter."
+  },
+  {
+   "s": "B",
+   "en": "Sure. Which services are the worst?",
+   "vi": "Được chứ. Service nào tệ nhất?"
+  },
+  {
+   "s": "A",
+   "en": "Orders sends dates as numbers, epoch milliseconds. Customers sends date strings with no time zone. And payments sends amounts as floats.",
+   "vi": "Orders gửi ngày dưới dạng số, epoch milliseconds. Customers gửi chuỗi ngày không có múi giờ. Còn payments gửi số tiền dưới dạng float."
+  },
+  {
+   "s": "B",
+   "en": "Floats for money? Ouch. Add up a few prices in floating point, and the total can easily come out a cent off.",
+   "vi": "Dùng float cho tiền á? Trời ạ. Cộng vài giá tiền bằng float là tổng rất dễ bị lệch một cent."
+  },
+  {
+   "s": "A",
+   "en": "It already did, on a receipt. Also, some endpoints wrap everything in a data object and others return the plain resource.",
+   "vi": "Chuyện đó xảy ra rồi, trên một tờ hóa đơn. Ngoài ra, có endpoint bọc mọi thứ trong một object data, có endpoint lại trả resource trơn."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Let's agree on the rules now and fix the services one by one. Dates first: ISO format with an offset, always in UTC.",
+   "vi": "Ok. Mình thống nhất quy tắc ngay bây giờ rồi sửa từng service một. Ngày tháng trước: định dạng ISO có offset, luôn ở UTC.",
+   "say": "Okay. Let's agree on the rules now and fix the services one by one. Dates first: I S O format with an offset, always in U T C."
+  },
+  {
+   "s": "A",
+   "en": "Works for us. But why does orders send numbers? I thought Spring Boot writes dates as strings by default.",
+   "vi": "Bên mình ổn. Nhưng sao orders lại gửi số? Mình tưởng Spring Boot mặc định ghi ngày dưới dạng chuỗi."
+  },
+  {
+   "s": "B",
+   "en": "It does. Someone turned the write-dates-as-timestamps feature back on in that service years ago. We'll just remove that property.",
+   "vi": "Đúng là vậy. Có người đã bật lại tính năng write dates as timestamps trong service đó từ mấy năm trước. Mình chỉ cần xóa property đó đi.",
+   "say": "It does. Someone turned the write dates as timestamps feature back on in that service years ago. We'll just remove that property."
+  },
+  {
+   "s": "A",
+   "en": "Good. For money, would you send a decimal string, or an integer in cents?",
+   "vi": "Tốt. Còn tiền thì bạn sẽ gửi chuỗi số thập phân, hay số nguyên tính bằng cent?"
+  },
+  {
+   "s": "B",
+   "en": "An integer in minor units, plus a currency code. Some currencies have no cents at all, so the code tells you how to format it.",
+   "vi": "Số nguyên theo đơn vị nhỏ nhất, kèm mã tiền tệ. Có những loại tiền không có cent, nên mã tiền tệ cho bạn biết phải format thế nào."
+  },
+  {
+   "s": "A",
+   "en": "Fine. Now the wrapper. Honestly, I'd like everything wrapped in a data object, so every response has the same shape.",
+   "vi": "Được. Giờ tới wrapper. Nói thật, mình muốn mọi thứ đều bọc trong object data, để response nào cũng có cùng một hình dạng."
+  },
+  {
+   "s": "B",
+   "en": "I'd push back on that for single resources. The status code and headers already carry the metadata. A wrapper is just one more layer you unwrap every time.",
+   "vi": "Với resource đơn lẻ thì mình không đồng ý lắm. Status code và header đã mang metadata rồi. Wrapper chỉ là thêm một lớp mà lần nào bạn cũng phải bóc ra."
+  },
+  {
+   "s": "A",
+   "en": "But lists need metadata somewhere, like the cursor for the next page.",
+   "vi": "Nhưng danh sách thì cần chỗ để metadata, ví dụ cursor cho trang tiếp theo."
+  },
+  {
+   "s": "B",
+   "en": "Agreed, so lists return an object with items and a next cursor, and single resources come back plain. Predictable, but not noisy.",
+   "vi": "Đồng ý, vậy danh sách trả về một object gồm items và next cursor, còn resource đơn lẻ thì trả trơn. Dễ đoán mà không rườm rà."
+  },
+  {
+   "s": "A",
+   "en": "What about null fields? Sometimes they're missing, sometimes they're null. Our TypeScript types end up full of optional fields.",
+   "vi": "Còn field null thì sao? Lúc thì không có, lúc thì là null. Type TypeScript của bọn mình toàn field optional."
+  },
+  {
+   "s": "B",
+   "en": "Let's always include them. A field that's null is clearer than a field that might or might not be there.",
+   "vi": "Mình luôn trả chúng ra. Một field có giá trị null rõ ràng hơn một field lúc có lúc không."
+  },
+  {
+   "s": "A",
+   "en": "And errors? Do they change too?",
+   "vi": "Còn lỗi thì sao? Có phải đổi luôn không?"
+  },
+  {
+   "s": "B",
+   "en": "No, every service already returns problem details for errors. That part is in good shape.",
+   "vi": "Không, service nào cũng đã trả lỗi theo chuẩn problem details rồi. Phần đó đang ổn."
+  },
+  {
+   "s": "A",
+   "en": "Great. So how do we stop all this from drifting again in six months?",
+   "vi": "Tuyệt. Vậy làm sao để mọi thứ không lệch đi nữa sau sáu tháng?"
+  },
+  {
+   "s": "B",
+   "en": "A small shared starter with the Jackson settings, plus a CI check that lints every OpenAPI spec against these rules. I'll write the rules up this week.",
+   "vi": "Một starter dùng chung nhỏ chứa cấu hình Jackson, cộng thêm một bước kiểm tra trong CI để lint mọi OpenAPI spec theo các quy tắc này. Tuần này mình sẽ viết các quy tắc ra.",
+   "say": "A small shared starter with the Jackson settings, plus a CI check that lints every open API spec against these rules. I'll write the rules up this week."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "one by one",
+   "pos": "adverb phrase",
+   "ipa": "/ˌwʌn baɪ ˈwʌn/",
+   "vi": "lần lượt từng cái một",
+   "explain": "Làm từng phần một theo thứ tự, không làm tất cả cùng lúc.",
+   "example": "We migrated the services one by one, so a mistake only hit one team.",
+   "exampleVi": "Tụi mình migrate từng service một, nên nếu sai thì chỉ ảnh hưởng một team.",
+   "collocations": [
+    "fix them one by one",
+    "go through them one by one",
+    "migrate one by one"
+   ]
+  },
+  {
+   "w": "offset",
+   "pos": "noun",
+   "ipa": "/ˈɔːfset/",
+   "vi": "độ lệch múi giờ",
+   "explain": "Ở đây là phần chênh lệch so với giờ UTC được ghi kèm theo thời gian, ví dụ cộng bảy giờ.",
+   "example": "Without an offset, nobody knows which time zone the timestamp is in.",
+   "exampleVi": "Không có độ lệch múi giờ thì chẳng ai biết thời điểm đó thuộc múi giờ nào.",
+   "collocations": [
+    "a UTC offset",
+    "include the offset",
+    "a time zone offset"
+   ]
+  },
+  {
+   "w": "minor units",
+   "pos": "noun phrase",
+   "ipa": "/ˈmaɪnər ˈjuːnɪts/",
+   "vi": "đơn vị tiền tệ nhỏ nhất",
+   "explain": "Đơn vị nhỏ nhất của một loại tiền, ví dụ cent của đô la, dùng để lưu tiền dưới dạng số nguyên.",
+   "example": "The ledger stores every amount in minor units to avoid rounding errors.",
+   "exampleVi": "Sổ cái lưu mọi số tiền theo đơn vị nhỏ nhất để tránh lỗi làm tròn.",
+   "collocations": [
+    "amounts in minor units",
+    "convert to minor units",
+    "store minor units"
+   ]
+  },
+  {
+   "w": "push back on",
+   "pos": "phrasal verb",
+   "ipa": "/pʊʃ bæk ɑːn/",
+   "vi": "phản đối, không đồng ý với",
+   "explain": "Lịch sự bày tỏ ý kiến trái chiều với một đề xuất.",
+   "example": "Don't be afraid to push back on a deadline if testing isn't finished.",
+   "exampleVi": "Đừng ngại phản đối deadline nếu phần kiểm thử chưa xong.",
+   "collocations": [
+    "push back on a request",
+    "push back on the scope",
+    "push back on a decision"
+   ]
+  },
+  {
+   "w": "wrapper",
+   "pos": "noun",
+   "ipa": "/ˈræpər/",
+   "vi": "lớp bọc ngoài",
+   "explain": "Một object bao bên ngoài dữ liệu chính, ví dụ object data bọc lấy resource.",
+   "example": "Removing the wrapper made the responses smaller and easier to read.",
+   "exampleVi": "Bỏ lớp bọc ngoài giúp response gọn hơn và dễ đọc hơn.",
+   "collocations": [
+    "a response wrapper",
+    "remove the wrapper",
+    "a thin wrapper"
+   ]
+  },
+  {
+   "w": "predictable",
+   "pos": "adjective",
+   "ipa": "/prɪˈdɪktəbəl/",
+   "vi": "dễ đoán, nhất quán",
+   "explain": "Hoạt động theo cách người dùng có thể biết trước, không gây bất ngờ.",
+   "example": "Clients love APIs that are predictable from one endpoint to the next.",
+   "exampleVi": "Client rất thích những API nhất quán từ endpoint này sang endpoint khác.",
+   "collocations": [
+    "predictable behavior",
+    "a predictable format",
+    "keep it predictable"
+   ]
+  },
+  {
+   "w": "noisy",
+   "pos": "adjective",
+   "ipa": "/ˈnɔɪzi/",
+   "vi": "rườm rà, nhiều thứ thừa",
+   "explain": "Có quá nhiều thông tin hoặc lớp không cần thiết, làm khó đọc.",
+   "example": "The old log format was so noisy that real errors got lost.",
+   "exampleVi": "Định dạng log cũ rườm rà tới mức lỗi thật bị chìm mất.",
+   "collocations": [
+    "noisy logs",
+    "a noisy response",
+    "too noisy to read"
+   ]
+  },
+  {
+   "w": "in good shape",
+   "pos": "phrase",
+   "ipa": "/ɪn ɡʊd ʃeɪp/",
+   "vi": "đang ở tình trạng tốt",
+   "explain": "Đã ổn, không cần sửa nhiều.",
+   "example": "The test suite is in good shape after last sprint's cleanup.",
+   "exampleVi": "Bộ test đang ở tình trạng tốt sau đợt dọn dẹp sprint trước.",
+   "collocations": [
+    "in good shape",
+    "in better shape",
+    "get it into good shape"
+   ]
+  },
+  {
+   "w": "drifting",
+   "pos": "verb (-ing)",
+   "ipa": "/ˈdrɪftɪŋ/",
+   "vi": "dần lệch đi",
+   "explain": "Từ từ thay đổi khỏi chuẩn ban đầu mà không ai để ý.",
+   "example": "Without reviews, the config files kept drifting between environments.",
+   "exampleVi": "Không có review, các file config cứ dần lệch nhau giữa các môi trường.",
+   "collocations": [
+    "drifting apart",
+    "configuration drifting",
+    "stop it from drifting"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Boot 3.5 How-to Guides: Spring MVC (Customize the Jackson ObjectMapper)",
+   "url": "https://docs.spring.io/spring-boot/3.5/how-to/spring-mvc.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "RFC 9457: Problem Details for HTTP APIs",
+   "url": "https://www.rfc-editor.org/rfc/rfc9457.html",
+   "license": "IETF Trust Legal Provisions — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

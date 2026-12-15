@@ -1,0 +1,268 @@
+{
+ "id": "it-devops-0005",
+ "area": "it",
+ "group": "devops-cloud",
+ "order": 5,
+ "level": "intermediate",
+ "topic": "devops-cloud",
+ "title": "A flaky test in the pipeline",
+ "titleVi": "Một test chập chờn trong pipeline",
+ "scenario": "A developer wants to merge after re-running a randomly failing test; a QA engineer explains why that hurts trust in CI, and together they find shared test data and a fixed sleep, then quarantine the test.",
+ "tags": [
+  "CI",
+  "flaky tests",
+  "test isolation",
+  "polling",
+  "quarantine",
+  "pipeline"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tom",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "QA engineer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Linh, the pipeline failed again on my pull request. I didn't touch the payment code, but a payment test failed.",
+   "vi": "Linh ơi, pipeline lại fail trên pull request của mình. Mình không động gì vào code thanh toán, vậy mà một test thanh toán lại fail."
+  },
+  {
+   "s": "B",
+   "en": "Let me guess. The refund test? It's failed on three other branches this week.",
+   "vi": "Để mình đoán nhé. Test refund phải không? Tuần này nó fail trên ba branch khác rồi."
+  },
+  {
+   "s": "A",
+   "en": "Yes, that one. I just clicked re-run and it passed. Can I merge now?",
+   "vi": "Đúng cái đó. Mình vừa bấm re-run thì nó pass. Giờ mình merge được chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Technically yes, but that's the problem. Everyone just re-runs it, so nobody trusts a red build anymore.",
+   "vi": "Về lý thì được, nhưng đó mới là vấn đề. Ai cũng chỉ re-run, nên chẳng ai còn tin vào một build đỏ nữa."
+  },
+  {
+   "s": "A",
+   "en": "True. Last month we almost ignored a real failure, because we thought it was the flaky test again.",
+   "vi": "Đúng thật. Tháng trước tụi mình suýt bỏ qua một lỗi thật, vì tưởng lại là cái test chập chờn đó."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. So let's find out why it's flaky. Does it fail on your machine?",
+   "vi": "Chính xác. Vậy mình tìm hiểu xem tại sao nó chập chờn. Trên máy bạn nó có fail không?"
+  },
+  {
+   "s": "A",
+   "en": "Never when I run it on its own. But when I run the whole suite, it fails maybe one time in five.",
+   "vi": "Chạy riêng thì không bao giờ. Nhưng khi chạy cả bộ test thì khoảng năm lần nó fail một lần."
+  },
+  {
+   "s": "B",
+   "en": "Then it probably depends on other tests. Does it use shared data in the test database?",
+   "vi": "Vậy chắc nó phụ thuộc vào các test khác. Nó có dùng dữ liệu chung trong database test không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, it takes the first order in the table. But another test creates orders too, so sometimes it gets the wrong one.",
+   "vi": "Có, nó lấy đơn hàng đầu tiên trong bảng, nhưng một test khác cũng tạo đơn hàng. Nên đôi khi nó lấy nhầm đơn."
+  },
+  {
+   "s": "B",
+   "en": "That's one problem. Each test should create its own data and clean up afterwards. Anything else?",
+   "vi": "Đó là một vấn đề. Mỗi test nên tự tạo dữ liệu riêng và dọn dẹp sau khi chạy xong. Còn gì nữa không?"
+  },
+  {
+   "s": "A",
+   "en": "There's also a two-second sleep while it waits for the refund job. On a busy CI runner, two seconds isn't always enough.",
+   "vi": "Còn có một lệnh sleep hai giây để chờ job refund. Trên một CI runner đang bận thì hai giây không phải lúc nào cũng đủ."
+  },
+  {
+   "s": "B",
+   "en": "Fixed sleeps are a classic cause. Better to poll: check the status every hundred milliseconds, with a ten-second timeout.",
+   "vi": "Sleep cố định là nguyên nhân kinh điển. Tốt hơn là poll: kiểm tra trạng thái mỗi một trăm mili giây, với timeout mười giây."
+  },
+  {
+   "s": "A",
+   "en": "OK. It'll take me a day or two to fix both. What do we do with the test until then?",
+   "vi": "Được. Mình cần một hai ngày để sửa cả hai. Trong lúc đó mình làm gì với cái test này?"
+  },
+  {
+   "s": "B",
+   "en": "Let's quarantine it. We move it to a job that doesn't block merges, and open a ticket so we don't forget it.",
+   "vi": "Mình cách ly nó đi. Chuyển nó sang một job riêng không chặn merge, rồi mở một ticket để khỏi quên."
+  },
+  {
+   "s": "A",
+   "en": "Sounds good. Should we keep track of which other tests are flaky, too?",
+   "vi": "Nghe ổn đấy. Mình có nên theo dõi xem những test nào khác cũng chập chờn không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. I'll set up a dashboard that shows every test that failed and then passed on the same commit.",
+   "vi": "Có. Mình sẽ dựng một dashboard hiện mọi test đã fail rồi lại pass trên cùng một commit."
+  },
+  {
+   "s": "A",
+   "en": "Great. I'll start with the refund test and send you the fix to review tomorrow.",
+   "vi": "Tuyệt. Mình sẽ bắt đầu với test refund và mai gửi bạn bản sửa để review."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "flaky",
+   "pos": "adjective",
+   "ipa": "/ˈfleɪki/",
+   "vi": "chập chờn, lúc được lúc không",
+   "explain": "Nói về test hay hệ thống khi lúc pass lúc fail dù code không đổi.",
+   "example": "The login test is flaky, so it fails about once a week.",
+   "exampleVi": "Test đăng nhập bị chập chờn, khoảng mỗi tuần nó fail một lần.",
+   "collocations": [
+    "a flaky test",
+    "flaky network",
+    "flaky behaviour"
+   ]
+  },
+  {
+   "w": "re-run",
+   "pos": "verb / noun",
+   "ipa": "/ˌriːˈrʌn/",
+   "vi": "chạy lại",
+   "explain": "Chạy lại một job hay một bộ test thêm lần nữa.",
+   "example": "If the deploy job times out, just re-run it from the pipeline page.",
+   "exampleVi": "Nếu job deploy bị timeout thì bạn cứ chạy lại nó từ trang pipeline.",
+   "collocations": [
+    "re-run the job",
+    "re-run failed tests",
+    "click re-run"
+   ]
+  },
+  {
+   "w": "trusts",
+   "pos": "verb",
+   "ipa": "/trʌsts/",
+   "vi": "tin tưởng",
+   "explain": "Tin rằng một thứ là đúng hoặc đáng tin cậy.",
+   "example": "Nobody trusts the old dashboard, because its numbers are often wrong.",
+   "exampleVi": "Không ai tin cái dashboard cũ, vì số liệu của nó hay sai.",
+   "collocations": [
+    "trust the results",
+    "lose trust in",
+    "trust the tests"
+   ]
+  },
+  {
+   "w": "suite",
+   "pos": "noun",
+   "ipa": "/swiːt/",
+   "vi": "bộ (test)",
+   "explain": "Một tập hợp nhiều test được chạy cùng nhau.",
+   "example": "Our integration suite takes twenty minutes to run.",
+   "exampleVi": "Bộ integration test của tụi mình mất hai mươi phút để chạy.",
+   "collocations": [
+    "test suite",
+    "run the whole suite",
+    "a regression suite"
+   ]
+  },
+  {
+   "w": "depends on",
+   "pos": "phrasal verb",
+   "ipa": "/dɪˈpendz ɑːn/",
+   "vi": "phụ thuộc vào",
+   "explain": "Cần một thứ khác thì mới hoạt động đúng.",
+   "example": "The report depends on data from three different services.",
+   "exampleVi": "Báo cáo này phụ thuộc vào dữ liệu từ ba service khác nhau.",
+   "collocations": [
+    "depend on each other",
+    "depend on the order",
+    "it depends on"
+   ]
+  },
+  {
+   "w": "clean up",
+   "pos": "phrasal verb",
+   "ipa": "/kliːn ˈʌp/",
+   "vi": "dọn dẹp",
+   "explain": "Xóa dữ liệu hoặc tài nguyên tạm sau khi dùng xong.",
+   "example": "Remember to clean up the test users after the demo.",
+   "exampleVi": "Nhớ dọn dẹp các user test sau buổi demo nhé.",
+   "collocations": [
+    "clean up afterwards",
+    "clean up the data",
+    "a clean-up step"
+   ]
+  },
+  {
+   "w": "poll",
+   "pos": "verb",
+   "ipa": "/poʊl/",
+   "vi": "kiểm tra định kỳ (polling)",
+   "explain": "Hỏi đi hỏi lại trạng thái của một thứ sau mỗi khoảng thời gian.",
+   "example": "The app polls the server every five seconds for new messages.",
+   "exampleVi": "App kiểm tra server mỗi năm giây để lấy tin nhắn mới.",
+   "collocations": [
+    "poll for status",
+    "poll every few seconds",
+    "poll with a timeout"
+   ]
+  },
+  {
+   "w": "quarantine",
+   "pos": "verb",
+   "ipa": "/ˈkwɔːrəntiːn/",
+   "vi": "cách ly",
+   "explain": "Tách một test không ổn định ra khỏi bộ chính để nó không chặn công việc của mọi người.",
+   "example": "We quarantine any test that fails twice without a code change.",
+   "exampleVi": "Tụi mình cách ly mọi test fail hai lần mà code không hề thay đổi.",
+   "collocations": [
+    "quarantine a test",
+    "a quarantine job",
+    "move into quarantine"
+   ]
+  },
+  {
+   "w": "block merges",
+   "pos": "verb phrase",
+   "ipa": "/blɑːk ˈmɜːrdʒɪz/",
+   "vi": "chặn việc merge",
+   "explain": "Không cho phép merge code khi một kiểm tra bắt buộc chưa pass.",
+   "example": "A failing security scan should block merges to the main branch.",
+   "exampleVi": "Một lần quét bảo mật bị fail nên chặn việc merge vào branch chính.",
+   "collocations": [
+    "block merges until",
+    "a check that blocks merges",
+    "stop blocking merges"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Eradicating Non-Determinism in Tests — Martin Fowler",
+   "url": "https://martinfowler.com/articles/nonDeterminism.html",
+   "license": "© Martin Fowler — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Flaky Tests at Google and How We Mitigate Them — Google Testing Blog",
+   "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 2",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

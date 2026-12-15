@@ -1,0 +1,283 @@
+{
+ "id": "it-java-094",
+ "area": "it",
+ "group": "java-backend",
+ "order": 94,
+ "level": "upper-intermediate",
+ "topic": "system-design",
+ "title": "Designing a Notification Service",
+ "titleVi": "Thiết kế service gửi thông báo",
+ "scenario": "After a marketing push delayed login codes by twenty minutes, a developer and his tech lead redesign the notification service with priority topics, per-vendor rate limits, retry and dead-letter topics, deduplication and user preferences.",
+ "tags": [
+  "system-design",
+  "notifications",
+  "kafka",
+  "retry-topics",
+  "rate-limiting",
+  "spring-kafka"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Emma",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Khoa, before tomorrow's design review, let's walk through the notification service. Marketing wants to send a push campaign to two million users next month.",
+   "vi": "Khoa, trước buổi design review ngày mai, mình cùng xem lại notification service nhé. Marketing muốn gửi một chiến dịch push tới hai triệu người dùng vào tháng sau."
+  },
+  {
+   "s": "A",
+   "en": "Sure. And honestly, the campaign is exactly what worries me. Last time, login codes were delayed by twenty minutes.",
+   "vi": "Dạ được. Mà nói thật, chiến dịch đó chính là thứ em lo nhất. Lần trước, mã đăng nhập bị trễ tận hai mươi phút."
+  },
+  {
+   "s": "B",
+   "en": "Right, because everything shared one Kafka topic. Two million marketing messages were sitting in front of the one-time passwords.",
+   "vi": "Đúng, vì mọi thứ dùng chung một Kafka topic. Hai triệu message marketing nằm chắn phía trước mấy cái mật khẩu dùng một lần."
+  },
+  {
+   "s": "A",
+   "en": "So my first change is separate topics by priority. Login codes and security alerts go to a critical topic with its own consumers. Marketing gets a bulk topic.",
+   "vi": "Nên thay đổi đầu tiên của em là tách topic theo độ ưu tiên. Mã đăng nhập và cảnh báo bảo mật vào một topic critical có consumer riêng. Marketing thì dùng topic bulk."
+  },
+  {
+   "s": "B",
+   "en": "Makes sense. Why not one topic with a priority field, though? Fewer moving parts.",
+   "vi": "Hợp lý. Nhưng sao không dùng một topic có thêm field priority? Như vậy ít thành phần hơn."
+  },
+  {
+   "s": "A",
+   "en": "Kafka doesn't reorder messages inside a partition. A high-priority message would still wait behind everything that arrived before it.",
+   "vi": "Kafka không sắp xếp lại message bên trong một partition. Message ưu tiên cao vẫn phải chờ sau tất cả những message tới trước nó."
+  },
+  {
+   "s": "B",
+   "en": "Fair enough. What about the vendors? Our SMS provider limits us to a hundred messages per second.",
+   "vi": "Cũng đúng. Còn các nhà cung cấp thì sao? Bên SMS giới hạn mình một trăm message mỗi giây."
+  },
+  {
+   "s": "A",
+   "en": "Each channel sender gets a rate limiter set just below the vendor's limit, shared across all instances. We slow ourselves down instead of getting blocked.",
+   "vi": "Mỗi bên gửi theo kênh có một rate limiter đặt thấp hơn giới hạn của vendor một chút, dùng chung cho mọi instance. Mình tự giảm tốc trước, thay vì bị họ chặn."
+  },
+  {
+   "s": "B",
+   "en": "And when a send fails? I don't want one bad message to block the whole partition.",
+   "vi": "Còn khi gửi thất bại thì sao? Chị không muốn một message lỗi làm nghẽn cả partition."
+  },
+  {
+   "s": "A",
+   "en": "I'd use retry topics in Spring Kafka. A failed message moves to a retry topic with a growing delay, and after four attempts lands in a dead-letter topic.",
+   "vi": "Em sẽ dùng retry topic của Spring Kafka. Message lỗi được chuyển sang retry topic với độ trễ tăng dần, và sau bốn lần thử thì nó vào dead-letter topic."
+  },
+  {
+   "s": "B",
+   "en": "Careful with ordering there. Once a message goes to a retry topic, newer messages can overtake it. Is that a problem?",
+   "vi": "Cẩn thận chuyện thứ tự đấy. Một khi message đã sang retry topic, những message mới hơn có thể vượt lên trước nó. Như vậy có sao không?"
+  },
+  {
+   "s": "A",
+   "en": "Not for marketing. And a login code that arrives ten minutes late is useless anyway, so critical messages expire quickly and are dropped instead of retried for hours.",
+   "vi": "Với marketing thì không sao. Còn mã đăng nhập tới trễ mười phút thì cũng vô dụng, nên message critical sẽ hết hạn nhanh và bị bỏ đi, chứ không retry hàng giờ."
+  },
+  {
+   "s": "B",
+   "en": "Good thinking. What about duplicates? A consumer rebalance could send the same push twice.",
+   "vi": "Nghĩ kỹ đấy. Còn trùng lặp thì sao? Một lần rebalance consumer có thể làm gửi cùng một push hai lần."
+  },
+  {
+   "s": "A",
+   "en": "Every notification has an ID. The sender checks Redis for it, and records it only after the vendor accepts. A tiny window remains, but that's acceptable.",
+   "vi": "Mỗi notification có một ID. Bên gửi kiểm tra ID đó trong Redis và chỉ ghi lại sau khi vendor đã nhận message. Vẫn còn một khe hở rất nhỏ, nhưng chấp nhận được."
+  },
+  {
+   "s": "B",
+   "en": "And user preferences? People who unsubscribed, or quiet hours at night?",
+   "vi": "Còn tùy chọn của người dùng? Những người đã hủy đăng ký, hay khung giờ yên lặng ban đêm thì sao?"
+  },
+  {
+   "s": "A",
+   "en": "We filter when we fan out the campaign, and check again just before sending, because people unsubscribe in between. Quiet hours use the user's time zone.",
+   "vi": "Mình lọc lúc fan out chiến dịch, và kiểm tra lại ngay trước khi gửi, vì người dùng có thể hủy đăng ký trong khoảng giữa. Khung giờ yên lặng thì tính theo múi giờ của người dùng."
+  },
+  {
+   "s": "B",
+   "en": "Alright. So: separate topics by priority, rate limiters per vendor, retry topics with a dead-letter topic, and deduplication by notification ID.",
+   "vi": "Được rồi. Vậy chốt: tách topic theo độ ưu tiên, rate limiter cho từng vendor, retry topic kèm dead-letter topic, và chống trùng theo notification ID."
+  },
+  {
+   "s": "A",
+   "en": "Yes. I'll also add a dashboard for the critical path, so we see login code latency before users start complaining.",
+   "vi": "Dạ. Em sẽ thêm một dashboard cho luồng critical, để mình thấy độ trễ của mã đăng nhập trước khi người dùng bắt đầu phàn nàn."
+  },
+  {
+   "s": "B",
+   "en": "Perfect. Put the numbers in the doc, and let's load-test the bulk topic with two million fake users before the campaign.",
+   "vi": "Tuyệt. Em đưa số liệu vào tài liệu nhé, và mình load test topic bulk với hai triệu user giả trước chiến dịch."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "walk through",
+   "pos": "phrasal verb",
+   "ipa": "/wɑːk θruː/",
+   "vi": "cùng xem lại từng bước",
+   "explain": "Giải thích hoặc xem xét một thứ lần lượt từng phần với người khác.",
+   "example": "Can you walk through the deployment steps with the new hire?",
+   "exampleVi": "Bạn có thể đi qua từng bước deploy với bạn mới vào không?",
+   "collocations": [
+    "walk through the design",
+    "walk someone through"
+   ]
+  },
+  {
+   "w": "moving parts",
+   "pos": "noun phrase",
+   "ipa": "/ˈmuːvɪŋ pɑːrts/",
+   "vi": "các thành phần phải vận hành",
+   "explain": "Những thành phần trong hệ thống có thể hỏng hoặc cần bảo trì; càng nhiều thì càng phức tạp.",
+   "example": "Adding a cache means more moving parts to monitor at night.",
+   "exampleVi": "Thêm cache nghĩa là có thêm thành phần phải theo dõi vào ban đêm.",
+   "collocations": [
+    "fewer moving parts",
+    "a lot of moving parts"
+   ]
+  },
+  {
+   "w": "rate limiter",
+   "pos": "noun phrase",
+   "ipa": "/reɪt ˈlɪmɪtər/",
+   "vi": "rate limiter, bộ giới hạn tốc độ",
+   "explain": "Thành phần giới hạn số request hoặc message được gửi trong một khoảng thời gian.",
+   "example": "The rate limiter keeps our crawler from overloading partner sites.",
+   "exampleVi": "Rate limiter giúp crawler của tụi mình không làm quá tải trang của đối tác.",
+   "collocations": [
+    "add a rate limiter",
+    "per-client rate limiter"
+   ]
+  },
+  {
+   "w": "dead-letter topic",
+   "pos": "noun phrase",
+   "ipa": "/ˌded ˈletər ˈtɑːpɪk/",
+   "vi": "dead-letter topic, nơi chứa message lỗi",
+   "explain": "Topic chứa những message đã thất bại sau mọi lần thử, để người xem xét sau.",
+   "example": "Someone checks the dead-letter topic every morning and replays the messages that can be fixed.",
+   "exampleVi": "Mỗi sáng có người kiểm tra dead-letter topic và chạy lại những message sửa được.",
+   "collocations": [
+    "send to the dead-letter topic",
+    "replay from the dead-letter topic"
+   ]
+  },
+  {
+   "w": "overtake",
+   "pos": "verb",
+   "ipa": "/ˌoʊvərˈteɪk/",
+   "vi": "vượt lên trước",
+   "explain": "Đi tới trước một thứ vốn xuất phát sớm hơn; ở đây là message mới được xử lý trước message cũ.",
+   "example": "If updates can overtake each other, the final status might be wrong.",
+   "exampleVi": "Nếu các cập nhật có thể vượt lên trước nhau, trạng thái cuối cùng có thể bị sai.",
+   "collocations": [
+    "overtake older messages",
+    "overtake each other"
+   ]
+  },
+  {
+   "w": "rebalance",
+   "pos": "noun",
+   "ipa": "/ˌriːˈbæləns/",
+   "vi": "rebalance, phân chia lại partition",
+   "explain": "Khi Kafka chia lại partition cho các consumer trong group, ví dụ lúc có consumer mới tham gia hoặc rời đi.",
+   "example": "Every deploy triggered a rebalance, and processing paused for a few seconds.",
+   "exampleVi": "Mỗi lần deploy lại gây ra rebalance, và việc xử lý dừng vài giây.",
+   "collocations": [
+    "trigger a rebalance",
+    "consumer rebalance",
+    "during a rebalance"
+   ]
+  },
+  {
+   "w": "fan out",
+   "pos": "phrasal verb",
+   "ipa": "/fæn aʊt/",
+   "vi": "phân phát ra nhiều nơi",
+   "explain": "Tách một yêu cầu hoặc sự kiện thành nhiều message gửi tới nhiều người hay nhiều service.",
+   "example": "When a post goes viral, we fan out the update to millions of followers.",
+   "exampleVi": "Khi một bài đăng lan truyền mạnh, tụi mình phân phát cập nhật tới hàng triệu người theo dõi.",
+   "collocations": [
+    "fan out messages",
+    "fan out to subscribers"
+   ]
+  },
+  {
+   "w": "quiet hours",
+   "pos": "noun phrase",
+   "ipa": "/ˈkwaɪət ˈaʊərz/",
+   "vi": "khung giờ yên lặng, không làm phiền",
+   "explain": "Khoảng thời gian người dùng không muốn nhận thông báo, thường là ban đêm.",
+   "example": "Quiet hours run from ten at night to seven in the morning by default.",
+   "exampleVi": "Khung giờ yên lặng mặc định từ mười giờ tối tới bảy giờ sáng.",
+   "collocations": [
+    "respect quiet hours",
+    "set quiet hours"
+   ]
+  },
+  {
+   "w": "in between",
+   "pos": "adverb",
+   "ipa": "/ɪn bɪˈtwiːn/",
+   "vi": "trong khoảng giữa",
+   "explain": "Trong khoảng thời gian giữa hai sự việc.",
+   "example": "We read the price, then save the order, and the price might change in between.",
+   "exampleVi": "Tụi mình đọc giá, rồi lưu order, và giá có thể thay đổi trong khoảng giữa đó.",
+   "collocations": [
+    "change in between",
+    "happen in between"
+   ]
+  },
+  {
+   "w": "critical path",
+   "pos": "noun phrase",
+   "ipa": "/ˈkrɪtɪkəl pæθ/",
+   "vi": "luồng quan trọng nhất",
+   "explain": "Phần của hệ thống hay quy trình mà nếu chậm hoặc hỏng thì ảnh hưởng trực tiếp tới người dùng.",
+   "example": "Keep heavy logging off the critical path, or checkout will slow down.",
+   "exampleVi": "Đừng đặt logging nặng trên luồng quan trọng, nếu không checkout sẽ chậm lại.",
+   "collocations": [
+    "on the critical path",
+    "off the critical path"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Apache Kafka: Introduction",
+   "url": "https://kafka.apache.org/intro",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring for Apache Kafka: Non-Blocking Retries",
+   "url": "https://docs.spring.io/spring-kafka/reference/retrytopic.html",
+   "license": "© Broadcom — All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

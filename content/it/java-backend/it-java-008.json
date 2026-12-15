@@ -1,0 +1,268 @@
+{
+ "id": "it-java-008",
+ "area": "it",
+ "group": "java-backend",
+ "order": 8,
+ "level": "advanced",
+ "topic": "core-java-jvm",
+ "title": "Deadlocks and Race Conditions",
+ "titleVi": "Deadlock và Race Condition",
+ "scenario": "During an incident, an SRE and a backend developer read a thread dump that reports a Java-level deadlock between stock transfers in opposite directions, reject removing a lock because it creates a race, and agree on lock ordering plus tryLock and deadlock detection.",
+ "tags": [
+  "concurrency",
+  "deadlock",
+  "race-condition",
+  "thread-dump",
+  "incident",
+  "locking"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Grace",
+   "gender": "female",
+   "role": "Site reliability engineer",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "David",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "David, the inventory service is up but not answering. Health checks time out, CPU is close to zero, and all two hundred request threads look busy.",
+   "vi": "David ơi, inventory service vẫn chạy nhưng không phản hồi. Health check bị timeout, CPU gần như bằng không, mà cả hai trăm request thread đều có vẻ đang bận."
+  },
+  {
+   "s": "B",
+   "en": "Near-zero CPU with every thread busy usually means they're waiting on something, not working. Can you grab a thread dump before anyone restarts the pods?",
+   "vi": "CPU gần bằng không mà thread nào cũng bận thì thường là chúng đang chờ gì đó chứ không phải đang làm việc. Bạn lấy thread dump giúp mình trước khi ai đó restart pod được không?"
+  },
+  {
+   "s": "A",
+   "en": "Already done, on two pods. At the bottom of both, the JVM says it found one Java-level deadlock.",
+   "vi": "Làm rồi, trên hai pod. Ở cuối cả hai file, JVM báo là tìm thấy một Java-level deadlock."
+  },
+  {
+   "s": "B",
+   "en": "Okay, that narrows it down a lot. Which threads, and which locks?",
+   "vi": "Rồi, vậy là khoanh vùng được nhiều rồi. Thread nào, và lock nào?"
+  },
+  {
+   "s": "A",
+   "en": "Two transfer threads. One holds the stock for warehouse seven and wants twelve. The other holds twelve and wants seven.",
+   "vi": "Hai thread transfer. Một thread giữ stock của kho số bảy và đang chờ kho mười hai. Thread kia giữ kho mười hai và chờ kho bảy."
+  },
+  {
+   "s": "B",
+   "en": "That's the transfer method. It synchronizes on the source warehouse, then on the target. When two transfers go in opposite directions at the same moment, each grabs its first lock and waits forever.",
+   "vi": "Đó là method transfer. Nó synchronized trên kho nguồn trước, rồi tới kho đích. Khi hai lần chuyển kho đi ngược chiều nhau cùng lúc, mỗi bên chiếm được lock đầu tiên rồi chờ nhau mãi mãi."
+  },
+  {
+   "s": "A",
+   "en": "And every other request touching those two warehouses gets stuck behind them, which explains the threads. But why now? That code is two years old.",
+   "vi": "Và mọi request khác đụng tới hai kho đó đều kẹt phía sau, giải thích được đống thread kia. Nhưng sao giờ mới bị? Code đó có từ hai năm trước rồi."
+  },
+  {
+   "s": "B",
+   "en": "The new rebalancing job. It moves stock between warehouses in both directions every few minutes, so the timing window got much wider.",
+   "vi": "Do job rebalancing mới. Vài phút một lần nó chuyển stock giữa các kho theo cả hai chiều, nên khoảng thời gian dễ xảy ra lỗi rộng hơn nhiều."
+  },
+  {
+   "s": "A",
+   "en": "So what's the fix? Can we just drop the second lock?",
+   "vi": "Vậy sửa thế nào? Bỏ luôn lock thứ hai được không?"
+  },
+  {
+   "s": "B",
+   "en": "No, that trades a deadlock for a race condition. Two threads could both see fifty units in warehouse seven, both take forty, and we'd sell stock we don't have.",
+   "vi": "Không, như vậy là đổi deadlock lấy race condition. Hai thread có thể cùng thấy kho bảy còn năm mươi đơn vị, cùng lấy bốn mươi, và mình bán cả hàng mình không có."
+  },
+  {
+   "s": "A",
+   "en": "Fair. Then what about tryLock with a timeout? If a thread can't get the second lock within a second, it backs off and retries.",
+   "vi": "Cũng đúng. Thế dùng tryLock có timeout thì sao? Nếu trong một giây thread không lấy được lock thứ hai, nó lùi lại rồi thử lại.",
+   "say": "Fair. Then what about try lock with a timeout? If a thread can't get the second lock within a second, it backs off and retries."
+  },
+  {
+   "s": "B",
+   "en": "That's a decent safety net, but it only treats the symptom. The real fix is lock ordering: always lock the warehouse with the lower ID first, whatever the direction.",
+   "vi": "Đó là một lưới an toàn ổn, nhưng chỉ chữa triệu chứng. Cách sửa thật sự là lock ordering: luôn lock kho có ID nhỏ hơn trước, bất kể chuyển theo chiều nào."
+  },
+  {
+   "s": "A",
+   "en": "So both transfers would compete for warehouse seven first, and the loser simply waits its turn.",
+   "vi": "Vậy cả hai lần chuyển sẽ tranh kho bảy trước, bên nào thua thì chỉ việc chờ tới lượt."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. No cycle, no deadlock. I'll still move to ReentrantLock with tryLock as a backup, and log loudly if it ever times out.",
+   "vi": "Chính xác. Không có vòng chờ thì không có deadlock. Mình vẫn sẽ chuyển sang ReentrantLock, dùng tryLock làm phương án dự phòng, và log thật rõ nếu có lúc nào nó bị timeout.",
+   "say": "Exactly. No cycle, no deadlock. I'll still move to a reentrant lock with try lock as a backup, and log loudly if it ever times out."
+  },
+  {
+   "s": "A",
+   "en": "Next time I'd like to spot this before a customer does. Can the service tell us itself?",
+   "vi": "Lần sau mình muốn phát hiện trước khi khách hàng phát hiện. Service có tự báo cho mình được không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, ThreadMXBean can find deadlocked threads. A scheduled check every thirty seconds can raise an alert and log the stacks.",
+   "vi": "Được, ThreadMXBean có thể tìm các thread bị deadlock. Một job kiểm tra ba mươi giây một lần có thể bắn alert và log các stack ra.",
+   "say": "Yes, the thread M X bean can find deadlocked threads. A scheduled check every thirty seconds can raise an alert and log the stacks."
+  },
+  {
+   "s": "A",
+   "en": "Good. For now, I'll restart both pods and pause the rebalancing job until your fix is out.",
+   "vi": "Tốt. Trước mắt mình sẽ restart hai pod và tạm dừng job rebalancing cho tới khi bản sửa của bạn lên."
+  },
+  {
+   "s": "B",
+   "en": "Thanks. I'll add a test that fires opposite transfers from many threads in a loop. It should hang today and pass after the change.",
+   "vi": "Cảm ơn bạn. Mình sẽ thêm test bắn các lần chuyển ngược chiều từ nhiều thread trong vòng lặp. Hôm nay nó phải bị treo, còn sau khi sửa thì phải pass."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "narrows it down",
+   "pos": "phrasal verb",
+   "ipa": "/ˈnæroʊz ɪt daʊn/",
+   "vi": "khoanh vùng, thu hẹp phạm vi",
+   "explain": "Loại bớt khả năng để tiến gần hơn tới nguyên nhân.",
+   "example": "The request ID narrows it down to one pod and one minute.",
+   "exampleVi": "Request ID khoanh vùng được còn một pod và một phút.",
+   "collocations": [
+    "narrow down the cause",
+    "narrow it down to"
+   ]
+  },
+  {
+   "w": "deadlock",
+   "pos": "noun",
+   "ipa": "/ˈdedlɑːk/",
+   "vi": "deadlock (khóa chết)",
+   "explain": "Hai hay nhiều thread giữ lock và chờ lock của nhau, nên không bên nào chạy tiếp được.",
+   "example": "The deadlock only appeared when two admins edited the same pair of accounts.",
+   "exampleVi": "Deadlock chỉ xuất hiện khi hai admin cùng sửa một cặp tài khoản.",
+   "collocations": [
+    "cause a deadlock",
+    "detect a deadlock",
+    "deadlock-free"
+   ]
+  },
+  {
+   "w": "timing window",
+   "pos": "noun phrase",
+   "ipa": "/ˈtaɪmɪŋ ˈwɪndoʊ/",
+   "vi": "khoảng thời gian dễ xảy ra lỗi",
+   "explain": "Khoảng thời gian ngắn mà nếu hai sự kiện rơi vào cùng lúc thì lỗi đồng thời xảy ra.",
+   "example": "Adding a network call inside the lock made the timing window much wider.",
+   "exampleVi": "Thêm một lời gọi mạng bên trong lock làm khoảng thời gian dễ lỗi rộng hơn nhiều.",
+   "collocations": [
+    "narrow timing window",
+    "widen the timing window"
+   ]
+  },
+  {
+   "w": "race condition",
+   "pos": "noun phrase",
+   "ipa": "/reɪs kənˈdɪʃən/",
+   "vi": "race condition (tranh chấp thứ tự)",
+   "explain": "Kết quả bị sai tùy theo thứ tự chạy của các thread.",
+   "example": "A race condition let two users book the same seat.",
+   "exampleVi": "Một race condition khiến hai người dùng đặt được cùng một ghế.",
+   "collocations": [
+    "introduce a race condition",
+    "fix a race condition"
+   ]
+  },
+  {
+   "w": "backs off",
+   "pos": "phrasal verb",
+   "ipa": "/bæks ɔːf/",
+   "vi": "lùi lại, chờ rồi thử lại",
+   "explain": "Tạm dừng một chút trước khi thử lại, để tránh dồn tải hoặc tranh chấp.",
+   "example": "The client backs off for a few seconds after every failed attempt.",
+   "exampleVi": "Client lùi lại vài giây sau mỗi lần thử thất bại.",
+   "collocations": [
+    "back off and retry",
+    "exponential backoff"
+   ]
+  },
+  {
+   "w": "safety net",
+   "pos": "noun phrase",
+   "ipa": "/ˈseɪfti net/",
+   "vi": "lưới an toàn",
+   "explain": "Biện pháp dự phòng để giảm thiệt hại nếu cách chính thất bại.",
+   "example": "The nightly reconciliation is a safety net in case events are lost.",
+   "exampleVi": "Job đối soát ban đêm là lưới an toàn phòng khi bị mất event.",
+   "collocations": [
+    "act as a safety net",
+    "a good safety net"
+   ]
+  },
+  {
+   "w": "treats the symptom",
+   "pos": "verb phrase",
+   "ipa": "/triːts ðə ˈsɪmptəm/",
+   "vi": "chỉ chữa triệu chứng",
+   "explain": "Giải quyết biểu hiện bên ngoài của vấn đề mà không sửa nguyên nhân gốc.",
+   "example": "Raising the timeout only treats the symptom of a slow query.",
+   "exampleVi": "Tăng timeout chỉ chữa triệu chứng của một câu query chậm.",
+   "collocations": [
+    "treat the symptom, not the cause",
+    "fix the root cause"
+   ]
+  },
+  {
+   "w": "lock ordering",
+   "pos": "noun phrase",
+   "ipa": "/lɑːk ˈɔːrdərɪŋ/",
+   "vi": "thứ tự lấy lock cố định",
+   "explain": "Quy ước mọi thread luôn lấy các lock theo cùng một thứ tự để tránh deadlock.",
+   "example": "With strict lock ordering, the payment flow has not deadlocked since.",
+   "exampleVi": "Nhờ thứ tự lấy lock nghiêm ngặt, luồng thanh toán không còn bị deadlock nữa.",
+   "collocations": [
+    "consistent lock ordering",
+    "enforce lock ordering"
+   ]
+  },
+  {
+   "w": "waits its turn",
+   "pos": "verb phrase",
+   "ipa": "/weɪts ɪts tɝːn/",
+   "vi": "chờ tới lượt",
+   "explain": "Đợi cho tới khi bên kia xong việc rồi mới được làm.",
+   "example": "Each job waits its turn in the queue instead of running in parallel.",
+   "exampleVi": "Mỗi job chờ tới lượt trong queue thay vì chạy song song.",
+   "collocations": [
+    "wait your turn",
+    "take turns"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "The Java Tutorials — Deadlock",
+   "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/deadlock.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Java SE 21 API — ReentrantLock",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 2
+}

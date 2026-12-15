@@ -1,0 +1,284 @@
+{
+ "id": "it-java-026",
+ "area": "it",
+ "group": "java-backend",
+ "order": 26,
+ "level": "advanced",
+ "topic": "rest-api",
+ "title": "Idempotency in Payment APIs",
+ "titleVi": "Idempotency trong API thanh toán",
+ "scenario": "After forty-two double charges caused by app retries during a slow card provider, a payments tech lead and a developer design Idempotency-Key handling: a Postgres key table with a unique constraint, in-progress conflicts, stored-response replay, payload fingerprints and keys passed on to the provider.",
+ "tags": [
+  "rest-api",
+  "idempotency",
+  "payments",
+  "postgresql",
+  "retries",
+  "incident"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Hannah",
+   "gender": "female",
+   "role": "Payments tech lead",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Khoa, finance flagged forty-two double charges from Saturday. All of them happened in the fifteen minutes when our card provider was slow.",
+   "vi": "Khoa, bên tài chính báo có bốn mươi hai giao dịch bị trừ tiền hai lần hôm thứ Bảy. Tất cả đều xảy ra trong mười lăm phút mà nhà cung cấp thẻ của mình bị chậm."
+  },
+  {
+   "s": "B",
+   "en": "I've checked the logs. The load balancer times out at thirty seconds, the app shows an error, and the user taps pay again.",
+   "vi": "Em xem log rồi chị. Load balancer timeout ở ba mươi giây, app báo lỗi, và người dùng bấm thanh toán lại."
+  },
+  {
+   "s": "A",
+   "en": "Meanwhile the first request was still running, so both charges succeeded. The second POST had no way of knowing about the first.",
+   "vi": "Trong lúc đó request đầu tiên vẫn đang chạy, nên cả hai lần trừ tiền đều thành công. POST thứ hai không có cách nào biết về cái đầu tiên."
+  },
+  {
+   "s": "B",
+   "en": "My first idea was a check in the service: if this order already has a payment, return it instead of charging again.",
+   "vi": "Ý đầu tiên của em là kiểm tra trong service: nếu order này đã có payment rồi thì trả về payment đó thay vì trừ tiền lần nữa."
+  },
+  {
+   "s": "A",
+   "en": "That has two holes. Two requests arriving together both see nothing and both insert. And a declined card followed by another card is a legitimate new attempt.",
+   "vi": "Cách đó có hai lỗ hổng. Hai request đến cùng lúc đều không thấy gì và đều insert. Còn thẻ bị từ chối rồi đổi sang thẻ khác là một lần thử mới hoàn toàn hợp lệ."
+  },
+  {
+   "s": "B",
+   "en": "So the client has to tell us which requests belong to the same attempt. That's the Idempotency-Key header, right?",
+   "vi": "Vậy client phải cho mình biết những request nào thuộc cùng một lần thử. Đó là header Idempotency-Key phải không chị?",
+   "say": "So the client has to tell us which requests belong to the same attempt. That's the idempotency key header, right?"
+  },
+  {
+   "s": "A",
+   "en": "Exactly. The app generates a random UUID when the user starts an attempt, and sends the same one with every retry of it.",
+   "vi": "Đúng vậy. App tạo một UUID ngẫu nhiên khi người dùng bắt đầu một lần thanh toán, và gửi lại đúng UUID đó trong mọi lần retry."
+  },
+  {
+   "s": "B",
+   "en": "On the server, could I keep the keys in Redis with set-if-absent? It's fast, and we already run a cluster.",
+   "vi": "Phía server, em lưu key trong Redis bằng set-if-absent được không chị? Nó nhanh, mà mình cũng có sẵn cluster rồi."
+  },
+  {
+   "s": "A",
+   "en": "I'd rather use Postgres, next to the payments. If Redis evicts a key under memory pressure, we're back to double charges.",
+   "vi": "Chị muốn dùng Postgres, nằm cạnh dữ liệu payment hơn. Nếu Redis evict mất một key khi thiếu bộ nhớ, mình lại quay về chuyện trừ tiền hai lần."
+  },
+  {
+   "s": "B",
+   "en": "Fair. So an idempotency table with a unique constraint on merchant ID and key. The first request inserts a row marked in progress.",
+   "vi": "Hợp lý ạ. Vậy là một bảng idempotency với unique constraint trên merchant ID và key. Request đầu tiên insert một dòng đánh dấu là đang xử lý."
+  },
+  {
+   "s": "A",
+   "en": "And commits it in its own short transaction, before calling the provider. Otherwise a concurrent duplicate can't see it yet.",
+   "vi": "Và commit dòng đó trong một transaction ngắn riêng, trước khi gọi nhà cung cấp. Nếu không, một request trùng chạy song song sẽ chưa thấy được nó."
+  },
+  {
+   "s": "B",
+   "en": "Then the duplicate hits the unique constraint. What do we return? It can't just sit there for thirty seconds.",
+   "vi": "Vậy request trùng sẽ đụng unique constraint. Mình trả về gì ạ? Đâu thể để nó ngồi chờ ba mươi giây."
+  },
+  {
+   "s": "A",
+   "en": "If the original is still in progress, a four oh nine, and the app retries a bit later. If it's finished, we replay the stored response exactly.",
+   "vi": "Nếu request gốc vẫn đang xử lý thì trả bốn không chín, và app sẽ retry sau một chút. Nếu xong rồi thì mình trả lại y nguyên response đã lưu."
+  },
+  {
+   "s": "B",
+   "en": "What if someone reuses a key with a different amount? That smells like a client bug, or something worse.",
+   "vi": "Nếu ai đó dùng lại key với số tiền khác thì sao chị? Nghe có mùi bug phía client, hoặc tệ hơn thế."
+  },
+  {
+   "s": "A",
+   "en": "We store a hash of the request body next to the key. If the fingerprint doesn't match, we reject it with a four twenty-two.",
+   "vi": "Mình lưu hash của request body cạnh key. Nếu fingerprint không khớp thì từ chối bằng mã bốn hai hai."
+  },
+  {
+   "s": "B",
+   "en": "There's still one gap. If our pod dies after the provider charges the card but before we save the result, the retry charges again.",
+   "vi": "Vẫn còn một kẽ hở. Nếu pod của mình chết sau khi nhà cung cấp đã trừ tiền thẻ nhưng trước khi mình lưu kết quả, thì lần retry lại trừ tiền nữa."
+  },
+  {
+   "s": "A",
+   "en": "That's why we pass our own key to the provider as well. They deduplicate on their side, so a retried charge returns the original one.",
+   "vi": "Chính vì vậy mà mình cũng gửi key của mình sang nhà cung cấp. Họ tự loại trùng ở phía họ, nên lần trừ tiền được retry sẽ trả về giao dịch gốc."
+  },
+  {
+   "s": "B",
+   "en": "And when do keys expire? That table will grow fast.",
+   "vi": "Thế khi nào key hết hạn ạ? Bảng đó sẽ phình nhanh lắm."
+  },
+  {
+   "s": "A",
+   "en": "Twenty-four hours is plenty for retries. A nightly job can purge older rows, and we'll state that window in the API docs.",
+   "vi": "Hai mươi bốn tiếng là thừa đủ cho retry. Một job chạy ban đêm có thể purge các dòng cũ hơn, và mình sẽ ghi rõ khoảng thời gian đó trong tài liệu API."
+  },
+  {
+   "s": "B",
+   "en": "Okay. I'll draft the design doc today, and ask the mobile team to start sending keys in their next release.",
+   "vi": "Dạ. Hôm nay em sẽ viết bản nháp design doc, và nhờ team mobile bắt đầu gửi key từ bản release tới."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "flagged",
+   "pos": "verb (past)",
+   "ipa": "/flæɡd/",
+   "vi": "báo lên, đánh dấu là có vấn đề",
+   "explain": "Chỉ ra một điều bất thường để người khác chú ý và xử lý.",
+   "example": "The fraud system flagged three orders from the same card within a minute.",
+   "exampleVi": "Hệ thống chống gian lận đã đánh dấu ba order từ cùng một thẻ trong vòng một phút.",
+   "collocations": [
+    "flag an issue",
+    "flagged for review",
+    "get flagged by"
+   ]
+  },
+  {
+   "w": "double charges",
+   "pos": "noun phrase",
+   "ipa": "/ˈdʌbəl ˈtʃɑːrdʒɪz/",
+   "vi": "trừ tiền hai lần",
+   "explain": "Lỗi khiến khách hàng bị thu tiền hai lần cho cùng một giao dịch.",
+   "example": "Support refunded every customer who reported double charges last week.",
+   "exampleVi": "Bộ phận support đã hoàn tiền cho mọi khách báo bị trừ tiền hai lần tuần trước.",
+   "collocations": [
+    "prevent double charges",
+    "refund double charges",
+    "a wave of double charges"
+   ]
+  },
+  {
+   "w": "legitimate",
+   "pos": "adjective",
+   "ipa": "/ləˈdʒɪtəmət/",
+   "vi": "hợp lệ, chính đáng",
+   "explain": "Đúng quy tắc và có lý do hợp lý, không phải lỗi hay gian lận.",
+   "example": "A spike at midnight can be legitimate traffic from a scheduled promotion.",
+   "exampleVi": "Lưu lượng tăng vọt lúc nửa đêm có thể là traffic hợp lệ từ một chương trình khuyến mãi định sẵn.",
+   "collocations": [
+    "a legitimate request",
+    "legitimate traffic",
+    "a legitimate use case"
+   ]
+  },
+  {
+   "w": "memory pressure",
+   "pos": "noun phrase",
+   "ipa": "/ˈmeməri ˈpreʃər/",
+   "vi": "tình trạng thiếu bộ nhớ",
+   "explain": "Khi bộ nhớ gần đầy, hệ thống phải xóa bớt dữ liệu hoặc chạy chậm lại.",
+   "example": "Under memory pressure, the cache started dropping the oldest sessions.",
+   "exampleVi": "Khi thiếu bộ nhớ, cache bắt đầu xóa những session cũ nhất.",
+   "collocations": [
+    "under memory pressure",
+    "high memory pressure",
+    "relieve memory pressure"
+   ]
+  },
+  {
+   "w": "unique constraint",
+   "pos": "noun phrase",
+   "ipa": "/juːˈniːk kənˈstreɪnt/",
+   "vi": "unique constraint, ràng buộc duy nhất",
+   "explain": "Quy tắc trong database không cho phép hai dòng có cùng giá trị trên một hoặc nhiều cột.",
+   "example": "A unique constraint on the email column stops duplicate sign-ups.",
+   "exampleVi": "Unique constraint trên cột email chặn việc đăng ký trùng.",
+   "collocations": [
+    "add a unique constraint",
+    "violate a unique constraint",
+    "a unique constraint on"
+   ]
+  },
+  {
+   "w": "replay",
+   "pos": "verb",
+   "ipa": "/ˌriːˈpleɪ/",
+   "vi": "trả lại, phát lại",
+   "explain": "Gửi lại đúng kết quả đã lưu từ lần xử lý trước thay vì chạy lại logic.",
+   "example": "The service can replay the saved response if the client retries.",
+   "exampleVi": "Service có thể trả lại response đã lưu nếu client retry.",
+   "collocations": [
+    "replay a response",
+    "replay events",
+    "safe to replay"
+   ]
+  },
+  {
+   "w": "smells like",
+   "pos": "verb phrase",
+   "ipa": "/smelz laɪk/",
+   "vi": "nghe có mùi, có vẻ là",
+   "explain": "Có dấu hiệu cho thấy đó là một vấn đề, dù chưa chắc chắn.",
+   "example": "A class with forty methods smells like it's doing too much.",
+   "exampleVi": "Một class có bốn mươi method nghe có mùi là đang ôm quá nhiều việc.",
+   "collocations": [
+    "smells like a bug",
+    "smells like a race condition",
+    "something smells wrong"
+   ]
+  },
+  {
+   "w": "fingerprint",
+   "pos": "noun",
+   "ipa": "/ˈfɪŋɡərprɪnt/",
+   "vi": "dấu vân tay, mã nhận dạng của dữ liệu",
+   "explain": "Giá trị hash đại diện cho nội dung request, dùng để kiểm tra hai request có giống nhau không.",
+   "example": "We compare the fingerprint of each upload to skip files we already have.",
+   "exampleVi": "Tụi mình so sánh fingerprint của mỗi file upload để bỏ qua những file đã có.",
+   "collocations": [
+    "a request fingerprint",
+    "compute a fingerprint",
+    "the fingerprint doesn't match"
+   ]
+  },
+  {
+   "w": "purge",
+   "pos": "verb",
+   "ipa": "/pɝːdʒ/",
+   "vi": "xóa sạch, dọn bỏ",
+   "explain": "Xóa hẳn dữ liệu cũ hoặc không còn cần thiết.",
+   "example": "The job purges audit rows older than two years every Sunday.",
+   "exampleVi": "Job đó xóa các dòng audit cũ hơn hai năm vào mỗi Chủ nhật.",
+   "collocations": [
+    "purge old records",
+    "purge the cache",
+    "purge expired keys"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "IETF draft: The Idempotency-Key HTTP Header Field",
+   "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/",
+   "license": "IETF Trust Legal Provisions — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "RFC 9110: HTTP Semantics",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+   "license": "IETF Trust Legal Provisions — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}

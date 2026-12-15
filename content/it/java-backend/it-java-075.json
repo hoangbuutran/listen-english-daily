@@ -1,0 +1,294 @@
+{
+ "id": "it-java-075",
+ "area": "it",
+ "group": "java-backend",
+ "order": 75,
+ "level": "upper-intermediate",
+ "topic": "security-reliability",
+ "title": "Handling Sensitive Data",
+ "titleVi": "Xử lý dữ liệu nhạy cảm",
+ "scenario": "A backend lead, a developer and a data protection officer respond after a Java record's generated toString leaked national ID numbers into shared logs for nine days; they stop the logger, clean the index and snapshots, mask sensitive values in code with a logging pattern as a safety net, and encrypt the stored ID column.",
+ "tags": [
+  "security",
+  "sensitive-data",
+  "logging",
+  "privacy",
+  "incident"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Backend lead",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "David",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  },
+  "C": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Data protection officer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Thanks for joining at short notice, Sarah. David found national ID numbers in our log platform this morning. David, give us the facts first.",
+   "vi": "Cảm ơn chị Sarah đã vào họp gấp. Sáng nay David phát hiện số căn cước công dân nằm trong hệ thống log của mình. David, em nói các dữ kiện trước nhé."
+  },
+  {
+   "s": "B",
+   "en": "Since the release nine days ago, the onboarding service has logged every identity check request at info level, including ID number, date of birth and home address.",
+   "vi": "Từ bản release chín ngày trước, service onboarding đã log toàn bộ request xác minh danh tính ở mức info, gồm cả số căn cước, ngày sinh và địa chỉ nhà."
+  },
+  {
+   "s": "C",
+   "en": "How many customers are we talking about, and who can read those logs?",
+   "vi": "Chúng ta đang nói tới bao nhiêu khách hàng, và những ai đọc được log đó?"
+  },
+  {
+   "s": "B",
+   "en": "About forty-two thousand requests. Every engineer has access to the log platform, and so do two support vendors.",
+   "vi": "Khoảng bốn mươi hai nghìn request. Kỹ sư nào cũng có quyền vào hệ thống log, và cả hai bên vendor support nữa."
+  },
+  {
+   "s": "C",
+   "en": "Then this goes into our breach register, and I'll assess today whether we need to notify the regulator. Can we stop it right now?",
+   "vi": "Vậy chuyện này phải ghi vào sổ đăng ký sự cố rò rỉ dữ liệu, và hôm nay tôi sẽ đánh giá xem có cần báo cho cơ quan quản lý không. Mình chặn nó ngay được không?"
+  },
+  {
+   "s": "A",
+   "en": "It's already stopped. David turned down the level of that logger to warn at runtime, so there have been no new entries since ten fifteen.",
+   "vi": "Đã chặn rồi chị. David đã hạ mức của logger đó xuống warn ngay khi đang chạy, nên từ mười giờ mười lăm không còn dòng log mới nào."
+  },
+  {
+   "s": "B",
+   "en": "What I don't get is how the data got in. The log line just says received request, followed by the object.",
+   "vi": "Cái em chưa hiểu là sao dữ liệu lại lọt vào được. Dòng log chỉ ghi received request, rồi tới object thôi mà."
+  },
+  {
+   "s": "A",
+   "en": "That object is a Java record. Records generate their to-string from every component, so the whole payload ends up in the message.",
+   "vi": "Object đó là một Java record. Record tự sinh toString từ tất cả các component, nên toàn bộ payload bị in vào message."
+  },
+  {
+   "s": "B",
+   "en": "Oh. So any record with personal fields is a leak waiting to happen.",
+   "vi": "Ồ. Vậy record nào có field thông tin cá nhân cũng là một vụ rò rỉ chực chờ xảy ra."
+  },
+  {
+   "s": "A",
+   "en": "Pretty much. I'd wrap sensitive values in a small type whose to-string always returns stars. Then they're masked wherever they end up.",
+   "vi": "Gần như vậy. Chị sẽ bọc các giá trị nhạy cảm trong một kiểu nhỏ mà toString luôn trả về dấu sao. Khi đó dù chúng đi đâu thì cũng đã được che."
+  },
+  {
+   "s": "B",
+   "en": "Couldn't we just mask them in the logging config with a pattern? That would cover every logger at once.",
+   "vi": "Mình che chúng trong config logging bằng một pattern không được sao chị? Vậy là phủ được mọi logger cùng lúc."
+  },
+  {
+   "s": "A",
+   "en": "As a safety net, yes. But patterns miss formats nobody thought of. The real fix belongs in the code, and the pattern is our second layer.",
+   "vi": "Làm lưới an toàn thì được. Nhưng pattern sẽ bỏ sót những định dạng không ai nghĩ tới. Cách sửa thật sự phải nằm trong code, còn pattern là lớp bảo vệ thứ hai."
+  },
+  {
+   "s": "C",
+   "en": "And the entries that are already there? Nine days of personal data are still sitting in the index.",
+   "vi": "Còn những dòng log đã có thì sao? Chín ngày dữ liệu cá nhân vẫn đang nằm trong index."
+  },
+  {
+   "s": "B",
+   "en": "Our retention is thirty days, so they won't disappear on their own soon. I can delete the matching documents by service and time range.",
+   "vi": "Thời gian lưu log của mình là ba mươi ngày, nên chúng sẽ không tự mất sớm đâu. Em có thể xóa các document khớp theo service và khoảng thời gian."
+  },
+  {
+   "s": "C",
+   "en": "Please do, and keep a record of what was deleted and when. Check the snapshots of the log cluster as well, or the data will come back.",
+   "vi": "Làm giúp nhé, và ghi lại đã xóa những gì, vào lúc nào. Kiểm tra luôn các snapshot của cụm log, không thì dữ liệu sẽ quay lại."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. And a broader question: do we even need the full ID number after verification? We also store it in the customer table.",
+   "vi": "Đồng ý. Thêm một câu hỏi rộng hơn: sau khi xác minh xong, mình có thật sự cần số căn cước đầy đủ không? Mình còn lưu nó trong bảng customer nữa."
+  },
+  {
+   "s": "C",
+   "en": "For anti-money-laundering rules we have to keep it, but only the compliance team should ever see the full number.",
+   "vi": "Theo quy định phòng chống rửa tiền thì phải giữ, nhưng chỉ team compliance mới được thấy số đầy đủ."
+  },
+  {
+   "s": "A",
+   "en": "Then let's encrypt that column in the application and show only the last four digits in the back office.",
+   "vi": "Vậy mình mã hóa cột đó ở tầng application, và trong back office chỉ hiển thị bốn số cuối."
+  },
+  {
+   "s": "B",
+   "en": "Okay. I'll clean up the index today with Sarah watching, then ship the masked type and the logging rule tomorrow.",
+   "vi": "Dạ. Hôm nay em sẽ dọn index với sự giám sát của chị Sarah, rồi mai ship kiểu dữ liệu đã che và rule logging."
+  },
+  {
+   "s": "C",
+   "en": "Good. I'll draft the breach assessment and update you both by Thursday.",
+   "vi": "Tốt. Tôi sẽ soạn bản đánh giá sự cố và cập nhật cho hai người trước thứ Năm."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "at short notice",
+   "pos": "phrase",
+   "ipa": "/æt ʃɔːrt ˈnoʊtɪs/",
+   "vi": "gấp, báo trước rất ít thời gian",
+   "explain": "Được yêu cầu làm gì đó mà gần như không có thời gian chuẩn bị.",
+   "example": "Thanks for covering the on-call shift at short notice.",
+   "exampleVi": "Cảm ơn bạn đã trực on-call thay mình dù báo gấp.",
+   "collocations": [
+    "at short notice",
+    "join at short notice",
+    "cancel at short notice"
+   ]
+  },
+  {
+   "w": "breach register",
+   "pos": "noun phrase",
+   "ipa": "/briːtʃ ˈredʒɪstər/",
+   "vi": "sổ ghi nhận sự cố rò rỉ dữ liệu",
+   "explain": "Danh sách nội bộ ghi lại mọi sự cố liên quan tới dữ liệu cá nhân, kể cả khi không phải báo cho cơ quan quản lý.",
+   "example": "Even small incidents go into the breach register with a short summary.",
+   "exampleVi": "Kể cả sự cố nhỏ cũng được ghi vào sổ ghi nhận rò rỉ kèm một bản tóm tắt.",
+   "collocations": [
+    "log it in the breach register",
+    "breach register entry"
+   ]
+  },
+  {
+   "w": "notify the regulator",
+   "pos": "verb phrase",
+   "ipa": "/ˈnoʊtɪfaɪ ðə ˈreɡjəleɪtər/",
+   "vi": "báo cáo cho cơ quan quản lý",
+   "explain": "Chính thức thông báo sự cố cho cơ quan nhà nước phụ trách bảo vệ dữ liệu.",
+   "example": "Under some laws, you must notify the regulator within seventy-two hours.",
+   "exampleVi": "Theo một số luật, bạn phải báo cho cơ quan quản lý trong vòng bảy mươi hai giờ.",
+   "collocations": [
+    "notify the regulator",
+    "notify affected users",
+    "obligation to notify"
+   ]
+  },
+  {
+   "w": "turned down",
+   "pos": "phrasal verb (past)",
+   "ipa": "/tɝːnd daʊn/",
+   "vi": "hạ xuống (mức log)",
+   "explain": "Ở đây là giảm mức chi tiết của log, ví dụ từ info xuống warn.",
+   "example": "We turned down the noisy logger to error level during the sale.",
+   "exampleVi": "Tụi mình hạ logger ồn ào xuống mức error trong đợt sale.",
+   "collocations": [
+    "turn down the log level",
+    "turn something down",
+    "turn up the logging"
+   ]
+  },
+  {
+   "w": "a leak waiting to happen",
+   "pos": "phrase",
+   "ipa": "/ə liːk ˈweɪtɪŋ tə ˈhæpən/",
+   "vi": "một vụ rò rỉ chực chờ xảy ra",
+   "explain": "Một thiết kế hay đoạn code chưa gây lỗi nhưng sớm muộn cũng làm lộ dữ liệu.",
+   "example": "Sharing one admin password across the team is a leak waiting to happen.",
+   "exampleVi": "Dùng chung một mật khẩu admin cho cả team là một vụ rò rỉ chực chờ xảy ra.",
+   "collocations": [
+    "an accident waiting to happen",
+    "a leak waiting to happen"
+   ]
+  },
+  {
+   "w": "masked",
+   "pos": "adjective",
+   "ipa": "/mæskt/",
+   "vi": "đã được che (dữ liệu)",
+   "explain": "Dữ liệu bị thay một phần hoặc toàn bộ bằng ký tự như dấu sao để không đọc được.",
+   "example": "Card numbers are masked in the UI, except for the last four digits.",
+   "exampleVi": "Số thẻ được che trên giao diện, trừ bốn số cuối.",
+   "collocations": [
+    "masked value",
+    "mask sensitive data",
+    "partially masked"
+   ]
+  },
+  {
+   "w": "safety net",
+   "pos": "noun phrase",
+   "ipa": "/ˈseɪfti net/",
+   "vi": "lưới an toàn",
+   "explain": "Một lớp bảo vệ dự phòng, bắt lỗi khi cách chính thất bại.",
+   "example": "The nightly backup is our safety net if a migration goes wrong.",
+   "exampleVi": "Bản backup hằng đêm là lưới an toàn nếu migration bị lỗi.",
+   "collocations": [
+    "act as a safety net",
+    "a safety net for",
+    "without a safety net"
+   ]
+  },
+  {
+   "w": "retention",
+   "pos": "noun",
+   "ipa": "/rɪˈtenʃən/",
+   "vi": "thời gian lưu giữ",
+   "explain": "Khoảng thời gian dữ liệu hay log được giữ lại trước khi tự động bị xóa.",
+   "example": "We cut log retention to fourteen days to save storage.",
+   "exampleVi": "Tụi mình giảm thời gian lưu log xuống mười bốn ngày để tiết kiệm dung lượng.",
+   "collocations": [
+    "log retention",
+    "retention period",
+    "retention policy"
+   ]
+  },
+  {
+   "w": "on their own",
+   "pos": "phrase",
+   "ipa": "/ɑːn ðer oʊn/",
+   "vi": "tự nó, tự động",
+   "explain": "Tự xảy ra mà không cần ai can thiệp.",
+   "example": "Stuck jobs won't recover on their own; someone has to restart them.",
+   "exampleVi": "Các job bị treo sẽ không tự hồi phục; phải có người restart chúng.",
+   "collocations": [
+    "go away on their own",
+    "recover on its own",
+    "on their own"
+   ]
+  },
+  {
+   "w": "back office",
+   "pos": "noun phrase",
+   "ipa": "/ˌbæk ˈɔːfɪs/",
+   "vi": "hệ thống quản trị nội bộ",
+   "explain": "Các công cụ và màn hình nội bộ mà nhân viên dùng, không phải khách hàng.",
+   "example": "Support agents can issue refunds from the back office.",
+   "exampleVi": "Nhân viên support có thể hoàn tiền từ hệ thống quản trị nội bộ.",
+   "collocations": [
+    "back office tool",
+    "in the back office",
+    "back office staff"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "OWASP Cheat Sheet Series: Logging",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 3 (Java backend)",
+ "createdAt": "2026-12-14",
+ "rev": 1
+}
