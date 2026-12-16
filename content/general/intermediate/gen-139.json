@@ -1,0 +1,289 @@
+{
+ "id": "gen-139",
+ "area": "general",
+ "group": "intermediate",
+ "order": 239,
+ "level": "intermediate",
+ "topic": "work",
+ "title": "Calling in sick",
+ "titleVi": "Gọi điện xin nghỉ ốm",
+ "scenario": "Trang wakes up with a fever on the day of a client presentation; she calls her manager, explains, and hands over the slides and the client contact to a colleague.",
+ "tags": [
+  "work",
+  "illness",
+  "phone call",
+  "handover",
+  "presentation"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Account manager",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "David",
+   "gender": "male",
+   "role": "Trang's manager",
+   "voice": "kokoro:am_fenrir"
+  },
+  "C": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Trang's colleague",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Morning, Trang. You're calling early.",
+   "vi": "Chào em, Trang. Em gọi sớm thế."
+  },
+  {
+   "s": "A",
+   "en": "Morning, David. Sorry, I'm not feeling well. I've had a fever since last night.",
+   "vi": "Chào anh David. Em xin lỗi, em không được khỏe. Em bị sốt từ tối qua."
+  },
+  {
+   "s": "B",
+   "en": "Oh no. How bad is it?",
+   "vi": "Ôi. Có nặng không em?"
+  },
+  {
+   "s": "A",
+   "en": "Pretty bad. I can barely get out of bed. I don't think I can make it in today.",
+   "vi": "Khá nặng ạ. Em gần như không dậy nổi. Em nghĩ hôm nay em không vào làm được."
+  },
+  {
+   "s": "B",
+   "en": "Of course. But the client presentation is at two, right?",
+   "vi": "Tất nhiên rồi. Nhưng buổi thuyết trình với khách hàng lúc hai giờ phải không?"
+  },
+  {
+   "s": "A",
+   "en": "I know. Terrible timing. But Phuong knows the project really well.",
+   "vi": "Em biết. Đúng lúc tệ quá. Nhưng Phương nắm dự án này rất rõ."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Call her and give her everything. Then get some rest.",
+   "vi": "Được. Em gọi cho Phương rồi chuyển hết cho cô ấy. Sau đó nghỉ ngơi đi."
+  },
+  {
+   "s": "C",
+   "en": "Trang? Are you okay? You sound terrible.",
+   "vi": "Trang hả? Bạn ổn không? Giọng bạn nghe tệ quá."
+  },
+  {
+   "s": "A",
+   "en": "I've got a fever. Can you do the presentation today?",
+   "vi": "Mình bị sốt. Hôm nay bạn thuyết trình thay mình được không?"
+  },
+  {
+   "s": "C",
+   "en": "Me? Okay... I can do that. What do I need to know?",
+   "vi": "Mình á? Ừ... mình làm được. Mình cần biết những gì?"
+  },
+  {
+   "s": "A",
+   "en": "Here's where things stand. The slides are done. They're in the shared folder.",
+   "vi": "Tình hình thế này. Slide làm xong rồi. Nằm trong thư mục chung."
+  },
+  {
+   "s": "C",
+   "en": "Got it. Who's coming from the client side?",
+   "vi": "Rồi. Bên khách hàng ai sẽ tới?"
+  },
+  {
+   "s": "A",
+   "en": "Their manager, Karen, and two people from her team. I'll text you Karen's number.",
+   "vi": "Quản lý bên họ, chị Karen, và hai người trong nhóm chị ấy. Mình sẽ nhắn số của chị Karen cho bạn."
+  },
+  {
+   "s": "C",
+   "en": "Great. Anything tricky?",
+   "vi": "Tốt. Có gì khó không?"
+  },
+  {
+   "s": "A",
+   "en": "The one thing to watch out for is the price. Karen will push for a discount.",
+   "vi": "Điều duy nhất cần để ý là giá. Chị Karen sẽ ép giảm giá đấy."
+  },
+  {
+   "s": "C",
+   "en": "So what do I say?",
+   "vi": "Vậy mình nói sao?"
+  },
+  {
+   "s": "A",
+   "en": "Don't agree to anything today. Just say we'll get back to them by Friday.",
+   "vi": "Hôm nay đừng đồng ý gì cả. Chỉ cần nói bên mình sẽ trả lời họ trước thứ Sáu."
+  },
+  {
+   "s": "C",
+   "en": "Okay, no promises on price. Anything else?",
+   "vi": "Rồi, không hứa gì về giá. Còn gì nữa không?"
+  },
+  {
+   "s": "A",
+   "en": "That's it. I'll keep my phone on if you get stuck.",
+   "vi": "Hết rồi. Mình sẽ để điện thoại mở, nếu bạn bị vướng chỗ nào thì gọi."
+  },
+  {
+   "s": "C",
+   "en": "Don't worry about it. I've got this. Now go back to bed!",
+   "vi": "Đừng lo. Mình lo được. Giờ thì quay lại giường đi!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "not feeling well",
+   "pos": "phrase",
+   "ipa": "/nɑːt ˌfiːlɪŋ ˈwel/",
+   "vi": "không được khỏe",
+   "explain": "Cách nói nhẹ nhàng, phổ biến khi báo mình bị ốm.",
+   "example": "Can we meet tomorrow instead? I'm not feeling well today.",
+   "exampleVi": "Mai mình gặp được không? Hôm nay mình không được khỏe.",
+   "collocations": [
+    "I'm not feeling well",
+    "feel sick",
+    "feeling a bit under the weather"
+   ]
+  },
+  {
+   "w": "make it in",
+   "pos": "phrasal verb",
+   "ipa": "/ˌmeɪk ɪt ˈɪn/",
+   "vi": "đến chỗ làm được",
+   "explain": "\"Make it in\" là đến được văn phòng hay nơi làm việc.",
+   "example": "The roads are flooded. I don't think anyone can make it in today.",
+   "exampleVi": "Đường ngập hết. Chắc hôm nay không ai đến văn phòng được.",
+   "collocations": [
+    "make it in today",
+    "make it to work",
+    "can't make it"
+   ]
+  },
+  {
+   "w": "get some rest",
+   "pos": "phrase",
+   "ipa": "/ˌɡet səm ˈrest/",
+   "vi": "nghỉ ngơi đi",
+   "explain": "Lời khuyên hay nói với người ốm hoặc mệt.",
+   "example": "You look tired. Go home and get some rest.",
+   "exampleVi": "Trông bạn mệt quá. Về nhà nghỉ ngơi đi.",
+   "collocations": [
+    "get some rest",
+    "get some sleep",
+    "take it easy"
+   ]
+  },
+  {
+   "w": "Here's where things stand",
+   "pos": "phrase",
+   "ipa": "/ˈhɪrz ˌwer ˌθɪŋz ˈstænd/",
+   "vi": "tình hình hiện tại thế này",
+   "explain": "Câu mở đầu khi tóm tắt công việc đang ở giai đoạn nào, rất hay dùng khi bàn giao.",
+   "example": "Before you take over, here's where things stand with the move.",
+   "exampleVi": "Trước khi bạn tiếp quản, tình hình vụ chuyển văn phòng hiện thế này.",
+   "collocations": [
+    "here's where things stand",
+    "where things stand now",
+    "bring someone up to speed"
+   ]
+  },
+  {
+   "w": "The one thing to watch out for is",
+   "pos": "sentence pattern",
+   "ipa": "/ðə ˈwʌn ˌθɪŋ tə ˌwɑːtʃ ˈaʊt fɔːr ɪz/",
+   "vi": "điều duy nhất cần để ý là",
+   "explain": "Mẫu câu để chỉ ra rủi ro quan trọng nhất mà người kia cần chú ý.",
+   "example": "The recipe is easy. The one thing to watch out for is the oven temperature.",
+   "exampleVi": "Công thức dễ thôi. Điều duy nhất cần để ý là nhiệt độ lò.",
+   "collocations": [
+    "the one thing to watch out for",
+    "watch out for",
+    "the main risk is"
+   ]
+  },
+  {
+   "w": "push for a discount",
+   "pos": "phrase",
+   "ipa": "/ˌpʊʃ fər ə ˈdɪskaʊnt/",
+   "vi": "ép giảm giá",
+   "explain": "\"Push for\" là cố gắng đòi bằng được điều gì.",
+   "example": "If you buy ten, you can push for a discount.",
+   "exampleVi": "Nếu mua mười cái thì bạn có thể đòi giảm giá.",
+   "collocations": [
+    "push for a discount",
+    "ask for a discount",
+    "push for a decision"
+   ]
+  },
+  {
+   "w": "get back to them",
+   "pos": "phrasal verb",
+   "ipa": "/ˌɡet ˈbæk tə ðəm/",
+   "vi": "trả lời lại họ",
+   "explain": "\"Get back to someone\" là liên lạc lại sau, thường để trả lời một câu hỏi.",
+   "example": "The customers asked about prices, so I need to get back to them today.",
+   "exampleVi": "Khách hỏi giá nên hôm nay tôi phải trả lời lại họ.",
+   "collocations": [
+    "get back to you",
+    "get back to them by Friday",
+    "I'll get back to you on that"
+   ]
+  },
+  {
+   "w": "keep my phone on",
+   "pos": "phrase",
+   "ipa": "/ˌkiːp maɪ ˈfoʊn ɑːn/",
+   "vi": "để điện thoại mở",
+   "explain": "Hứa rằng mình vẫn liên lạc được nếu cần.",
+   "example": "I'm on holiday, but I'll keep my phone on for emergencies.",
+   "exampleVi": "Mình đang nghỉ phép, nhưng vẫn để điện thoại mở phòng khi có chuyện gấp.",
+   "collocations": [
+    "keep my phone on",
+    "turn my phone off",
+    "be reachable"
+   ]
+  },
+  {
+   "w": "Don't worry about it",
+   "pos": "phrase",
+   "ipa": "/doʊnt ˈwɜːri əˌbaʊt ɪt/",
+   "vi": "đừng lo chuyện đó",
+   "explain": "Câu trấn an khi người kia thấy áy náy hay lo lắng.",
+   "example": "You forgot the milk? Don't worry about it. I'll get some.",
+   "exampleVi": "Bạn quên mua sữa à? Đừng lo. Mình sẽ đi mua.",
+   "collocations": [
+    "don't worry about it",
+    "no worries",
+    "it's fine"
+   ]
+  },
+  {
+   "w": "I've got this",
+   "pos": "phrase",
+   "ipa": "/aɪv ˈɡɑːt ðɪs/",
+   "vi": "mình lo được",
+   "explain": "Câu tự tin cho biết mình xử lý được việc này.",
+   "example": "You can go home. I've got this.",
+   "exampleVi": "Bạn về đi. Việc này mình lo được.",
+   "collocations": [
+    "I've got this",
+    "you've got this",
+    "leave it to me"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

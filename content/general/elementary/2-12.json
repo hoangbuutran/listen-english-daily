@@ -26,8 +26,8 @@
   },
   {
    "s": "B",
-   "en": "Hello. I want to send this package to Canada.",
-   "vi": "Xin chào. Tôi muốn gửi gói hàng này đến Canada."
+   "en": "Hi. I'd like to send this package to Canada, please.",
+   "vi": "Chào chị. Tôi muốn gửi gói hàng này đi Canada."
   },
   {
    "s": "A",
@@ -36,8 +36,8 @@
   },
   {
    "s": "B",
-   "en": "How much does it cost to send it by airmail?",
-   "vi": "Gửi bằng đường hàng không thì hết bao nhiêu tiền?"
+   "en": "How much is it by airmail?",
+   "vi": "Gửi đường hàng không thì bao nhiêu tiền ạ?"
   },
   {
    "s": "A",
@@ -56,8 +56,8 @@
   },
   {
    "s": "B",
-   "en": "It's a gift for my sister's birthday, so I'll take the faster one.",
-   "vi": "Đây là quà sinh nhật cho em gái tôi, nên tôi chọn cách nhanh hơn."
+   "en": "Three weeks? That's too slow. I'll take the faster one, then.",
+   "vi": "Ba tuần à? Chậm quá. Vậy tôi chọn cách nhanh hơn."
   },
   {
    "s": "A",
@@ -76,8 +76,8 @@
   },
   {
    "s": "B",
-   "en": "Done. Can I also buy five stamps for postcards?",
-   "vi": "Xong rồi. Tôi mua thêm năm con tem dán bưu thiếp được không?"
+   "en": "Done. Could I also get five stamps for postcards?",
+   "vi": "Xong rồi. Cho tôi mua thêm năm con tem dán bưu thiếp được không?"
   },
   {
    "s": "A",
@@ -97,49 +97,130 @@
  ],
  "vocab": [
   {
-   "w": "package",
-   "ipa": "/ˈpækɪdʒ/",
-   "vi": "gói hàng, bưu kiện"
+   "w": "I'd like to send",
+   "pos": "phrase",
+   "ipa": "/aɪd ˈlaɪk tə ˈsend/",
+   "vi": "tôi muốn gửi",
+   "explain": "Ở quầy dịch vụ, \"I'd like to...\" lịch sự và tự nhiên hơn \"I want to...\".",
+   "example": "I'd like to send this letter to Australia.",
+   "exampleVi": "Tôi muốn gửi lá thư này đi Úc.",
+   "collocations": [
+    "I'd like to send...",
+    "I'd like to buy...",
+    "send a package"
+   ]
   },
   {
-   "w": "scale",
-   "ipa": "/skeɪl/",
-   "vi": "cái cân"
-  },
-  {
-   "w": "airmail",
-   "ipa": "/ˈɛrˌmeɪl/",
-   "vi": "gửi đường hàng không"
+   "w": "by airmail",
+   "pos": "prepositional phrase",
+   "ipa": "/baɪ ˈermeɪl/",
+   "vi": "bằng đường hàng không",
+   "explain": "Gửi thư, hàng bằng máy bay, nhanh nhưng đắt hơn.",
+   "example": "Send it by airmail. It's much faster.",
+   "exampleVi": "Gửi đường hàng không đi. Nhanh hơn nhiều.",
+   "collocations": [
+    "by airmail",
+    "by sea",
+    "by express mail"
+   ]
   },
   {
    "w": "regular mail",
-   "ipa": "/ˈrɛɡjələr meɪl/",
-   "vi": "gửi đường thường"
+   "pos": "noun phrase",
+   "ipa": "/ˈreɡjələr ˈmeɪl/",
+   "vi": "gửi thường",
+   "explain": "Cách gửi rẻ nhưng chậm.",
+   "example": "Regular mail is cheap, but it can take weeks.",
+   "exampleVi": "Gửi thường thì rẻ, nhưng có thể mất vài tuần.",
+   "collocations": [
+    "by regular mail",
+    "express mail",
+    "snail mail"
+   ]
   },
   {
-   "w": "address",
-   "ipa": "/ˈædrɛs/",
-   "vi": "địa chỉ"
+   "w": "That's too slow",
+   "pos": "expression",
+   "ipa": "/ðæts ˌtuː ˈsloʊ/",
+   "vi": "chậm quá",
+   "explain": "Phản ứng khi thấy thời gian quá lâu; mẫu \"That's too ...\".",
+   "example": "Ten days for delivery? That's too slow for me.",
+   "exampleVi": "Mười ngày mới giao à? Chậm quá với mình.",
+   "collocations": [
+    "too slow",
+    "too expensive",
+    "That's too far."
+   ]
   },
   {
-   "w": "stamp",
-   "ipa": "/stæmp/",
-   "vi": "con tem"
+   "w": "I'll take the faster one",
+   "pos": "phrase",
+   "ipa": "/aɪl ˈteɪk ðə ˈfæstər wʌn/",
+   "vi": "tôi chọn cái nhanh hơn",
+   "explain": "Mẫu \"I'll take the ... one\" để chọn một trong hai lựa chọn.",
+   "example": "The bus or the train? I'll take the faster one.",
+   "exampleVi": "Xe buýt hay tàu? Mình chọn cái nào nhanh hơn.",
+   "collocations": [
+    "I'll take the cheaper one",
+    "the faster one",
+    "I'll take it."
+   ]
   },
   {
-   "w": "postcard",
-   "ipa": "/ˈpoʊstkɑːrd/",
-   "vi": "bưu thiếp"
+   "w": "top left corner",
+   "pos": "noun phrase",
+   "ipa": "/ˌtɑːp left ˈkɔːrnər/",
+   "vi": "góc trên bên trái",
+   "explain": "Vị trí ở góc trên, phía bên trái của tờ giấy hay màn hình.",
+   "example": "Click the button in the top left corner of the screen.",
+   "exampleVi": "Bấm vào nút ở góc trên bên trái màn hình.",
+   "collocations": [
+    "in the top left corner",
+    "the bottom right corner",
+    "around the corner"
+   ]
   },
   {
-   "w": "receipt",
-   "ipa": "/rɪˈsiːt/",
-   "vi": "biên lai"
+   "w": "Could I also get",
+   "pos": "phrase",
+   "ipa": "/kʊd aɪ ˈɔːlsoʊ ˈɡet/",
+   "vi": "cho tôi lấy thêm ... được không",
+   "explain": "Cách xin thêm một thứ lịch sự, tự nhiên.",
+   "example": "Could I also get a bottle of water, please?",
+   "exampleVi": "Cho tôi thêm một chai nước nhé?",
+   "collocations": [
+    "Could I get...?",
+    "Can I also have...?",
+    "I'd also like..."
+   ]
+  },
+  {
+   "w": "pay in cash or by card",
+   "pos": "verb phrase",
+   "ipa": "/ˌpeɪ ɪn ˈkæʃ ɔːr baɪ ˈkɑːrd/",
+   "vi": "trả tiền mặt hoặc bằng thẻ",
+   "explain": "Hai cách thanh toán thường gặp; chú ý \"in cash\" nhưng \"by card\".",
+   "example": "At this market, you can pay in cash or by card.",
+   "exampleVi": "Ở chợ này, bạn có thể trả tiền mặt hoặc bằng thẻ.",
+   "collocations": [
+    "pay in cash",
+    "pay by card",
+    "Cash or card?"
+   ]
   },
   {
    "w": "tracking number",
+   "pos": "noun phrase",
    "ipa": "/ˈtrækɪŋ ˌnʌmbər/",
-   "vi": "mã vận đơn"
+   "vi": "mã vận đơn",
+   "explain": "Mã số để theo dõi gói hàng đang ở đâu.",
+   "example": "Enter your tracking number to see where your parcel is.",
+   "exampleVi": "Nhập mã vận đơn để xem gói hàng của bạn đang ở đâu.",
+   "collocations": [
+    "a tracking number",
+    "track a package",
+    "check the status"
+   ]
   }
  ],
  "sources": [],
@@ -149,5 +230,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

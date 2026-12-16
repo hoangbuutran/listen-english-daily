@@ -1,0 +1,284 @@
+{
+ "id": "it-java-102",
+ "area": "it",
+ "group": "java-backend",
+ "order": 102,
+ "level": "advanced",
+ "topic": "performance",
+ "title": "Moving to virtual threads",
+ "titleVi": "Chuyển sang virtual thread",
+ "scenario": "After switching a reporting service to Java 21 virtual threads, throughput drops; a senior developer and an SRE find pinning from synchronized blocks around JDBC calls and agree on what limits still matter.",
+ "tags": [
+  "virtual-threads",
+  "java-21",
+  "pinning",
+  "hikaricp",
+  "performance",
+  "jfr"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Site reliability engineer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Sam",
+   "gender": "male",
+   "role": "Senior backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Since we switched the reporting service to virtual threads on Monday, throughput has dropped by about thirty percent. That's the opposite of what we expected.",
+   "vi": "Từ hôm thứ Hai chuyển reporting service sang virtual thread, throughput giảm khoảng ba mươi phần trăm. Ngược hẳn với điều tụi mình kỳ vọng."
+  },
+  {
+   "s": "B",
+   "en": "I saw the dashboard. My first guess is the database, since every report runs three or four heavy queries.",
+   "vi": "Mình thấy dashboard rồi. Mình đoán đầu tiên là do database, vì báo cáo nào cũng chạy ba bốn query nặng."
+  },
+  {
+   "s": "A",
+   "en": "I'm not sure that's the bottleneck. Postgres CPU is at forty percent, and the connection pool is never even full.",
+   "vi": "Mình không chắc đó là nút thắt. CPU của Postgres chỉ ở mức bốn mươi phần trăm, và connection pool còn chưa bao giờ đầy."
+  },
+  {
+   "s": "B",
+   "en": "Huh. So the requests are waiting on something inside the service, not on the database.",
+   "vi": "Hừm. Vậy là request đang chờ thứ gì đó bên trong service, chứ không phải chờ database."
+  },
+  {
+   "s": "A",
+   "en": "I took a thread dump. Thousands of virtual threads are waiting, and all eight carrier threads look busy.",
+   "vi": "Mình đã lấy thread dump. Hàng nghìn virtual thread đang chờ, còn cả tám carrier thread đều có vẻ bận."
+  },
+  {
+   "s": "B",
+   "en": "Eight carriers, one per core. If those get stuck, everything stops. Let me restart one pod with pinned thread tracing turned on.",
+   "vi": "Tám carrier, mỗi core một cái. Nếu tám cái đó bị kẹt thì mọi thứ đứng hết. Để mình restart một pod với chế độ trace pinned thread."
+  },
+  {
+   "s": "A",
+   "en": "Go ahead. I'll keep an eye on the error rate while it restarts.",
+   "vi": "Cứ làm đi. Mình sẽ để mắt tới tỉ lệ lỗi trong lúc nó restart."
+  },
+  {
+   "s": "B",
+   "en": "Okay, it turns out the old report cache wraps every JDBC call in a synchronized block, so each query pins its carrier.",
+   "vi": "Rồi, hóa ra cái report cache cũ bọc mọi lời gọi JDBC trong một khối synchronized, nên mỗi query đều ghim chặt carrier của nó."
+  },
+  {
+   "s": "A",
+   "en": "So one slow query holds the lock, the other seven carriers sit waiting for it, and the whole service freezes.",
+   "vi": "Vậy là một query chậm giữ lock, bảy carrier còn lại ngồi chờ, và cả service đứng hình."
+  },
+  {
+   "s": "B",
+   "en": "Pretty much. On Java 21, a virtual thread can't unmount while it's holding a monitor, or even waiting for one. Java 24 fixed most of that, but we're not on it.",
+   "say": "Pretty much. On Java twenty-one, a virtual thread can't unmount while it's holding a monitor, or even waiting for one. Java twenty-four fixed most of that, but we're not on it.",
+   "vi": "Gần như vậy. Trên Java 21, virtual thread không thể unmount khi đang giữ monitor, thậm chí cả khi đang chờ lấy monitor. Java 24 đã sửa gần hết chuyện đó, nhưng mình chưa lên bản đó."
+  },
+  {
+   "s": "A",
+   "en": "Can we just replace synchronized with a ReentrantLock? The docs suggest exactly that.",
+   "say": "Can we just replace synchronized with a reentrant lock? The docs suggest exactly that.",
+   "vi": "Mình thay synchronized bằng ReentrantLock được không? Tài liệu gợi ý đúng như vậy mà."
+  },
+  {
+   "s": "B",
+   "en": "Wouldn't that just move the problem? Every report would still wait on one lock, so they'd run one at a time.",
+   "vi": "Làm vậy chẳng phải chỉ dời vấn đề đi chỗ khác sao? Báo cáo nào cũng vẫn chờ một cái lock, nên vẫn chạy lần lượt từng cái."
+  },
+  {
+   "s": "A",
+   "en": "Fair point. Why is the lock around the query in the first place?",
+   "vi": "Cũng đúng. Mà sao ngay từ đầu lock lại bọc quanh query?"
+  },
+  {
+   "s": "B",
+   "en": "It only needs to protect the cache map. I'll run the query outside the lock and lock just the update, which takes microseconds.",
+   "vi": "Nó chỉ cần bảo vệ cái cache map thôi. Mình sẽ chạy query ở ngoài lock, chỉ lock lúc cập nhật, mất có vài micro giây."
+  },
+  {
+   "s": "A",
+   "en": "That makes sense. But then ten thousand virtual threads can hit the database at once.",
+   "vi": "Hợp lý đấy. Nhưng khi đó mười nghìn virtual thread có thể cùng lao vào database một lúc."
+  },
+  {
+   "s": "B",
+   "en": "They can try. The connection pool is still the limit, with twenty connections. Threads are cheap now, connections aren't.",
+   "vi": "Thử thì cứ thử. Connection pool vẫn là giới hạn, với hai mươi connection. Giờ thread thì rẻ, còn connection thì không."
+  },
+  {
+   "s": "A",
+   "en": "Then let's lower Hikari's connection timeout from thirty seconds to five, so requests fail fast instead of queueing forever.",
+   "vi": "Vậy mình giảm connection timeout của Hikari từ ba mươi giây xuống năm giây, để request fail nhanh thay vì xếp hàng mãi."
+  },
+  {
+   "s": "B",
+   "en": "Good. Should I raise the pool to fifty while I'm in there?",
+   "vi": "Được. Tiện tay mình tăng pool lên năm mươi luôn nhé?"
+  },
+  {
+   "s": "A",
+   "en": "Let's measure before we change anything else. Fix the pinning, rerun last week's load test, and then look at the pool.",
+   "vi": "Mình đo trước đã rồi hãy đổi thêm gì. Sửa chỗ pinning, chạy lại bài load test tuần trước, rồi mới xem tới pool."
+  },
+  {
+   "s": "B",
+   "en": "Agreed. So the next steps are the lock fix today, the load test tomorrow, and a pool decision based on the numbers.",
+   "vi": "Đồng ý. Vậy các bước tiếp theo là hôm nay sửa lock, mai chạy load test, rồi quyết định pool dựa trên số liệu."
+  },
+  {
+   "s": "A",
+   "en": "And I'll add an alert on the pinned thread event from Flight Recorder. We already record it, we just never look at it.",
+   "vi": "Còn mình sẽ thêm alert cho sự kiện pinned thread từ Flight Recorder. Tụi mình vẫn ghi sẵn sự kiện đó, chỉ là chưa bao giờ xem."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "bottleneck",
+   "pos": "noun",
+   "ipa": "/ˈbɑːtlnek/",
+   "vi": "nút thắt cổ chai",
+   "explain": "Chỗ chậm nhất trong hệ thống, giới hạn tốc độ của cả hệ thống.",
+   "example": "Adding more servers won't help if the database is the bottleneck.",
+   "exampleVi": "Thêm server cũng chẳng giúp gì nếu database là nút thắt cổ chai.",
+   "collocations": [
+    "the real bottleneck",
+    "remove a bottleneck",
+    "become a bottleneck"
+   ]
+  },
+  {
+   "w": "throughput",
+   "pos": "noun",
+   "ipa": "/ˈθruːpʊt/",
+   "vi": "throughput, lượng xử lý trên một đơn vị thời gian",
+   "explain": "Số request hay tác vụ hệ thống xử lý được trong một khoảng thời gian.",
+   "example": "After the fix, throughput went from two hundred to five hundred requests per second.",
+   "exampleVi": "Sau khi sửa, throughput tăng từ hai trăm lên năm trăm request mỗi giây.",
+   "collocations": [
+    "increase throughput",
+    "throughput drops",
+    "peak throughput"
+   ]
+  },
+  {
+   "w": "it turns out",
+   "pos": "phrase",
+   "ipa": "/ɪt ˈtɜːrnz ˈaʊt/",
+   "vi": "hóa ra là",
+   "explain": "Dùng khi kể một điều mới phát hiện, thường khác với điều mình tưởng.",
+   "example": "It turns out the test was failing because of the time zone.",
+   "exampleVi": "Hóa ra test fail là do múi giờ.",
+   "collocations": [
+    "it turns out that",
+    "as it turns out",
+    "turned out to be"
+   ]
+  },
+  {
+   "w": "pin",
+   "pos": "verb",
+   "ipa": "/pɪn/",
+   "vi": "ghim chặt (virtual thread vào carrier thread)",
+   "explain": "Khi bị pin, virtual thread không rời được carrier thread trong lúc chờ, làm carrier bị chiếm.",
+   "example": "Long blocking calls inside synchronized blocks pin the carrier thread on Java 21.",
+   "exampleVi": "Trên Java 21, các lời gọi chặn lâu trong khối synchronized sẽ ghim chặt carrier thread.",
+   "collocations": [
+    "pin a carrier thread",
+    "get pinned",
+    "avoid pinning"
+   ]
+  },
+  {
+   "w": "Wouldn't that",
+   "pos": "phrase",
+   "ipa": "/ˈwʊdnt ðæt/",
+   "vi": "chẳng phải làm vậy sẽ ... sao?",
+   "explain": "Cách phản biện nhẹ nhàng, nêu ra một hậu quả có thể xảy ra của đề xuất.",
+   "example": "Wouldn't that make the build even slower?",
+   "exampleVi": "Chẳng phải làm vậy sẽ khiến build còn chậm hơn sao?",
+   "collocations": [
+    "wouldn't that break",
+    "wouldn't that mean",
+    "wouldn't it be simpler"
+   ]
+  },
+  {
+   "w": "That makes sense",
+   "pos": "phrase",
+   "ipa": "/ðæt ˈmeɪks ˈsens/",
+   "vi": "hợp lý đấy",
+   "explain": "Đồng ý vì thấy lời giải thích có lý.",
+   "example": "That makes sense. I'll change the default to false.",
+   "exampleVi": "Hợp lý đấy. Mình sẽ đổi giá trị mặc định thành false.",
+   "collocations": [
+    "makes sense to me",
+    "it makes sense to",
+    "doesn't make sense"
+   ]
+  },
+  {
+   "w": "fail fast",
+   "pos": "verb phrase",
+   "ipa": "/ˌfeɪl ˈfæst/",
+   "vi": "fail nhanh, báo lỗi sớm",
+   "explain": "Báo lỗi ngay khi biết không làm được, thay vì để người dùng chờ lâu.",
+   "example": "The client should fail fast when the payment service is down.",
+   "exampleVi": "Client nên báo lỗi ngay khi payment service bị sập.",
+   "collocations": [
+    "fail fast instead of",
+    "fail-fast behavior",
+    "fail fast and retry"
+   ]
+  },
+  {
+   "w": "Let's measure before we change",
+   "pos": "phrase",
+   "ipa": "/lets ˈmeʒər bɪˈfɔːr wi ˈtʃeɪndʒ/",
+   "vi": "đo trước rồi hãy thay đổi",
+   "explain": "Nhắc cả nhóm dựa vào số liệu, không đổi cấu hình theo cảm tính.",
+   "example": "Let's measure before we change the cache size; it might not matter.",
+   "exampleVi": "Mình đo trước rồi hãy đổi kích thước cache, có khi nó chẳng ảnh hưởng gì.",
+   "collocations": [
+    "measure first",
+    "measure the impact",
+    "before and after numbers"
+   ]
+  },
+  {
+   "w": "next steps",
+   "pos": "noun phrase",
+   "ipa": "/ˈnekst ˈsteps/",
+   "vi": "các bước tiếp theo",
+   "explain": "Những việc cụ thể sẽ làm sau khi đã thống nhất.",
+   "example": "The next steps are a design review and a small prototype.",
+   "exampleVi": "Các bước tiếp theo là review thiết kế và làm một prototype nhỏ.",
+   "collocations": [
+    "agree on next steps",
+    "clear next steps",
+    "list the next steps"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Java SE 21 Core Libraries — Virtual Threads",
+   "url": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

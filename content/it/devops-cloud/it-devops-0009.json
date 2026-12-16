@@ -1,0 +1,277 @@
+{
+ "id": "it-devops-0009",
+ "area": "it",
+ "group": "devops-cloud",
+ "order": 9,
+ "level": "intermediate",
+ "topic": "devops-cloud",
+ "title": "Handing over the pager",
+ "titleVi": "Bàn giao ca trực",
+ "scenario": "At the end of her on-call week, Linh hands over to Tuan: two open alerts, a flaky disk warning, a deploy freeze and who to call if payments go down.",
+ "tags": [
+  "on-call",
+  "handover",
+  "alerts",
+  "runbook",
+  "escalation"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Site reliability engineer, outgoing on-call",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Site reliability engineer, incoming on-call",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi Tuan, ready to take the pager? Here's where things stand.",
+   "vi": "Chào Tuấn, sẵn sàng nhận ca trực chưa? Tình hình hiện tại là thế này."
+  },
+  {
+   "s": "B",
+   "en": "Ready as I'll ever be. Was it a busy week?",
+   "vi": "Sẵn sàng hết mức có thể rồi. Tuần này có bận không?"
+  },
+  {
+   "s": "A",
+   "en": "Not too bad. Nothing major, but two alerts are still open, and there's one disk warning you should know about.",
+   "vi": "Cũng không tệ. Không có gì lớn, nhưng còn hai cảnh báo đang mở, và một cảnh báo ổ đĩa bạn nên biết."
+  },
+  {
+   "s": "B",
+   "en": "Okay, start with the alerts.",
+   "vi": "Ừ, nói về cảnh báo trước đi."
+  },
+  {
+   "s": "A",
+   "en": "The first is high memory on the reporting service. It fires most nights around two AM, when the big reports run.",
+   "vi": "Cái đầu tiên là bộ nhớ cao ở service báo cáo. Gần như đêm nào nó cũng báo vào khoảng hai giờ sáng, lúc các báo cáo lớn chạy."
+  },
+  {
+   "s": "B",
+   "en": "Is it a real problem, or just noise?",
+   "vi": "Đó là vấn đề thật, hay chỉ là báo động giả?"
+  },
+  {
+   "s": "A",
+   "en": "Mostly noise. It clears up on its own after about twenty minutes.",
+   "vi": "Chủ yếu là báo giả. Khoảng hai mươi phút sau nó tự hết."
+  },
+  {
+   "s": "B",
+   "en": "Okay. So when should I worry?",
+   "vi": "Ừ. Vậy khi nào thì mình nên lo?"
+  },
+  {
+   "s": "A",
+   "en": "If it fires again during the day, that's different. Restart the service and let the reporting team know.",
+   "vi": "Nếu nó lại báo vào ban ngày thì khác. Bạn khởi động lại service và báo cho team báo cáo biết."
+  },
+  {
+   "s": "B",
+   "en": "Got it. And the second alert?",
+   "vi": "Rõ rồi. Còn cảnh báo thứ hai?"
+  },
+  {
+   "s": "A",
+   "en": "Slow responses on the search API. That team is already working on a fix, so you can leave it with them.",
+   "vi": "API tìm kiếm phản hồi chậm. Team đó đang sửa rồi, nên bạn cứ để họ lo."
+  },
+  {
+   "s": "B",
+   "en": "Good. What about the disk warning?",
+   "vi": "Tốt. Còn cảnh báo ổ đĩa thì sao?"
+  },
+  {
+   "s": "A",
+   "en": "One database server is at eighty percent disk, and it's growing slowly. Keep an eye on it, especially after the weekend backups.",
+   "vi": "Một server database đã dùng tám mươi phần trăm ổ đĩa, và đang tăng dần. Bạn để mắt tới nó, nhất là sau các bản backup cuối tuần."
+  },
+  {
+   "s": "B",
+   "en": "What should I do if it gets to ninety?",
+   "vi": "Nếu nó lên chín mươi thì mình làm gì?"
+  },
+  {
+   "s": "A",
+   "en": "There's a cleanup script for old logs. It's all in the runbook, step by step, with the exact commands.",
+   "vi": "Có một script dọn log cũ. Mọi thứ đều có trong runbook, từng bước một, kèm lệnh cụ thể.",
+   "say": "There's a cleanup script for old logs. It's all in the run book, step by step, with the exact commands."
+  },
+  {
+   "s": "B",
+   "en": "Great. Anything else I should know?",
+   "vi": "Tuyệt. Còn gì mình cần biết nữa không?"
+  },
+  {
+   "s": "A",
+   "en": "There's a deploy freeze until Friday because of the marketing campaign. Emergency fixes only.",
+   "vi": "Đang đóng băng deploy tới thứ Sáu vì chiến dịch marketing. Chỉ được deploy bản sửa khẩn cấp."
+  },
+  {
+   "s": "B",
+   "en": "Fair enough. And if payments go down, who's the escalation contact?",
+   "vi": "Hợp lý. Còn nếu hệ thống thanh toán sập thì người cần báo lên là ai?"
+  },
+  {
+   "s": "A",
+   "en": "Minh from the payments team. If he doesn't pick up within ten minutes, call his manager. Good luck this week!",
+   "vi": "Minh bên team thanh toán. Nếu sau mười phút anh ấy không nghe máy thì gọi cho quản lý của anh ấy. Chúc tuần này suôn sẻ nhé!"
+  },
+  {
+   "s": "B",
+   "en": "Thanks, Linh. Now go and get some sleep.",
+   "vi": "Cảm ơn Linh. Giờ thì đi ngủ bù đi."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Here's where things stand",
+   "pos": "phrase",
+   "ipa": "/ˈhɪrz ˈwer ˈθɪŋz ˈstænd/",
+   "vi": "tình hình hiện tại là thế này",
+   "explain": "Câu mở đầu khi tóm tắt tình trạng hiện tại của công việc.",
+   "example": "Before the client call, here's where things stand with the migration.",
+   "exampleVi": "Trước cuộc gọi với khách, tình hình migration hiện tại là thế này.",
+   "collocations": [
+    "where things stand",
+    "the current status",
+    "bring someone up to speed"
+   ]
+  },
+  {
+   "w": "Nothing major, but",
+   "pos": "phrase",
+   "ipa": "/ˈnʌθɪŋ ˈmeɪdʒər bʌt/",
+   "vi": "không có gì lớn, nhưng",
+   "explain": "Trấn an rằng không có gì nghiêm trọng, nhưng vẫn có vài điều cần lưu ý.",
+   "example": "Nothing major, but the test server was slow this morning.",
+   "exampleVi": "Không có gì lớn, nhưng sáng nay server test hơi chậm.",
+   "collocations": [
+    "nothing major",
+    "a minor issue",
+    "nothing serious"
+   ]
+  },
+  {
+   "w": "If it fires again",
+   "pos": "sentence pattern",
+   "ipa": "/ɪf ɪt ˈfaɪərz əˈɡen/",
+   "vi": "nếu nó lại báo",
+   "explain": "Fire là động từ dùng cho cảnh báo khi nó được kích hoạt.",
+   "example": "If it fires again tonight, page me.",
+   "exampleVi": "Nếu tối nay nó lại báo thì gọi mình.",
+   "collocations": [
+    "an alert fires",
+    "fire an alert",
+    "stop an alert from firing"
+   ]
+  },
+  {
+   "w": "Keep an eye on",
+   "pos": "phrasal verb",
+   "ipa": "/ˌkiːp ən ˈaɪ ɑːn/",
+   "vi": "để mắt tới",
+   "explain": "Theo dõi một thứ thường xuyên để kịp phản ứng nếu có vấn đề.",
+   "example": "Keep an eye on the error rate after the deploy.",
+   "exampleVi": "Để mắt tới tỉ lệ lỗi sau khi deploy nhé.",
+   "collocations": [
+    "keep an eye on something",
+    "keep a close eye on",
+    "watch closely"
+   ]
+  },
+  {
+   "w": "It's all in the runbook",
+   "pos": "phrase",
+   "ipa": "/ɪts ˈɔːl ɪn ðə ˈrʌnbʊk/",
+   "vi": "mọi thứ đều có trong runbook",
+   "explain": "Runbook là tài liệu hướng dẫn từng bước xử lý các sự cố thường gặp.",
+   "example": "Don't worry about the restart steps, it's all in the runbook.",
+   "exampleVi": "Đừng lo về các bước khởi động lại, mọi thứ đều có trong runbook.",
+   "collocations": [
+    "follow the runbook",
+    "update the runbook",
+    "runbook steps"
+   ]
+  },
+  {
+   "w": "Who's the escalation contact",
+   "pos": "sentence pattern",
+   "ipa": "/ˈhuːz ði ˌeskəˈleɪʃən ˈkɑːntækt/",
+   "vi": "người cần báo lên là ai",
+   "explain": "Hỏi người phải liên hệ khi sự cố vượt quá khả năng của mình.",
+   "example": "For the billing system, who's the escalation contact this month?",
+   "exampleVi": "Với hệ thống tính tiền, tháng này người cần báo lên là ai?",
+   "collocations": [
+    "escalation contact",
+    "escalate an issue",
+    "escalation path"
+   ]
+  },
+  {
+   "w": "Good luck this week",
+   "pos": "phrase",
+   "ipa": "/ˌɡʊd ˈlʌk ðɪs ˈwiːk/",
+   "vi": "chúc tuần này suôn sẻ",
+   "explain": "Lời chúc thân thiện khi bàn giao việc cho đồng nghiệp.",
+   "example": "You're on call from tonight. Good luck this week!",
+   "exampleVi": "Từ tối nay bạn trực nhé. Chúc tuần này suôn sẻ!",
+   "collocations": [
+    "good luck this week",
+    "good luck with that",
+    "fingers crossed"
+   ]
+  },
+  {
+   "w": "Fair enough",
+   "pos": "phrase",
+   "ipa": "/ˌfer ɪˈnʌf/",
+   "vi": "hợp lý",
+   "explain": "Chấp nhận một lý do hoặc quyết định của người khác.",
+   "example": "You want to wait until Monday? Fair enough.",
+   "exampleVi": "Bạn muốn chờ tới thứ Hai à? Cũng hợp lý.",
+   "collocations": [
+    "fair enough",
+    "that's fair",
+    "makes sense"
+   ]
+  },
+  {
+   "w": "deploy freeze",
+   "pos": "noun phrase",
+   "ipa": "/dɪˈplɔɪ ˌfriːz/",
+   "vi": "đóng băng deploy",
+   "explain": "Khoảng thời gian không được đưa thay đổi lên production, trừ trường hợp khẩn cấp.",
+   "example": "We have a deploy freeze during the holiday sale.",
+   "exampleVi": "Tụi mình đóng băng deploy trong đợt sale dịp lễ.",
+   "collocations": [
+    "a deploy freeze",
+    "code freeze",
+    "lift the freeze"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Site Reliability Engineering, Chapter 11: Being On-Call",
+   "url": "https://sre.google/sre-book/being-on-call/",
+   "license": "CC BY-NC-ND 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

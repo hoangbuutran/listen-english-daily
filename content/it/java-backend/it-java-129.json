@@ -1,0 +1,273 @@
+{
+ "id": "it-java-129",
+ "area": "it",
+ "group": "java-backend",
+ "order": 129,
+ "level": "upper-intermediate",
+ "topic": "testing-cicd",
+ "title": "Thirty update PRs and counting",
+ "titleVi": "Ba mươi PR cập nhật dependency",
+ "scenario": "The dependency bot has opened thirty update PRs nobody merges; a tech lead and a developer agree on grouping, auto-merge for patches and a weekly owner.",
+ "tags": [
+  "dependencies",
+  "dependabot",
+  "auto-merge",
+  "ci",
+  "ownership",
+  "maintenance"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Tech lead",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Have you seen the pull request list? The dependency bot has opened thirty update PRs, and some are two months old.",
+   "vi": "Em đã xem danh sách pull request chưa? Con bot dependency mở ba mươi PR cập nhật, có cái đã hai tháng tuổi."
+  },
+  {
+   "s": "B",
+   "en": "I know. Nobody's looking at these. They just sit there until they get merge conflicts.",
+   "vi": "Em biết ạ. Chẳng ai ngó tới mấy cái này. Chúng cứ nằm đó tới khi bị merge conflict."
+  },
+  {
+   "s": "A",
+   "en": "That's the problem. When we finally merge one, it's three versions behind and something breaks.",
+   "vi": "Vấn đề là ở đó. Tới lúc mình merge một cái thì nó đã chậm ba phiên bản và thế nào cũng có gì đó hỏng."
+  },
+  {
+   "s": "B",
+   "en": "Most of them are tiny, though. Patch versions of logging and test libraries.",
+   "vi": "Mà phần lớn đều rất nhỏ. Toàn là bản patch của thư viện logging với thư viện test."
+  },
+  {
+   "s": "A",
+   "en": "So why does nobody merge them?",
+   "vi": "Vậy sao không ai merge?"
+  },
+  {
+   "s": "B",
+   "en": "Because each one needs a review and a green build, and nobody feels it's their job.",
+   "vi": "Vì cái nào cũng cần review và build xanh, mà chẳng ai thấy đó là việc của mình."
+  },
+  {
+   "s": "A",
+   "en": "What if we grouped them? One PR a week for all the patch updates, instead of twenty separate ones.",
+   "vi": "Hay là mình gộp chúng lại? Mỗi tuần một PR cho tất cả bản patch, thay vì hai mươi cái riêng lẻ."
+  },
+  {
+   "s": "B",
+   "en": "The bot supports that with groups. We could also auto-merge patches when the build is green.",
+   "vi": "Con bot có hỗ trợ việc đó bằng group. Mình còn có thể tự động merge bản patch khi build xanh."
+  },
+  {
+   "s": "A",
+   "en": "Auto-merge makes me a bit nervous. Do we trust our tests that much?",
+   "vi": "Tự động merge làm anh hơi lo. Mình tin test của mình tới mức đó à?"
+  },
+  {
+   "s": "B",
+   "en": "For test libraries and build plugins, yes. For anything on the runtime path, like the database driver, I'd still want a human.",
+   "say": "For test libraries and build plug-ins, yes. For anything on the runtime path, like the database driver, I'd still want a human.",
+   "vi": "Với thư viện test và plugin build thì có. Còn thứ gì nằm trên đường chạy thật, như database driver, thì em vẫn muốn có người xem."
+  },
+  {
+   "s": "A",
+   "en": "Okay, let's not boil the ocean. Auto-merge only for test and build dependencies, to start with.",
+   "vi": "Được, mình đừng ôm đồm. Ban đầu chỉ tự động merge cho dependency phục vụ test và build thôi."
+  },
+  {
+   "s": "B",
+   "en": "Works for me. And major versions? Those usually need real code changes.",
+   "vi": "Em thấy ổn. Còn bản major thì sao? Mấy cái đó thường phải sửa code thật."
+  },
+  {
+   "s": "A",
+   "en": "Those get their own ticket in the sprint, with an estimate. They're small projects, not chores.",
+   "vi": "Mấy cái đó có ticket riêng trong sprint, kèm ước lượng. Chúng là dự án nhỏ, không phải việc vặt."
+  },
+  {
+   "s": "B",
+   "en": "Fair. But even grouped, someone has to look at the weekly PR. Who owns this?",
+   "vi": "Hợp lý. Nhưng dù gộp lại thì vẫn phải có người xem PR hằng tuần. Ai phụ trách việc này?"
+  },
+  {
+   "s": "A",
+   "en": "Let's rotate it. Each week, one developer owns the update PR, a bit like on-call.",
+   "vi": "Mình xoay vòng đi. Mỗi tuần một developer phụ trách PR cập nhật, giống như trực on-call."
+  },
+  {
+   "s": "B",
+   "en": "Can we put the rotation in the team calendar? Otherwise it'll be forgotten by week two.",
+   "vi": "Mình đưa lịch xoay vòng vào lịch của team được không anh? Không thì tới tuần thứ hai là quên mất."
+  },
+  {
+   "s": "A",
+   "en": "Good idea. Once the grouped config is merged, let's close the old PRs that the first grouped one replaces.",
+   "vi": "Ý hay. Khi config gộp nhóm được merge xong, mình đóng những PR cũ đã được PR gộp đầu tiên thay thế."
+  },
+  {
+   "s": "B",
+   "en": "I'll write the config change this afternoon and take the first week myself.",
+   "vi": "Chiều nay em sẽ viết phần thay đổi config và tự nhận tuần đầu tiên luôn."
+  },
+  {
+   "s": "A",
+   "en": "Great. Let's revisit it in a month and check whether the list actually stays short.",
+   "vi": "Tốt lắm. Một tháng nữa mình xem lại xem danh sách có thật sự ngắn đi không."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Nobody's looking at these",
+   "pos": "phrase",
+   "ipa": "/ˈnoʊbədiz ˈlʊkɪŋ æt ˈðiːz/",
+   "vi": "chẳng ai ngó tới mấy cái này",
+   "explain": "Nói rằng một việc đang bị bỏ mặc, không ai chịu xử lý.",
+   "example": "Look at all these alerts. Nobody's looking at these anymore.",
+   "exampleVi": "Nhìn đống alert này xem. Giờ chẳng ai ngó tới mấy cái này nữa.",
+   "collocations": [
+    "look at",
+    "nobody's checking",
+    "get ignored"
+   ]
+  },
+  {
+   "w": "That's the problem",
+   "pos": "phrase",
+   "ipa": "/ˈðæts ðə ˈprɑːbləm/",
+   "vi": "vấn đề là ở đó",
+   "explain": "Chỉ ra điểm mấu chốt gây ra rắc rối.",
+   "example": "The test only fails at night. That's the problem.",
+   "exampleVi": "Test chỉ fail vào ban đêm. Vấn đề là ở đó.",
+   "collocations": [
+    "the real problem",
+    "part of the problem",
+    "that's exactly the problem"
+   ]
+  },
+  {
+   "w": "What if we",
+   "pos": "phrase",
+   "ipa": "/ˈwʌt ɪf wi/",
+   "vi": "hay là mình ...",
+   "explain": "Đưa ra một đề xuất dưới dạng câu hỏi gợi mở.",
+   "example": "What if we moved the meeting to Thursday?",
+   "exampleVi": "Hay là mình dời cuộc họp sang thứ năm?",
+   "collocations": [
+    "what if we tried",
+    "what about",
+    "how about"
+   ]
+  },
+  {
+   "w": "auto-merge",
+   "pos": "verb",
+   "ipa": "/ˈɔːtoʊ ˌmɜːrdʒ/",
+   "vi": "tự động merge",
+   "explain": "Để hệ thống tự merge pull request khi các điều kiện như build xanh đã đạt.",
+   "example": "We auto-merge documentation changes once the checks pass.",
+   "exampleVi": "Tụi mình tự động merge các thay đổi tài liệu khi kiểm tra đã qua.",
+   "collocations": [
+    "enable auto-merge",
+    "auto-merge patches",
+    "auto-merge on green"
+   ]
+  },
+  {
+   "w": "let's not boil the ocean",
+   "pos": "idiom",
+   "ipa": "/lets ˈnɑːt ˈbɔɪl ði ˈoʊʃn/",
+   "vi": "đừng ôm đồm",
+   "explain": "Đừng cố làm mọi thứ một lúc, hãy bắt đầu với phạm vi nhỏ.",
+   "example": "We can migrate the other teams later, so let's not boil the ocean.",
+   "exampleVi": "Các team khác mình migrate sau cũng được, nên đừng ôm đồm.",
+   "collocations": [
+    "boil the ocean",
+    "start small",
+    "narrow the scope"
+   ]
+  },
+  {
+   "w": "Works for me",
+   "pos": "phrase",
+   "ipa": "/ˈwɜːrks fər ˈmiː/",
+   "vi": "tôi thấy ổn",
+   "explain": "Cách đồng ý ngắn gọn, thân mật với một đề xuất.",
+   "example": "Lunch at noon? Works for me.",
+   "exampleVi": "Ăn trưa lúc mười hai giờ nhé? Mình thấy ổn.",
+   "collocations": [
+    "that works",
+    "works for everyone",
+    "if that works for you"
+   ]
+  },
+  {
+   "w": "chore",
+   "pos": "noun",
+   "ipa": "/tʃɔːr/",
+   "vi": "việc vặt",
+   "explain": "Một việc nhỏ, lặp đi lặp lại, ít ai hào hứng làm.",
+   "example": "Updating the changelog is a chore, but somebody has to do it.",
+   "exampleVi": "Cập nhật changelog là việc vặt, nhưng phải có người làm.",
+   "collocations": [
+    "a boring chore",
+    "household chores",
+    "chore commit"
+   ]
+  },
+  {
+   "w": "Who owns this?",
+   "pos": "phrase",
+   "ipa": "/ˈhuː ˈoʊnz ðɪs/",
+   "vi": "ai phụ trách việc này?",
+   "explain": "Hỏi người chịu trách nhiệm chính cho một việc.",
+   "example": "The staging server is full again. Who owns this?",
+   "exampleVi": "Server staging lại đầy rồi. Ai phụ trách việc này?",
+   "collocations": [
+    "own the process",
+    "ownership",
+    "take ownership of"
+   ]
+  },
+  {
+   "w": "Let's revisit it in a month",
+   "pos": "phrase",
+   "ipa": "/lets riːˈvɪzɪt ɪt ɪn ə ˈmʌnθ/",
+   "vi": "một tháng nữa mình xem lại",
+   "explain": "Hẹn xem lại kết quả hay quyết định sau một khoảng thời gian.",
+   "example": "The new rule might be too strict. Let's revisit it in a month.",
+   "exampleVi": "Quy định mới có thể hơi gắt. Một tháng nữa mình xem lại.",
+   "collocations": [
+    "revisit later",
+    "review it again",
+    "check back in"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Dependabot options reference — GitHub Docs",
+   "url": "https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference",
+   "license": "CC BY 4.0 (GitHub Docs content)",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

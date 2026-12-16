@@ -112,8 +112,8 @@
   },
   {
    "s": "A",
-   "en": "Good idea. I'll add the seven days to the wiki.",
-   "vi": "Ý hay đó. Mình sẽ ghi thêm vụ hết hạn sau bảy ngày vào wiki."
+   "en": "Good idea. I'll add the seven-day expiry to the wiki.",
+   "vi": "Ý hay đó. Mình sẽ ghi thêm vụ token hết hạn sau bảy ngày vào wiki."
   },
   {
    "s": "B",
@@ -142,6 +142,20 @@
    ]
   },
   {
+   "w": "Do you have a minute?",
+   "pos": "question",
+   "ipa": "/duː juː ˌhæv ə ˈmɪnɪt/",
+   "vi": "Bạn rảnh một chút không?",
+   "explain": "Câu hỏi lịch sự trước khi nhờ ai đó giúp hoặc hỏi chuyện.",
+   "example": "Hi Anna, do you have a minute? I have a quick question.",
+   "exampleVi": "Chào Anna, bạn rảnh một chút không? Mình có câu hỏi nhanh.",
+   "collocations": [
+    "Have you got a minute?",
+    "Do you have a sec?",
+    "Is now a good time?"
+   ]
+  },
+  {
    "w": "What's up?",
    "pos": "phrase",
    "ipa": "/wʌts ˈʌp/",
@@ -156,31 +170,17 @@
    ]
   },
   {
-   "w": "stuck",
-   "pos": "adjective",
-   "ipa": "/stʌk/",
-   "vi": "bị kẹt, bế tắc",
-   "explain": "Không thể làm tiếp vì gặp một vấn đề chưa giải quyết được.",
-   "example": "I was stuck on this test for an hour before I asked for help.",
-   "exampleVi": "Mình bị kẹt ở cái test này cả tiếng trước khi nhờ người giúp.",
+   "w": "I'm stuck on",
+   "pos": "sentence pattern",
+   "ipa": "/aɪm ˈstʌk ɑːn/",
+   "vi": "Mình đang bị kẹt ở…",
+   "explain": "Cách nói mình không làm tiếp được một phần việc nào đó và cần giúp.",
+   "example": "I'm stuck on this test. It fails, and I don't know why.",
+   "exampleVi": "Mình đang kẹt ở test này. Nó fail mà mình không biết tại sao.",
    "collocations": [
     "get stuck",
     "stuck on a bug",
-    "feel stuck"
-   ]
-  },
-  {
-   "w": "token",
-   "pos": "noun",
-   "ipa": "/ˈtoʊkən/",
-   "vi": "mã token (chuỗi dùng để xác thực)",
-   "explain": "Một chuỗi ký tự bí mật chứng minh bạn đã đăng nhập, gửi kèm mỗi lần gọi API.",
-   "example": "The app sends the token with every request to the server.",
-   "exampleVi": "Ứng dụng gửi token kèm theo mỗi request lên server.",
-   "collocations": [
-    "access token",
-    "a new token",
-    "the token is invalid"
+    "I'm stuck with…"
    ]
   },
   {
@@ -212,45 +212,45 @@
    ]
   },
   {
-   "w": "post",
-   "pos": "verb",
-   "ipa": "/poʊst/",
-   "vi": "đăng (tin nhắn, bài viết)",
-   "explain": "Đưa một tin nhắn lên nơi nhiều người cùng xem, như channel hoặc diễn đàn.",
-   "example": "Can you post the meeting notes in the project channel?",
-   "exampleVi": "Bạn đăng biên bản cuộc họp lên channel dự án được không?",
+   "w": "Not at all",
+   "pos": "expression",
+   "ipa": "/ˌnɑːt ət ˈɔːl/",
+   "vi": "Không sao đâu / Không hề",
+   "explain": "Câu trả lời lịch sự khi ai đó hỏi mình có phiền không.",
+   "example": "Do you mind if I sit here? — Not at all.",
+   "exampleVi": "Mình ngồi đây có phiền bạn không? — Không sao đâu.",
    "collocations": [
-    "post a question",
-    "post in the channel",
-    "post an update"
+    "Not at all, go ahead",
+    "No problem at all",
+    "Not a problem"
    ]
   },
   {
-   "w": "message",
-   "pos": "verb",
-   "ipa": "/ˈmesɪdʒ/",
-   "vi": "nhắn tin",
-   "explain": "Gửi tin nhắn cho ai đó qua ứng dụng chat.",
-   "example": "I'll message you when the review is done.",
-   "exampleVi": "Review xong mình sẽ nhắn cho bạn.",
+   "w": "reply in a thread",
+   "pos": "verb phrase",
+   "ipa": "/rɪˈplaɪ ɪn ə ˈθred/",
+   "vi": "trả lời trong thread",
+   "explain": "Trên Slack hoặc Teams, trả lời ngay dưới tin nhắn gốc để cuộc trao đổi không làm rối kênh chung.",
+   "example": "Please reply in a thread, so we can find the answer later.",
+   "exampleVi": "Mọi người trả lời trong thread nhé, để sau này dễ tìm câu trả lời.",
    "collocations": [
-    "message someone directly",
-    "message me on Slack",
-    "message the team"
-   ]
-  },
-  {
-   "w": "thread",
-   "pos": "noun",
-   "ipa": "/θred/",
-   "vi": "luồng trả lời (thread)",
-   "explain": "Chuỗi trả lời gắn với một tin nhắn, giúp cuộc trò chuyện không làm rối cả channel.",
-   "example": "Let's continue this discussion in the thread, not in the main channel.",
-   "exampleVi": "Mình tiếp tục bàn chuyện này trong thread nhé, đừng ở channel chính.",
-   "collocations": [
-    "reply in a thread",
     "start a thread",
+    "reply in the channel",
     "follow a thread"
+   ]
+  },
+  {
+   "w": "keep the channel clean",
+   "pos": "verb phrase",
+   "ipa": "/ˌkiːp ðə ˈtʃænəl ˈkliːn/",
+   "vi": "giữ channel gọn gàng",
+   "explain": "Ý nói không để quá nhiều tin nhắn lẻ tẻ trong kênh chung, để ai cũng dễ theo dõi.",
+   "example": "We use threads to keep the channel clean.",
+   "exampleVi": "Tụi mình dùng thread để giữ channel gọn gàng.",
+   "collocations": [
+    "keep it short",
+    "a busy channel",
+    "keep things tidy"
    ]
   }
  ],
@@ -273,5 +273,5 @@
  },
  "author": "Claude (AI) — batch 2",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

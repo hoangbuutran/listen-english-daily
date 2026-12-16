@@ -1,0 +1,258 @@
+{
+ "id": "it-java-106",
+ "area": "it",
+ "group": "java-backend",
+ "order": 106,
+ "level": "upper-intermediate",
+ "topic": "security-reliability",
+ "title": "Fewer pages, better alerts",
+ "titleVi": "Ít báo động hơn, cảnh báo tốt hơn",
+ "scenario": "An SRE proposes SLO burn-rate alerts for a booking API and asks a product manager to agree on a ninety-nine point nine target; the PM pushes for higher and they negotiate.",
+ "tags": [
+  "slo",
+  "error-budget",
+  "alerting",
+  "on-call",
+  "negotiation"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Chris",
+   "gender": "male",
+   "role": "SRE",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Laura",
+   "gender": "female",
+   "role": "Product manager",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Thanks for making time, Laura. On-call got paged forty-one times last month for the booking API.",
+   "vi": "Cảm ơn chị đã dành thời gian, Laura. Tháng trước người trực bị gọi dậy bốn mươi mốt lần chỉ vì booking API."
+  },
+  {
+   "s": "B",
+   "en": "Forty-one? That sounds bad. Were there really that many outages?",
+   "vi": "Bốn mươi mốt lần á? Nghe tệ thật. Có thật là sập nhiều đến vậy không?"
+  },
+  {
+   "s": "A",
+   "en": "No, that's the point. Most were CPU alerts that cleared by themselves. Only three affected customers.",
+   "vi": "Không, vấn đề là ở đó. Phần lớn là cảnh báo CPU tự hết. Chỉ có ba lần ảnh hưởng tới khách hàng."
+  },
+  {
+   "s": "B",
+   "en": "So people were woken up for nothing. What do you want to change?",
+   "vi": "Vậy là mọi người bị đánh thức vô ích. Anh muốn thay đổi gì?"
+  },
+  {
+   "s": "A",
+   "en": "I want to page only on what users actually feel, like failed or slow bookings. But first I need your help. What does good look like?",
+   "vi": "Tôi muốn chỉ gọi người trực khi người dùng thực sự bị ảnh hưởng, ví dụ đặt chỗ lỗi hoặc chậm. Nhưng trước hết tôi cần chị giúp. Thế nào thì được coi là tốt?"
+  },
+  {
+   "s": "B",
+   "en": "Easy. A booking should never fail. Let's say ninety-nine point nine nine percent.",
+   "vi": "Dễ mà. Đặt chỗ thì không bao giờ được lỗi. Cứ cho là chín mươi chín phẩy chín chín phần trăm đi."
+  },
+  {
+   "s": "A",
+   "en": "That's not realistic for us right now. Four nines leaves about four minutes of errors a month. One bad deploy would use all of it.",
+   "vi": "Con số đó không thực tế với mình lúc này. Bốn số chín nghĩa là mỗi tháng chỉ được lỗi khoảng bốn phút. Một lần deploy hỏng là dùng hết."
+  },
+  {
+   "s": "B",
+   "en": "I take your point, but our hotel partners compare us with other platforms, and they keep talking about four nines.",
+   "vi": "Tôi hiểu ý anh, nhưng các đối tác khách sạn so sánh mình với các nền tảng khác, và họ cứ nhắc mãi chuyện bốn số chín."
+  },
+  {
+   "s": "A",
+   "en": "I understand. It's a trade-off, though. A stricter target means more release freezes and slower features on your roadmap.",
+   "vi": "Tôi hiểu. Nhưng đây là chuyện được cái này mất cái kia. Mục tiêu càng chặt thì càng phải đóng băng release nhiều hơn, và tính năng trong roadmap của chị sẽ ra chậm hơn."
+  },
+  {
+   "s": "B",
+   "en": "Hmm. I don't want to freeze releases every other week. Can we start with ninety-nine point nine and see what we really achieve?",
+   "vi": "Hừm. Tôi không muốn cứ hai tuần lại đóng băng release một lần. Mình bắt đầu với chín mươi chín phẩy chín rồi xem thực tế đạt được bao nhiêu nhé?"
+  },
+  {
+   "s": "A",
+   "en": "That works. Three nines gives us about forty-three minutes a month, measured as the share of booking requests that succeed.",
+   "vi": "Được đó. Ba số chín cho mình khoảng bốn mươi ba phút mỗi tháng, đo bằng tỉ lệ request đặt chỗ thành công."
+  },
+  {
+   "s": "B",
+   "en": "And what would actually wake someone up at night?",
+   "vi": "Vậy cái gì mới thực sự đánh thức người trực lúc nửa đêm?"
+  },
+  {
+   "s": "A",
+   "en": "If we burn about two percent of the monthly budget within an hour, we page. Slower burns just open a ticket for the morning.",
+   "vi": "Nếu trong một giờ mình đốt khoảng hai phần trăm ngân sách lỗi của cả tháng thì gọi người trực. Đốt chậm hơn thì chỉ mở ticket để sáng hôm sau xử lý."
+  },
+  {
+   "s": "B",
+   "en": "So a short spike of errors at three in the morning wouldn't wake anyone?",
+   "vi": "Tức là một đợt lỗi ngắn lúc ba giờ sáng sẽ không đánh thức ai à?"
+  },
+  {
+   "s": "A",
+   "en": "Not if it's small and stops quickly. A real outage burns through the error budget fast, so it still pages within minutes.",
+   "vi": "Không, nếu nó nhỏ và hết nhanh. Còn sập thật thì error budget bị đốt rất nhanh, nên vẫn gọi người trực trong vòng vài phút."
+  },
+  {
+   "s": "B",
+   "en": "Okay. And which errors count? If a customer types an invalid date, that's not our failure.",
+   "vi": "Được. Thế lỗi nào thì tính? Nếu khách nhập ngày không hợp lệ thì đâu phải lỗi của mình."
+  },
+  {
+   "s": "A",
+   "en": "Right, client errors don't count. Only server errors and timeouts are charged against the budget.",
+   "vi": "Đúng, lỗi phía client không tính. Chỉ lỗi server và timeout mới bị trừ vào ngân sách."
+  },
+  {
+   "s": "B",
+   "en": "Let me check I've got it. Three nines, pages only for fast burns, and I can share the target with partners. Are we on the same page?",
+   "vi": "Để tôi tóm lại xem hiểu đúng chưa. Ba số chín, chỉ gọi người trực khi đốt nhanh, và tôi có thể chia sẻ mục tiêu với đối tác. Mình thống nhất vậy nhé?"
+  },
+  {
+   "s": "A",
+   "en": "We are. Let's revisit it in a month, once we have real data. If we're well above target, we can talk about tightening it.",
+   "vi": "Thống nhất. Một tháng nữa mình xem lại, khi đã có số liệu thật. Nếu mình vượt mục tiêu khá xa thì bàn chuyện siết lại."
+  },
+  {
+   "s": "B",
+   "en": "Deal. Send me the dashboard link when it's ready.",
+   "vi": "Chốt vậy. Khi nào xong thì gửi tôi link dashboard nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "what does good look like",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt dʌz ɡʊd lʊk laɪk/",
+   "vi": "thế nào thì được coi là tốt",
+   "explain": "Câu hỏi để thống nhất tiêu chí thành công cụ thể trước khi đặt mục tiêu.",
+   "example": "Before we redesign the onboarding, what does good look like for a new user?",
+   "exampleVi": "Trước khi thiết kế lại phần onboarding, với người dùng mới thì thế nào là tốt?",
+   "collocations": [
+    "agree on what good looks like",
+    "define what good looks like"
+   ]
+  },
+  {
+   "w": "not realistic",
+   "pos": "adjective phrase",
+   "ipa": "/nɑːt ˌriːəˈlɪstɪk/",
+   "vi": "không thực tế",
+   "explain": "Nói một mục tiêu hoặc kế hoạch khó đạt được trong điều kiện hiện tại.",
+   "example": "A two-week deadline for the migration is not realistic.",
+   "exampleVi": "Deadline hai tuần cho việc migration là không thực tế.",
+   "collocations": [
+    "that's not realistic",
+    "a realistic target",
+    "not realistic right now"
+   ]
+  },
+  {
+   "w": "I take your point",
+   "pos": "expression",
+   "ipa": "/aɪ teɪk jʊr pɔɪnt/",
+   "vi": "tôi hiểu ý anh/chị",
+   "explain": "Thừa nhận ý kiến của người kia có lý trước khi đưa ra quan điểm khác, thường đi với 'but'.",
+   "example": "I take your point about cost, but we still need a second region.",
+   "exampleVi": "Tôi hiểu ý anh về chi phí, nhưng mình vẫn cần thêm một region.",
+   "collocations": [
+    "I take your point, but",
+    "point taken"
+   ]
+  },
+  {
+   "w": "trade-off",
+   "pos": "noun",
+   "ipa": "/ˈtreɪd ɔːf/",
+   "vi": "sự đánh đổi",
+   "explain": "Khi có lợi ở mặt này thì phải chịu thiệt ở mặt khác.",
+   "example": "Caching gives us speed, but the trade-off is slightly stale data.",
+   "exampleVi": "Cache cho mình tốc độ, nhưng đánh đổi lại là dữ liệu có thể hơi cũ.",
+   "collocations": [
+    "it's a trade-off",
+    "make a trade-off",
+    "the trade-off between"
+   ]
+  },
+  {
+   "w": "release freeze",
+   "pos": "noun phrase",
+   "ipa": "/rɪˈliːs friːz/",
+   "vi": "đóng băng release",
+   "explain": "Khoảng thời gian tạm dừng đưa thay đổi mới lên production, thường do hết ngân sách lỗi hoặc vào dịp cao điểm.",
+   "example": "We have a release freeze during the last week of December.",
+   "exampleVi": "Tụi mình đóng băng release trong tuần cuối tháng Mười Hai.",
+   "collocations": [
+    "a release freeze",
+    "freeze releases",
+    "lift the freeze"
+   ]
+  },
+  {
+   "w": "error budget",
+   "pos": "noun phrase",
+   "ipa": "/ˈerər ˈbʌdʒɪt/",
+   "vi": "ngân sách lỗi",
+   "explain": "Lượng lỗi được phép trong một khoảng thời gian, bằng phần còn lại sau mục tiêu SLO.",
+   "example": "We spent half of this month's error budget in one bad deploy.",
+   "exampleVi": "Một lần deploy hỏng đã tiêu mất nửa ngân sách lỗi của tháng này.",
+   "collocations": [
+    "burn through the error budget",
+    "error budget policy"
+   ]
+  },
+  {
+   "w": "on the same page",
+   "pos": "idiom",
+   "ipa": "/ɑːn ðə seɪm peɪdʒ/",
+   "vi": "cùng hiểu một ý, thống nhất",
+   "explain": "Mọi người hiểu và đồng ý giống nhau về một vấn đề.",
+   "example": "Let's write it down so everyone is on the same page about the scope.",
+   "exampleVi": "Mình ghi lại để mọi người hiểu giống nhau về phạm vi công việc.",
+   "collocations": [
+    "are we on the same page",
+    "get everyone on the same page"
+   ]
+  },
+  {
+   "w": "revisit",
+   "pos": "verb",
+   "ipa": "/ˌriːˈvɪzɪt/",
+   "vi": "xem xét lại",
+   "explain": "Quay lại bàn một quyết định sau một thời gian, khi có thêm thông tin.",
+   "example": "We'll revisit the pricing after the first three months.",
+   "exampleVi": "Sau ba tháng đầu mình sẽ xem lại giá.",
+   "collocations": [
+    "revisit a decision",
+    "revisit it later",
+    "revisit the target"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "The Site Reliability Workbook, Chapter 5: Alerting on SLOs",
+   "url": "https://sre.google/workbook/alerting-on-slos/",
+   "license": "CC BY-NC-ND 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

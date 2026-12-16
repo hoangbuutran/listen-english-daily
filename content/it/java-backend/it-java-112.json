@@ -1,0 +1,281 @@
+{
+ "id": "it-java-112",
+ "area": "it",
+ "group": "java-backend",
+ "order": 112,
+ "level": "upper-intermediate",
+ "topic": "performance",
+ "title": "A two-gigabyte export",
+ "titleVi": "File export hai gigabyte",
+ "scenario": "Finance asks for a full-year CSV export that crashes the service; a senior developer and a developer stream rows with a JDBC fetch size and move big files to S3 presigned links.",
+ "tags": [
+  "export",
+  "streaming",
+  "jdbc",
+  "s3",
+  "memory"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Senior backend developer",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Sarah, the export pod ran out of memory again. Finance asked for the full year of transactions.",
+   "vi": "Chị Sarah, pod export lại hết bộ nhớ rồi. Bên tài chính yêu cầu xuất giao dịch của cả năm."
+  },
+  {
+   "s": "A",
+   "en": "How many rows is that?",
+   "vi": "Bao nhiêu dòng vậy em?"
+  },
+  {
+   "s": "B",
+   "en": "About eleven million. The file would be around two gigabytes. I was going to raise the memory limit to eight gigs.",
+   "vi": "Khoảng mười một triệu. File chắc tầm hai gigabyte. Em định tăng memory limit lên tám gig."
+  },
+  {
+   "s": "A",
+   "en": "Let's not load it all into memory. That only moves the problem to next year's export.",
+   "vi": "Mình đừng nạp hết vào bộ nhớ. Làm vậy chỉ đẩy vấn đề sang đợt export năm sau thôi."
+  },
+  {
+   "s": "B",
+   "en": "Fair. Right now the code reads every row into a list, and only then writes the CSV.",
+   "vi": "Cũng đúng. Hiện giờ code đọc hết mọi dòng vào một list rồi mới ghi ra CSV.",
+   "say": "Fair. Right now the code reads every row into a list, and only then writes the C S V."
+  },
+  {
+   "s": "A",
+   "en": "So if we stream the rows straight into the response, memory stays flat, however big the year is.",
+   "vi": "Vậy nếu mình stream từng dòng thẳng vào response thì bộ nhớ sẽ giữ nguyên, năm đó lớn cỡ nào cũng vậy."
+  },
+  {
+   "s": "B",
+   "en": "Wouldn't the JDBC driver still fetch the whole result at once?",
+   "vi": "Nhưng JDBC driver vẫn lấy hết kết quả một lần chứ ạ?",
+   "say": "Wouldn't the J D B C driver still fetch the whole result at once?"
+  },
+  {
+   "s": "A",
+   "en": "By default, the Postgres driver does. You need a fetch size, say a thousand rows, and autocommit off, so in practice a read-only transaction.",
+   "vi": "Mặc định thì driver Postgres làm vậy thật. Em cần đặt fetch size, ví dụ một nghìn dòng, và tắt autocommit, tức là trên thực tế chạy trong một transaction read-only.",
+   "say": "By default, the Postgres driver does. You need a fetch size, say a thousand rows, and auto commit off, so in practice a read-only transaction."
+  },
+  {
+   "s": "B",
+   "en": "Then a row callback writes each line to the output stream as it arrives. That makes sense.",
+   "vi": "Rồi một row callback ghi từng dòng ra output stream ngay khi nó tới. Vậy là hợp lý."
+  },
+  {
+   "s": "A",
+   "en": "And flush every few thousand rows, so the browser sees data coming in.",
+   "vi": "Và cứ vài nghìn dòng thì flush một lần, để trình duyệt thấy dữ liệu đang về."
+  },
+  {
+   "s": "B",
+   "en": "What if the download takes twenty minutes, though? Our gateway cuts requests after sixty seconds.",
+   "vi": "Nhưng nếu tải mất hai mươi phút thì sao chị? Gateway của mình cắt request sau sáu mươi giây."
+  },
+  {
+   "s": "A",
+   "en": "Good point. It depends on the date range. A month streams in a few seconds, but a full year won't.",
+   "vi": "Ý hay. Còn tùy khoảng thời gian. Một tháng thì stream vài giây là xong, nhưng cả năm thì không."
+  },
+  {
+   "s": "B",
+   "en": "What if we build the big exports in the background and upload the file to S3?",
+   "vi": "Hay là mình tạo các file export lớn ở background rồi upload lên S3?",
+   "say": "What if we build the big exports in the background and upload the file to S three?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, and then send finance a presigned link. They download straight from S3, and our pods aren't involved at all.",
+   "vi": "Đúng, rồi gửi cho tài chính một presigned link. Họ tải thẳng từ S3, pod của mình không phải dính vào nữa.",
+   "say": "Yes, and then send finance a pre-signed link. They download straight from S three, and our pods aren't involved at all."
+  },
+  {
+   "s": "B",
+   "en": "How long can a presigned link stay valid?",
+   "vi": "Presigned link có hiệu lực được bao lâu ạ?",
+   "say": "How long can a pre-signed link stay valid?"
+  },
+  {
+   "s": "A",
+   "en": "Off the top of my head, seven days at most, and less with temporary credentials. One day is plenty for finance.",
+   "vi": "Chị nhớ nhanh thì tối đa bảy ngày, còn dùng credential tạm thời thì ngắn hơn. Với tài chính thì một ngày là dư."
+  },
+  {
+   "s": "B",
+   "en": "So we'd have two paths now. That's more code to maintain than one simple endpoint.",
+   "vi": "Vậy là mình có hai luồng. Thế thì phải bảo trì nhiều code hơn một endpoint đơn giản."
+  },
+  {
+   "s": "A",
+   "en": "It's a trade-off. One path is simpler, but then it either times out or the user stares at a spinner for twenty minutes.",
+   "vi": "Đó là sự đánh đổi. Một luồng thì đơn giản hơn, nhưng hoặc là bị timeout, hoặc là người dùng ngồi nhìn vòng xoay hai mươi phút."
+  },
+  {
+   "s": "B",
+   "en": "Then let's go with streaming for ranges up to a month, and a background export with a link for anything bigger.",
+   "vi": "Vậy mình chọn stream cho khoảng tới một tháng, còn lớn hơn thì export ở background rồi gửi link."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. Do the streaming fix first, since that stops the crashes. The S3 job can follow next sprint.",
+   "vi": "Đồng ý. Em làm phần sửa stream trước, vì nó chặn được crash. Job S3 để sprint sau.",
+   "say": "Agreed. Do the streaming fix first, since that stops the crashes. The S three job can follow next sprint."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "load it all into memory",
+   "pos": "verb phrase",
+   "ipa": "/loʊd ɪt ɔːl ˈɪntu ˈmeməri/",
+   "vi": "nạp toàn bộ vào bộ nhớ",
+   "explain": "Đọc hết dữ liệu vào RAM cùng lúc thay vì xử lý từng phần.",
+   "example": "The report is fine for small shops, but we can't load it all into memory for big ones.",
+   "exampleVi": "Báo cáo này ổn với cửa hàng nhỏ, nhưng với cửa hàng lớn thì không thể nạp hết vào bộ nhớ.",
+   "collocations": [
+    "load everything into memory",
+    "fit in memory"
+   ]
+  },
+  {
+   "w": "stream",
+   "pos": "verb",
+   "ipa": "/striːm/",
+   "vi": "truyền dần từng phần",
+   "explain": "Gửi hoặc xử lý dữ liệu liên tục theo từng phần nhỏ, không đợi có đủ toàn bộ.",
+   "example": "We stream the log file to the client instead of building it in memory.",
+   "exampleVi": "Tụi mình stream file log về client thay vì dựng nó trong bộ nhớ.",
+   "collocations": [
+    "stream the rows",
+    "stream the response",
+    "a streaming download"
+   ]
+  },
+  {
+   "w": "fetch size",
+   "pos": "noun phrase",
+   "ipa": "/fetʃ saɪz/",
+   "vi": "số dòng lấy mỗi lần từ database",
+   "explain": "Số dòng JDBC driver lấy về trong một lượt khi đọc kết quả bằng cursor.",
+   "example": "A fetch size of five hundred kept the heap small during the migration.",
+   "exampleVi": "Fetch size năm trăm giúp heap nhỏ trong suốt đợt migration.",
+   "collocations": [
+    "set the fetch size",
+    "a fetch size of"
+   ]
+  },
+  {
+   "w": "that makes sense",
+   "pos": "expression",
+   "ipa": "/ðæt meɪks sens/",
+   "vi": "vậy là hợp lý",
+   "explain": "Cho thấy mình đã hiểu và đồng ý với lời giải thích.",
+   "example": "Oh, the cache expires first, so that makes sense.",
+   "exampleVi": "À, cache hết hạn trước, vậy thì hợp lý rồi.",
+   "collocations": [
+    "that makes sense",
+    "makes a lot of sense"
+   ]
+  },
+  {
+   "w": "it depends on",
+   "pos": "sentence pattern",
+   "ipa": "/ɪt dɪˈpendz ɑːn/",
+   "vi": "còn tùy vào",
+   "explain": "Câu trả lời thay đổi theo một yếu tố cụ thể.",
+   "example": "It depends on how many users are online at the same time.",
+   "exampleVi": "Còn tùy vào việc có bao nhiêu người dùng online cùng lúc.",
+   "collocations": [
+    "it depends on the size",
+    "it depends on the use case"
+   ]
+  },
+  {
+   "w": "presigned link",
+   "pos": "noun phrase",
+   "ipa": "/ˌpriːˈsaɪnd lɪŋk/",
+   "vi": "đường link ký sẵn, có thời hạn",
+   "explain": "Link tải file trên S3 đã được ký bằng quyền của người tạo, chỉ dùng được trong một thời gian nhất định.",
+   "example": "The presigned link expired before the customer opened the email.",
+   "exampleVi": "Presigned link đã hết hạn trước khi khách mở email.",
+   "collocations": [
+    "generate a presigned link",
+    "a presigned URL"
+   ]
+  },
+  {
+   "w": "off the top of my head",
+   "pos": "idiom",
+   "ipa": "/ɔːf ðə tɑːp əv maɪ hed/",
+   "vi": "nói nhanh theo trí nhớ, chưa kiểm tra",
+   "explain": "Đưa ra thông tin ngay lập tức mà không tra cứu, nên có thể chưa chính xác hoàn toàn.",
+   "example": "Off the top of my head, the limit is around ten requests per second.",
+   "exampleVi": "Mình nhớ nhanh thì giới hạn khoảng mười request mỗi giây.",
+   "collocations": [
+    "off the top of my head",
+    "I can't say off the top of my head"
+   ]
+  },
+  {
+   "w": "trade-off",
+   "pos": "noun",
+   "ipa": "/ˈtreɪd ɔːf/",
+   "vi": "sự đánh đổi",
+   "explain": "Chọn một phương án nghĩa là chấp nhận một nhược điểm để có một ưu điểm.",
+   "example": "Async exports are more robust; the trade-off is a second code path.",
+   "exampleVi": "Export bất đồng bộ chắc chắn hơn; đánh đổi lại là thêm một luồng code.",
+   "collocations": [
+    "it's a trade-off",
+    "a reasonable trade-off"
+   ]
+  },
+  {
+   "w": "let's go with",
+   "pos": "sentence pattern",
+   "ipa": "/lets ɡoʊ wɪð/",
+   "vi": "mình chọn ... nhé",
+   "explain": "Chốt một phương án sau khi bàn bạc.",
+   "example": "Let's go with daily backups and review it after a month.",
+   "exampleVi": "Mình chọn backup hằng ngày và xem lại sau một tháng.",
+   "collocations": [
+    "let's go with that",
+    "go with plan B"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "pgJDBC: Issuing a Query and Processing the Result (getting results based on a cursor)",
+   "url": "https://jdbc.postgresql.org/documentation/query/",
+   "license": "BSD 2-Clause License (pgJDBC) — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Amazon S3 User Guide: Sharing objects with presigned URLs",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

@@ -133,17 +133,16 @@
  ],
  "vocab": [
   {
-   "w": "reproduce",
-   "pos": "verb",
-   "ipa": "/ˌriːprəˈduːs/",
-   "vi": "tái hiện (lỗi)",
-   "explain": "Làm cho một lỗi xảy ra lại một cách có chủ đích để nghiên cứu và kiểm chứng.",
-   "example": "We couldn't reproduce the crash until we used production data.",
-   "exampleVi": "Tụi mình không tái hiện được lỗi crash cho tới khi dùng dữ liệu production.",
+   "w": "Nice find",
+   "pos": "expression",
+   "ipa": "/naɪs faɪnd/",
+   "vi": "phát hiện hay đó",
+   "explain": "Khen đồng nghiệp đã tìm ra nguyên nhân hay một chi tiết quan trọng.",
+   "example": "Nice find. I would never have looked at the time zone setting.",
+   "exampleVi": "Phát hiện hay đó. Mình chẳng bao giờ nghĩ tới việc xem cấu hình múi giờ.",
    "collocations": [
-    "reproduce a bug",
-    "hard to reproduce",
-    "reproduce it locally"
+    "nice catch",
+    "good find"
    ]
   },
   {
@@ -175,17 +174,29 @@
    ]
   },
   {
-   "w": "race",
-   "pos": "noun",
-   "ipa": "/reɪs/",
-   "vi": "race condition, tranh chấp thời điểm",
-   "explain": "Lỗi xảy ra khi kết quả phụ thuộc vào thứ tự chạy của các thao tác đồng thời.",
-   "example": "There's a race between the timeout handler and the response callback.",
-   "exampleVi": "Có một race giữa bộ xử lý timeout và callback nhận response.",
+   "w": "closes the big window",
+   "pos": "verb phrase",
+   "ipa": "/ˈkloʊzɪz ðə bɪɡ ˈwɪndoʊ/",
+   "vi": "đóng được khoảng hở lớn",
+   "explain": "Nói một cách sửa đã loại bỏ phần lớn khoảng thời gian có thể xảy ra lỗi, dù chưa hết hẳn.",
+   "example": "Retrying inside the lock closes the big window, but a tiny race is still possible.",
+   "exampleVi": "Retry bên trong lock đóng được khoảng hở lớn, nhưng vẫn có thể còn một race rất nhỏ.",
    "collocations": [
-    "a subtle race",
-    "close the race",
-    "race between two threads"
+    "close the window",
+    "a small window remains"
+   ]
+  },
+  {
+   "w": "very unlucky timing",
+   "pos": "noun phrase",
+   "ipa": "/ˈveri ʌnˈlʌki ˈtaɪmɪŋ/",
+   "vi": "thời điểm cực kỳ xui",
+   "explain": "Mô tả lỗi chỉ xảy ra khi nhiều việc trùng nhau đúng lúc, nên rất hiếm.",
+   "example": "The two jobs only clash with very unlucky timing, maybe once a year.",
+   "exampleVi": "Hai job chỉ đụng nhau khi trùng thời điểm cực kỳ xui, chắc một năm một lần.",
+   "collocations": [
+    "bad timing",
+    "just unlucky timing"
    ]
   },
   {
@@ -231,31 +242,16 @@
    ]
   },
   {
-   "w": "long-term",
-   "pos": "adjective",
-   "ipa": "/ˌlɔːŋ ˈtɝːm/",
-   "vi": "lâu dài",
-   "explain": "Hướng tới việc giải quyết triệt để trong thời gian dài, thay vì chữa cháy tạm thời.",
-   "example": "Restarting the pods works, but we need a long-term fix for the leak.",
-   "exampleVi": "Restart pod thì có tác dụng, nhưng mình cần một cách sửa lâu dài cho chỗ leak.",
+   "w": "goes on the roadmap",
+   "pos": "verb phrase",
+   "ipa": "/ɡoʊz ɑːn ðə ˈroʊdmæp/",
+   "vi": "đưa vào lộ trình (làm sau)",
+   "explain": "Chốt rằng một việc lớn sẽ được lên kế hoạch làm sau, không làm ngay.",
+   "example": "The full migration goes on the roadmap; this sprint we only fix the bug.",
+   "exampleVi": "Việc migrate toàn bộ đưa vào roadmap; sprint này mình chỉ sửa bug thôi.",
    "collocations": [
-    "long-term fix",
-    "long-term answer",
-    "in the long term"
-   ]
-  },
-  {
-   "w": "roadmap",
-   "pos": "noun",
-   "ipa": "/ˈroʊdmæp/",
-   "vi": "lộ trình phát triển",
-   "explain": "Kế hoạch các việc lớn mà team dự định làm trong những quý tới.",
-   "example": "Moving to Java twenty-one is on the roadmap for next quarter.",
-   "exampleVi": "Việc chuyển lên Java hai mươi mốt nằm trong lộ trình quý tới.",
-   "collocations": [
-    "on the roadmap",
-    "product roadmap",
-    "add it to the roadmap"
+    "put it on the roadmap",
+    "off the roadmap"
    ]
   }
  ],
@@ -278,5 +274,5 @@
  },
  "author": "Claude (AI) — batch 3 (Java backend)",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

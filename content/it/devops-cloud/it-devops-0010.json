@@ -1,0 +1,274 @@
+{
+ "id": "it-devops-0010",
+ "area": "it",
+ "group": "devops-cloud",
+ "order": 10,
+ "level": "upper-intermediate",
+ "topic": "devops-cloud",
+ "title": "The next update is in thirty minutes",
+ "titleVi": "Cập nhật tiếp theo sau ba mươi phút",
+ "scenario": "During a login outage, incident commander Minh gives short status updates to the support lead and a director, refuses to guess an ETA and keeps engineers focused.",
+ "tags": [
+  "incident commander",
+  "status update",
+  "outage",
+  "rollback",
+  "stakeholders"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Incident commander",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Grace",
+   "gender": "female",
+   "role": "Customer support lead",
+   "voice": "kokoro:af_heart"
+  },
+  "C": {
+   "name": "David",
+   "gender": "male",
+   "role": "Engineering director",
+   "voice": "kokoro:am_michael"
+  },
+  "D": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend engineer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Okay, this is Minh, I'm the incident commander. Grace, David, thanks for joining. Here's what we know so far.",
+   "vi": "Được rồi, tôi là Minh, chỉ huy xử lý sự cố. Chị Grace, anh David, cảm ơn đã tham gia. Đây là những gì chúng ta biết tới lúc này."
+  },
+  {
+   "s": "B",
+   "en": "Go ahead. My team already has over two hundred tickets.",
+   "vi": "Anh nói đi. Team tôi đã nhận hơn hai trăm ticket rồi."
+  },
+  {
+   "s": "A",
+   "en": "Since eight forty-five, about half of all login attempts have failed. Users see an error after entering their password. Everything else works.",
+   "vi": "Từ tám giờ bốn mươi lăm, khoảng một nửa số lần đăng nhập bị lỗi. Người dùng thấy báo lỗi sau khi nhập mật khẩu. Các chức năng khác vẫn chạy."
+  },
+  {
+   "s": "C",
+   "en": "What's the customer impact? Are people locked out completely?",
+   "vi": "Khách hàng bị ảnh hưởng thế nào? Họ có bị khóa ngoài hoàn toàn không?"
+  },
+  {
+   "s": "A",
+   "en": "Anyone already logged in is fine. New logins fail about half the time, so most people get in after a retry or two.",
+   "vi": "Ai đã đăng nhập sẵn thì không sao. Đăng nhập mới lỗi khoảng một nửa số lần, nên đa số thử lại một hai lần là vào được."
+  },
+  {
+   "s": "B",
+   "en": "That matches what we're seeing. Can I tell customers it'll be fixed within an hour?",
+   "vi": "Khớp với những gì bên tôi thấy. Tôi báo khách là trong vòng một tiếng sẽ sửa xong được không?"
+  },
+  {
+   "s": "A",
+   "en": "I'd rather you didn't. I don't want to guess an ETA until we're sure of the cause. Please just say we're aware and working on it.",
+   "vi": "Tôi mong chị đừng nói vậy. Tôi không muốn đoán thời gian khắc phục khi chưa chắc nguyên nhân. Chị chỉ cần nói là chúng ta đã biết và đang xử lý."
+  },
+  {
+   "s": "C",
+   "en": "Do we know the cause at all? This morning's release seems like the obvious suspect.",
+   "vi": "Mình có biết nguyên nhân chút nào không? Bản release sáng nay có vẻ là nghi phạm rõ nhất."
+  },
+  {
+   "s": "A",
+   "en": "It's our main lead. We're still investigating, but the failures started right after the release. Khoa, where are we?",
+   "vi": "Đó là hướng chính của chúng tôi. Chúng tôi vẫn đang điều tra, nhưng lỗi bắt đầu ngay sau bản release. Khoa, tới đâu rồi?"
+  },
+  {
+   "s": "D",
+   "en": "The new version of the login service times out when it calls the session database. The old version didn't.",
+   "vi": "Phiên bản mới của service đăng nhập bị timeout khi gọi database phiên đăng nhập. Phiên bản cũ thì không."
+  },
+  {
+   "s": "C",
+   "en": "Can't we just switch something off? And honestly, who approved a release on a Monday morning?",
+   "vi": "Mình không tắt tạm cái gì đó được à? Mà nói thật, ai duyệt cho release vào sáng thứ Hai vậy?"
+  },
+  {
+   "s": "A",
+   "en": "David, can we take that offline? Right now I need Khoa focused on getting users back in. We'll cover the process in the postmortem.",
+   "vi": "Anh David, mình bàn chuyện đó sau được không? Lúc này tôi cần Khoa tập trung đưa người dùng đăng nhập lại được. Chuyện quy trình mình sẽ bàn trong postmortem."
+  },
+  {
+   "s": "C",
+   "en": "Fair, sorry. Go on.",
+   "vi": "Được, xin lỗi. Tiếp đi."
+  },
+  {
+   "s": "D",
+   "en": "I'd suggest a rollback. It takes about ten minutes, and the old version was stable all week.",
+   "vi": "Tôi đề xuất rollback. Mất khoảng mười phút, và phiên bản cũ chạy ổn định cả tuần."
+  },
+  {
+   "s": "A",
+   "en": "Agreed, go ahead, Khoa. Everyone else, no other changes to production while it runs. We're rolling back now.",
+   "vi": "Đồng ý, làm đi Khoa. Mọi người khác, không thay đổi gì trên production trong lúc đang chạy. Chúng ta đang rollback."
+  },
+  {
+   "s": "B",
+   "en": "What should my team tell customers in the meantime?",
+   "vi": "Trong lúc chờ thì team tôi nên nói gì với khách?"
+  },
+  {
+   "s": "A",
+   "en": "That a fix is being applied, and if login fails, they should wait a minute and try again. The next update is in thirty minutes.",
+   "vi": "Rằng bản sửa đang được áp dụng, và nếu đăng nhập lỗi thì chờ một phút rồi thử lại. Cập nhật tiếp theo sau ba mươi phút."
+  },
+  {
+   "s": "B",
+   "en": "Got it. I'll update the status page now.",
+   "vi": "Rõ rồi. Tôi sẽ cập nhật trang trạng thái ngay."
+  },
+  {
+   "s": "D",
+   "en": "Rollback's done. Login errors are dropping already, down to about two percent.",
+   "vi": "Rollback xong rồi. Lỗi đăng nhập đang giảm, chỉ còn khoảng hai phần trăm."
+  },
+  {
+   "s": "A",
+   "en": "Good. Let's watch it for fifteen minutes before we call it resolved. Grace, David, you'll still get that update at nine fifty.",
+   "vi": "Tốt. Mình theo dõi thêm mười lăm phút rồi mới xem là đã xử lý xong. Chị Grace, anh David, chín giờ năm mươi hai người vẫn sẽ nhận bản cập nhật như đã hẹn."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Here's what we know so far",
+   "pos": "sentence pattern",
+   "ipa": "/ˈhɪrz ˈwʌt wiː ˈnoʊ ˌsoʊ ˈfɑːr/",
+   "vi": "đây là những gì chúng ta biết tới lúc này",
+   "explain": "Mở đầu một bản cập nhật sự cố, chỉ nói những gì đã chắc chắn.",
+   "example": "Here's what we know so far: only users in Europe are affected.",
+   "exampleVi": "Đây là những gì chúng ta biết tới lúc này: chỉ người dùng ở châu Âu bị ảnh hưởng.",
+   "collocations": [
+    "so far",
+    "what we know",
+    "what we don't know yet"
+   ]
+  },
+  {
+   "w": "What's the customer impact",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʌts ðə ˈkʌstəmər ˈɪmpækt/",
+   "vi": "khách hàng bị ảnh hưởng thế nào",
+   "explain": "Câu hỏi quan trọng nhất của quản lý trong một sự cố.",
+   "example": "Before we talk about the cause, what's the customer impact?",
+   "exampleVi": "Trước khi bàn nguyên nhân, khách hàng bị ảnh hưởng thế nào?",
+   "collocations": [
+    "customer impact",
+    "impact assessment",
+    "reduce the impact"
+   ]
+  },
+  {
+   "w": "I don't want to guess an ETA",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˈdoʊnt ˈwɑːnt tə ˈɡes ən ˌiː tiː ˈeɪ/",
+   "vi": "tôi không muốn đoán thời gian khắc phục",
+   "explain": "ETA là thời gian dự kiến hoàn thành; từ chối đoán để không hứa sai với khách.",
+   "example": "The vendor hasn't replied, so I don't want to guess an ETA.",
+   "exampleVi": "Bên cung cấp chưa trả lời, nên tôi không muốn đoán thời gian khắc phục.",
+   "collocations": [
+    "give an ETA",
+    "a rough ETA",
+    "no ETA yet"
+   ]
+  },
+  {
+   "w": "We're still investigating",
+   "pos": "phrase",
+   "ipa": "/wɪr ˈstɪl ɪnˈvestɪɡeɪtɪŋ/",
+   "vi": "chúng tôi vẫn đang điều tra",
+   "explain": "Cho biết chưa có kết luận, tránh đưa ra nguyên nhân khi chưa chắc.",
+   "example": "We're still investigating, but we've ruled out the network.",
+   "exampleVi": "Chúng tôi vẫn đang điều tra, nhưng đã loại trừ nguyên nhân do mạng.",
+   "collocations": [
+    "still investigating",
+    "investigate the cause",
+    "rule something out"
+   ]
+  },
+  {
+   "w": "Can we take that offline",
+   "pos": "sentence pattern",
+   "ipa": "/kən wiː ˈteɪk ðæt ˌɔːfˈlaɪn/",
+   "vi": "mình bàn chuyện đó sau được không",
+   "explain": "Lịch sự hoãn một chủ đề phụ để cuộc gọi tập trung vào việc chính.",
+   "example": "That's a good point about the budget. Can we take that offline?",
+   "exampleVi": "Ý về ngân sách hay đấy. Mình bàn chuyện đó sau được không?",
+   "collocations": [
+    "take something offline",
+    "discuss it later",
+    "stay focused"
+   ]
+  },
+  {
+   "w": "We're rolling back now",
+   "pos": "phrase",
+   "ipa": "/wɪr ˈroʊlɪŋ ˈbæk ˈnaʊ/",
+   "vi": "chúng ta đang rollback",
+   "explain": "Roll back là quay về phiên bản trước để dừng sự cố nhanh nhất.",
+   "example": "The new version is failing health checks, so we're rolling back now.",
+   "exampleVi": "Phiên bản mới không qua health check, nên chúng ta đang rollback.",
+   "collocations": [
+    "roll back a release",
+    "a rollback",
+    "roll forward"
+   ]
+  },
+  {
+   "w": "The next update is in thirty minutes",
+   "pos": "sentence pattern",
+   "ipa": "/ðə ˈnekst ˈʌpdeɪt ɪz ɪn ˈθɜːrti ˈmɪnɪts/",
+   "vi": "cập nhật tiếp theo sau ba mươi phút",
+   "explain": "Hẹn giờ cập nhật cố định giúp mọi người bớt hỏi dồn trong lúc xử lý sự cố.",
+   "example": "We've found the cause, and the next update is in thirty minutes.",
+   "exampleVi": "Chúng tôi đã tìm ra nguyên nhân, và cập nhật tiếp theo sau ba mươi phút.",
+   "collocations": [
+    "the next update",
+    "regular updates",
+    "status update"
+   ]
+  },
+  {
+   "w": "incident commander",
+   "pos": "noun phrase",
+   "ipa": "/ˈɪnsɪdənt kəˌmændər/",
+   "vi": "người chỉ huy xử lý sự cố",
+   "explain": "Người điều phối toàn bộ việc xử lý sự cố, giao việc và giữ mọi người tập trung.",
+   "example": "The incident commander decides who works on what during the outage.",
+   "exampleVi": "Người chỉ huy xử lý sự cố quyết định ai làm việc gì trong lúc hệ thống sập.",
+   "collocations": [
+    "act as incident commander",
+    "incident response",
+    "hand over command"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Site Reliability Engineering, Chapter 14: Managing Incidents",
+   "url": "https://sre.google/sre-book/managing-incidents/",
+   "license": "CC BY-NC-ND 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

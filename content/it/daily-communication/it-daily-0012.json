@@ -1,0 +1,290 @@
+{
+ "id": "it-daily-0012",
+ "area": "it",
+ "group": "daily-communication",
+ "order": 12,
+ "level": "intermediate",
+ "topic": "daily-communication",
+ "title": "Before I go on leave",
+ "titleVi": "Trước khi mình nghỉ phép",
+ "scenario": "Phuong goes on three weeks' leave tomorrow; she walks teammate Jake through her open tickets, a half-finished migration and who to ping if something breaks.",
+ "tags": [
+  "handover",
+  "leave",
+  "migration",
+  "tickets",
+  "documentation"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Jake",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "So you're off for three whole weeks? Lucky you.",
+   "vi": "Vậy là bạn được nghỉ trọn ba tuần hả? Sướng thật."
+  },
+  {
+   "s": "A",
+   "en": "I know! But first, let's get this handover done. Have you got twenty minutes?",
+   "vi": "Đúng rồi! Nhưng trước hết mình bàn giao cho xong đã. Bạn có hai mươi phút không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. Walk me through your tickets first.",
+   "vi": "Được. Bạn nói lần lượt mấy ticket của bạn trước đi."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Here's where things stand. Two tickets are in review, and the email template fix is done.",
+   "vi": "OK. Tình hình hiện tại là thế này. Hai ticket đang được review, còn bản sửa template email thì xong rồi."
+  },
+  {
+   "s": "B",
+   "en": "And the big one? The database migration?",
+   "vi": "Còn vụ lớn thì sao? Migration database ấy?"
+  },
+  {
+   "s": "A",
+   "en": "That's half finished. The new columns are there, but the old data hasn't been moved yet.",
+   "vi": "Cái đó mới xong một nửa. Các cột mới đã có, nhưng dữ liệu cũ thì chưa chép qua."
+  },
+  {
+   "s": "B",
+   "en": "Should I run the copy script while you're away?",
+   "vi": "Trong lúc bạn nghỉ, mình có nên chạy script chép dữ liệu không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. The one thing to watch out for is the batch size. Five hundred rows max, or everything slows down.",
+   "vi": "Được. Điều duy nhất cần để ý là batch size. Tối đa năm trăm dòng thôi, không thì mọi thứ chậm hẳn."
+  },
+  {
+   "s": "B",
+   "en": "Five hundred, got it. Is that written down anywhere?",
+   "vi": "Năm trăm, nhớ rồi. Cái đó có ghi lại ở đâu không?"
+  },
+  {
+   "s": "A",
+   "en": "It's all in the doc. I've linked it in the ticket, with the steps and the rollback plan.",
+   "vi": "Có hết trong tài liệu rồi. Mình đã gắn link vào ticket, có đủ các bước và kế hoạch rollback."
+  },
+  {
+   "s": "B",
+   "en": "Great. What about the reporting feature for the sales team?",
+   "vi": "Tốt quá. Còn tính năng báo cáo cho team sales thì sao?"
+  },
+  {
+   "s": "A",
+   "en": "It's on track. The design is approved, and the first part ships next sprint.",
+   "vi": "Vẫn đúng tiến độ. Thiết kế đã được duyệt, phần đầu tiên sẽ ra ở sprint sau."
+  },
+  {
+   "s": "B",
+   "en": "And if something breaks while you're gone?",
+   "vi": "Còn nếu có gì hỏng trong lúc bạn đi vắng thì sao?"
+  },
+  {
+   "s": "A",
+   "en": "If anything comes up with the migration, ping Khoa. He wrote the original tables.",
+   "vi": "Nếu có chuyện gì với migration thì nhắn Khoa. Anh ấy là người viết mấy bảng gốc."
+  },
+  {
+   "s": "B",
+   "en": "And if he's not around?",
+   "vi": "Còn nếu anh ấy không có mặt?"
+  },
+  {
+   "s": "A",
+   "en": "Then our lead. Please don't message me, though. I'll be on a beach with no laptop.",
+   "vi": "Thì nhắn lead của tụi mình. Nhưng đừng nhắn mình nha. Mình sẽ ở trên bãi biển, không mang laptop."
+  },
+  {
+   "s": "B",
+   "en": "Fair enough. Anything else I should know?",
+   "vi": "Hợp lý. Còn gì khác mình cần biết không?"
+  },
+  {
+   "s": "A",
+   "en": "Just that my Slack status will say I'm away, so people might come to you instead.",
+   "vi": "Chỉ là status Slack của mình sẽ báo là đang nghỉ, nên chắc mọi người sẽ tìm tới bạn."
+  },
+  {
+   "s": "B",
+   "en": "No problem. Enjoy your time off!",
+   "vi": "Không sao. Nghỉ phép vui vẻ nha!"
+  },
+  {
+   "s": "A",
+   "en": "Thanks, Jake. Okay, it's almost six. Let's call it a day.",
+   "vi": "Cảm ơn Jake. Thôi, gần sáu giờ rồi. Mình nghỉ thôi."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "handover",
+   "pos": "noun",
+   "ipa": "/ˈhændoʊvər/",
+   "vi": "việc bàn giao",
+   "explain": "Việc chuyển lại công việc và thông tin cho người khác khi mình nghỉ hoặc chuyển việc.",
+   "example": "We need a proper handover before Mai changes teams.",
+   "exampleVi": "Tụi mình cần bàn giao đàng hoàng trước khi Mai chuyển team.",
+   "collocations": [
+    "a handover doc",
+    "do a handover",
+    "hand over to someone"
+   ]
+  },
+  {
+   "w": "Walk me through",
+   "pos": "phrasal verb",
+   "ipa": "/ˈwɔːk mi ˈθruː/",
+   "vi": "nói lần lượt cho mình nghe",
+   "explain": "Nhờ ai đó giải thích từng bước một.",
+   "example": "Can you walk me through the deployment steps?",
+   "exampleVi": "Bạn nói lần lượt cho mình các bước deploy được không?",
+   "collocations": [
+    "walk someone through",
+    "talk me through",
+    "step by step"
+   ]
+  },
+  {
+   "w": "Here's where things stand",
+   "pos": "phrase",
+   "ipa": "/ˈhɪrz wer ˈθɪŋz ˈstænd/",
+   "vi": "tình hình hiện tại là thế này",
+   "explain": "Câu dẫn vào phần tóm tắt tình trạng công việc.",
+   "example": "Here's where things stand: we fixed two bugs, and one is still open.",
+   "exampleVi": "Tình hình hiện tại là: tụi mình sửa được hai bug, còn một cái vẫn mở.",
+   "collocations": [
+    "as things stand",
+    "where do we stand?",
+    "a status update"
+   ]
+  },
+  {
+   "w": "The one thing to watch out for is",
+   "pos": "sentence pattern",
+   "ipa": "/ðə ˈwʌn ˈθɪŋ tə ˈwɑːtʃ ˈaʊt fɔːr ɪz/",
+   "vi": "điều duy nhất cần để ý là…",
+   "explain": "Watch out for là cẩn thận với một rủi ro; câu này nhấn mạnh điều quan trọng nhất.",
+   "example": "The one thing to watch out for is the cache. Clear it after every deploy.",
+   "exampleVi": "Điều duy nhất cần để ý là cache. Mỗi lần deploy xong nhớ xóa nó.",
+   "collocations": [
+    "watch out for",
+    "keep an eye on",
+    "be careful with"
+   ]
+  },
+  {
+   "w": "It's all in the doc",
+   "pos": "phrase",
+   "ipa": "/ɪts ˈɔːl ɪn ðə ˈdɑːk/",
+   "vi": "có hết trong tài liệu rồi",
+   "explain": "Doc là cách nói ngắn của document; câu này cho biết mọi thông tin đã được ghi lại.",
+   "example": "You don't need to remember the steps. It's all in the doc.",
+   "exampleVi": "Bạn không cần nhớ các bước đâu. Có hết trong tài liệu rồi.",
+   "collocations": [
+    "write it down",
+    "a shared doc",
+    "link the doc"
+   ]
+  },
+  {
+   "w": "It's on track",
+   "pos": "phrase",
+   "ipa": "/ɪts ɑːn ˈtræk/",
+   "vi": "vẫn đúng tiến độ",
+   "explain": "On track là đang đi đúng kế hoạch, không bị trễ.",
+   "example": "The new login page? It's on track for the end of the month.",
+   "exampleVi": "Trang đăng nhập mới hả? Vẫn đúng tiến độ để xong vào cuối tháng.",
+   "collocations": [
+    "stay on track",
+    "get back on track",
+    "off track"
+   ]
+  },
+  {
+   "w": "If anything comes up",
+   "pos": "phrase",
+   "ipa": "/ɪf ˈeniθɪŋ ˌkʌmz ˈʌp/",
+   "vi": "nếu có chuyện gì phát sinh",
+   "explain": "Come up là phát sinh bất ngờ; câu này hay đi với lời dặn liên hệ ai.",
+   "example": "If anything comes up during the release, call me.",
+   "exampleVi": "Nếu có chuyện gì phát sinh trong lúc release thì gọi mình.",
+   "collocations": [
+    "something came up",
+    "if anything goes wrong",
+    "just in case"
+   ]
+  },
+  {
+   "w": "Anything else I should know?",
+   "pos": "question",
+   "ipa": "/ˈeniθɪŋ ˈels aɪ ʃʊd ˈnoʊ/",
+   "vi": "còn gì khác mình cần biết không?",
+   "explain": "Câu hỏi cuối để chắc là không bỏ sót thông tin.",
+   "example": "Okay, the server is ready. Anything else I should know?",
+   "exampleVi": "OK, server sẵn sàng rồi. Còn gì khác mình cần biết không?",
+   "collocations": [
+    "is there anything else?",
+    "did I miss anything?",
+    "good to know"
+   ]
+  },
+  {
+   "w": "Enjoy your time off",
+   "pos": "phrase",
+   "ipa": "/ɪnˈdʒɔɪ jʊr ˈtaɪm ˈɔːf/",
+   "vi": "nghỉ phép vui vẻ nhé",
+   "explain": "Time off là thời gian nghỉ làm; câu chúc quen thuộc trước kỳ nghỉ của đồng nghiệp.",
+   "example": "Have a great trip, Sam, and enjoy your time off.",
+   "exampleVi": "Đi chơi vui nha Sam, nghỉ phép vui vẻ nhé.",
+   "collocations": [
+    "take time off",
+    "be on leave",
+    "out of office"
+   ]
+  },
+  {
+   "w": "Let's call it a day",
+   "pos": "phrase",
+   "ipa": "/ˈlets ˌkɔːl ɪt ə ˈdeɪ/",
+   "vi": "mình nghỉ thôi",
+   "explain": "Đề nghị dừng làm việc trong ngày.",
+   "example": "We've fixed the worst bugs. Let's call it a day.",
+   "exampleVi": "Mình sửa được mấy bug tệ nhất rồi. Nghỉ thôi.",
+   "collocations": [
+    "call it a night",
+    "wrap up for today",
+    "finish for the day"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Set your Slack status and availability — Slack Help Center",
+   "url": "https://slack.com/help/articles/201864558-Set-your-Slack-status-and-availability",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

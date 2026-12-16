@@ -61,13 +61,13 @@
   },
   {
    "s": "A",
-   "en": "What time does your class start?",
-   "vi": "Lớp của bạn bắt đầu lúc mấy giờ?"
+   "en": "And you? Aren't you late too?",
+   "vi": "Còn bạn? Bạn không trễ à?"
   },
   {
    "s": "B",
-   "en": "At ten o'clock. I have lots of time.",
-   "vi": "Lúc mười giờ. Mình còn nhiều thời gian."
+   "en": "No, my class is at ten. I have lots of time.",
+   "vi": "Không, lớp mình lúc mười giờ. Mình còn nhiều thời gian."
   },
   {
    "s": "A",
@@ -93,43 +93,129 @@
  "vocab": [
   {
    "w": "What time is it?",
-   "ipa": "/wʌt taɪm ɪz ɪt/",
-   "vi": "Mấy giờ rồi?"
+   "pos": "phrase",
+   "ipa": "/ˌwʌt ˈtaɪm ɪz ɪt/",
+   "vi": "Mấy giờ rồi?",
+   "explain": "Câu hỏi giờ cơ bản nhất; lịch sự hơn thì thêm 'Excuse me'.",
+   "example": "Excuse me, what time is it? My phone is dead.",
+   "exampleVi": "Xin lỗi, mấy giờ rồi ạ? Điện thoại tôi hết pin.",
+   "collocations": [
+    "What time is it?",
+    "Do you have the time?",
+    "What time does it start?"
+   ]
   },
   {
    "w": "half past",
-   "ipa": "/hæf pæst/",
-   "vi": "rưỡi (giờ rưỡi)"
-  },
-  {
-   "w": "o'clock",
-   "ipa": "/əˈklɑːk/",
-   "vi": "giờ đúng"
+   "pos": "phrase",
+   "ipa": "/ˈhæf ˌpæst/",
+   "vi": "rưỡi (… giờ rưỡi)",
+   "explain": "'half past + giờ' nghĩa là giờ đó và ba mươi phút.",
+   "example": "The shop opens at half past nine.",
+   "exampleVi": "Cửa hàng mở cửa lúc chín giờ rưỡi.",
+   "collocations": [
+    "half past eight",
+    "half past nine",
+    "at half past"
+   ]
   },
   {
    "w": "a quarter to",
-   "ipa": "/ə ˈkwɔːrtər tuː/",
-   "vi": "kém mười lăm phút"
+   "pos": "phrase",
+   "ipa": "/ə ˈkwɔːrtər tə/",
+   "vi": "kém mười lăm",
+   "explain": "'a quarter to + giờ' nghĩa là còn mười lăm phút nữa đến giờ đó.",
+   "example": "We have to leave at a quarter to six.",
+   "exampleVi": "Chúng ta phải đi lúc sáu giờ kém mười lăm.",
+   "collocations": [
+    "a quarter to nine",
+    "a quarter past",
+    "at a quarter to"
+   ]
   },
   {
-   "w": "minute",
-   "ipa": "/ˈmɪnɪt/",
-   "vi": "phút"
+   "w": "Don't worry",
+   "pos": "phrase",
+   "ipa": "/ˌdoʊnt ˈwɜːri/",
+   "vi": "Đừng lo",
+   "explain": "Câu trấn an khi ai đó đang lo lắng.",
+   "example": "Don't worry, I can drive you to the station.",
+   "exampleVi": "Đừng lo, mình chở bạn ra ga được.",
+   "collocations": [
+    "Don't worry!",
+    "Don't worry about it",
+    "no need to worry"
+   ]
   },
   {
-   "w": "start",
-   "ipa": "/stɑːrt/",
-   "vi": "bắt đầu"
+   "w": "You still have",
+   "pos": "phrase",
+   "ipa": "/juː ˈstɪl hæv/",
+   "vi": "Bạn vẫn còn",
+   "explain": "Dùng để trấn an rằng vẫn còn thời gian hoặc còn thứ gì đó.",
+   "example": "Relax. You still have two days to finish it.",
+   "exampleVi": "Bình tĩnh. Bạn vẫn còn hai ngày để làm xong.",
+   "collocations": [
+    "You still have time",
+    "still have ten minutes",
+    "still have a chance"
+   ]
   },
   {
-   "w": "hurry up",
-   "ipa": "/ˈhɜːri ʌp/",
-   "vi": "nhanh lên"
+   "w": "Hurry up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌhɜːri ˈʌp/",
+   "vi": "Nhanh lên",
+   "explain": "Giục ai đó làm nhanh hơn vì sắp muộn.",
+   "example": "Hurry up! The train is leaving.",
+   "exampleVi": "Nhanh lên! Tàu sắp chạy rồi.",
+   "collocations": [
+    "Hurry up!",
+    "hurry up and eat",
+    "We need to hurry"
+   ]
   },
   {
-   "w": "key",
-   "ipa": "/kiː/",
-   "vi": "chìa khóa"
+   "w": "lots of time",
+   "pos": "phrase",
+   "ipa": "/ˈlɑːts əv ˈtaɪm/",
+   "vi": "nhiều thời gian",
+   "explain": "Nói rằng mình còn dư dả thời gian, không cần vội.",
+   "example": "Relax, the bus doesn't come for an hour. We have lots of time.",
+   "exampleVi": "Thong thả, một tiếng nữa xe buýt mới đến. Mình còn nhiều thời gian.",
+   "collocations": [
+    "have lots of time",
+    "plenty of time",
+    "no time"
+   ]
+  },
+  {
+   "w": "I'm running",
+   "pos": "phrase",
+   "ipa": "/aɪm ˈrʌnɪŋ/",
+   "vi": "mình chạy đây / mình đi đây",
+   "explain": "Câu thân mật khi phải đi gấp, sắp trễ.",
+   "example": "Sorry, I'm running. See you tonight!",
+   "exampleVi": "Xin lỗi, mình chạy đây. Tối gặp nhé!",
+   "collocations": [
+    "I'm running late",
+    "I have to run",
+    "I'm off"
+   ]
+  },
+  {
+   "w": "It's going to rain",
+   "pos": "phrase",
+   "ipa": "/ɪts ˌɡoʊɪŋ tə ˈreɪn/",
+   "vi": "Trời sắp mưa",
+   "explain": "Dùng 'be going to' để dự đoán điều sắp xảy ra dựa vào dấu hiệu.",
+   "example": "Look at those dark clouds. It's going to rain.",
+   "exampleVi": "Nhìn mây đen kìa. Trời sắp mưa đấy.",
+   "collocations": [
+    "It's going to rain",
+    "It's going to be hot",
+    "take an umbrella"
+   ]
   }
  ],
  "sources": [],
@@ -139,5 +225,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

@@ -1,0 +1,298 @@
+{
+ "id": "it-java-117",
+ "area": "it",
+ "group": "java-backend",
+ "order": 117,
+ "level": "upper-intermediate",
+ "topic": "core-java-jvm",
+ "title": "Records and sealed types in review",
+ "titleVi": "Record và sealed type trong code review",
+ "scenario": "In a code review, a senior developer suggests records for DTOs and a sealed interface with a pattern-matching switch for payment results; the author worries about Lombok and MapStruct habits.",
+ "tags": [
+  "records",
+  "sealed-interfaces",
+  "pattern-matching",
+  "code-review",
+  "java-21",
+  "lombok"
+ ],
+ "speakers": {
+  "A": {
+   "name": "David",
+   "gender": "male",
+   "role": "Senior backend developer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Linh, I've gone through your payment PR. Overall, I like where this is going.",
+   "vi": "Linh, anh xem xong PR thanh toán của em rồi. Nhìn chung anh thấy hướng đi này ổn."
+  },
+  {
+   "s": "B",
+   "en": "Thanks! But I can feel a but coming.",
+   "vi": "Cảm ơn anh! Nhưng em đoán là sắp có một chữ 'nhưng' rồi."
+  },
+  {
+   "s": "A",
+   "en": "Just a couple of ideas. The new DTOs are classes with Lombok's Data annotation. Have you thought about making them records?",
+   "vi": "Chỉ vài ý thôi. Mấy DTO mới đang là class gắn annotation Data của Lombok. Em đã nghĩ tới chuyện chuyển chúng thành record chưa?"
+  },
+  {
+   "s": "B",
+   "en": "I did, but we use Lombok everywhere, and our MapStruct mappers were written for normal classes.",
+   "say": "I did, but we use Lombok everywhere, and our Map Struck mappers were written for normal classes.",
+   "vi": "Em có nghĩ, nhưng mình dùng Lombok khắp nơi, và mấy mapper MapStruct được viết cho class thường."
+  },
+  {
+   "s": "A",
+   "en": "MapStruct works fine with record classes these days. It just calls the canonical constructor instead of setters.",
+   "say": "Map Struck works fine with record classes these days. It just calls the canonical constructor instead of setters.",
+   "vi": "Giờ MapStruct chạy ổn với record rồi. Nó chỉ gọi canonical constructor thay vì setter thôi."
+  },
+  {
+   "s": "B",
+   "en": "Okay. But records are immutable. What if we need to change a field later in the flow?",
+   "vi": "Vâng. Nhưng record là bất biến. Lỡ về sau trong luồng xử lý mình cần đổi một field thì sao?"
+  },
+  {
+   "s": "A",
+   "en": "That's kind of the point. You build a DTO once and pass it on. If something changes, you create a new one.",
+   "vi": "Đó chính là mục đích mà. DTO thì tạo một lần rồi chuyền đi. Nếu có gì thay đổi thì tạo cái mới."
+  },
+  {
+   "s": "B",
+   "en": "I see your point, but some of these have twelve fields. Copying them by hand every time would be painful.",
+   "vi": "Em hiểu ý anh, nhưng có mấy cái tới mười hai field. Lần nào cũng copy bằng tay thì cực lắm."
+  },
+  {
+   "s": "A",
+   "en": "Fair enough. Lombok's builder works on records too, so you can keep it for the big ones.",
+   "vi": "Cũng đúng. Builder của Lombok dùng được cho record luôn, nên mấy cái lớn em cứ giữ builder."
+  },
+  {
+   "s": "B",
+   "en": "Oh, I didn't know that. Then converting them is much less scary.",
+   "vi": "Ồ, em không biết chuyện đó. Vậy thì chuyển đổi đỡ đáng sợ hơn nhiều."
+  },
+  {
+   "s": "A",
+   "en": "The bigger thing is the payment result. Right now it's a status code plus fields that can be null, and every caller checks them with if statements.",
+   "vi": "Chuyện lớn hơn là cái payment result. Hiện giờ nó là một mã trạng thái cộng mấy field có thể null, và chỗ nào gọi cũng phải kiểm tra bằng if."
+  },
+  {
+   "s": "B",
+   "en": "Yeah, that part got messy. Approved has a transaction ID, declined has a reason, and pending has a retry time.",
+   "vi": "Dạ, phần đó rối thật. Approved thì có transaction ID, declined có lý do, còn pending có thời điểm retry."
+  },
+  {
+   "s": "A",
+   "en": "That's a perfect fit for a sealed interface with three records. Nothing else can implement it.",
+   "vi": "Đó đúng là trường hợp hợp với sealed interface gồm ba record. Ngoài ba cái đó thì không gì implement được nó."
+  },
+  {
+   "s": "B",
+   "en": "And then a switch with pattern matching instead of all those ifs?",
+   "vi": "Rồi dùng switch với pattern matching thay cho đống if đó hả anh?"
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Since the interface is sealed, the switch doesn't need a default branch. If someone adds a fourth type, it won't compile until they handle it.",
+   "vi": "Đúng vậy. Vì interface là sealed nên switch không cần nhánh default. Nếu ai đó thêm kiểu thứ tư thì code sẽ không compile cho tới khi họ xử lý nó."
+  },
+  {
+   "s": "B",
+   "en": "Let me try it on the refund handler. Okay, done. Honestly, it reads much better.",
+   "vi": "Để em thử với refund handler. Rồi, xong. Nói thật là đọc dễ hơn hẳn."
+  },
+  {
+   "s": "A",
+   "en": "Nice. Do you want to do the same in the order module while you're at it?",
+   "vi": "Hay đấy. Em có muốn làm luôn cho order module không?"
+  },
+  {
+   "s": "B",
+   "en": "I'd rather not. That code has almost no tests, so let's not change everything at once.",
+   "vi": "Em nghĩ là thôi ạ. Phần code đó gần như không có test, nên mình đừng đổi tất cả cùng lúc."
+  },
+  {
+   "s": "A",
+   "en": "Reasonable. Last nit: the record is still called payment result DTO. Since it's not really a DTO anymore, maybe drop the suffix?",
+   "vi": "Hợp lý. Góp ý nhỏ cuối cùng: record vẫn tên là payment result DTO. Vì nó không còn là DTO đúng nghĩa nữa, hay mình bỏ hậu tố đi?"
+  },
+  {
+   "s": "B",
+   "en": "I kept it to match the rest of the module. Happy to change it if you feel strongly.",
+   "vi": "Em giữ lại cho khớp với phần còn lại của module. Nếu anh thấy thật sự cần thì em sửa luôn."
+  },
+  {
+   "s": "A",
+   "en": "Not strongly. Keep it for now, and we'll rename the whole module in one go later.",
+   "vi": "Không đến mức đó. Cứ giữ vậy đã, sau này mình đổi tên cả module một lượt."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "I like where this is going",
+   "pos": "phrase",
+   "ipa": "/aɪ ˈlaɪk wer ðɪs ɪz ˈɡoʊɪŋ/",
+   "vi": "tôi thấy hướng đi này ổn",
+   "explain": "Lời khen mở đầu khi review, cho thấy mình ủng hộ hướng làm dù còn góp ý.",
+   "example": "I like where this is going, but the error messages need work.",
+   "exampleVi": "Mình thấy hướng đi này ổn, nhưng thông báo lỗi cần sửa thêm.",
+   "collocations": [
+    "where this is going",
+    "on the right track",
+    "a good direction"
+   ]
+  },
+  {
+   "w": "Have you thought about",
+   "pos": "phrase",
+   "ipa": "/hæv juː ˈθɔːt əˌbaʊt/",
+   "vi": "bạn đã nghĩ tới ... chưa?",
+   "explain": "Cách gợi ý nhẹ nhàng, dưới dạng câu hỏi thay vì ra lệnh.",
+   "example": "Have you thought about caching the result?",
+   "exampleVi": "Bạn đã nghĩ tới việc cache kết quả chưa?",
+   "collocations": [
+    "have you considered",
+    "what about",
+    "thought about doing"
+   ]
+  },
+  {
+   "w": "immutable",
+   "pos": "adjective",
+   "ipa": "/ɪˈmjuːtəbl/",
+   "vi": "bất biến, không thay đổi được",
+   "explain": "Đối tượng tạo ra rồi thì không sửa giá trị bên trong được nữa.",
+   "example": "Immutable objects are safe to share between threads.",
+   "exampleVi": "Đối tượng bất biến có thể chia sẻ an toàn giữa các thread.",
+   "collocations": [
+    "immutable object",
+    "make it immutable",
+    "immutable by default"
+   ]
+  },
+  {
+   "w": "I see your point, but",
+   "pos": "phrase",
+   "ipa": "/aɪ ˈsiː jʊr ˈpɔɪnt bʌt/",
+   "vi": "tôi hiểu ý bạn, nhưng",
+   "explain": "Công nhận ý người khác trước khi nêu lo ngại của mình.",
+   "example": "I see your point, but the client needs it by Friday.",
+   "exampleVi": "Mình hiểu ý bạn, nhưng khách cần nó trước thứ sáu.",
+   "collocations": [
+    "see someone's point",
+    "I take your point",
+    "point taken"
+   ]
+  },
+  {
+   "w": "Fair enough",
+   "pos": "phrase",
+   "ipa": "/ˌfer ɪˈnʌf/",
+   "vi": "cũng đúng, được thôi",
+   "explain": "Chấp nhận lý do của người khác là hợp lý.",
+   "example": "Fair enough, let's leave the old endpoint for one more release.",
+   "exampleVi": "Cũng đúng, mình giữ endpoint cũ thêm một bản release nữa.",
+   "collocations": [
+    "that's fair",
+    "fair point",
+    "fair enough, but"
+   ]
+  },
+  {
+   "w": "a perfect fit",
+   "pos": "noun phrase",
+   "ipa": "/ə ˈpɜːrfɪkt ˈfɪt/",
+   "vi": "rất phù hợp",
+   "explain": "Một giải pháp rất hợp với vấn đề hay hoàn cảnh cụ thể.",
+   "example": "A queue is a perfect fit for sending emails in the background.",
+   "exampleVi": "Hàng đợi rất phù hợp cho việc gửi email ngầm.",
+   "collocations": [
+    "a good fit for",
+    "fit the problem",
+    "not a great fit"
+   ]
+  },
+  {
+   "w": "It reads much better",
+   "pos": "phrase",
+   "ipa": "/ɪt ˈriːdz ˈmʌtʃ ˈbetər/",
+   "vi": "đọc dễ hơn hẳn",
+   "explain": "Nhận xét rằng code hay văn bản sau khi sửa dễ đọc hơn nhiều.",
+   "example": "I renamed the variables, and it reads much better now.",
+   "exampleVi": "Mình đổi tên biến rồi, giờ đọc dễ hơn hẳn.",
+   "collocations": [
+    "reads well",
+    "easier to read",
+    "reads like plain English"
+   ]
+  },
+  {
+   "w": "let's not change everything at once",
+   "pos": "phrase",
+   "ipa": "/lets ˈnɑːt ˈtʃeɪndʒ ˈevriθɪŋ ət ˈwʌns/",
+   "vi": "đừng đổi tất cả cùng lúc",
+   "explain": "Đề nghị thay đổi từng phần để giảm rủi ro.",
+   "example": "The new framework looks great, but let's not change everything at once.",
+   "exampleVi": "Framework mới trông hay đấy, nhưng mình đừng đổi tất cả cùng lúc.",
+   "collocations": [
+    "all at once",
+    "one step at a time",
+    "change things gradually"
+   ]
+  },
+  {
+   "w": "Happy to change it if you feel strongly",
+   "pos": "phrase",
+   "ipa": "/ˈhæpi tə ˈtʃeɪndʒ ɪt ɪf juː ˈfiːl ˈstrɔːŋli/",
+   "vi": "nếu bạn thấy thật sự cần thì tôi sửa",
+   "explain": "Giữ ý mình nhưng sẵn sàng nhượng bộ nếu người review rất muốn.",
+   "example": "I prefer the shorter name, but happy to change it if you feel strongly.",
+   "exampleVi": "Mình thích tên ngắn hơn, nhưng nếu bạn thấy thật sự cần thì mình sửa.",
+   "collocations": [
+    "feel strongly about",
+    "not strongly",
+    "happy to go either way"
+   ]
+  },
+  {
+   "w": "nit",
+   "pos": "noun",
+   "ipa": "/nɪt/",
+   "vi": "góp ý nhỏ, tiểu tiết",
+   "explain": "Một góp ý rất nhỏ trong code review, không bắt buộc phải sửa.",
+   "example": "Just a nit: there's an extra blank line at the end of the file.",
+   "exampleVi": "Góp ý nhỏ thôi: cuối file có dư một dòng trống.",
+   "collocations": [
+    "a small nit",
+    "nit-picking",
+    "just a nit"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Java Language Updates (Java SE 21) — Sealed Classes",
+   "url": "https://docs.oracle.com/en/java/javase/21/language/sealed-classes-and-interfaces.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

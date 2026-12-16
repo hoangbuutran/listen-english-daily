@@ -1,0 +1,279 @@
+{
+ "id": "it-java-125",
+ "area": "it",
+ "group": "java-backend",
+ "order": 125,
+ "level": "advanced",
+ "topic": "performance",
+ "title": "Should we go native?",
+ "titleVi": "Có nên build native image không?",
+ "scenario": "Cold starts make a Spring Boot function on serverless slow; a developer wants GraalVM native image, and the tech lead asks about build times, reflection and memory before agreeing to a trial.",
+ "tags": [
+  "graalvm",
+  "native-image",
+  "serverless",
+  "cold-start",
+  "spring-boot",
+  "trade-offs"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Ryan",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "The cold starts on the pricing function are getting worse. The first request after a scale-up now takes over four seconds.",
+   "vi": "Cold start của pricing function ngày càng tệ. Request đầu tiên sau mỗi lần scale-up giờ mất hơn bốn giây."
+  },
+  {
+   "s": "A",
+   "en": "Four seconds? Customers definitely notice that. Where does the time go?",
+   "vi": "Bốn giây á? Khách chắc chắn thấy rồi. Thời gian đó đi đâu hết vậy?"
+  },
+  {
+   "s": "B",
+   "en": "Mostly Spring starting up: scanning the classpath, creating beans, and a cold JIT. I'd like to try a GraalVM native image.",
+   "say": "Mostly Spring starting up: scanning the class path, creating beans, and a cold JIT. I'd like to try a Graal V M native image.",
+   "vi": "Chủ yếu là lúc Spring khởi động: quét classpath, tạo bean, rồi JIT còn nguội. Mình muốn thử GraalVM native image."
+  },
+  {
+   "s": "A",
+   "en": "I've heard those start in well under a second. What's the catch?",
+   "vi": "Mình nghe nói mấy cái đó khởi động dưới một giây. Vậy cái giá phải trả là gì?"
+  },
+  {
+   "s": "B",
+   "en": "The build, mainly. A native build takes several minutes and a lot of memory, so our CI runners would need more RAM.",
+   "vi": "Chủ yếu là khâu build. Một lần build native mất vài phút và tốn nhiều bộ nhớ, nên runner CI của mình sẽ cần thêm RAM."
+  },
+  {
+   "s": "A",
+   "en": "Several minutes on every pull request? I'm not convinced. The whole pipeline is under three minutes today.",
+   "vi": "Mỗi pull request mất thêm vài phút? Mình chưa thấy thuyết phục. Hiện giờ cả pipeline chưa tới ba phút."
+  },
+  {
+   "s": "B",
+   "en": "Not on every PR. The normal tests stay on the JVM, and the native build only runs on the main branch.",
+   "vi": "Không phải PR nào cũng build. Test thường vẫn chạy trên JVM, còn build native chỉ chạy trên nhánh main."
+  },
+  {
+   "s": "A",
+   "en": "Then we'd test one thing and ship another. Have you thought about reflection?",
+   "vi": "Vậy là mình test một đằng, ship một nẻo. Bạn đã tính tới chuyện reflection chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. Spring's ahead-of-time processing generates most of the hints. The risky part is our own code, like the mapper that loads classes by name.",
+   "vi": "Rồi. Bước xử lý ahead-of-time của Spring sinh ra phần lớn các hint. Chỗ rủi ro là code của mình, như cái mapper load class theo tên."
+  },
+  {
+   "s": "A",
+   "en": "And we switch beans per region with conditional properties. Does that still work?",
+   "vi": "Còn mình đang bật tắt bean theo từng region bằng conditional property. Cái đó còn chạy được không?"
+  },
+  {
+   "s": "B",
+   "en": "Not at runtime. The set of beans is fixed at build time, so we'd need one image per region, or move that choice into plain code.",
+   "vi": "Lúc runtime thì không. Tập bean bị cố định từ lúc build, nên mình sẽ cần mỗi region một image, hoặc chuyển phần lựa chọn đó vào code thường."
+  },
+  {
+   "s": "A",
+   "en": "Hmm. That's more work than I expected. What do we get for it, apart from startup?",
+   "vi": "Hừm. Vậy là nhiều việc hơn mình nghĩ. Ngoài khởi động nhanh thì mình được gì nữa?"
+  },
+  {
+   "s": "B",
+   "en": "Much lower memory, maybe half. Peak throughput can be lower without the JIT, but this function handles short bursts, not hours of heavy load.",
+   "vi": "Bộ nhớ thấp hơn nhiều, có khi còn một nửa. Throughput lúc cao điểm có thể thấp hơn vì không có JIT, nhưng function này chỉ chịu tải từng đợt ngắn, không phải tải nặng hàng giờ liền."
+  },
+  {
+   "s": "A",
+   "en": "So it's a trade-off: much faster startup and less memory, against slower builds and less flexibility.",
+   "vi": "Vậy là đánh đổi: khởi động nhanh hơn nhiều và ít bộ nhớ hơn, đổi lại build chậm hơn và kém linh hoạt hơn."
+  },
+  {
+   "s": "B",
+   "en": "Right. And we should compare it with a cheaper option, like keeping one warm instance running all the time.",
+   "vi": "Đúng. Và mình nên so sánh với một phương án rẻ hơn, kiểu luôn giữ sẵn một instance đang chạy."
+  },
+  {
+   "s": "A",
+   "en": "Fair enough. Let's try it on one service first, the pricing function, as a separate deployment.",
+   "vi": "Được thôi. Mình thử trên một service trước, là pricing function, dưới dạng một deployment riêng."
+  },
+  {
+   "s": "B",
+   "en": "I'll compare start time, memory and p99 latency for both versions over a week of real traffic.",
+   "say": "I'll compare start time, memory and P ninety-nine latency for both versions over a week of real traffic.",
+   "vi": "Mình sẽ so sánh thời gian khởi động, bộ nhớ và p99 latency của cả hai phiên bản trong một tuần với traffic thật."
+  },
+  {
+   "s": "A",
+   "en": "Good. And count how often the native build breaks. If it's every other week, that's a cost too.",
+   "vi": "Tốt. Và đếm luôn xem build native hỏng bao nhiêu lần. Nếu cứ hai tuần hỏng một lần thì đó cũng là chi phí."
+  },
+  {
+   "s": "B",
+   "en": "Got it. What about the other three functions?",
+   "vi": "Hiểu rồi. Còn ba function kia thì sao?"
+  },
+  {
+   "s": "A",
+   "en": "Let's revisit it after the test. If the numbers are good and the build stays stable, we'll plan the rest.",
+   "vi": "Mình xem lại chuyện đó sau đợt thử. Nếu số liệu tốt và build ổn định thì mình lên kế hoạch cho phần còn lại."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "cold start",
+   "pos": "noun",
+   "ipa": "/ˈkoʊld ˈstɑːrt/",
+   "vi": "cold start, khởi động nguội",
+   "explain": "Lần khởi động đầu tiên của một instance mới, thường chậm hơn bình thường.",
+   "example": "Cold starts are the main complaint about our serverless API.",
+   "exampleVi": "Cold start là lời phàn nàn chính về API serverless của tụi mình.",
+   "collocations": [
+    "reduce cold starts",
+    "a cold start penalty",
+    "cold start time"
+   ]
+  },
+  {
+   "w": "What's the catch?",
+   "pos": "phrase",
+   "ipa": "/wʌts ðə ˈkætʃ/",
+   "vi": "cái giá phải trả là gì?",
+   "explain": "Hỏi điểm bất lợi ẩn sau một thứ nghe có vẻ quá tốt.",
+   "example": "A free plan with unlimited storage? What's the catch?",
+   "exampleVi": "Gói miễn phí mà lưu trữ không giới hạn? Cái giá phải trả là gì?",
+   "collocations": [
+    "there's a catch",
+    "the catch is",
+    "no catch"
+   ]
+  },
+  {
+   "w": "I'm not convinced",
+   "pos": "phrase",
+   "ipa": "/aɪm ˈnɑːt kənˈvɪnst/",
+   "vi": "tôi chưa thấy thuyết phục",
+   "explain": "Lịch sự nói rằng mình còn nghi ngờ một đề xuất.",
+   "example": "I'm not convinced we need a second database.",
+   "exampleVi": "Mình chưa thấy thuyết phục là mình cần thêm database thứ hai.",
+   "collocations": [
+    "not fully convinced",
+    "convince someone",
+    "a convincing argument"
+   ]
+  },
+  {
+   "w": "Have you thought about",
+   "pos": "phrase",
+   "ipa": "/hæv juː ˈθɔːt əˌbaʊt/",
+   "vi": "bạn đã tính tới ... chưa?",
+   "explain": "Gợi ý một vấn đề người kia có thể đã bỏ sót.",
+   "example": "Have you thought about what happens when the token expires?",
+   "exampleVi": "Bạn đã tính tới chuyện gì xảy ra khi token hết hạn chưa?",
+   "collocations": [
+    "have you considered",
+    "think about",
+    "thought it through"
+   ]
+  },
+  {
+   "w": "at build time",
+   "pos": "phrase",
+   "ipa": "/æt ˈbɪld ˌtaɪm/",
+   "vi": "lúc build",
+   "explain": "Xảy ra trong quá trình biên dịch, đóng gói, không phải lúc ứng dụng chạy.",
+   "example": "The version number is set at build time, not at runtime.",
+   "exampleVi": "Số phiên bản được gán lúc build, không phải lúc chạy.",
+   "collocations": [
+    "at runtime",
+    "build-time checks",
+    "fixed at build time"
+   ]
+  },
+  {
+   "w": "It's a trade-off",
+   "pos": "phrase",
+   "ipa": "/ɪts ə ˈtreɪd ɔːf/",
+   "vi": "đó là sự đánh đổi",
+   "explain": "Nói rằng được cái này thì phải chịu mất cái khác.",
+   "example": "More caching means faster pages but staler data. It's a trade-off.",
+   "exampleVi": "Cache nhiều thì trang nhanh hơn nhưng dữ liệu cũ hơn. Đó là sự đánh đổi.",
+   "collocations": [
+    "make a trade-off",
+    "weigh the trade-offs",
+    "the trade-off between"
+   ]
+  },
+  {
+   "w": "Fair enough",
+   "pos": "phrase",
+   "ipa": "/ˌfer ɪˈnʌf/",
+   "vi": "được thôi, cũng hợp lý",
+   "explain": "Chấp nhận lý lẽ của người khác.",
+   "example": "Fair enough, we'll keep the old client until the end of the month.",
+   "exampleVi": "Được thôi, mình giữ client cũ tới cuối tháng.",
+   "collocations": [
+    "that's fair",
+    "fair point",
+    "fair enough, but"
+   ]
+  },
+  {
+   "w": "Let's try it on one service first",
+   "pos": "phrase",
+   "ipa": "/lets ˈtraɪ ɪt ɑːn ˈwʌn ˈsɜːrvɪs ˈfɜːrst/",
+   "vi": "mình thử trên một service trước",
+   "explain": "Đề nghị thử nghiệm ở phạm vi nhỏ trước khi áp dụng rộng.",
+   "example": "The new logging library looks good. Let's try it on one service first.",
+   "exampleVi": "Thư viện logging mới trông ổn đấy. Mình thử trên một service trước.",
+   "collocations": [
+    "try it out",
+    "a small trial",
+    "start with one team"
+   ]
+  },
+  {
+   "w": "Let's revisit it after the test",
+   "pos": "phrase",
+   "ipa": "/lets riːˈvɪzɪt ɪt ˈæftər ðə ˈtest/",
+   "vi": "mình xem lại sau đợt thử",
+   "explain": "Hoãn quyết định cho tới khi có kết quả thử nghiệm.",
+   "example": "We can't decide on pricing yet. Let's revisit it after the test.",
+   "exampleVi": "Mình chưa quyết được giá đâu. Để sau đợt thử rồi xem lại.",
+   "collocations": [
+    "revisit a decision",
+    "come back to it",
+    "after the trial"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Boot Reference: Introducing GraalVM Native Images",
+   "url": "https://docs.spring.io/spring-boot/reference/packaging/native-image/introducing-graalvm-native-images.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

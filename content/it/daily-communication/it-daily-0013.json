@@ -1,0 +1,276 @@
+{
+ "id": "it-daily-0013",
+ "area": "it",
+ "group": "daily-communication",
+ "order": 13,
+ "level": "upper-intermediate",
+ "topic": "daily-communication",
+ "title": "I can't take that on this sprint",
+ "titleVi": "Sprint này em không nhận thêm được",
+ "scenario": "A senior engineer from another team asks Khoa to 'quickly' build an internal report mid-sprint; Khoa pushes back politely, asks about priority and offers a smaller option.",
+ "tags": [
+  "saying no",
+  "priorities",
+  "sprint",
+  "ad-hoc request",
+  "negotiation"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Senior engineer, growth team",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Data engineer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hey Khoa, quick favor. Could you build us a small internal report? It should only take a day or two.",
+   "vi": "Khoa ơi, nhờ em chút. Em làm giúp anh một cái báo cáo nội bộ nhỏ được không? Chắc chỉ mất một hai ngày thôi."
+  },
+  {
+   "s": "B",
+   "en": "Hi Daniel. What kind of report are we talking about?",
+   "vi": "Chào anh Daniel. Báo cáo kiểu gì vậy anh?"
+  },
+  {
+   "s": "A",
+   "en": "Weekly sign-ups by country, as a dashboard. Our director wants it for the meeting on Monday.",
+   "vi": "Số đăng ký mới mỗi tuần theo từng nước, dạng dashboard. Giám đốc bên anh cần cho buổi họp thứ Hai."
+  },
+  {
+   "s": "B",
+   "en": "I see. I wish I could, but this sprint is completely full. I can't take that on right now.",
+   "vi": "Em hiểu. Em cũng muốn giúp lắm, nhưng sprint này kín lịch rồi. Giờ em không nhận thêm được."
+  },
+  {
+   "s": "A",
+   "en": "Really? It's honestly not much work. A couple of queries and a chart.",
+   "vi": "Thật hả? Nói thật là không nhiều việc đâu. Vài câu query với một cái biểu đồ thôi."
+  },
+  {
+   "s": "B",
+   "en": "It might be. But in my experience, small reports grow as soon as people start asking for filters.",
+   "vi": "Có thể vậy. Nhưng theo kinh nghiệm của em, báo cáo nhỏ cỡ nào cũng phình ra ngay khi mọi người bắt đầu đòi thêm bộ lọc."
+  },
+  {
+   "s": "A",
+   "en": "Fair point. Still, it's for the director, so it's fairly high priority.",
+   "vi": "Cũng đúng. Nhưng mà cái này cho giám đốc, nên cũng khá ưu tiên."
+  },
+  {
+   "s": "B",
+   "en": "Understood. How does it rank against the checkout work? That's our sprint goal.",
+   "vi": "Em hiểu. Vậy nó xếp thế nào so với phần checkout? Đó là mục tiêu sprint của tụi em."
+  },
+  {
+   "s": "A",
+   "en": "Hmm, I'm not sure. Probably lower, if I'm honest.",
+   "vi": "Hừm, anh không chắc. Nói thật thì chắc là thấp hơn."
+  },
+  {
+   "s": "B",
+   "en": "Then let me check with my lead. If we add this, something else has to give, and that's her call.",
+   "vi": "Vậy để em hỏi lại lead của em. Nếu nhận thêm cái này thì phải bỏ bớt việc khác, mà chuyện đó là chị ấy quyết."
+  },
+  {
+   "s": "A",
+   "en": "Okay. But Monday is a hard deadline.",
+   "vi": "Được. Nhưng thứ Hai là hạn chót không dời được đâu."
+  },
+  {
+   "s": "B",
+   "en": "Is it, though? Can it wait until next sprint, if the director gets something smaller on Monday?",
+   "vi": "Có thật vậy không anh? Nếu thứ Hai giám đốc có một bản nhỏ hơn, thì phần còn lại đợi tới sprint sau được không?"
+  },
+  {
+   "s": "A",
+   "en": "Smaller how?",
+   "vi": "Nhỏ hơn là sao?"
+  },
+  {
+   "s": "B",
+   "en": "What I can do is export the numbers to a spreadsheet. That's an hour, not a week.",
+   "vi": "Việc em làm được là xuất số liệu ra một file bảng tính. Mất một tiếng thôi, chứ không phải một tuần."
+  },
+  {
+   "s": "A",
+   "en": "A spreadsheet? Hmm. She did ask for a dashboard.",
+   "vi": "Bảng tính á? Hừm. Chị ấy có nói là muốn dashboard mà."
+  },
+  {
+   "s": "B",
+   "en": "I know. But I don't want to promise something I can't deliver and then let you both down.",
+   "vi": "Em biết. Nhưng em không muốn hứa điều mình không làm được rồi làm cả hai người thất vọng."
+  },
+  {
+   "s": "A",
+   "en": "No, I appreciate that. A spreadsheet will do for Monday.",
+   "vi": "Không, anh hiểu mà. Thứ Hai có bảng tính là được rồi."
+  },
+  {
+   "s": "B",
+   "en": "Great. And I'll ask my lead about the full dashboard for next sprint.",
+   "vi": "Tốt quá. Em cũng sẽ hỏi lead về cái dashboard đầy đủ cho sprint sau."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Thanks for being straight with me.",
+   "vi": "Tuyệt. Cảm ơn em đã nói thẳng với anh."
+  },
+  {
+   "s": "B",
+   "en": "Of course. You'll have the numbers by Friday.",
+   "vi": "Dạ có gì đâu. Thứ Sáu anh sẽ có số liệu."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "I wish I could, but",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˈwɪʃ aɪ ˈkʊd bʌt/",
+   "vi": "mình cũng muốn lắm, nhưng…",
+   "explain": "Câu mở đầu nhẹ nhàng trước khi từ chối, cho thấy bạn thật sự muốn giúp.",
+   "example": "I wish I could, but I'm on call all weekend.",
+   "exampleVi": "Mình cũng muốn lắm, nhưng cả cuối tuần mình phải trực.",
+   "collocations": [
+    "I'd love to, but",
+    "unfortunately",
+    "I'm afraid I can't"
+   ]
+  },
+  {
+   "w": "I can't take that on right now",
+   "pos": "phrase",
+   "ipa": "/aɪ ˈkænt ˌteɪk ˈðæt ɑːn ˌraɪt ˈnaʊ/",
+   "vi": "giờ mình không nhận thêm việc đó được",
+   "explain": "Take on là nhận thêm một việc; câu này từ chối rõ ràng mà không gay gắt.",
+   "example": "Sorry, I can't take that on right now. Maybe Tom has time?",
+   "exampleVi": "Xin lỗi, giờ mình không nhận việc đó được. Chắc Tom có thời gian?",
+   "collocations": [
+    "take on extra work",
+    "take on a task",
+    "have a full plate"
+   ]
+  },
+  {
+   "w": "How does it rank against",
+   "pos": "sentence pattern",
+   "ipa": "/ˈhaʊ dʌz ɪt ˈræŋk əˈɡenst/",
+   "vi": "nó xếp thế nào so với…?",
+   "explain": "Hỏi mức độ ưu tiên của một yêu cầu so với việc đang làm.",
+   "example": "How does it rank against the security fixes?",
+   "exampleVi": "Nó xếp thế nào so với mấy bản sửa lỗi bảo mật?",
+   "collocations": [
+    "rank higher than",
+    "top priority",
+    "prioritize"
+   ]
+  },
+  {
+   "w": "Let me check with my lead",
+   "pos": "phrase",
+   "ipa": "/ˈlet mi ˈtʃek wɪð maɪ ˈliːd/",
+   "vi": "để mình hỏi lại lead",
+   "explain": "Cách lịch sự để chưa đồng ý ngay và để người có quyền quyết định.",
+   "example": "It sounds useful, but let me check with my lead first.",
+   "exampleVi": "Nghe có ích đó, nhưng để mình hỏi lại lead trước đã.",
+   "collocations": [
+    "check with someone",
+    "run it by my manager",
+    "get approval"
+   ]
+  },
+  {
+   "w": "something else has to give",
+   "pos": "phrase",
+   "ipa": "/ˈsʌmθɪŋ ˈels hæz tə ˈɡɪv/",
+   "vi": "phải bỏ bớt một việc khác",
+   "explain": "Ý nói nếu thêm việc mới thì một việc đã có phải dời hoặc bỏ.",
+   "example": "If you want the app in May, something else has to give.",
+   "exampleVi": "Nếu muốn có app vào tháng Năm thì phải bỏ bớt một việc khác.",
+   "collocations": [
+    "make a trade-off",
+    "drop a feature",
+    "something's got to give"
+   ]
+  },
+  {
+   "w": "Can it wait until next sprint?",
+   "pos": "question",
+   "ipa": "/kæn ɪt ˈweɪt ənˌtɪl ˈnekst ˈsprɪnt/",
+   "vi": "để tới sprint sau được không?",
+   "explain": "Đề nghị dời yêu cầu sang chu kỳ làm việc tiếp theo.",
+   "example": "The new filter is nice, but can it wait until next sprint?",
+   "exampleVi": "Bộ lọc mới hay đó, nhưng để tới sprint sau được không?",
+   "collocations": [
+    "push to next sprint",
+    "add it to the backlog",
+    "plan it for later"
+   ]
+  },
+  {
+   "w": "What I can do is",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʌt aɪ ˈkæn ˈduː ɪz/",
+   "vi": "điều mình làm được là…",
+   "explain": "Đưa ra một phương án nhỏ hơn thay vì chỉ nói không.",
+   "example": "I can't fix it today. What I can do is add a warning message.",
+   "exampleVi": "Hôm nay mình chưa sửa được. Điều mình làm được là thêm một thông báo cảnh báo.",
+   "collocations": [
+    "offer an alternative",
+    "meet halfway",
+    "a quick win"
+   ]
+  },
+  {
+   "w": "I don't want to promise something I can't deliver",
+   "pos": "phrase",
+   "ipa": "/aɪ ˈdoʊnt ˈwɑːnt tə ˈprɑːmɪs ˈsʌmθɪŋ aɪ ˈkænt dɪˈlɪvər/",
+   "vi": "mình không muốn hứa điều mình không làm được",
+   "explain": "Câu giải thích vì sao bạn thận trọng, giúp người nghe tin bạn hơn.",
+   "example": "Two weeks is tight, and I don't want to promise something I can't deliver.",
+   "exampleVi": "Hai tuần là gấp, và mình không muốn hứa điều mình không làm được.",
+   "collocations": [
+    "overpromise",
+    "under-promise and over-deliver",
+    "keep a promise"
+   ]
+  },
+  {
+   "w": "hard deadline",
+   "pos": "noun phrase",
+   "ipa": "/ˈhɑːrd ˈdedlaɪn/",
+   "vi": "hạn chót không thể dời",
+   "explain": "Hạn chót cố định, trễ là có hậu quả thật.",
+   "example": "The tax report has a hard deadline at the end of March.",
+   "exampleVi": "Báo cáo thuế có hạn chót không dời được vào cuối tháng Ba.",
+   "collocations": [
+    "meet a deadline",
+    "miss a deadline",
+    "a tight deadline"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "The 2020 Scrum Guide — Scrum Guides",
+   "url": "https://scrumguides.org/scrum-guide.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

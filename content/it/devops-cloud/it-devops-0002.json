@@ -33,13 +33,13 @@
  "lines": [
   {
    "s": "A",
-   "en": "So, Khoa, before anyone writes a line of Terraform, I'd like us to agree on the overall shape of the loyalty service. The business is asking for ninety-nine point nine percent availability.",
-   "vi": "Khoa này, trước khi ai viết dòng Terraform nào, chị muốn hai chị em thống nhất kiến trúc tổng thể của loyalty service. Bên business đang yêu cầu availability 99,9%."
+   "en": "Khoa, I'd like us to agree on the overall shape of the loyalty service first. The business wants ninety-nine point nine percent availability.",
+   "vi": "Khoa này, chị muốn hai chị em thống nhất kiến trúc tổng thể của loyalty service trước đã. Bên business yêu cầu availability 99,9%."
   },
   {
    "s": "B",
-   "en": "Right. Then I'd start with a dedicated VPC, with public and private subnets spread across three availability zones. Only the load balancer and the NAT gateways would sit in the public subnets.",
-   "vi": "Vâng. Vậy em sẽ bắt đầu với một VPC riêng, có public subnet và private subnet trải đều trên ba availability zone. Chỉ có load balancer và NAT gateway nằm ở public subnet thôi."
+   "en": "Right. Then I'd start with a dedicated VPC, with public and private subnets across three availability zones.",
+   "vi": "Vâng. Vậy em sẽ bắt đầu với một VPC riêng, có public subnet và private subnet trải trên ba availability zone."
   },
   {
    "s": "A",
@@ -48,8 +48,8 @@
   },
   {
    "s": "B",
-   "en": "It is. But with two zones, losing one means the other must suddenly absorb all the traffic. With three, we only lose a third of our capacity.",
-   "vi": "Đúng là tốn hơn ạ. Nhưng nếu chỉ có hai zone, mất một zone là zone còn lại phải gánh toàn bộ traffic ngay lập tức. Có ba zone thì mình chỉ mất một phần ba capacity."
+   "en": "It is. But with two, losing a zone means the other takes all the traffic. With three, we lose only a third.",
+   "vi": "Đúng là tốn hơn ạ. Nhưng chỉ có hai zone thì mất một zone là zone còn lại phải gánh toàn bộ traffic. Có ba zone thì mình chỉ mất một phần ba."
   },
   {
    "s": "A",
@@ -68,13 +68,13 @@
   },
   {
    "s": "B",
-   "en": "For now, EC2 in an Auto Scaling group behind an Application Load Balancer. Three instances minimum, one per zone. We'd scale out to twelve based on requests per target.",
-   "vi": "Trước mắt thì là EC2 trong một Auto Scaling group, đặt sau Application Load Balancer. Tối thiểu ba instance, mỗi zone một cái. Mình sẽ scale out tối đa lên mười hai, dựa trên số request trên mỗi target."
+   "en": "For now, EC2 in an Auto Scaling group behind the load balancer. Three instances minimum, and we scale out to twelve.",
+   "vi": "Trước mắt là EC2 trong một Auto Scaling group, đặt sau load balancer. Tối thiểu ba instance, và scale out tối đa lên mười hai."
   },
   {
    "s": "A",
-   "en": "And I assume the group will use the load balancer's health checks, so unhealthy instances actually get replaced instead of just being taken out of rotation?",
-   "vi": "Và chắc là Auto Scaling group sẽ dùng health check của load balancer, để instance nào unhealthy thì được thay thế hẳn, chứ không chỉ bị loại khỏi vòng nhận traffic, đúng không?"
+   "en": "And the group uses the load balancer's health checks, so unhealthy instances get replaced, not just taken out of rotation?",
+   "vi": "Và Auto Scaling group sẽ dùng health check của load balancer, để instance unhealthy được thay hẳn, chứ không chỉ bị loại khỏi vòng nhận traffic, đúng không?"
   },
   {
    "s": "B",
@@ -83,9 +83,9 @@
   },
   {
    "s": "A",
-   "en": "I'm on board with Multi-AZ for production. Just bear in mind that the standby can't serve reads. If reporting needs heavy queries, we'd need a read replica as well.",
-   "vi": "Chị đồng ý dùng Multi-AZ cho production. Chỉ lưu ý là con standby không phục vụ read được. Nếu bên reporting cần chạy query nặng thì mình phải thêm một read replica nữa.",
-   "say": "I'm on board with Multi-AZ for production. Just bear in mind that the standby can't serve reads. If reporting needs heavy queries, we'd need a read-replica as well."
+   "en": "I'm on board with Multi-AZ. Just bear in mind the standby can't serve reads, so heavy reporting would need a read replica.",
+   "vi": "Chị đồng ý dùng Multi-AZ. Chỉ lưu ý là con standby không phục vụ read được, nên reporting chạy nặng thì sẽ cần một read replica.",
+   "say": "I'm on board with Multi-AZ. Just bear in mind the standby can't serve reads, so heavy reporting would need a read-replica."
   },
   {
    "s": "B",
@@ -94,14 +94,14 @@
   },
   {
    "s": "A",
-   "en": "Then let's push back a little. Does reporting really need live data? A nightly export to S3 might be enough, and it would be far cheaper.",
-   "vi": "Vậy mình phản biện lại họ một chút. Bên reporting có thật sự cần dữ liệu real-time không? Mỗi đêm export sang S3 có khi là đủ, mà lại rẻ hơn nhiều."
+   "en": "Then let's push back a little. Does reporting really need real-time data? A nightly export to S3 would be far cheaper.",
+   "vi": "Vậy mình phản biện lại họ một chút. Bên reporting có thật sự cần dữ liệu real-time không? Mỗi đêm export sang S3 thì rẻ hơn nhiều."
   },
   {
    "s": "B",
-   "en": "I'll check with them. And for dev and staging, I'd go single-AZ with smaller instance types. There's no point paying for high availability that nobody relies on.",
-   "vi": "Em sẽ hỏi lại họ. Còn dev và staging thì em dùng single-AZ với loại instance nhỏ hơn. Chẳng có lý do gì phải trả tiền cho high availability mà không ai cần đến.",
-   "say": "I'll check with them. And for dev and staging, I'd go single AZ with smaller instance types. There's no point paying for high availability that nobody relies on."
+   "en": "I'll check with them. And for dev and staging, single-AZ and smaller instances. There's no point paying for availability nobody relies on.",
+   "vi": "Em sẽ hỏi lại họ. Còn dev và staging thì dùng single-AZ với instance nhỏ hơn. Chẳng có lý do gì phải trả tiền cho availability mà không ai cần đến.",
+   "say": "I'll check with them. And for dev and staging, single AZ and smaller instances. There's no point paying for availability nobody relies on."
   },
   {
    "s": "A",
@@ -110,8 +110,8 @@
   },
   {
    "s": "B",
-   "en": "Before go-live, with no real traffic, we can reboot the production database with failover, time how long the app takes to reconnect, and check that the connection pool retries properly.",
-   "vi": "Trước khi go-live, lúc chưa có traffic thật, mình có thể reboot database production với tùy chọn failover, đo xem app mất bao lâu để kết nối lại, và kiểm tra connection pool có retry đúng không."
+   "en": "Before go-live, we reboot the production database with failover and time how long the app takes to reconnect.",
+   "vi": "Trước khi go-live, mình reboot database production với tùy chọn failover rồi đo xem app mất bao lâu để kết nối lại."
   },
   {
    "s": "A",
@@ -120,8 +120,8 @@
   },
   {
    "s": "B",
-   "en": "That's what I had in mind. I'll split it into three modules, network, compute and database, and keep the state in S3 with locking, so two people can't apply changes at the same time.",
-   "vi": "Đúng ý em. Em sẽ tách thành ba module là network, compute và database, rồi lưu state trên S3 có bật locking, để hai người không thể apply thay đổi cùng lúc."
+   "en": "That's what I had in mind. Three modules, network, compute and database, with the state in S3 and locking turned on.",
+   "vi": "Đúng ý em. Ba module là network, compute và database, state lưu trên S3 và bật locking."
   },
   {
    "s": "A",
@@ -136,34 +136,6 @@
   }
  ],
  "vocab": [
-  {
-   "w": "availability zone",
-   "pos": "noun phrase",
-   "ipa": "/əˌveɪləˈbɪləti zoʊn/",
-   "vi": "vùng sẵn sàng (một hoặc nhiều data center tách biệt trong một region)",
-   "explain": "Mỗi region của AWS có nhiều availability zone độc lập, nên chạy trên nhiều zone giúp hệ thống sống sót khi một zone gặp sự cố.",
-   "example": "The outage only affected one availability zone, so our service stayed online.",
-   "exampleVi": "Sự cố chỉ ảnh hưởng một availability zone, nên service của tụi mình vẫn chạy.",
-   "collocations": [
-    "spread across availability zones",
-    "lose an availability zone",
-    "a single availability zone"
-   ]
-  },
-  {
-   "w": "subnet",
-   "pos": "noun",
-   "ipa": "/ˈsʌbnet/",
-   "vi": "mạng con trong VPC",
-   "explain": "Một dải địa chỉ IP nhỏ hơn bên trong VPC; public subnet có đường ra Internet trực tiếp, private subnet thì không.",
-   "example": "We keep the application servers in a private subnet so they can't be reached from the Internet.",
-   "exampleVi": "Tụi mình đặt các application server trong private subnet để không ai truy cập trực tiếp từ Internet được.",
-   "collocations": [
-    "public subnet",
-    "private subnet",
-    "launch into a subnet"
-   ]
-  },
   {
    "w": "single point of failure",
    "pos": "noun phrase",
@@ -207,17 +179,17 @@
    ]
   },
   {
-   "w": "Multi-AZ",
-   "pos": "adjective",
-   "ipa": "/ˌmʌlti ˌeɪˈziː/",
-   "vi": "triển khai trên nhiều availability zone",
-   "explain": "Với RDS, Multi-AZ nghĩa là có một bản standby ở zone khác được đồng bộ dữ liệu và tự động thay thế khi bản chính lỗi.",
-   "example": "We enabled Multi-AZ on the billing database after last year's outage.",
-   "exampleVi": "Tụi mình đã bật Multi-AZ cho database billing sau sự cố năm ngoái.",
+   "w": "bear in mind",
+   "pos": "phrase",
+   "ipa": "/ˌber ɪn ˈmaɪnd/",
+   "vi": "lưu ý, nhớ rằng",
+   "explain": "Dùng để nhắc người khác một điểm quan trọng cần tính đến; trang trọng hơn \"remember\" một chút.",
+   "example": "Bear in mind that the free tier only lasts twelve months.",
+   "exampleVi": "Lưu ý là gói miễn phí chỉ kéo dài mười hai tháng.",
    "collocations": [
-    "Multi-AZ deployment",
-    "enable Multi-AZ",
-    "Multi-AZ database"
+    "Just bear in mind that…",
+    "bear that in mind",
+    "keep in mind"
    ]
   },
   {
@@ -235,6 +207,34 @@
    ]
   },
   {
+   "w": "push back",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpʊʃ ˈbæk/",
+   "vi": "phản biện, không đồng ý ngay (một cách lịch sự)",
+   "explain": "Đặt câu hỏi hoặc phản đối một yêu cầu để xem nó có thật sự cần thiết không.",
+   "example": "It's fine to push back if the deadline isn't realistic.",
+   "exampleVi": "Bạn cứ phản biện nếu deadline không thực tế.",
+   "collocations": [
+    "push back on a request",
+    "push back a little",
+    "push back politely"
+   ]
+  },
+  {
+   "w": "There's no point",
+   "pos": "sentence pattern",
+   "ipa": "/ðerz ˌnoʊ ˈpɔɪnt/",
+   "vi": "Chẳng có lý do gì để…, làm… cũng vô ích",
+   "explain": "Theo sau là V-ing: \"There's no point paying for…\" = trả tiền cho… là phí.",
+   "example": "There's no point optimizing that query if nobody runs it.",
+   "exampleVi": "Tối ưu câu query đó cũng vô ích nếu chẳng ai chạy nó.",
+   "collocations": [
+    "There's no point in waiting",
+    "What's the point?",
+    "no point arguing"
+   ]
+  },
+  {
    "w": "failover",
    "pos": "noun",
    "ipa": "/ˈfeɪloʊvər/",
@@ -249,17 +249,31 @@
    ]
   },
   {
-   "w": "push back",
+   "w": "put together",
    "pos": "phrasal verb",
-   "ipa": "/ˌpʊʃ ˈbæk/",
-   "vi": "phản biện, không đồng ý ngay (một cách lịch sự)",
-   "explain": "Đặt câu hỏi hoặc phản đối một yêu cầu để xem nó có thật sự cần thiết không.",
-   "example": "It's fine to push back if the deadline isn't realistic.",
-   "exampleVi": "Bạn cứ phản biện nếu deadline không thực tế.",
+   "ipa": "/ˌpʊt təˈɡeðər/",
+   "vi": "soạn, chuẩn bị (một bản tài liệu, kế hoạch)",
+   "explain": "Dùng khi gom thông tin lại để làm ra một bản ước tính, báo cáo, slide…",
+   "example": "Can you put together a short summary for the client?",
+   "exampleVi": "Bạn soạn giúp một bản tóm tắt ngắn cho khách hàng được không?",
    "collocations": [
-    "push back on a request",
-    "push back a little",
-    "push back politely"
+    "put together a plan",
+    "put together a team",
+    "put together a demo"
+   ]
+  },
+  {
+   "w": "run the numbers",
+   "pos": "idiom",
+   "ipa": "/ˌrʌn ðə ˈnʌmbərz/",
+   "vi": "tính toán các con số",
+   "explain": "Nghĩa là tính toán chi phí hoặc số liệu cụ thể trước khi quyết định.",
+   "example": "Before we buy more servers, let's run the numbers.",
+   "exampleVi": "Trước khi mua thêm server, mình tính toán các con số đã.",
+   "collocations": [
+    "run the numbers again",
+    "crunch the numbers",
+    "the numbers don't add up"
    ]
   }
  ],
@@ -288,5 +302,5 @@
  },
  "author": "Claude (AI) — pilot batch 1",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

@@ -1,0 +1,302 @@
+{
+ "id": "it-daily-0009",
+ "area": "it",
+ "group": "daily-communication",
+ "order": 9,
+ "level": "intermediate",
+ "topic": "daily-communication",
+ "title": "You're on mute",
+ "titleVi": "Bạn đang tắt mic",
+ "scenario": "A cross-time-zone demo call starts badly: someone is on mute, screen sharing fails, two people talk at once, and they schedule the follow-up for nine your time.",
+ "tags": [
+  "video call",
+  "demo",
+  "screen sharing",
+  "time zones",
+  "scheduling"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Anna",
+   "gender": "female",
+   "role": "Product manager, meeting host",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Frontend developer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "C": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "Client-side engineering lead",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi Mark, hi Tuan. How was your weekend?",
+   "vi": "Chào Mark, chào Tuấn. Cuối tuần của mọi người thế nào?"
+  },
+  {
+   "s": "C",
+   "en": "Pretty quiet, thanks. We had snow, so I stayed in.",
+   "vi": "Khá yên tĩnh, cảm ơn bạn. Bên mình có tuyết nên mình ở nhà luôn."
+  },
+  {
+   "s": "A",
+   "en": "Tuan? I can see your lips moving, but you're on mute.",
+   "vi": "Tuấn ơi? Mình thấy bạn đang nói mà bạn tắt mic rồi."
+  },
+  {
+   "s": "B",
+   "en": "Oops, sorry! Can you hear me now? My weekend was great, thanks.",
+   "vi": "Ối, xin lỗi! Giờ nghe được chưa? Cuối tuần của mình vui lắm, cảm ơn nha."
+  },
+  {
+   "s": "A",
+   "en": "Loud and clear. Let's give it two more minutes for Sarah to join.",
+   "vi": "Nghe rõ lắm. Mình đợi thêm hai phút cho Sarah vào nhé."
+  },
+  {
+   "s": "C",
+   "en": "Sure. While we wait, is it okay if I record this? My boss can't make it.",
+   "vi": "Được. Trong lúc chờ, mình ghi hình buổi này được không? Sếp mình không tham dự được."
+  },
+  {
+   "s": "A",
+   "en": "Fine by me. Everyone gets a notification when the recording starts anyway.",
+   "vi": "Mình thì không sao. Dù gì lúc bắt đầu ghi, mọi người cũng nhận được thông báo mà."
+  },
+  {
+   "s": "B",
+   "en": "Okay, no Sarah yet, so let's start. Can everyone see my screen?",
+   "vi": "OK, Sarah chưa vào, vậy mình bắt đầu nhé. Mọi người thấy màn hình của mình chưa?"
+  },
+  {
+   "s": "C",
+   "en": "I just see a black window.",
+   "vi": "Mình chỉ thấy một cửa sổ màu đen thôi."
+  },
+  {
+   "s": "B",
+   "en": "Hmm. Let me share just the browser tab instead.",
+   "vi": "Hừm. Để mình chia sẻ riêng tab trình duyệt thôi."
+  },
+  {
+   "s": "C",
+   "en": "Sorry, you cut out for a second. What did you say?",
+   "vi": "Xin lỗi, tiếng bạn bị mất một chút. Bạn nói gì vậy?"
+  },
+  {
+   "s": "B",
+   "en": "I'm sharing only the tab now. Can you see the dashboard?",
+   "vi": "Giờ mình chỉ chia sẻ cái tab thôi. Bạn thấy dashboard chưa?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, that's it. So, the first change we made is on the left.",
+   "vi": "Rồi, đúng nó đó. Vậy, thay đổi đầu tiên tụi mình làm nằm ở bên trái."
+  },
+  {
+   "s": "C",
+   "en": "Oh, we both started at once. Sorry, go ahead.",
+   "vi": "Ồ, hai đứa mình nói cùng lúc rồi. Xin lỗi, bạn nói trước đi."
+  },
+  {
+   "s": "A",
+   "en": "No, you go.",
+   "vi": "Không, bạn nói đi."
+  },
+  {
+   "s": "C",
+   "en": "I just wanted to ask if this is live data.",
+   "vi": "Mình chỉ muốn hỏi đây có phải dữ liệu thật không."
+  },
+  {
+   "s": "B",
+   "en": "Not yet. It's test data until next week.",
+   "vi": "Chưa đâu. Tới tuần sau vẫn là dữ liệu test."
+  },
+  {
+   "s": "A",
+   "en": "Sorry, everyone, I need to drop off at half past. Shall we book a follow-up?",
+   "vi": "Xin lỗi mọi người, mình phải rời lúc rưỡi. Mình hẹn một buổi tiếp theo nhé?"
+  },
+  {
+   "s": "C",
+   "en": "Good idea. Tuan, does nine your time work on Thursday?",
+   "vi": "Ý hay đó. Tuấn, chín giờ thứ Năm theo giờ bên bạn có được không?"
+  },
+  {
+   "s": "B",
+   "en": "Nine in the morning? Perfect. I'll send the invite.",
+   "vi": "Chín giờ sáng hả? Được luôn. Mình sẽ gửi lời mời họp."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "You're on mute",
+   "pos": "phrase",
+   "ipa": "/jʊr ɑːn ˈmjuːt/",
+   "vi": "bạn đang tắt mic",
+   "explain": "Câu nhắc quen thuộc nhất trong các cuộc họp online khi ai đó nói mà không bật mic.",
+   "example": "You're on mute again, Tom. Click the microphone icon.",
+   "exampleVi": "Tom ơi, bạn lại tắt mic rồi. Bấm vào biểu tượng micro đi.",
+   "collocations": [
+    "mute yourself",
+    "unmute",
+    "go on mute"
+   ]
+  },
+  {
+   "w": "Loud and clear",
+   "pos": "phrase",
+   "ipa": "/ˈlaʊd ən ˈklɪr/",
+   "vi": "nghe rõ lắm",
+   "explain": "Câu đáp khi người kia hỏi bạn có nghe được họ không.",
+   "example": "Can you hear me? — Yes, loud and clear.",
+   "exampleVi": "Nghe mình nói không? — Có, rõ lắm.",
+   "collocations": [
+    "hear you loud and clear",
+    "I can hear you fine",
+    "crystal clear"
+   ]
+  },
+  {
+   "w": "Let's give it two more minutes",
+   "pos": "phrase",
+   "ipa": "/ˈlets ˈɡɪv ɪt ˈtuː ˈmɔːr ˈmɪnɪts/",
+   "vi": "mình đợi thêm hai phút nhé",
+   "explain": "Đề nghị chờ thêm một chút trước khi bắt đầu, thường để đợi người đến trễ.",
+   "example": "Only three people are here. Let's give it two more minutes.",
+   "exampleVi": "Mới có ba người. Mình đợi thêm hai phút nhé.",
+   "collocations": [
+    "give it a minute",
+    "wait a few more minutes",
+    "start on time"
+   ]
+  },
+  {
+   "w": "Is it okay if I record this?",
+   "pos": "question",
+   "ipa": "/ɪz ɪt oʊˈkeɪ ɪf aɪ rɪˈkɔːrd ðɪs/",
+   "vi": "mình ghi hình buổi này được không?",
+   "explain": "Hỏi xin phép trước khi ghi lại cuộc họp, rất nên làm khi có người ngoài công ty.",
+   "example": "Is it okay if I record this? I'll share it with the team later.",
+   "exampleVi": "Mình ghi hình buổi này được không? Sau đó mình sẽ gửi cho team.",
+   "collocations": [
+    "record a meeting",
+    "the recording",
+    "share the recording"
+   ]
+  },
+  {
+   "w": "Can everyone see my screen?",
+   "pos": "question",
+   "ipa": "/kæn ˈevriwʌn ˈsiː maɪ ˈskriːn/",
+   "vi": "mọi người thấy màn hình của mình chưa?",
+   "explain": "Câu hỏi ngay sau khi bắt đầu chia sẻ màn hình.",
+   "example": "Okay, I'm sharing now. Can everyone see my screen?",
+   "exampleVi": "OK, mình đang chia sẻ. Mọi người thấy màn hình của mình chưa?",
+   "collocations": [
+    "share your screen",
+    "stop sharing",
+    "share a tab"
+   ]
+  },
+  {
+   "w": "You cut out for a second",
+   "pos": "phrase",
+   "ipa": "/juː ˈkʌt ˈaʊt fər ə ˈsekənd/",
+   "vi": "tiếng bạn bị mất một chút",
+   "explain": "Cut out là tiếng bị mất tạm thời vì mạng yếu.",
+   "example": "Sorry, you cut out for a second. Can you repeat the last part?",
+   "exampleVi": "Xin lỗi, tiếng bạn bị mất một chút. Bạn nhắc lại đoạn cuối được không?",
+   "collocations": [
+    "the audio cut out",
+    "you're breaking up",
+    "a bad connection"
+   ]
+  },
+  {
+   "w": "Sorry, go ahead",
+   "pos": "phrase",
+   "ipa": "/ˈsɑːri ˌɡoʊ əˈhed/",
+   "vi": "xin lỗi, bạn nói trước đi",
+   "explain": "Câu nhường lời khi hai người lỡ nói cùng lúc.",
+   "example": "Oh, you were saying something. Sorry, go ahead.",
+   "exampleVi": "Ồ, bạn đang nói dở. Xin lỗi, bạn nói trước đi.",
+   "collocations": [
+    "after you",
+    "you first",
+    "please, go ahead"
+   ]
+  },
+  {
+   "w": "No, you go",
+   "pos": "phrase",
+   "ipa": "/ˈnoʊ juː ˈɡoʊ/",
+   "vi": "không, bạn nói đi",
+   "explain": "Đáp lại lời nhường, để mời người kia nói trước.",
+   "example": "Sorry, you first. — No, you go. It's your meeting.",
+   "exampleVi": "Xin lỗi, bạn trước đi. — Không, bạn nói đi. Buổi họp của bạn mà.",
+   "collocations": [
+    "you go first",
+    "after you",
+    "go for it"
+   ]
+  },
+  {
+   "w": "drop off",
+   "pos": "phrasal verb",
+   "ipa": "/ˌdrɑːp ˈɔːf/",
+   "vi": "rời cuộc gọi",
+   "explain": "Trong cuộc họp online, drop off là rời cuộc gọi trước khi họp xong.",
+   "example": "I have to drop off in five minutes for another call.",
+   "exampleVi": "Năm phút nữa mình phải rời để vào một cuộc gọi khác.",
+   "collocations": [
+    "drop off a call",
+    "hop off",
+    "leave early"
+   ]
+  },
+  {
+   "w": "your time",
+   "pos": "phrase",
+   "ipa": "/jʊr ˈtaɪm/",
+   "vi": "theo giờ bên bạn",
+   "explain": "Khi họp với người ở múi giờ khác, nói rõ giờ là giờ của ai để khỏi nhầm.",
+   "example": "Can we meet at four your time? That's ten in the evening for me.",
+   "exampleVi": "Mình họp lúc bốn giờ giờ bên bạn được không? Bên mình là mười giờ tối.",
+   "collocations": [
+    "my time",
+    "in your time zone",
+    "local time"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Present during a video meeting — Google Meet Help",
+   "url": "https://support.google.com/meet/answer/9308856",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Record a video meeting — Google Meet Help",
+   "url": "https://support.google.com/meet/answer/9308681",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

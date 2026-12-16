@@ -1,0 +1,278 @@
+{
+ "id": "it-java-122",
+ "area": "it",
+ "group": "java-backend",
+ "order": 122,
+ "level": "upper-intermediate",
+ "topic": "security-reliability",
+ "title": "Sending webhooks to partners",
+ "titleVi": "Gửi webhook cho đối tác",
+ "scenario": "Partners complain about missing and fake order webhooks; a backend lead and a developer add HMAC signatures with timestamps, retries with backoff from a delivery table, per-partner queues and a replay button.",
+ "tags": [
+  "webhooks",
+  "hmac",
+  "retries",
+  "partners",
+  "reliability"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Backend lead",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Nick",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Nick, we've had two partner complaints this week about order webhooks. One says they're missing events, and the other got fake ones.",
+   "vi": "Nick, tuần này mình nhận hai lời phàn nàn từ đối tác về webhook đơn hàng. Một bên nói bị thiếu event, bên kia thì nhận được event giả."
+  },
+  {
+   "s": "B",
+   "en": "Fake ones? Someone's posting to their endpoint and pretending to be us?",
+   "vi": "Event giả á? Có người gửi vào endpoint của họ rồi giả làm mình à?"
+  },
+  {
+   "s": "A",
+   "en": "Looks like it. They got an order paid event for an order that doesn't exist, and they almost shipped it.",
+   "vi": "Có vẻ vậy. Họ nhận một event order paid cho một đơn không hề tồn tại, và suýt nữa thì giao hàng."
+  },
+  {
+   "s": "B",
+   "en": "That's bad. Right now we just post plain JSON to their URL. So how do they know it's really us?",
+   "vi": "Tệ thật. Hiện giờ mình chỉ post JSON trơn vào URL của họ. Vậy làm sao họ biết đúng là mình gửi?"
+  },
+  {
+   "s": "A",
+   "en": "They can't. That's the first fix. We sign every webhook with a secret per partner, an HMAC of the event ID, the timestamp and the body.",
+   "say": "They can't. That's the first fix. We sign every webhook with a secret per partner, an H-mac of the event ID, the timestamp and the body.",
+   "vi": "Họ không biết được. Đó là chỗ cần sửa đầu tiên. Mình ký mọi webhook bằng một secret riêng cho từng đối tác, là HMAC của event ID, timestamp và body."
+  },
+  {
+   "s": "B",
+   "en": "And they compute it again on their side and compare. What stops someone from resending a real request they've captured?",
+   "vi": "Và họ tự tính lại ở phía họ rồi so sánh. Thế cái gì ngăn người khác gửi lại một request thật mà họ bắt được?"
+  },
+  {
+   "s": "A",
+   "en": "The timestamp. Partners reject anything older than five minutes. We'll publish sample code so they get the check right.",
+   "vi": "Timestamp. Đối tác sẽ từ chối mọi request cũ hơn năm phút. Mình sẽ công bố code mẫu để họ kiểm tra cho đúng."
+  },
+  {
+   "s": "B",
+   "en": "That makes sense. Now the missing events. At the moment we try once, and if it fails, we just log it.",
+   "vi": "Hợp lý. Giờ tới chuyện thiếu event. Hiện tại mình chỉ gửi một lần, nếu lỗi thì chỉ ghi log."
+  },
+  {
+   "s": "A",
+   "en": "Which is the second problem. What if their server is down? For an hour during a deploy, say?",
+   "vi": "Đó là vấn đề thứ hai. Nếu server của họ sập thì sao? Ví dụ sập một tiếng trong lúc deploy?"
+  },
+  {
+   "s": "B",
+   "en": "Then we retry with exponential backoff, for up to three days. Every attempt keeps the same event ID, so they can drop duplicates.",
+   "vi": "Thì mình retry với exponential backoff, tối đa ba ngày. Mỗi lần gửi đều giữ nguyên event ID, để họ bỏ qua bản trùng."
+  },
+  {
+   "s": "A",
+   "en": "Good. And where do the pending deliveries live? Not in memory, I hope.",
+   "vi": "Tốt. Thế các lượt gửi đang chờ được lưu ở đâu? Hy vọng không phải trong memory."
+  },
+  {
+   "s": "B",
+   "en": "In a delivery table, written in the same transaction as the order change. A worker picks up rows from there.",
+   "vi": "Trong một bảng delivery, ghi cùng transaction với thay đổi của đơn hàng. Một worker sẽ lấy các dòng từ đó ra gửi."
+  },
+  {
+   "s": "A",
+   "en": "Fine. One thing still worries me. Last month one partner took thirty seconds to answer every call, and everyone else's webhooks queued up behind theirs.",
+   "vi": "Được. Còn một chuyện mình vẫn lo. Tháng trước có một đối tác mất ba mươi giây mới trả lời mỗi lượt gọi, và webhook của mọi bên khác bị xếp hàng phía sau."
+  },
+  {
+   "s": "B",
+   "en": "Let's not let one partner slow everyone down, then. Each partner gets its own queue and a small worker pool, with a short timeout.",
+   "vi": "Vậy đừng để một đối tác làm chậm tất cả. Mỗi đối tác có hàng đợi riêng và một worker pool nhỏ, kèm timeout ngắn."
+  },
+  {
+   "s": "A",
+   "en": "And if a partner keeps failing for days?",
+   "vi": "Còn nếu một đối tác lỗi liên tục nhiều ngày?"
+  },
+  {
+   "s": "B",
+   "en": "We stop, mark the events as failed and email their tech team. It might be worth adding a replay button to the partner portal, too.",
+   "vi": "Mình dừng lại, đánh dấu event là thất bại và email cho team kỹ thuật của họ. Có lẽ cũng nên thêm một nút replay trên partner portal nữa."
+  },
+  {
+   "s": "A",
+   "en": "I like that. They can resend events themselves, and we get fewer support tickets. Works for me.",
+   "vi": "Ý đó hay. Họ tự gửi lại event được, còn mình thì bớt ticket hỗ trợ. Mình đồng ý."
+  },
+  {
+   "s": "B",
+   "en": "So, next steps: signatures first, since that's the security issue. Then retries and the per-partner queues.",
+   "vi": "Vậy các bước tiếp theo: làm chữ ký trước, vì đó là vấn đề bảo mật. Rồi tới retry và hàng đợi riêng cho từng đối tác."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. Write a short guide for partners on checking signatures, and I'll warn them before we switch it on.",
+   "vi": "Đồng ý. Bạn viết một hướng dẫn ngắn cho đối tác về cách kiểm tra chữ ký, còn mình sẽ báo trước cho họ trước khi bật."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "pretending to be",
+   "pos": "verb phrase",
+   "ipa": "/prɪˈtendɪŋ tə bi/",
+   "vi": "giả làm, mạo danh",
+   "explain": "Giả vờ là một người hoặc hệ thống khác.",
+   "example": "The email was pretending to be from our bank.",
+   "exampleVi": "Cái email đó giả làm thư từ ngân hàng của mình.",
+   "collocations": [
+    "pretend to be someone",
+    "pretend to be busy",
+    "pretending to be a customer"
+   ]
+  },
+  {
+   "w": "how do they know it's really us",
+   "pos": "question",
+   "ipa": "/haʊ du ðeɪ ˈnoʊ ɪts ˈriːəli ʌs/",
+   "vi": "làm sao họ biết đúng là mình?",
+   "explain": "Câu hỏi về xác thực: bên nhận dựa vào đâu để tin người gửi.",
+   "example": "If we send the reset link by SMS, how do they know it's really us?",
+   "exampleVi": "Nếu mình gửi link đặt lại mật khẩu qua SMS, làm sao họ biết đúng là mình?",
+   "collocations": [
+    "prove it's really you",
+    "verify the sender",
+    "really us"
+   ]
+  },
+  {
+   "w": "What if their server is down?",
+   "pos": "question",
+   "ipa": "/wʌt ɪf ðer ˈsɜːrvər ɪz ˈdaʊn/",
+   "vi": "nếu server của họ sập thì sao?",
+   "explain": "Câu hỏi để tính tới trường hợp bên kia không phản hồi.",
+   "example": "We call their API at checkout. What if their server is down?",
+   "exampleVi": "Mình gọi API của họ lúc thanh toán. Nếu server của họ sập thì sao?",
+   "collocations": [
+    "the server is down",
+    "go down",
+    "be back up"
+   ]
+  },
+  {
+   "w": "exponential backoff",
+   "pos": "noun phrase",
+   "ipa": "/ˌekspəˈnenʃəl ˈbækɔːf/",
+   "vi": "exponential backoff, giãn dần thời gian retry",
+   "explain": "Mỗi lần thử lại thì chờ lâu hơn lần trước, để không dồn tải lên bên đang lỗi.",
+   "example": "The client uses exponential backoff, so it doesn't hammer the API.",
+   "exampleVi": "Client dùng exponential backoff, nên nó không dồn dập gọi API.",
+   "collocations": [
+    "retry with exponential backoff",
+    "backoff with jitter",
+    "a backoff strategy"
+   ]
+  },
+  {
+   "w": "queued up",
+   "pos": "phrasal verb",
+   "ipa": "/kjuːd ˈʌp/",
+   "vi": "bị xếp hàng chờ, dồn lại",
+   "explain": "Bị dồn lại thành hàng chờ vì chưa được xử lý.",
+   "example": "Hundreds of emails queued up while the mail server was down.",
+   "exampleVi": "Hàng trăm email bị dồn lại trong lúc mail server sập.",
+   "collocations": [
+    "queue up behind",
+    "jobs queued up",
+    "requests queue up"
+   ]
+  },
+  {
+   "w": "Let's not let one partner slow everyone down",
+   "pos": "sentence pattern",
+   "ipa": "/lets ˈnɑːt let wʌn ˈpɑːrtnər ˌsloʊ ˈevriwʌn ˈdaʊn/",
+   "vi": "đừng để một đối tác làm chậm tất cả",
+   "explain": "Đề nghị cô lập một bên chậm để không ảnh hưởng tới những bên khác.",
+   "example": "Let's not let one partner slow everyone down; give the big ones their own pool.",
+   "exampleVi": "Đừng để một đối tác làm chậm tất cả; cho mấy bên lớn dùng pool riêng.",
+   "collocations": [
+    "slow everyone down",
+    "isolate a slow partner",
+    "one bad apple"
+   ]
+  },
+  {
+   "w": "It might be worth",
+   "pos": "sentence pattern",
+   "ipa": "/ɪt maɪt bi ˈwɜːrθ/",
+   "vi": "có lẽ nên...",
+   "explain": "Mẫu câu đề xuất nhẹ nhàng một việc đáng làm.",
+   "example": "It might be worth asking the vendor before we build our own.",
+   "exampleVi": "Có lẽ nên hỏi nhà cung cấp trước khi mình tự làm.",
+   "collocations": [
+    "it might be worth a try",
+    "worth considering",
+    "worth a shot"
+   ]
+  },
+  {
+   "w": "Works for me",
+   "pos": "response",
+   "ipa": "/ˈwɜːrks fər mi/",
+   "vi": "mình đồng ý, vậy được",
+   "explain": "Câu đáp ngắn để đồng ý.",
+   "example": "Lunch at twelve thirty? Works for me.",
+   "exampleVi": "Ăn trưa lúc mười hai rưỡi à? Được đấy.",
+   "collocations": [
+    "that works for me",
+    "works for everyone",
+    "if that works"
+   ]
+  },
+  {
+   "w": "switch it on",
+   "pos": "phrasal verb",
+   "ipa": "/ˌswɪtʃ ɪt ˈɑːn/",
+   "vi": "bật lên",
+   "explain": "Bật một tính năng hoặc cấu hình để nó bắt đầu chạy.",
+   "example": "The feature is ready, but we'll switch it on after the holiday.",
+   "exampleVi": "Tính năng đã xong, nhưng sau kỳ nghỉ mình mới bật lên.",
+   "collocations": [
+    "switch it off",
+    "switch on a feature",
+    "switch it on gradually"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Standard Webhooks specification",
+   "url": "https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Pattern: Transactional outbox — microservices.io",
+   "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+   "license": "Copyright © Chris Richardson. All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

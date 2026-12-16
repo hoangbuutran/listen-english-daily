@@ -47,7 +47,7 @@
   {
    "s": "B",
    "en": "Is your sister older than you?",
-   "vi": "Chị ấy lớn tuổi hơn bạn à?"
+   "vi": "Cô ấy lớn tuổi hơn bạn à?"
   },
   {
    "s": "A",
@@ -66,8 +66,8 @@
   },
   {
    "s": "B",
-   "en": "I have a big family too. I have two sisters.",
-   "vi": "Gia đình mình cũng đông. Mình có hai chị em gái."
+   "en": "Nice. I have two sisters, but no brothers.",
+   "vi": "Hay đấy. Mình thì có hai chị em gái, nhưng không có anh em trai."
   },
   {
    "s": "A",
@@ -81,13 +81,13 @@
   },
   {
    "s": "A",
-   "en": "That's great. We love our families, right?",
-   "vi": "Tuyệt quá. Chúng ta đều yêu gia đình mình, đúng không?"
+   "en": "Two older sisters? Lucky you!",
+   "vi": "Có hai chị gái à? Bạn sướng thật!"
   },
   {
    "s": "B",
-   "en": "Yes, we do!",
-   "vi": "Đúng vậy!"
+   "en": "Not always! They still tell me what to do.",
+   "vi": "Không phải lúc nào cũng vậy đâu! Hai chị vẫn hay bảo mình phải làm gì."
   },
   {
    "s": "A",
@@ -102,44 +102,116 @@
  ],
  "vocab": [
   {
-   "w": "family",
-   "ipa": "/ˈfæməli/",
-   "vi": "gia đình"
+   "w": "Who is this",
+   "pos": "phrase",
+   "ipa": "/ˈhuː ɪz ðɪs/",
+   "vi": "Đây là ai vậy",
+   "explain": "Câu hỏi khi chỉ vào một người trong ảnh hoặc khi được giới thiệu.",
+   "example": "Who is this girl in the photo? Your cousin?",
+   "exampleVi": "Cô gái trong ảnh này là ai vậy? Em họ bạn à?",
+   "collocations": [
+    "Who is this?",
+    "Who is that?",
+    "Who are they?"
+   ]
   },
   {
-   "w": "father",
-   "ipa": "/ˈfɑːðər/",
-   "vi": "bố, cha"
+   "w": "They look very kind",
+   "pos": "phrase",
+   "ipa": "/ðeɪ ˈlʊk ˈveri ˈkaɪnd/",
+   "vi": "Họ trông rất tốt bụng",
+   "explain": "Dùng 'look + tính từ' để nhận xét vẻ ngoài của ai đó.",
+   "example": "Have you met your new neighbors? They look very kind.",
+   "exampleVi": "Bạn gặp hàng xóm mới chưa? Họ trông rất tốt bụng.",
+   "collocations": [
+    "look very kind",
+    "look happy",
+    "look tired"
+   ]
   },
   {
-   "w": "mother",
-   "ipa": "/ˈmʌðər/",
-   "vi": "mẹ"
+   "w": "Do you have any brothers or sisters?",
+   "pos": "phrase",
+   "ipa": "/də juː hæv ˈeni ˈbrʌðərz ɔːr ˈsɪstərz/",
+   "vi": "Bạn có anh chị em không?",
+   "explain": "Câu hỏi tự nhiên về anh chị em ruột khi mới làm quen.",
+   "example": "I'm an only child. Do you have any brothers or sisters?",
+   "exampleVi": "Mình là con một. Bạn có anh chị em không?",
+   "collocations": [
+    "any brothers or sisters",
+    "an only child",
+    "brothers and sisters"
+   ]
   },
   {
-   "w": "brother",
-   "ipa": "/ˈbrʌðər/",
-   "vi": "anh trai, em trai"
+   "w": "older than you",
+   "pos": "phrase",
+   "ipa": "/ˈoʊldər ðən juː/",
+   "vi": "lớn tuổi hơn bạn",
+   "explain": "So sánh tuổi tác: older/younger than + người.",
+   "example": "Is your cousin older than you? He looks so young!",
+   "exampleVi": "Anh họ bạn lớn tuổi hơn bạn à? Trông anh ấy trẻ quá!",
+   "collocations": [
+    "older than you",
+    "younger than me",
+    "two years older"
+   ]
   },
   {
-   "w": "sister",
-   "ipa": "/ˈsɪstər/",
-   "vi": "chị gái, em gái"
+   "w": "still in high school",
+   "pos": "phrase",
+   "ipa": "/stɪl ɪn ˈhaɪ ˌskuːl/",
+   "vi": "vẫn đang học cấp ba",
+   "explain": "'still' nhấn mạnh việc vẫn đang tiếp diễn; 'in high school' là đang học cấp ba.",
+   "example": "My brother is still in high school, but he's very tall.",
+   "exampleVi": "Em trai mình vẫn đang học cấp ba, nhưng cao lắm.",
+   "collocations": [
+    "still in high school",
+    "in college",
+    "still at work"
+   ]
   },
   {
-   "w": "older",
-   "ipa": "/ˈoʊldər/",
-   "vi": "lớn tuổi hơn"
+   "w": "Lucky you",
+   "pos": "phrase",
+   "ipa": "/ˈlʌki ˈjuː/",
+   "vi": "Bạn sướng thật",
+   "explain": "Câu phản ứng thân mật khi người kia có điều gì tốt mà mình muốn có.",
+   "example": "You have the day off? Lucky you!",
+   "exampleVi": "Bạn được nghỉ hôm nay à? Sướng thật!",
+   "collocations": [
+    "Lucky you!",
+    "You're so lucky",
+    "lucky me"
+   ]
   },
   {
-   "w": "younger",
-   "ipa": "/ˈjʌŋɡər/",
-   "vi": "nhỏ tuổi hơn"
+   "w": "tell me what to do",
+   "pos": "phrase",
+   "ipa": "/ˈtel miː ˌwʌt tə ˈduː/",
+   "vi": "bảo mình phải làm gì",
+   "explain": "Diễn tả việc ai đó hay ra lệnh, chỉ bảo mình.",
+   "example": "I'm an adult. Please don't tell me what to do!",
+   "exampleVi": "Mình lớn rồi. Đừng bảo mình phải làm gì nữa!",
+   "collocations": [
+    "tell me what to do",
+    "tell you what to do",
+    "don't tell me what to do"
+   ]
   },
   {
-   "w": "married",
-   "ipa": "/ˈmærid/",
-   "vi": "đã kết hôn, đã lập gia đình"
+   "w": "here they are",
+   "pos": "phrase",
+   "ipa": "/ˈhɪr ðeɪ ˌɑːr/",
+   "vi": "đây rồi",
+   "explain": "Câu nói khi tìm thấy hoặc đưa ra nhiều thứ/nhiều người.",
+   "example": "Where are my glasses? Oh, here they are!",
+   "exampleVi": "Kính của mình đâu rồi? À, đây rồi!",
+   "collocations": [
+    "here they are",
+    "here it is",
+    "here you are"
+   ]
   }
  ],
  "sources": [],
@@ -149,5 +221,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

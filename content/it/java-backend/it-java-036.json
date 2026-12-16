@@ -144,17 +144,16 @@
  ],
  "vocab": [
   {
-   "w": "stack trace",
-   "pos": "noun phrase",
-   "ipa": "/ˈstæk treɪs/",
-   "vi": "stack trace, vết ngăn xếp lỗi",
-   "explain": "Danh sách các lời gọi method tại thời điểm exception xảy ra, giúp tìm chỗ lỗi.",
-   "example": "The stack trace pointed straight to a null customer in the mapper.",
-   "exampleVi": "Stack trace chỉ thẳng tới một customer bị null trong mapper.",
+   "w": "That's the part that confused me",
+   "pos": "expression",
+   "ipa": "/ðæts ðə pɑːrt ðæt kənˈfjuːzd mi/",
+   "vi": "đó là chỗ làm mình bối rối",
+   "explain": "Chỉ ra phần mình chưa hiểu để người khác giải thích thêm.",
+   "example": "It passed on Monday and failed on Tuesday with the same data. That's the part that confused me.",
+   "exampleVi": "Thứ Hai thì pass, thứ Ba lại fail với cùng dữ liệu. Đó là chỗ làm mình bối rối.",
    "collocations": [
-    "attach the stack trace",
-    "read a stack trace",
-    "full stack trace"
+    "the part I don't get",
+    "what confused me was"
    ]
   },
   {
@@ -172,6 +171,19 @@
    ]
   },
   {
+   "w": "the quick fix is to",
+   "pos": "sentence pattern",
+   "ipa": "/ðə kwɪk fɪks ɪz tə/",
+   "vi": "cách sửa nhanh là…",
+   "explain": "Đề xuất cách sửa tạm, nhanh gọn, thường kèm ngụ ý chưa phải cách tốt nhất.",
+   "example": "The quick fix is to raise the timeout, but the real problem is the slow query.",
+   "exampleVi": "Cách sửa nhanh là tăng timeout, nhưng vấn đề thật là câu query chậm.",
+   "collocations": [
+    "a quick fix",
+    "quick and dirty fix"
+   ]
+  },
+  {
    "w": "drag along",
    "pos": "phrasal verb",
    "ipa": "/dræɡ əˈlɑːŋ/",
@@ -182,6 +194,19 @@
    "collocations": [
     "drag along extra data",
     "drag along the whole graph"
+   ]
+  },
+  {
+   "w": "hard to undo",
+   "pos": "adjective phrase",
+   "ipa": "/hɑːrd tə ʌnˈduː/",
+   "vi": "khó hoàn tác, khó gỡ lại",
+   "explain": "Nói về một quyết định hay thay đổi mà sau này rất khó quay lại.",
+   "example": "Changing the primary key type is hard to undo once other services depend on it.",
+   "exampleVi": "Đổi kiểu primary key thì rất khó gỡ lại một khi các service khác đã phụ thuộc vào nó.",
+   "collocations": [
+    "easy to undo",
+    "hard to reverse"
    ]
   },
   {
@@ -199,9 +224,22 @@
    ]
   },
   {
+   "w": "While we're here",
+   "pos": "expression",
+   "ipa": "/waɪl wɪr hɪr/",
+   "vi": "nhân tiện đang ở đây",
+   "explain": "Mở ra một vấn đề liên quan khi đang xem một chỗ trong code hay trong cuộc họp.",
+   "example": "While we're here, can we also rename this method? Nobody understands it.",
+   "exampleVi": "Nhân tiện, mình đổi tên luôn method này được không? Chẳng ai hiểu nó cả.",
+   "collocations": [
+    "while we're at it",
+    "while I'm here"
+   ]
+  },
+  {
    "w": "on purpose",
    "pos": "adverb phrase",
-   "ipa": "/ɑːn ˈpɝːpəs/",
+   "ipa": "/ɑːn ˈpɜːrpəs/",
    "vi": "cố ý",
    "explain": "Làm một việc có chủ đích, không phải do tình cờ.",
    "example": "We kept the old endpoint on purpose, so mobile clients have time to upgrade.",
@@ -227,20 +265,6 @@
    ]
   },
   {
-   "w": "by default",
-   "pos": "adverb phrase",
-   "ipa": "/baɪ dɪˈfɑːlt/",
-   "vi": "theo mặc định",
-   "explain": "Hành vi xảy ra khi không ai cấu hình gì khác.",
-   "example": "Spring Boot uses HikariCP as the connection pool by default.",
-   "exampleVi": "Spring Boot dùng HikariCP làm connection pool theo mặc định.",
-   "collocations": [
-    "enabled by default",
-    "by default in",
-    "off by default"
-   ]
-  },
-  {
    "w": "regression suite",
    "pos": "noun phrase",
    "ipa": "/rɪˈɡreʃən swiːt/",
@@ -252,20 +276,6 @@
     "add to the regression suite",
     "run the regression suite",
     "full regression suite"
-   ]
-  },
-  {
-   "w": "revert",
-   "pos": "verb",
-   "ipa": "/rɪˈvɝːt/",
-   "vi": "hoàn tác, revert",
-   "explain": "Gỡ bỏ một thay đổi để trở lại trạng thái trước đó.",
-   "example": "We had to revert the config change because it broke the login flow.",
-   "exampleVi": "Tụi mình phải revert thay đổi cấu hình vì nó làm hỏng luồng đăng nhập.",
-   "collocations": [
-    "revert a commit",
-    "revert the change",
-    "revert to the old version"
    ]
   }
  ],
@@ -294,5 +304,5 @@
  },
  "author": "Claude (AI) — batch 3 (Java backend)",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

@@ -1,0 +1,282 @@
+{
+ "id": "it-swdev-0007",
+ "area": "it",
+ "group": "software-development",
+ "order": 7,
+ "level": "upper-intermediate",
+ "topic": "software-development",
+ "title": "That was my change",
+ "titleVi": "Đó là thay đổi của em",
+ "scenario": "After a pricing bug reaches production, Minh tells the team in the morning meeting that his config change caused it, explains the fix and what he'll do differently.",
+ "tags": [
+  "owning a mistake",
+  "production bug",
+  "config change",
+  "blameless postmortem",
+  "team meeting"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Engineering team lead",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  },
+  "C": {
+   "name": "Tuan",
+   "gender": "male",
+   "role": "Frontend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Morning, everyone. Before the usual updates, let's talk about yesterday's pricing issue. Minh, you wanted to start?",
+   "vi": "Chào buổi sáng cả nhà. Trước khi cập nhật như mọi ngày, mình nói về sự cố giá hôm qua nhé. Minh, em muốn nói trước đúng không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, thanks. I want to be clear first. That was my change. The bug came from a config update I made on Tuesday afternoon.",
+   "vi": "Dạ, cảm ơn chị. Em muốn nói rõ trước. Đó là thay đổi của em. Lỗi đến từ một lần cập nhật config em làm chiều thứ Ba."
+  },
+  {
+   "s": "C",
+   "en": "Oh, really? I thought it was the new checkout code. Everyone was looking at that.",
+   "vi": "Ơ, thật hả? Mình tưởng là do code thanh toán mới. Ai cũng đang soi chỗ đó."
+  },
+  {
+   "s": "B",
+   "en": "No, the code was fine. Here's what happened. I set the mid-week sale discount, and I typed fifteen instead of zero point one five.",
+   "vi": "Không, code không sao. Chuyện là thế này. Em cài mức giảm giá cho đợt sale giữa tuần, và em gõ mười lăm thay vì không phẩy mười lăm."
+  },
+  {
+   "s": "A",
+   "en": "So the system read it as fifteen hundred percent off?",
+   "vi": "Vậy là hệ thống hiểu thành giảm một nghìn năm trăm phần trăm à?"
+  },
+  {
+   "s": "B",
+   "en": "Pretty much. It capped the discount at a hundred percent, so about two hundred products showed a price of zero.",
+   "vi": "Gần như vậy. Hệ thống chặn mức giảm ở một trăm phần trăm, nên khoảng hai trăm sản phẩm hiện giá bằng không."
+  },
+  {
+   "s": "C",
+   "en": "Ouch. How long was it like that?",
+   "vi": "Trời. Nó bị như vậy bao lâu?"
+  },
+  {
+   "s": "B",
+   "en": "About forty minutes. The impact was a hundred and twelve orders at zero dollars, before support noticed and called me.",
+   "vi": "Khoảng bốn mươi phút. Hậu quả là một trăm mười hai đơn hàng giá không đồng, trước khi bộ phận hỗ trợ phát hiện và gọi cho em."
+  },
+  {
+   "s": "A",
+   "en": "And what did we do with those orders?",
+   "vi": "Thế những đơn đó mình xử lý sao?"
+  },
+  {
+   "s": "B",
+   "en": "I reverted the config right away. Then support and I canceled the orders and emailed each customer a voucher.",
+   "vi": "Em revert config ngay lập tức. Sau đó em với bên hỗ trợ hủy các đơn và gửi email kèm voucher cho từng khách."
+  },
+  {
+   "s": "C",
+   "en": "Did anyone complain?",
+   "vi": "Có ai phàn nàn không?"
+  },
+  {
+   "s": "B",
+   "en": "A few, but most people were happy with the voucher. Honestly, that's on me. I should have tested it on staging before the sale started.",
+   "vi": "Có vài người, nhưng đa số hài lòng với voucher. Nói thật, lỗi là ở em. Lẽ ra em phải test trên staging trước khi đợt sale bắt đầu."
+  },
+  {
+   "s": "A",
+   "en": "Thanks for owning it. But I'd also ask why one typo could reach production so easily. That's a process gap, not just you.",
+   "vi": "Cảm ơn em đã nhận trách nhiệm. Nhưng chị cũng muốn hỏi vì sao một lỗi gõ nhầm lại lên production dễ như vậy. Đó là lỗ hổng quy trình, không chỉ do em."
+  },
+  {
+   "s": "B",
+   "en": "Agreed. I've already added validation, so the discount field only accepts values between zero and one.",
+   "vi": "Em đồng ý. Em đã thêm validation rồi, giờ ô giảm giá chỉ nhận giá trị từ không đến một."
+  },
+  {
+   "s": "C",
+   "en": "Could we also make config changes go through review, like normal code?",
+   "vi": "Mình có thể cho thay đổi config cũng phải qua review như code bình thường không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, I've opened a ticket for that. And I'll write the postmortem today. It won't happen again, at least not this way.",
+   "vi": "Có, mình tạo ticket cho việc đó rồi. Hôm nay mình cũng sẽ viết postmortem. Chuyện này sẽ không lặp lại, ít nhất là không theo kiểu này."
+  },
+  {
+   "s": "A",
+   "en": "Good. Send me the draft before lunch, and let's keep it blameless. Focus on the steps, not on people.",
+   "vi": "Tốt. Gửi chị bản nháp trước bữa trưa nhé, và giữ tinh thần không đổ lỗi. Tập trung vào các bước, không phải vào con người."
+  },
+  {
+   "s": "B",
+   "en": "Will do. And thanks for being so understanding. I was pretty nervous about this meeting.",
+   "vi": "Dạ em làm ngay. Và cảm ơn mọi người đã thông cảm. Em khá lo về buổi họp này."
+  },
+  {
+   "s": "C",
+   "en": "Don't worry. Everyone breaks production at least once. I took down the login page in my first month.",
+   "vi": "Đừng lo. Ai cũng làm sập production ít nhất một lần. Mình từng làm sập trang đăng nhập ngay tháng đầu tiên."
+  },
+  {
+   "s": "A",
+   "en": "Okay, let's move on to updates. Tuan, since you're so cheerful this morning, you're first.",
+   "vi": "Rồi, mình chuyển sang phần cập nhật. Tuấn, sáng nay em vui vẻ thế thì em nói trước đi."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "That was my change",
+   "pos": "sentence pattern",
+   "ipa": "/ðæt wəz ˈmaɪ ˈtʃeɪndʒ/",
+   "vi": "đó là thay đổi của tôi",
+   "explain": "Câu nhận trách nhiệm thẳng thắn khi một thay đổi của mình gây ra sự cố.",
+   "example": "The deploy that broke the search page? That was my change.",
+   "exampleVi": "Lần deploy làm hỏng trang tìm kiếm à? Đó là thay đổi của mình.",
+   "collocations": [
+    "that was my change",
+    "my change caused it",
+    "roll back my change"
+   ]
+  },
+  {
+   "w": "Here's what happened",
+   "pos": "phrase",
+   "ipa": "/ˈhɪrz ˈwʌt ˈhæpənd/",
+   "vi": "chuyện là thế này",
+   "explain": "Câu mở đầu trước khi kể lại diễn biến một sự việc một cách rõ ràng.",
+   "example": "Here's what happened: the backup job ran during the migration.",
+   "exampleVi": "Chuyện là thế này: job backup chạy đúng lúc đang migration.",
+   "collocations": [
+    "here's what happened",
+    "explain what happened",
+    "walk through what happened"
+   ]
+  },
+  {
+   "w": "The impact was",
+   "pos": "sentence pattern",
+   "ipa": "/ðə ˈɪmpækt wəz/",
+   "vi": "hậu quả là, mức ảnh hưởng là",
+   "explain": "Dùng để nói rõ sự cố đã ảnh hưởng đến ai và bao nhiêu.",
+   "example": "The impact was about three hundred failed payments in one hour.",
+   "exampleVi": "Mức ảnh hưởng là khoảng ba trăm giao dịch thanh toán thất bại trong một giờ.",
+   "collocations": [
+    "the impact was",
+    "customer impact",
+    "limit the impact"
+   ]
+  },
+  {
+   "w": "That's on me",
+   "pos": "phrase",
+   "ipa": "/ˈðæts ˈɑːn ˈmiː/",
+   "vi": "lỗi là ở tôi",
+   "explain": "Cách nói tự nhiên để nhận lỗi, không đổ cho người khác.",
+   "example": "I forgot to send the invite. That's on me.",
+   "exampleVi": "Mình quên gửi lời mời. Lỗi là ở mình.",
+   "collocations": [
+    "that's on me",
+    "that one's on me",
+    "my fault"
+   ]
+  },
+  {
+   "w": "I should have tested",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˈʃʊd əv ˈtestɪd/",
+   "vi": "lẽ ra tôi phải test",
+   "explain": "Should have + V3 diễn tả việc lẽ ra nên làm nhưng đã không làm.",
+   "example": "I should have tested the form on a small screen.",
+   "exampleVi": "Lẽ ra mình phải test cái form trên màn hình nhỏ.",
+   "collocations": [
+    "should have tested",
+    "should have checked",
+    "should have asked"
+   ]
+  },
+  {
+   "w": "It won't happen again",
+   "pos": "phrase",
+   "ipa": "/ɪt ˈwoʊnt ˈhæpən əˈɡen/",
+   "vi": "chuyện này sẽ không lặp lại",
+   "explain": "Lời hứa sau khi nhận lỗi; nên đi kèm việc cụ thể sẽ làm để giữ lời.",
+   "example": "Sorry I missed the deadline. It won't happen again.",
+   "exampleVi": "Xin lỗi vì mình trễ hạn. Chuyện này sẽ không lặp lại.",
+   "collocations": [
+    "it won't happen again",
+    "make sure it won't happen again",
+    "prevent it from happening again"
+   ]
+  },
+  {
+   "w": "Thanks for being so understanding",
+   "pos": "phrase",
+   "ipa": "/ˈθæŋks fər ˈbiːɪŋ ˈsoʊ ˌʌndərˈstændɪŋ/",
+   "vi": "cảm ơn bạn đã thông cảm",
+   "explain": "Cảm ơn người khác vì đã bình tĩnh, không trách móc khi mình gặp sự cố.",
+   "example": "Thanks for being so understanding about the late delivery.",
+   "exampleVi": "Cảm ơn anh đã thông cảm cho việc giao hàng trễ.",
+   "collocations": [
+    "be understanding",
+    "thanks for understanding",
+    "very understanding"
+   ]
+  },
+  {
+   "w": "reverted",
+   "pos": "verb",
+   "ipa": "/rɪˈvɜːrtɪd/",
+   "vi": "hoàn tác, quay lại bản trước",
+   "explain": "Revert là đưa code hoặc cấu hình về trạng thái trước khi thay đổi.",
+   "example": "We reverted the commit and the tests passed again.",
+   "exampleVi": "Tụi mình revert commit đó và test lại chạy qua.",
+   "collocations": [
+    "revert a commit",
+    "revert the config",
+    "revert to the old version"
+   ]
+  },
+  {
+   "w": "blameless",
+   "pos": "adjective",
+   "ipa": "/ˈbleɪmləs/",
+   "vi": "không đổ lỗi",
+   "explain": "Postmortem kiểu blameless tìm nguyên nhân trong quy trình, không quy lỗi cho cá nhân.",
+   "example": "Our postmortems are blameless, so people share the full story.",
+   "exampleVi": "Postmortem của team không đổ lỗi, nên mọi người kể lại đầy đủ.",
+   "collocations": [
+    "blameless postmortem",
+    "blameless culture",
+    "keep it blameless"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Site Reliability Engineering, Chapter 15: Postmortem Culture — Learning from Failure",
+   "url": "https://sre.google/sre-book/postmortem-culture/",
+   "license": "CC BY-NC-ND 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

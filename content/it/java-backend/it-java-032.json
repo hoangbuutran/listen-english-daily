@@ -7,7 +7,7 @@
  "topic": "database",
  "title": "Investigating Slow SQL Queries",
  "titleVi": "Điều tra các câu SQL chậm",
- "scenario": "An SRE and a Java developer use pg_stat_statements to rank queries by total time, find that a cheap tenant-settings lookup called thirty million times outweighs a slow report, and agree on a cache with eviction plus auto_explain without the analyze option.",
+ "scenario": "An SRE and a Java developer use pg_stat_statements to rank queries by total time, find that a cheap tenant-settings lookup called three hundred million times outweighs a slow report, and agree on a cache with eviction plus auto_explain without the analyze option.",
  "tags": [
   "postgresql",
   "pg-stat-statements",
@@ -141,6 +141,32 @@
  ],
  "vocab": [
   {
+   "w": "Nothing's down, but",
+   "pos": "sentence pattern",
+   "ipa": "/ˈnʌθɪŋz daʊn bʌt/",
+   "vi": "chưa có gì sập, nhưng…",
+   "explain": "Mở đầu báo cáo một vấn đề chưa phải sự cố nhưng đáng lo.",
+   "example": "Nothing's down, but the error rate on login has been creeping up all morning.",
+   "exampleVi": "Chưa có gì sập, nhưng tỉ lệ lỗi đăng nhập cứ tăng dần cả buổi sáng.",
+   "collocations": [
+    "nothing's down yet",
+    "nothing's broken, but"
+   ]
+  },
+  {
+   "w": "my first guess is",
+   "pos": "sentence pattern",
+   "ipa": "/maɪ fɜːrst ɡes ɪz/",
+   "vi": "đoán đầu tiên của mình là",
+   "explain": "Đưa ra giả thuyết ban đầu, ngầm hiểu là có thể sai.",
+   "example": "My first guess is the new index, but let me check the plan before we blame it.",
+   "exampleVi": "Đoán đầu tiên của mình là cái index mới, nhưng để mình xem plan trước khi đổ lỗi cho nó.",
+   "collocations": [
+    "my first guess was",
+    "just a guess"
+   ]
+  },
+  {
    "w": "slow query log",
    "pos": "noun phrase",
    "ipa": "/sloʊ ˈkwɪri lɑːɡ/",
@@ -152,6 +178,19 @@
     "check the slow query log",
     "enable the slow query log",
     "show up in the slow query log"
+   ]
+  },
+  {
+   "w": "what's eating the CPU",
+   "pos": "expression",
+   "ipa": "/wʌts ˈiːtɪŋ ðə ˌsiːpiːˈjuː/",
+   "vi": "cái gì đang ngốn CPU",
+   "explain": "Cách nói thân mật để hỏi tiến trình hay truy vấn nào đang dùng nhiều CPU nhất.",
+   "example": "Before we add more nodes, let's find out what's eating the CPU.",
+   "exampleVi": "Trước khi thêm node, mình tìm xem cái gì đang ngốn CPU đã.",
+   "collocations": [
+    "what's eating the memory",
+    "eating all the bandwidth"
    ]
   },
   {
@@ -185,7 +224,7 @@
   {
    "w": "servlet filter",
    "pos": "noun phrase",
-   "ipa": "/ˈsɝːvlət ˈfɪltər/",
+   "ipa": "/ˈsɜːrvlət ˈfɪltər/",
    "vi": "bộ lọc servlet (servlet filter)",
    "explain": "Thành phần chạy trước controller cho mọi request đi qua, thường dùng cho xác thực hoặc logging.",
    "example": "We added a servlet filter that attaches a correlation ID to every request.",
@@ -194,20 +233,6 @@
     "register a servlet filter",
     "run in a servlet filter",
     "filter chain"
-   ]
-  },
-  {
-   "w": "expiry",
-   "pos": "noun",
-   "ipa": "/ɪkˈspaɪri/",
-   "vi": "thời gian hết hạn",
-   "explain": "Khoảng thời gian sau đó một mục trong cache bị coi là cũ và bị xóa.",
-   "example": "We set a ten-minute expiry on the exchange rates cache.",
-   "exampleVi": "Tụi mình đặt thời gian hết hạn mười phút cho cache tỷ giá.",
-   "collocations": [
-    "short expiry",
-    "set an expiry",
-    "expiry time"
    ]
   },
   {
@@ -222,20 +247,6 @@
     "evict an entry",
     "evict from the cache",
     "cache eviction"
-   ]
-  },
-  {
-   "w": "threshold",
-   "pos": "noun",
-   "ipa": "/ˈθreʃhoʊld/",
-   "vi": "ngưỡng",
-   "explain": "Giá trị giới hạn; vượt qua nó thì hệ thống mới ghi log hoặc cảnh báo.",
-   "example": "Alerts fire when the error rate stays above the threshold for five minutes.",
-   "exampleVi": "Cảnh báo bật lên khi tỷ lệ lỗi nằm trên ngưỡng trong năm phút.",
-   "collocations": [
-    "set a threshold",
-    "above the threshold",
-    "alert threshold"
    ]
   },
   {
@@ -291,5 +302,5 @@
  },
  "author": "Claude (AI) — batch 3 (Java backend)",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

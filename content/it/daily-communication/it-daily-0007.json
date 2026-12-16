@@ -1,0 +1,282 @@
+{
+ "id": "it-daily-0007",
+ "area": "it",
+ "group": "daily-communication",
+ "order": 7,
+ "level": "intermediate",
+ "topic": "daily-communication",
+ "title": "Waiting on another team",
+ "titleVi": "Đang chờ team khác",
+ "scenario": "After stand-up, Trang is still blocked by a missing API key from the payments team; she messages their lead politely, then escalates to her own manager when there's no reply.",
+ "tags": [
+  "blocker",
+  "dependency",
+  "escalation",
+  "another team",
+  "follow-up"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "David",
+   "gender": "male",
+   "role": "Payments team lead",
+   "voice": "kokoro:am_fenrir"
+  },
+  "C": {
+   "name": "Emily",
+   "gender": "female",
+   "role": "Engineering manager",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi David, sorry to chase you on this. Any news on the sandbox API key?",
+   "vi": "Chào David, xin lỗi lại hối bạn chuyện này. Có tin gì về API key sandbox chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Hey Trang. Sorry, which key was that again?",
+   "vi": "Chào Trang. Xin lỗi, key nào ấy nhỉ?"
+  },
+  {
+   "s": "A",
+   "en": "The one for the new refund flow. I asked in your team channel on Monday.",
+   "vi": "Key cho luồng hoàn tiền mới đó. Mình đã hỏi trong channel team bạn hôm thứ Hai."
+  },
+  {
+   "s": "B",
+   "en": "Ah, right. Honestly, I'm not sure who owns those keys now.",
+   "vi": "À, đúng rồi. Nói thật là giờ mình cũng không chắc ai phụ trách mấy key đó."
+  },
+  {
+   "s": "A",
+   "en": "Who's the right person to talk to, then?",
+   "vi": "Vậy mình nên hỏi ai mới đúng?"
+  },
+  {
+   "s": "B",
+   "en": "Probably Mark, but he's out until Thursday. Let me see what I can do.",
+   "vi": "Chắc là Mark, nhưng anh ấy nghỉ tới thứ Năm. Để mình xem làm được gì."
+  },
+  {
+   "s": "A",
+   "en": "Thanks. Just so you know, I'm blocked on testing until we get it.",
+   "vi": "Cảm ơn bạn. Nói để bạn biết, mình đang bị kẹt phần test cho tới khi có key."
+  },
+  {
+   "s": "B",
+   "en": "Understood. I'll get back to you this afternoon.",
+   "vi": "Hiểu rồi. Chiều nay mình sẽ trả lời bạn."
+  },
+  {
+   "s": "C",
+   "en": "Morning, Trang. You said you needed me for something?",
+   "vi": "Chào buổi sáng Trang. Em nói cần chị việc gì à?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. I'm waiting on the payments team for an API key. It's been three days.",
+   "vi": "Dạ. Em đang chờ team payments gửi API key. Ba ngày rồi chị."
+  },
+  {
+   "s": "C",
+   "en": "Did they reply at all?",
+   "vi": "Bên đó có trả lời gì không?"
+  },
+  {
+   "s": "A",
+   "en": "David said he'd check that afternoon, and then nothing. I don't want to keep nagging him.",
+   "vi": "David nói chiều hôm đó sẽ kiểm tra, rồi im luôn. Em không muốn cứ hối anh ấy hoài."
+  },
+  {
+   "s": "C",
+   "en": "How much is it holding you up?",
+   "vi": "Chuyện này làm em chậm tới mức nào?"
+  },
+  {
+   "s": "A",
+   "en": "This is blocking us. Without the key, we can't test refunds before the release.",
+   "vi": "Việc này đang chặn cả nhóm mình. Không có key thì không test được hoàn tiền trước đợt release."
+  },
+  {
+   "s": "C",
+   "en": "Okay, that's serious. What do you suggest?",
+   "vi": "Được rồi, vậy là nghiêm trọng đó. Em đề xuất sao?"
+  },
+  {
+   "s": "A",
+   "en": "Can we loop in their manager? I just don't want it to look like I'm going over David's head.",
+   "vi": "Mình kéo quản lý bên đó vào được không chị? Em chỉ không muốn bị coi là qua mặt David."
+  },
+  {
+   "s": "C",
+   "en": "You're not. You asked twice, politely. I'll message her now and add you both.",
+   "vi": "Không phải đâu. Em đã hỏi hai lần, rất lịch sự. Chị nhắn chị ấy ngay và thêm cả em với David vào."
+  },
+  {
+   "s": "B",
+   "en": "Hi Trang, it's David. Sorry for the delay. The key is in your inbox now.",
+   "vi": "Chào Trang, David đây. Xin lỗi để bạn chờ. Key đã nằm trong hộp thư của bạn rồi."
+  },
+  {
+   "s": "A",
+   "en": "Got it, and it works! Thanks for jumping on this.",
+   "vi": "Nhận được rồi, chạy ngon luôn! Cảm ơn bạn đã xử lý ngay."
+  },
+  {
+   "s": "B",
+   "en": "No problem. Next time, call me directly, and I'll chase it myself.",
+   "vi": "Không có gì. Lần sau cứ gọi thẳng cho mình, mình sẽ tự đi hối giúp."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "sorry to chase you on this",
+   "pos": "phrase",
+   "ipa": "/ˈsɑːri tə ˈtʃeɪs juː ɑːn ˈðɪs/",
+   "vi": "xin lỗi lại hối bạn chuyện này",
+   "explain": "Câu mở đầu lịch sự khi bạn nhắc lại một yêu cầu mà người kia chưa trả lời.",
+   "example": "Sorry to chase you on this, but did you get a chance to review my PR?",
+   "exampleVi": "Xin lỗi lại hối bạn, nhưng bạn đã kịp review PR của mình chưa?",
+   "collocations": [
+    "chase someone up",
+    "chase a reply",
+    "a gentle reminder"
+   ]
+  },
+  {
+   "w": "Who's the right person to talk to?",
+   "pos": "question",
+   "ipa": "/ˈhuːz ðə ˈraɪt ˈpɜːrsən tə ˈtɔːk tuː/",
+   "vi": "Mình nên hỏi ai mới đúng?",
+   "explain": "Câu hỏi khi bạn không biết ai phụ trách một việc.",
+   "example": "I need access to the logs. Who's the right person to talk to?",
+   "exampleVi": "Mình cần quyền xem log. Mình nên hỏi ai mới đúng?",
+   "collocations": [
+    "the right person",
+    "who owns this?",
+    "point me to"
+   ]
+  },
+  {
+   "w": "I'm blocked on",
+   "pos": "sentence pattern",
+   "ipa": "/aɪm ˈblɑːkt ɑːn/",
+   "vi": "mình đang bị kẹt ở…",
+   "explain": "Nói rằng bạn không làm tiếp một phần việc được vì đang thiếu thứ gì đó từ người khác.",
+   "example": "I'm blocked on the mobile release until design sends the new icons.",
+   "exampleVi": "Mình đang kẹt bản release mobile cho tới khi team design gửi icon mới.",
+   "collocations": [
+    "be blocked by",
+    "unblock someone",
+    "a blocker"
+   ]
+  },
+  {
+   "w": "I'll get back to you",
+   "pos": "phrase",
+   "ipa": "/aɪl ˌɡet ˈbæk tə juː/",
+   "vi": "mình sẽ trả lời bạn sau",
+   "explain": "Hứa sẽ liên lạc lại khi có câu trả lời.",
+   "example": "Let me ask the team, and I'll get back to you tomorrow.",
+   "exampleVi": "Để mình hỏi team, rồi mai mình trả lời bạn.",
+   "collocations": [
+    "get back to someone",
+    "get back to you on that",
+    "by end of day"
+   ]
+  },
+  {
+   "w": "I'm waiting on",
+   "pos": "sentence pattern",
+   "ipa": "/aɪm ˈweɪtɪŋ ɑːn/",
+   "vi": "mình đang chờ…",
+   "explain": "Nói rằng việc của bạn phụ thuộc vào một người hoặc một thứ chưa tới.",
+   "example": "I'm waiting on legal before we can publish the new terms.",
+   "exampleVi": "Mình đang chờ bên pháp lý rồi mới đăng điều khoản mới được.",
+   "collocations": [
+    "waiting on a reply",
+    "waiting on approval",
+    "still waiting on"
+   ]
+  },
+  {
+   "w": "holding you up",
+   "pos": "verb phrase",
+   "ipa": "/ˈhoʊldɪŋ juː ˈʌp/",
+   "vi": "làm bạn bị chậm lại",
+   "explain": "Hold someone up là làm ai đó bị trễ hoặc không làm tiếp được.",
+   "example": "Am I holding you up? I can call you back later.",
+   "exampleVi": "Mình có đang làm bạn bị chậm không? Mình gọi lại sau cũng được.",
+   "collocations": [
+    "hold up a release",
+    "what's the hold-up?",
+    "get held up"
+   ]
+  },
+  {
+   "w": "This is blocking us",
+   "pos": "phrase",
+   "ipa": "/ˈðɪs ɪz ˈblɑːkɪŋ ʌs/",
+   "vi": "việc này đang chặn tụi mình",
+   "explain": "Câu ngắn để nói rõ mức độ nghiêm trọng: cả nhóm không làm tiếp được.",
+   "example": "This is blocking us, so could you look at it before lunch?",
+   "exampleVi": "Việc này đang chặn tụi mình, bạn xem giúp trước giờ trưa được không?",
+   "collocations": [
+    "a blocking issue",
+    "blocking the release",
+    "a hard blocker"
+   ]
+  },
+  {
+   "w": "loop in",
+   "pos": "phrasal verb",
+   "ipa": "/ˈluːp ɪn/",
+   "vi": "kéo ai đó vào cuộc trao đổi",
+   "explain": "Thêm một người vào email, thread hay cuộc họp để họ nắm thông tin.",
+   "example": "Let's loop in the security team before we change the login flow.",
+   "exampleVi": "Mình kéo team bảo mật vào trước khi đổi luồng đăng nhập nhé.",
+   "collocations": [
+    "loop someone in",
+    "keep someone in the loop",
+    "loop in your manager"
+   ]
+  },
+  {
+   "w": "Thanks for jumping on this",
+   "pos": "phrase",
+   "ipa": "/ˈθæŋks fər ˈdʒʌmpɪŋ ɑːn ˈðɪs/",
+   "vi": "cảm ơn đã xử lý ngay",
+   "explain": "Jump on something là bắt tay vào xử lý một việc ngay lập tức.",
+   "example": "The site is back up. Thanks for jumping on this so fast.",
+   "exampleVi": "Trang web chạy lại rồi. Cảm ơn bạn đã xử lý nhanh vậy.",
+   "collocations": [
+    "jump on a call",
+    "jump on a bug",
+    "thanks for the quick fix"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "The 2020 Scrum Guide — Scrum Guides",
+   "url": "https://scrumguides.org/scrum-guide.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

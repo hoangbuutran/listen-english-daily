@@ -31,8 +31,8 @@
   },
   {
    "s": "A",
-   "en": "Thanks. This is the living room. It has a big sofa and a TV.",
-   "vi": "Cảm ơn bạn. Đây là phòng khách. Có một cái ghế sofa lớn và một cái ti vi."
+   "en": "Thanks! Sit on the sofa. Make yourself at home.",
+   "vi": "Cảm ơn bạn! Ngồi sofa đi. Cứ tự nhiên như ở nhà nhé."
   },
   {
    "s": "B",
@@ -51,8 +51,18 @@
   },
   {
    "s": "A",
-   "en": "Yes, I do. The bedrooms are upstairs. I have two.",
-   "vi": "Ừ, đúng vậy. Các phòng ngủ ở trên lầu. Mình có hai phòng."
+   "en": "Yes, almost every day. I love cooking.",
+   "vi": "Ừ, gần như ngày nào cũng nấu. Mình mê nấu ăn lắm."
+  },
+  {
+   "s": "B",
+   "en": "Wow! I can only make instant noodles.",
+   "vi": "Giỏi ghê! Mình chỉ biết nấu mì gói thôi."
+  },
+  {
+   "s": "A",
+   "en": "Ha! Come upstairs. There are two bedrooms.",
+   "vi": "Haha! Lên lầu đi. Trên đó có hai phòng ngủ."
   },
   {
    "s": "B",
@@ -97,44 +107,130 @@
  ],
  "vocab": [
   {
-   "w": "living room",
-   "ipa": "/ˈlɪvɪŋ ruːm/",
-   "vi": "phòng khách"
+   "w": "Please come in",
+   "pos": "phrase",
+   "ipa": "/ˌpliːz ˌkʌm ˈɪn/",
+   "vi": "Mời vào",
+   "explain": "Câu mời khách vào nhà hoặc vào phòng.",
+   "example": "Oh, you're here early! Please come in.",
+   "exampleVi": "Ồ, bạn đến sớm thế! Mời vào.",
+   "collocations": [
+    "Please come in",
+    "Come on in!",
+    "Welcome"
+   ]
   },
   {
-   "w": "kitchen",
-   "ipa": "/ˈkɪtʃən/",
-   "vi": "nhà bếp"
+   "w": "Make yourself at home",
+   "pos": "phrase",
+   "ipa": "/ˌmeɪk jərˌself ət ˈhoʊm/",
+   "vi": "Cứ tự nhiên như ở nhà",
+   "explain": "Câu chủ nhà nói để khách thấy thoải mái.",
+   "example": "Take off your shoes and make yourself at home.",
+   "exampleVi": "Cởi giày ra và cứ tự nhiên như ở nhà nhé.",
+   "collocations": [
+    "Make yourself at home",
+    "Help yourself",
+    "Feel free"
+   ]
   },
   {
-   "w": "bedroom",
-   "ipa": "/ˈbedruːm/",
-   "vi": "phòng ngủ"
+   "w": "It looks very comfortable",
+   "pos": "phrase",
+   "ipa": "/ɪt ˈlʊks ˈveri ˈkʌmftərbəl/",
+   "vi": "Trông thoải mái thật",
+   "explain": "Nhận xét đồ đạc, chỗ ngồi trông dễ chịu.",
+   "example": "I like your new chair. It looks very comfortable.",
+   "exampleVi": "Mình thích cái ghế mới của bạn. Trông thoải mái thật.",
+   "collocations": [
+    "looks very comfortable",
+    "comfortable shoes",
+    "feel comfortable"
+   ]
   },
   {
-   "w": "garden",
-   "ipa": "/ˈɡɑːrdən/",
-   "vi": "khu vườn"
+   "w": "I'll show you",
+   "pos": "phrase",
+   "ipa": "/aɪl ˈʃoʊ juː/",
+   "vi": "Mình chỉ cho bạn",
+   "explain": "Đề nghị dẫn đường hoặc chỉ cho ai đó cách làm.",
+   "example": "The new app is easy. Come here, I'll show you.",
+   "exampleVi": "Ứng dụng mới dễ lắm. Lại đây, mình chỉ cho.",
+   "collocations": [
+    "I'll show you",
+    "show you around",
+    "Let me show you"
+   ]
   },
   {
-   "w": "upstairs",
-   "ipa": "/ˌʌpˈsterz/",
-   "vi": "trên lầu"
+   "w": "almost every day",
+   "pos": "phrase",
+   "ipa": "/ˈɔːlmoʊst ˈevri ˈdeɪ/",
+   "vi": "gần như ngày nào cũng",
+   "explain": "Nói về thói quen xảy ra rất thường xuyên.",
+   "example": "I go running almost every day.",
+   "exampleVi": "Gần như ngày nào mình cũng chạy bộ.",
+   "collocations": [
+    "almost every day",
+    "every day",
+    "almost never"
+   ]
   },
   {
-   "w": "comfortable",
-   "ipa": "/ˈkʌmftərbəl/",
-   "vi": "thoải mái"
+   "w": "Do you live alone?",
+   "pos": "phrase",
+   "ipa": "/də juː ˈlɪv əˈloʊn/",
+   "vi": "Bạn sống một mình à?",
+   "explain": "Hỏi ai đó có ở chung với ai không.",
+   "example": "Your apartment is so big. Do you live alone?",
+   "exampleVi": "Căn hộ của bạn rộng quá. Bạn sống một mình à?",
+   "collocations": [
+    "Do you live alone?",
+    "live with my sister",
+    "a roommate"
+   ]
   },
   {
-   "w": "behind",
-   "ipa": "/bɪˈhaɪnd/",
-   "vi": "phía sau"
+   "w": "at the back",
+   "pos": "phrase",
+   "ipa": "/ət ðə ˈbæk/",
+   "vi": "ở phía sau",
+   "explain": "Chỉ vị trí phía sau nhà, phía sau một nơi.",
+   "example": "There's a small parking lot at the back.",
+   "exampleVi": "Có một bãi đỗ xe nhỏ ở phía sau.",
+   "collocations": [
+    "at the back",
+    "at the front",
+    "in the back"
+   ]
   },
   {
-   "w": "alone",
-   "ipa": "/əˈloʊn/",
-   "vi": "một mình"
+   "w": "That sounds perfect",
+   "pos": "phrase",
+   "ipa": "/ˌðæt ˈsaʊndz ˈpɜːrfɪkt/",
+   "vi": "Nghe tuyệt quá",
+   "explain": "Câu đồng ý hào hứng với đề nghị của người khác.",
+   "example": "Pizza and a movie tonight? That sounds perfect!",
+   "exampleVi": "Tối nay pizza và xem phim à? Nghe tuyệt quá!",
+   "collocations": [
+    "That sounds perfect!",
+    "That sounds great",
+    "Sounds good"
+   ]
+  },
+  {
+   "w": "Me too",
+   "pos": "phrase",
+   "ipa": "/ˌmiː ˈtuː/",
+   "vi": "Mình cũng vậy",
+   "explain": "Câu đáp ngắn khi mình giống người kia.",
+   "example": "I'm so hungry. — Me too! Let's eat.",
+   "exampleVi": "Mình đói quá. — Mình cũng vậy! Đi ăn thôi.",
+   "collocations": [
+    "Me too!",
+    "Me neither",
+    "So do I"
+   ]
   }
  ],
  "sources": [],
@@ -144,5 +240,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

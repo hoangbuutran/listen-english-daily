@@ -1,0 +1,272 @@
+{
+ "id": "it-java-130",
+ "area": "it",
+ "group": "java-backend",
+ "order": 130,
+ "level": "upper-intermediate",
+ "topic": "testing-cicd",
+ "title": "The partner sandbox is down again",
+ "titleVi": "Sandbox của đối tác lại sập",
+ "scenario": "Integration tests fail every time a shipping partner's sandbox is down; a QA engineer and a developer move to WireMock stubs, add fault tests, and keep one nightly check against the real sandbox that warns but does not block releases.",
+ "tags": [
+  "testing",
+  "wiremock",
+  "third-party api",
+  "ci",
+  "release"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "QA engineer",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Ben",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Ben, the integration suite failed again. Same eleven tests, and they all call the shipping partner's sandbox.",
+   "vi": "Ben, bộ integration test lại fail nữa rồi. Vẫn mười một test đó, và tất cả đều gọi sang sandbox của đối tác vận chuyển."
+  },
+  {
+   "s": "B",
+   "en": "Let me guess. Their sandbox is down. That's the third time this month.",
+   "vi": "Để mình đoán nhé. Sandbox của họ sập. Tháng này là lần thứ ba rồi."
+  },
+  {
+   "s": "A",
+   "en": "Yes, and the release is blocked until it comes back. Product keeps asking me why.",
+   "vi": "Đúng, và bản release bị chặn tới khi nó chạy lại. Bên product cứ hỏi mình tại sao."
+  },
+  {
+   "s": "B",
+   "en": "It's not our fault, but it's our problem. We can't keep waiting on someone else's test server.",
+   "vi": "Không phải lỗi của mình, nhưng lại là vấn đề của mình. Mình không thể cứ chờ server test của người khác mãi được."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. Can we live with it for now, and just rerun the tests when it's back up?",
+   "vi": "Đồng ý. Trước mắt mình chịu được không, cứ chạy lại test khi nó hoạt động lại?"
+  },
+  {
+   "s": "B",
+   "en": "We could, but reruns hide real failures. Last month a test we kept rerunning turned out to be an actual bug.",
+   "vi": "Được, nhưng chạy lại thì che mất lỗi thật. Tháng trước có một test mình cứ chạy lại mãi, hóa ra là bug thật."
+  },
+  {
+   "s": "A",
+   "en": "Fair. What if we stub their API instead? WireMock could pretend to be the sandbox.",
+   "vi": "Cũng đúng. Hay là mình stub API của họ? WireMock có thể đóng vai sandbox."
+  },
+  {
+   "s": "B",
+   "en": "That makes sense. We record the real responses once, save them as stub files, and the tests never leave our network.",
+   "vi": "Hợp lý đấy. Mình ghi lại các response thật một lần, lưu thành file stub, và test sẽ không bao giờ phải ra khỏi mạng của mình."
+  },
+  {
+   "s": "A",
+   "en": "My worry is the stubs going stale. If the partner changes a field, our stubs will keep saying everything's fine.",
+   "vi": "Mình lo là stub bị cũ. Nếu đối tác đổi một field, stub của mình vẫn cứ báo mọi thứ ổn."
+  },
+  {
+   "s": "B",
+   "en": "True, that's the weak spot. Let's keep one real check, then: a small nightly job that calls the real sandbox and compares the response shape with our stubs.",
+   "vi": "Đúng, đó là điểm yếu. Vậy mình giữ lại một bước kiểm tra thật: một job nhỏ chạy hằng đêm, gọi sandbox thật và so cấu trúc response với stub của mình."
+  },
+  {
+   "s": "A",
+   "en": "And if the nightly job fails because the sandbox is down again?",
+   "vi": "Thế nếu job hằng đêm fail vì sandbox lại sập thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "It posts in our channel and opens a ticket. Let's not block the release on this. It's a warning, not a gate.",
+   "vi": "Nó sẽ báo vào kênh của team và mở một ticket. Đừng để chuyện này chặn bản release. Nó là cảnh báo, không phải cổng chặn."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Stubs also let us test things the sandbox never does, like timeouts and broken responses.",
+   "vi": "Ok. Stub còn cho mình test những thứ sandbox không bao giờ làm, như timeout hay response bị lỗi."
+  },
+  {
+   "s": "B",
+   "en": "Good point. WireMock can delay a response or reset the connection, so we can finally test our retry logic properly.",
+   "vi": "Ý hay. WireMock có thể làm response chậm lại hoặc ngắt kết nối, nên cuối cùng mình cũng test được logic retry cho đàng hoàng."
+  },
+  {
+   "s": "A",
+   "en": "How long would all of this take?",
+   "vi": "Toàn bộ chỗ này mất bao lâu?"
+  },
+  {
+   "s": "B",
+   "en": "Two or three days for the stubs, and one more for the nightly check.",
+   "vi": "Hai, ba ngày cho phần stub, và thêm một ngày cho job kiểm tra hằng đêm."
+  },
+  {
+   "s": "A",
+   "en": "So, next steps: you set up WireMock this sprint, and I'll list the error cases we need to cover.",
+   "vi": "Vậy các bước tiếp theo: bạn dựng WireMock trong sprint này, còn mình sẽ liệt kê các trường hợp lỗi cần test."
+  },
+  {
+   "s": "B",
+   "en": "Deal. And I'll ask the partner if they have a status page, so we know right away when it's them.",
+   "vi": "Chốt. Và mình sẽ hỏi đối tác xem họ có trang trạng thái không, để biết ngay khi lỗi là từ phía họ."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "It's not our fault, but it's our problem",
+   "pos": "sentence pattern",
+   "ipa": "/ɪts ˈnɑːt ˈaʊər fɔːlt bət ɪts ˈaʊər ˈprɑːbləm/",
+   "vi": "không phải lỗi của mình, nhưng là vấn đề của mình",
+   "explain": "Câu nhận trách nhiệm xử lý một vấn đề dù nguyên nhân đến từ bên ngoài.",
+   "example": "The supplier sent the wrong labels. It's not our fault, but it's our problem.",
+   "exampleVi": "Nhà cung cấp gửi sai nhãn. Không phải lỗi của mình, nhưng là vấn đề của mình.",
+   "collocations": [
+    "take ownership",
+    "not our fault",
+    "deal with it ourselves"
+   ]
+  },
+  {
+   "w": "Can we live with it for now",
+   "pos": "question",
+   "ipa": "/kæn wi ˈlɪv wɪð ɪt fər ˈnaʊ/",
+   "vi": "trước mắt mình chịu được không?",
+   "explain": "Hỏi xem có thể tạm chấp nhận một vấn đề và xử lý sau không.",
+   "example": "The report is a bit slow. Can we live with it for now?",
+   "exampleVi": "Báo cáo hơi chậm. Trước mắt mình chịu được không?",
+   "collocations": [
+    "live with it",
+    "learn to live with",
+    "live with the risk"
+   ]
+  },
+  {
+   "w": "turned out to be",
+   "pos": "verb phrase",
+   "ipa": "/ˈtɜːrnd aʊt tə bi/",
+   "vi": "hóa ra là",
+   "explain": "Dùng khi sự thật được phát hiện khác với điều mình nghĩ ban đầu.",
+   "example": "The slow page turned out to be a missing index.",
+   "exampleVi": "Trang chậm hóa ra là do thiếu index.",
+   "collocations": [
+    "it turned out that",
+    "turn out to be wrong",
+    "as it turned out"
+   ]
+  },
+  {
+   "w": "What if we",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʌt ɪf wi/",
+   "vi": "hay là mình...",
+   "explain": "Mẫu câu để đưa ra một ý tưởng một cách nhẹ nhàng.",
+   "example": "What if we move the standup to ten?",
+   "exampleVi": "Hay là mình dời buổi standup sang mười giờ?",
+   "collocations": [
+    "what if we tried",
+    "how about",
+    "why don't we"
+   ]
+  },
+  {
+   "w": "going stale",
+   "pos": "verb phrase",
+   "ipa": "/ˌɡoʊɪŋ ˈsteɪl/",
+   "vi": "bị cũ, lỗi thời",
+   "explain": "Dữ liệu hoặc tài liệu không còn đúng với thực tế vì không được cập nhật.",
+   "example": "Our setup guide keeps going stale because nobody owns it.",
+   "exampleVi": "Hướng dẫn cài đặt của mình cứ bị cũ vì không ai phụ trách.",
+   "collocations": [
+    "go stale",
+    "stale data",
+    "stale cache"
+   ]
+  },
+  {
+   "w": "weak spot",
+   "pos": "noun phrase",
+   "ipa": "/ˈwiːk ˌspɑːt/",
+   "vi": "điểm yếu",
+   "explain": "Phần dễ có vấn đề nhất của một kế hoạch hoặc hệ thống.",
+   "example": "Manual configuration is the weak spot in our deploy process.",
+   "exampleVi": "Cấu hình thủ công là điểm yếu trong quy trình deploy của mình.",
+   "collocations": [
+    "find the weak spot",
+    "a weak spot in the plan",
+    "cover the weak spots"
+   ]
+  },
+  {
+   "w": "Let's not block the release on this",
+   "pos": "sentence pattern",
+   "ipa": "/lets ˈnɑːt ˈblɑːk ðə rɪˈliːs ɑːn ðɪs/",
+   "vi": "đừng để chuyện này chặn bản release",
+   "explain": "Đề nghị không để một vấn đề nhỏ làm trễ việc phát hành.",
+   "example": "The icon is slightly off, but let's not block the release on this.",
+   "exampleVi": "Cái icon hơi lệch, nhưng đừng để chuyện này chặn bản release.",
+   "collocations": [
+    "block the release",
+    "a release blocker",
+    "ship it anyway"
+   ]
+  },
+  {
+   "w": "Let's keep one real check",
+   "pos": "sentence pattern",
+   "ipa": "/lets ˌkiːp wʌn ˈriːəl ˈtʃek/",
+   "vi": "mình giữ lại một bước kiểm tra thật",
+   "explain": "Đề nghị vẫn giữ một kiểm tra với hệ thống thật bên cạnh các bản giả lập.",
+   "example": "Mocks are fine for most tests, but let's keep one real check against the bank.",
+   "exampleVi": "Mock thì ổn cho hầu hết test, nhưng mình giữ lại một bước kiểm tra thật với ngân hàng.",
+   "collocations": [
+    "a real check",
+    "check against the real thing",
+    "a smoke test"
+   ]
+  },
+  {
+   "w": "next steps",
+   "pos": "noun phrase",
+   "ipa": "/ˈnekst ˌsteps/",
+   "vi": "các bước tiếp theo",
+   "explain": "Những việc cụ thể sẽ làm sau khi thống nhất.",
+   "example": "I'll send the next steps to everyone after the call.",
+   "exampleVi": "Sau cuộc gọi mình sẽ gửi các bước tiếp theo cho mọi người.",
+   "collocations": [
+    "agree on next steps",
+    "clear next steps",
+    "the next steps are"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Stubbing | WireMock",
+   "url": "https://wiremock.org/docs/stubbing/",
+   "license": "All rights reserved — reference only (no license stated on page)",
+   "usage": "reference"
+  },
+  {
+   "title": "Simulating Faults | WireMock",
+   "url": "https://wiremock.org/docs/simulating-faults/",
+   "license": "All rights reserved — reference only (no license stated on page)",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

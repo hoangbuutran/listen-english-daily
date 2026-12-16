@@ -1,0 +1,259 @@
+{
+ "id": "gen-112",
+ "area": "general",
+ "group": "beginner",
+ "order": 212,
+ "level": "beginner",
+ "topic": "home",
+ "title": "Which floor?",
+ "titleVi": "Bạn lên tầng mấy?",
+ "scenario": "In the elevator of her new apartment building, Phuong meets a neighbor from the eighth floor; they chat about the building, the trash room and the noisy elevator.",
+ "tags": [
+  "neighbors",
+  "apartment",
+  "elevator",
+  "small talk",
+  "greetings"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "New resident",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Neighbor on the eighth floor",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Hi there. Which floor?",
+   "vi": "Chào em. Em lên tầng mấy?"
+  },
+  {
+   "s": "A",
+   "en": "Eight, please. Thanks.",
+   "vi": "Tầng tám ạ. Cảm ơn anh."
+  },
+  {
+   "s": "B",
+   "en": "Oh, me too! Are you new here?",
+   "vi": "Ồ, anh cũng tầng tám! Em mới đến à?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. I just moved in last Friday.",
+   "vi": "Vâng. Em mới chuyển đến hôm thứ Sáu tuần trước."
+  },
+  {
+   "s": "B",
+   "en": "Welcome to the building! I'm Daniel, at the end of the hall.",
+   "vi": "Chào mừng em đến tòa nhà! Anh là Daniel, ở phòng cuối hành lang."
+  },
+  {
+   "s": "A",
+   "en": "Nice to meet you. I'm Phuong.",
+   "vi": "Rất vui được gặp anh. Em là Phương."
+  },
+  {
+   "s": "B",
+   "en": "How do you like it so far?",
+   "vi": "Đến giờ em thấy ở đây thế nào?"
+  },
+  {
+   "s": "A",
+   "en": "I like it. My room is small, but it's bright.",
+   "vi": "Em thích lắm. Phòng nhỏ nhưng sáng sủa."
+  },
+  {
+   "s": "B",
+   "en": "Good. Do you know where the trash room is?",
+   "vi": "Tốt quá. Em biết phòng để rác ở đâu chưa?"
+  },
+  {
+   "s": "A",
+   "en": "No, not yet. Where is it?",
+   "vi": "Chưa ạ. Ở đâu vậy anh?"
+  },
+  {
+   "s": "B",
+   "en": "Downstairs, next to the bikes. It closes at ten.",
+   "vi": "Ở dưới tầng một, cạnh chỗ để xe đạp. Mười giờ tối là đóng cửa."
+  },
+  {
+   "s": "A",
+   "en": "Thanks. Why is this elevator so slow?",
+   "vi": "Cảm ơn anh. Sao thang máy này chậm thế nhỉ?"
+  },
+  {
+   "s": "B",
+   "en": "It's very old. And it's really noisy at night.",
+   "vi": "Nó cũ lắm rồi. Ban đêm còn ồn nữa."
+  },
+  {
+   "s": "A",
+   "en": "Oh no. My room is right next to it.",
+   "vi": "Ôi không. Phòng em ở ngay cạnh thang máy."
+  },
+  {
+   "s": "B",
+   "en": "That's too bad. You get used to it, though.",
+   "vi": "Tiếc thật. Nhưng rồi em sẽ quen thôi."
+  },
+  {
+   "s": "A",
+   "en": "I hope so. Oh, this is our floor.",
+   "vi": "Mong là vậy. À, tới tầng mình rồi."
+  },
+  {
+   "s": "B",
+   "en": "After you. See you around, Phuong.",
+   "vi": "Em ra trước đi. Hẹn gặp lại nhé, Phương."
+  },
+  {
+   "s": "A",
+   "en": "See you, Daniel!",
+   "vi": "Gặp lại anh sau nhé, Daniel!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Which floor",
+   "pos": "phrase",
+   "ipa": "/wɪtʃ ˈflɔːr/",
+   "vi": "bạn lên tầng mấy?",
+   "explain": "Câu hỏi ngắn trong thang máy để bấm nút giúp người khác.",
+   "example": "The doors closed, and the man asked me, \"Which floor?\"",
+   "exampleVi": "Cửa đóng lại, và người đàn ông hỏi tôi: \"Lên tầng mấy?\"",
+   "collocations": [
+    "which floor do you live on",
+    "the top floor",
+    "the ground floor"
+   ]
+  },
+  {
+   "w": "Are you new here",
+   "pos": "phrase",
+   "ipa": "/ɑːr juː ˈnuː hɪr/",
+   "vi": "bạn mới đến đây à?",
+   "explain": "Câu mở lời thân thiện với người mình chưa gặp ở một nơi quen thuộc.",
+   "example": "I haven't seen you before. Are you new here?",
+   "exampleVi": "Trước giờ mình chưa thấy bạn. Bạn mới đến à?",
+   "collocations": [
+    "new in town",
+    "new to the job",
+    "I'm new here"
+   ]
+  },
+  {
+   "w": "I just moved in",
+   "pos": "phrase",
+   "ipa": "/aɪ dʒʌst ˈmuːvd ˈɪn/",
+   "vi": "tôi mới chuyển đến",
+   "explain": "Move in nghĩa là dọn vào ở một nhà mới; 'just' nhấn mạnh việc vừa xảy ra.",
+   "example": "I just moved in, so my apartment is full of boxes.",
+   "exampleVi": "Mình mới chuyển đến nên nhà toàn thùng các-tông.",
+   "collocations": [
+    "move in",
+    "move out",
+    "move in together"
+   ]
+  },
+  {
+   "w": "Welcome to the building",
+   "pos": "phrase",
+   "ipa": "/ˈwelkəm tə ðə ˈbɪldɪŋ/",
+   "vi": "chào mừng bạn đến tòa nhà!",
+   "explain": "Mẫu 'Welcome to...!' dùng để chào người mới đến một nơi.",
+   "example": "Welcome to the building! The gym is on the second floor.",
+   "exampleVi": "Chào mừng bạn đến tòa nhà! Phòng gym ở tầng hai nhé.",
+   "collocations": [
+    "Welcome to the neighborhood!",
+    "Welcome to the team!",
+    "Welcome back!"
+   ]
+  },
+  {
+   "w": "Nice to meet you",
+   "pos": "phrase",
+   "ipa": "/ˈnaɪs tə ˈmiːt juː/",
+   "vi": "rất vui được gặp bạn",
+   "explain": "Câu nói khi gặp ai đó lần đầu, thường sau khi biết tên nhau.",
+   "example": "Hi, I'm Lisa. Nice to meet you.",
+   "exampleVi": "Chào bạn, mình là Lisa. Rất vui được gặp bạn.",
+   "collocations": [
+    "nice to meet you too",
+    "nice to see you",
+    "pleased to meet you"
+   ]
+  },
+  {
+   "w": "How do you like it so far",
+   "pos": "phrase",
+   "ipa": "/ˌhaʊ duː juː ˈlaɪk ɪt soʊ ˈfɑːr/",
+   "vi": "đến giờ bạn thấy thế nào?",
+   "explain": "Hỏi cảm nhận của ai đó về một nơi hoặc việc mới; 'so far' là từ trước đến giờ.",
+   "example": "You started the course last week. How do you like it so far?",
+   "exampleVi": "Bạn bắt đầu khóa học tuần trước. Đến giờ bạn thấy thế nào?",
+   "collocations": [
+    "so far, so good",
+    "how do you like the city",
+    "so far"
+   ]
+  },
+  {
+   "w": "That's too bad",
+   "pos": "phrase",
+   "ipa": "/ðæts ˈtuː ˈbæd/",
+   "vi": "tiếc thật, chán nhỉ",
+   "explain": "Câu đáp khi nghe một chuyện không vui nhưng không quá nghiêm trọng.",
+   "example": "\"The pool is closed today.\" \"Oh, that's too bad.\"",
+   "exampleVi": "\"Hôm nay hồ bơi đóng cửa.\" \"Ồ, tiếc thật.\"",
+   "collocations": [
+    "that's too bad",
+    "what a shame",
+    "that's a pity"
+   ]
+  },
+  {
+   "w": "get used to",
+   "pos": "phrase",
+   "ipa": "/ɡet ˈjuːst tə/",
+   "vi": "quen với",
+   "explain": "Dần dần thấy một việc lạ hoặc khó chịu trở nên bình thường.",
+   "example": "The bed is hard, but I'm sure I'll get used to it.",
+   "exampleVi": "Giường hơi cứng, nhưng chắc mình sẽ quen thôi.",
+   "collocations": [
+    "get used to it",
+    "get used to the noise",
+    "be used to"
+   ]
+  },
+  {
+   "w": "See you around",
+   "pos": "phrase",
+   "ipa": "/ˈsiː juː əˈraʊnd/",
+   "vi": "hẹn gặp lại nhé",
+   "explain": "Câu chào tạm biệt thân mật với người mình có thể gặp lại tình cờ.",
+   "example": "Nice talking to you. See you around!",
+   "exampleVi": "Nói chuyện với bạn vui lắm. Hẹn gặp lại nhé!",
+   "collocations": [
+    "see you around",
+    "see you later",
+    "see you soon"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

@@ -1,0 +1,284 @@
+{
+ "id": "it-java-105",
+ "area": "it",
+ "group": "java-backend",
+ "order": 105,
+ "level": "upper-intermediate",
+ "topic": "microservices",
+ "title": "Following one request across five services",
+ "titleVi": "Theo dấu một request qua năm service",
+ "scenario": "A slow checkout request can't be followed across services and Kafka; a developer and an SRE add OpenTelemetry tracing and trace IDs in logs, and argue about log volume versus cost.",
+ "tags": [
+  "observability",
+  "opentelemetry",
+  "distributed-tracing",
+  "kafka",
+  "logging"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "SRE",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Checkout p99 has been around four seconds since Tuesday. Do we know which service is slow yet?",
+   "vi": "Từ thứ Ba tới giờ p99 của checkout cứ quanh mức bốn giây. Mình biết service nào chậm chưa?",
+   "say": "Checkout P ninety-nine has been around four seconds since Tuesday. Do we know which service is slow yet?"
+  },
+  {
+   "s": "A",
+   "en": "Not really. My guess is the payment provider. They had problems last month too.",
+   "vi": "Chưa hẳn. Mình đoán là bên cung cấp thanh toán. Tháng trước họ cũng gặp sự cố mà."
+  },
+  {
+   "s": "B",
+   "en": "I'm not sure that's the bottleneck. Their dashboard shows about two hundred milliseconds per call.",
+   "vi": "Mình không chắc đó là chỗ nghẽn. Dashboard của họ cho thấy mỗi lần gọi chỉ khoảng hai trăm mili giây."
+  },
+  {
+   "s": "A",
+   "en": "Then where does the time go? Gateway, cart, pricing and payment all look fine on their own.",
+   "vi": "Vậy thời gian đi đâu hết? Gateway, cart, pricing với payment, xét riêng từng cái thì đều ổn."
+  },
+  {
+   "s": "B",
+   "en": "And after payment, the order goes to Kafka, right? What happens on the other side?",
+   "vi": "Còn sau payment thì order được đẩy vào Kafka đúng không? Phía bên kia thì sao?"
+  },
+  {
+   "s": "A",
+   "en": "The order service picks it up, but we can't link that message back to the original request.",
+   "vi": "Order service nhận nó, nhưng tụi mình không nối được message đó với request ban đầu."
+  },
+  {
+   "s": "B",
+   "en": "So every service writes its own logs, each with its own request ID.",
+   "vi": "Tức là service nào cũng ghi log riêng, mỗi cái một request ID riêng."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Honestly, we're flying blind. I can't follow one customer's checkout from start to finish.",
+   "vi": "Đúng vậy. Nói thật là tụi mình đang mò mẫm trong bóng tối. Mình không theo được một lần checkout của khách từ đầu đến cuối."
+  },
+  {
+   "s": "B",
+   "en": "That's what tracing is for. The OpenTelemetry Java agent creates spans for HTTP calls, JDBC and the Kafka client, with no code changes.",
+   "vi": "Tracing sinh ra là để làm việc đó. Java agent của OpenTelemetry tự tạo span cho các lời gọi HTTP, JDBC và Kafka client, không cần sửa code.",
+   "say": "That's what tracing is for. The Open Telemetry Java agent creates spans for H T T P calls, J D B C and the Kafka client, with no code changes."
+  },
+  {
+   "s": "A",
+   "en": "And it carries the trace context across Kafka, through the message headers?",
+   "vi": "Và nó mang trace context qua Kafka, qua header của message à?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. It adds the context when producing and reads it when consuming, so the order service joins the same trace.",
+   "vi": "Đúng. Nó gắn context lúc produce và đọc lại lúc consume, nên order service nằm chung một trace."
+  },
+  {
+   "s": "A",
+   "en": "Great. While we're at it, I'd like to turn on debug logging everywhere, with the full request bodies.",
+   "vi": "Tuyệt. Nhân tiện, mình muốn bật debug log ở mọi nơi, kèm luôn toàn bộ request body."
+  },
+  {
+   "s": "B",
+   "en": "I'd push back on that a little. Debug logs on five services would roughly triple our logging bill, and request bodies can contain card data.",
+   "vi": "Chỗ này mình xin phản biện một chút. Bật debug log trên năm service thì tiền log tăng gần gấp ba, mà request body còn có thể chứa dữ liệu thẻ."
+  },
+  {
+   "s": "A",
+   "en": "Fair enough. But then how do I find the logs for one slow checkout?",
+   "vi": "Cũng có lý. Nhưng vậy thì làm sao mình tìm log của một lần checkout chậm?"
+  },
+  {
+   "s": "B",
+   "en": "The agent can put the trace ID into the logging context. Add it to the log pattern, and you can jump from a trace to its log lines.",
+   "vi": "Agent có thể đưa trace ID vào logging context. Thêm nó vào log pattern là bạn nhảy từ một trace sang đúng các dòng log của nó."
+  },
+  {
+   "s": "A",
+   "en": "Traces aren't free either, though. If we only keep ten percent, we might miss the slow ones.",
+   "vi": "Nhưng trace cũng đâu có miễn phí. Nếu chỉ giữ mười phần trăm thì có khi lọt mất mấy cái chậm."
+  },
+  {
+   "s": "B",
+   "en": "True. It might be worth sampling in the collector instead: keep every error, everything over two seconds, and five percent of the rest.",
+   "vi": "Đúng. Có lẽ nên sampling ở collector thay vào đó: giữ mọi lỗi, mọi trace trên hai giây, và năm phần trăm phần còn lại."
+  },
+  {
+   "s": "A",
+   "en": "Let's start small. Just the checkout path this week, and we look at the cost before we go any wider.",
+   "vi": "Mình làm nhỏ trước đã. Tuần này chỉ làm luồng checkout, xem chi phí rồi mới mở rộng."
+  },
+  {
+   "s": "B",
+   "en": "Sounds good. So, next steps: you add the agent to those five services, and I'll set up the collector rules.",
+   "vi": "Nghe được đó. Vậy các bước tiếp theo: bạn gắn agent vào năm service đó, còn mình cấu hình rule cho collector."
+  },
+  {
+   "s": "A",
+   "en": "And on Friday we open a slow trace together and see where those four seconds really go.",
+   "vi": "Rồi thứ Sáu tụi mình cùng mở một trace chậm ra xem bốn giây đó thật sự đi đâu."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "flying blind",
+   "pos": "idiom",
+   "ipa": "/ˈflaɪɪŋ blaɪnd/",
+   "vi": "làm việc mà không có thông tin, mò mẫm",
+   "explain": "Phải đưa ra quyết định hoặc xử lý sự cố khi không có dữ liệu hay công cụ để nhìn thấy chuyện gì đang xảy ra.",
+   "example": "Without metrics on the new cluster, we were flying blind for the first week.",
+   "exampleVi": "Không có metric trên cluster mới, tụi mình mò mẫm suốt tuần đầu.",
+   "collocations": [
+    "be flying blind",
+    "stop flying blind"
+   ]
+  },
+  {
+   "w": "bottleneck",
+   "pos": "noun",
+   "ipa": "/ˈbɑːtəlnek/",
+   "vi": "điểm nghẽn",
+   "explain": "Phần chậm nhất trong một hệ thống, quyết định tốc độ của cả luồng xử lý.",
+   "example": "The database turned out to be the bottleneck, not the application code.",
+   "exampleVi": "Hóa ra điểm nghẽn là database chứ không phải code ứng dụng.",
+   "collocations": [
+    "the real bottleneck",
+    "remove a bottleneck",
+    "become a bottleneck"
+   ]
+  },
+  {
+   "w": "where does the time go",
+   "pos": "sentence pattern",
+   "ipa": "/wer dʌz ðə taɪm ɡoʊ/",
+   "vi": "thời gian bị tiêu tốn ở đâu",
+   "explain": "Câu hỏi tự nhiên khi một tác vụ chậm mà từng phần nhìn riêng đều có vẻ nhanh.",
+   "example": "Each query takes ten milliseconds, so where does the time go in this endpoint?",
+   "exampleVi": "Mỗi câu query mất mười mili giây, vậy endpoint này tốn thời gian ở đâu?",
+   "collocations": [
+    "where does all the time go",
+    "see where the time goes"
+   ]
+  },
+  {
+   "w": "push back on",
+   "pos": "phrasal verb",
+   "ipa": "/pʊʃ bæk ɑːn/",
+   "vi": "phản biện, không đồng ý",
+   "explain": "Lịch sự bày tỏ sự không đồng ý với một đề xuất và đưa ra lý do.",
+   "example": "I'd push back on the deadline; two days isn't enough for proper testing.",
+   "exampleVi": "Mình muốn phản biện về deadline; hai ngày không đủ để test cho đàng hoàng.",
+   "collocations": [
+    "push back on a proposal",
+    "push back a little",
+    "get push-back"
+   ]
+  },
+  {
+   "w": "trace context",
+   "pos": "noun phrase",
+   "ipa": "/treɪs ˈkɑːntekst/",
+   "vi": "ngữ cảnh trace (trace ID, span ID)",
+   "explain": "Thông tin nhận diện một trace, được truyền từ service này sang service khác để nối các span lại với nhau.",
+   "example": "The trace context was lost because the thread pool didn't propagate it.",
+   "exampleVi": "Trace context bị mất vì thread pool không truyền nó đi.",
+   "collocations": [
+    "propagate the trace context",
+    "inject the trace context"
+   ]
+  },
+  {
+   "w": "sampling",
+   "pos": "noun",
+   "ipa": "/ˈsæmplɪŋ/",
+   "vi": "lấy mẫu (chỉ giữ một phần trace)",
+   "explain": "Chỉ lưu một phần dữ liệu thay vì tất cả để giảm chi phí lưu trữ.",
+   "example": "With tail sampling, the decision is made after the whole trace has finished.",
+   "exampleVi": "Với tail sampling, quyết định giữ hay bỏ được đưa ra sau khi cả trace kết thúc.",
+   "collocations": [
+    "tail sampling",
+    "head sampling",
+    "a sampling rate"
+   ]
+  },
+  {
+   "w": "it might be worth",
+   "pos": "sentence pattern",
+   "ipa": "/ɪt maɪt bi wɜːrθ/",
+   "vi": "có lẽ nên, có lẽ đáng để",
+   "explain": "Cách gợi ý nhẹ nhàng, không áp đặt, thường đi với động từ thêm -ing.",
+   "example": "It might be worth asking the platform team before we change the timeout.",
+   "exampleVi": "Có lẽ nên hỏi team platform trước khi mình đổi timeout.",
+   "collocations": [
+    "it might be worth checking",
+    "it might be worth a try"
+   ]
+  },
+  {
+   "w": "start small",
+   "pos": "verb phrase",
+   "ipa": "/stɑːrt smɔːl/",
+   "vi": "bắt đầu từ quy mô nhỏ",
+   "explain": "Thử trước ở một phạm vi hẹp để học hỏi và giảm rủi ro rồi mới mở rộng.",
+   "example": "Let's start small with one team and roll it out to everyone next quarter.",
+   "exampleVi": "Mình bắt đầu nhỏ với một team rồi quý sau mới triển khai cho mọi người.",
+   "collocations": [
+    "start small and grow",
+    "start small, then scale"
+   ]
+  },
+  {
+   "w": "next steps",
+   "pos": "noun phrase",
+   "ipa": "/nekst steps/",
+   "vi": "các bước tiếp theo",
+   "explain": "Những việc cụ thể sẽ làm sau cuộc họp, thường kèm người phụ trách.",
+   "example": "Before we hang up, let's agree on next steps and owners.",
+   "exampleVi": "Trước khi tắt máy, mình thống nhất các bước tiếp theo và người phụ trách nhé.",
+   "collocations": [
+    "agree on next steps",
+    "the next steps are"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "OpenTelemetry Java agent: Getting started",
+   "url": "https://opentelemetry.io/docs/zero-code/java/agent/getting-started/",
+   "license": "CC BY 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "OpenTelemetry Java instrumentation: Logger MDC auto-instrumentation",
+   "url": "https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/docs/logger-mdc-instrumentation.md",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  },
+  {
+   "title": "OpenTelemetry Collector Contrib: Tail Sampling Processor",
+   "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/tailsamplingprocessor/README.md",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

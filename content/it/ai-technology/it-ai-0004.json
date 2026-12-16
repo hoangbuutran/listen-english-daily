@@ -1,0 +1,276 @@
+{
+ "id": "it-ai-0004",
+ "area": "it",
+ "group": "ai-technology",
+ "order": 4,
+ "level": "upper-intermediate",
+ "topic": "ai-technology",
+ "title": "Can't the AI just do it?",
+ "titleVi": "AI làm luôn không được à?",
+ "scenario": "A manager asks why a reporting migration will take three weeks when 'AI can write code'; tech lead Trang explains realistically what AI speeds up, what still takes time, and proposes a one-module trial.",
+ "tags": [
+  "ai",
+  "estimation",
+  "migration",
+  "managing expectations",
+  "stakeholders"
+ ],
+ "speakers": {
+  "A": {
+   "name": "David",
+   "gender": "male",
+   "role": "Engineering manager",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Trang, got a minute? It's about your plan for the reporting migration.",
+   "vi": "Trang, em rảnh một phút không? Anh muốn hỏi về kế hoạch chuyển đổi phần báo cáo của em."
+  },
+  {
+   "s": "B",
+   "en": "Sure. Is something wrong with it?",
+   "vi": "Dạ được anh. Kế hoạch có vấn đề gì ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Not wrong, exactly. But it says three weeks, and everyone keeps telling me AI writes code now. Can't it do this in a few days?",
+   "vi": "Không hẳn là sai. Nhưng trong đó ghi ba tuần, mà ai cũng bảo anh giờ AI viết code được rồi. Nó không làm xong trong vài ngày được à?"
+  },
+  {
+   "s": "B",
+   "en": "I wish it were that simple. We do use AI every day, and it helps. Just not the way people imagine.",
+   "vi": "Em cũng mong đơn giản như vậy. Tụi em ngày nào cũng dùng AI, và nó có giúp thật. Chỉ là không theo kiểu mọi người tưởng tượng."
+  },
+  {
+   "s": "A",
+   "en": "So where does it actually help?",
+   "vi": "Vậy thực sự nó giúp ở chỗ nào?"
+  },
+  {
+   "s": "B",
+   "en": "It speeds up the boring parts. Converting old queries, writing mappers, drafting the first version of the tests. That saves us about a week.",
+   "vi": "Nó làm nhanh mấy phần nhàm chán. Chuyển các câu query cũ, viết mapper, soạn bản nháp đầu tiên cho test. Khoản đó giúp tụi em tiết kiệm khoảng một tuần."
+  },
+  {
+   "s": "A",
+   "en": "A week is good. So why isn't the plan two weeks, then?",
+   "vi": "Một tuần là tốt rồi. Vậy sao kế hoạch không phải là hai tuần?"
+  },
+  {
+   "s": "B",
+   "en": "Because typing the code was never the slow part. The hard part is finding out what the old system really does.",
+   "vi": "Vì gõ code chưa bao giờ là phần tốn thời gian. Cái khó là tìm hiểu hệ thống cũ thật ra đang làm những gì."
+  },
+  {
+   "s": "A",
+   "en": "Doesn't the old code tell you that?",
+   "vi": "Đọc code cũ không biết được à?"
+  },
+  {
+   "s": "B",
+   "en": "Partly. But finance checks some of these reports by hand every month. If a total moves by one cent, they'll notice before we do.",
+   "vi": "Được một phần thôi anh. Bên tài chính tháng nào cũng kiểm tay mấy báo cáo này. Tổng lệch một xu thôi là họ phát hiện trước cả tụi em."
+  },
+  {
+   "s": "A",
+   "en": "And the AI can't work that out?",
+   "vi": "Mà AI không tự tìm ra được à?"
+  },
+  {
+   "s": "B",
+   "en": "It can guess, very confidently. But a wrong total in a finance report is worse than a late one, so someone has to compare the outputs.",
+   "vi": "Nó đoán được, mà đoán rất tự tin. Nhưng một con số tổng sai trong báo cáo tài chính còn tệ hơn báo cáo trễ, nên phải có người so kết quả hai bên."
+  },
+  {
+   "s": "A",
+   "en": "Hmm. It sounds like you don't trust it at all.",
+   "vi": "Hừm. Nghe như em chẳng tin nó chút nào."
+  },
+  {
+   "s": "B",
+   "en": "I'm not saying it's useless. I'm saying it moves the work from writing to checking, and checking still takes people and time.",
+   "vi": "Em không nói là nó vô dụng. Em nói là nó chuyển công việc từ viết sang kiểm tra, mà kiểm tra thì vẫn cần người và thời gian."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Realistically, what's the best case?",
+   "vi": "Ok. Nói thực tế thì trường hợp tốt nhất là bao lâu?"
+  },
+  {
+   "s": "B",
+   "en": "Realistically, two and a half weeks if nothing surprises us. Something usually does, so I'd keep three in the plan.",
+   "vi": "Thực tế thì hai tuần rưỡi, nếu không có gì bất ngờ. Mà thường thì kiểu gì cũng có, nên em muốn giữ ba tuần trong kế hoạch."
+  },
+  {
+   "s": "A",
+   "en": "Leadership won't love that. Can you show them the AI part really saves time?",
+   "vi": "Ban lãnh đạo sẽ không thích vậy đâu. Em chứng minh được phần AI thật sự tiết kiệm thời gian không?"
+  },
+  {
+   "s": "B",
+   "en": "Let's try it on one module first. The invoice reports are small, and I'll track the real hours against my estimate. Does that sound reasonable?",
+   "vi": "Mình thử trên một module trước đi anh. Mấy báo cáo hóa đơn thì nhỏ, em sẽ ghi lại số giờ thực tế để so với ước tính của em. Anh thấy vậy có hợp lý không?"
+  },
+  {
+   "s": "A",
+   "en": "It does. And if we did the whole thing without AI, how long would it take?",
+   "vi": "Hợp lý. Mà nếu làm toàn bộ mà không có AI thì mất bao lâu?"
+  },
+  {
+   "s": "B",
+   "en": "Ballpark, one more week for two developers. So the AI is already inside the three weeks, not on top of them.",
+   "vi": "Ước chừng thì thêm một tuần cho hai developer. Tức là phần AI đã nằm sẵn trong ba tuần đó rồi, chứ không phải cộng thêm vào."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "I wish it were that simple",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˈwɪʃ ɪt wɜːr ðæt ˈsɪmpəl/",
+   "vi": "giá mà nó đơn giản vậy",
+   "explain": "Câu lịch sự để nói một việc khó hơn người khác nghĩ, không làm họ mất mặt.",
+   "example": "Just restart the server? I wish it were that simple.",
+   "exampleVi": "Cứ khởi động lại server là xong à? Giá mà đơn giản vậy.",
+   "collocations": [
+    "I wish it were that easy",
+    "if only it were that simple",
+    "it's not that simple"
+   ]
+  },
+  {
+   "w": "speeds up",
+   "pos": "phrasal verb",
+   "ipa": "/spiːdz ˈʌp/",
+   "vi": "làm nhanh hơn, đẩy nhanh",
+   "explain": "Làm cho một việc diễn ra hoặc hoàn thành nhanh hơn.",
+   "example": "A shared test database speeds up onboarding for new developers.",
+   "exampleVi": "Một database test dùng chung giúp developer mới bắt nhịp nhanh hơn.",
+   "collocations": [
+    "speed up the process",
+    "speed things up",
+    "speed up delivery"
+   ]
+  },
+  {
+   "w": "the boring parts",
+   "pos": "noun phrase",
+   "ipa": "/ðə ˈbɔːrɪŋ pɑːrts/",
+   "vi": "những phần nhàm chán",
+   "explain": "Những phần việc lặp đi lặp lại, ít cần suy nghĩ.",
+   "example": "I let the script handle the boring parts, like renaming files.",
+   "exampleVi": "Mình để script lo mấy phần nhàm chán, như đổi tên file.",
+   "collocations": [
+    "skip the boring parts",
+    "automate the boring parts",
+    "get through the boring parts"
+   ]
+  },
+  {
+   "w": "The hard part is",
+   "pos": "sentence pattern",
+   "ipa": "/ðə ˈhɑːrd pɑːrt ɪz/",
+   "vi": "cái khó là...",
+   "explain": "Mẫu câu để chỉ ra phần thật sự khó hoặc tốn công nhất của một việc.",
+   "example": "Writing the feature is quick. The hard part is agreeing on what it should do.",
+   "exampleVi": "Viết tính năng thì nhanh. Cái khó là thống nhất nó nên làm gì.",
+   "collocations": [
+    "the hard part is over",
+    "the hard part is getting started",
+    "the hard part was"
+   ]
+  },
+  {
+   "w": "Realistically",
+   "pos": "adverb",
+   "ipa": "/ˌriːəˈlɪstɪkli/",
+   "vi": "nói thực tế thì",
+   "explain": "Dùng để đưa ra một đánh giá sát với thực tế, không quá lạc quan.",
+   "example": "Realistically, we can't finish the redesign before the holidays.",
+   "exampleVi": "Nói thực tế thì mình không thể xong bản thiết kế lại trước kỳ nghỉ.",
+   "collocations": [
+    "realistically speaking",
+    "realistically possible",
+    "think realistically"
+   ]
+  },
+  {
+   "w": "I'm not saying it's useless",
+   "pos": "sentence pattern",
+   "ipa": "/aɪm nɑːt ˈseɪɪŋ ɪts ˈjuːsləs/",
+   "vi": "tôi không nói là nó vô dụng",
+   "explain": "Câu để làm dịu lời phê bình, cho thấy mình vẫn công nhận giá trị của thứ đó.",
+   "example": "I'm not saying it's useless, but the old dashboard is hard to read.",
+   "exampleVi": "Mình không nói là nó vô dụng, nhưng cái dashboard cũ khó đọc thật.",
+   "collocations": [
+    "I'm not saying it's bad",
+    "I'm not saying we shouldn't",
+    "all I'm saying is"
+   ]
+  },
+  {
+   "w": "Does that sound reasonable?",
+   "pos": "question",
+   "ipa": "/dʌz ðæt saʊnd ˈriːzənəbəl/",
+   "vi": "nghe vậy có hợp lý không?",
+   "explain": "Câu hỏi để xin người nghe đồng ý với một đề xuất một cách nhẹ nhàng.",
+   "example": "I'll send the draft on Monday and we review it on Wednesday. Does that sound reasonable?",
+   "exampleVi": "Thứ Hai mình gửi bản nháp và thứ Tư mình cùng review. Nghe vậy có hợp lý không?",
+   "collocations": [
+    "sounds reasonable",
+    "a reasonable plan",
+    "a reasonable estimate"
+   ]
+  },
+  {
+   "w": "Ballpark",
+   "pos": "adverb / noun",
+   "ipa": "/ˈbɔːlpɑːrk/",
+   "vi": "ước chừng, con số áng chừng",
+   "explain": "Dùng để đưa ra một con số ước lượng sơ bộ, không chính xác tuyệt đối.",
+   "example": "Ballpark, the new laptops will cost about ten thousand dollars.",
+   "exampleVi": "Ước chừng thì số laptop mới sẽ tốn khoảng mười nghìn đô.",
+   "collocations": [
+    "a ballpark figure",
+    "in the right ballpark",
+    "give me a ballpark"
+   ]
+  },
+  {
+   "w": "on top of",
+   "pos": "preposition",
+   "ipa": "/ɑːn ˈtɑːp əv/",
+   "vi": "cộng thêm vào, ngoài ra còn",
+   "explain": "Thêm vào một thứ đã có, thường là thêm gánh nặng hoặc chi phí.",
+   "example": "On top of the license fee, there's a yearly support contract.",
+   "exampleVi": "Ngoài phí bản quyền, còn có hợp đồng hỗ trợ hằng năm.",
+   "collocations": [
+    "on top of that",
+    "on top of everything",
+    "on top of the cost"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Best practices for using GitHub Copilot — GitHub Docs",
+   "url": "https://docs.github.com/en/copilot/get-started/best-practices",
+   "license": "CC BY 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

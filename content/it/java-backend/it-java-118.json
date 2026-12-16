@@ -1,0 +1,288 @@
+{
+ "id": "it-java-118",
+ "area": "it",
+ "group": "java-backend",
+ "order": 118,
+ "level": "upper-intermediate",
+ "topic": "system-design",
+ "title": "WebSocket, SSE or polling?",
+ "titleVi": "WebSocket, SSE hay polling?",
+ "scenario": "The PM wants live courier tracking on the map; a backend developer and an architect compare WebSocket, Server-Sent Events and polling, including load balancer timeouts and fan-out across pods, and agree on a spike.",
+ "tags": [
+  "sse",
+  "websocket",
+  "polling",
+  "real-time",
+  "system design"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "Product manager",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "C": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "Software architect",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "So, the top request from the customer survey: people want to watch the courier move on the map, live. Like the ride-hailing apps.",
+   "vi": "Vậy là yêu cầu được nhắc nhiều nhất trong khảo sát khách hàng: mọi người muốn thấy shipper di chuyển trên bản đồ, theo thời gian thực. Giống mấy app gọi xe."
+  },
+  {
+   "s": "B",
+   "en": "I've been reading about it. WebSocket seems to be the standard answer, and Spring supports it well.",
+   "vi": "Mình có tìm hiểu rồi. WebSocket có vẻ là lựa chọn phổ biến, và Spring hỗ trợ nó tốt."
+  },
+  {
+   "s": "C",
+   "en": "Before we pick a tool, what do we actually need? Rachel, does the customer ever send anything back on that screen?",
+   "vi": "Trước khi chọn công cụ, mình thực sự cần gì? Rachel, trên màn hình đó khách có bao giờ gửi gì ngược lại không?"
+  },
+  {
+   "s": "A",
+   "en": "Not really. They watch the dot move, and maybe tap cancel. But cancel is just a normal button.",
+   "vi": "Không hẳn. Họ chỉ xem cái chấm di chuyển, có khi bấm hủy. Nhưng nút hủy chỉ là một nút bình thường thôi."
+  },
+  {
+   "s": "C",
+   "en": "Then the data only flows one way, from the server to the phone. A full two-way socket for that? That's overkill.",
+   "vi": "Vậy dữ liệu chỉ đi một chiều, từ server xuống điện thoại. Dùng hẳn một socket hai chiều cho việc đó á? Vậy là quá mức cần thiết."
+  },
+  {
+   "s": "B",
+   "en": "So, polling? The app asks every few seconds where the courier is?",
+   "vi": "Vậy dùng polling? App cứ vài giây lại hỏi shipper đang ở đâu?"
+  },
+  {
+   "s": "C",
+   "en": "It's an option. It depends on how many people are watching at once, and how fresh the position has to be.",
+   "vi": "Cũng là một lựa chọn. Còn tùy vào có bao nhiêu người xem cùng lúc, và vị trí cần mới tới mức nào."
+  },
+  {
+   "s": "A",
+   "en": "At dinner time, maybe forty thousand open orders. And the courier app sends a position every five seconds.",
+   "vi": "Giờ cơm tối thì có khi bốn mươi nghìn đơn đang mở. Và app của shipper gửi vị trí năm giây một lần."
+  },
+  {
+   "s": "B",
+   "en": "Polling every five seconds would be eight thousand requests a second, mostly returning the same thing. Wouldn't that cost more than keeping connections open?",
+   "vi": "Năm giây poll một lần thì thành tám nghìn request mỗi giây, mà phần lớn trả về y như cũ. Vậy chẳng phải còn tốn hơn giữ kết nối mở sao?"
+  },
+  {
+   "s": "C",
+   "en": "Probably. That's where Server-Sent Events fit. One long HTTP response, the server pushes a line whenever the courier moves, and the client reconnects by itself.",
+   "vi": "Chắc vậy. Đó là lúc Server-Sent Events phù hợp. Một HTTP response kéo dài, server đẩy xuống một dòng mỗi khi shipper di chuyển, và client tự kết nối lại khi bị ngắt."
+  },
+  {
+   "s": "B",
+   "en": "Does that survive our load balancer, though? It closes idle connections after sixty seconds.",
+   "vi": "Nhưng nó có sống được qua load balancer của mình không? Load balancer đóng kết nối rảnh sau sáu mươi giây."
+  },
+  {
+   "s": "C",
+   "en": "We send a small heartbeat comment every twenty seconds, so the connection never looks idle.",
+   "vi": "Mình gửi một comment heartbeat nhỏ hai mươi giây một lần, nên kết nối không bao giờ bị coi là rảnh."
+  },
+  {
+   "s": "B",
+   "en": "Okay. And scale-out? If the phone is connected to pod three and the update lands on pod one, nothing happens.",
+   "vi": "Ok. Còn khi scale-out thì sao? Nếu điện thoại đang kết nối tới pod số ba mà cập nhật lại tới pod số một, thì chẳng có gì xảy ra."
+  },
+  {
+   "s": "C",
+   "en": "Right, each pod only knows its own connections. So every pod subscribes to courier updates in Redis, and pushes them to the clients it holds.",
+   "vi": "Đúng, mỗi pod chỉ biết các kết nối của riêng nó. Nên pod nào cũng subscribe cập nhật của shipper trên Redis, rồi đẩy xuống các client nó đang giữ."
+  },
+  {
+   "s": "A",
+   "en": "Honestly, I'm lost on the details. Is this a three-month project?",
+   "vi": "Nói thật là mình không theo kịp mấy chi tiết này. Đây có phải dự án ba tháng không?"
+  },
+  {
+   "s": "C",
+   "en": "No. Let's keep it simple. Let's go with SSE, Redis for the fan-out, and polling as a fallback when a client can't hold a connection.",
+   "say": "No. Let's keep it simple. Let's go with S S E, Redis for the fan-out, and polling as a fallback when a client can't hold a connection.",
+   "vi": "Không đâu. Làm đơn giản thôi. Mình chọn SSE, dùng Redis để phát tới các pod, và polling làm phương án dự phòng khi client không giữ được kết nối."
+  },
+  {
+   "s": "B",
+   "en": "I'd need to spike it first. I want to see how many open connections one pod can hold before memory gets tight.",
+   "vi": "Mình cần làm spike thử trước đã. Mình muốn xem một pod giữ được bao nhiêu kết nối mở trước khi bộ nhớ bị căng."
+  },
+  {
+   "s": "C",
+   "en": "Good. And test a deploy during the spike. Every client reconnects at once, and that's usually where it hurts.",
+   "vi": "Tốt. Và trong lúc spike thì thử cả một lần deploy. Mọi client sẽ kết nối lại cùng lúc, và đó thường là lúc đau nhất."
+  },
+  {
+   "s": "A",
+   "en": "So what are the next steps?",
+   "vi": "Vậy các bước tiếp theo là gì?"
+  },
+  {
+   "s": "B",
+   "en": "I'll build the spike this week and load-test it with twenty thousand connections. You'll have numbers by Friday.",
+   "vi": "Tuần này mình sẽ làm spike và load test với hai mươi nghìn kết nối. Thứ Sáu bạn sẽ có số liệu."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Then I can finally promise the customers a date.",
+   "vi": "Tuyệt. Vậy là cuối cùng mình cũng hứa được ngày ra mắt với khách hàng."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "what do we actually need",
+   "pos": "question",
+   "ipa": "/wʌt du wi ˈæktʃuəli ˈniːd/",
+   "vi": "mình thực sự cần gì?",
+   "explain": "Câu hỏi kéo cuộc thảo luận về yêu cầu thật trước khi chọn giải pháp.",
+   "example": "Before we buy a new monitoring tool, what do we actually need?",
+   "exampleVi": "Trước khi mua công cụ giám sát mới, mình thực sự cần gì?",
+   "collocations": [
+    "what we really need",
+    "actual requirements",
+    "need versus want"
+   ]
+  },
+  {
+   "w": "overkill",
+   "pos": "noun",
+   "ipa": "/ˈoʊvərkɪl/",
+   "vi": "quá mức cần thiết",
+   "explain": "Một giải pháp lớn hoặc phức tạp hơn nhiều so với vấn đề.",
+   "example": "A separate database for three settings is overkill.",
+   "exampleVi": "Một database riêng chỉ cho ba cái setting là quá mức cần thiết.",
+   "collocations": [
+    "complete overkill",
+    "a bit of overkill",
+    "that's overkill"
+   ]
+  },
+  {
+   "w": "It depends on",
+   "pos": "sentence pattern",
+   "ipa": "/ɪt dɪˈpendz ɑːn/",
+   "vi": "còn tùy vào...",
+   "explain": "Mẫu câu để nói câu trả lời phụ thuộc vào một điều kiện.",
+   "example": "Can we ship on Monday? It depends on the security review.",
+   "exampleVi": "Thứ Hai ra bản được không? Còn tùy vào đợt review bảo mật.",
+   "collocations": [
+    "it all depends on",
+    "depending on",
+    "it depends"
+   ]
+  },
+  {
+   "w": "idle connections",
+   "pos": "noun phrase",
+   "ipa": "/ˈaɪdəl kəˈnekʃənz/",
+   "vi": "kết nối rảnh, kết nối không có dữ liệu",
+   "explain": "Các kết nối đang mở nhưng không truyền dữ liệu trong một khoảng thời gian.",
+   "example": "The database pool closes idle connections after ten minutes.",
+   "exampleVi": "Pool của database đóng các kết nối rảnh sau mười phút.",
+   "collocations": [
+    "close idle connections",
+    "idle timeout",
+    "keep idle connections open"
+   ]
+  },
+  {
+   "w": "fan-out",
+   "pos": "noun",
+   "ipa": "/ˈfæn aʊt/",
+   "vi": "phát tán (một message tới nhiều nơi)",
+   "explain": "Gửi một message tới nhiều bên nhận cùng lúc.",
+   "example": "The chat service uses a topic for fan-out to every online member.",
+   "exampleVi": "Chat service dùng một topic để phát tin nhắn tới mọi thành viên đang online.",
+   "collocations": [
+    "fan-out to subscribers",
+    "handle the fan-out",
+    "fan-out pattern"
+   ]
+  },
+  {
+   "w": "fallback",
+   "pos": "noun",
+   "ipa": "/ˈfɔːlbæk/",
+   "vi": "phương án dự phòng",
+   "explain": "Cách xử lý thay thế khi cách chính không dùng được.",
+   "example": "If the map tiles fail to load, a plain address list is the fallback.",
+   "exampleVi": "Nếu bản đồ không tải được thì danh sách địa chỉ thuần là phương án dự phòng.",
+   "collocations": [
+    "as a fallback",
+    "fallback option",
+    "fall back to"
+   ]
+  },
+  {
+   "w": "Let's keep it simple",
+   "pos": "sentence pattern",
+   "ipa": "/lets ˌkiːp ɪt ˈsɪmpəl/",
+   "vi": "làm đơn giản thôi",
+   "explain": "Đề nghị chọn cách ít phức tạp nhất mà vẫn đáp ứng nhu cầu.",
+   "example": "Let's keep it simple and store the settings in a single table.",
+   "exampleVi": "Làm đơn giản thôi, lưu setting trong một bảng duy nhất.",
+   "collocations": [
+    "keep things simple",
+    "keep it simple for now",
+    "simple is better"
+   ]
+  },
+  {
+   "w": "spike it",
+   "pos": "verb phrase",
+   "ipa": "/ˈspaɪk ɪt/",
+   "vi": "làm thử nghiệm nhanh (spike)",
+   "explain": "Làm một bản thử nhỏ, có giới hạn thời gian, để kiểm tra một giải pháp kỹ thuật.",
+   "example": "Nobody has used that library here, so let's spike it for two days.",
+   "exampleVi": "Ở đây chưa ai dùng thư viện đó, nên mình làm spike hai ngày.",
+   "collocations": [
+    "run a spike",
+    "a time-boxed spike",
+    "spike a solution"
+   ]
+  },
+  {
+   "w": "next steps",
+   "pos": "noun phrase",
+   "ipa": "/ˈnekst ˌsteps/",
+   "vi": "các bước tiếp theo",
+   "explain": "Những việc cụ thể sẽ làm sau cuộc họp.",
+   "example": "Let's finish with next steps and who owns each one.",
+   "exampleVi": "Mình kết thúc bằng các bước tiếp theo và ai phụ trách từng việc.",
+   "collocations": [
+    "agree on next steps",
+    "outline next steps",
+    "the next steps are"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Using server-sent events — MDN Web Docs",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+   "license": "CC BY-SA 2.5",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

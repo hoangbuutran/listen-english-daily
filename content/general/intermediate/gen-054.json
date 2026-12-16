@@ -7,7 +7,7 @@
  "topic": "Thư tín",
  "title": "Grandpa's old letters",
  "titleVi": "Những lá thư cũ của ông",
- "scenario": "A young man finds a box of letters his grandfather wrote from abroad, and his grandmother tells him what writing letters used to be like.",
+ "scenario": "A young man finds a box of letters his grandfather sent from ports around the world as a young sailor, and his grandmother tells him what writing letters used to be like.",
  "tags": [
   "letters",
   "correspondence",
@@ -36,18 +36,18 @@
   },
   {
    "s": "B",
-   "en": "Oh, those are letters from your grandfather. He wrote to me every week when he worked abroad.",
-   "vi": "À, đó là thư ông cháu gửi cho bà. Hồi ông làm việc ở nước ngoài, tuần nào ông cũng viết thư cho bà."
+   "en": "Oh, those are letters from your grandfather. He was a sailor, and he wrote from every port.",
+   "vi": "À, đó là thư ông cháu gửi cho bà. Hồi ông làm thủy thủ, tàu cập cảng nào ông cũng gửi thư về."
   },
   {
    "s": "A",
-   "en": "Every week? That's amazing. Why didn't you just call each other?",
-   "vi": "Tuần nào cũng viết ạ? Ghê thật. Sao ông bà không gọi điện cho nhau ạ?"
+   "en": "From every port? That's amazing. Why didn't you just call each other?",
+   "vi": "Cảng nào cũng gửi ạ? Ghê thật. Sao ông bà không gọi điện cho nhau ạ?"
   },
   {
    "s": "B",
-   "en": "Calls from overseas were terribly expensive back then, so we wrote letters instead.",
-   "vi": "Hồi đó gọi điện từ nước ngoài về đắt kinh khủng, nên ông bà viết thư thôi."
+   "en": "Calling from a ship was almost impossible back then, so letters were all we had.",
+   "vi": "Hồi đó ở trên tàu gần như không gọi điện được, nên chỉ có thư thôi cháu."
   },
   {
    "s": "A",
@@ -76,8 +76,8 @@
   },
   {
    "s": "B",
-   "en": "Go ahead. That one's from his first winter there. He complained about the cold in every line.",
-   "vi": "Cứ xem đi. Lá đó ông viết vào mùa đông đầu tiên ở bên ấy. Dòng nào cũng than lạnh."
+   "en": "Go ahead. That one's from his first winter at sea. He complained about the cold in every line.",
+   "vi": "Cứ xem đi. Lá đó ông viết vào mùa đông đầu tiên trên biển. Dòng nào cũng than lạnh."
   },
   {
    "s": "A",
@@ -112,34 +112,6 @@
  ],
  "vocab": [
   {
-   "w": "envelopes",
-   "pos": "noun",
-   "ipa": "/ˈenvəloʊps/",
-   "vi": "phong bì",
-   "explain": "Bao giấy dùng để đựng thư trước khi gửi.",
-   "example": "Write the address clearly on the front of the envelope.",
-   "exampleVi": "Viết địa chỉ rõ ràng ở mặt trước phong bì.",
-   "collocations": [
-    "seal an envelope",
-    "open an envelope",
-    "a brown envelope"
-   ]
-  },
-  {
-   "w": "abroad",
-   "pos": "adverb",
-   "ipa": "/əˈbrɔːd/",
-   "vi": "ở nước ngoài",
-   "explain": "Ở hoặc đến một nước không phải nước mình.",
-   "example": "My cousin is studying abroad in Australia this year.",
-   "exampleVi": "Năm nay em họ mình đang du học ở Úc.",
-   "collocations": [
-    "work abroad",
-    "study abroad",
-    "travel abroad"
-   ]
-  },
-  {
    "w": "back then",
    "pos": "phrase",
    "ipa": "/ˌbæk ˈðen/",
@@ -154,45 +126,87 @@
    ]
   },
   {
-   "w": "reply",
-   "pos": "noun",
-   "ipa": "/rɪˈplaɪ/",
-   "vi": "thư trả lời, sự hồi âm",
-   "explain": "Câu trả lời cho một lá thư, email hoặc tin nhắn.",
-   "example": "I sent the email on Monday, but I haven't had a reply yet.",
-   "exampleVi": "Mình gửi email từ thứ Hai mà vẫn chưa nhận được hồi âm.",
+   "w": "Why didn't you just",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwaɪ ˌdɪdənt juː ˈdʒʌst/",
+   "vi": "Sao không… cho xong?",
+   "explain": "Câu hỏi khi thấy có một cách làm đơn giản hơn mà người kia không chọn; \"just\" nhấn mạnh sự đơn giản.",
+   "example": "Why didn't you just take a taxi? It was raining so hard.",
+   "exampleVi": "Sao bạn không bắt taxi cho xong? Mưa to thế mà.",
    "collocations": [
-    "get a reply",
-    "a quick reply",
-    "wait for a reply"
+    "Why didn't you just ask?",
+    "Why don't you just…?",
+    "Why didn't you tell me?"
    ]
   },
   {
-   "w": "patient",
-   "pos": "adjective",
-   "ipa": "/ˈpeɪʃənt/",
-   "vi": "kiên nhẫn",
-   "explain": "Có thể chờ đợi bình tĩnh mà không bực mình.",
-   "example": "Be patient. The bus will come in a few minutes.",
-   "exampleVi": "Kiên nhẫn chút đi. Vài phút nữa xe buýt sẽ tới.",
+   "w": "I can't imagine",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˌkænt ɪˈmædʒɪn/",
+   "vi": "Không tưởng tượng nổi",
+   "explain": "Dùng để nói một chuyện quá khác với trải nghiệm của mình; theo sau là V-ing hoặc một mệnh đề.",
+   "example": "I can't imagine living without a fridge in this heat.",
+   "exampleVi": "Mình không tưởng tượng nổi sống mà không có tủ lạnh trong cái nóng này.",
    "collocations": [
-    "be patient",
-    "learn to be patient",
-    "patient with children"
+    "I can't imagine life without…",
+    "I can't imagine what…",
+    "Can you imagine?"
    ]
   },
   {
-   "w": "handwriting",
-   "pos": "noun",
-   "ipa": "/ˈhændraɪtɪŋ/",
-   "vi": "chữ viết tay",
-   "explain": "Kiểu chữ một người viết bằng tay.",
-   "example": "Sorry, I can't read the doctor's handwriting.",
-   "exampleVi": "Xin lỗi, tôi không đọc được chữ của bác sĩ.",
+   "w": "I get annoyed if",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˌɡet əˈnɔɪd ɪf/",
+   "vi": "Mình thấy bực/sốt ruột nếu…",
+   "explain": "Cách nói điều gì thường làm mình khó chịu; \"get annoyed\" nhẹ hơn \"get angry\".",
+   "example": "I get annoyed if people talk during a movie.",
+   "exampleVi": "Mình thấy bực nếu có người nói chuyện trong lúc xem phim.",
    "collocations": [
-    "neat handwriting",
-    "messy handwriting",
-    "beautiful handwriting"
+    "get annoyed with someone",
+    "get annoyed about something",
+    "It annoys me when…"
+   ]
+  },
+  {
+   "w": "learn to be patient",
+   "pos": "verb phrase",
+   "ipa": "/ˌlɜːrn tə bi ˈpeɪʃənt/",
+   "vi": "tập kiên nhẫn",
+   "explain": "Dùng khi hoàn cảnh buộc mình dần dần trở nên kiên nhẫn hơn.",
+   "example": "With a new baby in the house, you quickly learn to be patient.",
+   "exampleVi": "Nhà có em bé mới sinh thì bạn sẽ nhanh chóng học được tính kiên nhẫn.",
+   "collocations": [
+    "be patient with someone",
+    "lose patience",
+    "Be patient!"
+   ]
+  },
+  {
+   "w": "again and again",
+   "pos": "adverb phrase",
+   "ipa": "/əˌɡen ənd əˈɡen/",
+   "vi": "lặp đi lặp lại, hết lần này đến lần khác",
+   "explain": "Diễn tả một việc được làm lặp đi lặp lại nhiều lần.",
+   "example": "My son watches the same cartoon again and again.",
+   "exampleVi": "Con trai mình xem đi xem lại một bộ phim hoạt hình.",
+   "collocations": [
+    "over and over",
+    "time and time again",
+    "read it again and again"
+   ]
+  },
+  {
+   "w": "Go ahead",
+   "pos": "expression",
+   "ipa": "/ˌɡoʊ əˈhed/",
+   "vi": "Cứ tự nhiên / Cứ xem đi",
+   "explain": "Câu cho phép ai đó làm điều họ vừa xin phép.",
+   "example": "Can I sit here? — Sure, go ahead.",
+   "exampleVi": "Mình ngồi đây được không? — Được, cứ tự nhiên.",
+   "collocations": [
+    "Go ahead and…",
+    "Please go ahead",
+    "You go ahead"
    ]
   },
   {
@@ -210,31 +224,17 @@
    ]
   },
   {
-   "w": "handwritten",
-   "pos": "adjective",
-   "ipa": "/ˌhændˈrɪtən/",
-   "vi": "viết tay",
-   "explain": "Được viết bằng tay, không đánh máy hay in ra.",
-   "example": "She keeps all the handwritten notes from her students.",
-   "exampleVi": "Cô ấy giữ tất cả những tấm thiệp viết tay của học trò.",
+   "w": "means so much more",
+   "pos": "verb phrase",
+   "ipa": "/ˌmiːnz soʊ mʌtʃ ˈmɔːr/",
+   "vi": "ý nghĩa hơn nhiều",
+   "explain": "Dùng để nói một điều có giá trị tình cảm lớn hơn nhiều so với thứ khác.",
+   "example": "A homemade cake means so much more than an expensive gift.",
+   "exampleVi": "Một chiếc bánh tự làm ý nghĩa hơn nhiều so với một món quà đắt tiền.",
    "collocations": [
-    "a handwritten letter",
-    "a handwritten note",
-    "a handwritten card"
-   ]
-  },
-  {
-   "w": "stamp",
-   "pos": "noun",
-   "ipa": "/stæmp/",
-   "vi": "con tem (dán thư)",
-   "explain": "Mảnh giấy nhỏ dán lên thư để trả phí gửi thư.",
-   "example": "You need two stamps to send this card overseas.",
-   "exampleVi": "Bạn cần dán hai con tem để gửi tấm thiệp này ra nước ngoài.",
-   "collocations": [
-    "put a stamp on",
-    "buy stamps",
-    "collect stamps"
+    "mean a lot to someone",
+    "It means so much to me",
+    "mean the world to"
    ]
   },
   {
@@ -258,5 +258,5 @@
  },
  "author": "Claude (AI) — batch 2",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

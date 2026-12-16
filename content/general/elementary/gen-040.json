@@ -123,45 +123,73 @@
  ],
  "vocab": [
   {
-   "w": "line",
-   "pos": "noun",
-   "ipa": "/laɪn/",
-   "vi": "hàng (người xếp hàng)",
-   "explain": "Một hàng người đứng chờ đến lượt; người Anh hay gọi là \"queue\".",
-   "example": "There was a long line outside the bakery.",
-   "exampleVi": "Trước tiệm bánh có một hàng người dài.",
+   "w": "I hope it isn't sold out",
+   "pos": "sentence",
+   "ipa": "/aɪ ˈhoʊp ɪt ˈɪzənt ˌsoʊld ˈaʊt/",
+   "vi": "Mong là chưa hết vé",
+   "explain": "Câu nói lo lắng khi sợ vé hoặc hàng đã bán hết; \"sold out\" = bán hết sạch.",
+   "example": "Let's buy the concert tickets today. I hope it isn't sold out.",
+   "exampleVi": "Mua vé hòa nhạc hôm nay đi. Mong là chưa hết vé.",
    "collocations": [
-    "a long line",
-    "wait in line",
-    "stand in line"
+    "The show is sold out",
+    "sold out in minutes",
+    "almost sold out"
    ]
   },
   {
-   "w": "sold out",
-   "pos": "adjective",
-   "ipa": "/ˌsoʊld ˈaʊt/",
-   "vi": "bán hết (vé, hàng)",
-   "explain": "Không còn vé hoặc hàng để bán nữa.",
-   "example": "The concert was sold out in one hour.",
-   "exampleVi": "Buổi hòa nhạc bán hết vé trong một tiếng.",
+   "w": "Two tickets for",
+   "pos": "sentence pattern",
+   "ipa": "/ˌtuː ˈtɪkɪts fɔːr/",
+   "vi": "Cho tôi hai vé…",
+   "explain": "Cách mua vé ngắn gọn ở quầy: số vé + \"for\" + tên phim, tên chuyến hoặc giờ, rồi thêm \"please\".",
+   "example": "Two tickets for the five o'clock train, please.",
+   "exampleVi": "Cho tôi hai vé chuyến tàu năm giờ.",
    "collocations": [
-    "completely sold out",
-    "sold out quickly",
-    "a sold-out show"
+    "One ticket for…, please",
+    "Two tickets for tonight",
+    "Two adults, please"
    ]
   },
   {
-   "w": "show",
-   "pos": "noun",
-   "ipa": "/ʃoʊ/",
-   "vi": "suất chiếu, buổi diễn",
-   "explain": "Một lần chiếu phim hoặc biểu diễn vào một giờ cụ thể.",
-   "example": "Let's go to the early show, it's cheaper.",
-   "exampleVi": "Mình đi suất sớm đi, rẻ hơn.",
+   "w": "That's a bit late",
+   "pos": "expression",
+   "ipa": "/ðæts ə bɪt ˈleɪt/",
+   "vi": "Hơi muộn nhỉ",
+   "explain": "Cách nhận xét nhẹ nhàng rằng giờ giấc không tiện; \"a bit\" làm câu bớt gay gắt.",
+   "example": "The last bus is at midnight? That's a bit late for me.",
+   "exampleVi": "Chuyến buýt cuối lúc nửa đêm à? Hơi muộn với mình.",
    "collocations": [
-    "the late show",
-    "the next show",
-    "an evening show"
+    "That's a bit early",
+    "That's a bit expensive",
+    "That's a bit far"
+   ]
+  },
+  {
+   "w": "What do you think?",
+   "pos": "question",
+   "ipa": "/ˈwʌt duː juː ˈθɪŋk/",
+   "vi": "Bạn thấy sao?",
+   "explain": "Câu hỏi ý kiến người đi cùng trước khi quyết định; có thể thêm tên người đó ở cuối.",
+   "example": "We could cook at home or order pizza. What do you think?",
+   "exampleVi": "Mình có thể nấu ở nhà hoặc gọi pizza. Bạn thấy sao?",
+   "collocations": [
+    "What do you think, Anna?",
+    "What do you think about…?",
+    "I think so too"
+   ]
+  },
+  {
+   "w": "get dinner",
+   "pos": "verb phrase",
+   "ipa": "/ˌɡet ˈdɪnər/",
+   "vi": "đi ăn tối",
+   "explain": "Cách nói thông dụng trong văn nói, nghĩa là đi ăn tối ở ngoài hoặc mua đồ ăn tối.",
+   "example": "Let's get dinner after work tomorrow.",
+   "exampleVi": "Mai tan làm mình đi ăn tối nhé.",
+   "collocations": [
+    "get dinner first",
+    "get lunch",
+    "get something to eat"
    ]
   },
   {
@@ -193,45 +221,31 @@
    ]
   },
   {
-   "w": "popcorn",
-   "pos": "noun",
-   "ipa": "/ˈpɑːpkɔːrn/",
-   "vi": "bắp rang bơ",
-   "explain": "Món ăn vặt làm từ hạt bắp nổ, thường ăn khi xem phim.",
-   "example": "We shared a big bowl of popcorn at home.",
-   "exampleVi": "Tụi mình ăn chung một tô bắp rang bơ ở nhà.",
+   "w": "Is that okay?",
+   "pos": "question",
+   "ipa": "/ɪz ˈðæt oʊˈkeɪ/",
+   "vi": "Được không ạ? / Vậy ổn không?",
+   "explain": "Câu hỏi lại để chắc người kia đồng ý với đề xuất của mình, nhân viên phục vụ dùng rất nhiều.",
+   "example": "I can deliver it on Monday. Is that okay?",
+   "exampleVi": "Tôi có thể giao vào thứ Hai. Được không ạ?",
    "collocations": [
-    "salted popcorn",
-    "sweet popcorn",
-    "a bag of popcorn"
+    "Is that okay with you?",
+    "Is it okay if…?",
+    "That's okay"
    ]
   },
   {
-   "w": "combo",
-   "pos": "noun",
-   "ipa": "/ˈkɑːmboʊ/",
-   "vi": "combo, phần ăn trọn gói",
-   "explain": "Một gói gồm nhiều món bán chung, rẻ hơn mua lẻ từng món.",
-   "example": "The lunch combo comes with a drink and fries.",
-   "exampleVi": "Combo bữa trưa có kèm nước và khoai tây chiên.",
+   "w": "Maybe later",
+   "pos": "expression",
+   "ipa": "/ˌmeɪbi ˈleɪtər/",
+   "vi": "Để lát nữa nhé",
+   "explain": "Cách từ chối nhẹ nhàng, lịch sự khi chưa muốn mua hay làm gì ngay.",
+   "example": "Do you want some cake? — Maybe later, thanks.",
+   "exampleVi": "Bạn ăn bánh không? — Để lát nữa nhé, cảm ơn.",
    "collocations": [
-    "a combo deal",
-    "a meal combo",
-    "order a combo"
-   ]
-  },
-  {
-   "w": "starving",
-   "pos": "adjective",
-   "ipa": "/ˈstɑːrvɪŋ/",
-   "vi": "đói lả, đói meo",
-   "explain": "Cách nói thân mật, nghĩa là rất đói.",
-   "example": "I skipped lunch, so I'm starving.",
-   "exampleVi": "Mình bỏ bữa trưa nên giờ đói lả.",
-   "collocations": [
-    "I'm starving",
-    "absolutely starving",
-    "starving after work"
+    "Maybe later, thanks",
+    "Maybe next time",
+    "Not right now"
    ]
   }
  ],
@@ -241,5 +255,5 @@
  },
  "author": "Claude (AI) — batch 2",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

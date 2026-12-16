@@ -1,0 +1,289 @@
+{
+ "id": "gen-137",
+ "area": "general",
+ "group": "intermediate",
+ "order": 237,
+ "level": "intermediate",
+ "topic": "small-talk",
+ "title": "A party where you know nobody",
+ "titleVi": "Bữa tiệc chẳng quen ai",
+ "scenario": "Linh's roommate leaves her alone at a house party; she starts a conversation with a stranger by the snacks, keeps it going with questions, and exits politely to find her roommate.",
+ "tags": [
+  "small talk",
+  "party",
+  "meeting people",
+  "conversation",
+  "strangers"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Party guest",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Ben",
+   "gender": "male",
+   "role": "Party guest, friend of the host",
+   "voice": "kokoro:am_fenrir"
+  },
+  "C": {
+   "name": "Kate",
+   "gender": "female",
+   "role": "Linh's roommate",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "C",
+   "en": "Linh, I'll be right back. I just need to say hi to someone.",
+   "vi": "Linh ơi, mình quay lại liền. Mình phải ra chào một người."
+  },
+  {
+   "s": "A",
+   "en": "Wait, Kate, I don't know anyone here!",
+   "vi": "Khoan, Kate, mình có quen ai ở đây đâu!"
+  },
+  {
+   "s": "C",
+   "en": "You'll be fine. Just talk to someone!",
+   "vi": "Không sao đâu. Cứ bắt chuyện với ai đó đi!"
+  },
+  {
+   "s": "A",
+   "en": "Hi. Are these the spicy ones or the normal ones?",
+   "vi": "Chào bạn. Mấy cái này loại cay hay loại thường vậy?"
+  },
+  {
+   "s": "B",
+   "en": "I think they're spicy. I've had about ten, so I'm not sure anymore.",
+   "vi": "Mình nghĩ là cay. Mình ăn chừng mười cái rồi nên giờ chẳng chắc nữa."
+  },
+  {
+   "s": "A",
+   "en": "Ha! I'm Linh, by the way. So, how do you know Daniel?",
+   "vi": "Haha! À, mình là Linh. Vậy bạn quen Daniel thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "We play soccer together on Sundays. I'm Ben. What brings you here?",
+   "vi": "Tụi mình đá bóng với nhau mỗi Chủ nhật. Mình là Ben. Còn bạn sao lại tới đây?"
+  },
+  {
+   "s": "A",
+   "en": "My roommate dragged me here. And then she disappeared.",
+   "vi": "Bạn cùng phòng kéo mình tới. Rồi bạn ấy biến mất luôn."
+  },
+  {
+   "s": "B",
+   "en": "Classic. So what do you do, Linh?",
+   "vi": "Kinh điển. Thế bạn làm nghề gì, Linh?"
+  },
+  {
+   "s": "A",
+   "en": "I'm a nurse at the children's hospital. Mostly night shifts.",
+   "vi": "Mình là y tá ở bệnh viện nhi. Chủ yếu trực ca đêm."
+  },
+  {
+   "s": "B",
+   "en": "Wow, that's really interesting. Is it hard to sleep during the day?",
+   "vi": "Ồ, hay thật đấy. Ngủ ban ngày có khó không?"
+  },
+  {
+   "s": "A",
+   "en": "At first, yes. Now I can sleep anywhere. What about you?",
+   "vi": "Lúc đầu thì có. Giờ ở đâu mình cũng ngủ được. Còn bạn?"
+  },
+  {
+   "s": "B",
+   "en": "I teach guitar. Mostly to kids who'd rather be playing video games.",
+   "vi": "Mình dạy guitar. Chủ yếu cho mấy đứa nhỏ chỉ muốn chơi điện tử."
+  },
+  {
+   "s": "A",
+   "en": "Ha! Anything fun coming up? Any shows?",
+   "vi": "Haha! Sắp tới có gì vui không? Có buổi diễn nào không?"
+  },
+  {
+   "s": "B",
+   "en": "My students have a little concert next month. It'll be loud and messy.",
+   "vi": "Học trò mình có một buổi biểu diễn nhỏ tháng sau. Chắc sẽ ồn và loạn lắm."
+  },
+  {
+   "s": "A",
+   "en": "That sounds kind of wonderful, actually.",
+   "vi": "Nghe vậy mà lại hay đấy chứ."
+  },
+  {
+   "s": "A",
+   "en": "Anyway, I'll let you go. I'm going to grab a drink and find Kate.",
+   "vi": "Thôi, mình không giữ bạn nữa. Mình đi lấy đồ uống rồi tìm Kate đây."
+  },
+  {
+   "s": "B",
+   "en": "Good luck finding her. Try the kitchen. Everyone ends up there.",
+   "vi": "Chúc bạn tìm được. Thử vào bếp xem. Ai rồi cũng tụ về đó."
+  },
+  {
+   "s": "A",
+   "en": "Good tip. It was nice talking to you, Ben.",
+   "vi": "Mẹo hay đó. Nói chuyện với bạn vui lắm, Ben."
+  },
+  {
+   "s": "B",
+   "en": "You too, Linh. And watch out for the spicy ones.",
+   "vi": "Mình cũng vậy, Linh. Mà coi chừng mấy cái cay nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "how do you know",
+   "pos": "sentence pattern",
+   "ipa": "/ˌhaʊ duː jə ˈnoʊ/",
+   "vi": "bạn quen ... thế nào",
+   "explain": "Câu hỏi mở đầu rất phổ biến ở tiệc: hỏi người lạ quen chủ nhà hoặc một người chung thế nào.",
+   "example": "So, how do you know the bride?",
+   "exampleVi": "Vậy bạn quen cô dâu thế nào?",
+   "collocations": [
+    "how do you know the host",
+    "how do you two know each other",
+    "we know each other from work"
+   ]
+  },
+  {
+   "w": "What brings you here",
+   "pos": "phrase",
+   "ipa": "/ˌwʌt ˈbrɪŋz juː ˈhɪr/",
+   "vi": "sao bạn lại tới đây",
+   "explain": "Cách hỏi thân thiện lý do ai đó có mặt ở một nơi hay sự kiện.",
+   "example": "What brings you here tonight? Are you a friend of the band?",
+   "exampleVi": "Tối nay sao bạn lại tới đây? Bạn là bạn của ban nhạc à?",
+   "collocations": [
+    "what brings you here",
+    "what brings you to town",
+    "what brought you here"
+   ]
+  },
+  {
+   "w": "dragged me here",
+   "pos": "phrase",
+   "ipa": "/ˈdræɡd miː ˌhɪr/",
+   "vi": "kéo mình tới đây",
+   "explain": "\"Drag someone somewhere\" là rủ ép ai đó đi đâu dù họ không muốn lắm; nghe vui, thân mật.",
+   "example": "I didn't want to come. My brother dragged me here.",
+   "exampleVi": "Mình đâu muốn đến. Anh mình kéo mình tới đây.",
+   "collocations": [
+    "drag someone along",
+    "dragged me here",
+    "dragged me out of bed"
+   ]
+  },
+  {
+   "w": "what do you do",
+   "pos": "phrase",
+   "ipa": "/ˌwʌt duː jə ˈduː/",
+   "vi": "bạn làm nghề gì",
+   "explain": "Câu hỏi về công việc của ai đó, rất hay gặp khi làm quen.",
+   "example": "\"What do you do?\" \"I'm a designer at a small agency.\"",
+   "exampleVi": "\"Bạn làm nghề gì?\" \"Mình là nhà thiết kế ở một công ty nhỏ.\"",
+   "collocations": [
+    "so what do you do",
+    "what do you do for a living",
+    "what line of work"
+   ]
+  },
+  {
+   "w": "that's really interesting",
+   "pos": "phrase",
+   "ipa": "/ðæts ˈriːəli ˈɪntrəstɪŋ/",
+   "vi": "hay thật đấy",
+   "explain": "Câu phản hồi để tỏ ra quan tâm và khuyến khích người kia kể tiếp.",
+   "example": "You lived in Japan for five years? That's really interesting.",
+   "exampleVi": "Bạn sống ở Nhật năm năm à? Hay thật đấy.",
+   "collocations": [
+    "that's really interesting",
+    "how interesting",
+    "tell me more"
+   ]
+  },
+  {
+   "w": "Anything fun coming up",
+   "pos": "phrase",
+   "ipa": "/ˈeniθɪŋ ˈfʌn ˌkʌmɪŋ ˈʌp/",
+   "vi": "sắp tới có gì vui không",
+   "explain": "Câu hỏi nhẹ nhàng về kế hoạch sắp tới để giữ cuộc trò chuyện tiếp tục.",
+   "example": "It's almost the weekend. Anything fun coming up?",
+   "exampleVi": "Sắp cuối tuần rồi. Sắp tới có gì vui không?",
+   "collocations": [
+    "anything fun coming up",
+    "any plans for the weekend",
+    "coming up soon"
+   ]
+  },
+  {
+   "w": "I'll let you go",
+   "pos": "phrase",
+   "ipa": "/aɪl ˌlet juː ˈɡoʊ/",
+   "vi": "mình không giữ bạn nữa",
+   "explain": "Cách kết thúc cuộc trò chuyện lịch sự, như thể để người kia được tự do đi làm việc khác.",
+   "example": "Anyway, I'll let you go. See you on Monday.",
+   "exampleVi": "Thôi, mình không giữ bạn nữa. Hẹn gặp thứ Hai nhé.",
+   "collocations": [
+    "I'll let you go",
+    "I won't keep you",
+    "I should let you go"
+   ]
+  },
+  {
+   "w": "grab a drink",
+   "pos": "phrase",
+   "ipa": "/ˌɡræb ə ˈdrɪŋk/",
+   "vi": "đi lấy đồ uống",
+   "explain": "\"Grab\" là lấy nhanh, cách nói thân mật; cũng là cái cớ tự nhiên để rời cuộc trò chuyện.",
+   "example": "Let's grab a drink after work on Friday.",
+   "exampleVi": "Thứ Sáu tan làm mình đi uống gì đó nhé.",
+   "collocations": [
+    "grab a drink",
+    "grab a coffee",
+    "grab a bite"
+   ]
+  },
+  {
+   "w": "ends up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌendz ˈʌp/",
+   "vi": "rốt cuộc lại ở",
+   "explain": "\"End up\" là cuối cùng lại ở một nơi hay tình huống nào đó, thường không định trước.",
+   "example": "He always ends up paying for everyone.",
+   "exampleVi": "Rốt cuộc lần nào anh ấy cũng trả tiền cho cả nhóm.",
+   "collocations": [
+    "end up somewhere",
+    "end up doing",
+    "ended up staying"
+   ]
+  },
+  {
+   "w": "It was nice talking to you",
+   "pos": "phrase",
+   "ipa": "/ɪt wəz ˌnaɪs ˈtɔːkɪŋ tə juː/",
+   "vi": "nói chuyện với bạn vui lắm",
+   "explain": "Câu chào kết thúc cuộc trò chuyện với người mới quen.",
+   "example": "I have to catch my train. It was nice talking to you!",
+   "exampleVi": "Mình phải bắt tàu rồi. Nói chuyện với bạn vui lắm!",
+   "collocations": [
+    "it was nice talking to you",
+    "nice meeting you",
+    "great chatting with you"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

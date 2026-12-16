@@ -51,18 +51,18 @@
   },
   {
    "s": "A",
-   "en": "It's five dollars a month, but it's free if you keep five hundred dollars in the account.",
-   "vi": "Phí là năm đô la một tháng, nhưng miễn phí nếu anh giữ năm trăm đô la trong tài khoản."
+   "en": "Five dollars a month. But it's free if you keep five hundred in the account.",
+   "vi": "Năm đô la một tháng. Nhưng nếu anh giữ năm trăm đô trong tài khoản thì miễn phí."
   },
   {
    "s": "B",
-   "en": "I see. Can I take out money at any ATM?",
-   "vi": "Tôi hiểu rồi. Tôi rút tiền ở cây ATM nào cũng được chứ?"
+   "en": "Okay, that's easy. Can I take out money at any ATM?",
+   "vi": "Vậy thì dễ thôi. Tôi rút tiền ở cây ATM nào cũng được chứ?"
   },
   {
    "s": "A",
-   "en": "Yes, but our ATMs are free. Other banks may charge a small fee.",
-   "vi": "Được, nhưng cây ATM của chúng tôi thì miễn phí. Ngân hàng khác có thể thu một khoản phí nhỏ."
+   "en": "Yes. Ours are free, but other banks may charge a small fee.",
+   "vi": "Được ạ. Cây ATM của chúng tôi thì miễn phí, nhưng ngân hàng khác có thể thu một khoản phí nhỏ."
   },
   {
    "s": "B",
@@ -81,13 +81,13 @@
   },
   {
    "s": "A",
-   "en": "It will arrive by mail in about a week. Thank you for choosing our bank.",
-   "vi": "Thẻ sẽ được gửi qua đường bưu điện trong khoảng một tuần. Cảm ơn anh đã chọn ngân hàng của chúng tôi."
+   "en": "It'll arrive by mail in about a week.",
+   "vi": "Thẻ sẽ được gửi qua bưu điện trong khoảng một tuần."
   },
   {
    "s": "B",
-   "en": "Can I use online banking before the card comes?",
-   "vi": "Trước khi nhận thẻ, tôi dùng ngân hàng trực tuyến được không?"
+   "en": "A whole week? Can I use online banking before then?",
+   "vi": "Tận một tuần à? Trước đó tôi dùng ngân hàng trực tuyến được không?"
   },
   {
    "s": "A",
@@ -97,44 +97,130 @@
  ],
  "vocab": [
   {
-   "w": "bank account",
-   "ipa": "/bæŋk əˈkaʊnt/",
-   "vi": "tài khoản ngân hàng"
-  },
-  {
-   "w": "savings account",
-   "ipa": "/ˈseɪvɪŋz əˈkaʊnt/",
-   "vi": "tài khoản tiết kiệm"
-  },
-  {
-   "w": "debit card",
-   "ipa": "/ˈdɛbɪt kɑːrd/",
-   "vi": "thẻ ghi nợ"
+   "w": "open a bank account",
+   "pos": "verb phrase",
+   "ipa": "/ˌoʊpən ə ˈbæŋk əˌkaʊnt/",
+   "vi": "mở tài khoản ngân hàng",
+   "explain": "Làm thủ tục để có tài khoản mới ở ngân hàng.",
+   "example": "You need your passport to open a bank account here.",
+   "exampleVi": "Ở đây bạn cần hộ chiếu để mở tài khoản ngân hàng.",
+   "collocations": [
+    "open an account",
+    "close an account",
+    "a savings account"
+   ]
   },
   {
    "w": "monthly fee",
-   "ipa": "/ˈmʌnθli fiː/",
-   "vi": "phí hàng tháng"
+   "pos": "noun phrase",
+   "ipa": "/ˌmʌnθli ˈfiː/",
+   "vi": "phí hàng tháng",
+   "explain": "Khoản tiền phải trả mỗi tháng cho một dịch vụ.",
+   "example": "The gym has a monthly fee of thirty dollars.",
+   "exampleVi": "Phòng tập thu phí hàng tháng ba mươi đô.",
+   "collocations": [
+    "a monthly fee",
+    "pay a fee",
+    "no fee"
+   ]
+  },
+  {
+   "w": "take out money",
+   "pos": "verb phrase",
+   "ipa": "/ˌteɪk aʊt ˈmʌni/",
+   "vi": "rút tiền",
+   "explain": "Rút tiền mặt từ cây ATM hoặc ngân hàng.",
+   "example": "I need to take out money before we go to the market.",
+   "exampleVi": "Mình cần rút tiền trước khi đi chợ.",
+   "collocations": [
+    "take out money",
+    "withdraw cash",
+    "at an ATM"
+   ]
+  },
+  {
+   "w": "charge a small fee",
+   "pos": "verb phrase",
+   "ipa": "/ˌtʃɑːrdʒ ə ˌsmɔːl ˈfiː/",
+   "vi": "thu một khoản phí nhỏ",
+   "explain": "\"charge\" = tính tiền, thu phí cho một dịch vụ.",
+   "example": "Some hotels charge a small fee for parking.",
+   "exampleVi": "Một số khách sạn thu một khoản phí nhỏ để đỗ xe.",
+   "collocations": [
+    "charge a fee",
+    "free of charge",
+    "How much do you charge?"
+   ]
   },
   {
    "w": "deposit",
+   "pos": "verb",
    "ipa": "/dɪˈpɑːzɪt/",
-   "vi": "gửi tiền"
+   "vi": "gửi tiền vào (tài khoản)",
+   "explain": "Đưa tiền vào tài khoản ngân hàng.",
+   "example": "I deposit part of my salary every month.",
+   "exampleVi": "Tháng nào mình cũng gửi một phần lương vào tài khoản.",
+   "collocations": [
+    "deposit money",
+    "make a deposit",
+    "deposit a check"
+   ]
   },
   {
    "w": "fill out",
-   "ipa": "/fɪl aʊt/",
-   "vi": "điền vào (mẫu đơn)"
+   "pos": "phrasal verb",
+   "ipa": "/ˌfɪl ˈaʊt/",
+   "vi": "điền (mẫu đơn)",
+   "explain": "Viết thông tin vào các ô trong mẫu đơn.",
+   "example": "Please fill out this card with your name and email.",
+   "exampleVi": "Vui lòng điền tên và email vào thẻ này.",
+   "collocations": [
+    "fill out a form",
+    "fill in",
+    "fill it out"
+   ]
   },
   {
-   "w": "sign",
-   "ipa": "/saɪn/",
-   "vi": "ký tên"
+   "w": "sign at the bottom",
+   "pos": "verb phrase",
+   "ipa": "/ˈsaɪn ət ðə ˈbɑːtəm/",
+   "vi": "ký ở phía dưới",
+   "explain": "Ký tên ở cuối trang giấy tờ.",
+   "example": "Read the contract first, then sign at the bottom.",
+   "exampleVi": "Đọc hợp đồng trước, rồi ký ở phía dưới.",
+   "collocations": [
+    "sign here",
+    "sign at the bottom",
+    "sign the form"
+   ]
   },
   {
    "w": "online banking",
+   "pos": "noun",
    "ipa": "/ˌɑːnlaɪn ˈbæŋkɪŋ/",
-   "vi": "ngân hàng trực tuyến"
+   "vi": "ngân hàng trực tuyến",
+   "explain": "Dùng trang web hoặc ứng dụng để chuyển tiền, xem số dư.",
+   "example": "With online banking, I can pay my bills at home.",
+   "exampleVi": "Có ngân hàng trực tuyến, mình có thể trả hóa đơn ở nhà.",
+   "collocations": [
+    "use online banking",
+    "mobile banking",
+    "log in"
+   ]
+  },
+  {
+   "w": "set up the app",
+   "pos": "verb phrase",
+   "ipa": "/ˌset ʌp ði ˈæp/",
+   "vi": "cài đặt ứng dụng",
+   "explain": "\"set up\" = cài đặt, thiết lập để dùng được.",
+   "example": "My son helped me set up the app on my new phone.",
+   "exampleVi": "Con trai giúp tôi cài ứng dụng trên điện thoại mới.",
+   "collocations": [
+    "set up an account",
+    "set up the app",
+    "download the app"
+   ]
   }
  ],
  "sources": [],
@@ -144,5 +230,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

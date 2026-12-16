@@ -1,0 +1,283 @@
+{
+ "id": "it-java-119",
+ "area": "it",
+ "group": "java-backend",
+ "order": 119,
+ "level": "advanced",
+ "topic": "microservices",
+ "title": "gRPC or REST between services?",
+ "titleVi": "gRPC hay REST giữa các service?",
+ "scenario": "A pricing service gets thirty thousand internal calls a second; an architect and a developer weigh gRPC with protobuf contracts and deadline propagation against tuned REST, debugging tools and HTTP/2 load balancing, and agree on a spike.",
+ "tags": [
+  "grpc",
+  "rest",
+  "protobuf",
+  "performance",
+  "architecture"
+ ],
+ "speakers": {
+  "A": {
+   "name": "James",
+   "gender": "male",
+   "role": "Software architect",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Senior backend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "James, I've written up a proposal to move the pricing service to gRPC. It's handling about thirty thousand internal calls a second now.",
+   "say": "James, I've written up a proposal to move the pricing service to G R P C. It's handling about thirty thousand internal calls a second now.",
+   "vi": "Anh James, em vừa viết đề xuất chuyển pricing service sang gRPC. Giờ nó đang nhận khoảng ba mươi nghìn lượt gọi nội bộ mỗi giây."
+  },
+  {
+   "s": "A",
+   "en": "I've read it. Before we talk about protocols, what problem are we solving?",
+   "vi": "Anh đọc rồi. Trước khi bàn về giao thức, mình đang giải quyết vấn đề gì?"
+  },
+  {
+   "s": "B",
+   "en": "Two things. Profiling shows JSON parsing takes almost a third of pricing's CPU. And callers see a p99 of eighty milliseconds for a lookup that takes five.",
+   "say": "Two things. Profiling shows JSON parsing takes almost a third of pricing's CPU. And callers see a P ninety-nine of eighty milliseconds for a lookup that takes five.",
+   "vi": "Hai chuyện ạ. Profiling cho thấy parse JSON chiếm gần một phần ba CPU của pricing. Và bên gọi thấy p99 là tám mươi mili giây, trong khi bản thân việc tra cứu chỉ mất năm."
+  },
+  {
+   "s": "A",
+   "en": "Eighty against five. Where does the rest go?",
+   "vi": "Tám mươi so với năm. Phần còn lại đi đâu?"
+  },
+  {
+   "s": "B",
+   "en": "Partly serialization, partly connection setup. Some callers open new connections far too often.",
+   "vi": "Một phần do serialize, một phần do thiết lập kết nối. Có mấy bên gọi mở kết nối mới quá thường xuyên."
+  },
+  {
+   "s": "A",
+   "en": "Then I'm not convinced gRPC is the first fix. Proper connection pooling and a smaller response would deal with both, and we'd keep plain HTTP.",
+   "say": "Then I'm not convinced G R P C is the first fix. Proper connection pooling and a smaller response would deal with both, and we'd keep plain HTTP.",
+   "vi": "Vậy anh chưa tin gRPC là cách sửa đầu tiên. Connection pool cho đàng hoàng và response nhỏ lại là giải quyết được cả hai, mà mình vẫn giữ HTTP bình thường."
+  },
+  {
+   "s": "B",
+   "en": "Maybe. On the other hand, we'd get a real contract. The proto file is the API, and every client is generated from it.",
+   "vi": "Có thể ạ. Nhưng mặt khác, mình sẽ có một contract thật sự. File proto chính là API, và mọi client đều được sinh ra từ nó."
+  },
+  {
+   "s": "A",
+   "en": "That's a fair point. Our hand-written REST clients have drifted, I'll grant you that.",
+   "vi": "Ý đó hợp lý. Mấy REST client viết tay của mình đã lệch nhau rồi, cái đó anh công nhận."
+  },
+  {
+   "s": "B",
+   "en": "And deadlines. In gRPC Java, the caller's remaining time travels with the request, so pricing can stop working once checkout has already given up.",
+   "say": "And deadlines. In G R P C Java, the caller's remaining time travels with the request, so pricing can stop working once checkout has already given up.",
+   "vi": "Còn deadline nữa. Trong gRPC Java, thời gian còn lại của bên gọi đi kèm theo request, nên pricing có thể dừng xử lý khi checkout đã bỏ cuộc rồi."
+  },
+  {
+   "s": "A",
+   "en": "That one I do like. What worries me is day-to-day debugging. At the moment anyone can curl the endpoint and read the JSON.",
+   "vi": "Cái đó thì anh thích thật. Anh lo là chuyện debug hằng ngày. Hiện giờ ai cũng có thể curl endpoint rồi đọc JSON."
+  },
+  {
+   "s": "B",
+   "en": "We'd need grpcurl, with server reflection switched on outside production. It's more tooling, I admit.",
+   "say": "We'd need G R P C curl, with server reflection switched on outside production. It's more tooling, I admit.",
+   "vi": "Mình sẽ cần grpcurl, và bật server reflection ở các môi trường ngoài production. Em thừa nhận là thêm công cụ."
+  },
+  {
+   "s": "A",
+   "en": "There's a worse one. HTTP/2 keeps a few long-lived connections open. Behind a normal Kubernetes Service, one caller's traffic can stick to a single pricing pod.",
+   "say": "There's a worse one. HTTP two keeps a few long-lived connections open. Behind a normal Kubernetes Service, one caller's traffic can stick to a single pricing pod.",
+   "vi": "Còn một cái tệ hơn. HTTP/2 giữ vài kết nối mở rất lâu. Đứng sau một Kubernetes Service bình thường, toàn bộ traffic của một bên gọi có thể dính vào đúng một pod pricing."
+  },
+  {
+   "s": "B",
+   "en": "Right, so we'd need client-side load balancing, or let the mesh spread the calls. We already run Istio, so that part's covered.",
+   "vi": "Đúng, nên mình cần load balancing phía client, hoặc để service mesh chia đều các lượt gọi. Mình đã chạy Istio rồi, nên phần đó có sẵn."
+  },
+  {
+   "s": "A",
+   "en": "Covered on paper. So it's a trade-off: lower CPU and real contracts, against new tooling and a different way of failing.",
+   "vi": "Có sẵn trên giấy thôi. Vậy đây là một sự đánh đổi: CPU thấp hơn và contract thật, đổi lại là thêm công cụ mới và một kiểu lỗi khác."
+  },
+  {
+   "s": "B",
+   "en": "Which is why I don't want to decide on opinions. Let's run a quick spike.",
+   "vi": "Vì vậy em không muốn quyết định dựa trên cảm tính. Mình làm một spike nhanh đi anh."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. What would it look like?",
+   "vi": "Đồng ý. Spike đó sẽ làm thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "In staging, we build both: tuned REST with pooled connections, and gRPC. Same replayed traffic from checkout, then we compare CPU and p99.",
+   "say": "In staging, we build both: tuned REST with pooled connections, and G R P C. Same replayed traffic from checkout, then we compare CPU and P ninety-nine.",
+   "vi": "Trên staging, mình làm cả hai: REST đã tối ưu với connection pool, và gRPC. Cùng một lượng traffic replay từ checkout, rồi so CPU và p99."
+  },
+  {
+   "s": "A",
+   "en": "Make sure the REST side really is tuned, otherwise the comparison is unfair. And check that the pods share the load evenly.",
+   "vi": "Nhớ là phía REST phải được tối ưu thật, không thì phép so sánh sẽ không công bằng. Và kiểm tra xem các pod có chia tải đều không."
+  },
+  {
+   "s": "B",
+   "en": "Will do. Two weeks, including the load test.",
+   "vi": "Vâng ạ. Hai tuần, tính cả load test."
+  },
+  {
+   "s": "A",
+   "en": "Fine. Let's revisit it after the test, and if the numbers are close, we stay on REST.",
+   "vi": "Được. Mình xem lại sau khi test xong, và nếu số liệu sát nhau thì mình giữ REST."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "what problem are we solving",
+   "pos": "question",
+   "ipa": "/wʌt ˈprɑːbləm ɑːr wi ˈsɑːlvɪŋ/",
+   "vi": "mình đang giải quyết vấn đề gì?",
+   "explain": "Câu hỏi để quay về mục tiêu thật trước khi chọn giải pháp kỹ thuật.",
+   "example": "A new framework sounds exciting, but what problem are we solving?",
+   "exampleVi": "Framework mới nghe hấp dẫn đấy, nhưng mình đang giải quyết vấn đề gì?",
+   "collocations": [
+    "solve the right problem",
+    "the real problem",
+    "a solution looking for a problem"
+   ]
+  },
+  {
+   "w": "I'm not convinced",
+   "pos": "sentence pattern",
+   "ipa": "/aɪm nɑːt kənˈvɪnst/",
+   "vi": "tôi chưa bị thuyết phục",
+   "explain": "Cách nói lịch sự rằng mình còn nghi ngờ một đề xuất.",
+   "example": "I'm not convinced the cache is the bottleneck.",
+   "exampleVi": "Mình chưa tin cache là nút thắt.",
+   "collocations": [
+    "not entirely convinced",
+    "convince someone",
+    "I need convincing"
+   ]
+  },
+  {
+   "w": "On the other hand",
+   "pos": "linking phrase",
+   "ipa": "/ɑːn ði ˈʌðər hænd/",
+   "vi": "mặt khác",
+   "explain": "Dùng để đưa ra một mặt ngược lại hoặc một ưu điểm khác.",
+   "example": "The cloud option is cheaper. On the other hand, we lose control of the hardware.",
+   "exampleVi": "Phương án cloud rẻ hơn. Mặt khác, mình mất quyền kiểm soát phần cứng.",
+   "collocations": [
+    "on the one hand",
+    "but on the other hand",
+    "then again"
+   ]
+  },
+  {
+   "w": "I'll grant you that",
+   "pos": "sentence pattern",
+   "ipa": "/aɪl ˈɡrænt ju ðæt/",
+   "vi": "cái đó tôi công nhận",
+   "explain": "Thừa nhận một điểm của người kia là đúng, dù vẫn chưa đồng ý toàn bộ.",
+   "example": "The old tool is ugly, I'll grant you that, but it works.",
+   "exampleVi": "Công cụ cũ xấu thật, cái đó mình công nhận, nhưng nó chạy được.",
+   "collocations": [
+    "I'll give you that",
+    "granted",
+    "fair enough"
+   ]
+  },
+  {
+   "w": "deadlines",
+   "pos": "noun",
+   "ipa": "/ˈdedlaɪnz/",
+   "vi": "deadline, thời hạn tối đa của một lượt gọi",
+   "explain": "Trong gRPC, thời điểm mà sau đó bên gọi không chờ kết quả nữa.",
+   "example": "Without deadlines, a slow downstream call can hold threads for minutes.",
+   "exampleVi": "Không có deadline, một lượt gọi xuống service chậm có thể giữ thread hàng phút.",
+   "collocations": [
+    "set deadlines",
+    "propagate deadlines",
+    "deadline exceeded"
+   ]
+  },
+  {
+   "w": "long-lived connections",
+   "pos": "noun phrase",
+   "ipa": "/ˌlɔːŋˈlɪvd kəˈnekʃənz/",
+   "vi": "kết nối tồn tại lâu",
+   "explain": "Các kết nối mạng được mở một lần và dùng lại rất lâu thay vì mở mới cho mỗi request.",
+   "example": "Long-lived connections make it hard to drain a pod quickly.",
+   "exampleVi": "Kết nối tồn tại lâu khiến việc rút một pod ra nhanh trở nên khó.",
+   "collocations": [
+    "keep long-lived connections",
+    "long-lived streams",
+    "rebalance long-lived connections"
+   ]
+  },
+  {
+   "w": "it's a trade-off",
+   "pos": "sentence pattern",
+   "ipa": "/ɪts ə ˈtreɪd ɔːf/",
+   "vi": "đó là một sự đánh đổi",
+   "explain": "Câu nói khi mỗi lựa chọn đều có được có mất.",
+   "example": "Bigger batches are faster but use more memory. It's a trade-off.",
+   "exampleVi": "Batch lớn hơn thì nhanh hơn nhưng tốn bộ nhớ hơn. Đó là một sự đánh đổi.",
+   "collocations": [
+    "make a trade-off",
+    "weigh the trade-offs",
+    "an acceptable trade-off"
+   ]
+  },
+  {
+   "w": "share the load",
+   "pos": "verb phrase",
+   "ipa": "/ˌʃer ðə ˈloʊd/",
+   "vi": "chia tải",
+   "explain": "Phân chia công việc hoặc traffic đều cho nhiều máy hay nhiều người.",
+   "example": "Add two more workers so they share the load during the sale.",
+   "exampleVi": "Thêm hai worker nữa để chúng chia tải trong đợt sale.",
+   "collocations": [
+    "share the load evenly",
+    "spread the load",
+    "load balancing"
+   ]
+  },
+  {
+   "w": "Let's revisit it",
+   "pos": "sentence pattern",
+   "ipa": "/lets riːˈvɪzɪt ɪt/",
+   "vi": "mình xem lại sau",
+   "explain": "Đề nghị tạm dừng quyết định và bàn lại khi có thêm thông tin.",
+   "example": "We don't have the budget yet, so let's revisit it in March.",
+   "exampleVi": "Mình chưa có ngân sách, nên tháng Ba mình xem lại.",
+   "collocations": [
+    "revisit the decision",
+    "revisit it later",
+    "worth revisiting"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Deadlines | gRPC",
+   "url": "https://grpc.io/docs/guides/deadlines/",
+   "license": "© gRPC Authors — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

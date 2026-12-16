@@ -1,0 +1,262 @@
+{
+ "id": "it-product-0005",
+ "area": "it",
+ "group": "product-business",
+ "order": 5,
+ "level": "intermediate",
+ "topic": "product-business",
+ "title": "Just a ballpark",
+ "titleVi": "Chỉ cần con số ước chừng",
+ "scenario": "A product manager stops Tuan in the kitchen and asks how long a 'small' export feature would take; Tuan gives a rough range, lists unknowns and asks for half a day to spike it.",
+ "tags": [
+  "estimation",
+  "spike",
+  "unknowns",
+  "informal conversation",
+  "export feature"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Lisa",
+   "gender": "female",
+   "role": "Product manager",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Tuan, perfect timing. Can I ask you something quick while the kettle's on?",
+   "vi": "Tuấn, đúng lúc quá. Trong lúc chờ nước sôi, chị hỏi em một chuyện nhanh được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure, as long as it's not about the release.",
+   "vi": "Dạ được, miễn không phải chuyện release là được."
+  },
+  {
+   "s": "A",
+   "en": "It's not. A client wants to export their orders to a spreadsheet. It sounds small. How long would it take?",
+   "vi": "Không phải. Một khách hàng muốn xuất đơn hàng ra file bảng tính. Nghe thì nhỏ. Làm mất bao lâu em?"
+  },
+  {
+   "s": "B",
+   "en": "Hmm. Ballpark, maybe a week. But don't hold me to that.",
+   "vi": "Hừm. Ước chừng thì chắc một tuần. Nhưng chị đừng coi đó là con số chốt nhé."
+  },
+  {
+   "s": "A",
+   "en": "A week? I was hoping for two days. It's just a button, right?",
+   "vi": "Một tuần á? Chị tưởng hai ngày thôi. Chỉ là một cái nút mà, đúng không?"
+  },
+  {
+   "s": "B",
+   "en": "The button is easy. It depends on how much data they have. Some clients have millions of orders.",
+   "vi": "Cái nút thì dễ. Còn tùy họ có bao nhiêu dữ liệu. Có khách hàng có tới hàng triệu đơn."
+  },
+  {
+   "s": "A",
+   "en": "Oh, I didn't think about that. Is that a problem?",
+   "vi": "Ồ, chị chưa nghĩ tới chuyện đó. Vậy có vấn đề gì không?"
+  },
+  {
+   "s": "B",
+   "en": "It could be. For huge files, we'd build them in the background and email a download link instead.",
+   "vi": "Có thể có. Với file rất lớn, mình sẽ tạo ở chế độ nền rồi gửi email kèm link tải về."
+  },
+  {
+   "s": "A",
+   "en": "Okay. What else don't we know yet?",
+   "vi": "Ừ. Còn gì mình chưa biết nữa không?"
+  },
+  {
+   "s": "B",
+   "en": "Which columns they want, and whether the file has to match their accounting software. That could add a few days.",
+   "vi": "Họ muốn những cột nào, và file có phải khớp với phần mềm kế toán của họ không. Mấy chuyện đó có thể thêm vài ngày."
+  },
+  {
+   "s": "A",
+   "en": "I can find out about the columns today. What about the big files?",
+   "vi": "Chuyện các cột thì hôm nay chị hỏi được. Còn file lớn thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Honestly, I'd need to spike it first. Give me half a day with real data, and I'll have a better number.",
+   "vi": "Nói thật là em cần làm thử nhanh trước đã. Cho em nửa ngày với dữ liệu thật, em sẽ có con số chuẩn hơn."
+  },
+  {
+   "s": "A",
+   "en": "That's fair. Would it still be around a week, do you think?",
+   "vi": "Hợp lý. Em nghĩ vẫn khoảng một tuần chứ?"
+  },
+  {
+   "s": "B",
+   "en": "Probably. Give or take a day, if the format is simple. What's the deadline?",
+   "vi": "Chắc vậy. Xê dịch một ngày, nếu định dạng đơn giản. Hạn chót là khi nào chị?"
+  },
+  {
+   "s": "A",
+   "en": "They'd like it by the end of the month, but it isn't in the contract.",
+   "vi": "Họ muốn có trước cuối tháng, nhưng việc này không nằm trong hợp đồng."
+  },
+  {
+   "s": "B",
+   "en": "Then we have some room. Could you get me a sample file from the client?",
+   "vi": "Vậy mình còn chút thời gian. Chị xin giúp em một file mẫu từ khách hàng được không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, I'll ask them this morning. So, half a day for the spike, starting when?",
+   "vi": "Được, sáng nay chị hỏi họ. Vậy nửa ngày làm thử, em bắt đầu khi nào?"
+  },
+  {
+   "s": "B",
+   "en": "I can start after lunch. I'll get back to you by tomorrow with a proper estimate.",
+   "vi": "Em bắt đầu được sau bữa trưa. Chậm nhất ngày mai em sẽ báo chị con số ước lượng đàng hoàng."
+  },
+  {
+   "s": "A",
+   "en": "Great, thanks. And sorry for ambushing you in the kitchen.",
+   "vi": "Tuyệt, cảm ơn em. Xin lỗi vì chặn em ngay trong bếp nhé."
+  },
+  {
+   "s": "B",
+   "en": "No problem. Just don't put one week in the roadmap yet.",
+   "vi": "Không sao chị. Chỉ là chị đừng ghi một tuần vào roadmap vội nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Ballpark, maybe a week",
+   "pos": "phrase",
+   "ipa": "/ˈbɔːlpɑːrk ˈmeɪbi ə ˈwiːk/",
+   "vi": "ước chừng thì khoảng một tuần",
+   "explain": "Ballpark là con số ước lượng thô; dùng khi được hỏi nhanh mà chưa có đủ thông tin.",
+   "example": "Ballpark, maybe a week, but I'll know more after I read the old code.",
+   "exampleVi": "Ước chừng thì khoảng một tuần, nhưng đọc code cũ xong mình sẽ biết rõ hơn.",
+   "collocations": [
+    "a ballpark figure",
+    "ballpark estimate",
+    "in the ballpark"
+   ]
+  },
+  {
+   "w": "It depends on",
+   "pos": "sentence pattern",
+   "ipa": "/ɪt dɪˈpendz ɑːn/",
+   "vi": "còn tùy vào",
+   "explain": "Cho biết kết quả phụ thuộc vào một yếu tố; nên nói luôn yếu tố đó là gì.",
+   "example": "It depends on how many users we have next year.",
+   "exampleVi": "Còn tùy vào năm sau mình có bao nhiêu người dùng.",
+   "collocations": [
+    "it depends on",
+    "depending on",
+    "it all depends"
+   ]
+  },
+  {
+   "w": "Don't hold me to that",
+   "pos": "phrase",
+   "ipa": "/ˈdoʊnt ˈhoʊld miː tə ˈðæt/",
+   "vi": "đừng coi đó là con số chốt",
+   "explain": "Nói sau một ước lượng để người nghe biết đó chưa phải là cam kết.",
+   "example": "It should be ready on Monday, but don't hold me to that.",
+   "exampleVi": "Chắc thứ Hai là xong, nhưng đừng coi đó là chắc chắn nhé.",
+   "collocations": [
+    "hold someone to something",
+    "don't hold me to it",
+    "a rough guess"
+   ]
+  },
+  {
+   "w": "I'd need to spike it first",
+   "pos": "sentence pattern",
+   "ipa": "/aɪd ˈniːd tə ˈspaɪk ɪt ˈfɜːrst/",
+   "vi": "tôi cần làm thử nhanh trước",
+   "explain": "Spike là một thử nghiệm ngắn, giới hạn thời gian, để tìm hiểu vấn đề trước khi ước lượng.",
+   "example": "I don't know that library, so I'd need to spike it first.",
+   "exampleVi": "Mình chưa biết thư viện đó, nên mình cần làm thử nhanh trước.",
+   "collocations": [
+    "spike something",
+    "a technical spike",
+    "time-box a spike"
+   ]
+  },
+  {
+   "w": "Give or take a day",
+   "pos": "phrase",
+   "ipa": "/ˈɡɪv ər ˈteɪk ə ˈdeɪ/",
+   "vi": "xê dịch một ngày",
+   "explain": "Give or take nghĩa là có thể nhiều hơn hoặc ít hơn một chút so với con số vừa nói.",
+   "example": "The migration will take three days, give or take a day.",
+   "exampleVi": "Việc migration sẽ mất ba ngày, xê dịch một ngày.",
+   "collocations": [
+    "give or take",
+    "give or take a few minutes",
+    "more or less"
+   ]
+  },
+  {
+   "w": "What's the deadline",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʌts ðə ˈdedlaɪn/",
+   "vi": "hạn chót là khi nào",
+   "explain": "Hỏi về hạn chót để biết mức độ gấp và có bao nhiêu thời gian.",
+   "example": "Before I agree, what's the deadline for this report?",
+   "exampleVi": "Trước khi nhận, cho mình hỏi hạn chót của báo cáo này là khi nào?",
+   "collocations": [
+    "meet a deadline",
+    "a tight deadline",
+    "miss the deadline"
+   ]
+  },
+  {
+   "w": "I'll get back to you by tomorrow",
+   "pos": "sentence pattern",
+   "ipa": "/aɪl ˌɡet ˈbæk tə juː baɪ təˈmɑːroʊ/",
+   "vi": "chậm nhất ngày mai tôi sẽ báo lại",
+   "explain": "Hẹn thời điểm cụ thể sẽ trả lời; by nghĩa là không muộn hơn.",
+   "example": "I need to check with my team, but I'll get back to you by tomorrow.",
+   "exampleVi": "Mình cần hỏi lại team, nhưng chậm nhất ngày mai mình sẽ báo lại.",
+   "collocations": [
+    "get back to someone",
+    "by tomorrow",
+    "by the end of the day"
+   ]
+  },
+  {
+   "w": "ambushing",
+   "pos": "verb",
+   "ipa": "/ˈæmbʊʃɪŋ/",
+   "vi": "chặn hỏi bất ngờ",
+   "explain": "Nghĩa đen là phục kích; nói vui khi mình bất ngờ chặn ai đó lại để hỏi việc.",
+   "example": "Sorry for ambushing you, but I need one quick answer.",
+   "exampleVi": "Xin lỗi vì chặn hỏi bất ngờ, nhưng mình cần một câu trả lời nhanh.",
+   "collocations": [
+    "ambush someone",
+    "feel ambushed",
+    "catch someone off guard"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spike (software development) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Spike_(software_development)",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

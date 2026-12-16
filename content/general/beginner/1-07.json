@@ -56,28 +56,28 @@
   },
   {
    "s": "B",
-   "en": "Me too. What's your favorite season?",
-   "vi": "Mình cũng vậy. Mùa yêu thích của bạn là gì?"
+   "en": "Me too. Do you like this sunny weather?",
+   "vi": "Mình cũng vậy. Bạn có thích trời nắng thế này không?"
   },
   {
    "s": "A",
-   "en": "I love spring. It's warm and the flowers are beautiful.",
-   "vi": "Mình thích mùa xuân. Trời ấm và hoa rất đẹp."
+   "en": "I love it! It's perfect for the beach.",
+   "vi": "Mình mê lắm! Đi biển thì tuyệt."
   },
   {
    "s": "B",
-   "en": "I like fall. It's cool and dry.",
-   "vi": "Mình thích mùa thu. Trời mát và khô ráo."
+   "en": "Really? I think it's a bit too hot for me.",
+   "vi": "Thật à? Mình thấy hơi nóng quá."
   },
   {
    "s": "A",
-   "en": "Do you like summer? It's sunny every day.",
-   "vi": "Bạn có thích mùa hè không? Ngày nào cũng nắng."
+   "en": "Too hot? It's not that bad!",
+   "vi": "Nóng quá á? Đâu đến nỗi tệ vậy!"
   },
   {
    "s": "B",
-   "en": "No, summer here is too hot for me.",
-   "vi": "Không, mùa hè ở đây nóng quá với mình."
+   "en": "Maybe for you. I'm already sweating!",
+   "vi": "Với bạn thì vậy. Mình đổ mồ hôi rồi đây này!"
   },
   {
    "s": "A",
@@ -92,44 +92,116 @@
  ],
  "vocab": [
   {
-   "w": "weather",
-   "ipa": "/ˈweðər/",
-   "vi": "thời tiết"
+   "w": "What's the weather like",
+   "pos": "phrase",
+   "ipa": "/ˌwʌts ðə ˈweðər laɪk/",
+   "vi": "Thời tiết thế nào",
+   "explain": "Câu hỏi phổ biến nhất về thời tiết.",
+   "example": "I'm going to Da Lat. What's the weather like there?",
+   "exampleVi": "Mình sắp đi Đà Lạt. Thời tiết ở đó thế nào?",
+   "collocations": [
+    "What's the weather like today?",
+    "What's it like outside?",
+    "nice weather"
+   ]
   },
   {
-   "w": "sunny",
-   "ipa": "/ˈsʌni/",
-   "vi": "có nắng"
+   "w": "changes a lot",
+   "pos": "phrase",
+   "ipa": "/ˈtʃeɪndʒɪz ə ˈlɑːt/",
+   "vi": "thay đổi nhiều",
+   "explain": "Nói về thứ gì đó hay thay đổi, không ổn định.",
+   "example": "This city changes a lot every year.",
+   "exampleVi": "Thành phố này mỗi năm thay đổi nhiều lắm.",
+   "collocations": [
+    "changes a lot",
+    "change quickly",
+    "a big change"
+   ]
   },
   {
-   "w": "rainy",
-   "ipa": "/ˈreɪni/",
-   "vi": "có mưa"
+   "w": "I think so",
+   "pos": "phrase",
+   "ipa": "/aɪ ˈθɪŋk soʊ/",
+   "vi": "Mình nghĩ là vậy",
+   "explain": "Câu trả lời 'có' nhưng không chắc chắn hoàn toàn.",
+   "example": "Is the shop open now? — I think so.",
+   "exampleVi": "Giờ cửa hàng mở chưa? — Mình nghĩ là mở rồi.",
+   "collocations": [
+    "I think so",
+    "I don't think so",
+    "I hope so"
+   ]
   },
   {
-   "w": "cloudy",
-   "ipa": "/ˈklaʊdi/",
-   "vi": "nhiều mây"
+   "w": "The forecast says",
+   "pos": "phrase",
+   "ipa": "/ðə ˈfɔːrkæst ˌsez/",
+   "vi": "Dự báo nói",
+   "explain": "Dùng để dẫn thông tin từ bản tin dự báo thời tiết.",
+   "example": "The forecast says it will be sunny all week.",
+   "exampleVi": "Dự báo nói cả tuần trời sẽ nắng.",
+   "collocations": [
+    "the weather forecast",
+    "the forecast says",
+    "check the forecast"
+   ]
   },
   {
-   "w": "cold",
-   "ipa": "/koʊld/",
-   "vi": "lạnh"
+   "w": "a bit too hot",
+   "pos": "phrase",
+   "ipa": "/ə ˈbɪt tuː ˈhɑːt/",
+   "vi": "hơi nóng quá",
+   "explain": "'a bit too + tính từ' để phàn nàn nhẹ nhàng, lịch sự.",
+   "example": "This soup is a bit too hot. Let's wait.",
+   "exampleVi": "Súp này hơi nóng quá. Chờ chút đã.",
+   "collocations": [
+    "a bit too hot",
+    "a bit too cold",
+    "too hot for me"
+   ]
   },
   {
-   "w": "umbrella",
-   "ipa": "/ʌmˈbrelə/",
-   "vi": "cái ô, cái dù"
+   "w": "not that bad",
+   "pos": "phrase",
+   "ipa": "/ˌnɑːt ˈðæt ˈbæd/",
+   "vi": "đâu đến nỗi tệ",
+   "explain": "Nói rằng điều gì đó không tệ như người kia nghĩ.",
+   "example": "The test was not that bad. I finished early.",
+   "exampleVi": "Bài kiểm tra đâu đến nỗi tệ. Mình làm xong sớm.",
+   "collocations": [
+    "It's not that bad",
+    "not that hard",
+    "not that far"
+   ]
   },
   {
-   "w": "season",
-   "ipa": "/ˈsiːzən/",
-   "vi": "mùa"
+   "w": "Not really",
+   "pos": "phrase",
+   "ipa": "/ˌnɑːt ˈrɪli/",
+   "vi": "Không hẳn",
+   "explain": "Câu trả lời 'không' nhẹ nhàng, lịch sự.",
+   "example": "Are you hungry? — Not really. I had a big lunch.",
+   "exampleVi": "Bạn đói không? — Không hẳn. Mình ăn trưa no rồi.",
+   "collocations": [
+    "Not really",
+    "not really hungry",
+    "Yes, really"
+   ]
   },
   {
-   "w": "fall",
-   "ipa": "/fɔːl/",
-   "vi": "mùa thu (Anh Mỹ)"
+   "w": "Let's go and get",
+   "pos": "phrase",
+   "ipa": "/ˌlets ˌɡoʊ ən ˈɡet/",
+   "vi": "Mình đi mua/ăn … đi",
+   "explain": "Câu rủ rê thân mật: 'Let's go and get + món ăn/đồ uống'.",
+   "example": "I'm so thirsty. Let's go and get a cold drink.",
+   "exampleVi": "Mình khát quá. Đi mua đồ uống lạnh đi.",
+   "collocations": [
+    "Let's go and get coffee",
+    "go and get lunch",
+    "Let's get some food"
+   ]
   }
  ],
  "sources": [],
@@ -139,5 +211,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

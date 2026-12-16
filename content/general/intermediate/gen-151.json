@@ -1,0 +1,255 @@
+{
+ "id": "gen-151",
+ "area": "general",
+ "group": "intermediate",
+ "order": 251,
+ "level": "intermediate",
+ "topic": "travel",
+ "title": "Your train has been cancelled",
+ "titleVi": "Chuyến tàu của bạn đã bị hủy",
+ "scenario": "At a station ticket desk, Trang learns her train is cancelled; she asks about options, a refund and a hotel voucher, and takes a later bus with a seat booking.",
+ "tags": [
+  "travel",
+  "train",
+  "cancellation",
+  "refund",
+  "customer service"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Passenger",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Mike",
+   "gender": "male",
+   "role": "Ticket desk clerk",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Excuse me, the board says my train to Boston is cancelled. Is that right?",
+   "vi": "Xin lỗi anh, bảng thông báo ghi chuyến tàu đi Boston của tôi bị hủy. Có đúng không anh?"
+  },
+  {
+   "s": "B",
+   "en": "I'm afraid so. There's a signal problem up the line, so the seven fifteen isn't running.",
+   "vi": "Rất tiếc là đúng vậy. Có sự cố tín hiệu trên tuyến, nên chuyến bảy giờ mười lăm không chạy được."
+  },
+  {
+   "s": "A",
+   "en": "Oh no. I have a job interview there at nine tomorrow morning. What are my options?",
+   "vi": "Trời ơi. Chín giờ sáng mai tôi có buổi phỏng vấn xin việc ở đó. Giờ tôi có những lựa chọn nào?"
+  },
+  {
+   "s": "B",
+   "en": "Well, you can wait for the first train tomorrow, or there's a replacement bus tonight.",
+   "vi": "Dạ, chị có thể đợi chuyến tàu đầu tiên sáng mai, hoặc tối nay có xe buýt thay thế."
+  },
+  {
+   "s": "A",
+   "en": "Is there a later train tonight? Even a slow one would be fine.",
+   "vi": "Tối nay còn chuyến tàu nào muộn hơn không anh? Tàu chậm cũng được."
+  },
+  {
+   "s": "B",
+   "en": "Not tonight, sorry. The whole line is closed until the engineers fix it, probably around midnight.",
+   "vi": "Tối nay thì không, xin lỗi chị. Cả tuyến đóng cho đến khi kỹ sư sửa xong, chắc khoảng nửa đêm."
+  },
+  {
+   "s": "A",
+   "en": "That's a shame. And when does the first train leave tomorrow?",
+   "vi": "Tiếc thật. Vậy chuyến đầu tiên sáng mai mấy giờ chạy?"
+  },
+  {
+   "s": "B",
+   "en": "Six ten, arriving at eight forty. That's cutting it close for a nine o'clock interview.",
+   "vi": "Sáu giờ mười, tới nơi lúc tám giờ bốn mươi. Vậy thì hơi sát giờ cho buổi phỏng vấn lúc chín giờ."
+  },
+  {
+   "s": "A",
+   "en": "Way too close. If I wait, can I get a hotel voucher for tonight?",
+   "vi": "Sát quá. Nếu tôi đợi thì tôi có được phiếu ở khách sạn tối nay không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, because the cancellation is on our side. But the hotels near the station are filling up fast.",
+   "vi": "Có ạ, vì việc hủy chuyến là do phía chúng tôi. Nhưng khách sạn gần ga đang kín phòng nhanh lắm."
+  },
+  {
+   "s": "A",
+   "en": "Hmm. What about the bus? When does it get in?",
+   "vi": "Hừm. Còn xe buýt thì sao? Mấy giờ thì tới nơi?"
+  },
+  {
+   "s": "B",
+   "en": "It leaves at nine thirty and gets to Boston around one. Let me double-check. Yes, one fifteen.",
+   "vi": "Xe chạy lúc chín giờ rưỡi và tới Boston khoảng một giờ sáng. Để tôi kiểm tra lại. Đúng rồi, một giờ mười lăm."
+  },
+  {
+   "s": "A",
+   "en": "That's late, but at least I'd wake up in the right city. Can I get a refund on my ticket?",
+   "vi": "Muộn thật, nhưng ít ra sáng ra tôi đã ở đúng thành phố. Tôi có được hoàn tiền vé không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, a full refund. And the bus is free for anyone who was booked on the cancelled train.",
+   "vi": "Có ạ, được hoàn tiền toàn bộ. Và xe buýt miễn phí cho tất cả hành khách đã đặt vé chuyến tàu bị hủy."
+  },
+  {
+   "s": "A",
+   "en": "Great. But won't the bus be packed with everyone from the train? Is there anything you can do?",
+   "vi": "Tuyệt. Nhưng xe buýt chắc sẽ chật kín người từ chuyến tàu nhỉ? Anh có cách nào giúp tôi không?"
+  },
+  {
+   "s": "B",
+   "en": "I can reserve a seat for you right now. How about seat twelve, near the front?",
+   "vi": "Tôi có thể đặt chỗ cho chị ngay bây giờ. Ghế số mười hai, gần phía trước, được không ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Perfect. I'll take the bus, then. Where does it leave from?",
+   "vi": "Tuyệt quá. Vậy tôi đi xe buýt. Xe đón ở đâu vậy anh?"
+  },
+  {
+   "s": "B",
+   "en": "Outside the main entrance, bay three. Here's your seat booking and the refund form.",
+   "vi": "Ngay bên ngoài cổng chính, bến số ba. Đây là phiếu đặt chỗ và đơn hoàn tiền của chị."
+  },
+  {
+   "s": "A",
+   "en": "Thanks so much. You've basically saved my interview.",
+   "vi": "Cảm ơn anh nhiều lắm. Coi như anh đã cứu buổi phỏng vấn của tôi rồi."
+  },
+  {
+   "s": "B",
+   "en": "Good luck tomorrow. And try to get some sleep on the bus.",
+   "vi": "Chúc chị mai may mắn. Cố ngủ một chút trên xe nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "What are my options?",
+   "pos": "sentence pattern",
+   "ipa": "/ˌwʌt ɑːr maɪ ˈɑːpʃənz/",
+   "vi": "tôi có những lựa chọn nào?",
+   "explain": "Câu hỏi lịch sự khi gặp sự cố và muốn biết có những cách giải quyết nào.",
+   "example": "The hotel is fully booked tonight, so what are my options?",
+   "exampleVi": "Khách sạn kín phòng tối nay rồi, vậy tôi có những lựa chọn nào?",
+   "collocations": [
+    "explore your options",
+    "weigh up the options",
+    "keep your options open"
+   ]
+  },
+  {
+   "w": "Is there a later train",
+   "pos": "question",
+   "ipa": "/ɪz ðer ə ˈleɪtər treɪn/",
+   "vi": "có chuyến tàu muộn hơn không",
+   "explain": "Hỏi xem còn chuyến nào sau đó không khi bạn lỡ hoặc không đi được chuyến hiện tại.",
+   "example": "We just missed the last bus. Is there a later train to the airport?",
+   "exampleVi": "Mình vừa lỡ chuyến xe buýt cuối. Có chuyến tàu nào muộn hơn ra sân bay không?",
+   "collocations": [
+    "a later flight",
+    "catch a later train",
+    "an earlier train"
+   ]
+  },
+  {
+   "w": "That's a shame.",
+   "pos": "expression",
+   "ipa": "/ðæts ə ˈʃeɪm/",
+   "vi": "tiếc thật",
+   "explain": "Cách bày tỏ sự tiếc nuối nhẹ nhàng khi nghe một tin không vui.",
+   "example": "You can't come to the picnic on Sunday? That's a shame.",
+   "exampleVi": "Chủ nhật bạn không đi dã ngoại được à? Tiếc thật.",
+   "collocations": [
+    "what a shame",
+    "it's a real shame",
+    "such a shame"
+   ]
+  },
+  {
+   "w": "cutting it close",
+   "pos": "idiom",
+   "ipa": "/ˈkʌtɪŋ ɪt ˈkloʊs/",
+   "vi": "sát giờ, không còn dư thời gian",
+   "explain": "Để thời gian quá sát, gần như không còn khoảng dư nào nếu có trục trặc.",
+   "example": "Leaving at seven for an eight o'clock flight is really cutting it close.",
+   "exampleVi": "Bảy giờ mới đi cho chuyến bay tám giờ thì sát giờ thật đấy.",
+   "collocations": [
+    "cut it close",
+    "cutting it a bit close",
+    "cutting it fine"
+   ]
+  },
+  {
+   "w": "Let me double-check.",
+   "pos": "expression",
+   "ipa": "/let mi ˌdʌbəl ˈtʃek/",
+   "vi": "để tôi kiểm tra lại",
+   "explain": "Nói khi bạn muốn xem lại thông tin cho chắc chắn trước khi trả lời.",
+   "example": "I think the pharmacy closes at eight, but let me double-check.",
+   "exampleVi": "Tôi nghĩ nhà thuốc đóng cửa lúc tám giờ, nhưng để tôi kiểm tra lại.",
+   "collocations": [
+    "double-check the details",
+    "double-check the time",
+    "double-check with someone"
+   ]
+  },
+  {
+   "w": "Can I get a refund",
+   "pos": "question",
+   "ipa": "/kən aɪ ɡet ə ˈriːfʌnd/",
+   "vi": "tôi có được hoàn tiền không",
+   "explain": "Câu hỏi tự nhiên, ngắn gọn khi muốn lấy lại tiền cho một dịch vụ hoặc món hàng.",
+   "example": "The concert was cancelled. Can I get a refund for both tickets?",
+   "exampleVi": "Buổi hòa nhạc bị hủy rồi. Tôi có được hoàn tiền cả hai vé không?",
+   "collocations": [
+    "a full refund",
+    "a partial refund",
+    "ask for a refund"
+   ]
+  },
+  {
+   "w": "Is there anything you can do?",
+   "pos": "question",
+   "ipa": "/ɪz ðer ˈeniθɪŋ ju kən ˈduː/",
+   "vi": "anh/chị có giúp được gì không?",
+   "explain": "Nhờ nhân viên tìm cách giúp mình một cách lịch sự, không đòi hỏi.",
+   "example": "My card has been blocked and I need to pay rent today. Is there anything you can do?",
+   "exampleVi": "Thẻ của tôi bị khóa mà hôm nay tôi phải trả tiền nhà. Anh có giúp được gì không?",
+   "collocations": [
+    "anything I can do",
+    "nothing we can do",
+    "do what you can"
+   ]
+  },
+  {
+   "w": "I'll take the bus, then.",
+   "pos": "sentence pattern",
+   "ipa": "/aɪl ˈteɪk ðə ˈbʌs ðen/",
+   "vi": "vậy tôi đi xe buýt",
+   "explain": "'Then' ở cuối câu dùng để chốt lựa chọn sau khi đã nghe các phương án.",
+   "example": "The taxi costs forty dollars? I'll take the bus, then.",
+   "exampleVi": "Taxi tốn bốn mươi đô à? Vậy tôi đi xe buýt.",
+   "collocations": [
+    "take the train",
+    "take a taxi",
+    "I'll go with that, then"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

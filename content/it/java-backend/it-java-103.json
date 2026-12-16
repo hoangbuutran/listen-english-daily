@@ -1,0 +1,299 @@
+{
+ "id": "it-java-103",
+ "area": "it",
+ "group": "java-backend",
+ "order": 103,
+ "level": "upper-intermediate",
+ "topic": "security-reliability",
+ "title": "A critical CVE on a Friday",
+ "titleVi": "Lỗ hổng nghiêm trọng vào chiều thứ sáu",
+ "scenario": "On Friday afternoon a scanner flags a critical CVE in a transitive JSON library; a developer and a tech lead check the dependency tree, override the version in the BOM and decide how to tell stakeholders.",
+ "tags": [
+  "cve",
+  "dependencies",
+  "maven",
+  "bom",
+  "hotfix",
+  "security"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Rachel, just a heads-up. The dependency scanner flagged a critical CVE about ten minutes ago.",
+   "vi": "Chị Rachel, em báo trước một chuyện. Công cụ quét dependency vừa đánh dấu một lỗ hổng CVE mức nghiêm trọng khoảng mười phút trước."
+  },
+  {
+   "s": "B",
+   "en": "On a Friday afternoon, of course. Which library is it?",
+   "vi": "Đúng chiều thứ sáu, tất nhiên rồi. Thư viện nào vậy em?"
+  },
+  {
+   "s": "A",
+   "en": "A JSON parser. We don't use it directly; it comes in through the PDF export library.",
+   "vi": "Một thư viện parse JSON. Mình không dùng trực tiếp, nó đi kèm qua thư viện xuất PDF."
+  },
+  {
+   "s": "B",
+   "en": "Okay, let's not panic. How exposed are we? Can the vulnerable code even be reached?",
+   "vi": "Được rồi, đừng hoảng. Mình bị lộ tới mức nào? Đoạn code bị lỗi có chạy tới được không?"
+  },
+  {
+   "s": "A",
+   "en": "The bug is in a feature that turns untrusted input into arbitrary Java types. I haven't found where we enable it, but I can't rule it out yet.",
+   "vi": "Lỗi nằm ở một tính năng biến dữ liệu đầu vào không tin cậy thành kiểu Java tùy ý. Em chưa thấy chỗ nào mình bật nó, nhưng cũng chưa loại trừ được."
+  },
+  {
+   "s": "B",
+   "en": "And which services pull the library in?",
+   "vi": "Thế những service nào kéo thư viện đó vào?"
+  },
+  {
+   "s": "A",
+   "en": "I ran the Maven dependency tree on all of them. Three have it, and one is the public invoice API.",
+   "vi": "Em chạy Maven dependency tree cho tất cả rồi. Có ba service dính, trong đó có invoice API public."
+  },
+  {
+   "s": "B",
+   "en": "That's the one that worries me. Is there a fixed version yet?",
+   "vi": "Đó là cái làm chị lo nhất. Đã có bản vá chưa?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, a patch release came out this morning. Same minor version, so it should be a drop-in replacement.",
+   "vi": "Có rồi, sáng nay họ ra bản patch. Cùng minor version, nên chắc thay thẳng vào được."
+  },
+  {
+   "s": "B",
+   "en": "Then we don't have to wait for the PDF library to catch up. We can override the version in our BOM.",
+   "say": "Then we don't have to wait for the PDF library to catch up. We can override the version in our B O M.",
+   "vi": "Vậy mình không cần chờ thư viện PDF cập nhật theo. Mình có thể override version trong BOM của mình."
+  },
+  {
+   "s": "A",
+   "en": "That's my plan. One line in the parent POM's dependency management, and all three services pick it up.",
+   "say": "That's my plan. One line in the parent pom's dependency management, and all three services pick it up.",
+   "vi": "Em cũng tính vậy. Thêm một dòng vào phần dependency management của parent POM là cả ba service đều nhận bản mới."
+  },
+  {
+   "s": "B",
+   "en": "Good. Can we loop in security before we ship anything? They'll want to confirm how serious it is for us.",
+   "vi": "Tốt. Mình kéo team security vào trước khi ship được không? Họ sẽ muốn xác nhận mức độ nghiêm trọng với mình."
+  },
+  {
+   "s": "A",
+   "en": "I've already pinged them. I want to flag something, though. The PDF tests are thin, so we could break exports without noticing.",
+   "vi": "Em đã nhắn họ rồi. Nhưng em muốn lưu ý một chuyện. Test cho phần PDF khá sơ sài, nên mình có thể làm hỏng chức năng xuất file mà không hay biết."
+  },
+  {
+   "s": "B",
+   "en": "Then test the exports by hand on staging, with a few real invoices from last month.",
+   "vi": "Vậy em test tay phần xuất file trên staging, dùng vài hóa đơn thật của tháng trước."
+  },
+  {
+   "s": "A",
+   "en": "Will do. So do we ship tonight, or wait until Monday?",
+   "vi": "Dạ được. Vậy mình ship tối nay hay chờ tới thứ Hai?"
+  },
+  {
+   "s": "B",
+   "en": "If the public API might be reachable, a whole weekend is too long. Better safe than sorry. Let's go with the hotfix tonight.",
+   "vi": "Nếu API public có khả năng bị khai thác thì chờ nguyên cuối tuần là quá lâu. Cẩn tắc vô áy náy. Mình chốt làm hotfix tối nay."
+  },
+  {
+   "s": "A",
+   "en": "Okay. And what do we tell stakeholders? Account managers will hear about it from customers.",
+   "vi": "Được ạ. Còn mình nói gì với các bên liên quan? Mấy bạn account manager sẽ nghe khách hàng hỏi."
+  },
+  {
+   "s": "B",
+   "en": "A short note: we found it, patched it the same day, and saw no signs of an attack. But only if the logs back that up.",
+   "vi": "Một ghi chú ngắn: mình phát hiện ra, vá ngay trong ngày, và không thấy dấu hiệu bị tấn công. Nhưng chỉ khi log chứng minh được điều đó."
+  },
+  {
+   "s": "A",
+   "en": "Fair. I'll search the access logs for suspicious payloads before we send anything.",
+   "vi": "Hợp lý. Em sẽ lục access log tìm payload đáng ngờ trước khi gửi gì đi."
+  },
+  {
+   "s": "B",
+   "en": "Perfect. I'll call the security lead now and keep you posted on what she says.",
+   "vi": "Tuyệt. Chị gọi trưởng nhóm security ngay đây, có gì chị sẽ cập nhật cho em."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "just a heads-up",
+   "pos": "phrase",
+   "ipa": "/dʒʌst ə ˈhedz ʌp/",
+   "vi": "báo trước một tiếng",
+   "explain": "Câu mở đầu để báo sớm cho ai đó biết một chuyện có thể ảnh hưởng tới họ.",
+   "example": "Just a heads-up: the staging database will be down tonight.",
+   "exampleVi": "Báo trước một tiếng: tối nay database staging sẽ tạm dừng.",
+   "collocations": [
+    "give someone a heads-up",
+    "a quick heads-up",
+    "thanks for the heads-up"
+   ]
+  },
+  {
+   "w": "Let's not panic",
+   "pos": "phrase",
+   "ipa": "/lets ˈnɑːt ˈpænɪk/",
+   "vi": "đừng hoảng",
+   "explain": "Trấn an mọi người để bình tĩnh xem xét vấn đề.",
+   "example": "Let's not panic; the backup from last night is fine.",
+   "exampleVi": "Đừng hoảng, bản backup tối qua vẫn ổn.",
+   "collocations": [
+    "don't panic",
+    "no need to panic",
+    "stay calm"
+   ]
+  },
+  {
+   "w": "How exposed are we?",
+   "pos": "phrase",
+   "ipa": "/ˈhaʊ ɪkˈspoʊzd ɑːr wi/",
+   "vi": "mình bị lộ, bị ảnh hưởng tới mức nào?",
+   "explain": "Hỏi mức độ rủi ro hay thiệt hại có thể xảy ra với hệ thống của mình.",
+   "example": "The vendor got hacked. How exposed are we?",
+   "exampleVi": "Nhà cung cấp bị hack rồi. Mình bị ảnh hưởng tới mức nào?",
+   "collocations": [
+    "exposed to risk",
+    "our exposure",
+    "limit exposure"
+   ]
+  },
+  {
+   "w": "rule it out",
+   "pos": "phrasal verb",
+   "ipa": "/ˈruːl ɪt ˈaʊt/",
+   "vi": "loại trừ khả năng đó",
+   "explain": "Khẳng định một khả năng là không xảy ra, sau khi đã kiểm tra.",
+   "example": "It's probably not the network, but I can't rule it out.",
+   "exampleVi": "Chắc không phải do mạng, nhưng mình chưa loại trừ được.",
+   "collocations": [
+    "rule out a cause",
+    "can't rule it out",
+    "rule something out completely"
+   ]
+  },
+  {
+   "w": "drop-in replacement",
+   "pos": "noun phrase",
+   "ipa": "/ˈdrɑːp ɪn rɪˈpleɪsmənt/",
+   "vi": "bản thay thế trực tiếp, không cần sửa code",
+   "explain": "Thứ có thể thay vào chỗ cái cũ mà không phải đổi gì thêm.",
+   "example": "The new driver is a drop-in replacement for the old one.",
+   "exampleVi": "Driver mới thay thẳng được cho driver cũ, không cần sửa gì.",
+   "collocations": [
+    "a drop-in replacement for",
+    "drop it in",
+    "fully compatible"
+   ]
+  },
+  {
+   "w": "loop in",
+   "pos": "phrasal verb",
+   "ipa": "/ˌluːp ˈɪn/",
+   "vi": "kéo ai đó vào cuộc trao đổi",
+   "explain": "Thêm một người hoặc một nhóm vào cuộc thảo luận để họ nắm thông tin.",
+   "example": "Can you loop in the database team before we change the schema?",
+   "exampleVi": "Bạn kéo team database vào trước khi mình đổi schema được không?",
+   "collocations": [
+    "loop someone in",
+    "keep someone in the loop",
+    "loop in the team"
+   ]
+  },
+  {
+   "w": "I want to flag something",
+   "pos": "phrase",
+   "ipa": "/aɪ ˈwɑːnt tə ˈflæɡ ˈsʌmθɪŋ/",
+   "vi": "tôi muốn lưu ý một chuyện",
+   "explain": "Cách lịch sự để nêu một rủi ro hay vấn đề mà người khác có thể chưa thấy.",
+   "example": "I want to flag something: the contract ends next month.",
+   "exampleVi": "Tôi muốn lưu ý một chuyện: hợp đồng hết hạn vào tháng sau.",
+   "collocations": [
+    "flag a risk",
+    "flag it early",
+    "raise a concern"
+   ]
+  },
+  {
+   "w": "Better safe than sorry",
+   "pos": "idiom",
+   "ipa": "/ˈbetər ˈseɪf ðən ˈsɑːri/",
+   "vi": "cẩn tắc vô áy náy",
+   "explain": "Thà làm thêm một bước an toàn còn hơn để xảy ra chuyện.",
+   "example": "I'll take a backup before the upgrade. Better safe than sorry.",
+   "exampleVi": "Mình sẽ backup trước khi nâng cấp. Cẩn tắc vô áy náy.",
+   "collocations": [
+    "just to be safe",
+    "play it safe",
+    "err on the side of caution"
+   ]
+  },
+  {
+   "w": "Let's go with the hotfix",
+   "pos": "phrase",
+   "ipa": "/lets ˈɡoʊ wɪð ðə ˈhɑːtfɪks/",
+   "vi": "mình chốt làm hotfix",
+   "explain": "Chốt phương án vá nóng ngay thay vì chờ bản release thường.",
+   "example": "The bug blocks payments, so let's go with the hotfix.",
+   "exampleVi": "Lỗi này chặn thanh toán, nên mình chốt làm hotfix.",
+   "collocations": [
+    "ship a hotfix",
+    "a hotfix release",
+    "go with plan B"
+   ]
+  },
+  {
+   "w": "keep you posted",
+   "pos": "phrase",
+   "ipa": "/ˈkiːp juː ˈpoʊstɪd/",
+   "vi": "cập nhật tình hình cho bạn",
+   "explain": "Hứa sẽ báo tin mới khi có tiến triển.",
+   "example": "I'm still waiting for the vendor, but I'll keep you posted.",
+   "exampleVi": "Mình vẫn đang chờ bên nhà cung cấp, nhưng có gì mình sẽ cập nhật cho bạn.",
+   "collocations": [
+    "keep me posted",
+    "keep everyone posted",
+    "post an update"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Vulnerable Dependency Management Cheat Sheet — OWASP Cheat Sheet Series",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Boot Maven Plugin: Using the Plugin (overriding managed versions)",
+   "url": "https://docs.spring.io/spring-boot/maven-plugin/using.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

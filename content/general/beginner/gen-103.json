@@ -1,0 +1,263 @@
+{
+ "id": "gen-103",
+ "area": "general",
+ "group": "beginner",
+ "order": 203,
+ "level": "beginner",
+ "topic": null,
+ "title": "Is this the right bus?",
+ "titleVi": "Đây có phải đúng xe buýt không?",
+ "scenario": "At a bus stop in a new city, Khoa asks a woman if the number twelve goes to the train station; she says he needs the other side of the road and tells him where to get off.",
+ "tags": [
+  "bus",
+  "asking for help",
+  "travel",
+  "city"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Visitor",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Karen",
+   "gender": "female",
+   "role": "Local woman",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Excuse me, does this bus go to the train station?",
+   "vi": "Xin lỗi chị, xe buýt này có đi ga tàu không ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Which one? The number twelve?",
+   "vi": "Xe nào? Số mười hai à?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. Is this the right bus? I'm new here.",
+   "vi": "Vâng. Có đúng xe không chị? Tôi mới đến đây."
+  },
+  {
+   "s": "B",
+   "en": "It's the right bus, but the wrong side.",
+   "vi": "Đúng xe rồi, nhưng sai bên đường."
+  },
+  {
+   "s": "A",
+   "en": "Sorry? The wrong side?",
+   "vi": "Dạ? Sai bên ạ?"
+  },
+  {
+   "s": "B",
+   "en": "From here, it goes to the beach.",
+   "vi": "Đứng bên này thì nó chạy ra biển."
+  },
+  {
+   "s": "B",
+   "en": "You need the other side of the road.",
+   "vi": "Anh phải sang bên kia đường."
+  },
+  {
+   "s": "A",
+   "en": "Oh! So that stop over there, by the bank?",
+   "vi": "Ồ! Vậy là trạm đằng kia, cạnh ngân hàng ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, that's it. Same number, other direction.",
+   "vi": "Đúng rồi. Cùng số xe, nhưng chiều ngược lại."
+  },
+  {
+   "s": "A",
+   "en": "Thanks. How many stops?",
+   "vi": "Cảm ơn chị. Đi mấy trạm ạ?"
+  },
+  {
+   "s": "B",
+   "en": "About six, I think. Around twenty minutes.",
+   "vi": "Khoảng sáu trạm, chắc vậy. Tầm hai mươi phút."
+  },
+  {
+   "s": "A",
+   "en": "And where do I get off?",
+   "vi": "Thế tôi xuống ở đâu ạ?"
+  },
+  {
+   "s": "B",
+   "en": "At the last stop. The station is right there.",
+   "vi": "Ở trạm cuối. Ga ở ngay đó."
+  },
+  {
+   "s": "A",
+   "en": "The last stop. Is that right?",
+   "vi": "Trạm cuối. Đúng không chị?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. You can't miss it.",
+   "vi": "Đúng. Không lạc được đâu."
+  },
+  {
+   "s": "A",
+   "en": "Sorry to bother you, but do I pay on the bus?",
+   "vi": "Xin lỗi làm phiền chị, nhưng trả tiền trên xe ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, two dollars. Have some coins ready.",
+   "vi": "Đúng rồi, hai đô. Anh chuẩn bị sẵn tiền xu nhé."
+  },
+  {
+   "s": "A",
+   "en": "Great. Thanks a lot!",
+   "vi": "Tốt quá. Cảm ơn chị nhiều!"
+  },
+  {
+   "s": "B",
+   "en": "Oh, look, your bus is coming. Quick!",
+   "vi": "Ơ, nhìn kìa, xe của anh tới rồi. Nhanh lên!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Excuse me, does this bus go to",
+   "pos": "expression",
+   "ipa": "/ɪkˈskjuːz miː dʌz ðɪs bʌs ɡoʊ tuː/",
+   "vi": "xin lỗi, xe buýt này có đi... không?",
+   "explain": "Câu hỏi lịch sự với người lạ để biết xe có đến nơi mình cần không.",
+   "example": "Excuse me, does this bus go to the city center?",
+   "exampleVi": "Xin lỗi, xe buýt này có đi trung tâm thành phố không?",
+   "collocations": [
+    "does this bus go to...",
+    "does this train go to...",
+    "excuse me, is this..."
+   ]
+  },
+  {
+   "w": "Is this the right bus",
+   "pos": "expression",
+   "ipa": "/ɪz ðɪs ðə raɪt bʌs/",
+   "vi": "đây có đúng xe không?",
+   "explain": "The right + danh từ: đúng cái mình cần.",
+   "example": "Is this the right bus for the zoo?",
+   "exampleVi": "Đây có đúng xe đi sở thú không?",
+   "collocations": [
+    "the right bus",
+    "the right way",
+    "the wrong bus"
+   ]
+  },
+  {
+   "w": "the other side of the road",
+   "pos": "noun phrase",
+   "ipa": "/ðiː ˈʌðər saɪd əv ðə roʊd/",
+   "vi": "bên kia đường",
+   "explain": "Phía đối diện của con đường mình đang đứng.",
+   "example": "The pharmacy is on the other side of the road.",
+   "exampleVi": "Nhà thuốc ở bên kia đường.",
+   "collocations": [
+    "the other side of the road",
+    "cross the road",
+    "this side of the street"
+   ]
+  },
+  {
+   "w": "How many stops",
+   "pos": "expression",
+   "ipa": "/haʊ ˈmeni stɑːps/",
+   "vi": "mấy trạm?",
+   "explain": "Hỏi phải đi qua bao nhiêu trạm xe buýt hoặc tàu.",
+   "example": "How many stops is it to the museum?",
+   "exampleVi": "Đến bảo tàng là mấy trạm vậy?",
+   "collocations": [
+    "how many stops",
+    "three stops from here",
+    "the next stop"
+   ]
+  },
+  {
+   "w": "Where do I get off",
+   "pos": "expression",
+   "ipa": "/wer duː aɪ ɡet ɔːf/",
+   "vi": "tôi xuống ở đâu?",
+   "explain": "Get off là xuống xe buýt, tàu; ngược lại là get on.",
+   "example": "Where do I get off for the hospital?",
+   "exampleVi": "Muốn đến bệnh viện thì tôi xuống ở đâu?",
+   "collocations": [
+    "get off the bus",
+    "get on the bus",
+    "get off at the last stop"
+   ]
+  },
+  {
+   "w": "You can't miss it",
+   "pos": "expression",
+   "ipa": "/juː kænt mɪs ɪt/",
+   "vi": "dễ thấy lắm, không lạc được đâu",
+   "explain": "Câu nói khi chỉ đường để người nghe yên tâm là chỗ đó rất dễ tìm.",
+   "example": "The hotel is big and blue. You can't miss it.",
+   "exampleVi": "Khách sạn to, màu xanh. Không thể không thấy đâu.",
+   "collocations": [
+    "you can't miss it",
+    "easy to find",
+    "right in front of you"
+   ]
+  },
+  {
+   "w": "Is that right",
+   "pos": "expression",
+   "ipa": "/ɪz ðæt raɪt/",
+   "vi": "đúng không?",
+   "explain": "Nhắc lại thông tin rồi hỏi để chắc mình hiểu đúng.",
+   "example": "So the shop opens at nine. Is that right?",
+   "exampleVi": "Vậy là cửa hàng mở lúc chín giờ. Đúng không?",
+   "collocations": [
+    "is that right?",
+    "that's right",
+    "is that correct?"
+   ]
+  },
+  {
+   "w": "Sorry to bother you, but",
+   "pos": "expression",
+   "ipa": "/ˈsɑːri tə ˈbɑːðər juː bʌt/",
+   "vi": "xin lỗi làm phiền, nhưng...",
+   "explain": "Câu mở đầu lịch sự khi hỏi thêm hoặc nhờ người lạ.",
+   "example": "Sorry to bother you, but is this seat free?",
+   "exampleVi": "Xin lỗi làm phiền, nhưng ghế này có ai ngồi chưa?",
+   "collocations": [
+    "sorry to bother you",
+    "sorry to bother you again",
+    "I don't want to bother you"
+   ]
+  },
+  {
+   "w": "Thanks a lot",
+   "pos": "expression",
+   "ipa": "/θæŋks ə lɑːt/",
+   "vi": "cảm ơn nhiều",
+   "explain": "Lời cảm ơn thân thiện, phổ biến hằng ngày.",
+   "example": "You found my keys? Thanks a lot!",
+   "exampleVi": "Bạn tìm thấy chìa khoá của mình à? Cảm ơn nhiều!",
+   "collocations": [
+    "thanks a lot",
+    "thanks so much",
+    "thanks again"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

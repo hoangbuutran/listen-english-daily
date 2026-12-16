@@ -21,7 +21,7 @@
  "lines": [
   {
    "s": "A",
-   "en": "Did you catch the news this morning, Adam? They're planning to ban cars from the city centre.",
+   "en": "Did you catch the news this morning, Adam? They're planning to ban cars from the city center.",
    "vi": "Sáng nay anh có xem tin tức không, Adam? Họ định cấm ô tô vào trung tâm thành phố."
   },
   {
@@ -36,8 +36,8 @@
   },
   {
    "s": "B",
-   "en": "That's what the critics say, yet in other cities, footfall actually went up after similar bans.",
-   "vi": "Đó là điều những người phản đối nói, nhưng ở các thành phố khác, lượng người đi bộ qua lại thực tế còn tăng sau những lệnh cấm tương tự."
+   "en": "That's what the critics say, yet in some other cities, foot traffic actually went up after similar bans.",
+   "vi": "Đó là điều những người phản đối nói, nhưng ở một số thành phố khác, lượng người qua lại thực tế còn tăng sau những lệnh cấm tương tự."
   },
   {
    "s": "A",
@@ -46,8 +46,8 @@
   },
   {
    "s": "B",
-   "en": "There was a study in the article. Mind you, I'd take any single report with a pinch of salt.",
-   "vi": "Có một nghiên cứu trong bài báo. Nhưng tôi sẽ không tin hoàn toàn bất kỳ báo cáo đơn lẻ nào."
+   "en": "There was a study in the article. That said, I'd take any single study with a grain of salt.",
+   "vi": "Trong bài báo có dẫn một nghiên cứu. Dù vậy, tôi sẽ không tin tuyệt đối vào bất kỳ nghiên cứu đơn lẻ nào."
   },
   {
    "s": "A",
@@ -107,44 +107,144 @@
  ],
  "vocab": [
   {
+   "w": "Did you catch the news",
+   "pos": "sentence pattern",
+   "ipa": "/dɪd juː ˌkætʃ ðə ˈnuːz/",
+   "vi": "Bạn có xem tin chưa?",
+   "explain": "Catch ở đây nghĩa là kịp xem hoặc kịp nghe một chương trình, bản tin.",
+   "example": "Did you catch the news about the storm? Schools are closed tomorrow.",
+   "exampleVi": "Bạn xem tin về cơn bão chưa? Mai trường học đóng cửa đấy.",
+   "collocations": [
+    "catch the news",
+    "catch a show",
+    "catch the end of something"
+   ]
+  },
+  {
    "w": "long overdue",
-   "ipa": "/lɔŋ ˌoʊvərˈdu/",
-   "vi": "đáng lẽ phải làm từ lâu"
+   "pos": "adjective phrase",
+   "ipa": "/ˌlɔːŋ ˌoʊvərˈduː/",
+   "vi": "đáng lẽ phải làm từ lâu",
+   "explain": "Một việc cần thiết mà lẽ ra phải xảy ra từ lâu rồi.",
+   "example": "This kitchen renovation is long overdue.",
+   "exampleVi": "Căn bếp này lẽ ra phải sửa từ lâu rồi.",
+   "collocations": [
+    "a long-overdue change",
+    "long overdue for a break",
+    "be overdue"
+   ]
   },
   {
-   "w": "torn",
-   "ipa": "/tɔrn/",
-   "vi": "phân vân, giằng xé"
+   "w": "I'm torn",
+   "pos": "phrase",
+   "ipa": "/aɪm ˈtɔːrn/",
+   "vi": "tôi đang phân vân",
+   "explain": "Không quyết được vì cả hai lựa chọn đều có lý.",
+   "example": "I'm torn between the blue dress and the black one.",
+   "exampleVi": "Tôi phân vân giữa chiếc váy xanh và chiếc đen.",
+   "collocations": [
+    "torn between two options",
+    "feel torn",
+    "torn about something"
+   ]
   },
   {
-   "w": "footfall",
-   "ipa": "/ˈfʊtˌfɔl/",
-   "vi": "lượng khách đi bộ"
+   "w": "Is that so?",
+   "pos": "phrase",
+   "ipa": "/ˈɪz ðæt ˌsoʊ/",
+   "vi": "Vậy à?",
+   "explain": "Phản hồi khi nghe thông tin mới, thể hiện ngạc nhiên hoặc hơi nghi ngờ.",
+   "example": "He says he's never late. Is that so? I remember last Monday.",
+   "exampleVi": "Anh ta bảo chưa bao giờ đi trễ. Vậy à? Tôi nhớ thứ Hai tuần trước mà.",
+   "collocations": [
+    "Is that right?",
+    "Really?",
+    "You don't say."
+   ]
   },
   {
-   "w": "with a pinch of salt",
-   "ipa": "/wɪð ə pɪntʃ ʌv sɔlt/",
-   "vi": "không tin hoàn toàn"
+   "w": "That said",
+   "pos": "discourse marker",
+   "ipa": "/ˈðæt ˌsed/",
+   "vi": "dù vậy, nói vậy chứ",
+   "explain": "Dùng để đưa ra ý trái lại sau khi vừa nói một điều.",
+   "example": "The hotel was a bit old. That said, the staff were lovely.",
+   "exampleVi": "Khách sạn hơi cũ. Dù vậy, nhân viên rất dễ thương.",
+   "collocations": [
+    "having said that",
+    "even so",
+    "on the other hand"
+   ]
   },
   {
-   "w": "misleading",
-   "ipa": "/mɪsˈlidɪŋ/",
-   "vi": "gây hiểu lầm"
+   "w": "with a grain of salt",
+   "pos": "idiom",
+   "ipa": "/wɪð ə ˌɡreɪn əv ˈsɔːlt/",
+   "vi": "không tin hoàn toàn",
+   "explain": "Nghe nhưng giữ chút nghi ngờ, vì thông tin có thể không chính xác.",
+   "example": "Online reviews are useful, but take them with a grain of salt.",
+   "exampleVi": "Đánh giá trên mạng có ích, nhưng đừng tin hoàn toàn.",
+   "collocations": [
+    "take something with a grain of salt",
+    "take it at face value",
+    "with a healthy dose of doubt"
+   ]
   },
   {
-   "w": "headline",
-   "ipa": "/ˈhɛdˌlaɪn/",
-   "vi": "tiêu đề báo"
+   "w": "left out in the cold",
+   "pos": "idiom",
+   "ipa": "/ˌleft ˌaʊt ɪn ðə ˈkoʊld/",
+   "vi": "bị bỏ rơi, bị gạt ra ngoài",
+   "explain": "Bị bỏ qua, không được tính đến hay hưởng lợi như người khác.",
+   "example": "When the teams were formed, the new guy was left out in the cold.",
+   "exampleVi": "Khi chia nhóm, anh chàng mới đến bị gạt ra ngoài.",
+   "collocations": [
+    "leave someone out in the cold",
+    "feel left out",
+    "be left behind"
+   ]
   },
   {
-   "w": "speak up",
-   "ipa": "/spik ʌp/",
-   "vi": "lên tiếng"
+   "w": "if you ask me",
+   "pos": "phrase",
+   "ipa": "/ɪf juː ˈæsk ˌmiː/",
+   "vi": "theo tôi thì",
+   "explain": "Mở đầu hoặc kết thúc khi nêu ý kiến riêng của mình.",
+   "example": "If you ask me, the movie was way too long.",
+   "exampleVi": "Theo tôi thì bộ phim dài quá.",
+   "collocations": [
+    "in my opinion",
+    "if you want my opinion",
+    "personally"
+   ]
   },
   {
-   "w": "trial run",
-   "ipa": "/ˈtraɪəl rʌn/",
-   "vi": "đợt chạy thử"
+   "w": "have my say",
+   "pos": "idiom",
+   "ipa": "/ˌhæv maɪ ˈseɪ/",
+   "vi": "nói lên ý kiến của mình",
+   "explain": "Có cơ hội phát biểu ý kiến về một việc.",
+   "example": "I don't mind the final decision, as long as I have my say first.",
+   "exampleVi": "Quyết định cuối cùng thế nào cũng được, miễn là tôi được nói ý kiến trước.",
+   "collocations": [
+    "have your say",
+    "get a say in",
+    "have the final say"
+   ]
+  },
+  {
+   "w": "Count me in",
+   "pos": "phrase",
+   "ipa": "/ˌkaʊnt miː ˈɪn/",
+   "vi": "tính cả tôi",
+   "explain": "Nói mình muốn tham gia vào một hoạt động.",
+   "example": "A hike on Saturday? Count me in!",
+   "exampleVi": "Thứ Bảy đi leo núi à? Tính cả tôi với!",
+   "collocations": [
+    "count me out",
+    "I'm in",
+    "sign me up"
+   ]
   }
  ],
  "sources": [],
@@ -154,5 +254,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

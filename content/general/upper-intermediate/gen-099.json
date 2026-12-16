@@ -7,7 +7,7 @@
  "topic": "elections",
  "title": "Voting for the first time",
  "titleVi": "Lần đầu đi bầu cử",
- "scenario": "Hannah, about to vote in her first local election, learns from her older brother that she must register by Friday, what happens at the polling station, and how to decide for herself.",
+ "scenario": "Hannah, about to vote in her first local election, learns from her older brother that she must register by Friday, bring photo ID to the polling station, and decide for herself.",
  "tags": [
   "elections",
   "voting",
@@ -66,8 +66,8 @@
   },
   {
    "s": "B",
-   "en": "Just your ID number and your address. Then you'll get a card telling you where your polling station is.",
-   "vi": "Chỉ cần số căn cước với địa chỉ thôi. Sau đó em sẽ nhận được một tấm thẻ ghi điểm bỏ phiếu của em ở đâu."
+   "en": "Just your National Insurance number and your address. Then you'll get a card telling you where your polling station is.",
+   "vi": "Chỉ cần số bảo hiểm quốc gia với địa chỉ thôi. Sau đó em sẽ nhận được một tấm thẻ ghi điểm bỏ phiếu của em ở đâu."
   },
   {
    "s": "A",
@@ -76,8 +76,18 @@
   },
   {
    "s": "B",
-   "en": "Probably. It's simple once you're there: you give your name, get a ballot paper, and mark it in a private booth.",
-   "vi": "Chắc vậy. Đến đó rồi thì đơn giản lắm: em nói tên, nhận lá phiếu, rồi đánh dấu trong buồng kín."
+   "en": "Probably. Just remember to bring photo ID, like your passport. In England, you need it to vote now.",
+   "vi": "Chắc vậy. Nhớ mang theo giấy tờ có ảnh, như hộ chiếu. Ở nước Anh, giờ đi bầu là phải có đấy."
+  },
+  {
+   "s": "A",
+   "en": "Oh, I didn't know that. And what happens once I'm inside?",
+   "vi": "Ồ, em không biết luôn. Thế vào trong rồi thì làm gì ạ?"
+  },
+  {
+   "s": "B",
+   "en": "You give your name, get a ballot paper, and mark it in a private booth. That's it.",
+   "vi": "Em nói tên, nhận lá phiếu, rồi đánh dấu trong buồng kín. Vậy thôi."
   },
   {
    "s": "A",
@@ -136,6 +146,34 @@
    ]
   },
   {
+   "w": "I'm a bit lost",
+   "pos": "sentence",
+   "ipa": "/aɪm ə ˌbɪt ˈlɔːst/",
+   "vi": "Em hơi rối / Mình không hiểu lắm",
+   "explain": "Ngoài nghĩa lạc đường, \"lost\" còn nghĩa là không hiểu phải làm gì; \"a bit\" làm câu nhẹ nhàng hơn.",
+   "example": "Can you explain the new rules again? I'm a bit lost.",
+   "exampleVi": "Anh giải thích lại quy định mới được không? Em hơi rối.",
+   "collocations": [
+    "I'm completely lost",
+    "get lost",
+    "You've lost me"
+   ]
+  },
+  {
+   "w": "Not quite",
+   "pos": "expression",
+   "ipa": "/ˌnɑːt ˈkwaɪt/",
+   "vi": "Không hẳn",
+   "explain": "Câu sửa nhẹ nhàng khi người kia gần đúng nhưng chưa hoàn toàn đúng.",
+   "example": "So the train leaves at nine? — Not quite. It's nine fifteen.",
+   "exampleVi": "Vậy tàu chạy lúc chín giờ à? — Không hẳn. Chín giờ mười lăm.",
+   "collocations": [
+    "not quite right",
+    "not quite ready",
+    "not quite yet"
+   ]
+  },
+  {
    "w": "polling station",
    "pos": "noun phrase",
    "ipa": "/ˈpoʊlɪŋ ˌsteɪʃən/",
@@ -178,45 +216,17 @@
    ]
   },
   {
-   "w": "booth",
-   "pos": "noun",
-   "ipa": "/buːθ/",
-   "vi": "buồng (bỏ phiếu)",
-   "explain": "Một ngăn nhỏ kín đáo để mỗi người bỏ phiếu riêng.",
-   "example": "There are six voting booths in the hall.",
-   "exampleVi": "Trong hội trường có sáu buồng bỏ phiếu.",
+   "w": "Easy enough",
+   "pos": "expression",
+   "ipa": "/ˌiːzi ɪˈnʌf/",
+   "vi": "Thế thì dễ",
+   "explain": "Câu phản hồi ngắn khi thấy một việc khá đơn giản, không có gì khó.",
+   "example": "You just press this button and wait. — Easy enough.",
+   "exampleVi": "Chỉ cần bấm nút này rồi chờ. — Thế thì dễ.",
    "collocations": [
-    "a voting booth",
-    "a private booth",
-    "step into the booth"
-   ]
-  },
-  {
-   "w": "candidate",
-   "pos": "noun",
-   "ipa": "/ˈkændɪdət/",
-   "vi": "ứng cử viên",
-   "explain": "Người ra tranh cử vào một vị trí.",
-   "example": "Each candidate spoke for five minutes.",
-   "exampleVi": "Mỗi ứng cử viên phát biểu năm phút.",
-   "collocations": [
-    "vote for a candidate",
-    "an independent candidate",
-    "compare the candidates"
-   ]
-  },
-  {
-   "w": "televised debate",
-   "pos": "noun phrase",
-   "ipa": "/ˌteləvaɪzd dɪˈbeɪt/",
-   "vi": "buổi tranh luận trên truyền hình",
-   "explain": "Cuộc tranh luận giữa các ứng cử viên được phát trên TV.",
-   "example": "Millions of people watched the televised debate.",
-   "exampleVi": "Hàng triệu người đã xem buổi tranh luận trên truyền hình.",
-   "collocations": [
-    "watch a televised debate",
-    "a heated debate",
-    "win a debate"
+    "That sounds easy enough",
+    "simple enough",
+    "fair enough"
    ]
   },
   {
@@ -234,17 +244,17 @@
    ]
   },
   {
-   "w": "ballot box",
-   "pos": "noun phrase",
-   "ipa": "/ˈbælət bɑːks/",
-   "vi": "thùng phiếu",
-   "explain": "Thùng kín để bỏ lá phiếu vào; cũng dùng để nói về việc bầu cử nói chung.",
-   "example": "The ballot box stays sealed until the count.",
-   "exampleVi": "Thùng phiếu được niêm phong cho đến lúc kiểm phiếu.",
+   "w": "That's between me and",
+   "pos": "sentence pattern",
+   "ipa": "/ðæts bɪˈtwiːn ˈmiː ənd/",
+   "vi": "Chuyện đó chỉ tôi và… biết thôi",
+   "explain": "Cách từ chối vui vẻ khi không muốn nói chuyện riêng tư; \"between me and the ballot box\" = bí mật bỏ phiếu.",
+   "example": "How much did you pay for it? — That's between me and my bank.",
+   "exampleVi": "Bạn mua cái đó bao nhiêu tiền? — Chuyện đó chỉ mình với ngân hàng biết thôi.",
    "collocations": [
-    "put it in the ballot box",
-    "seal the ballot box",
-    "decided at the ballot box"
+    "between you and me",
+    "That's between us",
+    "keep it between us"
    ]
   },
   {
@@ -268,5 +278,5 @@
  },
  "author": "Claude (AI) — batch 2",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

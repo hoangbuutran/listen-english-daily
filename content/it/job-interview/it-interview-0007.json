@@ -1,0 +1,277 @@
+{
+ "id": "it-interview-0007",
+ "area": "it",
+ "group": "job-interview",
+ "order": 7,
+ "level": "upper-intermediate",
+ "topic": "job-interview",
+ "title": "I'm not sure, but here's how I'd approach it",
+ "titleVi": "Tôi không chắc, nhưng tôi sẽ làm thế này",
+ "scenario": "In a technical interview, Khoa is asked about something he hasn't used; he admits it, thinks aloud, asks a clarifying question and ends by asking his own questions.",
+ "tags": [
+  "technical interview",
+  "thinking aloud",
+  "message queue",
+  "idempotency",
+  "questions for the interviewer"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Laura",
+   "gender": "female",
+   "role": "Engineering manager, interviewer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend developer, candidate",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Okay, Khoa, next question. Have you worked with Kafka, or any other message queue?",
+   "vi": "Được rồi Khoa, câu tiếp theo. Anh đã làm việc với Kafka hay hàng đợi tin nhắn nào khác chưa?"
+  },
+  {
+   "s": "B",
+   "en": "Good question. Honestly, I haven't used it in production, but I built a small demo with Kafka last year.",
+   "vi": "Câu hỏi hay. Thật lòng thì tôi chưa dùng nó trên production, nhưng năm ngoái tôi có làm một bản demo nhỏ với Kafka."
+  },
+  {
+   "s": "A",
+   "en": "That's fine. Let's make it practical. A payment message gets delivered twice. How do you make sure the customer isn't charged twice?",
+   "vi": "Không sao. Mình làm cho thực tế nhé. Một tin nhắn thanh toán bị gửi tới hai lần. Anh làm sao để khách không bị trừ tiền hai lần?"
+  },
+  {
+   "s": "B",
+   "en": "Let me think about that for a second. Can I check one assumption? You mean the consumer crashed after charging, before confirming the message?",
+   "vi": "Cho tôi suy nghĩ một chút. Tôi kiểm tra một giả định được không? Ý chị là consumer bị sập sau khi trừ tiền, trước khi kịp xác nhận tin nhắn?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, exactly that. The charge went through, but the offset was never committed.",
+   "vi": "Đúng vậy. Giao dịch đã thành công, nhưng offset vẫn chưa được commit."
+  },
+  {
+   "s": "B",
+   "en": "Then I'd assume duplicates will happen, and make the consumer idempotent. Processing a message twice should have the same effect as once.",
+   "vi": "Vậy tôi sẽ coi như chắc chắn có trùng lặp, và làm cho consumer có tính idempotent. Xử lý một tin nhắn hai lần phải cho kết quả như một lần."
+  },
+  {
+   "s": "A",
+   "en": "And how would you do that in practice?",
+   "vi": "Vậy trên thực tế anh làm thế nào?"
+  },
+  {
+   "s": "B",
+   "en": "Off the top of my head, each payment message carries a unique ID. Before charging, the consumer checks a table of processed IDs.",
+   "vi": "Nghĩ nhanh thì mỗi tin nhắn thanh toán mang một ID duy nhất. Trước khi trừ tiền, consumer kiểm tra một bảng các ID đã xử lý."
+  },
+  {
+   "s": "A",
+   "en": "What if two copies arrive at the same moment?",
+   "vi": "Nếu hai bản sao tới cùng một lúc thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Then the check alone isn't enough. I'd add a unique constraint on that column, so the second insert fails and we skip the message.",
+   "vi": "Vậy thì chỉ kiểm tra thôi là chưa đủ. Tôi sẽ thêm ràng buộc unique cho cột đó, để lần insert thứ hai bị lỗi và mình bỏ qua tin nhắn."
+  },
+  {
+   "s": "A",
+   "en": "Good. And what about the call to the payment provider itself?",
+   "vi": "Tốt. Còn lời gọi sang bên cổng thanh toán thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "I'd send an idempotency key with each charge, so even a retry can't create a second one.",
+   "vi": "Tôi sẽ gửi idempotency key kèm mỗi lần trừ tiền, để kể cả khi retry cũng không tạo ra lần trừ tiền thứ hai."
+  },
+  {
+   "s": "A",
+   "en": "Nice. Keep in mind that some providers only keep those keys for about a day.",
+   "vi": "Tốt. Nhưng anh lưu ý là có bên chỉ giữ các key đó khoảng một ngày thôi."
+  },
+  {
+   "s": "B",
+   "en": "Then I'd confirm that window early, in case a retry comes much later. Does that answer your question?",
+   "vi": "Vậy tôi sẽ xác nhận khoảng thời gian đó từ sớm, phòng khi có lần retry tới muộn hơn nhiều. Như vậy đã trả lời câu hỏi của chị chưa?"
+  },
+  {
+   "s": "A",
+   "en": "It does, nicely. You were clear about what you didn't know, and you still reasoned it through. That's what we look for.",
+   "vi": "Rồi, rất tốt. Anh nói rõ điều mình chưa biết mà vẫn lập luận được tới cùng. Đó là điều chúng tôi tìm kiếm."
+  },
+  {
+   "s": "B",
+   "en": "Thank you. Can I ask you a few questions before we finish?",
+   "vi": "Cảm ơn chị. Trước khi kết thúc, tôi hỏi chị vài câu được không?"
+  },
+  {
+   "s": "A",
+   "en": "Of course, go ahead.",
+   "vi": "Tất nhiên, anh cứ hỏi."
+  },
+  {
+   "s": "B",
+   "en": "How does the team handle on-call? And what would success look like for this role in the first six months?",
+   "vi": "Team sắp xếp trực on-call thế nào? Và trong sáu tháng đầu, thế nào thì được xem là thành công ở vị trí này?"
+  },
+  {
+   "s": "A",
+   "en": "Great questions. On-call is one week every two months, and by month six, we'd love you to own one service end to end.",
+   "vi": "Câu hỏi hay. On-call là một tuần mỗi hai tháng, và tới tháng thứ sáu, chúng tôi mong anh phụ trách trọn vẹn một service."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Good question",
+   "pos": "phrase",
+   "ipa": "/ˌɡʊd ˈkwestʃən/",
+   "vi": "câu hỏi hay",
+   "explain": "Câu đệm lịch sự, vừa khen người hỏi vừa cho mình một giây để suy nghĩ.",
+   "example": "Good question, I haven't thought about mobile users yet.",
+   "exampleVi": "Câu hỏi hay, mình chưa nghĩ tới người dùng điện thoại.",
+   "collocations": [
+    "good question",
+    "great question",
+    "that's a fair question"
+   ]
+  },
+  {
+   "w": "I haven't used it in production, but",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˈhævənt ˈjuːzd ɪt ɪn prəˈdʌkʃən bʌt/",
+   "vi": "tôi chưa dùng nó trên production, nhưng",
+   "explain": "Thừa nhận trung thực giới hạn kinh nghiệm, rồi nói ngay điều mình đã làm được.",
+   "example": "I haven't used it in production, but I followed the official tutorial.",
+   "exampleVi": "Tôi chưa dùng nó trên production, nhưng tôi đã làm theo hướng dẫn chính thức.",
+   "collocations": [
+    "use something in production",
+    "hands-on experience",
+    "a side project"
+   ]
+  },
+  {
+   "w": "Let me think about that for a second",
+   "pos": "sentence pattern",
+   "ipa": "/let miː ˈθɪŋk əˈbaʊt ðæt fər ə ˈsekənd/",
+   "vi": "cho tôi suy nghĩ một chút",
+   "explain": "Xin vài giây để suy nghĩ thay vì im lặng hoặc trả lời vội.",
+   "example": "Hmm, let me think about that for a second before I answer.",
+   "exampleVi": "Hừm, cho mình suy nghĩ một chút trước khi trả lời.",
+   "collocations": [
+    "think about something",
+    "for a second",
+    "give me a moment"
+   ]
+  },
+  {
+   "w": "Can I check one assumption",
+   "pos": "sentence pattern",
+   "ipa": "/kən aɪ ˈtʃek ˈwʌn əˈsʌmpʃən/",
+   "vi": "tôi kiểm tra một giả định được không",
+   "explain": "Hỏi lại để làm rõ đề bài trước khi trả lời, rất được đánh giá cao khi phỏng vấn.",
+   "example": "Can I check one assumption? Are all the users in one country?",
+   "exampleVi": "Tôi kiểm tra một giả định được không? Tất cả người dùng đều ở một quốc gia à?",
+   "collocations": [
+    "check an assumption",
+    "make an assumption",
+    "a safe assumption"
+   ]
+  },
+  {
+   "w": "Off the top of my head",
+   "pos": "idiom",
+   "ipa": "/ˌɔːf ðə ˈtɑːp əv maɪ ˈhed/",
+   "vi": "nghĩ nhanh thì, theo trí nhớ thì",
+   "explain": "Báo trước rằng đây là câu trả lời nhanh, chưa kiểm tra kỹ.",
+   "example": "Off the top of my head, I'd start by adding an index.",
+   "exampleVi": "Nghĩ nhanh thì tôi sẽ bắt đầu bằng việc thêm một index.",
+   "collocations": [
+    "off the top of my head",
+    "a rough idea",
+    "at first glance"
+   ]
+  },
+  {
+   "w": "Does that answer your question",
+   "pos": "sentence pattern",
+   "ipa": "/dʌz ˈðæt ˈænsər jʊr ˈkwestʃən/",
+   "vi": "như vậy đã trả lời câu hỏi của bạn chưa",
+   "explain": "Hỏi lại người phỏng vấn để chắc câu trả lời đúng ý họ.",
+   "example": "We'd use a cache in front of the database. Does that answer your question?",
+   "exampleVi": "Mình sẽ dùng cache phía trước database. Như vậy đã trả lời câu hỏi của bạn chưa?",
+   "collocations": [
+    "does that answer your question?",
+    "does that make sense?",
+    "answer the question"
+   ]
+  },
+  {
+   "w": "Can I ask you a few questions",
+   "pos": "sentence pattern",
+   "ipa": "/kən aɪ ˈæsk juː ə ˈfjuː ˈkwestʃənz/",
+   "vi": "tôi hỏi anh chị vài câu được không",
+   "explain": "Chủ động đặt câu hỏi cho nhà tuyển dụng ở cuối buổi phỏng vấn.",
+   "example": "Before we wrap up, can I ask you a few questions about the team?",
+   "exampleVi": "Trước khi kết thúc, tôi hỏi anh vài câu về team được không?",
+   "collocations": [
+    "ask a few questions",
+    "questions for the interviewer",
+    "before we wrap up"
+   ]
+  },
+  {
+   "w": "idempotent",
+   "pos": "adjective",
+   "ipa": "/ˌaɪdemˈpoʊtənt/",
+   "vi": "có tính idempotent (làm nhiều lần cũng như một lần)",
+   "explain": "Một thao tác cho cùng kết quả dù chạy một lần hay nhiều lần, nên chịu được tin nhắn trùng.",
+   "example": "Our webhook handler is idempotent, so duplicate events are harmless.",
+   "exampleVi": "Hàm xử lý webhook của team có tính idempotent, nên sự kiện trùng lặp không gây hại.",
+   "collocations": [
+    "idempotent consumer",
+    "make it idempotent",
+    "idempotency key"
+   ]
+  },
+  {
+   "w": "end to end",
+   "pos": "phrase",
+   "ipa": "/ˌend tə ˈend/",
+   "vi": "trọn vẹn từ đầu tới cuối",
+   "explain": "Own something end to end là chịu trách nhiệm toàn bộ, từ thiết kế tới vận hành.",
+   "example": "She owns the checkout flow end to end.",
+   "exampleVi": "Cô ấy phụ trách trọn vẹn luồng thanh toán từ đầu tới cuối.",
+   "collocations": [
+    "own something end to end",
+    "end-to-end tests",
+    "end-to-end ownership"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Idempotent — MDN Web Docs Glossary",
+   "url": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent",
+   "license": "CC BY-SA 2.5",
+   "usage": "reference"
+  },
+  {
+   "title": "Idempotent requests — Stripe API Reference",
+   "url": "https://docs.stripe.com/api/idempotent_requests",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

@@ -1,0 +1,283 @@
+{
+ "id": "gen-143",
+ "area": "general",
+ "group": "intermediate",
+ "order": 243,
+ "level": "intermediate",
+ "topic": "services",
+ "title": "My internet has been down for two days",
+ "titleVi": "Mạng nhà tôi mất hai ngày rồi",
+ "scenario": "Trang calls her internet provider; the agent follows a script and asks her to restart the router, which she has already done, so she asks for a supervisor, a technician and a discount.",
+ "tags": [
+  "internet",
+  "complaint",
+  "customer service",
+  "phone call"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Call center agent",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Customer who works from home",
+   "voice": "kokoro:af_heart"
+  },
+  "C": {
+   "name": "Laura",
+   "gender": "female",
+   "role": "Team supervisor",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Thank you for calling Skyline Internet. My name's Daniel. How can I help you today?",
+   "vi": "Cảm ơn quý khách đã gọi Skyline Internet. Tôi là Daniel. Hôm nay tôi có thể giúp gì cho chị?"
+  },
+  {
+   "s": "B",
+   "en": "Hi, Daniel. My internet has been down for two days, and I really need it fixed today.",
+   "vi": "Chào anh Daniel. Mạng nhà tôi mất hai ngày rồi, tôi thật sự cần sửa ngay hôm nay."
+  },
+  {
+   "s": "A",
+   "en": "I apologize for the trouble. First, could you turn your router off, wait thirty seconds, and turn it back on?",
+   "vi": "Tôi xin lỗi vì sự bất tiện này. Trước tiên, chị tắt router, đợi ba mươi giây rồi bật lại được không?"
+  },
+  {
+   "s": "B",
+   "en": "I've already tried that. Several times, actually. The light just keeps flashing red.",
+   "vi": "Tôi thử rồi. Thử mấy lần luôn. Đèn cứ nhấp nháy đỏ hoài."
+  },
+  {
+   "s": "A",
+   "en": "Okay. I'm sorry, I have to go through the standard checks. Are all the cables plugged in properly?",
+   "vi": "Vâng. Xin lỗi chị, tôi phải làm theo các bước kiểm tra chuẩn. Dây cáp đã cắm đúng hết chưa ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. Look, it's been like this since Tuesday. I work from home, so this is costing me money.",
+   "vi": "Rồi. Anh nghe này, từ thứ Ba tới giờ nó cứ như vậy. Tôi làm việc ở nhà, nên chuyện này làm tôi mất tiền đấy."
+  },
+  {
+   "s": "A",
+   "en": "I understand. Let me run a test on your line. Okay, it looks like there's a fault in your area.",
+   "vi": "Tôi hiểu. Để tôi kiểm tra đường truyền của chị. Rồi, có vẻ khu vực của chị đang bị sự cố."
+  },
+  {
+   "s": "B",
+   "en": "So it's not my router at all. Is there anything you can do?",
+   "vi": "Vậy là hoàn toàn không phải do router của tôi. Anh có cách nào giúp không?"
+  },
+  {
+   "s": "A",
+   "en": "I can book a technician for you. The earliest visit is next Monday.",
+   "vi": "Tôi có thể đặt lịch kỹ thuật viên cho chị. Sớm nhất là thứ Hai tuần sau."
+  },
+  {
+   "s": "B",
+   "en": "Monday? That's four more days. That's not good enough, I'm afraid.",
+   "vi": "Thứ Hai á? Vậy là thêm bốn ngày nữa. Tôi e là như vậy không được."
+  },
+  {
+   "s": "A",
+   "en": "I'm sorry, that's the first date the system shows me.",
+   "vi": "Tôi xin lỗi, hệ thống chỉ hiện ngày sớm nhất là vậy."
+  },
+  {
+   "s": "B",
+   "en": "Then I'd like to speak to a supervisor, please.",
+   "vi": "Vậy cho tôi nói chuyện với người quản lý."
+  },
+  {
+   "s": "A",
+   "en": "Of course. Please hold for a moment.",
+   "vi": "Vâng ạ. Chị vui lòng chờ máy một chút."
+  },
+  {
+   "s": "C",
+   "en": "Hello, this is Laura, the team supervisor. I've gone through your notes, and I'm really sorry about all this.",
+   "vi": "Xin chào, tôi là Laura, quản lý nhóm. Tôi đã xem ghi chú của chị, và tôi thật sự xin lỗi về chuyện này."
+  },
+  {
+   "s": "B",
+   "en": "Thanks. I just need to be back online. I have client calls all day tomorrow.",
+   "vi": "Cảm ơn chị. Tôi chỉ cần có mạng lại thôi. Mai tôi có cuộc gọi với khách hàng cả ngày."
+  },
+  {
+   "s": "C",
+   "en": "I can get a technician to you tomorrow morning, and I'll take a week off your bill.",
+   "vi": "Tôi có thể cho kỹ thuật viên đến nhà chị sáng mai, và tôi sẽ trừ một tuần tiền cước cho chị."
+  },
+  {
+   "s": "B",
+   "en": "That's much better. Can I get that in writing?",
+   "vi": "Vậy tốt hơn nhiều rồi. Chị gửi văn bản xác nhận cho tôi được không?"
+  },
+  {
+   "s": "C",
+   "en": "Absolutely. You'll get an email with the visit time and the discount in the next ten minutes.",
+   "vi": "Chắc chắn rồi. Trong mười phút nữa chị sẽ nhận được email ghi rõ giờ hẹn và khoản giảm giá."
+  },
+  {
+   "s": "B",
+   "en": "Great. Thank you, Laura. You've been very helpful.",
+   "vi": "Tốt quá. Cảm ơn chị Laura. Chị đã giúp tôi nhiều lắm."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "I've already tried that",
+   "pos": "sentence",
+   "ipa": "/aɪv ɔːlˈredi traɪd ðæt/",
+   "vi": "tôi thử rồi",
+   "explain": "Cho người kia biết cách họ gợi ý mình đã làm rồi mà không hiệu quả.",
+   "example": "Restart the app? I've already tried that, and it still crashes.",
+   "exampleVi": "Khởi động lại ứng dụng à? Mình thử rồi, mà nó vẫn bị văng.",
+   "collocations": [
+    "I've tried everything",
+    "tried that already",
+    "it didn't help"
+   ]
+  },
+  {
+   "w": "it's been like this since",
+   "pos": "sentence starter",
+   "ipa": "/ɪts bɪn laɪk ðɪs sɪns/",
+   "vi": "nó bị như vậy từ …",
+   "explain": "Nói một vấn đề đã kéo dài từ thời điểm nào đến giờ.",
+   "example": "My back hurts. It's been like this since I moved house.",
+   "exampleVi": "Lưng mình đau. Nó bị vậy từ hồi mình chuyển nhà.",
+   "collocations": [
+    "since last week",
+    "since this morning",
+    "it's been like that for days"
+   ]
+  },
+  {
+   "w": "I work from home",
+   "pos": "sentence",
+   "ipa": "/aɪ wɜːrk frəm hoʊm/",
+   "vi": "tôi làm việc ở nhà",
+   "explain": "Nói mình làm việc tại nhà, hay dùng để giải thích vì sao một việc rất quan trọng với mình.",
+   "example": "I work from home on Fridays, so I can take the delivery.",
+   "exampleVi": "Thứ Sáu mình làm ở nhà, nên mình nhận hàng được.",
+   "collocations": [
+    "work from home",
+    "working remotely",
+    "a home office"
+   ]
+  },
+  {
+   "w": "is there anything you can do",
+   "pos": "question",
+   "ipa": "/ɪz ðer ˈeniθɪŋ juː kən duː/",
+   "vi": "anh/chị có cách nào giúp không",
+   "explain": "Nhờ người khác tìm giải pháp cho mình, nhất là khi đang gặp khó.",
+   "example": "My flight was canceled. Is there anything you can do?",
+   "exampleVi": "Chuyến bay của tôi bị hủy. Anh có cách nào giúp không?",
+   "collocations": [
+    "anything else you can do",
+    "there's nothing I can do",
+    "do something about it"
+   ]
+  },
+  {
+   "w": "speak to a supervisor",
+   "pos": "verb phrase",
+   "ipa": "/spiːk tə ə ˈsuːpərvaɪzər/",
+   "vi": "nói chuyện với quản lý",
+   "explain": "Yêu cầu gặp người có quyền cao hơn khi nhân viên không giải quyết được.",
+   "example": "If they can't help you, ask to speak to a supervisor.",
+   "exampleVi": "Nếu họ không giúp được, hãy xin nói chuyện với quản lý.",
+   "collocations": [
+    "ask for a supervisor",
+    "speak to the manager",
+    "put me through to"
+   ]
+  },
+  {
+   "w": "that's not good enough, I'm afraid",
+   "pos": "sentence",
+   "ipa": "/ðæts nɑːt ɡʊd ɪˈnʌf aɪm əˈfreɪd/",
+   "vi": "tôi e là như vậy không được",
+   "explain": "Từ chối một giải pháp chưa đủ tốt một cách lịch sự nhưng cứng rắn.",
+   "example": "A voucher for five dollars? That's not good enough, I'm afraid.",
+   "exampleVi": "Phiếu giảm giá năm đô à? Tôi e là như vậy không được.",
+   "collocations": [
+    "not good enough",
+    "good enough for me",
+    "I'm afraid not"
+   ]
+  },
+  {
+   "w": "get that in writing",
+   "pos": "verb phrase",
+   "ipa": "/ɡet ðæt ɪn ˈraɪtɪŋ/",
+   "vi": "có văn bản xác nhận",
+   "explain": "Yêu cầu lời hứa được ghi ra giấy hoặc email để làm bằng chứng.",
+   "example": "The landlord promised to fix the heater, but I want to get that in writing.",
+   "exampleVi": "Chủ nhà hứa sửa máy sưởi, nhưng tôi muốn có văn bản xác nhận.",
+   "collocations": [
+    "put it in writing",
+    "in writing",
+    "a written confirmation"
+   ]
+  },
+  {
+   "w": "flashing",
+   "pos": "adjective / verb (-ing)",
+   "ipa": "/ˈflæʃɪŋ/",
+   "vi": "nhấp nháy",
+   "explain": "Đèn sáng tắt liên tục, thường là dấu hiệu báo lỗi.",
+   "example": "There's a flashing light on my dashboard. Should I stop the car?",
+   "exampleVi": "Trên bảng đồng hồ có đèn nhấp nháy. Mình có nên dừng xe không?",
+   "collocations": [
+    "a flashing light",
+    "keeps flashing",
+    "flashing red"
+   ]
+  },
+  {
+   "w": "technician",
+   "pos": "noun",
+   "ipa": "/tekˈnɪʃən/",
+   "vi": "kỹ thuật viên",
+   "explain": "Người có chuyên môn đến sửa hoặc lắp đặt thiết bị.",
+   "example": "The technician fixed our washing machine in twenty minutes.",
+   "exampleVi": "Kỹ thuật viên sửa máy giặt nhà mình trong hai mươi phút.",
+   "collocations": [
+    "book a technician",
+    "send a technician",
+    "a technician visit"
+   ]
+  },
+  {
+   "w": "take a week off your bill",
+   "pos": "verb phrase",
+   "ipa": "/teɪk ə wiːk ɔːf jʊr bɪl/",
+   "vi": "trừ một tuần tiền cước",
+   "explain": "Giảm hóa đơn bằng cách không tính tiền một khoảng thời gian.",
+   "example": "The gym was closed for repairs, so they'll take a week off your bill.",
+   "exampleVi": "Phòng gym đóng cửa sửa chữa, nên họ sẽ trừ một tuần trong hóa đơn của bạn.",
+   "collocations": [
+    "take ten percent off",
+    "knock something off the bill",
+    "a discount on your bill"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

@@ -102,59 +102,31 @@
  ],
  "vocab": [
   {
-   "w": "printer",
-   "pos": "noun",
-   "ipa": "/ˈprɪntər/",
-   "vi": "máy in",
-   "explain": "Máy dùng để in tài liệu từ máy tính ra giấy.",
-   "example": "The printer on the second floor is out of ink.",
-   "exampleVi": "Máy in ở tầng hai hết mực rồi.",
+   "w": "Can you help me find",
+   "pos": "sentence pattern",
+   "ipa": "/kən juː ˈhelp miː faɪnd/",
+   "vi": "Bạn giúp mình tìm… được không?",
+   "explain": "Cách nhờ giúp tìm đồ hay tìm đường một cách lịch sự; thường mở đầu bằng \"Sorry,\" hoặc \"Excuse me,\".",
+   "example": "Excuse me, can you help me find the train station?",
+   "exampleVi": "Xin lỗi, bạn chỉ giúp mình ga tàu ở đâu được không?",
    "collocations": [
-    "printer paper",
-    "the printer is jammed",
-    "send it to the printer"
+    "Can you help me find my keys?",
+    "Can you help me with this?",
+    "Could you help me find…?"
    ]
   },
   {
-   "w": "supply cabinet",
-   "pos": "noun phrase",
-   "ipa": "/səˈplaɪ ˈkæbɪnət/",
-   "vi": "tủ đựng văn phòng phẩm",
-   "explain": "Tủ trong văn phòng để giấy, bút và các đồ dùng chung.",
-   "example": "We keep the envelopes in the supply cabinet.",
-   "exampleVi": "Chúng tôi để phong bì trong tủ văn phòng phẩm.",
+   "w": "What do you need?",
+   "pos": "question",
+   "ipa": "/wʌt duː juː ˈniːd/",
+   "vi": "Bạn cần gì?",
+   "explain": "Câu hỏi thân thiện khi ai đó nhờ giúp, để họ nói rõ họ cần cái gì.",
+   "example": "I'm going to the shop. What do you need?",
+   "exampleVi": "Mình ra cửa hàng đây. Bạn cần gì không?",
    "collocations": [
-    "the office supply cabinet",
-    "check the supply cabinet",
-    "lock the supply cabinet"
-   ]
-  },
-  {
-   "w": "stapler",
-   "pos": "noun",
-   "ipa": "/ˈsteɪplər/",
-   "vi": "cái dập ghim",
-   "explain": "Dụng cụ bấm ghim để kẹp nhiều tờ giấy lại với nhau.",
-   "example": "Can I borrow your stapler for a second?",
-   "exampleVi": "Cho mình mượn cái dập ghim một chút được không?",
-   "collocations": [
-    "borrow a stapler",
-    "use the stapler",
-    "stapler and tape"
-   ]
-  },
-  {
-   "w": "top drawer",
-   "pos": "noun phrase",
-   "ipa": "/tɑːp drɔːr/",
-   "vi": "ngăn kéo trên cùng",
-   "explain": "Ngăn kéo cao nhất của bàn hoặc tủ.",
-   "example": "The keys are in the top drawer of my desk.",
-   "exampleVi": "Chìa khóa ở ngăn kéo trên cùng của bàn tôi.",
-   "collocations": [
-    "in the top drawer",
-    "open the top drawer",
-    "the bottom drawer"
+    "What do you need help with?",
+    "Do you need anything?",
+    "What else do you need?"
    ]
   },
   {
@@ -172,6 +144,20 @@
    ]
   },
   {
+   "w": "What about",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʌt əˌbaʊt/",
+   "vi": "Còn… thì sao?",
+   "explain": "Dùng để hỏi tiếp sang một thứ khác trong cùng chủ đề mà không cần lặp lại cả câu.",
+   "example": "The tea is in the kitchen. What about the sugar?",
+   "exampleVi": "Trà ở trong bếp. Còn đường thì sao?",
+   "collocations": [
+    "What about you?",
+    "What about tomorrow?",
+    "What about lunch?"
+   ]
+  },
+  {
    "w": "help yourself",
    "pos": "phrase",
    "ipa": "/help jərˈself/",
@@ -186,31 +172,45 @@
    ]
   },
   {
-   "w": "broken",
-   "pos": "adjective",
-   "ipa": "/ˈbroʊkən/",
-   "vi": "hỏng, bị hư",
-   "explain": "Không còn hoạt động được.",
-   "example": "The elevator is broken, so we have to walk.",
-   "exampleVi": "Thang máy hỏng rồi, nên mình phải đi bộ.",
+   "w": "One more thing",
+   "pos": "phrase",
+   "ipa": "/ˌwʌn ˈmɔːr θɪŋ/",
+   "vi": "Thêm một chuyện nữa",
+   "explain": "Câu mở đầu khi bạn muốn hỏi hoặc nói thêm một điều sau khi tưởng đã xong.",
+   "example": "One more thing: can you close the window when you leave?",
+   "exampleVi": "Thêm một chuyện nữa: lúc về bạn đóng cửa sổ giúp mình nhé?",
    "collocations": [
-    "broken again",
-    "a broken window",
-    "the machine is broken"
+    "Oh, one more thing",
+    "Just one more thing",
+    "One last thing"
    ]
   },
   {
-   "w": "downstairs",
-   "pos": "adverb",
-   "ipa": "/ˌdaʊnˈsterz/",
-   "vi": "ở tầng dưới",
-   "explain": "Ở tầng thấp hơn trong cùng tòa nhà.",
-   "example": "Your package is downstairs at the front desk.",
-   "exampleVi": "Gói hàng của bạn ở quầy lễ tân dưới nhà.",
+   "w": "That's very kind of you",
+   "pos": "expression",
+   "ipa": "/ðæts ˈveri ˈkaɪnd əv juː/",
+   "vi": "Bạn tốt quá / Bạn thật chu đáo",
+   "explain": "Câu cảm ơn lịch sự khi ai đó đề nghị giúp mình, hay dùng với đồng nghiệp hoặc người mới quen.",
+   "example": "You can use my umbrella. — Oh, that's very kind of you.",
+   "exampleVi": "Bạn cầm ô của mình mà dùng. — Ôi, bạn tốt quá.",
    "collocations": [
-    "go downstairs",
-    "wait downstairs",
-    "the shop downstairs"
+    "That's so kind of you",
+    "That's very nice of you",
+    "How kind of you"
+   ]
+  },
+  {
+   "w": "Is now okay?",
+   "pos": "question",
+   "ipa": "/ɪz ˈnaʊ oʊˈkeɪ/",
+   "vi": "Bây giờ được không?",
+   "explain": "Câu hỏi ngắn để hẹn làm việc gì đó ngay lúc này, xem người kia có rảnh không.",
+   "example": "You wanted to talk to me? Is now okay?",
+   "exampleVi": "Bạn muốn nói chuyện với mình à? Bây giờ được không?",
+   "collocations": [
+    "Is now a good time?",
+    "Is tomorrow okay?",
+    "Is that okay with you?"
    ]
   }
  ],
@@ -220,5 +220,5 @@
  },
  "author": "Claude (AI) — batch 2",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

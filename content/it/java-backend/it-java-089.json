@@ -7,13 +7,14 @@
  "topic": "testing-cicd",
  "title": "Investigating Production Incidents",
  "titleVi": "Điều tra sự cố production",
- "scenario": "On a live incident call, checkout requests time out on an exhausted Hikari pool while the database is idle; a thread dump shows a slow fraud-check HTTP call without a read timeout inside a transaction, and the team mitigates with a feature flag and lists follow-ups.",
+ "scenario": "On a live incident call, checkout stalls while CPU, the database and the Hikari pool all look idle; a thread dump and JFR pinning events show that a fraud SDK doing blocking I/O inside a synchronized method pins every carrier thread after the move to Java 21 virtual threads, and the team mitigates with a feature flag and lists follow-ups.",
  "tags": [
-  "incident-response",
-  "hikaricp",
-  "transactions",
+  "incident",
+  "virtual-threads",
+  "pinning",
   "thread-dump",
-  "timeouts"
+  "jfr",
+  "feature-flag"
  ],
  "speakers": {
   "A": {
@@ -44,23 +45,18 @@
   },
   {
    "s": "B",
-   "en": "And about eighteen percent of requests fail. The logs are full of Hikari timeouts: connection not available, request timed out after thirty thousand milliseconds.",
-   "vi": "Và khoảng mười tám phần trăm request bị lỗi. Log toàn là timeout của Hikari: connection không có sẵn, request hết thời gian chờ sau ba mươi nghìn mili giây."
+   "en": "And about eighteen percent of requests fail with gateway timeouts. But the pods look almost idle: CPU is under ten percent.",
+   "vi": "Và khoảng mười tám phần trăm request bị lỗi gateway timeout. Nhưng các pod trông gần như rảnh: CPU dưới mười phần trăm."
   },
   {
    "s": "A",
-   "en": "So the pool is exhausted. Jack, is the database struggling?",
-   "vi": "Vậy là pool cạn rồi. Jack, database có đang quá tải không?"
+   "en": "That sounds like waiting, not working. Jack, is the database struggling?",
+   "vi": "Nghe như đang chờ chứ không phải đang làm. Jack, database có đang quá tải không?"
   },
   {
    "s": "C",
-   "en": "Not at all. CPU is around twenty percent, no lock waits. But here's the odd part: most checkout sessions are idle in transaction.",
-   "vi": "Không hề. CPU khoảng hai mươi phần trăm, không có lock wait. Nhưng có điểm lạ là phần lớn session của checkout đang ở trạng thái idle in transaction."
-  },
-  {
-   "s": "B",
-   "en": "Idle in transaction? So we open a transaction, hold the connection, and then sit there doing something that isn't SQL.",
-   "vi": "Idle in transaction á? Vậy là mình mở transaction, giữ connection, rồi ngồi đó làm một việc gì đó không phải SQL."
+   "en": "Not at all. CPU is around fifteen percent, no lock waits. But here's the odd part: the Hikari pool is mostly idle too.",
+   "vi": "Không hề. CPU khoảng mười lăm phần trăm, không có lock wait. Nhưng có điểm lạ là Hikari pool cũng gần như không dùng tới."
   },
   {
    "s": "A",
@@ -69,8 +65,8 @@
   },
   {
    "s": "B",
-   "en": "Nothing today. Last Tuesday's release touched the checkout flow, but it's been fine for a week.",
-   "vi": "Hôm nay thì không. Bản release thứ Ba tuần trước có sửa luồng checkout, nhưng nó chạy ổn cả tuần rồi."
+   "en": "Nothing today. Last Tuesday's release switched checkout to virtual threads, but it's been fine for a week.",
+   "vi": "Hôm nay thì không. Bản release thứ Ba tuần trước chuyển checkout sang virtual thread, nhưng nó chạy ổn cả tuần rồi."
   },
   {
    "s": "A",
@@ -79,28 +75,40 @@
   },
   {
    "s": "B",
-   "en": "Already done. Almost every request thread is waiting on a socket read in the fraud check client, inside the place order method.",
-   "vi": "Lấy rồi. Gần như mọi request thread đều đang chờ đọc socket trong fraud check client, bên trong method place order."
+   "en": "Already done. Thousands of virtual threads are waiting to run, and all four carrier threads are stuck inside the fraud SDK.",
+   "vi": "Lấy rồi. Hàng nghìn virtual thread đang chờ được chạy, còn cả bốn carrier thread đều kẹt bên trong SDK của fraud."
   },
   {
    "s": "C",
-   "en": "Inside the transaction? Then every slow fraud call keeps a database connection checked out the whole time.",
-   "vi": "Bên trong transaction à? Vậy mỗi lần gọi fraud chậm là giữ một database connection suốt thời gian đó."
+   "en": "Four? I thought the whole point of virtual threads was that blocking is cheap.",
+   "vi": "Bốn thôi á? Tôi tưởng mục đích chính của virtual thread là chặn chờ thì rất rẻ chứ."
   },
   {
    "s": "B",
-   "en": "Yes. Last Tuesday we moved the fraud check into the transactional method. And the vendor's status page says they're degraded, with responses around twenty-five seconds.",
-   "vi": "Đúng. Thứ Ba tuần trước tụi tôi chuyển fraud check vào trong method có transaction. Mà status page của bên vendor báo họ đang bị suy giảm, response mất khoảng hai mươi lăm giây."
+   "en": "Usually it is. But the SDK makes its network call inside a synchronized method, and on Java 21 that pins the virtual thread to its carrier.",
+   "vi": "Bình thường là vậy. Nhưng SDK đó gọi mạng bên trong một method synchronized, mà trên Java 21 thì như vậy sẽ ghim virtual thread vào carrier của nó.",
+   "say": "Usually it is. But the SDK makes its network call inside a synchronized method, and on Java twenty-one that pins the virtual thread to its carrier."
   },
   {
    "s": "A",
-   "en": "And our client doesn't time out before that?",
-   "vi": "Và client của mình không timeout sớm hơn à?"
+   "en": "And we only get four carriers?",
+   "vi": "Và mình chỉ có bốn carrier thôi à?"
   },
   {
    "s": "B",
-   "en": "There's no read timeout at all. Twenty connections per pod, each stuck for twenty-five seconds, and the pool runs dry almost instantly.",
-   "vi": "Không có read timeout luôn. Mỗi pod hai mươi connection, mỗi cái kẹt hai mươi lăm giây, thế là pool cạn gần như ngay lập tức."
+   "en": "One per CPU core, and our pods have four. The vendor is taking twenty-five seconds per call, so four stuck requests freeze the whole pod.",
+   "vi": "Mỗi core CPU một cái, mà pod của mình có bốn core. Bên vendor đang mất hai mươi lăm giây mỗi lần gọi, nên chỉ bốn request bị kẹt là cả pod đứng hình."
+  },
+  {
+   "s": "C",
+   "en": "Can we prove it's pinning and not just a slow vendor?",
+   "vi": "Mình chứng minh được đó là do pinning chứ không chỉ là vendor chậm không?"
+  },
+  {
+   "s": "B",
+   "en": "JFR shows virtual thread pinned events in that synchronized method, over twenty seconds each. Java 24 fixes most of this, but we're on 21.",
+   "vi": "JFR có các event virtual thread pinned ngay trong method synchronized đó, mỗi lần hơn hai mươi giây. Java 24 sửa được phần lớn chuyện này, nhưng mình đang ở bản 21.",
+   "say": "J F R shows virtual thread pinned events in that synchronized method, over twenty seconds each. Java twenty-four fixes most of this, but we're on twenty-one."
   },
   {
    "s": "A",
@@ -124,97 +132,28 @@
   },
   {
    "s": "A",
-   "en": "Good enough for now. Flip it. Jack, tell us when those idle sessions drain.",
-   "vi": "Tạm thời vậy là được. Bật flag đi. Jack, báo mọi người khi mấy session idle đó giảm hết nhé."
+   "en": "Good enough for now. Flip it. Jack, watch the pool when the backlog hits the database.",
+   "vi": "Tạm thời vậy là được. Bật flag đi. Jack, theo dõi pool khi đống request dồn lại đổ xuống database nhé."
   },
   {
    "s": "B",
-   "en": "Flag is flipped... Pending connections are dropping. p99 is back under a second.",
-   "vi": "Đã bật flag... Số connection đang chờ đang giảm. p99 đã về dưới một giây.",
-   "say": "Flag is flipped... Pending connections are dropping. P ninety-nine is back under a second."
+   "en": "Flag is flipped... Carrier threads are free again, and p99 is back under a second.",
+   "vi": "Đã bật flag... Các carrier thread đã được giải phóng, và p99 đã về dưới một giây.",
+   "say": "Flag is flipped... Carrier threads are free again, and P ninety-nine is back under a second."
   },
   {
    "s": "C",
-   "en": "Confirmed. The idle in transaction sessions are almost gone.",
-   "vi": "Xác nhận. Các session idle in transaction gần như hết rồi."
+   "en": "Confirmed. Active connections spiked for a minute, and the pool's already back to normal.",
+   "vi": "Xác nhận. Số connection đang hoạt động tăng vọt trong một phút, và pool đã trở lại bình thường."
   },
   {
    "s": "A",
-   "en": "Great work. Follow-ups: move the fraud call out of the transaction, add a two-second read timeout, and alert on pending connections. Minh, please capture the timeline today.",
-   "vi": "Làm tốt lắm. Việc cần làm tiếp: chuyển lời gọi fraud ra khỏi transaction, thêm read timeout hai giây, và đặt alert cho số connection đang chờ. Minh, hôm nay anh ghi lại timeline giúp nhé."
+   "en": "Great work. Follow-ups: a two-second read timeout on the fraud client, and ask the vendor to swap synchronized for a ReentrantLock. Minh, please capture the timeline today.",
+   "vi": "Làm tốt lắm. Việc cần làm tiếp: thêm read timeout hai giây cho fraud client, và đề nghị vendor thay synchronized bằng ReentrantLock. Minh, hôm nay anh ghi lại timeline giúp nhé.",
+   "say": "Great work. Follow-ups: a two-second read timeout on the fraud client, and ask the vendor to swap synchronized for a reentrant lock. Minh, please capture the timeline today."
   }
  ],
  "vocab": [
-  {
-   "w": "exhausted",
-   "pos": "adjective",
-   "ipa": "/ɪɡˈzɑːstɪd/",
-   "vi": "cạn kiệt",
-   "explain": "Đã dùng hết, không còn tài nguyên nào trống, ví dụ connection pool hết connection.",
-   "example": "The thread pool was exhausted, so new requests waited in the queue.",
-   "exampleVi": "Thread pool đã cạn, nên các request mới phải chờ trong hàng đợi.",
-   "collocations": [
-    "the pool is exhausted",
-    "pool exhaustion",
-    "exhausted connections"
-   ]
-  },
-  {
-   "w": "flipped",
-   "pos": "verb",
-   "ipa": "/flɪpt/",
-   "vi": "đã bật/tắt (flag, công tắc)",
-   "explain": "Chuyển trạng thái của một feature flag hoặc công tắc sang giá trị ngược lại.",
-   "example": "Once the flag was flipped, the new checkout page reached every user.",
-   "exampleVi": "Khi flag được bật, trang checkout mới đến tay mọi người dùng.",
-   "collocations": [
-    "flip a flag",
-    "flip the switch",
-    "get flipped back"
-   ]
-  },
-  {
-   "w": "grab",
-   "pos": "verb",
-   "ipa": "/ɡræb/",
-   "vi": "lấy nhanh",
-   "explain": "Lấy nhanh một thứ như log, thread dump hay heap dump trong lúc đang xử lý sự cố.",
-   "example": "Grab the logs from the failing pod before it restarts.",
-   "exampleVi": "Lấy nhanh log của pod đang lỗi trước khi nó restart.",
-   "collocations": [
-    "grab a thread dump",
-    "grab the logs",
-    "grab a screenshot"
-   ]
-  },
-  {
-   "w": "the odd part",
-   "pos": "phrase",
-   "ipa": "/ði ɑːd pɑːrt/",
-   "vi": "điểm lạ, chỗ kỳ lạ",
-   "explain": "Cách nói để chỉ ra chi tiết bất thường, không khớp với giả thuyết ban đầu.",
-   "example": "The odd part is that only one region shows the errors.",
-   "exampleVi": "Điểm lạ là chỉ có một region bị lỗi.",
-   "collocations": [
-    "here's the odd part",
-    "the odd part is",
-    "the only odd part"
-   ]
-  },
-  {
-   "w": "degraded",
-   "pos": "adjective",
-   "ipa": "/dɪˈɡreɪdɪd/",
-   "vi": "bị suy giảm hiệu năng",
-   "explain": "Vẫn hoạt động nhưng chậm hơn hoặc kém hơn bình thường.",
-   "example": "Search is degraded, but checkout is working normally.",
-   "exampleVi": "Tính năng tìm kiếm đang bị suy giảm, nhưng checkout vẫn hoạt động bình thường.",
-   "collocations": [
-    "degraded performance",
-    "running in degraded mode",
-    "partially degraded"
-   ]
-  },
   {
    "w": "running this incident",
    "pos": "phrase",
@@ -227,6 +166,84 @@
     "run an incident",
     "running the incident call",
     "who's running this incident"
+   ]
+  },
+  {
+   "w": "here's the odd part",
+   "pos": "expression",
+   "ipa": "/hɪrz ði ɑːd pɑːrt/",
+   "vi": "có điểm lạ là",
+   "explain": "Dẫn vào chi tiết bất thường, không khớp với giả thuyết đang có.",
+   "example": "The disk is half empty, but here's the odd part: writes still fail.",
+   "exampleVi": "Ổ đĩa còn trống một nửa, nhưng có điểm lạ là ghi vẫn lỗi.",
+   "collocations": [
+    "the odd thing is",
+    "here's the strange part"
+   ]
+  },
+  {
+   "w": "waiting, not working",
+   "pos": "phrase",
+   "ipa": "/ˈweɪtɪŋ nɑːt ˈwɜːrkɪŋ/",
+   "vi": "đang chờ chứ không phải đang làm",
+   "explain": "Nhận định nhanh khi tài nguyên rảnh mà request vẫn chậm: các thread đang chờ thứ gì đó.",
+   "example": "Low CPU and high latency usually means the threads are waiting, not working.",
+   "exampleVi": "CPU thấp mà latency cao thường có nghĩa là các thread đang chờ chứ không phải đang làm.",
+   "collocations": [
+    "waiting on I/O",
+    "busy waiting"
+   ]
+  },
+  {
+   "w": "grab a thread dump",
+   "pos": "verb phrase",
+   "ipa": "/ɡræb ə θred dʌmp/",
+   "vi": "lấy nhanh một thread dump",
+   "explain": "Chụp nhanh trạng thái của mọi thread trong JVM để xem chúng đang làm gì.",
+   "example": "Grab a thread dump before you restart anything, or we lose the evidence.",
+   "exampleVi": "Lấy một thread dump trước khi restart gì nhé, không là mất bằng chứng.",
+   "collocations": [
+    "take a heap dump",
+    "grab the logs"
+   ]
+  },
+  {
+   "w": "the whole point of",
+   "pos": "noun phrase",
+   "ipa": "/ðə hoʊl pɔɪnt əv/",
+   "vi": "mục đích chính của",
+   "explain": "Nêu lý do cốt lõi khiến một công cụ hay cách làm tồn tại, thường để phản biện.",
+   "example": "The whole point of a feature flag is that we can turn it off without a deploy.",
+   "exampleVi": "Mục đích chính của feature flag là mình tắt được nó mà không cần deploy.",
+   "collocations": [
+    "that's the whole point",
+    "miss the point"
+   ]
+  },
+  {
+   "w": "pins",
+   "pos": "verb",
+   "ipa": "/pɪnz/",
+   "vi": "ghim (virtual thread vào carrier thread)",
+   "explain": "Virtual thread bị giữ chặt trên carrier thread khi chặn chờ, nên carrier không phục vụ được thread khác.",
+   "example": "Blocking inside a synchronized block pins the virtual thread on Java 21.",
+   "exampleVi": "Chặn chờ bên trong khối synchronized sẽ ghim virtual thread trên Java 21.",
+   "collocations": [
+    "pinned virtual threads",
+    "avoid pinning"
+   ]
+  },
+  {
+   "w": "carrier threads",
+   "pos": "noun phrase",
+   "ipa": "/ˈkæriər θredz/",
+   "vi": "carrier thread, thread nền chạy virtual thread",
+   "explain": "Các platform thread mà JVM dùng để chạy virtual thread; số lượng mặc định bằng số core.",
+   "example": "With only two cores, the pod has just two carrier threads.",
+   "exampleVi": "Chỉ có hai core thì pod chỉ có hai carrier thread.",
+   "collocations": [
+    "free up a carrier",
+    "carrier thread pool"
    ]
   },
   {
@@ -258,25 +275,30 @@
    ]
   },
   {
-   "w": "drain",
-   "pos": "verb",
-   "ipa": "/dreɪn/",
-   "vi": "giảm dần về không, rút hết",
-   "explain": "Giảm dần cho tới khi hết, ví dụ hàng đợi hoặc các kết nối cũ.",
-   "example": "Wait for the queue to drain before you restart the consumers.",
-   "exampleVi": "Chờ hàng đợi rút hết rồi hãy khởi động lại các consumer.",
+   "w": "Flip it",
+   "pos": "expression",
+   "ipa": "/flɪp ɪt/",
+   "vi": "bật/tắt nó đi (flag, công tắc)",
+   "explain": "Ra lệnh ngắn gọn để bật hoặc tắt một feature flag ngay.",
+   "example": "Okay, the new search is throwing errors. Flip it back.",
+   "exampleVi": "Ok, tính năng search mới đang lỗi. Tắt nó lại đi.",
    "collocations": [
-    "drain the queue",
-    "connections drain",
-    "drain a node"
+    "flip the flag",
+    "flip it back"
    ]
   }
  ],
  "sources": [
   {
-   "title": "HikariCP README (configuration)",
-   "url": "https://github.com/brettwooldridge/HikariCP",
-   "license": "Apache License 2.0",
+   "title": "Java SE 21 Core Libraries — Virtual Threads",
+   "url": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Boot Reference — SpringApplication (Virtual threads)",
+   "url": "https://docs.spring.io/spring-boot/reference/features/spring-application.html",
+   "license": "All rights reserved — reference only",
    "usage": "reference"
   }
  ],
@@ -285,5 +307,5 @@
  },
  "author": "Claude (AI) — batch 3 (Java backend)",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

@@ -1,0 +1,293 @@
+{
+ "id": "it-java-104",
+ "area": "it",
+ "group": "java-backend",
+ "order": 104,
+ "level": "upper-intermediate",
+ "topic": "security-reliability",
+ "title": "Rotating a leaked database password",
+ "titleVi": "Đổi mật khẩu database bị lộ",
+ "scenario": "A contractor finds the production database password in an old commit of a private repo; the team rotates it without downtime using two credentials and moves secrets to Vault.",
+ "tags": [
+  "secrets",
+  "credential-rotation",
+  "vault",
+  "postgres",
+  "zero-downtime",
+  "incident"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Ben",
+   "gender": "male",
+   "role": "Contract developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Trang, got a minute? While going through the history of the billing repo, I found the production database password in an old config file.",
+   "vi": "Chị Trang, chị rảnh một phút không? Trong lúc xem lại lịch sử của repo billing, tôi thấy mật khẩu database production nằm trong một file config cũ."
+  },
+  {
+   "s": "A",
+   "en": "In plain text? How long has it been there?",
+   "vi": "Để dạng chữ thường luôn à? Nó nằm ở đó bao lâu rồi?"
+  },
+  {
+   "s": "B",
+   "en": "Since a commit about two years ago. Someone deleted it a month later, but it's still in the history.",
+   "vi": "Từ một commit khoảng hai năm trước. Một tháng sau có người xóa đi, nhưng nó vẫn còn trong lịch sử commit."
+  },
+  {
+   "s": "A",
+   "en": "At least the repo is private. How many people can see it?",
+   "vi": "Ít ra repo cũng là private. Có bao nhiêu người xem được?"
+  },
+  {
+   "s": "B",
+   "en": "About forty, including two other contractor teams. And anyone who ever cloned it still has a copy.",
+   "vi": "Khoảng bốn mươi người, tính cả hai team contractor khác. Mà ai từng clone về thì vẫn còn giữ một bản."
+  },
+  {
+   "s": "A",
+   "en": "Then we treat it as leaked. First things first, is it still the current password?",
+   "vi": "Vậy mình coi như nó đã bị lộ. Việc đầu tiên, đó có còn là mật khẩu đang dùng không?"
+  },
+  {
+   "s": "B",
+   "en": "I checked with the database admin. It is. Nobody has changed it since the cluster was set up.",
+   "vi": "Tôi hỏi admin database rồi. Vẫn đang dùng. Từ lúc dựng cluster tới giờ chưa ai đổi."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Six services use that account, so we have to rotate it without any downtime.",
+   "vi": "Được. Có sáu service dùng tài khoản đó, nên mình phải đổi mật khẩu mà không gây downtime."
+  },
+  {
+   "s": "B",
+   "en": "If we just change the password, every service fails to connect until it's redeployed.",
+   "vi": "Nếu chỉ đổi mật khẩu thôi thì service nào cũng sẽ không kết nối được cho tới khi deploy lại."
+  },
+  {
+   "s": "A",
+   "en": "Right, so we use two credentials. We create a second database user with the same grants and move the services over one by one.",
+   "vi": "Đúng, nên mình dùng hai bộ thông tin đăng nhập. Tạo một user database thứ hai với cùng quyền, rồi chuyển từng service sang."
+  },
+  {
+   "s": "B",
+   "en": "Walk me through the order. When is it safe to switch off the old user?",
+   "vi": "Chị nói rõ thứ tự giúp tôi. Khi nào thì tắt user cũ là an toàn?"
+  },
+  {
+   "s": "A",
+   "en": "After every service is redeployed and Postgres shows no sessions left for the old user. Then we lock it, and drop it a week later.",
+   "vi": "Sau khi mọi service đã deploy lại và Postgres không còn session nào của user cũ. Lúc đó mình khóa nó lại, một tuần sau thì xóa hẳn."
+  },
+  {
+   "s": "B",
+   "en": "Shouldn't we also rewrite the git history, so the password is really gone?",
+   "vi": "Mình có nên viết lại lịch sử git luôn không, để mật khẩu biến mất hẳn?"
+  },
+  {
+   "s": "A",
+   "en": "That's a fair point. But once it's rotated, the old password is useless, and rewriting history breaks every existing clone.",
+   "vi": "Ý đó cũng có lý. Nhưng một khi đã đổi rồi thì mật khẩu cũ vô dụng, mà viết lại lịch sử sẽ làm hỏng mọi bản clone hiện có."
+  },
+  {
+   "s": "B",
+   "en": "So we skip it?",
+   "vi": "Vậy mình bỏ qua bước đó à?"
+  },
+  {
+   "s": "A",
+   "en": "For now, yes. Let's not block on that. It's not off the table, but we'll decide next week, after the rotation.",
+   "vi": "Tạm thời thì đúng vậy. Mình đừng để chuyện đó làm chậm việc chính. Chưa phải bỏ hẳn, nhưng tuần sau, khi đổi xong, mình mới quyết định."
+  },
+  {
+   "s": "B",
+   "en": "Where should the new password live? Today the credentials are environment variables in the deploy config.",
+   "vi": "Mật khẩu mới thì để ở đâu? Hiện giờ thông tin đăng nhập đang là biến môi trường trong config deploy."
+  },
+  {
+   "s": "A",
+   "en": "That's the real fix. We move them into Vault, with a static role that rotates the password every day.",
+   "vi": "Đó mới là cách sửa tận gốc. Mình chuyển chúng vào Vault, dùng static role để mật khẩu tự đổi mỗi ngày."
+  },
+  {
+   "s": "B",
+   "en": "Vault can also hand out short-lived users per service, can't it? We could start with that.",
+   "vi": "Vault còn cấp được user tồn tại ngắn hạn cho từng service nữa đúng không? Mình bắt đầu bằng cách đó luôn được."
+  },
+  {
+   "s": "A",
+   "en": "It can, but every service would need to renew its lease. Let's do that in a second step.",
+   "vi": "Được, nhưng khi đó service nào cũng phải tự gia hạn lease. Để bước sau mình làm."
+  },
+  {
+   "s": "B",
+   "en": "Fine by me. Shall I draft the postmortem timeline? The root cause was a secret committed to git, with no scanning to catch it.",
+   "vi": "Tôi thấy ổn. Để tôi soạn phần timeline cho postmortem nhé? Nguyên nhân gốc là một secret bị commit lên git mà không có công cụ quét nào phát hiện."
+  },
+  {
+   "s": "A",
+   "en": "Yes, please. And propose a pre-commit secret scanner, so the next one gets caught before it's pushed.",
+   "vi": "Ừ, anh làm giúp tôi. Anh đề xuất luôn công cụ quét secret ở bước pre-commit, để lần sau bị chặn trước khi kịp push."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "How long has it been there?",
+   "pos": "phrase",
+   "ipa": "/ˈhaʊ ˈlɔːŋ həz ɪt bɪn ˈðer/",
+   "vi": "nó nằm ở đó bao lâu rồi?",
+   "explain": "Hỏi một vấn đề đã tồn tại bao lâu, để ước lượng mức ảnh hưởng.",
+   "example": "There's a typo on the home page. How long has it been there?",
+   "exampleVi": "Trang chủ có lỗi chính tả. Nó nằm ở đó bao lâu rồi?",
+   "collocations": [
+    "how long has it been",
+    "since when",
+    "for how long"
+   ]
+  },
+  {
+   "w": "First things first",
+   "pos": "phrase",
+   "ipa": "/ˈfɜːrst ˈθɪŋz ˈfɜːrst/",
+   "vi": "việc đầu tiên là",
+   "explain": "Dùng để nói việc quan trọng nhất cần làm ngay trước mọi việc khác.",
+   "example": "First things first, let's make sure nobody else can log in.",
+   "exampleVi": "Việc đầu tiên là đảm bảo không ai khác đăng nhập được.",
+   "collocations": [
+    "first things first,",
+    "the first step",
+    "start with"
+   ]
+  },
+  {
+   "w": "without any downtime",
+   "pos": "phrase",
+   "ipa": "/wɪˈðaʊt ˈeni ˈdaʊntaɪm/",
+   "vi": "không gây gián đoạn dịch vụ",
+   "explain": "Thực hiện thay đổi trong khi hệ thống vẫn chạy bình thường.",
+   "example": "We migrated the table without any downtime by copying it in batches.",
+   "exampleVi": "Tụi mình migrate bảng mà không gây gián đoạn nhờ copy theo từng đợt.",
+   "collocations": [
+    "zero downtime",
+    "planned downtime",
+    "minimize downtime"
+   ]
+  },
+  {
+   "w": "Walk me through",
+   "pos": "phrasal verb",
+   "ipa": "/ˈwɔːk miː ˈθruː/",
+   "vi": "giải thích từng bước cho tôi",
+   "explain": "Nhờ người khác giải thích chi tiết từng bước của một quy trình.",
+   "example": "Walk me through how the release gets approved.",
+   "exampleVi": "Giải thích từng bước cho tôi xem bản release được duyệt thế nào.",
+   "collocations": [
+    "walk someone through",
+    "walk through the steps",
+    "a walkthrough"
+   ]
+  },
+  {
+   "w": "That's a fair point",
+   "pos": "phrase",
+   "ipa": "/ðæts ə ˈfer ˈpɔɪnt/",
+   "vi": "ý đó cũng có lý",
+   "explain": "Công nhận ý kiến của người khác là hợp lý, thường trước khi nêu ý của mình.",
+   "example": "That's a fair point, but the deadline is fixed.",
+   "exampleVi": "Ý đó cũng có lý, nhưng hạn chót thì cố định rồi.",
+   "collocations": [
+    "a fair point",
+    "you make a fair point",
+    "fair enough"
+   ]
+  },
+  {
+   "w": "off the table",
+   "pos": "idiom",
+   "ipa": "/ˈɔːf ðə ˈteɪbl/",
+   "vi": "bị loại khỏi các phương án",
+   "explain": "Một lựa chọn không còn được cân nhắc nữa.",
+   "example": "A full rewrite is off the table this year.",
+   "exampleVi": "Viết lại toàn bộ thì năm nay không được tính tới.",
+   "collocations": [
+    "take it off the table",
+    "still on the table",
+    "off the table for now"
+   ]
+  },
+  {
+   "w": "Let's not block on that",
+   "pos": "phrase",
+   "ipa": "/lets ˈnɑːt ˈblɑːk ɑːn ðæt/",
+   "vi": "đừng để chuyện đó làm chậm việc chính",
+   "explain": "Đề nghị tiếp tục công việc chính mà không chờ một vấn đề phụ được giải quyết.",
+   "example": "We don't have the final logo, but let's not block on that.",
+   "exampleVi": "Mình chưa có logo chính thức, nhưng đừng để chuyện đó cản việc.",
+   "collocations": [
+    "block on something",
+    "be blocked by",
+    "unblock the team"
+   ]
+  },
+  {
+   "w": "lease",
+   "pos": "noun",
+   "ipa": "/liːs/",
+   "vi": "lease, thời hạn sử dụng của thông tin đăng nhập",
+   "explain": "Khoảng thời gian một thông tin bí mật được cấp còn hiệu lực trước khi phải gia hạn.",
+   "example": "The token's lease expires after one hour unless the app renews it.",
+   "exampleVi": "Lease của token hết hạn sau một giờ nếu ứng dụng không gia hạn.",
+   "collocations": [
+    "renew a lease",
+    "the lease expires",
+    "a short lease"
+   ]
+  },
+  {
+   "w": "The root cause was",
+   "pos": "phrase",
+   "ipa": "/ðə ˈruːt ˈkɔːz wʌz/",
+   "vi": "nguyên nhân gốc là",
+   "explain": "Mở đầu câu nói về nguyên nhân sâu xa nhất của một sự cố.",
+   "example": "The root cause was a missing index on the orders table.",
+   "exampleVi": "Nguyên nhân gốc là bảng orders thiếu index.",
+   "collocations": [
+    "find the root cause",
+    "root cause analysis",
+    "address the root cause"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Secrets Management Cheat Sheet — OWASP Cheat Sheet Series",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Database secrets engine — HashiCorp Vault documentation",
+   "url": "https://developer.hashicorp.com/vault/docs/secrets/databases",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

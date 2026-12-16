@@ -123,6 +123,20 @@
  ],
  "vocab": [
   {
+   "w": "saved me a whole day",
+   "pos": "verb phrase",
+   "ipa": "/ˌseɪvd miː ə ˌhoʊl ˈdeɪ/",
+   "vi": "giúp mình tiết kiệm cả một ngày",
+   "explain": "\"save someone time / a day\" là giúp ai đó đỡ mất thời gian; \"a whole day\" nhấn mạnh là nhiều.",
+   "example": "That script saved me a whole day of copying data by hand.",
+   "exampleVi": "Cái script đó giúp mình đỡ cả một ngày copy dữ liệu bằng tay.",
+   "collocations": [
+    "save someone time",
+    "save me an hour",
+    "a real time-saver"
+   ]
+  },
+  {
    "w": "never heard of",
    "pos": "phrase",
    "ipa": "/ˈnevər hɜːrd əv/",
@@ -134,20 +148,6 @@
     "I've never heard of it",
     "a tool I'd never heard of",
     "never heard of that before"
-   ]
-  },
-  {
-   "w": "invent",
-   "pos": "verb",
-   "ipa": "/ɪnˈvent/",
-   "vi": "bịa ra, tạo ra",
-   "explain": "Ở đây: AI tự nghĩ ra một thứ không có thật, như tên hàm hoặc tên package.",
-   "example": "The chatbot invented a function that doesn't exist in the library.",
-   "exampleVi": "Chatbot bịa ra một hàm không hề có trong thư viện.",
-   "collocations": [
-    "invent a name",
-    "invent an API",
-    "invent facts"
    ]
   },
   {
@@ -165,31 +165,17 @@
    ]
   },
   {
-   "w": "glue",
-   "pos": "verb",
-   "ipa": "/ɡluː/",
-   "vi": "ghép, dán (chuỗi)",
-   "explain": "Nối các phần lại với nhau một cách trực tiếp, thường là nối chuỗi.",
-   "example": "Don't glue user input into shell commands.",
-   "exampleVi": "Đừng ghép dữ liệu người dùng nhập vào lệnh shell.",
+   "w": "open to SQL injection",
+   "pos": "adjective phrase",
+   "ipa": "/ˌoʊpən tuː ˌes kjuː ˈel ɪnˈdʒekʃən/",
+   "vi": "dính lỗi SQL injection, dễ bị tấn công SQL injection",
+   "explain": "\"open to + kiểu tấn công\" nghĩa là có lỗ hổng cho kiểu tấn công đó.",
+   "example": "The old login form was open to SQL injection, so we rewrote the query.",
+   "exampleVi": "Form đăng nhập cũ dính lỗi SQL injection, nên tụi mình viết lại câu query.",
    "collocations": [
-    "glue strings together",
-    "glue code",
-    "glue something into a query"
-   ]
-  },
-  {
-   "w": "SQL injection",
-   "pos": "noun phrase",
-   "ipa": "/ˌes kjuː ˈel ɪnˈdʒekʃən/",
-   "vi": "lỗi chèn mã SQL",
-   "explain": "Lỗ hổng cho phép kẻ tấn công chèn câu lệnh SQL qua dữ liệu nhập vào.",
-   "example": "The login form was vulnerable to SQL injection.",
-   "exampleVi": "Form đăng nhập dính lỗ hổng SQL injection.",
-   "collocations": [
-    "prevent SQL injection",
-    "open to SQL injection",
-    "an SQL injection attack"
+    "open to attack",
+    "vulnerable to SQL injection",
+    "prevent SQL injection"
    ]
   },
   {
@@ -207,45 +193,59 @@
    ]
   },
   {
-   "w": "caught",
-   "pos": "verb (past of catch)",
-   "ipa": "/kɑːt/",
-   "vi": "phát hiện ra (lỗi)",
-   "explain": "Quá khứ của catch: nhận ra lỗi trước khi nó gây hậu quả.",
-   "example": "The integration tests caught the bug before release.",
-   "exampleVi": "Integration test đã phát hiện lỗi trước khi release.",
+   "w": "I should have caught that",
+   "pos": "sentence",
+   "ipa": "/aɪ ˌʃʊd əv ˈkɑːt ðæt/",
+   "vi": "Lẽ ra mình phải phát hiện ra",
+   "explain": "\"should have + V3\" để nhận lỗi về việc lẽ ra phải làm; \"catch a bug\" = phát hiện lỗi.",
+   "example": "The typo was in the title. I should have caught that before we sent it.",
+   "exampleVi": "Lỗi chính tả nằm ngay ở tiêu đề. Lẽ ra mình phải phát hiện trước khi gửi.",
    "collocations": [
-    "caught a bug",
-    "should have caught that",
-    "caught it in review"
+    "catch a bug",
+    "catch it early",
+    "I should have checked"
    ]
   },
   {
-   "w": "trap",
-   "pos": "noun",
-   "ipa": "/træp/",
-   "vi": "cái bẫy",
-   "explain": "Một sai lầm dễ mắc phải vì nó trông có vẻ an toàn.",
-   "example": "Copying code from old projects is a common trap.",
-   "exampleVi": "Copy code từ dự án cũ là một cái bẫy phổ biến.",
+   "w": "Did you mean to do that?",
+   "pos": "question",
+   "ipa": "/dɪd juː ˈmiːn tə ˈduː ðæt/",
+   "vi": "Bạn cố ý làm vậy à?",
+   "explain": "Câu hỏi lịch sự khi thấy một thay đổi lạ trong code, không đổ lỗi mà hỏi xem có chủ ý không.",
+   "example": "You removed the retry logic. Did you mean to do that?",
+   "exampleVi": "Bạn bỏ phần retry đi rồi. Bạn cố ý làm vậy à?",
    "collocations": [
-    "fall into a trap",
-    "a common trap",
-    "that's the trap"
+    "I didn't mean to",
+    "mean to do something",
+    "Was that on purpose?"
    ]
   },
   {
-   "w": "tag",
-   "pos": "verb",
-   "ipa": "/tæɡ/",
-   "vi": "gắn tên, tag (ai đó)",
-   "explain": "Nhắc tên ai đó trong công cụ để họ nhận thông báo.",
-   "example": "Tag me in the ticket when it's ready for testing.",
-   "exampleVi": "Tag tôi vào ticket khi nó sẵn sàng để test nhé.",
+   "w": "fix the code, not the test",
+   "pos": "phrase",
+   "ipa": "/ˈfɪks ðə ˈkoʊd ˌnɑːt ðə ˈtest/",
+   "vi": "sửa code, chứ đừng sửa test",
+   "explain": "Nguyên tắc khi test fail vì đúng lỗi: phải sửa code cho đúng, không được sửa hoặc xóa test cho xanh.",
+   "example": "If the test is right and it fails, fix the code, not the test.",
+   "exampleVi": "Nếu test đúng mà vẫn fail thì sửa code, chứ đừng sửa test.",
    "collocations": [
-    "tag someone in a comment",
-    "tag a reviewer",
-    "tag the team"
+    "a failing test",
+    "delete a test",
+    "make the test pass"
+   ]
+  },
+  {
+   "w": "That happens a lot",
+   "pos": "sentence",
+   "ipa": "/ðæt ˈhæpənz ə ˈlɑːt/",
+   "vi": "Chuyện đó hay xảy ra lắm",
+   "explain": "Câu trấn an rằng lỗi này phổ biến, không phải chỉ mình người kia gặp.",
+   "example": "My build failed on the first try. — Don't worry, that happens a lot.",
+   "exampleVi": "Build của mình fail ngay lần đầu. — Đừng lo, chuyện đó hay xảy ra lắm.",
+   "collocations": [
+    "It happens",
+    "That happens to everyone",
+    "a common mistake"
    ]
   }
  ],
@@ -262,5 +262,5 @@
  },
  "author": "Claude (AI) — batch 2",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

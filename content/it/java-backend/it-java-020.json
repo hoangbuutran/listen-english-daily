@@ -166,31 +166,29 @@
    ]
   },
   {
-   "w": "reverted",
-   "pos": "verb",
-   "ipa": "/rɪˈvɝːtɪd/",
-   "vi": "được đổi lại như cũ",
-   "explain": "Thay đổi bị hủy, quay về trạng thái trước đó.",
-   "example": "The feature flag change was reverted after error rates doubled.",
-   "exampleVi": "Thay đổi feature flag đã được đổi lại như cũ sau khi tỷ lệ lỗi tăng gấp đôi.",
+   "w": "That's the worst one",
+   "pos": "expression",
+   "ipa": "/ðæts ðə wɜːrst wʌn/",
+   "vi": "đó là cái tệ nhất",
+   "explain": "Câu nói tự nhiên để chỉ ra vấn đề nghiêm trọng nhất trong một loạt vấn đề.",
+   "example": "We found three security issues, and the open admin port? That's the worst one.",
+   "exampleVi": "Tụi mình tìm ra ba lỗi bảo mật, còn cái cổng admin bị mở à? Đó là cái tệ nhất.",
    "collocations": [
-    "get reverted",
-    "reverted the commit",
-    "quickly reverted"
+    "that's the worst one by far",
+    "the worst one is"
    ]
   },
   {
-   "w": "consistency",
-   "pos": "noun",
-   "ipa": "/kənˈsɪstənsi/",
-   "vi": "tính nhất quán",
-   "explain": "Mọi phần đều theo cùng một quy ước hoặc định dạng.",
-   "example": "For consistency, every endpoint now returns dates in the same format.",
-   "exampleVi": "Để nhất quán, mọi endpoint giờ đều trả ngày tháng cùng một định dạng.",
+   "w": "never got reverted",
+   "pos": "verb phrase",
+   "ipa": "/ˈnevər ɡɑːt rɪˈvɜːrtɪd/",
+   "vi": "không bao giờ được đổi lại như cũ",
+   "explain": "Dùng khi một thay đổi tạm thời (để debug, để thử) bị quên và vẫn nằm lại trên hệ thống.",
+   "example": "Someone turned on debug logging for a test, and it never got reverted.",
+   "exampleVi": "Có người bật debug log để thử, rồi không ai đổi lại cả.",
    "collocations": [
-    "for consistency",
-    "lack of consistency",
-    "keep consistency"
+    "revert a change",
+    "get reverted quickly"
    ]
   },
   {
@@ -207,36 +205,48 @@
    ]
   },
   {
-   "w": "rely on",
-   "pos": "phrasal verb",
-   "ipa": "/rɪˈlaɪ ɑːn/",
-   "vi": "dựa vào, tin cậy vào",
-   "explain": "Tin rằng một thứ sẽ luôn hoạt động hoặc giữ nguyên như mong đợi.",
-   "example": "Don't rely on the order of fields in the JSON response.",
-   "exampleVi": "Đừng dựa vào thứ tự các field trong JSON response.",
+   "w": "rely on one shape",
+   "pos": "verb phrase",
+   "ipa": "/rɪˈlaɪ ɑːn wʌn ʃeɪp/",
+   "vi": "dựa vào một cấu trúc dữ liệu duy nhất",
+   "explain": "Client có thể yên tâm mọi response (ở đây là lỗi) đều có cùng một cấu trúc.",
+   "example": "If every list endpoint pages the same way, the frontend can rely on one shape.",
+   "exampleVi": "Nếu mọi endpoint danh sách phân trang giống nhau thì frontend có thể dựa vào một cấu trúc duy nhất.",
    "collocations": [
     "rely on the format",
-    "can rely on",
-    "rely heavily on"
+    "one shape for all errors"
    ]
   },
   {
-   "w": "shape",
-   "pos": "noun",
-   "ipa": "/ʃeɪp/",
-   "vi": "cấu trúc, hình dạng (dữ liệu)",
-   "explain": "Cách dữ liệu được tổ chức: có những field nào và kiểu gì.",
-   "example": "The new endpoint returns the same shape as the old one, so clients don't change.",
-   "exampleVi": "Endpoint mới trả về cùng cấu trúc với cái cũ, nên client không phải đổi.",
+   "w": "Wouldn't that break",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʊdənt ðæt breɪk/",
+   "vi": "như vậy có làm hỏng … không?",
+   "explain": "Mẫu câu lịch sự để phản biện, nêu lo ngại một thay đổi sẽ làm hỏng thứ khác.",
+   "example": "Wouldn't that break the old clients that still send the date as a string?",
+   "exampleVi": "Như vậy có làm hỏng mấy client cũ vẫn gửi ngày dạng chuỗi không?",
    "collocations": [
-    "the shape of the response",
-    "one consistent shape"
+    "wouldn't that break existing clients",
+    "wouldn't that break the build"
+   ]
+  },
+  {
+   "w": "announce the change",
+   "pos": "verb phrase",
+   "ipa": "/əˈnaʊns ðə tʃeɪndʒ/",
+   "vi": "thông báo trước về thay đổi",
+   "explain": "Báo cho người dùng API hoặc các team liên quan biết trước khi thay đổi hay bỏ một thứ gì đó.",
+   "example": "Let's announce the change in the partner newsletter a month before the cut-over.",
+   "exampleVi": "Mình thông báo thay đổi trong bản tin gửi đối tác một tháng trước khi chuyển đổi nhé.",
+   "collocations": [
+    "announce the change early",
+    "announce a breaking change"
    ]
   },
   {
    "w": "internals",
    "pos": "noun",
-   "ipa": "/ɪnˈtɝːnəlz/",
+   "ipa": "/ɪnˈtɜːrnəlz/",
    "vi": "chi tiết nội bộ",
    "explain": "Những chi tiết bên trong hệ thống như tên class, câu SQL, không nên lộ ra bên ngoài.",
    "example": "Error messages for customers shouldn't reveal any internals of the system.",
@@ -272,20 +282,6 @@
     "return field errors",
     "list of field errors"
    ]
-  },
-  {
-   "w": "checklist",
-   "pos": "noun",
-   "ipa": "/ˈtʃeklɪst/",
-   "vi": "danh sách kiểm tra",
-   "explain": "Danh sách các mục cần kiểm tra lần lượt để không bỏ sót.",
-   "example": "Our release checklist includes a quick look at the error dashboards.",
-   "exampleVi": "Checklist release của tụi mình có bước xem nhanh dashboard lỗi.",
-   "collocations": [
-    "a test checklist",
-    "release checklist",
-    "go through the checklist"
-   ]
   }
  ],
  "sources": [
@@ -307,5 +303,5 @@
  },
  "author": "Claude (AI) — batch 3 (Java backend)",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

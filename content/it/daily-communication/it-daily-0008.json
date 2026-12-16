@@ -1,0 +1,296 @@
+{
+ "id": "it-daily-0008",
+ "area": "it",
+ "group": "daily-communication",
+ "order": 8,
+ "level": "intermediate",
+ "topic": "daily-communication",
+ "title": "Sorry, could you say that again?",
+ "titleVi": "Xin lỗi, anh nói lại được không?",
+ "scenario": "In a call with fast-talking Australian and American colleagues, Khoa misses a key decision; he asks them to repeat, slow down and confirms the action items in his own words.",
+ "tags": [
+  "video call",
+  "listening",
+  "clarifying",
+  "action items",
+  "accents"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Mobile developer",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Jack",
+   "gender": "male",
+   "role": "Engineering lead in Australia",
+   "voice": "kokoro:am_fenrir"
+  },
+  "C": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "Product manager in the US",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "So yeah, we reckon we'll push the mobile release and sort out the login thing first.",
+   "vi": "Vậy đó, tụi anh nghĩ sẽ push bản release mobile và xử lý vụ đăng nhập trước."
+  },
+  {
+   "s": "C",
+   "en": "Right, and the hotfix goes out Thursday, so, Khoa, that one's yours.",
+   "vi": "Đúng rồi, hotfix ra vào thứ Năm, nên Khoa, phần đó em lo nhé."
+  },
+  {
+   "s": "A",
+   "en": "Sorry, I didn't catch that. Could you say that again?",
+   "vi": "Xin lỗi, em nghe không kịp. Chị nói lại được không ạ?"
+  },
+  {
+   "s": "C",
+   "en": "Sure. The hotfix for the login bug needs to go out on Thursday.",
+   "vi": "Được chứ. Bản hotfix sửa lỗi đăng nhập phải ra vào thứ Năm."
+  },
+  {
+   "s": "A",
+   "en": "Thanks. And Jack, could you slow down a little? You cut out for a second.",
+   "vi": "Cảm ơn chị. Còn anh Jack, anh nói chậm lại chút được không? Lúc nãy tiếng của anh bị mất một chút."
+  },
+  {
+   "s": "B",
+   "en": "No worries, mate. My internet's been dodgy all morning. So, we're pushing the mobile release.",
+   "vi": "Không sao đâu. Mạng của anh chập chờn cả sáng nay. Tóm lại là tụi anh push bản release mobile."
+  },
+  {
+   "s": "A",
+   "en": "What do you mean by pushing it? Moving it later, or releasing it now?",
+   "vi": "Anh nói push là sao ạ? Là dời lại, hay là tung ra luôn?"
+  },
+  {
+   "s": "B",
+   "en": "Ha, good question. Moving it later. Probably by a week.",
+   "vi": "Haha, hỏi hay đó. Là dời lại. Chắc khoảng một tuần."
+  },
+  {
+   "s": "A",
+   "en": "So what you're saying is the release waits until the login fix is stable?",
+   "vi": "Vậy ý anh là bản release sẽ chờ tới khi bản sửa đăng nhập ổn định?"
+  },
+  {
+   "s": "B",
+   "en": "Spot on. No point shipping new features if people can't log in.",
+   "vi": "Chính xác. Ra tính năng mới mà người dùng không đăng nhập được thì vô nghĩa."
+  },
+  {
+   "s": "C",
+   "en": "Exactly. Khoa, can you also check the crash reports from Android?",
+   "vi": "Đúng vậy. Khoa, em kiểm tra luôn báo cáo crash bên Android được không?"
+  },
+  {
+   "s": "A",
+   "en": "Sure. Which version should I look at?",
+   "vi": "Dạ được. Em nên xem phiên bản nào ạ?"
+  },
+  {
+   "s": "C",
+   "en": "The latest one, four point two. Anything since the weekend.",
+   "vi": "Bản mới nhất, bốn chấm hai. Mọi thứ từ cuối tuần tới giờ."
+  },
+  {
+   "s": "A",
+   "en": "Could you put that in the chat? I want to get the version right.",
+   "vi": "Chị gửi vào khung chat giúp em được không? Em muốn ghi đúng số phiên bản."
+  },
+  {
+   "s": "C",
+   "en": "Done. It's in the chat now.",
+   "vi": "Xong rồi. Chị gửi vào chat rồi đó."
+  },
+  {
+   "s": "A",
+   "en": "Great. Just to make sure I understood: I ship the hotfix Thursday and check the Android crashes.",
+   "vi": "Dạ. Để em chắc là mình hiểu đúng: em ra hotfix vào thứ Năm và kiểm tra các lỗi crash Android."
+  },
+  {
+   "s": "B",
+   "en": "And send us a quick summary afterwards. That's it from me.",
+   "vi": "Và gửi tụi anh một bản tóm tắt ngắn sau đó. Anh chỉ có vậy thôi."
+  },
+  {
+   "s": "A",
+   "en": "Will do. Sorry for all the questions.",
+   "vi": "Dạ, em sẽ làm. Xin lỗi vì em hỏi nhiều quá."
+  },
+  {
+   "s": "C",
+   "en": "Don't be. I'd rather you ask than guess.",
+   "vi": "Đừng xin lỗi. Chị thà em hỏi còn hơn là đoán."
+  },
+  {
+   "s": "B",
+   "en": "And try live captions next time. Even my own team needs them for my accent!",
+   "vi": "Với lại lần sau thử bật phụ đề trực tiếp đi. Đến team của anh còn phải bật vì giọng của anh mà!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Sorry, I didn't catch that",
+   "pos": "phrase",
+   "ipa": "/ˈsɑːri aɪ ˈdɪdənt ˈkætʃ ðæt/",
+   "vi": "xin lỗi, mình nghe không kịp",
+   "explain": "Catch ở đây là nghe rõ; câu này lịch sự hơn nói thẳng là không hiểu.",
+   "example": "Sorry, I didn't catch that. Was it room five or room nine?",
+   "exampleVi": "Xin lỗi, mình nghe không kịp. Là phòng năm hay phòng chín?",
+   "collocations": [
+    "catch someone's name",
+    "I didn't quite catch that",
+    "I missed that"
+   ]
+  },
+  {
+   "w": "Could you say that again?",
+   "pos": "question",
+   "ipa": "/kʊd juː ˈseɪ ðæt əˈɡen/",
+   "vi": "bạn nói lại được không?",
+   "explain": "Câu nhờ người khác nhắc lại khi bạn chưa nghe rõ.",
+   "example": "The line is bad. Could you say that again?",
+   "exampleVi": "Đường truyền tệ quá. Bạn nói lại giúp mình được không?",
+   "collocations": [
+    "say that one more time",
+    "could you repeat that?",
+    "come again?"
+   ]
+  },
+  {
+   "w": "Could you slow down a little?",
+   "pos": "question",
+   "ipa": "/kʊd juː ˈsloʊ ˈdaʊn ə ˈlɪtəl/",
+   "vi": "bạn nói chậm lại chút được không?",
+   "explain": "Câu nhờ người khác nói chậm lại, rất bình thường khi họp với người bản xứ.",
+   "example": "Could you slow down a little? I'm taking notes.",
+   "exampleVi": "Bạn nói chậm lại chút được không? Mình đang ghi chú.",
+   "collocations": [
+    "slow down",
+    "speak more slowly",
+    "a bit slower, please"
+   ]
+  },
+  {
+   "w": "You cut out for a second",
+   "pos": "phrase",
+   "ipa": "/juː ˈkʌt ˈaʊt fər ə ˈsekənd/",
+   "vi": "tiếng của bạn bị mất một chút",
+   "explain": "Cut out là tiếng hoặc hình bị mất tạm thời trong cuộc gọi.",
+   "example": "You cut out for a second. Did you say Monday?",
+   "exampleVi": "Tiếng bạn bị mất một chút. Bạn nói thứ Hai hả?",
+   "collocations": [
+    "the sound cut out",
+    "you're breaking up",
+    "a bad connection"
+   ]
+  },
+  {
+   "w": "What do you mean by",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʌt duː juː ˈmiːn baɪ/",
+   "vi": "ý bạn là gì khi nói…",
+   "explain": "Hỏi lại nghĩa của một từ hay cụm từ mà người kia vừa dùng.",
+   "example": "What do you mean by soon? This week or this month?",
+   "exampleVi": "Bạn nói sớm là sao? Tuần này hay tháng này?",
+   "collocations": [
+    "what do you mean?",
+    "what exactly do you mean by",
+    "meaning?"
+   ]
+  },
+  {
+   "w": "push",
+   "pos": "verb",
+   "ipa": "/pʊʃ/",
+   "vi": "dời lại (hoặc đẩy lên)",
+   "explain": "Trong công việc, push a date/release thường là dời lại; nghĩa dễ nhầm nên nên hỏi lại cho chắc.",
+   "example": "Can we push the meeting to three? I'm stuck in traffic.",
+   "exampleVi": "Mình dời cuộc họp sang ba giờ được không? Mình đang kẹt xe.",
+   "collocations": [
+    "push back a deadline",
+    "push the meeting",
+    "push to next week"
+   ]
+  },
+  {
+   "w": "So what you're saying is",
+   "pos": "sentence pattern",
+   "ipa": "/ˈsoʊ ˈwʌt jʊr ˈseɪɪŋ ɪz/",
+   "vi": "vậy ý bạn là…",
+   "explain": "Nhắc lại ý người kia bằng lời của mình để kiểm tra đã hiểu đúng chưa.",
+   "example": "So what you're saying is the old API stays until June?",
+   "exampleVi": "Vậy ý bạn là API cũ vẫn giữ tới tháng Sáu?",
+   "collocations": [
+    "in other words",
+    "if I understand correctly",
+    "so basically"
+   ]
+  },
+  {
+   "w": "Could you put that in the chat?",
+   "pos": "question",
+   "ipa": "/kʊd juː ˈpʊt ðæt ɪn ðə ˈtʃæt/",
+   "vi": "bạn gửi vào khung chat được không?",
+   "explain": "Nhờ người khác viết thông tin quan trọng (số, link, tên) vào chat của cuộc họp.",
+   "example": "Could you put that in the chat? I'll copy the link.",
+   "exampleVi": "Bạn gửi vào khung chat được không? Mình sẽ copy cái link.",
+   "collocations": [
+    "drop it in the chat",
+    "type it in the chat",
+    "post the link"
+   ]
+  },
+  {
+   "w": "Just to make sure I understood",
+   "pos": "phrase",
+   "ipa": "/ˈdʒʌst tə ˈmeɪk ˈʃʊr aɪ ˌʌndərˈstʊd/",
+   "vi": "để chắc là mình hiểu đúng",
+   "explain": "Câu dẫn trước khi tóm tắt lại việc cần làm.",
+   "example": "Just to make sure I understood, you need the slides by noon?",
+   "exampleVi": "Để chắc là mình hiểu đúng, bạn cần slide trước buổi trưa hả?",
+   "collocations": [
+    "just to confirm",
+    "just to be clear",
+    "let me check I've got this"
+   ]
+  },
+  {
+   "w": "sort out",
+   "pos": "phrasal verb",
+   "ipa": "/ˈsɔːrt ˈaʊt/",
+   "vi": "xử lý, giải quyết",
+   "explain": "Giải quyết một vấn đề hoặc sắp xếp lại cho ổn.",
+   "example": "Let's sort out the build errors before we add new features.",
+   "exampleVi": "Mình xử lý lỗi build trước rồi hãy thêm tính năng mới.",
+   "collocations": [
+    "sort out a problem",
+    "get it sorted",
+    "sort things out"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Use live captions in Google Meet — Google Meet Help",
+   "url": "https://support.google.com/meet/answer/15077804",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

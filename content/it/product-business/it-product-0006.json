@@ -1,0 +1,282 @@
+{
+ "id": "it-product-0006",
+ "area": "it",
+ "group": "product-business",
+ "order": 6,
+ "level": "intermediate",
+ "topic": "product-business",
+ "title": "Is it a bug or a feature?",
+ "titleVi": "Là bug hay là tính năng?",
+ "scenario": "In a bug triage meeting, QA Trang, developer Minh and product owner Sarah sort five issues: severity vs priority, a works-as-designed case and one they won't block the release on.",
+ "tags": [
+  "bug triage",
+  "severity",
+  "priority",
+  "release",
+  "QA"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Product owner",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "QA engineer",
+   "voice": "kokoro:af_bella"
+  },
+  "C": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Mobile developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Okay, we've got five new bugs and a release on Thursday, so let's be quick. Trang, the first one?",
+   "vi": "Rồi, mình có năm bug mới và đợt release vào thứ Năm, nên làm nhanh nhé. Trang, bug đầu tiên?"
+  },
+  {
+   "s": "B",
+   "en": "The app crashes when you upload a photo bigger than twenty megabytes.",
+   "vi": "App bị crash khi tải lên ảnh lớn hơn hai mươi megabyte."
+  },
+  {
+   "s": "C",
+   "en": "Can you reproduce it every time?",
+   "vi": "Bạn tái hiện được lỗi đó lần nào cũng bị không?"
+  },
+  {
+   "s": "B",
+   "en": "Every time, on Android and on iPhone. But very few people upload photos that big.",
+   "vi": "Lần nào cũng bị, cả Android lẫn iPhone. Nhưng rất ít người tải ảnh lớn như vậy."
+  },
+  {
+   "s": "A",
+   "en": "A crash sounds serious, but what's the impact? How many users are we talking about?",
+   "vi": "Crash nghe thì nghiêm trọng, nhưng ảnh hưởng thế nào? Mình đang nói tới bao nhiêu người dùng?"
+  },
+  {
+   "s": "C",
+   "en": "Almost none. Most phones save photos at around five megabytes. It's an edge case.",
+   "vi": "Gần như không có ai. Đa số điện thoại lưu ảnh khoảng năm megabyte. Đây là trường hợp hiếm."
+  },
+  {
+   "s": "A",
+   "en": "Then let's not block the release on this. Can we live with it for now?",
+   "vi": "Vậy mình đừng vì lỗi này mà chặn release. Tạm thời mình chấp nhận nó được không?"
+  },
+  {
+   "s": "B",
+   "en": "I think so, if the app shows an error message instead of crashing. Minh, how hard is that?",
+   "vi": "Mình nghĩ là được, nếu app hiện thông báo lỗi thay vì bị crash. Minh, cái đó có khó không?"
+  },
+  {
+   "s": "C",
+   "en": "That's quick, maybe an hour. I'll add a size check before the upload starts.",
+   "vi": "Nhanh thôi, chắc khoảng một tiếng. Mình sẽ thêm bước kiểm tra kích thước trước khi bắt đầu tải lên."
+  },
+  {
+   "s": "A",
+   "en": "Great. Number two?",
+   "vi": "Tốt. Bug thứ hai?"
+  },
+  {
+   "s": "B",
+   "en": "A customer reported that search ignores capital letters. Apple with a big A gives the same results as small apple.",
+   "vi": "Một khách hàng báo là tìm kiếm không phân biệt chữ hoa. Apple viết hoa ra kết quả giống hệt apple viết thường."
+  },
+  {
+   "s": "C",
+   "en": "That's not a bug. Works as designed. We made search ignore case on purpose, because that's what people expect.",
+   "vi": "Cái đó không phải bug. Nó chạy đúng như thiết kế. Tụi mình cố ý cho tìm kiếm không phân biệt hoa thường, vì người dùng mong như vậy."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. Trang, could you close it and reply to the customer? Next one.",
+   "vi": "Đồng ý. Trang, bạn đóng ticket đó và trả lời khách giúp nhé? Bug tiếp theo."
+  },
+  {
+   "s": "B",
+   "en": "Number three is bigger. Some users get charged twice when they tap Pay two times quickly.",
+   "vi": "Bug thứ ba lớn hơn. Một số người dùng bị trừ tiền hai lần khi bấm nút Thanh toán hai lần liên tiếp."
+  },
+  {
+   "s": "A",
+   "en": "Okay, that's top priority. Real money is involved, so that one has to be fixed before Thursday.",
+   "vi": "Rồi, cái đó ưu tiên cao nhất. Liên quan tới tiền thật, nên phải sửa trước thứ Năm."
+  },
+  {
+   "s": "C",
+   "en": "Sure. How does it rank against the last two bugs? They're both layout problems on small screens.",
+   "vi": "Được. Nó xếp thế nào so với hai bug cuối? Cả hai đều là lỗi bố cục trên màn hình nhỏ."
+  },
+  {
+   "s": "A",
+   "en": "Payment comes first, definitely. The layout bugs are low priority. They look bad, but nothing breaks.",
+   "vi": "Thanh toán làm trước, chắc chắn rồi. Hai lỗi bố cục ưu tiên thấp. Nhìn thì xấu, nhưng không có gì bị hỏng."
+  },
+  {
+   "s": "B",
+   "en": "So, the payment fix and the photo error message before the release, and the layout bugs next sprint?",
+   "vi": "Vậy là sửa lỗi thanh toán và thông báo lỗi ảnh trước release, còn hai lỗi bố cục để sprint sau?"
+  },
+  {
+   "s": "A",
+   "en": "Let's go with that. Minh, can you start on the payment bug right after this meeting?",
+   "vi": "Chốt vậy nhé. Minh, họp xong bạn bắt tay vào bug thanh toán luôn được không?"
+  },
+  {
+   "s": "C",
+   "en": "Yes, I'm on it. Trang, could you send me the exact steps and the device you used?",
+   "vi": "Được, mình làm ngay. Trang, bạn gửi mình các bước chính xác và thiết bị bạn đã dùng nhé?"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Can you reproduce it",
+   "pos": "sentence pattern",
+   "ipa": "/kən juː ˌriːprəˈduːs ɪt/",
+   "vi": "bạn tái hiện được lỗi không",
+   "explain": "Hỏi xem lỗi có lặp lại được không; lỗi tái hiện được thì mới dễ sửa.",
+   "example": "Can you reproduce it on the staging server?",
+   "exampleVi": "Bạn tái hiện được lỗi đó trên server staging không?",
+   "collocations": [
+    "reproduce a bug",
+    "steps to reproduce",
+    "hard to reproduce"
+   ]
+  },
+  {
+   "w": "What's the impact",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʌts ði ˈɪmpækt/",
+   "vi": "ảnh hưởng thế nào",
+   "explain": "Hỏi lỗi ảnh hưởng tới bao nhiêu người, bao nhiêu tiền, để quyết định mức ưu tiên.",
+   "example": "Before we fix it tonight, what's the impact on users?",
+   "exampleVi": "Trước khi sửa trong tối nay, ảnh hưởng tới người dùng thế nào?",
+   "collocations": [
+    "what's the impact?",
+    "high impact",
+    "impact on users"
+   ]
+  },
+  {
+   "w": "It's an edge case",
+   "pos": "phrase",
+   "ipa": "/ɪts ən ˈedʒ ˌkeɪs/",
+   "vi": "đây là trường hợp hiếm",
+   "explain": "Edge case là tình huống ở biên, ít xảy ra, như dữ liệu rất lớn hoặc rỗng.",
+   "example": "An empty shopping cart at checkout? It's an edge case, but we should handle it.",
+   "exampleVi": "Giỏ hàng trống lúc thanh toán à? Đó là trường hợp hiếm, nhưng mình nên xử lý.",
+   "collocations": [
+    "an edge case",
+    "handle edge cases",
+    "test edge cases"
+   ]
+  },
+  {
+   "w": "Let's not block the release on this",
+   "pos": "sentence pattern",
+   "ipa": "/lets ˈnɑːt ˈblɑːk ðə rɪˈliːs ɑːn ˈðɪs/",
+   "vi": "đừng vì chuyện này mà chặn release",
+   "explain": "Đề nghị vẫn release đúng hẹn, còn vấn đề nhỏ sẽ xử lý sau.",
+   "example": "The icon is a bit blurry, but let's not block the release on this.",
+   "exampleVi": "Cái icon hơi mờ, nhưng đừng vì chuyện này mà chặn release.",
+   "collocations": [
+    "block the release",
+    "a release blocker",
+    "ship it anyway"
+   ]
+  },
+  {
+   "w": "Can we live with it for now",
+   "pos": "sentence pattern",
+   "ipa": "/kən wiː ˈlɪv wɪð ɪt fər ˈnaʊ/",
+   "vi": "tạm thời mình chấp nhận được không",
+   "explain": "Live with something là chấp nhận một điều chưa hoàn hảo trong một thời gian.",
+   "example": "The report is a little slow. Can we live with it for now?",
+   "exampleVi": "Báo cáo hơi chậm. Tạm thời mình chấp nhận được không?",
+   "collocations": [
+    "live with something",
+    "for now",
+    "a temporary workaround"
+   ]
+  },
+  {
+   "w": "Works as designed",
+   "pos": "phrase",
+   "ipa": "/ˈwɜːrks æz dɪˈzaɪnd/",
+   "vi": "chạy đúng như thiết kế",
+   "explain": "Dùng khi thứ bị báo là lỗi thật ra là hành vi có chủ đích.",
+   "example": "The ticket was closed as works as designed, because the limit is intentional.",
+   "exampleVi": "Ticket bị đóng với lý do chạy đúng như thiết kế, vì giới hạn đó là có chủ đích.",
+   "collocations": [
+    "works as designed",
+    "by design",
+    "intended behavior"
+   ]
+  },
+  {
+   "w": "How does it rank against",
+   "pos": "sentence pattern",
+   "ipa": "/ˈhaʊ dʌz ɪt ˈræŋk əˈɡenst/",
+   "vi": "nó xếp thế nào so với",
+   "explain": "So sánh mức ưu tiên giữa hai việc.",
+   "example": "How does it rank against the login work?",
+   "exampleVi": "Nó xếp thế nào so với việc làm phần đăng nhập?",
+   "collocations": [
+    "rank against something",
+    "rank higher",
+    "rank by priority"
+   ]
+  },
+  {
+   "w": "Let's go with that",
+   "pos": "phrase",
+   "ipa": "/lets ˈɡoʊ wɪð ˈðæt/",
+   "vi": "chốt vậy nhé",
+   "explain": "Đồng ý và chốt một phương án sau khi bàn bạc.",
+   "example": "Friday at ten works for everyone? Let's go with that.",
+   "exampleVi": "Mười giờ thứ Sáu ai cũng được à? Vậy chốt thế nhé.",
+   "collocations": [
+    "go with an option",
+    "let's go with that",
+    "settle on"
+   ]
+  },
+  {
+   "w": "low priority",
+   "pos": "noun phrase",
+   "ipa": "/ˌloʊ praɪˈɔːrəti/",
+   "vi": "ưu tiên thấp",
+   "explain": "Priority là mức độ cần sửa sớm; khác với severity là mức độ nghiêm trọng của lỗi.",
+   "example": "Typos in the help page are low priority this week.",
+   "exampleVi": "Lỗi chính tả ở trang trợ giúp là ưu tiên thấp trong tuần này.",
+   "collocations": [
+    "low priority",
+    "top priority",
+    "high severity"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Software bug — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Software_bug",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

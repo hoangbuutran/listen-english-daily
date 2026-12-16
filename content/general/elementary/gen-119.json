@@ -1,0 +1,264 @@
+{
+ "id": "gen-119",
+ "area": "general",
+ "group": "elementary",
+ "order": 219,
+ "level": "elementary",
+ "topic": "home",
+ "title": "The faucet is leaking",
+ "titleVi": "Vòi nước bị rò",
+ "scenario": "Trang calls her landlord because the kitchen faucet has leaked for three days and there is water under the sink; they agree on a time for a plumber to come.",
+ "tags": [
+  "landlord",
+  "repairs",
+  "phone call",
+  "apartment",
+  "making arrangements"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Tenant",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Mr. Brown",
+   "gender": "male",
+   "role": "Landlord",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Hello, David Brown speaking.",
+   "vi": "A lô, David Brown nghe."
+  },
+  {
+   "s": "A",
+   "en": "Hi Mr. Brown, it's Trang in apartment four.",
+   "vi": "Chào chú Brown, cháu là Trang ở căn hộ số bốn ạ."
+  },
+  {
+   "s": "B",
+   "en": "Oh, hi Trang. Is everything okay?",
+   "vi": "À, chào Trang. Mọi thứ ổn cả chứ?"
+  },
+  {
+   "s": "A",
+   "en": "Not really. There's a problem with the kitchen faucet.",
+   "vi": "Không ổn lắm ạ. Vòi nước trong bếp có vấn đề."
+  },
+  {
+   "s": "B",
+   "en": "Oh dear. What's wrong with it?",
+   "vi": "Ôi. Nó bị sao vậy?"
+  },
+  {
+   "s": "A",
+   "en": "It's leaking. And there's water under the sink.",
+   "vi": "Nó bị rò ạ. Dưới bồn rửa cũng có nước."
+  },
+  {
+   "s": "B",
+   "en": "How long has it been leaking?",
+   "vi": "Nó rò bao lâu rồi?"
+  },
+  {
+   "s": "A",
+   "en": "It's been like this since Monday. It's getting worse.",
+   "vi": "Nó bị thế này từ thứ Hai rồi ạ. Càng ngày càng nặng."
+  },
+  {
+   "s": "B",
+   "en": "Since Monday? Next time, call me sooner!",
+   "vi": "Từ thứ Hai á? Lần sau cháu gọi chú sớm hơn nhé!"
+  },
+  {
+   "s": "A",
+   "en": "Sorry. I thought it was a small thing. When can someone come?",
+   "vi": "Cháu xin lỗi. Cháu tưởng chuyện nhỏ. Bao giờ có người đến được ạ?"
+  },
+  {
+   "s": "B",
+   "en": "I'll call my plumber now. Is tomorrow morning okay?",
+   "vi": "Chú gọi thợ sửa ống nước ngay. Sáng mai được không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, that's fine. I'll be home all day.",
+   "vi": "Vâng, được ạ. Cả ngày mai cháu ở nhà."
+  },
+  {
+   "s": "B",
+   "en": "Good. For now, turn off the water under the sink.",
+   "vi": "Tốt. Bây giờ cháu khóa nước dưới bồn rửa lại nhé."
+  },
+  {
+   "s": "A",
+   "en": "Under the sink? Is there a small handle?",
+   "vi": "Dưới bồn rửa ạ? Có cái tay vặn nhỏ phải không ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, turn it to the right. And put a towel down.",
+   "vi": "Đúng rồi, vặn sang phải. Rồi trải cái khăn xuống."
+  },
+  {
+   "s": "A",
+   "en": "Okay, done. The water has stopped.",
+   "vi": "Vâng, xong rồi. Nước ngừng chảy rồi ạ."
+  },
+  {
+   "s": "B",
+   "en": "Great. I'll text you the plumber's time.",
+   "vi": "Tốt. Chú sẽ nhắn cho cháu giờ thợ đến."
+  },
+  {
+   "s": "A",
+   "en": "Thanks for sorting it out so fast.",
+   "vi": "Cảm ơn chú đã giải quyết nhanh thế ạ."
+  },
+  {
+   "s": "B",
+   "en": "No problem. If it gets worse tonight, let me know.",
+   "vi": "Không có gì. Tối nay mà nặng hơn thì báo chú nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "There's a problem with",
+   "pos": "phrase",
+   "ipa": "/ðerz ə ˈprɑːbləm wɪð/",
+   "vi": "... có vấn đề",
+   "explain": "Mẫu mở đầu khi báo một thứ bị hỏng hoặc không hoạt động.",
+   "example": "There's a problem with my internet. It keeps stopping.",
+   "exampleVi": "Mạng nhà mình có vấn đề. Cứ bị ngắt suốt.",
+   "collocations": [
+    "a problem with the shower",
+    "What's the problem?",
+    "fix a problem"
+   ]
+  },
+  {
+   "w": "leaking",
+   "pos": "verb",
+   "ipa": "/ˈliːkɪŋ/",
+   "vi": "bị rò, bị rỉ",
+   "explain": "Nước hoặc khí chảy ra qua một lỗ hay khe nhỏ.",
+   "example": "The roof is leaking again, so we need a bucket.",
+   "exampleVi": "Mái nhà lại bị dột, nên mình cần một cái xô.",
+   "collocations": [
+    "a leaking faucet",
+    "a leak in the roof",
+    "leak water"
+   ]
+  },
+  {
+   "w": "It's been like this since Monday",
+   "pos": "phrase",
+   "ipa": "/ɪts ˈbɪn ˈlaɪk ðɪs sɪns ˈmʌndeɪ/",
+   "vi": "nó bị thế này từ thứ Hai rồi",
+   "explain": "Dùng 'It's been... since + thời điểm' để nói tình trạng kéo dài từ lúc nào đến giờ.",
+   "example": "My back hurts. It's been like this since Monday.",
+   "exampleVi": "Lưng mình đau. Bị thế này từ thứ Hai rồi.",
+   "collocations": [
+    "since last week",
+    "for three days",
+    "like this"
+   ]
+  },
+  {
+   "w": "When can someone come",
+   "pos": "phrase",
+   "ipa": "/ˌwen kən ˈsʌmwʌn ˈkʌm/",
+   "vi": "bao giờ có người đến được?",
+   "explain": "Hỏi thời gian thợ hoặc nhân viên có thể đến sửa.",
+   "example": "My fridge stopped working. When can someone come?",
+   "exampleVi": "Tủ lạnh nhà tôi không chạy nữa. Bao giờ có người đến được?",
+   "collocations": [
+    "send someone",
+    "come and fix it",
+    "come round"
+   ]
+  },
+  {
+   "w": "Is tomorrow morning okay",
+   "pos": "phrase",
+   "ipa": "/ɪz təˈmɑːroʊ ˈmɔːrnɪŋ ˌoʊˈkeɪ/",
+   "vi": "sáng mai có được không?",
+   "explain": "Đề xuất một thời gian và hỏi người kia có tiện không.",
+   "example": "The cleaner is busy today. Is tomorrow morning okay?",
+   "exampleVi": "Hôm nay người dọn dẹp bận. Sáng mai có được không?",
+   "collocations": [
+    "Is Friday okay?",
+    "Does that work for you?",
+    "tomorrow afternoon"
+   ]
+  },
+  {
+   "w": "I'll be home all day",
+   "pos": "phrase",
+   "ipa": "/aɪl bi ˈhoʊm ˈɔːl ˈdeɪ/",
+   "vi": "tôi ở nhà cả ngày",
+   "explain": "Cho người kia biết lúc nào đến cũng có người ở nhà.",
+   "example": "Bring the package any time. I'll be home all day.",
+   "exampleVi": "Giao hàng lúc nào cũng được. Tôi ở nhà cả ngày.",
+   "collocations": [
+    "be home",
+    "all day",
+    "stay home"
+   ]
+  },
+  {
+   "w": "turn off the water",
+   "pos": "phrase",
+   "ipa": "/ˌtɜːrn ˈɔːf ðə ˈwɔːtər/",
+   "vi": "khóa nước",
+   "explain": "Vặn van để nước ngừng chảy.",
+   "example": "Before you fix the shower, turn off the water.",
+   "exampleVi": "Trước khi sửa vòi sen, nhớ khóa nước.",
+   "collocations": [
+    "turn off the lights",
+    "turn on the water",
+    "shut off"
+   ]
+  },
+  {
+   "w": "Thanks for sorting it out",
+   "pos": "phrase",
+   "ipa": "/ˈθæŋks fər ˈsɔːrtɪŋ ɪt ˈaʊt/",
+   "vi": "cảm ơn đã giải quyết",
+   "explain": "'Sort something out' nghĩa là xử lý xong một vấn đề.",
+   "example": "The bank fixed my card. Thanks for sorting it out.",
+   "exampleVi": "Ngân hàng đã sửa thẻ cho tôi. Cảm ơn đã giải quyết giúp.",
+   "collocations": [
+    "sort out a problem",
+    "get it sorted",
+    "fix it"
+   ]
+  },
+  {
+   "w": "let me know",
+   "pos": "phrase",
+   "ipa": "/ˌlet miː ˈnoʊ/",
+   "vi": "báo cho tôi biết",
+   "explain": "Nhờ người kia cho mình biết thông tin hoặc khi có chuyện.",
+   "example": "If you need anything, let me know.",
+   "exampleVi": "Nếu bạn cần gì thì báo mình nhé.",
+   "collocations": [
+    "let me know if...",
+    "keep me posted",
+    "tell me"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

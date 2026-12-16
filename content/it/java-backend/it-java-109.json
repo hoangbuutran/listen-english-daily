@@ -1,0 +1,282 @@
+{
+ "id": "it-java-109",
+ "area": "it",
+ "group": "java-backend",
+ "order": 109,
+ "level": "upper-intermediate",
+ "topic": "testing-cicd",
+ "title": "Who owns the contract?",
+ "titleVi": "Ai chịu trách nhiệm hợp đồng API?",
+ "scenario": "After a field type change broke the mobile app, a backend developer and the mobile lead argue about consumer-driven contract tests versus OpenAPI-first, and agree on a pilot on one endpoint.",
+ "tags": [
+  "contract testing",
+  "pact",
+  "openapi",
+  "mobile",
+  "team agreement"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Mobile lead",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Jake",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Jake, got a minute? I want to talk about Tuesday, before it happens again.",
+   "vi": "Jake, bạn rảnh một chút không? Mình muốn nói về chuyện hôm thứ Ba, trước khi nó lặp lại."
+  },
+  {
+   "s": "B",
+   "en": "The price field? Yeah. I still feel bad about that one.",
+   "vi": "Vụ field price hả? Ừ. Mình vẫn còn áy náy vụ đó."
+  },
+  {
+   "s": "A",
+   "en": "It happens. But four thousand Android users got a crash on the cart screen. Our parser expected a number and got a string.",
+   "vi": "Chuyện thường thôi. Nhưng bốn nghìn người dùng Android bị crash ở màn hình giỏ hàng. Parser bên mình chờ một số mà lại nhận về một chuỗi."
+  },
+  {
+   "s": "B",
+   "en": "We switched it to a string to keep the decimals exact. And to be fair, the change was in the OpenAPI spec.",
+   "say": "We switched it to a string to keep the decimals exact. And to be fair, the change was in the Open API spec.",
+   "vi": "Bọn mình đổi sang chuỗi để giữ phần thập phân chính xác. Mà công bằng mà nói, thay đổi đó có ghi trong OpenAPI spec."
+  },
+  {
+   "s": "A",
+   "en": "I know. But nobody on mobile reads every spec change. There were forty of them in that release.",
+   "vi": "Mình biết. Nhưng bên mobile đâu có ai đọc hết mọi thay đổi trong spec. Bản release đó có tới bốn mươi thay đổi."
+  },
+  {
+   "s": "B",
+   "en": "Then let's make the spec stricter. Spec first, clients generated from it, and a check that fails on breaking changes.",
+   "vi": "Vậy thì làm spec chặt hơn. Viết spec trước, sinh client từ spec, và một bước kiểm tra sẽ fail khi có breaking change."
+  },
+  {
+   "s": "A",
+   "en": "I see where you're coming from. But the spec only says what you offer. It doesn't say which fields we actually depend on.",
+   "vi": "Mình hiểu ý bạn. Nhưng spec chỉ nói bạn cung cấp gì. Nó không nói bọn mình thực sự phụ thuộc vào field nào."
+  },
+  {
+   "s": "B",
+   "en": "Does that matter? A breaking change is a breaking change.",
+   "vi": "Cái đó có quan trọng không? Breaking change thì vẫn là breaking change mà."
+  },
+  {
+   "s": "A",
+   "en": "That's not really how I see it. Most of your changes don't touch us at all. I want a test that fails when you break something we use.",
+   "vi": "Mình không nghĩ vậy lắm. Phần lớn thay đổi của bạn chẳng đụng gì tới bọn mình. Cái mình muốn là một test fail khi bạn làm hỏng thứ bọn mình đang dùng."
+  },
+  {
+   "s": "B",
+   "en": "Consumer-driven contract tests, then. Like Pact. What would that look like for us, day to day?",
+   "vi": "Vậy là consumer-driven contract test. Kiểu như Pact. Áp dụng hằng ngày thì sẽ trông thế nào?"
+  },
+  {
+   "s": "A",
+   "en": "Our app tests record the requests we send and the fields we read. That file goes to a broker, and your build checks it against the real service.",
+   "vi": "Test của app bên mình ghi lại các request mình gửi và các field mình đọc. File đó được đưa lên broker, và build bên bạn kiểm tra nó với service thật."
+  },
+  {
+   "s": "B",
+   "en": "So if my build fails, I'm blocked by your test? That feels like mobile owning my API.",
+   "vi": "Tức là build của mình fail thì mình bị chặn bởi test của bạn? Nghe như bên mobile làm chủ API của mình vậy."
+  },
+  {
+   "s": "A",
+   "en": "Not owning it. It just tells you who'd break before you merge. You still decide what to do about it.",
+   "vi": "Không phải làm chủ. Nó chỉ cho bạn biết ai sẽ bị hỏng trước khi bạn merge. Xử lý thế nào vẫn là bạn quyết."
+  },
+  {
+   "s": "B",
+   "en": "Hmm. My worry is the effort. If every endpoint needs a contract tomorrow, we'll lose weeks to test setup.",
+   "vi": "Hừm. Mình lo là tốn công. Nếu ngày mai endpoint nào cũng cần contract thì bọn mình mất cả mấy tuần chỉ để dựng test."
+  },
+  {
+   "s": "A",
+   "en": "Fair. Let's try it on one endpoint. The cart endpoint, since that's the one that hurt.",
+   "vi": "Cũng đúng. Mình thử trên một endpoint thôi. Endpoint giỏ hàng, vì đó là cái gây chuyện."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Can we agree on keeping the spec as well, though? The web team and partners still read it.",
+   "vi": "Ok. Nhưng mình thống nhất là vẫn giữ spec nhé? Team web và đối tác vẫn đọc nó."
+  },
+  {
+   "s": "A",
+   "en": "That works for me. The spec describes the API, and the contract protects the app.",
+   "vi": "Vậy được. Spec thì mô tả API, còn contract thì bảo vệ app."
+  },
+  {
+   "s": "B",
+   "en": "One more thing. Old app versions stay on people's phones for months. Whose contracts do we check?",
+   "vi": "Còn một chuyện. Bản app cũ nằm trên điện thoại người dùng cả mấy tháng. Thế bọn mình kiểm tra contract của bản nào?"
+  },
+  {
+   "s": "A",
+   "en": "Every version that still has real users. The broker keeps a contract for each release.",
+   "vi": "Mọi bản vẫn còn người dùng thật. Broker giữ contract riêng cho từng bản release."
+  },
+  {
+   "s": "B",
+   "en": "All right. I'll wire the verification into our pipeline this sprint.",
+   "vi": "Được rồi. Sprint này mình sẽ gắn bước verify vào pipeline bên mình."
+  },
+  {
+   "s": "A",
+   "en": "Great. Let's touch base next week and see how noisy it is.",
+   "vi": "Tuyệt. Tuần sau mình trao đổi lại xem nó có báo lỗi nhiều quá không nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "I see where you're coming from",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˈsiː wer jʊr ˈkʌmɪŋ frʌm/",
+   "vi": "mình hiểu ý bạn, mình hiểu vì sao bạn nghĩ vậy",
+   "explain": "Câu thể hiện mình hiểu lý do của người kia trước khi đưa ra ý khác.",
+   "example": "I see where you're coming from, but a full rewrite is too risky right now.",
+   "exampleVi": "Mình hiểu ý bạn, nhưng viết lại toàn bộ lúc này rủi ro quá.",
+   "collocations": [
+    "I can see where you're coming from",
+    "I understand your point",
+    "I get where you're coming from"
+   ]
+  },
+  {
+   "w": "That's not really how I see it",
+   "pos": "sentence pattern",
+   "ipa": "/ðæts nɑːt ˈriːəli haʊ aɪ ˈsiː ɪt/",
+   "vi": "mình không nghĩ vậy lắm",
+   "explain": "Cách bất đồng nhẹ nhàng, không gay gắt.",
+   "example": "You think the deadline caused it? That's not really how I see it.",
+   "exampleVi": "Bạn nghĩ do deadline à? Mình không nghĩ vậy lắm.",
+   "collocations": [
+    "the way I see it",
+    "I see it differently",
+    "from where I'm standing"
+   ]
+  },
+  {
+   "w": "breaking change",
+   "pos": "noun phrase",
+   "ipa": "/ˈbreɪkɪŋ ˌtʃeɪndʒ/",
+   "vi": "thay đổi gây vỡ tương thích",
+   "explain": "Thay đổi làm cho bên đang dùng API hoặc thư viện bị lỗi nếu không sửa theo.",
+   "example": "Removing that endpoint is a breaking change, so it needs a new version.",
+   "exampleVi": "Xóa endpoint đó là thay đổi gây vỡ tương thích, nên cần một version mới.",
+   "collocations": [
+    "introduce a breaking change",
+    "avoid breaking changes",
+    "flag a breaking change"
+   ]
+  },
+  {
+   "w": "depend on",
+   "pos": "phrasal verb",
+   "ipa": "/dɪˈpend ɑːn/",
+   "vi": "phụ thuộc vào",
+   "explain": "Cần một thứ để hoạt động được.",
+   "example": "Three services depend on this library, so test it carefully.",
+   "exampleVi": "Có ba service phụ thuộc vào thư viện này, nên test kỹ nhé.",
+   "collocations": [
+    "depend heavily on",
+    "depend directly on",
+    "nobody depends on it"
+   ]
+  },
+  {
+   "w": "What would that look like",
+   "pos": "question",
+   "ipa": "/wʌt wʊd ðæt ˈlʊk laɪk/",
+   "vi": "cụ thể thì sẽ trông thế nào?",
+   "explain": "Câu hỏi để người kia mô tả cụ thể một ý tưởng sẽ được áp dụng ra sao.",
+   "example": "You want shorter sprints? What would that look like for the QA team?",
+   "exampleVi": "Bạn muốn sprint ngắn hơn à? Vậy với team QA thì cụ thể sẽ thế nào?",
+   "collocations": [
+    "what would it look like in practice",
+    "what does that look like",
+    "look like day to day"
+   ]
+  },
+  {
+   "w": "Let's try it on one endpoint",
+   "pos": "sentence pattern",
+   "ipa": "/lets ˈtraɪ ɪt ɑːn wʌn ˈendpɔɪnt/",
+   "vi": "mình thử trên một endpoint trước",
+   "explain": "Đề xuất thử nghiệm nhỏ trước khi áp dụng rộng.",
+   "example": "Rate limiting sounds good, but let's try it on one endpoint before we roll it out.",
+   "exampleVi": "Rate limiting nghe ổn đấy, nhưng mình thử trên một endpoint trước rồi hẵng áp dụng rộng.",
+   "collocations": [
+    "try it on a small scale",
+    "run a pilot",
+    "start small"
+   ]
+  },
+  {
+   "w": "Can we agree on",
+   "pos": "sentence pattern",
+   "ipa": "/kæn wi əˈɡriː ɑːn/",
+   "vi": "mình thống nhất là... nhé?",
+   "explain": "Mẫu câu để chốt một điểm chung trong cuộc thảo luận.",
+   "example": "Can we agree on one naming style for all new tables?",
+   "exampleVi": "Mình thống nhất một kiểu đặt tên cho mọi bảng mới nhé?",
+   "collocations": [
+    "agree on a plan",
+    "agree on the scope",
+    "agree on a deadline"
+   ]
+  },
+  {
+   "w": "That works for me",
+   "pos": "sentence pattern",
+   "ipa": "/ðæt wɜːrks fər mi/",
+   "vi": "vậy được, mình đồng ý",
+   "explain": "Câu ngắn để đồng ý với một đề xuất.",
+   "example": "Moving the demo to Friday? That works for me.",
+   "exampleVi": "Dời buổi demo sang thứ Sáu à? Vậy được.",
+   "collocations": [
+    "works for me",
+    "if that works for you",
+    "that should work"
+   ]
+  },
+  {
+   "w": "touch base",
+   "pos": "phrasal verb",
+   "ipa": "/ˌtʌtʃ ˈbeɪs/",
+   "vi": "trao đổi lại, liên lạc lại",
+   "explain": "Gặp hoặc nói chuyện ngắn để cập nhật tình hình.",
+   "example": "I'll touch base with the designers after lunch.",
+   "exampleVi": "Mình sẽ trao đổi lại với bên thiết kế sau bữa trưa.",
+   "collocations": [
+    "touch base next week",
+    "touch base with someone",
+    "touch base briefly"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Introduction | Pact Docs",
+   "url": "https://docs.pact.io/",
+   "license": "© Pact Foundation — reference only (no license stated on page)",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

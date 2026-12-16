@@ -1,0 +1,284 @@
+{
+ "id": "it-swdev-0009",
+ "area": "it",
+ "group": "software-development",
+ "order": 9,
+ "level": "upper-intermediate",
+ "topic": "software-development",
+ "title": "It worked five minutes ago",
+ "titleVi": "Năm phút trước nó vẫn chạy mà",
+ "scenario": "During an internal tech talk, Khoa's live demo fails and colleagues ask hard questions; he buys time, stays calm and promises follow-ups.",
+ "tags": [
+  "tech talk",
+  "live demo",
+  "Q and A",
+  "rate limiting",
+  "online meeting"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Backend developer, presenter",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Anna",
+   "gender": "female",
+   "role": "Engineering manager, host",
+   "voice": "kokoro:af_heart"
+  },
+  "C": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Mobile developer",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Okay, I think we can start. Can everyone see my screen?",
+   "vi": "Rồi, mình nghĩ là bắt đầu được rồi. Mọi người thấy màn hình của mình không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, we can see it. And Tuan, you're on mute, by the way.",
+   "vi": "Có, thấy rồi. À Tuấn ơi, bạn đang tắt mic đấy."
+  },
+  {
+   "s": "C",
+   "en": "Sorry, got it now. Go ahead, Khoa.",
+   "vi": "Xin lỗi, giờ được rồi. Khoa bắt đầu đi."
+  },
+  {
+   "s": "A",
+   "en": "Thanks. Today I'm showing the new product search API. I'll send a request from the console, and results should come back instantly.",
+   "vi": "Cảm ơn. Hôm nay mình giới thiệu API tìm kiếm sản phẩm mới. Mình sẽ gửi một request từ console, và kết quả sẽ trả về ngay lập tức."
+  },
+  {
+   "s": "B",
+   "en": "Hmm, I'm seeing an error. Something about too many requests?",
+   "vi": "Hừm, mình thấy báo lỗi. Cái gì đó về quá nhiều request thì phải?"
+  },
+  {
+   "s": "A",
+   "en": "Oh no. Bear with me. It worked five minutes ago, I promise.",
+   "vi": "Ôi không. Mọi người chờ mình một chút. Năm phút trước nó vẫn chạy mà, thật đấy."
+  },
+  {
+   "s": "C",
+   "en": "Ah, the classic live demo.",
+   "vi": "À, kiểu demo trực tiếp kinh điển."
+  },
+  {
+   "s": "A",
+   "en": "Right, it's a 429. I think I hit our own rate limit while I was rehearsing. So, technically, the feature works.",
+   "vi": "Đúng rồi, lỗi 429. Chắc mình đụng phải giới hạn request của chính mình lúc tập dượt. Vậy về mặt kỹ thuật thì tính năng chạy đúng.",
+   "say": "Right, it's a four twenty-nine. I think I hit our own rate limit while I was rehearsing. So, technically, the feature works."
+  },
+  {
+   "s": "B",
+   "en": "Ha, nice save. Can you get around it?",
+   "vi": "Ha, gỡ hay đấy. Bạn có cách nào vượt qua không?"
+  },
+  {
+   "s": "A",
+   "en": "Let me switch to my second test key. Okay, there we go. Results in about forty milliseconds.",
+   "vi": "Để mình chuyển sang key test thứ hai. Rồi, được rồi. Kết quả trả về trong khoảng bốn mươi mili giây."
+  },
+  {
+   "s": "C",
+   "en": "Nice. So what happens when a real client hits the limit? Do they just get errors?",
+   "vi": "Hay đấy. Vậy khi một client thật đụng giới hạn thì sao? Họ chỉ nhận lỗi thôi à?"
+  },
+  {
+   "s": "A",
+   "en": "Good question. They get a 429 with a Retry-After header, which tells them how many seconds to wait.",
+   "vi": "Câu hỏi hay. Họ nhận lỗi 429 kèm header Retry-After, cho biết phải chờ bao nhiêu giây.",
+   "say": "Good question. They get a four twenty-nine with a Retry After header, which tells them how many seconds to wait."
+  },
+  {
+   "s": "C",
+   "en": "And how is the limit set? Per user, or per IP address?",
+   "vi": "Còn giới hạn được đặt thế nào? Theo người dùng hay theo địa chỉ IP?"
+  },
+  {
+   "s": "A",
+   "en": "Off the top of my head, it's per API key, about a hundred a minute. Let me get back to you on the exact number.",
+   "vi": "Theo mình nhớ thì là theo API key, khoảng một trăm request mỗi phút. Để mình kiểm tra con số chính xác rồi báo lại bạn."
+  },
+  {
+   "s": "B",
+   "en": "Fair enough. Someone in the chat is asking whether search will support other languages, like Vietnamese.",
+   "vi": "Được. Có người trong chat hỏi là tìm kiếm có hỗ trợ ngôn ngữ khác không, ví dụ tiếng Việt."
+  },
+  {
+   "s": "A",
+   "en": "That's out of scope for today, but it's on the roadmap for next quarter. Does that answer your question?",
+   "vi": "Chuyện đó nằm ngoài phạm vi buổi hôm nay, nhưng nó có trong roadmap quý tới. Vậy đã trả lời được câu hỏi chưa ạ?"
+  },
+  {
+   "s": "B",
+   "en": "They said yes, thanks. One more: could the limit cause problems during big sales?",
+   "vi": "Họ bảo rồi, cảm ơn nhé. Thêm một câu nữa: giới hạn đó có gây vấn đề vào những đợt sale lớn không?"
+  },
+  {
+   "s": "A",
+   "en": "It could, if we set it too low. I'll check with the platform team and send everyone a short summary on Friday.",
+   "vi": "Có thể, nếu mình đặt quá thấp. Mình sẽ hỏi lại team platform và gửi mọi người một bản tóm tắt ngắn vào thứ Sáu."
+  },
+  {
+   "s": "C",
+   "en": "Sounds good. And nice recovery, by the way. I'd have panicked.",
+   "vi": "Nghe ổn đấy. Mà bạn xử lý tình huống hay lắm. Là mình chắc hoảng rồi."
+  },
+  {
+   "s": "A",
+   "en": "Trust me, I did, a little. Thanks for bearing with me, everyone.",
+   "vi": "Tin mình đi, mình cũng hoảng một chút đấy. Cảm ơn mọi người đã kiên nhẫn chờ mình."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Can everyone see my screen",
+   "pos": "sentence pattern",
+   "ipa": "/kən ˈevriwʌn ˈsiː maɪ ˈskriːn/",
+   "vi": "mọi người thấy màn hình của tôi không",
+   "explain": "Câu hỏi quen thuộc khi bắt đầu chia sẻ màn hình trong họp online.",
+   "example": "Before we start, can everyone see my screen?",
+   "exampleVi": "Trước khi bắt đầu, mọi người thấy màn hình của mình không?",
+   "collocations": [
+    "share my screen",
+    "stop sharing",
+    "can you see my screen?"
+   ]
+  },
+  {
+   "w": "you're on mute",
+   "pos": "phrase",
+   "ipa": "/jʊr ˈɑːn ˈmjuːt/",
+   "vi": "bạn đang tắt mic",
+   "explain": "Nhắc người khác trong họp online rằng mic của họ đang tắt.",
+   "example": "Sorry to interrupt, but you're on mute.",
+   "exampleVi": "Xin lỗi chen ngang, nhưng bạn đang tắt mic.",
+   "collocations": [
+    "you're on mute",
+    "mute yourself",
+    "unmute"
+   ]
+  },
+  {
+   "w": "Bear with me",
+   "pos": "phrase",
+   "ipa": "/ˈber wɪð ˈmiː/",
+   "vi": "chờ tôi một chút",
+   "explain": "Xin người khác kiên nhẫn trong lúc mình xử lý việc gì đó.",
+   "example": "Bear with me, the file is still loading.",
+   "exampleVi": "Chờ mình chút nhé, file vẫn đang tải.",
+   "collocations": [
+    "bear with me",
+    "bear with us",
+    "thanks for bearing with me"
+   ]
+  },
+  {
+   "w": "It worked five minutes ago",
+   "pos": "phrase",
+   "ipa": "/ɪt ˈwɜːrkt ˈfaɪv ˈmɪnɪts əˈɡoʊ/",
+   "vi": "năm phút trước nó vẫn chạy mà",
+   "explain": "Câu than quen thuộc, nửa đùa nửa thật, khi thứ gì đó hỏng đúng lúc cần dùng.",
+   "example": "I don't understand why the build is red. It worked five minutes ago!",
+   "exampleVi": "Không hiểu sao build lại đỏ. Năm phút trước nó vẫn chạy mà!",
+   "collocations": [
+    "it worked yesterday",
+    "it works on my machine",
+    "stopped working"
+   ]
+  },
+  {
+   "w": "Off the top of my head",
+   "pos": "idiom",
+   "ipa": "/ˌɔːf ðə ˈtɑːp əv maɪ ˈhed/",
+   "vi": "theo trí nhớ của tôi, nói nhanh thì",
+   "explain": "Trả lời ngay theo trí nhớ, không kiểm tra lại, nên có thể chưa chính xác.",
+   "example": "Off the top of my head, we have about forty services in production.",
+   "exampleVi": "Theo mình nhớ thì mình có khoảng bốn mươi service trên production.",
+   "collocations": [
+    "off the top of my head",
+    "I can't remember off the top of my head",
+    "a rough answer"
+   ]
+  },
+  {
+   "w": "Let me get back to you on",
+   "pos": "sentence pattern",
+   "ipa": "/let miː ˌɡet ˈbæk tə juː ɑːn/",
+   "vi": "để tôi kiểm tra rồi báo lại về",
+   "explain": "Hẹn trả lời sau khi chưa chắc chắn, thay vì đoán bừa.",
+   "example": "Let me get back to you on the pricing after I talk to sales.",
+   "exampleVi": "Để mình nói chuyện với bên sales rồi báo lại bạn về giá.",
+   "collocations": [
+    "get back to someone",
+    "get back to you on that",
+    "follow up"
+   ]
+  },
+  {
+   "w": "That's out of scope for today, but",
+   "pos": "sentence pattern",
+   "ipa": "/ˈðæts ˌaʊt əv ˈskoʊp fər təˈdeɪ bʌt/",
+   "vi": "chuyện đó nằm ngoài phạm vi hôm nay, nhưng",
+   "explain": "Lịch sự từ chối đi sâu vào một câu hỏi lạc đề, nhưng vẫn cho người hỏi một thông tin ngắn.",
+   "example": "That's out of scope for today, but I can share some links after the call.",
+   "exampleVi": "Chuyện đó nằm ngoài phạm vi hôm nay, nhưng sau buổi họp mình có thể gửi vài đường link.",
+   "collocations": [
+    "out of scope",
+    "in scope",
+    "scope creep"
+   ]
+  },
+  {
+   "w": "Does that answer your question",
+   "pos": "sentence pattern",
+   "ipa": "/dʌz ˈðæt ˈænsər jʊr ˈkwestʃən/",
+   "vi": "vậy đã trả lời được câu hỏi của bạn chưa",
+   "explain": "Hỏi lại để chắc người hỏi đã hài lòng với câu trả lời.",
+   "example": "We store the logs for thirty days. Does that answer your question?",
+   "exampleVi": "Tụi mình lưu log ba mươi ngày. Vậy đã trả lời được câu hỏi của bạn chưa?",
+   "collocations": [
+    "does that answer your question?",
+    "does that make sense?",
+    "answer a question"
+   ]
+  },
+  {
+   "w": "rate limit",
+   "pos": "noun",
+   "ipa": "/ˈreɪt ˌlɪmɪt/",
+   "vi": "giới hạn số request",
+   "explain": "Số request tối đa một client được gửi trong một khoảng thời gian; vượt quá sẽ nhận lỗi 429.",
+   "example": "The public API has a rate limit of sixty requests per minute.",
+   "exampleVi": "API công khai có giới hạn sáu mươi request mỗi phút.",
+   "collocations": [
+    "hit the rate limit",
+    "rate limiter",
+    "raise the rate limit"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "429 Too Many Requests — HTTP | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429",
+   "license": "CC BY-SA 2.5",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

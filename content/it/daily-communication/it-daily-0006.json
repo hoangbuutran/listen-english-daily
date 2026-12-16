@@ -1,0 +1,290 @@
+{
+ "id": "it-daily-0006",
+ "area": "it",
+ "group": "daily-communication",
+ "order": 6,
+ "level": "intermediate",
+ "topic": "daily-communication",
+ "title": "I'm running a bit behind",
+ "titleVi": "Em đang bị chậm tiến độ",
+ "scenario": "Two days before the sprint ends, developer Minh tells his team lead the CSV import story won't be done by Friday because of messy partner data; he gives a heads-up early and offers two options.",
+ "tags": [
+  "sprint",
+  "deadline",
+  "status update",
+  "bad news",
+  "options"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Team lead",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hey Sarah, have you got a sec? Just a heads-up about the CSV import.",
+   "vi": "Chị Sarah ơi, chị rảnh chút không? Em báo trước với chị chuyện import CSV."
+  },
+  {
+   "s": "B",
+   "en": "Sure. That doesn't sound great. What's going on?",
+   "vi": "Ừ, em nói đi. Nghe không ổn lắm nhỉ. Có chuyện gì vậy?"
+  },
+  {
+   "s": "A",
+   "en": "I'm running a bit behind on it. The partner data is a lot messier than we thought.",
+   "vi": "Em đang bị chậm với phần đó. Dữ liệu của đối tác lộn xộn hơn mình nghĩ nhiều."
+  },
+  {
+   "s": "B",
+   "en": "Messy how?",
+   "vi": "Lộn xộn kiểu gì?"
+  },
+  {
+   "s": "A",
+   "en": "Dates in three different formats, and some files have the columns in the wrong order.",
+   "vi": "Ngày tháng có tới ba định dạng khác nhau, có file còn bị đảo thứ tự cột nữa."
+  },
+  {
+   "s": "B",
+   "en": "Ugh, that's annoying. So, are we still okay for Friday?",
+   "vi": "Trời, phiền thật. Vậy thứ Sáu mình vẫn kịp chứ?"
+  },
+  {
+   "s": "A",
+   "en": "Honestly, no. Realistically, it'll be Tuesday.",
+   "vi": "Nói thật là không kịp chị ạ. Thực tế thì phải tới thứ Ba mới xong."
+  },
+  {
+   "s": "B",
+   "en": "Hmm. Okay, how far along are you?",
+   "vi": "Hừm. Được rồi, em làm tới đâu rồi?"
+  },
+  {
+   "s": "A",
+   "en": "Here's where things stand. The parser works for clean files, but the cleanup rules aren't written yet.",
+   "vi": "Tình hình là thế này. Parser chạy ổn với file sạch, nhưng mấy rule làm sạch dữ liệu thì em chưa viết."
+  },
+  {
+   "s": "B",
+   "en": "I see. Why didn't this come up at stand-up yesterday?",
+   "vi": "Chị hiểu rồi. Sao hôm qua lúc stand-up em không nói?"
+  },
+  {
+   "s": "A",
+   "en": "The thing is, I only opened the real files this morning. I'd rather flag it now than on Friday.",
+   "vi": "Chuyện là sáng nay em mới mở file thật ra xem. Em muốn báo chị ngay bây giờ hơn là để tới thứ Sáu."
+  },
+  {
+   "s": "B",
+   "en": "Fair enough, and thanks for letting me know early. So what are our options?",
+   "vi": "Cũng phải. Cảm ơn em đã báo sớm. Vậy mình có những phương án nào?"
+  },
+  {
+   "s": "A",
+   "en": "Option one: we ship on Friday, but only for the two biggest partners.",
+   "vi": "Phương án một: thứ Sáu mình release, nhưng chỉ cho hai đối tác lớn nhất."
+  },
+  {
+   "s": "B",
+   "en": "And option two?",
+   "vi": "Còn phương án hai?"
+  },
+  {
+   "s": "A",
+   "en": "I finish the whole thing by Tuesday, but the export bug moves to next sprint. Something has to give.",
+   "vi": "Em làm xong toàn bộ trước thứ Ba, nhưng bug export phải dời sang sprint sau. Kiểu gì cũng phải bỏ bớt một thứ."
+  },
+  {
+   "s": "B",
+   "en": "The export bug is annoying, but nobody's really blocked by it.",
+   "vi": "Bug export thì khó chịu thật, nhưng đâu có ai bị kẹt vì nó."
+  },
+  {
+   "s": "A",
+   "en": "True. So what would you prefer?",
+   "vi": "Đúng vậy. Vậy chị muốn chọn phương án nào?"
+  },
+  {
+   "s": "B",
+   "en": "Let's go with option two. I'll tell the product owner about the new date.",
+   "vi": "Mình chọn phương án hai đi. Chị sẽ báo product owner về ngày mới."
+  },
+  {
+   "s": "A",
+   "en": "Great. I'll keep you posted if anything else turns up in the data.",
+   "vi": "Dạ. Nếu dữ liệu còn vấn đề gì khác, em sẽ cập nhật cho chị."
+  },
+  {
+   "s": "B",
+   "en": "Please do. And next time, open the real files on day one!",
+   "vi": "Nhớ nha. Với lại lần sau mở file thật ra xem ngay từ ngày đầu đó!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Just a heads-up",
+   "pos": "phrase",
+   "ipa": "/ˌdʒʌst ə ˈhedz ʌp/",
+   "vi": "báo trước một chút",
+   "explain": "Câu mở đầu để báo trước cho ai đó một chuyện họ nên biết, thường là tin không vui.",
+   "example": "Just a heads-up: the staging server will be down tonight.",
+   "exampleVi": "Báo trước nhé: tối nay server staging sẽ tạm ngừng.",
+   "collocations": [
+    "give someone a heads-up",
+    "thanks for the heads-up",
+    "a quick heads-up"
+   ]
+  },
+  {
+   "w": "I'm running a bit behind on",
+   "pos": "sentence pattern",
+   "ipa": "/aɪm ˈrʌnɪŋ ə ˈbɪt bɪˈhaɪnd ɑːn/",
+   "vi": "Em/mình đang hơi chậm với…",
+   "explain": "Cách nói nhẹ nhàng rằng một việc đang trễ so với kế hoạch.",
+   "example": "I'm running a bit behind on the test cases, but I'll finish them today.",
+   "exampleVi": "Mình đang hơi chậm phần test case, nhưng hôm nay sẽ xong.",
+   "collocations": [
+    "run behind schedule",
+    "fall behind on",
+    "catch up on"
+   ]
+  },
+  {
+   "w": "Realistically",
+   "pos": "adverb",
+   "ipa": "/ˌriːəˈlɪstɪkli/",
+   "vi": "thực tế mà nói",
+   "explain": "Dùng trước một con số hay ngày tháng mà bạn tin là sẽ đúng, không phải mong muốn.",
+   "example": "Realistically, we need two more weeks for the mobile app.",
+   "exampleVi": "Thực tế mà nói, tụi mình cần thêm hai tuần cho app mobile.",
+   "collocations": [
+    "realistically speaking",
+    "a realistic date",
+    "be realistic about"
+   ]
+  },
+  {
+   "w": "Here's where things stand",
+   "pos": "phrase",
+   "ipa": "/ˈhɪrz wer ˈθɪŋz ˈstænd/",
+   "vi": "tình hình hiện tại là thế này",
+   "explain": "Câu dẫn vào phần tóm tắt tình trạng công việc lúc này.",
+   "example": "Here's where things stand: the backend is ready, the UI is not.",
+   "exampleVi": "Tình hình hiện tại là: backend xong rồi, còn UI thì chưa.",
+   "collocations": [
+    "where do things stand?",
+    "as things stand",
+    "the current state"
+   ]
+  },
+  {
+   "w": "The thing is",
+   "pos": "phrase",
+   "ipa": "/ðə ˈθɪŋ ɪz/",
+   "vi": "chuyện là / vấn đề là",
+   "explain": "Dùng để giải thích lý do thật sự đằng sau một chuyện.",
+   "example": "The thing is, nobody told us the API had changed.",
+   "exampleVi": "Vấn đề là không ai báo tụi mình API đã đổi.",
+   "collocations": [
+    "the thing is that",
+    "the only thing is",
+    "here's the thing"
+   ]
+  },
+  {
+   "w": "I'd rather flag it now",
+   "pos": "phrase",
+   "ipa": "/aɪd ˈræðər ˈflæɡ ɪt ˈnaʊ/",
+   "vi": "mình muốn báo ngay bây giờ",
+   "explain": "Flag nghĩa là nêu ra một vấn đề để mọi người chú ý; I'd rather… than… là thà… còn hơn…",
+   "example": "I'd rather flag it now than surprise everyone at the demo.",
+   "exampleVi": "Mình muốn báo ngay bây giờ còn hơn để mọi người bất ngờ ở buổi demo.",
+   "collocations": [
+    "flag a risk",
+    "flag an issue early",
+    "I'd rather… than…"
+   ]
+  },
+  {
+   "w": "Thanks for letting me know",
+   "pos": "phrase",
+   "ipa": "/ˈθæŋks fər ˈletɪŋ mi ˈnoʊ/",
+   "vi": "cảm ơn đã cho mình biết",
+   "explain": "Câu đáp lại khi ai đó báo tin cho mình, nhất là tin xấu.",
+   "example": "The client moved the meeting? Thanks for letting me know.",
+   "exampleVi": "Khách hàng dời cuộc họp à? Cảm ơn bạn đã cho mình biết.",
+   "collocations": [
+    "let me know",
+    "thanks for telling me",
+    "keep me in the loop"
+   ]
+  },
+  {
+   "w": "Something has to give",
+   "pos": "phrase",
+   "ipa": "/ˈsʌmθɪŋ hæz tə ˈɡɪv/",
+   "vi": "phải bỏ bớt một thứ",
+   "explain": "Ý nói không thể làm hết mọi thứ cùng lúc, phải hy sinh hoặc dời một việc.",
+   "example": "We have three launches in one month. Something has to give.",
+   "exampleVi": "Một tháng mà có ba đợt ra mắt. Phải bỏ bớt một cái thôi.",
+   "collocations": [
+    "something's got to give",
+    "make a trade-off",
+    "drop something"
+   ]
+  },
+  {
+   "w": "What would you prefer?",
+   "pos": "question",
+   "ipa": "/ˈwʌt wʊd juː prɪˈfɜːr/",
+   "vi": "bạn/chị muốn chọn cái nào?",
+   "explain": "Câu hỏi lịch sự để người kia quyết định giữa các phương án.",
+   "example": "We can meet today or tomorrow. What would you prefer?",
+   "exampleVi": "Mình gặp hôm nay hoặc ngày mai được. Bạn muốn chọn hôm nào?",
+   "collocations": [
+    "would you prefer",
+    "which do you prefer?",
+    "it's up to you"
+   ]
+  },
+  {
+   "w": "I'll keep you posted",
+   "pos": "phrase",
+   "ipa": "/aɪl ˈkiːp juː ˈpoʊstɪd/",
+   "vi": "mình sẽ cập nhật cho bạn",
+   "explain": "Hứa sẽ báo tin mới khi có thay đổi.",
+   "example": "The vendor hasn't replied yet, but I'll keep you posted.",
+   "exampleVi": "Bên nhà cung cấp chưa trả lời, nhưng mình sẽ cập nhật cho bạn.",
+   "collocations": [
+    "keep someone posted",
+    "keep me updated",
+    "keep you in the loop"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "The 2020 Scrum Guide — Scrum Guides",
+   "url": "https://scrumguides.org/scrum-guide.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

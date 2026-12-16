@@ -1,0 +1,275 @@
+{
+ "id": "it-java-113",
+ "area": "it",
+ "group": "java-backend",
+ "order": 113,
+ "level": "upper-intermediate",
+ "topic": "core-java-jvm",
+ "title": "The job ran twice on Sunday",
+ "titleVi": "Job chạy hai lần vào Chủ nhật",
+ "scenario": "After the clocks changed, a billing job in Europe ran twice; a developer and a tech lead trace it to LocalDateTime and the container time zone and agree on Instant and UTC scheduling.",
+ "tags": [
+  "time-zone",
+  "dst",
+  "scheduling",
+  "idempotency",
+  "billing"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Oliver",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:bm_george"
+  },
+  "B": {
+   "name": "Emma",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:bf_emma"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Morning, Oliver. Finance says about three thousand customers were charged twice on Sunday. What do we know?",
+   "vi": "Chào Oliver. Bên tài chính nói khoảng ba nghìn khách bị trừ tiền hai lần vào Chủ nhật. Mình biết được gì rồi?"
+  },
+  {
+   "s": "A",
+   "en": "Here's what happened. The renewal job ran at two in the morning, and then again an hour later, also at two.",
+   "vi": "Chuyện là thế này ạ. Job gia hạn chạy lúc hai giờ sáng, rồi một tiếng sau lại chạy nữa, cũng lúc hai giờ."
+  },
+  {
+   "s": "B",
+   "en": "Also at two? Oh, Sunday was when the clocks went back.",
+   "vi": "Cũng lúc hai giờ à? À, Chủ nhật là hôm lùi đồng hồ."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. In Amsterdam, the hour from two to three happened twice that night.",
+   "vi": "Đúng vậy. Ở Amsterdam, khoảng từ hai đến ba giờ đêm đó diễn ra hai lần."
+  },
+  {
+   "s": "B",
+   "en": "But I thought that job ran in UTC. UTC doesn't have daylight saving.",
+   "vi": "Nhưng chị tưởng job đó chạy theo UTC. UTC đâu có giờ mùa hè."
+  },
+  {
+   "s": "A",
+   "en": "So did I. It turns out the container time zone changed in September, when we moved to the new base image.",
+   "vi": "Em cũng tưởng vậy. Hóa ra time zone của container đã đổi từ tháng Chín, lúc mình chuyển sang base image mới."
+  },
+  {
+   "s": "B",
+   "en": "That would explain it. And the code uses local time to decide when to bill?",
+   "vi": "Vậy thì giải thích được rồi. Thế code dùng giờ địa phương để quyết định khi nào tính tiền à?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. It's an hourly trigger, and inside it checks whether LocalDateTime.now() is in hour two. On Sunday, that was true twice.",
+   "vi": "Vâng. Đó là trigger chạy mỗi giờ, bên trong kiểm tra xem LocalDateTime.now() có đang ở giờ thứ hai không. Hôm Chủ nhật điều đó đúng hai lần.",
+   "say": "Yes. It's an hourly trigger, and inside it checks whether local date time dot now is in hour two. On Sunday, that was true twice."
+  },
+  {
+   "s": "B",
+   "en": "Wouldn't it be better to just set the container back to UTC? That's a one-line change.",
+   "vi": "Chỉnh container về lại UTC chẳng phải tốt hơn sao? Sửa có một dòng thôi mà."
+  },
+  {
+   "s": "A",
+   "en": "We should do that, but then the code still depends on where it runs. Next time someone changes the image, we're back here.",
+   "vi": "Mình nên làm vậy, nhưng như thế code vẫn phụ thuộc vào nơi nó chạy. Lần sau ai đổi image là mình lại quay về đây."
+  },
+  {
+   "s": "B",
+   "en": "Fair point. So what would you change in the code?",
+   "vi": "Có lý. Vậy em sẽ sửa gì trong code?"
+  },
+  {
+   "s": "A",
+   "en": "Work with Instant, and schedule it with a cron in UTC, with the zone written explicitly in the annotation.",
+   "vi": "Dùng Instant, và lên lịch bằng cron theo UTC, ghi rõ zone ngay trong annotation."
+  },
+  {
+   "s": "B",
+   "en": "And if it still runs twice for some other reason? A retry, or a second pod?",
+   "vi": "Thế nếu nó vẫn chạy hai lần vì lý do khác thì sao? Một lần retry, hay một pod thứ hai?"
+  },
+  {
+   "s": "A",
+   "en": "Good catch. Then we need a unique key on subscription and billing period, so a second charge for the same month just fails.",
+   "vi": "Chị nói đúng chỗ quan trọng. Vậy mình cần một unique key trên subscription và kỳ thanh toán, để lần trừ tiền thứ hai cho cùng một tháng sẽ bị từ chối."
+  },
+  {
+   "s": "B",
+   "en": "Yes. The root cause was really that a charge wasn't idempotent. The time zone just exposed it.",
+   "vi": "Đúng. Nguyên nhân gốc thật ra là việc trừ tiền không idempotent. Time zone chỉ làm nó lộ ra thôi."
+  },
+  {
+   "s": "A",
+   "en": "I'd put both in the postmortem: the hidden time zone change, and the missing guard.",
+   "vi": "Em sẽ ghi cả hai vào postmortem: việc đổi time zone không ai biết, và chốt chặn bị thiếu.",
+   "say": "I'd put both in the post-mortem: the hidden time zone change, and the missing guard."
+  },
+  {
+   "s": "B",
+   "en": "Agreed. What about the customers?",
+   "vi": "Đồng ý. Còn khách hàng thì sao?"
+  },
+  {
+   "s": "A",
+   "en": "Finance is refunding the second charges today. I've sent them the list of affected subscriptions.",
+   "vi": "Hôm nay tài chính sẽ hoàn lại lần trừ tiền thứ hai. Em đã gửi họ danh sách các subscription bị ảnh hưởng."
+  },
+  {
+   "s": "B",
+   "en": "Good. And let's not do that again: please add a test that runs the job across the October change with a fake clock.",
+   "vi": "Tốt. Và đừng để chuyện này lặp lại nhé: em thêm một test chạy job qua thời điểm đổi giờ tháng Mười, dùng clock giả."
+  },
+  {
+   "s": "A",
+   "en": "Will do. I'll also check our other scheduled jobs for local time.",
+   "vi": "Em làm ngay. Em cũng sẽ rà các scheduled job khác xem có dùng giờ địa phương không."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "here's what happened",
+   "pos": "sentence pattern",
+   "ipa": "/hɪrz wʌt ˈhæpənd/",
+   "vi": "chuyện là thế này",
+   "explain": "Câu mở đầu khi kể lại một sự cố theo trình tự.",
+   "example": "Here's what happened: the certificate expired at midnight and nobody got an alert.",
+   "exampleVi": "Chuyện là thế này: chứng chỉ hết hạn lúc nửa đêm mà không ai nhận được cảnh báo.",
+   "collocations": [
+    "here's what happened",
+    "let me explain what happened"
+   ]
+  },
+  {
+   "w": "the clocks went back",
+   "pos": "expression",
+   "ipa": "/ðə klɑːks went bæk/",
+   "vi": "đồng hồ lùi lại một giờ (hết giờ mùa hè)",
+   "explain": "Thời điểm kết thúc giờ mùa hè, khi một giờ đồng hồ trên thực tế lặp lại hai lần.",
+   "example": "Our backups ran twice the night the clocks went back.",
+   "exampleVi": "Backup của tụi mình chạy hai lần vào đêm đồng hồ lùi lại.",
+   "collocations": [
+    "the clocks go back",
+    "the clocks go forward"
+   ]
+  },
+  {
+   "w": "daylight saving",
+   "pos": "noun phrase",
+   "ipa": "/ˌdeɪlaɪt ˈseɪvɪŋ/",
+   "vi": "giờ mùa hè",
+   "explain": "Việc vặn đồng hồ nhanh thêm một giờ vào mùa hè ở một số nước.",
+   "example": "Arizona doesn't use daylight saving, so its offset stays the same all year.",
+   "exampleVi": "Arizona không dùng giờ mùa hè, nên độ lệch múi giờ giữ nguyên cả năm.",
+   "collocations": [
+    "daylight saving time",
+    "DST change"
+   ]
+  },
+  {
+   "w": "it turns out",
+   "pos": "sentence pattern",
+   "ipa": "/ɪt tɜːrnz aʊt/",
+   "vi": "hóa ra là",
+   "explain": "Giới thiệu một sự thật bất ngờ vừa được phát hiện.",
+   "example": "It turns out the timeout was set in seconds, not milliseconds.",
+   "exampleVi": "Hóa ra timeout được đặt theo giây chứ không phải mili giây.",
+   "collocations": [
+    "it turns out that",
+    "as it turns out"
+   ]
+  },
+  {
+   "w": "that would explain it",
+   "pos": "expression",
+   "ipa": "/ðæt wʊd ɪkˈspleɪn ɪt/",
+   "vi": "vậy thì giải thích được rồi",
+   "explain": "Phản ứng khi một thông tin mới làm rõ nguyên nhân của vấn đề.",
+   "example": "The disk was full? That would explain it.",
+   "exampleVi": "Ổ đĩa bị đầy à? Vậy thì giải thích được rồi.",
+   "collocations": [
+    "that would explain it",
+    "that explains a lot"
+   ]
+  },
+  {
+   "w": "wouldn't it be better to",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʊdənt ɪt bi ˈbetər tuː/",
+   "vi": "chẳng phải sẽ tốt hơn nếu",
+   "explain": "Cách đề xuất một phương án khác một cách lịch sự, dưới dạng câu hỏi.",
+   "example": "Wouldn't it be better to cache the token instead of requesting a new one each time?",
+   "exampleVi": "Chẳng phải cache token sẽ tốt hơn là mỗi lần lại xin token mới sao?",
+   "collocations": [
+    "wouldn't it be better to wait",
+    "wouldn't it be easier to"
+   ]
+  },
+  {
+   "w": "the root cause was",
+   "pos": "sentence pattern",
+   "ipa": "/ðə ruːt kɔːz wəz/",
+   "vi": "nguyên nhân gốc là",
+   "explain": "Nêu nguyên nhân sâu xa của sự cố, không chỉ triệu chứng.",
+   "example": "The root cause was a missing index, not the new release.",
+   "exampleVi": "Nguyên nhân gốc là thiếu index, chứ không phải bản release mới.",
+   "collocations": [
+    "find the root cause",
+    "root cause analysis"
+   ]
+  },
+  {
+   "w": "let's not do that again",
+   "pos": "expression",
+   "ipa": "/lets nɑːt duː ðæt əˈɡen/",
+   "vi": "đừng để chuyện này lặp lại",
+   "explain": "Cách nói nhẹ nhàng, có chút hài hước, để nhấn mạnh cần phòng tránh một sai lầm.",
+   "example": "We lost a day of logs last week, so let's not do that again.",
+   "exampleVi": "Tuần trước mình mất cả ngày log, nên đừng để chuyện đó lặp lại nhé.",
+   "collocations": [
+    "let's not do that again",
+    "never again"
+   ]
+  },
+  {
+   "w": "postmortem",
+   "pos": "noun",
+   "ipa": "/ˌpoʊstˈmɔːrtəm/",
+   "vi": "buổi/bản phân tích sau sự cố",
+   "explain": "Tài liệu hoặc cuộc họp xem lại sự cố để rút kinh nghiệm, không đổ lỗi.",
+   "example": "The postmortem lists three actions, each with an owner.",
+   "exampleVi": "Bản postmortem liệt kê ba hành động, mỗi cái có một người phụ trách.",
+   "collocations": [
+    "write a postmortem",
+    "a blameless postmortem"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Framework Reference: Task Execution and Scheduling",
+   "url": "https://docs.spring.io/spring-framework/reference/integration/scheduling.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Java SE 21 API: java.time.Clock",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html",
+   "license": "Oracle — All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

@@ -7,13 +7,14 @@
  "topic": "security-reliability",
  "title": "Timeouts and Retry Policies",
  "titleVi": "Timeout và chính sách retry",
- "scenario": "An SRE and a developer analyse a payment blip where retries at three layers multiplied traffic twenty-seven times and read timeouts caused double charges; they keep retries only in the payment client with idempotency keys, set a five-second end-to-end timeout budget and add jittered backoff.",
+ "scenario": "An SRE and a developer analyse a pricing blip where the app gave up after five seconds but the services below kept working for minutes, because every hop had a longer timeout than its caller; they agree on timeouts that shrink at each hop, a propagated deadline, a Postgres statement timeout and at most one retry inside the budget.",
  "tags": [
-  "reliability",
   "timeouts",
   "retries",
+  "deadline-propagation",
+  "statement-timeout",
   "resilience4j",
-  "idempotency"
+  "incident-review"
  ],
  "speakers": {
   "A": {
@@ -32,63 +33,43 @@
  "lines": [
   {
    "s": "A",
-   "en": "Jake, I'm writing up Tuesday's payment blip. The provider was slow for about two minutes, but our traffic to them jumped twenty-seven times. Any idea why?",
-   "vi": "Jake, mình đang viết báo cáo về sự cố thanh toán chập chờn hôm thứ Ba. Bên provider chỉ chậm khoảng hai phút, nhưng traffic của mình gửi sang họ tăng gấp hai mươi bảy lần. Bạn có biết tại sao không?"
+   "en": "Jake, I'm writing up Tuesday's pricing blip. The app gave up after five seconds, but the tax service stayed busy for minutes. Any idea why?",
+   "vi": "Jake, mình đang viết báo cáo về sự cố pricing chập chờn hôm thứ Ba. App bỏ cuộc sau năm giây, nhưng tax service vẫn bận rộn thêm mấy phút. Bạn có biết tại sao không?"
   },
   {
    "s": "B",
-   "en": "I think so. We retry in three places. The gateway retries three times, the checkout service three times, and the payment client three times.",
-   "vi": "Chắc là mình biết. Tụi mình retry ở ba chỗ. Gateway retry ba lần, service checkout ba lần, và payment client cũng ba lần."
+   "en": "I think so. Our timeouts are upside down. The app waits five seconds, but pricing gives tax a full thirty.",
+   "vi": "Chắc là mình biết. Timeout của tụi mình bị ngược. App chờ năm giây, nhưng pricing lại cho tax tận ba mươi giây."
   },
   {
    "s": "A",
-   "en": "Three times three times three. So every slow request turned into twenty-seven, right when they were already struggling.",
-   "vi": "Ba nhân ba nhân ba. Vậy là mỗi request chậm biến thành hai mươi bảy request, đúng lúc họ đang chật vật."
+   "en": "And the tax service itself?",
+   "vi": "Còn bản thân tax service thì sao?"
   },
   {
    "s": "B",
-   "en": "Yeah, a textbook retry storm. And there was no jitter, so all the retries arrived in waves at the same moment.",
-   "vi": "Ừ, một ca retry storm kinh điển. Mà lại không có jitter, nên tất cả retry ập tới thành từng đợt cùng một lúc."
+   "en": "No statement timeout on Postgres at all. Some of those queries ran for forty seconds after the customer had already left.",
+   "vi": "Hoàn toàn không có statement timeout trên Postgres. Có những query chạy tới bốn mươi giây sau khi khách đã bỏ đi rồi."
   },
   {
    "s": "A",
-   "en": "It gets worse. Finance found eleven customers who were charged twice.",
-   "vi": "Còn tệ hơn nữa. Bên tài chính phát hiện mười một khách hàng bị trừ tiền hai lần."
+   "en": "So we kept doing expensive work that nobody was waiting for.",
+   "vi": "Vậy là mình cứ làm những việc tốn kém mà chẳng còn ai chờ kết quả."
   },
   {
    "s": "B",
-   "en": "That's the read timeout. The charge went through, but the response came back too late, so we gave up and sent the same request again.",
-   "vi": "Đó là do read timeout. Giao dịch đã thành công, nhưng response về quá trễ, nên mình bỏ cuộc và gửi lại đúng request đó."
+   "en": "It gets worse. The app retries a failed quote, so every abandoned request got a twin, right when tax was struggling.",
+   "vi": "Còn tệ hơn nữa. App retry khi lấy báo giá thất bại, nên mỗi request bị bỏ dở lại có thêm một bản sao, đúng lúc tax đang chật vật."
   },
   {
    "s": "A",
-   "en": "So the timeout caused the double charge?",
-   "vi": "Vậy timeout gây ra việc trừ tiền hai lần à?"
+   "en": "Okay. So what's the rule? Each layer waits less than the one above it?",
+   "vi": "Ok. Vậy nguyên tắc là gì? Mỗi tầng chờ ít hơn tầng phía trên nó à?"
   },
   {
    "s": "B",
-   "en": "The retry did. Without an idempotency key, the provider can't tell a retry from a new payment. They support one; we just never sent it.",
-   "vi": "Là do retry. Không có idempotency key thì provider không phân biệt được đâu là retry, đâu là thanh toán mới. Họ có hỗ trợ, chỉ là mình chưa bao giờ gửi."
-  },
-  {
-   "s": "A",
-   "en": "Okay, fix number one: one idempotency key per payment attempt, and never retry that request without it. What about the three layers?",
-   "vi": "Ok, sửa thứ nhất: mỗi lần thanh toán có một idempotency key, và không bao giờ retry request đó nếu thiếu nó. Còn ba tầng retry thì sao?"
-  },
-  {
-   "s": "B",
-   "en": "Retry in one place only, as close to the failing call as possible. That's the payment client. The gateway and checkout shouldn't retry at all.",
-   "vi": "Chỉ retry ở một chỗ, càng gần call bị lỗi càng tốt. Tức là payment client. Gateway và checkout thì không nên retry gì cả."
-  },
-  {
-   "s": "A",
-   "en": "Agreed. And the timeouts? I noticed the client had no read timeout configured at all.",
-   "vi": "Đồng ý. Còn timeout thì sao? Mình thấy client hoàn toàn không cấu hình read timeout."
-  },
-  {
-   "s": "B",
-   "en": "Right, so it could wait forever. I'd start from the user. Checkout has a five-second budget end to end, and everything has to fit inside it.",
-   "vi": "Đúng, nên nó có thể chờ mãi. Mình sẽ tính từ phía người dùng. Checkout có ngân sách năm giây tính từ đầu đến cuối, và mọi thứ phải nằm gọn trong đó."
+   "en": "Exactly. I'd start from the user. The app gives up at five seconds, so everything below has to fit inside that.",
+   "vi": "Chính xác. Mình sẽ tính từ phía người dùng. App bỏ cuộc ở giây thứ năm, nên mọi thứ bên dưới phải nằm gọn trong khoảng đó."
   },
   {
    "s": "A",
@@ -112,13 +93,33 @@
   },
   {
    "s": "A",
+   "en": "Okay. But should pricing retry at all, if the app may already be gone?",
+   "vi": "Ok. Nhưng pricing có nên retry không, nếu app có khi đã bỏ đi rồi?"
+  },
+  {
+   "s": "B",
+   "en": "Fair. We can pass the deadline down in a header. Before any retry, pricing checks the time left and skips it if there isn't enough.",
+   "vi": "Cũng đúng. Mình có thể truyền deadline xuống qua một header. Trước mỗi lần retry, pricing kiểm tra thời gian còn lại và bỏ qua nếu không đủ."
+  },
+  {
+   "s": "A",
+   "en": "And tax? It's Postgres that kept grinding after everyone left.",
+   "vi": "Còn tax thì sao? Chính Postgres là thứ cứ cặm cụi chạy tiếp sau khi mọi người đã đi hết."
+  },
+  {
+   "s": "B",
+   "en": "A statement timeout on the tax service's connections, say one second. Postgres cancels the query instead of finishing work nobody reads.",
+   "vi": "Đặt statement timeout cho các connection của tax service, chẳng hạn một giây. Postgres sẽ hủy query thay vì làm xong một việc chẳng ai đọc kết quả."
+  },
+  {
+   "s": "A",
    "en": "Better. And what exactly do you retry on? Not everything, I hope.",
    "vi": "Tốt hơn rồi. Mà cụ thể bạn retry với những lỗi nào? Hy vọng là không phải mọi lỗi."
   },
   {
    "s": "B",
-   "en": "Connection failures, service unavailable, and read timeouts when the key is set. Never client errors; those won't fix themselves.",
-   "vi": "Lỗi kết nối, service unavailable, và read timeout khi đã có key. Không bao giờ retry lỗi phía client, vì chúng không tự hết được."
+   "en": "Connection failures, service unavailable, and read timeouts, since a tax quote is read-only. Never client errors; those won't fix themselves.",
+   "vi": "Lỗi kết nối, service unavailable, và read timeout, vì báo giá thuế chỉ đọc dữ liệu. Không bao giờ retry lỗi phía client, vì chúng không tự hết được."
   },
   {
    "s": "A",
@@ -133,13 +134,13 @@
   },
   {
    "s": "A",
-   "en": "Good. The client changes by Friday, then? And who talks to the platform team about the gateway?",
-   "vi": "Tốt. Vậy thứ Sáu xong phần thay đổi ở client nhé? Còn ai trao đổi với team platform về gateway?"
+   "en": "Good. So: timeouts that shrink at each hop, a deadline header, a statement timeout on tax, and one retry at most. By Friday?",
+   "vi": "Tốt. Vậy chốt: timeout giảm dần qua từng tầng, header deadline, statement timeout cho tax, và tối đa một lần retry. Thứ Sáu xong nhé?"
   },
   {
    "s": "B",
-   "en": "I'll raise a ticket with them today. Removing gateway retries is a config change on their side.",
-   "vi": "Hôm nay mình sẽ tạo ticket cho họ. Bỏ retry ở gateway là thay đổi config bên phía họ."
+   "en": "Friday works. I'll also add a test where tax sleeps for ten seconds, to prove pricing gives up on time.",
+   "vi": "Thứ Sáu được. Mình cũng sẽ thêm một test cho tax ngủ mười giây, để chứng minh pricing bỏ cuộc đúng lúc."
   }
  ],
  "vocab": [
@@ -172,86 +173,68 @@
    ]
   },
   {
-   "w": "retry storm",
-   "pos": "noun phrase",
-   "ipa": "/ˈriːtraɪ stɔːrm/",
-   "vi": "cơn bão retry",
-   "explain": "Khi nhiều tầng cùng retry, lượng request nhân lên và đè bẹp dịch vụ đang yếu.",
-   "example": "A retry storm can turn a small slowdown into a full outage.",
-   "exampleVi": "Một cơn bão retry có thể biến một lần chậm nhỏ thành sự cố toàn diện.",
+   "w": "upside down",
+   "pos": "adjective phrase",
+   "ipa": "/ˌʌpsaɪd ˈdaʊn/",
+   "vi": "bị ngược, sai thứ tự",
+   "explain": "Mô tả một cấu hình hay quy trình bị đảo ngược so với cách đúng.",
+   "example": "Our priorities are upside down: we polish the admin page while checkout is slow.",
+   "exampleVi": "Thứ tự ưu tiên của mình bị ngược: mình chăm chút trang admin trong khi checkout thì chậm.",
    "collocations": [
-    "cause a retry storm",
-    "prevent a retry storm"
+    "turned upside down",
+    "the wrong way round"
    ]
   },
   {
-   "w": "textbook",
-   "pos": "adjective",
-   "ipa": "/ˈtekstbʊk/",
-   "vi": "điển hình, kinh điển",
-   "explain": "Một ví dụ chuẩn, giống hệt như trong sách giáo khoa.",
-   "example": "Logging inside the hot loop was a textbook performance mistake.",
-   "exampleVi": "Ghi log trong vòng lặp nóng là một lỗi hiệu năng điển hình.",
+   "w": "nobody was waiting for",
+   "pos": "phrase",
+   "ipa": "/ˈnoʊbɑːdi wʌz ˈweɪtɪŋ fɔːr/",
+   "vi": "chẳng còn ai chờ",
+   "explain": "Nói về công việc vẫn chạy dù người gọi đã bỏ đi, nên kết quả là vô ích.",
+   "example": "The report finished at midnight, but nobody was waiting for it anymore.",
+   "exampleVi": "Báo cáo chạy xong lúc nửa đêm, nhưng chẳng còn ai chờ nó nữa.",
    "collocations": [
-    "a textbook example",
-    "a textbook case",
-    "textbook mistake"
+    "wasted work",
+    "nobody reads the result"
    ]
   },
   {
-   "w": "jitter",
-   "pos": "noun",
-   "ipa": "/ˈdʒɪtər/",
-   "vi": "độ trễ ngẫu nhiên thêm vào",
-   "explain": "Một khoảng thời gian ngẫu nhiên cộng vào thời gian chờ để các client không retry cùng lúc.",
-   "example": "Add some jitter so a thousand clients don't reconnect at the same second.",
-   "exampleVi": "Thêm chút jitter để một nghìn client không kết nối lại cùng một giây.",
+   "w": "It gets worse",
+   "pos": "expression",
+   "ipa": "/ɪt ɡets wɜːrs/",
+   "vi": "còn tệ hơn nữa",
+   "explain": "Báo trước rằng sắp có thêm tin xấu.",
+   "example": "The backup failed. It gets worse: the alert went to an old mailbox.",
+   "exampleVi": "Bản backup bị lỗi. Còn tệ hơn nữa: alert lại gửi vào một hộp thư cũ.",
    "collocations": [
-    "add jitter",
-    "backoff with jitter",
-    "random jitter"
+    "and it gets worse",
+    "to make things worse"
    ]
   },
   {
-   "w": "went through",
-   "pos": "phrasal verb (past)",
-   "ipa": "/went θruː/",
-   "vi": "thành công, được xử lý xong",
-   "explain": "Một giao dịch hay yêu cầu đã được chấp nhận và thực hiện.",
-   "example": "The transfer went through, but the confirmation email never arrived.",
-   "exampleVi": "Giao dịch chuyển tiền đã thành công, nhưng email xác nhận không bao giờ tới.",
+   "w": "I'd start from the user",
+   "pos": "sentence pattern",
+   "ipa": "/aɪd stɑːrt frəm ðə ˈjuːzər/",
+   "vi": "mình sẽ tính từ phía người dùng",
+   "explain": "Đề xuất bắt đầu thiết kế hay tính toán từ trải nghiệm của người dùng cuối.",
+   "example": "For the error messages, I'd start from the user: what can they actually do next?",
+   "exampleVi": "Với thông báo lỗi, mình sẽ tính từ phía người dùng: họ thực sự làm được gì tiếp theo?",
    "collocations": [
-    "the payment went through",
-    "the order went through",
-    "finally went through"
+    "start from the customer",
+    "work backwards from"
    ]
   },
   {
-   "w": "idempotency key",
-   "pos": "noun phrase",
-   "ipa": "/ˌaɪdəmˈpoʊtənsi kiː/",
-   "vi": "khóa idempotency",
-   "explain": "Một mã duy nhất gửi kèm request để server nhận ra request trùng và không xử lý hai lần.",
-   "example": "The mobile app generates an idempotency key before submitting each order.",
-   "exampleVi": "App mobile tạo một khóa idempotency trước khi gửi mỗi đơn hàng.",
+   "w": "Let me check the math",
+   "pos": "expression",
+   "ipa": "/let mi tʃek ðə mæθ/",
+   "vi": "để mình tính lại",
+   "explain": "Dừng lại kiểm tra một phép tính hay ước lượng trước khi đồng ý.",
+   "example": "Two hundred pods with fifty connections each? Let me check the math.",
+   "exampleVi": "Hai trăm pod, mỗi pod năm mươi connection à? Để mình tính lại.",
    "collocations": [
-    "send an idempotency key",
-    "idempotency key header",
-    "reuse the idempotency key"
-   ]
-  },
-  {
-   "w": "end to end",
-   "pos": "adverb phrase",
-   "ipa": "/ˌend tə ˈend/",
-   "vi": "từ đầu đến cuối",
-   "explain": "Tính toàn bộ quá trình, từ lúc người dùng gửi request tới lúc nhận kết quả.",
-   "example": "Search must respond in under one second end to end.",
-   "exampleVi": "Tìm kiếm phải phản hồi dưới một giây tính từ đầu đến cuối.",
-   "collocations": [
-    "end to end latency",
-    "test it end to end",
-    "end-to-end budget"
+    "do the math",
+    "the math doesn't work"
    ]
   },
   {
@@ -269,17 +252,29 @@
    ]
   },
   {
-   "w": "raise a ticket",
+   "w": "pass the deadline down",
    "pos": "verb phrase",
-   "ipa": "/reɪz ə ˈtɪkɪt/",
-   "vi": "tạo ticket yêu cầu",
-   "explain": "Tạo một yêu cầu chính thức trong hệ thống quản lý công việc cho team khác.",
-   "example": "Raise a ticket with the network team if you need a new firewall rule.",
-   "exampleVi": "Tạo ticket cho team network nếu bạn cần một rule firewall mới.",
+   "ipa": "/pæs ðə ˈdedlaɪn daʊn/",
+   "vi": "truyền deadline xuống các tầng dưới",
+   "explain": "Gửi thời hạn còn lại của request sang service được gọi, để nó biết khi nào nên bỏ cuộc.",
+   "example": "If we pass the deadline down, the search service can stop early instead of wasting CPU.",
+   "exampleVi": "Nếu mình truyền deadline xuống, service search có thể dừng sớm thay vì phí CPU.",
    "collocations": [
-    "raise a ticket with",
-    "raise a support ticket",
-    "raise a ticket for"
+    "propagate the deadline",
+    "time left in the budget"
+   ]
+  },
+  {
+   "w": "won't fix themselves",
+   "pos": "verb phrase",
+   "ipa": "/woʊnt fɪks ðəmˈselvz/",
+   "vi": "không tự hết được",
+   "explain": "Nói về những lỗi mà thử lại cũng vô ích, phải sửa nguyên nhân.",
+   "example": "Retrying a bad password is pointless; those errors won't fix themselves.",
+   "exampleVi": "Retry khi sai mật khẩu là vô ích; mấy lỗi đó không tự hết được.",
+   "collocations": [
+    "fix itself",
+    "go away on its own"
    ]
   }
  ],
@@ -297,8 +292,8 @@
    "usage": "reference"
   },
   {
-   "title": "Resilience4j Documentation: Getting Started with Spring Boot 3",
-   "url": "https://resilience4j.readme.io/docs/getting-started-3",
+   "title": "PostgreSQL Documentation — 19.11. Client Connection Defaults (statement_timeout)",
+   "url": "https://www.postgresql.org/docs/current/runtime-config-client.html",
    "license": "All rights reserved — reference only",
    "usage": "reference"
   }
@@ -308,5 +303,5 @@
  },
  "author": "Claude (AI) — batch 3 (Java backend)",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

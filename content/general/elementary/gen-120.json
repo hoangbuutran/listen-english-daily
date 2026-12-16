@@ -1,0 +1,264 @@
+{
+ "id": "gen-120",
+ "area": "general",
+ "group": "elementary",
+ "order": 220,
+ "level": "elementary",
+ "topic": "home",
+ "title": "Could you water my plants?",
+ "titleVi": "Bạn tưới cây giúp mình được không?",
+ "scenario": "Before a week away, Phuong asks her neighbor Mark to water her plants and take in her mail; after the trip she thanks him with a small gift and hears about one sad cactus.",
+ "tags": [
+  "neighbors",
+  "asking a favor",
+  "plants",
+  "thanking",
+  "travel"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Neighbor going away",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "Neighbor",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi Mark. Could you do me a favor?",
+   "vi": "Chào Mark. Bạn giúp mình một việc được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. What do you need?",
+   "vi": "Được chứ. Bạn cần gì?"
+  },
+  {
+   "s": "A",
+   "en": "I'm going away for a week, to see my family.",
+   "vi": "Mình đi xa một tuần, về thăm gia đình."
+  },
+  {
+   "s": "B",
+   "en": "Lucky you! When do you leave?",
+   "vi": "Sướng thế! Bao giờ bạn đi?"
+  },
+  {
+   "s": "A",
+   "en": "On Saturday. Would you mind watering my plants?",
+   "vi": "Thứ Bảy. Bạn tưới cây giúp mình được không?"
+  },
+  {
+   "s": "B",
+   "en": "Not at all. How often?",
+   "vi": "Không phiền gì đâu. Bao lâu tưới một lần?"
+  },
+  {
+   "s": "A",
+   "en": "Every two days. The cactus only needs water once a week.",
+   "vi": "Hai ngày một lần. Riêng cây xương rồng thì một tuần tưới một lần thôi."
+  },
+  {
+   "s": "B",
+   "en": "Got it. Anything else?",
+   "vi": "Rõ rồi. Còn gì nữa không?"
+  },
+  {
+   "s": "A",
+   "en": "Could you take in my mail too? Here's the spare key.",
+   "vi": "Bạn lấy thư giúp mình luôn nhé? Đây là chìa khóa dự phòng."
+  },
+  {
+   "s": "B",
+   "en": "Of course, no problem. Have a great time!",
+   "vi": "Tất nhiên, không vấn đề gì. Chúc bạn đi chơi vui!"
+  },
+  {
+   "s": "A",
+   "en": "Hi Mark, I'm back! Here's a little something from home.",
+   "vi": "Chào Mark, mình về rồi! Có chút quà quê cho bạn này."
+  },
+  {
+   "s": "B",
+   "en": "Oh, tea! Thanks so much. How did it go?",
+   "vi": "Ồ, trà! Cảm ơn bạn nhiều. Chuyến đi thế nào?"
+  },
+  {
+   "s": "A",
+   "en": "Really nice. My mom cooked every day. How are my plants?",
+   "vi": "Vui lắm. Ngày nào mẹ mình cũng nấu ăn. Cây của mình sao rồi?"
+  },
+  {
+   "s": "B",
+   "en": "Most of them are fine. But I have some bad news.",
+   "vi": "Hầu hết vẫn ổn. Nhưng có một tin buồn."
+  },
+  {
+   "s": "A",
+   "en": "Uh-oh. Which one?",
+   "vi": "Ôi thôi. Cây nào vậy?"
+  },
+  {
+   "s": "B",
+   "en": "The little cactus. I think I gave it too much water.",
+   "vi": "Cây xương rồng nhỏ. Chắc mình tưới nhiều nước quá."
+  },
+  {
+   "s": "A",
+   "en": "Ha! Don't worry. It was already sick.",
+   "vi": "Haha! Đừng lo. Nó vốn đã yếu rồi."
+  },
+  {
+   "s": "B",
+   "en": "Really? I felt so bad!",
+   "vi": "Thật á? Mình áy náy quá trời!"
+  },
+  {
+   "s": "A",
+   "en": "Honestly, the others look great. You're a lifesaver.",
+   "vi": "Thật đấy, mấy cây khác trông tươi lắm. Bạn đúng là cứu tinh của mình."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Could you do me a favor",
+   "pos": "phrase",
+   "ipa": "/kʊd juː ˈduː miː ə ˈfeɪvər/",
+   "vi": "bạn giúp tôi một việc được không?",
+   "explain": "Câu mở đầu lịch sự trước khi nhờ ai; 'could' lịch sự hơn 'can'.",
+   "example": "Could you do me a favor and feed my cat tonight?",
+   "exampleVi": "Tối nay bạn cho mèo nhà mình ăn giúp được không?",
+   "collocations": [
+    "do someone a favor",
+    "ask a favor",
+    "a small favor"
+   ]
+  },
+  {
+   "w": "Would you mind",
+   "pos": "phrase",
+   "ipa": "/wʊd juː ˈmaɪnd/",
+   "vi": "bạn có phiền... không?",
+   "explain": "Mẫu 'Would you mind + động từ -ing?' để nhờ rất lịch sự; trả lời 'Not at all' là đồng ý.",
+   "example": "Would you mind closing the door? It's a bit noisy.",
+   "exampleVi": "Bạn đóng cửa giúp mình được không? Hơi ồn.",
+   "collocations": [
+    "Would you mind waiting?",
+    "Do you mind if...?",
+    "I don't mind"
+   ]
+  },
+  {
+   "w": "Of course, no problem",
+   "pos": "phrase",
+   "ipa": "/əv ˈkɔːrs ˌnoʊ ˈprɑːbləm/",
+   "vi": "tất nhiên, không vấn đề gì",
+   "explain": "Câu nhận lời vui vẻ khi được nhờ.",
+   "example": "\"Can you bring some chairs?\" \"Of course, no problem.\"",
+   "exampleVi": "\"Bạn mang thêm mấy cái ghế được không?\" \"Tất nhiên, không vấn đề gì.\"",
+   "collocations": [
+    "of course",
+    "no problem",
+    "sure thing"
+   ]
+  },
+  {
+   "w": "How often",
+   "pos": "phrase",
+   "ipa": "/ˌhaʊ ˈɔːfən/",
+   "vi": "bao lâu một lần?",
+   "explain": "Hỏi về tần suất làm một việc.",
+   "example": "\"You should walk the dog.\" \"How often? Every day?\"",
+   "exampleVi": "\"Bạn nên dắt chó đi dạo.\" \"Bao lâu một lần? Ngày nào cũng đi à?\"",
+   "collocations": [
+    "How often do you...?",
+    "every two days",
+    "once a week"
+   ]
+  },
+  {
+   "w": "take in my mail",
+   "pos": "phrase",
+   "ipa": "/ˌteɪk ɪn maɪ ˈmeɪl/",
+   "vi": "lấy thư vào giúp tôi",
+   "explain": "'Take in' ở đây là mang đồ ở ngoài vào nhà.",
+   "example": "Can you take in my mail while I'm away?",
+   "exampleVi": "Bạn lấy thư giúp mình trong lúc mình đi vắng được không?",
+   "collocations": [
+    "take in the washing",
+    "check the mailbox",
+    "pick up a package"
+   ]
+  },
+  {
+   "w": "Here's the spare key",
+   "pos": "phrase",
+   "ipa": "/ˌhɪrz ðə ˈsper ˈkiː/",
+   "vi": "đây là chìa khóa dự phòng",
+   "explain": "'Spare' nghĩa là dư ra để dùng khi cần.",
+   "example": "Here's the spare key, in case you lock yourself out.",
+   "exampleVi": "Đây là chìa khóa dự phòng, phòng khi bạn bị khóa ở ngoài.",
+   "collocations": [
+    "a spare key",
+    "spare time",
+    "a spare room"
+   ]
+  },
+  {
+   "w": "a little something",
+   "pos": "phrase",
+   "ipa": "/ə ˈlɪtəl ˈsʌmθɪŋ/",
+   "vi": "chút quà nhỏ",
+   "explain": "Cách nói khiêm tốn khi tặng một món quà nhỏ.",
+   "example": "I brought you a little something from the market.",
+   "exampleVi": "Mình mang cho bạn chút quà từ chợ về.",
+   "collocations": [
+    "a little gift",
+    "a small present",
+    "something for you"
+   ]
+  },
+  {
+   "w": "How did it go",
+   "pos": "phrase",
+   "ipa": "/ˌhaʊ dɪd ɪt ˈɡoʊ/",
+   "vi": "mọi việc thế nào rồi?",
+   "explain": "Hỏi kết quả của một chuyến đi, buổi thi hay sự kiện đã xong.",
+   "example": "You had a job interview today, right? How did it go?",
+   "exampleVi": "Hôm nay bạn đi phỏng vấn đúng không? Thế nào rồi?",
+   "collocations": [
+    "How did it go?",
+    "it went well",
+    "How was it?"
+   ]
+  },
+  {
+   "w": "You're a lifesaver",
+   "pos": "phrase",
+   "ipa": "/jʊr ə ˈlaɪfˌseɪvər/",
+   "vi": "bạn đúng là cứu tinh",
+   "explain": "Câu cảm ơn vui khi ai đó giúp mình đúng lúc cần.",
+   "example": "You brought an umbrella for me? You're a lifesaver!",
+   "exampleVi": "Bạn mang ô cho mình à? Bạn đúng là cứu tinh!",
+   "collocations": [
+    "a real lifesaver",
+    "you saved me",
+    "thanks a million"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

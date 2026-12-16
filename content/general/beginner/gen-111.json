@@ -1,0 +1,240 @@
+{
+ "id": "gen-111",
+ "area": "general",
+ "group": "beginner",
+ "order": 211,
+ "level": "beginner",
+ "topic": "travel",
+ "title": "Is this seat taken?",
+ "titleVi": "Ghế này có ai ngồi chưa?",
+ "scenario": "On a long train ride, Minh asks an older man if the seat is free, then politely asks if he can open the window and put his bag up on the rack.",
+ "tags": [
+  "train",
+  "travel",
+  "asking permission",
+  "strangers",
+  "polite requests"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Young passenger",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Mr. Harris",
+   "gender": "male",
+   "role": "Older passenger",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Excuse me. Is this seat taken?",
+   "vi": "Cháu xin lỗi. Ghế này có ai ngồi chưa ạ?"
+  },
+  {
+   "s": "B",
+   "en": "No, it's free. Please sit down.",
+   "vi": "Chưa, ghế trống. Cháu ngồi đi."
+  },
+  {
+   "s": "A",
+   "en": "Thank you. Can I put my bag here, on the rack?",
+   "vi": "Cháu cảm ơn. Cháu để túi lên giá này được không ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. That's a big bag! Where are you going?",
+   "vi": "Được chứ. Túi to nhỉ! Cháu đi đâu đấy?"
+  },
+  {
+   "s": "A",
+   "en": "To the coast. I'm visiting my aunt.",
+   "vi": "Cháu ra biển, thăm cô cháu ạ."
+  },
+  {
+   "s": "B",
+   "en": "I'm going there too. Five more hours. And it's so hot!",
+   "vi": "Bác cũng ra đó. Còn năm tiếng nữa. Mà nóng quá!"
+  },
+  {
+   "s": "A",
+   "en": "Sorry to bother you. Do you mind if I open the window?",
+   "vi": "Cháu xin lỗi làm phiền bác. Cháu mở cửa sổ có được không ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Not at all. Go ahead.",
+   "vi": "Không sao đâu. Cháu cứ mở đi."
+  },
+  {
+   "s": "A",
+   "en": "Oh, it's stuck. It won't open.",
+   "vi": "Ôi, kẹt rồi. Không mở được."
+  },
+  {
+   "s": "B",
+   "en": "Try the little button at the top.",
+   "vi": "Cháu thử bấm cái nút nhỏ ở trên xem."
+  },
+  {
+   "s": "A",
+   "en": "Ah, that worked. That's much better.",
+   "vi": "À, được rồi. Dễ chịu hơn nhiều."
+  },
+  {
+   "s": "B",
+   "en": "I have some rice cakes from home. Would you like some?",
+   "vi": "Bác có ít bánh mang từ nhà. Cháu ăn không?"
+  },
+  {
+   "s": "A",
+   "en": "That's kind, but I just had lunch. Thanks anyway.",
+   "vi": "Bác tốt quá, nhưng cháu vừa ăn trưa xong. Dù sao cũng cảm ơn bác ạ."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Maybe later, then.",
+   "vi": "Ừ. Vậy để lát nữa nhé."
+  },
+  {
+   "s": "A",
+   "en": "Do you know when we arrive?",
+   "vi": "Bác có biết mấy giờ tàu đến không ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Around six. I'll wake you up if you fall asleep.",
+   "vi": "Khoảng sáu giờ. Nếu cháu ngủ quên thì bác gọi dậy cho."
+  },
+  {
+   "s": "A",
+   "en": "Thanks a lot. That would be great.",
+   "vi": "Cháu cảm ơn bác nhiều. Thế thì tốt quá ạ."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Is this seat taken",
+   "pos": "phrase",
+   "ipa": "/ɪz ðɪs ˈsiːt ˈteɪkən/",
+   "vi": "ghế này có ai ngồi chưa?",
+   "explain": "Câu lịch sự để hỏi một chỗ ngồi còn trống hay không trước khi ngồi xuống.",
+   "example": "Excuse me, is this seat taken, or can I sit here?",
+   "exampleVi": "Xin lỗi, ghế này có ai ngồi chưa, hay mình ngồi được không?",
+   "collocations": [
+    "Is this seat free?",
+    "Is anyone sitting here?",
+    "the seat is taken"
+   ]
+  },
+  {
+   "w": "Can I put my bag here",
+   "pos": "phrase",
+   "ipa": "/kən aɪ ˈpʊt maɪ ˈbæɡ hɪr/",
+   "vi": "tôi để túi ở đây được không?",
+   "explain": "Mẫu 'Can I...?' dùng để xin phép làm một việc nhỏ.",
+   "example": "Can I put my bag here while I get a coffee?",
+   "exampleVi": "Mình để túi ở đây trong lúc đi mua cà phê được không?",
+   "collocations": [
+    "Can I put this here?",
+    "put your bag on the rack",
+    "Can I leave my coat here?"
+   ]
+  },
+  {
+   "w": "Sorry to bother you",
+   "pos": "phrase",
+   "ipa": "/ˈsɑːri tə ˈbɑːðər juː/",
+   "vi": "xin lỗi đã làm phiền",
+   "explain": "Câu mở đầu lịch sự trước khi nhờ hoặc hỏi một người lạ.",
+   "example": "Sorry to bother you, but do you know where the toilets are?",
+   "exampleVi": "Xin lỗi làm phiền, anh có biết nhà vệ sinh ở đâu không?",
+   "collocations": [
+    "sorry to bother you, but...",
+    "I don't want to bother you",
+    "don't bother"
+   ]
+  },
+  {
+   "w": "Do you mind if I open the window",
+   "pos": "phrase",
+   "ipa": "/duː juː ˈmaɪnd ɪf aɪ ˈoʊpən ðə ˈwɪndoʊ/",
+   "vi": "tôi mở cửa sổ có phiền bạn không?",
+   "explain": "Mẫu 'Do you mind if I...?' để xin phép rất lịch sự; trả lời 'No' hoặc 'Not at all' nghĩa là đồng ý.",
+   "example": "The room smells of paint. Do you mind if I open the window?",
+   "exampleVi": "Phòng nồng mùi sơn quá. Tôi mở cửa sổ có phiền anh không?",
+   "collocations": [
+    "Do you mind if I sit here?",
+    "Do you mind if I ask...?",
+    "I don't mind"
+   ]
+  },
+  {
+   "w": "Not at all",
+   "pos": "phrase",
+   "ipa": "/ˌnɑːt ət ˈɔːl/",
+   "vi": "không sao đâu, không phiền gì",
+   "explain": "Trả lời câu 'Do you mind...?' để nói mình không thấy phiền, tức là đồng ý.",
+   "example": "\"Do you mind if I sit with you?\" \"Not at all.\"",
+   "exampleVi": "\"Tôi ngồi cùng anh có phiền không?\" \"Không sao đâu.\"",
+   "collocations": [
+    "not at all",
+    "not at all tired",
+    "not at all expensive"
+   ]
+  },
+  {
+   "w": "Go ahead",
+   "pos": "phrase",
+   "ipa": "/ˌɡoʊ əˈhed/",
+   "vi": "cứ tự nhiên, cứ làm đi",
+   "explain": "Câu ngắn để cho phép ai đó làm việc họ vừa xin phép.",
+   "example": "\"Can I use your pen?\" \"Sure, go ahead.\"",
+   "exampleVi": "\"Mình dùng bút của bạn được không?\" \"Ừ, cứ dùng đi.\"",
+   "collocations": [
+    "sure, go ahead",
+    "go ahead and ask",
+    "please go ahead"
+   ]
+  },
+  {
+   "w": "Would you like some",
+   "pos": "phrase",
+   "ipa": "/wʊd juː ˈlaɪk sʌm/",
+   "vi": "bạn ăn/uống một ít không?",
+   "explain": "Câu lịch sự để mời ai đó dùng chung đồ ăn hoặc đồ uống của mình.",
+   "example": "I made too much soup. Would you like some?",
+   "exampleVi": "Mình nấu nhiều canh quá. Bạn ăn một ít không?",
+   "collocations": [
+    "Would you like some tea?",
+    "Would you like one?",
+    "help yourself"
+   ]
+  },
+  {
+   "w": "Thanks anyway",
+   "pos": "phrase",
+   "ipa": "/ˈθæŋks ˈeniweɪ/",
+   "vi": "dù sao cũng cảm ơn",
+   "explain": "Câu cảm ơn khi mình từ chối lời mời, hoặc khi người kia muốn giúp mà không giúp được.",
+   "example": "\"Sorry, we don't have that size.\" \"Okay, thanks anyway.\"",
+   "exampleVi": "\"Xin lỗi, bên em hết cỡ đó rồi.\" \"Ừ, dù sao cũng cảm ơn em.\"",
+   "collocations": [
+    "thanks anyway",
+    "thank you anyway",
+    "no, thanks"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

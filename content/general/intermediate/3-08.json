@@ -46,6 +46,26 @@
   },
   {
    "s": "B",
+   "en": "Hmm, there's a problem. The direct flight on the eleventh is fully booked.",
+   "vi": "Ừm, có vấn đề rồi. Chuyến bay thẳng ngày mười một đã kín chỗ."
+  },
+  {
+   "s": "A",
+   "en": "Oh no. What are my options?",
+   "vi": "Ôi không. Vậy tôi có những lựa chọn nào?"
+  },
+  {
+   "s": "B",
+   "en": "There's one with a stop in Bangkok, or a direct flight on the tenth, but that means an extra hotel night.",
+   "vi": "Có một chuyến quá cảnh ở Bangkok, hoặc chuyến bay thẳng ngày mười, nhưng như vậy phải thêm một đêm khách sạn."
+  },
+  {
+   "s": "A",
+   "en": "A stopover sounds tiring. I'll take the tenth. An extra night is worth it if I arrive rested.",
+   "vi": "Quá cảnh nghe mệt lắm. Tôi chọn ngày mười. Thêm một đêm cũng đáng, miễn là tôi đến nơi mà khỏe khoắn."
+  },
+  {
+   "s": "B",
    "en": "Noted. What about the hotel? The company has a deal with a place near the convention center.",
    "vi": "Ghi nhận rồi. Còn khách sạn thì sao? Công ty có thỏa thuận với một nơi gần trung tâm hội nghị."
   },
@@ -102,49 +122,144 @@
  ],
  "vocab": [
   {
-   "w": "conference",
-   "ipa": "/ˈkɑːnfərəns/",
-   "vi": "hội nghị"
+   "w": "Good thinking",
+   "pos": "expression",
+   "ipa": "/ɡʊd ˈθɪŋkɪŋ/",
+   "vi": "nghĩ hay đấy",
+   "explain": "Khen ai đó có ý hay, chu đáo.",
+   "example": "\"I brought an umbrella just in case.\" \"Good thinking!\"",
+   "exampleVi": "\"Mình mang theo dù phòng khi trời mưa.\" \"Nghĩ hay đấy!\"",
+   "collocations": [
+    "good idea",
+    "smart move",
+    "that's smart"
+   ]
   },
   {
    "w": "jet-lagged",
+   "pos": "adjective",
    "ipa": "/ˈdʒet læɡd/",
-   "vi": "bị lệch múi giờ"
+   "vi": "bị lệch múi giờ",
+   "explain": "Mệt mỏi, buồn ngủ sai giờ sau chuyến bay qua nhiều múi giờ.",
+   "example": "I was so jet-lagged that I woke up at three in the morning.",
+   "exampleVi": "Mình lệch múi giờ đến mức ba giờ sáng đã tỉnh dậy.",
+   "collocations": [
+    "feel jet-lagged",
+    "get over jet lag",
+    "badly jet-lagged"
+   ]
   },
   {
    "w": "direct flight",
+   "pos": "noun phrase",
    "ipa": "/dəˈrekt flaɪt/",
-   "vi": "chuyến bay thẳng"
+   "vi": "chuyến bay thẳng",
+   "explain": "Chuyến bay không dừng ở sân bay nào khác.",
+   "example": "There's no direct flight from here, so we had to change planes in Tokyo.",
+   "exampleVi": "Từ đây không có chuyến bay thẳng nên tụi mình phải đổi máy bay ở Tokyo.",
+   "collocations": [
+    "book a direct flight",
+    "a connecting flight",
+    "a nonstop flight"
+   ]
   },
   {
-   "w": "arrange",
-   "ipa": "/əˈreɪndʒ/",
-   "vi": "sắp xếp"
+   "w": "fully booked",
+   "pos": "adjective phrase",
+   "ipa": "/ˈfʊli bʊkt/",
+   "vi": "kín chỗ",
+   "explain": "Đã hết chỗ, không còn ghế hay phòng trống.",
+   "example": "Sorry, the restaurant is fully booked tonight.",
+   "exampleVi": "Xin lỗi, tối nay nhà hàng kín chỗ rồi.",
+   "collocations": [
+    "fully booked for the weekend",
+    "sold out",
+    "no seats available"
+   ]
   },
   {
-   "w": "supplier",
-   "ipa": "/səˈplaɪər/",
-   "vi": "nhà cung cấp"
+   "w": "worth it",
+   "pos": "adjective phrase",
+   "ipa": "/ˈwɜːrθ ɪt/",
+   "vi": "đáng",
+   "explain": "Đáng với tiền bạc, thời gian hay công sức bỏ ra.",
+   "example": "The concert tickets were expensive, but it was worth it.",
+   "exampleVi": "Vé hòa nhạc đắt, nhưng đáng lắm.",
+   "collocations": [
+    "totally worth it",
+    "worth the money",
+    "worth the wait"
+   ]
   },
   {
-   "w": "fit in",
-   "ipa": "/fɪt ɪn/",
-   "vi": "xếp vào (lịch)"
+   "w": "That's thoughtful",
+   "pos": "expression",
+   "ipa": "/ðæts ˈθɔːtfəl/",
+   "vi": "chu đáo quá",
+   "explain": "Khen ai đó đã nghĩ đến nhu cầu của mình.",
+   "example": "You saved me a seat? That's thoughtful.",
+   "exampleVi": "Bạn giữ chỗ cho mình à? Chu đáo quá.",
+   "collocations": [
+    "how thoughtful",
+    "that's kind of you",
+    "very considerate"
+   ]
   },
   {
-   "w": "itinerary",
-   "ipa": "/aɪˈtɪnəreri/",
-   "vi": "lịch trình chuyến đi"
+   "w": "fit that in",
+   "pos": "phrasal verb",
+   "ipa": "/ˌfɪt ðæt ˈɪn/",
+   "vi": "xếp việc đó vào lịch",
+   "explain": "Tìm được thời gian cho một việc giữa lịch bận rộn.",
+   "example": "I have a meeting at three, but I can fit that in before lunch.",
+   "exampleVi": "Ba giờ tôi có cuộc họp, nhưng tôi có thể xếp việc đó vào trước bữa trưa.",
+   "collocations": [
+    "fit someone in",
+    "fit it into my schedule",
+    "squeeze in"
+   ]
   },
   {
-   "w": "valid",
-   "ipa": "/ˈvælɪd/",
-   "vi": "còn hiệu lực"
+   "w": "leave some room",
+   "pos": "phrase",
+   "ipa": "/ˌliːv səm ˈruːm/",
+   "vi": "chừa ra một ít (thời gian, chỗ)",
+   "explain": "Để dư thời gian hoặc chỗ trống phòng khi cần.",
+   "example": "Leave some room in your bag for souvenirs.",
+   "exampleVi": "Chừa ít chỗ trong túi để đựng quà lưu niệm nhé.",
+   "collocations": [
+    "leave room for dessert",
+    "leave some extra time",
+    "just in case"
+   ]
+  },
+  {
+   "w": "Will do",
+   "pos": "expression",
+   "ipa": "/ˌwɪl ˈduː/",
+   "vi": "được, tôi sẽ làm",
+   "explain": "Câu trả lời ngắn khi nhận một lời nhắc hay yêu cầu.",
+   "example": "\"Call me when you get home.\" \"Will do.\"",
+   "exampleVi": "\"Về đến nhà thì gọi mình nhé.\" \"Được.\"",
+   "collocations": [
+    "will do, thanks",
+    "sure thing",
+    "no problem"
+   ]
   },
   {
    "w": "double-check",
+   "pos": "verb",
    "ipa": "/ˌdʌbəl ˈtʃek/",
-   "vi": "kiểm tra lại"
+   "vi": "kiểm tra lại",
+   "explain": "Kiểm tra thêm một lần nữa cho chắc.",
+   "example": "Please double-check the address before you send the package.",
+   "exampleVi": "Nhớ kiểm tra lại địa chỉ trước khi gửi gói hàng nhé.",
+   "collocations": [
+    "double-check the date",
+    "double-check your answers",
+    "check again"
+   ]
   }
  ],
  "sources": [],
@@ -154,5 +269,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

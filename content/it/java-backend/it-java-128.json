@@ -1,0 +1,281 @@
+{
+ "id": "it-java-128",
+ "area": "it",
+ "group": "java-backend",
+ "order": 128,
+ "level": "intermediate",
+ "topic": "core-java-jvm",
+ "title": "A clever stream nobody can read",
+ "titleVi": "Một stream thông minh mà chẳng ai đọc nổi",
+ "scenario": "A reviewer struggles with a dense one-line stream with nested collectors; the author is proud of it, and they discuss readability, a loop vs a stream, and naming.",
+ "tags": [
+  "streams",
+  "readability",
+  "code-review",
+  "naming",
+  "collectors"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Anna",
+   "gender": "female",
+   "role": "Backend developer (reviewer)",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend developer (author)",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Minh, about the report method in your PR. I had to read it three times.",
+   "vi": "Minh ơi, về cái method báo cáo trong PR của bạn. Mình phải đọc tới ba lần."
+  },
+  {
+   "s": "B",
+   "en": "The stream? I'm actually pretty proud of that one. It does everything in a single statement.",
+   "vi": "Cái stream đó hả? Thật ra mình khá tự hào về nó. Nó làm hết mọi thứ chỉ trong một câu lệnh."
+  },
+  {
+   "s": "A",
+   "en": "It's clever, I'll give you that. No offense, but I still don't know exactly what it returns.",
+   "vi": "Công nhận là thông minh. Không có ý gì đâu, nhưng mình vẫn chưa biết chính xác nó trả về cái gì."
+  },
+  {
+   "s": "B",
+   "en": "It groups orders by customer, then by month, and adds up the totals for each group.",
+   "vi": "Nó nhóm đơn hàng theo khách hàng, rồi theo tháng, và cộng tổng tiền cho từng nhóm."
+  },
+  {
+   "s": "A",
+   "en": "So it's a map inside a map, with nested collectors, and a lambda in the middle that skips refunds.",
+   "vi": "Vậy là một map lồng trong map, với các collector lồng nhau, và một lambda ở giữa để bỏ qua các khoản hoàn tiền."
+  },
+  {
+   "s": "B",
+   "en": "Right. A loop would be at least ten lines longer.",
+   "vi": "Đúng rồi. Viết bằng vòng lặp thì dài hơn ít nhất mười dòng."
+  },
+  {
+   "s": "A",
+   "en": "Maybe, but longer isn't always worse. Imagine someone fixing a bug here at two in the morning.",
+   "vi": "Có thể, nhưng dài hơn đâu phải lúc nào cũng tệ hơn. Thử tưởng tượng ai đó phải sửa bug ở đây lúc hai giờ sáng."
+  },
+  {
+   "s": "B",
+   "en": "I see your point, but streams are standard Java. Everyone on the team should be able to read them.",
+   "vi": "Mình hiểu ý bạn, nhưng stream là Java chuẩn mà. Ai trong team cũng phải đọc được chứ."
+  },
+  {
+   "s": "A",
+   "en": "I'm fine with streams. It's more about readability than streams versus loops.",
+   "vi": "Mình không có vấn đề gì với stream. Vấn đề là dễ đọc hay không, chứ không phải stream hay vòng lặp."
+  },
+  {
+   "s": "B",
+   "en": "Okay. So what would you change?",
+   "vi": "Được. Vậy bạn sẽ sửa thế nào?"
+  },
+  {
+   "s": "A",
+   "en": "Pull the refund check into a small method with a clear name, like is not refunded.",
+   "vi": "Tách phần kiểm tra hoàn tiền ra một method nhỏ có tên rõ ràng, kiểu is not refunded."
+  },
+  {
+   "s": "B",
+   "en": "So the filter would just call that method by name?",
+   "vi": "Vậy là filter chỉ cần gọi method đó theo tên thôi hả?"
+  },
+  {
+   "s": "A",
+   "en": "Exactly. And split the grouping into two steps, with a named variable in between.",
+   "vi": "Đúng vậy. Rồi chia phần group thành hai bước, ở giữa có một biến được đặt tên."
+  },
+  {
+   "s": "B",
+   "en": "Then it's three statements instead of one.",
+   "vi": "Vậy thì thành ba câu lệnh thay vì một."
+  },
+  {
+   "s": "A",
+   "en": "Yes, but each one tells you what it does. Right now the only clue is the method name.",
+   "vi": "Đúng, nhưng câu nào cũng cho biết nó làm gì. Hiện giờ manh mối duy nhất là tên method."
+  },
+  {
+   "s": "B",
+   "en": "I could just add a comment above it instead.",
+   "vi": "Hay mình chỉ cần thêm một comment phía trên thôi."
+  },
+  {
+   "s": "A",
+   "en": "A comment helps, but comments get out of date. Names tend to change along with the code.",
+   "vi": "Comment thì có ích, nhưng comment hay bị lỗi thời. Còn tên thì thường thay đổi theo code."
+  },
+  {
+   "s": "B",
+   "en": "Fair enough. Happy to change it if you feel strongly.",
+   "vi": "Cũng đúng. Nếu bạn thấy thật sự cần thì mình sửa."
+  },
+  {
+   "s": "A",
+   "en": "I do, a bit. This report breaks every quarter, and we always end up debugging this method.",
+   "vi": "Có, hơi hơi. Báo cáo này quý nào cũng lỗi, và lần nào tụi mình cũng phải debug đúng method này."
+  },
+  {
+   "s": "B",
+   "en": "Then let's go with the simpler version. I'll push it this afternoon.",
+   "vi": "Vậy mình chốt bản đơn giản hơn. Chiều nay mình push."
+  },
+  {
+   "s": "A",
+   "en": "Thanks. Keep your one-liner in the PR description, though. It's a neat trick, just not for this method.",
+   "vi": "Cảm ơn nhé. Nhưng cứ giữ cái one-liner của bạn trong phần mô tả PR. Mẹo đó hay, chỉ là không hợp với method này."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "I had to read it three times",
+   "pos": "phrase",
+   "ipa": "/aɪ ˈhæd tə ˈriːd ɪt ˈθriː ˈtaɪmz/",
+   "vi": "tôi phải đọc tới ba lần",
+   "explain": "Cách nói nhẹ nhàng rằng một đoạn code hay văn bản khó hiểu.",
+   "example": "The error message was so long that I had to read it three times.",
+   "exampleVi": "Thông báo lỗi dài tới mức mình phải đọc tới ba lần.",
+   "collocations": [
+    "read it twice",
+    "hard to follow",
+    "read it again"
+   ]
+  },
+  {
+   "w": "I'll give you that",
+   "pos": "phrase",
+   "ipa": "/aɪl ˈɡɪv juː ˈðæt/",
+   "vi": "công nhận điều đó",
+   "explain": "Thừa nhận một điểm tốt của người khác trước khi phản biện.",
+   "example": "It's fast, I'll give you that, but it uses a lot of memory.",
+   "exampleVi": "Công nhận là nó nhanh, nhưng tốn bộ nhớ lắm.",
+   "collocations": [
+    "I'll grant you that",
+    "to be fair",
+    "admittedly"
+   ]
+  },
+  {
+   "w": "No offense, but",
+   "pos": "phrase",
+   "ipa": "/ˈnoʊ əˈfens bʌt/",
+   "vi": "không có ý gì đâu, nhưng",
+   "explain": "Mở đầu một lời góp ý thẳng thắn mà không muốn làm người kia phật lòng.",
+   "example": "No offense, but this name doesn't tell me anything.",
+   "exampleVi": "Không có ý gì đâu, nhưng cái tên này chẳng nói lên được gì.",
+   "collocations": [
+    "no offense meant",
+    "none taken",
+    "take offense"
+   ]
+  },
+  {
+   "w": "I see your point, but",
+   "pos": "phrase",
+   "ipa": "/aɪ ˈsiː jʊr ˈpɔɪnt bʌt/",
+   "vi": "tôi hiểu ý bạn, nhưng",
+   "explain": "Công nhận ý người kia rồi nêu quan điểm khác.",
+   "example": "I see your point, but we promised the client a date.",
+   "exampleVi": "Mình hiểu ý bạn, nhưng mình đã hứa ngày với khách rồi.",
+   "collocations": [
+    "see your point",
+    "I get your point",
+    "point taken"
+   ]
+  },
+  {
+   "w": "It's more about readability",
+   "pos": "phrase",
+   "ipa": "/ɪts ˈmɔːr əˌbaʊt ˌriːdəˈbɪləti/",
+   "vi": "vấn đề là dễ đọc hay không",
+   "explain": "Làm rõ mối quan tâm chính là code có dễ đọc không.",
+   "example": "It's not about speed; it's more about readability.",
+   "exampleVi": "Không phải chuyện tốc độ, vấn đề là dễ đọc hay không.",
+   "collocations": [
+    "improve readability",
+    "hurt readability",
+    "for readability"
+   ]
+  },
+  {
+   "w": "out of date",
+   "pos": "adjective",
+   "ipa": "/ˌaʊt əv ˈdeɪt/",
+   "vi": "lỗi thời, không còn đúng",
+   "explain": "Không còn chính xác so với hiện tại.",
+   "example": "The setup guide is out of date, so follow the README instead.",
+   "exampleVi": "Hướng dẫn cài đặt đã lỗi thời, bạn làm theo README nhé.",
+   "collocations": [
+    "get out of date",
+    "out-of-date docs",
+    "keep up to date"
+   ]
+  },
+  {
+   "w": "Happy to change it if you feel strongly",
+   "pos": "phrase",
+   "ipa": "/ˈhæpi tə ˈtʃeɪndʒ ɪt ɪf juː ˈfiːl ˈstrɔːŋli/",
+   "vi": "nếu bạn thấy thật sự cần thì tôi sửa",
+   "explain": "Cho thấy mình sẵn sàng nghe theo người review nếu họ rất muốn.",
+   "example": "I like the current layout, but happy to change it if you feel strongly.",
+   "exampleVi": "Mình thích bố cục hiện tại, nhưng nếu bạn thấy thật sự cần thì mình sửa.",
+   "collocations": [
+    "feel strongly about",
+    "I don't feel strongly",
+    "either way is fine"
+   ]
+  },
+  {
+   "w": "end up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌend ˈʌp/",
+   "vi": "rốt cuộc lại, cuối cùng phải",
+   "explain": "Cuối cùng rơi vào một tình huống, thường không định trước.",
+   "example": "We always end up fixing it on Friday evening.",
+   "exampleVi": "Rốt cuộc lần nào tụi mình cũng phải sửa vào tối thứ sáu.",
+   "collocations": [
+    "end up doing",
+    "end up with",
+    "end up in"
+   ]
+  },
+  {
+   "w": "Let's go with the simpler version",
+   "pos": "phrase",
+   "ipa": "/lets ˈɡoʊ wɪð ðə ˈsɪmplər ˈvɜːrʒn/",
+   "vi": "mình chốt bản đơn giản hơn",
+   "explain": "Chốt chọn phương án dễ hiểu, dễ bảo trì hơn.",
+   "example": "Both work, so let's go with the simpler version.",
+   "exampleVi": "Cả hai đều chạy được, nên mình chốt bản đơn giản hơn.",
+   "collocations": [
+    "keep it simple",
+    "the simpler option",
+    "go with it"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "java.util.stream (Java SE 21 & JDK 21)",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

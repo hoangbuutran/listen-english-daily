@@ -1,0 +1,294 @@
+{
+ "id": "it-java-101",
+ "area": "it",
+ "group": "java-backend",
+ "order": 101,
+ "level": "advanced",
+ "topic": "spring",
+ "title": "Upgrading to Spring Boot 3 and Java 21",
+ "titleVi": "Nâng cấp lên Spring Boot 3 và Java 21",
+ "scenario": "A tech lead and a developer plan upgrading an order service from Spring Boot 2.7 on Java 11: OpenRewrite for javax to jakarta, Hibernate 6 query failures found in tests, and a staged rollout.",
+ "tags": [
+  "spring-boot-3",
+  "java-21",
+  "migration",
+  "jakarta",
+  "hibernate-6",
+  "openrewrite"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Laura",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Let's talk about the order service. It's still on Spring Boot 2.7 and Java 11, and 2.7 stopped getting free security fixes a while ago.",
+   "say": "Let's talk about the order service. It's still on Spring Boot two point seven and Java eleven, and two point seven stopped getting free security fixes a while ago.",
+   "vi": "Mình nói chuyện về order service nhé. Nó vẫn chạy Spring Boot 2.7 với Java 11, mà bản 2.7 đã ngừng nhận bản vá bảo mật miễn phí từ lâu rồi."
+  },
+  {
+   "s": "B",
+   "en": "Here's where things stand. I ran the OpenRewrite recipe on a branch, and it converted almost all the javax imports to jakarta.",
+   "say": "Here's where things stand. I ran the Open Rewrite recipe on a branch, and it converted almost all the javax imports to jakarta.",
+   "vi": "Tình hình hiện tại thế này chị. Em chạy recipe của OpenRewrite trên một nhánh, nó đã chuyển gần hết import javax sang jakarta."
+  },
+  {
+   "s": "A",
+   "en": "Almost all? So it compiles?",
+   "vi": "Gần hết thôi à? Vậy là compile được chưa?"
+  },
+  {
+   "s": "B",
+   "en": "It compiles, but forty-two tests fail. Nearly all of them are queries that Hibernate 6 parses more strictly than Hibernate 5 did.",
+   "say": "It compiles, but forty-two tests fail. Nearly all of them are queries that Hibernate six parses more strictly than Hibernate five did.",
+   "vi": "Compile được rồi, nhưng có bốn mươi hai test fail. Gần như toàn bộ là các query mà Hibernate 6 parse chặt hơn Hibernate 5."
+  },
+  {
+   "s": "A",
+   "en": "Good thing the tests caught them. What's the blast radius if one of those slips through to production?",
+   "vi": "May mà test bắt được. Nếu một query trong số đó lọt lên production thì ảnh hưởng lan rộng tới đâu?"
+  },
+  {
+   "s": "B",
+   "en": "Pretty wide. Two are in the checkout path, so one broken query there and nobody can place an order.",
+   "vi": "Khá rộng chị ạ. Có hai cái nằm trong luồng checkout, nên chỉ cần một query ở đó hỏng là không ai đặt hàng được."
+  },
+  {
+   "s": "A",
+   "en": "Then those two get fixed and covered first. Is there anything we can't fix ourselves?",
+   "vi": "Vậy hai cái đó phải sửa và có test bao phủ trước tiên. Có chỗ nào mình không tự sửa được không?"
+  },
+  {
+   "s": "B",
+   "en": "One thing. The shipping vendor's SDK is built against javax, and they haven't released a jakarta version yet.",
+   "vi": "Có một chỗ. SDK của bên vận chuyển được build dựa trên javax, mà họ chưa ra bản jakarta."
+  },
+  {
+   "s": "A",
+   "en": "If they don't ship one soon, that's a deal-breaker for this quarter. Is there a workaround?",
+   "vi": "Nếu họ không sớm ra bản đó thì quý này coi như không làm được. Có cách nào lách không?"
+  },
+  {
+   "s": "B",
+   "en": "The Eclipse Transformer can rewrite the jar to jakarta, but I wouldn't want to depend on a patched jar for long.",
+   "vi": "Eclipse Transformer có thể viết lại file jar sang jakarta, nhưng em không muốn phụ thuộc lâu dài vào một file jar bị chỉnh sửa."
+  },
+  {
+   "s": "A",
+   "en": "Agreed. I'll email the vendor today and ask for a date. Meanwhile, let's not do it all in one go.",
+   "vi": "Đồng ý. Hôm nay chị sẽ email cho bên đó hỏi ngày ra bản mới. Trong lúc chờ, mình đừng làm hết một lượt."
+  },
+  {
+   "s": "B",
+   "en": "You mean move to Java 21 first, and only then to Spring Boot 3?",
+   "say": "You mean move to Java twenty-one first, and only then to Spring Boot three?",
+   "vi": "Ý chị là lên Java 21 trước, rồi mới lên Spring Boot 3?"
+  },
+  {
+   "s": "A",
+   "en": "Exactly. The latest 2.7 runs on Java 21, so any JVM surprises show up on their own, not mixed with framework changes.",
+   "say": "Exactly. The latest two point seven runs on Java twenty-one, so any JVM surprises show up on their own, not mixed with framework changes.",
+   "vi": "Đúng vậy. Bản 2.7 mới nhất chạy được trên Java 21, nên lỗi gì do JVM sẽ lộ ra riêng, không lẫn với thay đổi của framework."
+  },
+  {
+   "s": "B",
+   "en": "And Spring Security 5.8 in between? The migration guide suggests it as a stepping stone.",
+   "say": "And Spring Security five point eight in between? The migration guide suggests it as a stepping stone.",
+   "vi": "Còn Spring Security 5.8 ở giữa nữa chứ chị? Migration guide có gợi ý dùng nó làm bước đệm."
+  },
+  {
+   "s": "A",
+   "en": "Yes, that too. Three small releases are slower on paper, but each one is easy to roll back.",
+   "vi": "Ừ, cả cái đó nữa. Ba bản release nhỏ thì trên giấy tờ chậm hơn, nhưng bản nào cũng dễ rollback."
+  },
+  {
+   "s": "B",
+   "en": "For the final Boot 3 release, I'd do a canary: one pod out of eight for a full day, watching errors and slow queries.",
+   "say": "For the final Boot three release, I'd do a canary: one pod out of eight for a full day, watching errors and slow queries.",
+   "vi": "Với bản cuối lên Boot 3, em sẽ chạy canary: một pod trên tám pod trong trọn một ngày, theo dõi lỗi và query chậm."
+  },
+  {
+   "s": "A",
+   "en": "Good. Let's go with that: Java 21 next sprint, Security 5.8 after that, and Boot 3 once the vendor answers.",
+   "say": "Good. Let's go with that: Java twenty-one next sprint, Security five point eight after that, and Boot three once the vendor answers.",
+   "vi": "Tốt. Mình chốt vậy nhé: sprint tới lên Java 21, sau đó Security 5.8, và Boot 3 khi bên vận chuyển trả lời."
+  },
+  {
+   "s": "B",
+   "en": "I'll write it up in the epic, with the next steps and the open risks.",
+   "vi": "Em sẽ ghi lại hết vào epic, kèm các bước tiếp theo và những rủi ro còn bỏ ngỏ."
+  },
+  {
+   "s": "A",
+   "en": "Thanks. For Friday's status update, I'll say it's on track, with one open risk: the shipping SDK.",
+   "vi": "Cảm ơn em. Trong buổi cập nhật tình hình thứ sáu, chị sẽ báo là đang đúng tiến độ, chỉ còn một rủi ro: SDK bên vận chuyển."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Here's where things stand",
+   "pos": "phrase",
+   "ipa": "/hɪrz wer ˈθɪŋz ˈstænd/",
+   "vi": "tình hình hiện tại là thế này",
+   "explain": "Câu mở đầu để tóm tắt tiến độ hay trạng thái hiện tại của một việc.",
+   "example": "Here's where things stand: the backend is done, and the UI needs one more week.",
+   "exampleVi": "Tình hình hiện tại là thế này: backend xong rồi, còn UI cần thêm một tuần.",
+   "collocations": [
+    "where things stand",
+    "stand at",
+    "a status update"
+   ]
+  },
+  {
+   "w": "blast radius",
+   "pos": "noun phrase",
+   "ipa": "/ˈblæst ˌreɪdiəs/",
+   "vi": "phạm vi ảnh hưởng (khi có sự cố)",
+   "explain": "Mức độ lan rộng của thiệt hại nếu một thay đổi hay thành phần bị lỗi.",
+   "example": "Deploying to one region first keeps the blast radius small.",
+   "exampleVi": "Deploy một region trước giúp giữ phạm vi ảnh hưởng nhỏ.",
+   "collocations": [
+    "limit the blast radius",
+    "reduce the blast radius",
+    "a small blast radius"
+   ]
+  },
+  {
+   "w": "deal-breaker",
+   "pos": "noun",
+   "ipa": "/ˈdiːl ˌbreɪkər/",
+   "vi": "vấn đề khiến phải bỏ hoặc hoãn kế hoạch",
+   "explain": "Một vấn đề nghiêm trọng đến mức khiến mình phải bỏ hoặc hoãn kế hoạch.",
+   "example": "No single sign-on support is a deal-breaker for our enterprise customers.",
+   "exampleVi": "Không hỗ trợ single sign-on là lý do khiến khách hàng doanh nghiệp không chịu dùng.",
+   "collocations": [
+    "a real deal-breaker",
+    "that's a deal-breaker",
+    "not a deal-breaker"
+   ]
+  },
+  {
+   "w": "let's not do it all in one go",
+   "pos": "phrase",
+   "ipa": "/lets ˈnɑːt duː ɪt ˈɔːl ɪn ˈwʌn ˈɡoʊ/",
+   "vi": "mình đừng làm hết một lượt",
+   "explain": "Đề nghị chia một việc lớn thành nhiều bước nhỏ để giảm rủi ro.",
+   "example": "It's a big data migration, so let's not do it all in one go.",
+   "exampleVi": "Đây là đợt migrate dữ liệu lớn, nên mình đừng làm hết một lượt.",
+   "collocations": [
+    "in one go",
+    "step by step",
+    "one piece at a time"
+   ]
+  },
+  {
+   "w": "stepping stone",
+   "pos": "noun phrase",
+   "ipa": "/ˈstepɪŋ ˌstoʊn/",
+   "vi": "bước đệm",
+   "explain": "Một bước trung gian giúp đi tới mục tiêu cuối dễ dàng hơn.",
+   "example": "The internal tool was a stepping stone to the public API.",
+   "exampleVi": "Tool nội bộ là bước đệm để tiến tới API công khai.",
+   "collocations": [
+    "a stepping stone to",
+    "serve as a stepping stone",
+    "an intermediate step"
+   ]
+  },
+  {
+   "w": "roll back",
+   "pos": "phrasal verb",
+   "ipa": "/ˌroʊl ˈbæk/",
+   "vi": "quay lại bản trước (rollback)",
+   "explain": "Trả hệ thống về phiên bản cũ khi bản mới có vấn đề.",
+   "example": "If error rates go up, we roll back within five minutes.",
+   "exampleVi": "Nếu tỉ lệ lỗi tăng, tụi mình rollback trong vòng năm phút.",
+   "collocations": [
+    "roll back a release",
+    "roll back quickly",
+    "easy to roll back"
+   ]
+  },
+  {
+   "w": "Let's go with",
+   "pos": "phrase",
+   "ipa": "/lets ˈɡoʊ wɪð/",
+   "vi": "mình chốt phương án ...",
+   "explain": "Dùng để chốt một lựa chọn sau khi đã bàn bạc.",
+   "example": "We've compared both libraries, so let's go with the smaller one.",
+   "exampleVi": "Mình so sánh cả hai thư viện rồi, vậy chốt dùng cái nhẹ hơn.",
+   "collocations": [
+    "let's go with option B",
+    "go with the safer choice",
+    "I'd go with"
+   ]
+  },
+  {
+   "w": "I'll write it up",
+   "pos": "phrase",
+   "ipa": "/aɪl ˈraɪt ɪt ˈʌp/",
+   "vi": "tôi sẽ ghi lại thành văn bản",
+   "explain": "Hứa sẽ viết lại nội dung đã bàn thành tài liệu hoặc ticket.",
+   "example": "Good discussion. I'll write it up and share it with the team.",
+   "exampleVi": "Bàn hay đấy. Mình sẽ ghi lại thành văn bản rồi gửi cho team.",
+   "collocations": [
+    "write up the notes",
+    "a short write-up",
+    "write it up in the ticket"
+   ]
+  },
+  {
+   "w": "next steps",
+   "pos": "noun phrase",
+   "ipa": "/ˈnekst ˈsteps/",
+   "vi": "các bước tiếp theo",
+   "explain": "Những việc cụ thể sẽ làm sau cuộc họp hay quyết định.",
+   "example": "Before we hang up, let's agree on the next steps and owners.",
+   "exampleVi": "Trước khi cúp máy, mình thống nhất các bước tiếp theo và người phụ trách nhé.",
+   "collocations": [
+    "agree on next steps",
+    "the next steps are",
+    "outline the next steps"
+   ]
+  },
+  {
+   "w": "it's on track",
+   "pos": "phrase",
+   "ipa": "/ɪts ˈɑːn ˈtræk/",
+   "vi": "đang đúng tiến độ",
+   "explain": "Nói rằng dự án đang tiến triển như kế hoạch.",
+   "example": "The launch? It's on track for the first week of March.",
+   "exampleVi": "Đợt ra mắt á? Đang đúng tiến độ cho tuần đầu tháng Ba.",
+   "collocations": [
+    "on track for",
+    "stay on track",
+    "get back on track"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Boot 3.0 Migration Guide — spring-projects/spring-boot wiki",
+   "url": "https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

@@ -72,12 +72,12 @@
   {
    "s": "A",
    "en": "Great. Thank you so much for your help!",
-   "vi": "Tuyệt quá. Cảm ơn bạn rất nhiều vì đã giúp!"
+   "vi": "Tuyệt quá. Cảm ơn anh rất nhiều vì đã giúp!"
   },
   {
    "s": "B",
    "en": "You're welcome. Have a good day!",
-   "vi": "Không có gì. Chúc bạn một ngày tốt lành!"
+   "vi": "Không có gì. Chúc chị một ngày tốt lành!"
   },
   {
    "s": "A",
@@ -97,49 +97,130 @@
  ],
  "vocab": [
   {
-   "w": "near",
-   "ipa": "/nɪr/",
-   "vi": "gần"
+   "w": "near here",
+   "pos": "phrase",
+   "ipa": "/ˈnɪr ˌhɪr/",
+   "vi": "gần đây",
+   "explain": "Dùng trong câu 'Is there a … near here?' để hỏi chỗ gần mình.",
+   "example": "Excuse me, is there a pharmacy near here?",
+   "exampleVi": "Xin lỗi, gần đây có hiệu thuốc nào không?",
+   "collocations": [
+    "Is there a … near here?",
+    "near here",
+    "around here"
+   ]
   },
   {
-   "w": "far",
-   "ipa": "/fɑːr/",
-   "vi": "xa"
+   "w": "How do I get there?",
+   "pos": "phrase",
+   "ipa": "/haʊ də aɪ ˈɡet ˌðer/",
+   "vi": "Tôi đến đó bằng cách nào?",
+   "explain": "Câu hỏi đường đến một nơi nào đó.",
+   "example": "The museum sounds great. How do I get there?",
+   "exampleVi": "Bảo tàng nghe hay đấy. Tôi đến đó bằng cách nào?",
+   "collocations": [
+    "How do I get there?",
+    "get to the station",
+    "get there by bus"
+   ]
   },
   {
-   "w": "go straight",
-   "ipa": "/ɡoʊ streɪt/",
-   "vi": "đi thẳng"
+   "w": "Go straight",
+   "pos": "phrase",
+   "ipa": "/ˌɡoʊ ˈstreɪt/",
+   "vi": "Đi thẳng",
+   "explain": "Chỉ đường: tiếp tục đi thẳng về phía trước.",
+   "example": "Go straight past the school, and you'll see it.",
+   "exampleVi": "Đi thẳng qua trường học là bạn sẽ thấy.",
+   "collocations": [
+    "go straight ahead",
+    "go straight for two blocks",
+    "keep going"
+   ]
   },
   {
    "w": "turn left",
-   "ipa": "/tɜːrn left/",
-   "vi": "rẽ trái"
+   "pos": "phrase",
+   "ipa": "/ˌtɜːrn ˈleft/",
+   "vi": "rẽ trái",
+   "explain": "Chỉ đường: rẽ sang bên trái.",
+   "example": "Turn left at the traffic lights.",
+   "exampleVi": "Đến đèn giao thông thì rẽ trái.",
+   "collocations": [
+    "turn left",
+    "turn right",
+    "take the second left"
+   ]
   },
   {
-   "w": "on the right",
-   "ipa": "/ɑːn ðə raɪt/",
-   "vi": "ở bên phải"
-  },
-  {
-   "w": "next to",
-   "ipa": "/nekst tuː/",
-   "vi": "bên cạnh"
+   "w": "Is it far?",
+   "pos": "phrase",
+   "ipa": "/ɪz ɪt ˈfɑːr/",
+   "vi": "Có xa không?",
+   "explain": "Hỏi khoảng cách đến một nơi.",
+   "example": "The beach? Is it far from the hotel?",
+   "exampleVi": "Bãi biển à? Có xa khách sạn không?",
+   "collocations": [
+    "Is it far?",
+    "not far",
+    "far from here"
+   ]
   },
   {
    "w": "on foot",
-   "ipa": "/ɑːn fʊt/",
-   "vi": "đi bộ"
+   "pos": "phrase",
+   "ipa": "/ɑːn ˈfʊt/",
+   "vi": "đi bộ",
+   "explain": "Nói về cách di chuyển bằng chân.",
+   "example": "My office is ten minutes on foot.",
+   "exampleVi": "Văn phòng mình đi bộ mười phút.",
+   "collocations": [
+    "five minutes on foot",
+    "go on foot",
+    "by bus"
+   ]
   },
   {
-   "w": "You're welcome",
-   "ipa": "/jʊr ˈwelkəm/",
-   "vi": "Không có gì"
+   "w": "open until",
+   "pos": "phrase",
+   "ipa": "/ˈoʊpən ənˌtɪl/",
+   "vi": "mở cửa đến",
+   "explain": "Nói giờ đóng cửa của cửa hàng, văn phòng.",
+   "example": "The supermarket is open until ten at night.",
+   "exampleVi": "Siêu thị mở cửa đến mười giờ tối.",
+   "collocations": [
+    "open until five",
+    "open late",
+    "closed on Sundays"
+   ]
   },
   {
-   "w": "cash",
-   "ipa": "/kæʃ/",
-   "vi": "tiền mặt"
+   "w": "next to",
+   "pos": "preposition",
+   "ipa": "/ˈnekst tə/",
+   "vi": "bên cạnh",
+   "explain": "Chỉ vị trí ngay sát bên một thứ khác.",
+   "example": "The café is next to the post office.",
+   "exampleVi": "Quán cà phê ở ngay cạnh bưu điện.",
+   "collocations": [
+    "next to the bank",
+    "right next to",
+    "sit next to me"
+   ]
+  },
+  {
+   "w": "one more thing",
+   "pos": "phrase",
+   "ipa": "/ˌwʌn ˈmɔːr ˈθɪŋ/",
+   "vi": "còn một chuyện nữa",
+   "explain": "Dùng khi muốn hỏi hoặc nói thêm một điều trước khi kết thúc.",
+   "example": "Oh, one more thing. Can you call me tonight?",
+   "exampleVi": "À, còn một chuyện nữa. Tối nay gọi cho mình được không?",
+   "collocations": [
+    "Oh, one more thing",
+    "just one more thing",
+    "one more question"
+   ]
   }
  ],
  "sources": [],
@@ -149,5 +230,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

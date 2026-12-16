@@ -71,7 +71,7 @@
   },
   {
    "s": "A",
-   "en": "Good idea. Oh, by the way, my birthday is on the twentieth of June.",
+   "en": "Good idea. Oh, by the way, my birthday is June twentieth.",
    "vi": "Ý hay đấy. À, nhân tiện, sinh nhật mình là ngày hai mươi tháng Sáu."
   },
   {
@@ -86,8 +86,8 @@
   },
   {
    "s": "B",
-   "en": "I'll remember that. See you on Monday!",
-   "vi": "Mình sẽ nhớ. Thứ Hai gặp lại nhé!"
+   "en": "I'd love to come! See you on Monday.",
+   "vi": "Mình rất muốn đến! Thứ Hai gặp lại nhé."
   },
   {
    "s": "A",
@@ -97,44 +97,130 @@
  ],
  "vocab": [
   {
-   "w": "today",
-   "ipa": "/təˈdeɪ/",
-   "vi": "hôm nay"
+   "w": "What day is it today?",
+   "pos": "phrase",
+   "ipa": "/ˌwʌt ˈdeɪ ɪz ɪt təˈdeɪ/",
+   "vi": "Hôm nay là thứ mấy?",
+   "explain": "Hỏi thứ trong tuần (khác với hỏi ngày tháng).",
+   "example": "I'm so tired. What day is it today? Thursday?",
+   "exampleVi": "Mình mệt quá. Hôm nay thứ mấy rồi? Thứ Năm à?",
+   "collocations": [
+    "What day is it today?",
+    "It's Monday",
+    "on Fridays"
+   ]
   },
   {
-   "w": "tomorrow",
-   "ipa": "/təˈmɑːroʊ/",
-   "vi": "ngày mai"
+   "w": "What's the date today?",
+   "pos": "phrase",
+   "ipa": "/ˌwʌts ðə ˈdeɪt təˈdeɪ/",
+   "vi": "Hôm nay là ngày bao nhiêu?",
+   "explain": "Hỏi ngày tháng, thường để ghi giấy tờ hoặc nhớ lịch.",
+   "example": "I need to sign this. What's the date today?",
+   "exampleVi": "Mình cần ký cái này. Hôm nay ngày bao nhiêu nhỉ?",
+   "collocations": [
+    "What's the date today?",
+    "the twelfth of June",
+    "today's date"
+   ]
   },
   {
-   "w": "date",
-   "ipa": "/deɪt/",
-   "vi": "ngày tháng"
+   "w": "Do you have plans?",
+   "pos": "phrase",
+   "ipa": "/də juː hæv ˈplænz/",
+   "vi": "Bạn có kế hoạch gì không?",
+   "explain": "Câu hỏi về dự định, thường trước khi rủ ai đó đi chơi.",
+   "example": "Do you have plans tonight? Let's get dinner.",
+   "exampleVi": "Tối nay bạn có kế hoạch gì không? Đi ăn tối đi.",
+   "collocations": [
+    "Do you have plans?",
+    "plans for the weekend",
+    "make plans"
+   ]
   },
   {
-   "w": "Friday",
-   "ipa": "/ˈfraɪdeɪ/",
-   "vi": "thứ Sáu"
+   "w": "I'm meeting my friends",
+   "pos": "phrase",
+   "ipa": "/aɪm ˈmiːtɪŋ maɪ ˈfrendz/",
+   "vi": "mình sẽ gặp bạn bè",
+   "explain": "Dùng thì hiện tại tiếp diễn để nói về kế hoạch đã hẹn trước.",
+   "example": "Not tonight, sorry. I'm meeting my friends at the mall.",
+   "exampleVi": "Tối nay không được, xin lỗi. Mình hẹn gặp bạn bè ở trung tâm thương mại.",
+   "collocations": [
+    "I'm meeting my friends",
+    "meet up with friends",
+    "I'm seeing a friend"
+   ]
   },
   {
-   "w": "weekend",
-   "ipa": "/ˈwiːkend/",
-   "vi": "cuối tuần"
+   "w": "for the day",
+   "pos": "phrase",
+   "ipa": "/fɔːr ðə ˈdeɪ/",
+   "vi": "trong một ngày, cả ngày",
+   "explain": "Đi đâu đó và về trong ngày, không ở lại qua đêm.",
+   "example": "We're driving to the mountains for the day.",
+   "exampleVi": "Tụi mình lái xe lên núi chơi trong ngày.",
+   "collocations": [
+    "go somewhere for the day",
+    "for the weekend",
+    "a day trip"
+   ]
   },
   {
-   "w": "plans",
-   "ipa": "/plænz/",
-   "vi": "kế hoạch, dự định"
+   "w": "I need to rest",
+   "pos": "phrase",
+   "ipa": "/aɪ ˈniːd tə ˈrest/",
+   "vi": "Mình cần nghỉ ngơi",
+   "explain": "Nói rằng mình mệt và cần thời gian nghỉ.",
+   "example": "I worked all week. I need to rest this weekend.",
+   "exampleVi": "Mình làm cả tuần rồi. Cuối tuần này mình cần nghỉ ngơi.",
+   "collocations": [
+    "I need to rest",
+    "get some rest",
+    "take a rest"
+   ]
   },
   {
-   "w": "remember",
-   "ipa": "/rɪˈmembər/",
-   "vi": "nhớ"
+   "w": "by the way",
+   "pos": "phrase",
+   "ipa": "/ˌbaɪ ðə ˈweɪ/",
+   "vi": "nhân tiện, à mà",
+   "explain": "Dùng để chuyển sang chủ đề mới hoặc nhắc thêm điều gì.",
+   "example": "By the way, did you call your mom?",
+   "exampleVi": "À mà, bạn gọi cho mẹ chưa?",
+   "collocations": [
+    "Oh, by the way",
+    "by the way, …",
+    "BTW"
+   ]
   },
   {
-   "w": "beach",
-   "ipa": "/biːtʃ/",
-   "vi": "bãi biển"
+   "w": "I'd love to come",
+   "pos": "phrase",
+   "ipa": "/aɪd ˈlʌv tə ˈkʌm/",
+   "vi": "Mình rất muốn đến",
+   "explain": "Câu nhận lời mời một cách vui vẻ, lịch sự.",
+   "example": "A picnic on Sunday? I'd love to come!",
+   "exampleVi": "Đi dã ngoại Chủ nhật à? Mình rất muốn đi!",
+   "collocations": [
+    "I'd love to come",
+    "I'd love to!",
+    "Thanks for inviting me"
+   ]
+  },
+  {
+   "w": "Have a great weekend",
+   "pos": "phrase",
+   "ipa": "/hæv ə ˈɡreɪt ˈwiːkend/",
+   "vi": "Cuối tuần vui vẻ",
+   "explain": "Lời chúc chia tay vào thứ Sáu hoặc trước cuối tuần.",
+   "example": "See you next week. Have a great weekend!",
+   "exampleVi": "Tuần sau gặp nhé. Cuối tuần vui vẻ!",
+   "collocations": [
+    "Have a great weekend!",
+    "Have a good one",
+    "You too!"
+   ]
   }
  ],
  "sources": [],
@@ -144,5 +230,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

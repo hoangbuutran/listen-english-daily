@@ -1,0 +1,291 @@
+{
+ "id": "it-daily-0010",
+ "area": "it",
+ "group": "daily-communication",
+ "order": 10,
+ "level": "intermediate",
+ "topic": "daily-communication",
+ "title": "Hi everyone, I'm Linh",
+ "titleVi": "Chào mọi người, mình là Linh",
+ "scenario": "On her first day at a remote-first company, backend developer Linh introduces herself at the team call and chats with two colleagues who ask about her background.",
+ "tags": [
+  "first day",
+  "introductions",
+  "remote team",
+  "small talk",
+  "onboarding"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "New backend developer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Chris",
+   "gender": "male",
+   "role": "Team lead",
+   "voice": "kokoro:am_puck"
+  },
+  "C": {
+   "name": "Lisa",
+   "gender": "female",
+   "role": "Frontend developer",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Okay, everyone, before we start, we have someone new today. Linh, over to you.",
+   "vi": "Được rồi mọi người, trước khi bắt đầu, hôm nay team mình có thành viên mới. Linh, mời bạn."
+  },
+  {
+   "s": "A",
+   "en": "Thanks, Chris. Hi everyone, I'm Linh, the new backend developer.",
+   "vi": "Cảm ơn Chris. Chào mọi người, mình là Linh, lập trình viên backend mới."
+  },
+  {
+   "s": "C",
+   "en": "Welcome, Linh! What will you be doing here?",
+   "vi": "Chào mừng Linh! Bạn sẽ làm gì ở đây vậy?"
+  },
+  {
+   "s": "A",
+   "en": "I'll be working on the payments service, mostly the refund side.",
+   "vi": "Mình sẽ làm phần payments service, chủ yếu là mảng hoàn tiền."
+  },
+  {
+   "s": "C",
+   "en": "Nice. And where were you before?",
+   "vi": "Hay đó. Còn trước đây bạn làm ở đâu?"
+  },
+  {
+   "s": "A",
+   "en": "Before this, I was at a small travel startup for four years.",
+   "vi": "Trước đây mình làm ở một startup du lịch nhỏ được bốn năm."
+  },
+  {
+   "s": "C",
+   "en": "Oh, cool. Were you doing backend there, too?",
+   "vi": "Ồ, hay quá. Ở đó bạn cũng làm backend hả?"
+  },
+  {
+   "s": "A",
+   "en": "Mostly, yes. But we were only six people, so honestly, a bit of everything.",
+   "vi": "Chủ yếu là vậy. Nhưng công ty chỉ có sáu người, nên nói thật là cái gì cũng làm một chút."
+  },
+  {
+   "s": "B",
+   "en": "That'll come in handy here. We're a small team, too.",
+   "vi": "Cái đó sẽ có ích ở đây đó. Team mình cũng nhỏ mà."
+  },
+  {
+   "s": "A",
+   "en": "Good to hear. How long have you been on the team, Lisa?",
+   "vi": "Vậy thì tốt quá. Lisa ở trong team được bao lâu rồi?"
+  },
+  {
+   "s": "C",
+   "en": "About two years. Chris has been here the longest, though.",
+   "vi": "Khoảng hai năm. Nhưng Chris mới là người ở lâu nhất."
+  },
+  {
+   "s": "B",
+   "en": "Five years. I'm basically part of the furniture.",
+   "vi": "Năm năm rồi. Mình gần như thành đồ nội thất ở đây luôn."
+  },
+  {
+   "s": "A",
+   "en": "Ha! So, what's the best way to ask questions? Slack, or a quick call?",
+   "vi": "Haha! Vậy cách nào tốt nhất để hỏi khi cần? Nhắn Slack hay gọi nhanh?"
+  },
+  {
+   "s": "B",
+   "en": "Either is fine. And don't worry about asking too much in your first month.",
+   "vi": "Cách nào cũng được. Với lại tháng đầu cứ hỏi thoải mái, đừng ngại hỏi nhiều."
+  },
+  {
+   "s": "C",
+   "en": "Feel free to ping me anytime. I know the refund code pretty well.",
+   "vi": "Cứ nhắn mình bất cứ lúc nào nha. Mình khá rành phần code hoàn tiền."
+  },
+  {
+   "s": "A",
+   "en": "That's really kind. Any tips for my first week?",
+   "vi": "Bạn tốt quá. Có lời khuyên nào cho tuần đầu của mình không?"
+  },
+  {
+   "s": "C",
+   "en": "You should definitely book a few coffee chats. It's the easiest way to meet people when everyone's remote.",
+   "vi": "Bạn nhất định nên hẹn vài buổi cà phê online. Đó là cách dễ nhất để làm quen khi ai cũng làm từ xa."
+  },
+  {
+   "s": "B",
+   "en": "Agreed. Anyway, good to have you on board, Linh.",
+   "vi": "Đồng ý. Dù sao thì rất vui có bạn trong team, Linh."
+  },
+  {
+   "s": "A",
+   "en": "Thanks, everyone. Looking forward to working with you all.",
+   "vi": "Cảm ơn mọi người. Mình rất mong được làm việc cùng mọi người."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "over to you",
+   "pos": "phrase",
+   "ipa": "/ˈoʊvər tə juː/",
+   "vi": "mời bạn (nói tiếp)",
+   "explain": "Câu chuyển lời cho người khác trong cuộc họp.",
+   "example": "That's all from me. Over to you, Sam.",
+   "exampleVi": "Phần của mình chỉ vậy thôi. Mời Sam.",
+   "collocations": [
+    "hand over to",
+    "the floor is yours",
+    "back to you"
+   ]
+  },
+  {
+   "w": "I'll be working on",
+   "pos": "sentence pattern",
+   "ipa": "/aɪl bi ˈwɜːrkɪŋ ɑːn/",
+   "vi": "mình sẽ làm phần…",
+   "explain": "Giới thiệu việc mình sẽ phụ trách trong thời gian tới.",
+   "example": "I'll be working on the search feature for the next few months.",
+   "exampleVi": "Vài tháng tới mình sẽ làm tính năng tìm kiếm.",
+   "collocations": [
+    "work on a feature",
+    "be in charge of",
+    "look after"
+   ]
+  },
+  {
+   "w": "Before this, I was at",
+   "pos": "sentence pattern",
+   "ipa": "/bɪˈfɔːr ˈðɪs aɪ wəz æt/",
+   "vi": "trước đây mình làm ở…",
+   "explain": "Cách tự nhiên để nói về công ty cũ khi giới thiệu bản thân.",
+   "example": "Before this, I was at a bank, working on their mobile app.",
+   "exampleVi": "Trước đây mình làm ở một ngân hàng, phụ trách app mobile của họ.",
+   "collocations": [
+    "my last company",
+    "previously",
+    "I used to work at"
+   ]
+  },
+  {
+   "w": "come in handy",
+   "pos": "phrase",
+   "ipa": "/ˌkʌm ɪn ˈhændi/",
+   "vi": "có ích, dùng được",
+   "explain": "Nói một kỹ năng hay thứ gì đó sẽ hữu ích về sau.",
+   "example": "Your Docker skills will come in handy on this project.",
+   "exampleVi": "Kỹ năng Docker của bạn sẽ có ích trong dự án này.",
+   "collocations": [
+    "really come in handy",
+    "might come in handy",
+    "useful"
+   ]
+  },
+  {
+   "w": "How long have you been on the team?",
+   "pos": "question",
+   "ipa": "/ˌhaʊ ˈlɔːŋ həv juː bɪn ɑːn ðə ˈtiːm/",
+   "vi": "bạn ở trong team bao lâu rồi?",
+   "explain": "Câu hỏi làm quen phổ biến với đồng nghiệp mới.",
+   "example": "So, how long have you been on the team? You seem to know everyone.",
+   "exampleVi": "Vậy bạn ở trong team bao lâu rồi? Có vẻ bạn quen hết mọi người.",
+   "collocations": [
+    "be on the team",
+    "join the team",
+    "been here long?"
+   ]
+  },
+  {
+   "w": "What's the best way to",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʌts ðə ˈbest ˈweɪ tuː/",
+   "vi": "cách tốt nhất để… là gì?",
+   "explain": "Hỏi cách làm việc ưa thích của team hay của một người.",
+   "example": "What's the best way to reach you if the build breaks?",
+   "exampleVi": "Nếu build bị lỗi thì cách tốt nhất để liên lạc với bạn là gì?",
+   "collocations": [
+    "the best way to reach",
+    "the easiest way to",
+    "how do I…?"
+   ]
+  },
+  {
+   "w": "Feel free to ping me",
+   "pos": "phrase",
+   "ipa": "/ˈfiːl ˈfriː tə ˈpɪŋ mi/",
+   "vi": "cứ nhắn mình nhé",
+   "explain": "Ping là nhắn tin nhanh; câu này mời người kia liên hệ thoải mái.",
+   "example": "If the script fails, feel free to ping me on Slack.",
+   "exampleVi": "Nếu script lỗi thì cứ nhắn mình trên Slack nhé.",
+   "collocations": [
+    "ping someone",
+    "drop me a message",
+    "reach out anytime"
+   ]
+  },
+  {
+   "w": "You should definitely",
+   "pos": "sentence pattern",
+   "ipa": "/juː ʃʊd ˈdefənətli/",
+   "vi": "bạn nhất định nên…",
+   "explain": "Đưa ra lời khuyên mạnh, thân thiện.",
+   "example": "You should definitely try the team lunch on Fridays.",
+   "exampleVi": "Bạn nhất định nên thử bữa trưa của team vào thứ Sáu.",
+   "collocations": [
+    "definitely worth it",
+    "I'd recommend",
+    "you have to try"
+   ]
+  },
+  {
+   "w": "Good to have you on board",
+   "pos": "phrase",
+   "ipa": "/ˈɡʊd tə ˈhæv juː ɑːn ˈbɔːrd/",
+   "vi": "rất vui có bạn trong team",
+   "explain": "Câu chào đón thành viên mới; on board nghĩa là đã gia nhập.",
+   "example": "Welcome, Sam. It's really good to have you on board.",
+   "exampleVi": "Chào mừng Sam. Thật sự rất vui khi có bạn trong team.",
+   "collocations": [
+    "welcome aboard",
+    "join the team",
+    "get someone on board"
+   ]
+  },
+  {
+   "w": "Looking forward to working with you all",
+   "pos": "phrase",
+   "ipa": "/ˈlʊkɪŋ ˈfɔːrwərd tə ˈwɜːrkɪŋ wɪð juː ˈɔːl/",
+   "vi": "rất mong được làm việc cùng mọi người",
+   "explain": "Câu kết thường dùng khi tự giới thiệu với một nhóm mới; sau to là động từ thêm -ing.",
+   "example": "Thanks for the warm welcome. Looking forward to working with you all.",
+   "exampleVi": "Cảm ơn mọi người đã chào đón. Rất mong được làm việc cùng mọi người.",
+   "collocations": [
+    "look forward to + -ing",
+    "can't wait to",
+    "excited to join"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Informal communication in an all-remote environment — GitLab Handbook",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/company/culture/all-remote/informal-communication.md",
+   "license": "MIT (GitLab handbook repository license)",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

@@ -1,0 +1,297 @@
+{
+ "id": "it-java-126",
+ "area": "it",
+ "group": "java-backend",
+ "order": 126,
+ "level": "advanced",
+ "topic": "messaging",
+ "title": "Events we lost over the weekend",
+ "titleVi": "Mất event qua cuối tuần",
+ "scenario": "After a long holiday weekend, a stopped consumer restarts and skips three days of events because retention deleted them and offsets reset to latest; the team plans recovery and safeguards.",
+ "tags": [
+  "kafka",
+  "offsets",
+  "retention",
+  "data-loss",
+  "incident"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Tom",
+   "gender": "male",
+   "role": "SRE",
+   "voice": "kokoro:am_fenrir"
+  },
+  "C": {
+   "name": "Olivia",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "C",
+   "en": "Okay, everyone. Support has dozens of tickets about missing loyalty points. Tom, where are we?",
+   "vi": "Được rồi, mọi người. Support đang có cả chục ticket về điểm thưởng bị thiếu. Tom, tình hình tới đâu rồi?"
+  },
+  {
+   "s": "B",
+   "en": "Here's what happened. The points consumer was scaled to zero during the cluster upgrade on Friday evening, right before the long weekend, and nobody scaled it back.",
+   "vi": "Chuyện là thế này. Consumer tính điểm bị scale về không trong lúc nâng cấp cluster tối thứ Sáu, ngay trước kỳ nghỉ dài, và không ai scale nó lên lại."
+  },
+  {
+   "s": "C",
+   "en": "Until when?",
+   "vi": "Tới lúc nào?"
+  },
+  {
+   "s": "B",
+   "en": "Tuesday morning, when Minh noticed. So about eighty-six hours with no consumer running at all.",
+   "vi": "Tới sáng thứ Ba, lúc Minh phát hiện. Vậy là khoảng tám mươi sáu tiếng không có consumer nào chạy cả."
+  },
+  {
+   "s": "C",
+   "en": "Eighty-six hours, and no alert? How did we miss that?",
+   "vi": "Tám mươi sáu tiếng mà không có cảnh báo nào? Sao mình bỏ sót được chuyện đó?"
+  },
+  {
+   "s": "B",
+   "en": "Our alert watches the pod's error rate. A pod that doesn't exist doesn't report any errors.",
+   "vi": "Cảnh báo của mình theo dõi tỉ lệ lỗi của pod. Mà pod không tồn tại thì đâu có báo lỗi gì."
+  },
+  {
+   "s": "A",
+   "en": "And there's a second problem. When the consumer came back, it started from the newest event, not from Friday.",
+   "vi": "Còn một vấn đề thứ hai nữa. Khi consumer chạy lại, nó bắt đầu từ event mới nhất chứ không phải từ thứ Sáu."
+  },
+  {
+   "s": "C",
+   "en": "That doesn't add up. The group had committed offsets. It should have resumed where it stopped.",
+   "vi": "Vô lý vậy. Group đã có offset được commit. Đáng lẽ nó phải chạy tiếp từ chỗ đã dừng chứ."
+  },
+  {
+   "s": "A",
+   "en": "It tried. But the topic only keeps events for forty-eight hours, so that committed position had already been deleted.",
+   "vi": "Nó có thử. Nhưng topic chỉ giữ event trong bốn mươi tám tiếng, nên vị trí đã commit đó bị xóa mất rồi."
+  },
+  {
+   "s": "B",
+   "en": "That would explain it. When the offset is out of range, the consumer falls back to the reset policy, and ours is set to latest.",
+   "vi": "Vậy thì giải thích được rồi. Khi offset nằm ngoài phạm vi, consumer sẽ dùng reset policy, mà của mình đang đặt là latest."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. So we didn't just lose the oldest thirty-eight hours. We also skipped the last two days that were still on the topic.",
+   "vi": "Đúng vậy. Nên mình không chỉ mất ba mươi tám tiếng cũ nhất. Mình còn bỏ qua luôn hai ngày gần nhất vẫn đang nằm trên topic."
+  },
+  {
+   "s": "C",
+   "en": "Right. First things first: those two days are still there, but they're expiring by the hour. Can we replay them now?",
+   "vi": "Rồi. Việc đầu tiên: hai ngày đó vẫn còn, nhưng cứ mỗi giờ lại hết hạn thêm một ít. Mình replay chúng ngay được không?"
+  },
+  {
+   "s": "B",
+   "en": "We can reset the group to the earliest offset. The group has to be inactive for that, so we stop the consumer first.",
+   "vi": "Mình có thể reset group về offset sớm nhất. Muốn vậy group phải không hoạt động, nên mình dừng consumer trước."
+  },
+  {
+   "s": "A",
+   "en": "But then we'd also reprocess everything since Tuesday morning. Would people get their points twice?",
+   "vi": "Nhưng vậy thì mình cũng xử lý lại mọi thứ từ sáng thứ Ba. Người dùng có bị cộng điểm hai lần không?"
+  },
+  {
+   "s": "C",
+   "en": "Let's not make it worse. Minh, is the points ledger keyed by order ID?",
+   "vi": "Đừng để mọi chuyện tệ thêm. Minh, sổ điểm có dùng order ID làm khóa không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, there's a unique constraint on order ID, so a duplicate award just gets rejected. Replaying is safe.",
+   "vi": "Có, có unique constraint trên order ID, nên lần cộng điểm trùng sẽ bị từ chối. Replay là an toàn."
+  },
+  {
+   "s": "C",
+   "en": "Good. And for the thirty-eight hours Kafka no longer has, can we recover from the source?",
+   "vi": "Tốt. Còn ba mươi tám tiếng mà Kafka không còn giữ thì mình khôi phục từ nguồn được không?"
+  },
+  {
+   "s": "A",
+   "en": "The orders database has everything. I can backfill points for orders from Friday evening to Sunday morning, with the same unique key.",
+   "vi": "Database orders có đủ hết. Mình có thể backfill điểm cho các đơn từ tối thứ Sáu tới sáng Chủ nhật, dùng cùng unique key đó."
+  },
+  {
+   "s": "B",
+   "en": "Then the safeguards: an alert when the group has no members, the reset policy changed to earliest, and seven days of retention on this topic.",
+   "vi": "Vậy còn các biện pháp phòng ngừa: cảnh báo khi group không có member nào, đổi reset policy sang earliest, và retention bảy ngày cho topic này."
+  },
+  {
+   "s": "C",
+   "en": "Agreed. For the status update, the root cause was a consumer left switched off, plus a reset policy that skipped data. Do we know why the upgrade left it at zero?",
+   "vi": "Đồng ý. Trong bản cập nhật tình hình, nguyên nhân gốc là một consumer bị bỏ quên ở trạng thái tắt, cộng với reset policy làm bỏ qua dữ liệu. Mình biết vì sao đợt nâng cấp để nó ở mức không chưa?"
+  },
+  {
+   "s": "B",
+   "en": "We're still investigating. My guess is the upgrade script, but I'll confirm it before the postmortem.",
+   "vi": "Bọn mình vẫn đang điều tra. Mình đoán là do script nâng cấp, nhưng mình sẽ xác nhận trước buổi postmortem."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "how did we miss that",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ dɪd wiː mɪs ðæt/",
+   "vi": "sao mình lại bỏ sót chuyện đó",
+   "explain": "Câu hỏi sau sự cố để tìm lỗ hổng trong giám sát hoặc quy trình, không nhằm đổ lỗi.",
+   "example": "The certificate expired on a Sunday; how did we miss that?",
+   "exampleVi": "Chứng chỉ hết hạn vào Chủ nhật; sao mình lại bỏ sót được?",
+   "collocations": [
+    "how did we miss that",
+    "we missed it because"
+   ]
+  },
+  {
+   "w": "that doesn't add up",
+   "pos": "expression",
+   "ipa": "/ðæt ˈdʌzənt æd ʌp/",
+   "vi": "vô lý, không khớp",
+   "explain": "Một điều gì đó mâu thuẫn với những gì mình biết.",
+   "example": "Traffic is flat but the bill doubled; that doesn't add up.",
+   "exampleVi": "Traffic không đổi mà hóa đơn tăng gấp đôi; vô lý thật.",
+   "collocations": [
+    "that doesn't add up",
+    "it doesn't add up"
+   ]
+  },
+  {
+   "w": "out of range",
+   "pos": "adjective phrase",
+   "ipa": "/aʊt əv reɪndʒ/",
+   "vi": "nằm ngoài phạm vi",
+   "explain": "Offset mà consumer muốn đọc không còn tồn tại trên broker, thường vì dữ liệu đã bị xóa theo retention.",
+   "example": "The consumer logged an offset out of range error after the topic was truncated.",
+   "exampleVi": "Consumer ghi log lỗi offset nằm ngoài phạm vi sau khi topic bị cắt bớt.",
+   "collocations": [
+    "offset out of range",
+    "out of range error"
+   ]
+  },
+  {
+   "w": "falls back to",
+   "pos": "phrasal verb",
+   "ipa": "/fɔːlz bæk tuː/",
+   "vi": "chuyển sang dùng (phương án dự phòng)",
+   "explain": "Khi cách chính không dùng được thì hệ thống chuyển sang một cách mặc định hoặc dự phòng.",
+   "example": "If the cache is down, the service falls back to the database.",
+   "exampleVi": "Nếu cache sập, service sẽ chuyển sang đọc database.",
+   "collocations": [
+    "fall back to the default",
+    "a fallback"
+   ]
+  },
+  {
+   "w": "first things first",
+   "pos": "expression",
+   "ipa": "/fɜːrst θɪŋz fɜːrst/",
+   "vi": "việc quan trọng nhất trước",
+   "explain": "Nhấn mạnh việc cần làm ngay trước khi bàn chuyện khác.",
+   "example": "First things first: is the payment service back up?",
+   "exampleVi": "Việc đầu tiên: payment service đã chạy lại chưa?",
+   "collocations": [
+    "first things first",
+    "first of all"
+   ]
+  },
+  {
+   "w": "let's not make it worse",
+   "pos": "expression",
+   "ipa": "/lets nɑːt meɪk ɪt wɜːrs/",
+   "vi": "đừng để mọi chuyện tệ thêm",
+   "explain": "Nhắc mọi người dừng lại kiểm tra trước khi làm một thao tác có thể gây thêm hậu quả.",
+   "example": "Let's not make it worse by restarting every broker at once.",
+   "exampleVi": "Đừng làm mọi chuyện tệ thêm bằng cách khởi động lại tất cả broker cùng lúc.",
+   "collocations": [
+    "let's not make it worse",
+    "make things worse"
+   ]
+  },
+  {
+   "w": "recover from the source",
+   "pos": "verb phrase",
+   "ipa": "/rɪˈkʌvər frəm ðə sɔːrs/",
+   "vi": "khôi phục từ nguồn gốc",
+   "explain": "Lấy lại dữ liệu bị mất từ hệ thống gốc đã tạo ra nó.",
+   "example": "The cache was wiped, but we can recover from the source database.",
+   "exampleVi": "Cache bị xóa sạch, nhưng mình có thể khôi phục từ database gốc.",
+   "collocations": [
+    "recover from the source",
+    "recover lost data"
+   ]
+  },
+  {
+   "w": "backfill",
+   "pos": "verb",
+   "ipa": "/ˈbækfɪl/",
+   "vi": "bổ sung dữ liệu còn thiếu",
+   "explain": "Chạy lại xử lý cho một khoảng thời gian trong quá khứ để lấp chỗ dữ liệu bị thiếu.",
+   "example": "We need to backfill the reports for the three days the job was down.",
+   "exampleVi": "Mình cần bổ sung báo cáo cho ba ngày job bị dừng.",
+   "collocations": [
+    "backfill the data",
+    "a backfill job"
+   ]
+  },
+  {
+   "w": "we're still investigating",
+   "pos": "expression",
+   "ipa": "/wɪr stɪl ɪnˈvestɪɡeɪtɪŋ/",
+   "vi": "chúng tôi vẫn đang điều tra",
+   "explain": "Câu chuẩn khi chưa có kết luận chắc chắn, tránh đoán bừa.",
+   "example": "We're still investigating, and we'll share an update within the hour.",
+   "exampleVi": "Tụi mình vẫn đang điều tra, và sẽ cập nhật trong vòng một giờ.",
+   "collocations": [
+    "we're still investigating",
+    "under investigation"
+   ]
+  },
+  {
+   "w": "the root cause was",
+   "pos": "sentence pattern",
+   "ipa": "/ðə ruːt kɔːz wəz/",
+   "vi": "nguyên nhân gốc là",
+   "explain": "Nêu nguyên nhân sâu xa của sự cố trong báo cáo.",
+   "example": "The root cause was an expired token in the batch job.",
+   "exampleVi": "Nguyên nhân gốc là một token hết hạn trong job batch.",
+   "collocations": [
+    "the root cause was",
+    "get to the root cause"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Apache Kafka 4.2 Documentation: Consumer Configs",
+   "url": "https://kafka.apache.org/42/configuration/consumer-configs/",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Apache Kafka 4.2 Documentation: Basic Kafka Operations",
+   "url": "https://kafka.apache.org/42/operations/basic-kafka-operations/",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

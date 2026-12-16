@@ -1,0 +1,282 @@
+{
+ "id": "it-java-124",
+ "area": "it",
+ "group": "java-backend",
+ "order": 124,
+ "level": "intermediate",
+ "topic": "system-design",
+ "title": "Welcome to the codebase",
+ "titleVi": "Chào mừng đến với codebase",
+ "scenario": "A senior developer gives a new teammate a walkthrough of the order service: its modules, how a request flows through the outbox to Kafka, where the tests live, and the parts nobody likes touching.",
+ "tags": [
+  "onboarding",
+  "codebase",
+  "outbox",
+  "testing",
+  "mentoring"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Senior backend developer",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Lucy",
+   "gender": "female",
+   "role": "New backend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Okay, Lucy, have you got the repo open? Let me give you the big picture before we look at any code.",
+   "vi": "Ok, Lucy, em mở repo chưa? Để anh nói bức tranh tổng thể trước rồi mình mới xem code."
+  },
+  {
+   "s": "B",
+   "en": "Yes, it's open. There are a lot of folders.",
+   "vi": "Dạ mở rồi. Nhiều thư mục quá anh."
+  },
+  {
+   "s": "A",
+   "en": "Don't worry, only five really matter. Stop me if I go too fast.",
+   "vi": "Đừng lo, chỉ có năm cái thật sự quan trọng. Anh nói nhanh quá thì em cứ ngắt lời nhé."
+  },
+  {
+   "s": "B",
+   "en": "Will do.",
+   "vi": "Dạ vâng."
+  },
+  {
+   "s": "A",
+   "en": "There's an API module with the controllers, a domain module with the business rules, and a persistence module for the database.",
+   "vi": "Có module API chứa các controller, module domain chứa business rule, và module persistence cho database."
+  },
+  {
+   "s": "B",
+   "en": "And the other two?",
+   "vi": "Còn hai cái kia ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Integration has the clients for payment and shipping. Messaging publishes our events to Kafka. Does that make sense so far?",
+   "vi": "Integration chứa các client gọi sang payment và shipping. Messaging thì publish event của mình lên Kafka. Tới đây em thấy hợp lý không?"
+  },
+  {
+   "s": "B",
+   "en": "I think so. What happens when a customer places an order?",
+   "vi": "Em nghĩ là hiểu ạ. Khi khách đặt một đơn hàng thì chuyện gì xảy ra?"
+  },
+  {
+   "s": "A",
+   "en": "The request hits OrderController, which calls OrderService. The service checks stock, saves the order, and writes an event in the same transaction.",
+   "say": "The request hits the order controller, which calls the order service. The service checks stock, saves the order, and writes an event in the same transaction.",
+   "vi": "Request đi vào OrderController, controller gọi OrderService. Service kiểm tra tồn kho, lưu đơn, rồi ghi một event trong cùng transaction."
+  },
+  {
+   "s": "B",
+   "en": "Why in the same transaction? Why not send it to Kafka right away?",
+   "vi": "Sao lại trong cùng transaction ạ? Sao không gửi thẳng lên Kafka luôn?"
+  },
+  {
+   "s": "A",
+   "en": "Good question. If Kafka was down, we'd lose it. So it goes into an outbox table, and a small job publishes it.",
+   "vi": "Câu hỏi hay. Nếu Kafka đang sập thì mình mất event. Nên event được ghi vào bảng outbox, rồi một job nhỏ sẽ publish nó."
+  },
+  {
+   "s": "B",
+   "en": "Oh, so that's what the outbox folder is. And where do the tests live?",
+   "vi": "À, ra thư mục outbox là vậy. Còn test nằm ở đâu ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Unit tests are in each module's test folder. The integration tests start a real Postgres with Testcontainers, so they're slower.",
+   "vi": "Unit test nằm trong thư mục test của từng module. Integration test thì khởi động một Postgres thật bằng Testcontainers, nên chạy chậm hơn."
+  },
+  {
+   "s": "B",
+   "en": "Got it. Is there anything I should be careful with?",
+   "vi": "Em hiểu rồi. Có chỗ nào em cần cẩn thận không ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, the pricing calculator. It's two thousand lines, and nobody likes touching it. If you need to change it, pair with someone.",
+   "vi": "Có, cái pricing calculator. Nó dài hai nghìn dòng, và chẳng ai thích đụng vào. Nếu cần sửa thì làm cặp với ai đó nhé."
+  },
+  {
+   "s": "B",
+   "en": "Two thousand lines? Okay, noted. This might be a silly question, but what's in the legacy folder?",
+   "vi": "Hai nghìn dòng ạ? Ok, em ghi nhớ. Câu này có thể hơi ngớ ngẩn, nhưng trong thư mục legacy có gì vậy anh?"
+  },
+  {
+   "s": "A",
+   "en": "No question is too small. That's old code we're slowly deleting. Ignore it unless a ticket sends you there.",
+   "vi": "Không có câu hỏi nào là nhỏ cả. Đó là code cũ đang được xóa dần. Em cứ bỏ qua, trừ khi có ticket bắt em vào đó."
+  },
+  {
+   "s": "B",
+   "en": "That's a relief. It's a lot to take in, though.",
+   "vi": "Vậy thì nhẹ người. Nhưng mà nhiều thứ phải nhớ quá."
+  },
+  {
+   "s": "A",
+   "en": "Don't worry if it doesn't all sink in today. It took me a month. Any questions so far?",
+   "vi": "Đừng lo nếu hôm nay chưa thấm hết. Anh cũng mất cả tháng. Tới giờ em có câu hỏi gì không?"
+  },
+  {
+   "s": "B",
+   "en": "Not right now. I'll probably have ten tomorrow.",
+   "vi": "Giờ thì chưa ạ. Chắc mai em sẽ có cả chục câu."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Feel free to ping me anytime, and we'll pair on your first ticket.",
+   "vi": "Tốt. Lúc nào cần cứ nhắn anh nhé, và ticket đầu tiên của em thì hai anh em mình làm cùng."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "the big picture",
+   "pos": "noun phrase",
+   "ipa": "/ðə ˌbɪɡ ˈpɪktʃər/",
+   "vi": "bức tranh tổng thể",
+   "explain": "Cái nhìn chung về toàn bộ, chưa đi vào chi tiết.",
+   "example": "Before you fix that bug, try to understand the big picture of the system.",
+   "exampleVi": "Trước khi sửa bug đó, em thử hiểu bức tranh tổng thể của hệ thống.",
+   "collocations": [
+    "see the big picture",
+    "give someone the big picture",
+    "lose sight of the big picture"
+   ]
+  },
+  {
+   "w": "Stop me if",
+   "pos": "sentence pattern",
+   "ipa": "/ˈstɑːp mi ɪf/",
+   "vi": "cứ ngắt lời tôi nếu...",
+   "explain": "Mời người nghe ngắt lời khi cần, để buổi giải thích thân thiện hơn.",
+   "example": "Stop me if you've heard this story before.",
+   "exampleVi": "Cứ ngắt lời mình nếu bạn nghe chuyện này rồi nhé.",
+   "collocations": [
+    "stop me if I'm wrong",
+    "feel free to stop me",
+    "jump in anytime"
+   ]
+  },
+  {
+   "w": "Does that make sense",
+   "pos": "question",
+   "ipa": "/dʌz ðæt ˌmeɪk ˈsens/",
+   "vi": "vậy có dễ hiểu không?",
+   "explain": "Câu kiểm tra xem người nghe có theo kịp không.",
+   "example": "We deploy on Tuesdays and freeze on Fridays. Does that make sense?",
+   "exampleVi": "Bọn mình deploy vào thứ Ba và đóng băng vào thứ Sáu. Vậy có dễ hiểu không?",
+   "collocations": [
+    "make sense of",
+    "it makes sense",
+    "that makes sense"
+   ]
+  },
+  {
+   "w": "outbox table",
+   "pos": "noun phrase",
+   "ipa": "/ˈaʊtbɑːks ˌteɪbəl/",
+   "vi": "bảng outbox",
+   "explain": "Bảng lưu các event chờ gửi, ghi cùng transaction với dữ liệu nghiệp vụ.",
+   "example": "A small job reads the outbox table every second and sends new events.",
+   "exampleVi": "Một job nhỏ đọc bảng outbox mỗi giây và gửi các event mới.",
+   "collocations": [
+    "write to the outbox table",
+    "poll the outbox table",
+    "clean up the outbox table"
+   ]
+  },
+  {
+   "w": "pair with someone",
+   "pos": "verb phrase",
+   "ipa": "/ˈper wɪð ˌsʌmwʌn/",
+   "vi": "làm cặp với ai đó",
+   "explain": "Hai người cùng làm trên một đoạn code, một người gõ, một người góp ý.",
+   "example": "If you're stuck for more than an hour, pair with someone.",
+   "exampleVi": "Nếu bị kẹt quá một tiếng thì làm cặp với ai đó.",
+   "collocations": [
+    "pair programming",
+    "pair on a ticket",
+    "pair up"
+   ]
+  },
+  {
+   "w": "No question is too small",
+   "pos": "sentence pattern",
+   "ipa": "/ˌnoʊ ˈkwestʃən ɪz tuː ˈsmɔːl/",
+   "vi": "không có câu hỏi nào là nhỏ",
+   "explain": "Câu khích lệ người mới cứ hỏi, không ngại.",
+   "example": "Ask in the team channel anytime. No question is too small.",
+   "exampleVi": "Cứ hỏi trong kênh của team bất cứ lúc nào. Không có câu hỏi nào là nhỏ.",
+   "collocations": [
+    "there are no stupid questions",
+    "ask away",
+    "don't hesitate to ask"
+   ]
+  },
+  {
+   "w": "a lot to take in",
+   "pos": "phrase",
+   "ipa": "/ə ˈlɑːt tə ˌteɪk ˈɪn/",
+   "vi": "nhiều thứ phải tiếp thu",
+   "explain": "Nói khi lượng thông tin mới quá nhiều để nhớ ngay.",
+   "example": "The first week at a new job is always a lot to take in.",
+   "exampleVi": "Tuần đầu ở chỗ làm mới lúc nào cũng nhiều thứ phải tiếp thu.",
+   "collocations": [
+    "take in information",
+    "hard to take in",
+    "take it all in"
+   ]
+  },
+  {
+   "w": "sink in",
+   "pos": "phrasal verb",
+   "ipa": "/ˌsɪŋk ˈɪn/",
+   "vi": "thấm, hiểu ra",
+   "explain": "Dần dần được hiểu hoặc ghi nhớ hoàn toàn.",
+   "example": "The news didn't really sink in until the next morning.",
+   "exampleVi": "Tới sáng hôm sau tin đó mới thật sự thấm.",
+   "collocations": [
+    "let it sink in",
+    "it's starting to sink in",
+    "take time to sink in"
+   ]
+  },
+  {
+   "w": "Feel free to ping me",
+   "pos": "sentence pattern",
+   "ipa": "/ˌfiːl ˈfriː tə ˈpɪŋ mi/",
+   "vi": "cứ nhắn cho tôi",
+   "explain": "Lời mời thân thiện để người khác liên hệ khi cần.",
+   "example": "If the build fails again, feel free to ping me.",
+   "exampleVi": "Nếu build lại fail thì cứ nhắn cho mình.",
+   "collocations": [
+    "ping me on Slack",
+    "give me a ping",
+    "feel free to ask"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Pattern: Transactional outbox — microservices.io",
+   "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+   "license": "Copyright © Chris Richardson. All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

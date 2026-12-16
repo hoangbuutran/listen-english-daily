@@ -1,0 +1,271 @@
+{
+ "id": "it-java-127",
+ "area": "it",
+ "group": "java-backend",
+ "order": 127,
+ "level": "intermediate",
+ "topic": "testing-cicd",
+ "title": "Forty feature flags",
+ "titleVi": "Bốn mươi feature flag",
+ "scenario": "A codebase has forty old feature flags and one caused a bug; a developer and a tech lead agree how to clean them up and add owners and expiry dates.",
+ "tags": [
+  "feature-flags",
+  "technical-debt",
+  "cleanup",
+  "ownership",
+  "code-quality"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Emily",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Tom",
+   "gender": "male",
+   "role": "Tech lead",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "I found out why the coupon bug came back. Someone switched off a flag called new checkout two by mistake.",
+   "vi": "Em tìm ra vì sao bug coupon quay lại rồi. Có người lỡ tay tắt một flag tên là new checkout two."
+  },
+  {
+   "s": "B",
+   "en": "New checkout two? That went live a year ago. Why is it still a flag?",
+   "vi": "New checkout two á? Cái đó lên production cả năm rồi mà. Sao vẫn còn là flag?"
+  },
+  {
+   "s": "A",
+   "en": "Nobody removed it. And it's not the only one. I counted forty flags in the config, and most are always on.",
+   "vi": "Không ai gỡ nó cả. Mà đâu chỉ có nó. Em đếm được bốn mươi flag trong config, phần lớn lúc nào cũng bật."
+  },
+  {
+   "s": "B",
+   "en": "Forty? How did it get this bad?",
+   "vi": "Bốn mươi? Sao lại tệ đến mức này?"
+  },
+  {
+   "s": "A",
+   "en": "Every feature gets a flag for its release, but removing it is never part of the ticket.",
+   "vi": "Tính năng nào cũng có một flag khi release, nhưng việc gỡ nó ra chưa bao giờ nằm trong ticket."
+  },
+  {
+   "s": "B",
+   "en": "So the code still has both paths, and nobody tests the old one anymore.",
+   "vi": "Vậy là code vẫn còn cả hai nhánh, và chẳng ai test nhánh cũ nữa."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. When the flag went off, we were suddenly running checkout code from last year.",
+   "vi": "Chính xác. Khi flag bị tắt, tự nhiên mình chạy lại code checkout từ năm ngoái."
+  },
+  {
+   "s": "B",
+   "en": "Do we know who owns each flag?",
+   "vi": "Mình có biết ai phụ trách từng flag không?"
+  },
+  {
+   "s": "A",
+   "en": "For about half of them. Like this one, legacy tax rounding. Who owns this one?",
+   "vi": "Khoảng một nửa thôi. Như cái này, legacy tax rounding. Cái này ai phụ trách vậy anh?"
+  },
+  {
+   "s": "B",
+   "en": "I think that's the finance team. Ask Linh, she'll know.",
+   "vi": "Anh nghĩ là team tài chính. Em hỏi Linh, chắc cô ấy biết."
+  },
+  {
+   "s": "A",
+   "en": "Should we try to clean up all forty this sprint?",
+   "vi": "Mình có nên dọn hết bốn mươi cái trong sprint này không?"
+  },
+  {
+   "s": "B",
+   "en": "No, let's not boil the ocean. Start with flags that are fully on and older than three months.",
+   "vi": "Không, đừng ôm đồm quá. Bắt đầu với những flag đang bật hoàn toàn và đã hơn ba tháng."
+  },
+  {
+   "s": "A",
+   "en": "That's probably about twenty. The others might still be in use.",
+   "vi": "Chắc khoảng hai mươi cái. Mấy cái còn lại có thể vẫn đang dùng."
+  },
+  {
+   "s": "B",
+   "en": "For the old ones, delete the flag and the dead code path together. One small PR per flag.",
+   "vi": "Với mấy cái cũ, xóa flag cùng với nhánh code chết luôn. Mỗi flag một PR nhỏ."
+  },
+  {
+   "s": "A",
+   "en": "And how do we stop this from happening again next year?",
+   "vi": "Còn làm sao để năm sau chuyện này không lặp lại?"
+  },
+  {
+   "s": "B",
+   "en": "Every new flag gets an owner and an expiration date. Let's go with ninety days by default.",
+   "vi": "Flag mới nào cũng phải có người phụ trách và ngày hết hạn. Mình chốt mặc định chín mươi ngày."
+  },
+  {
+   "s": "A",
+   "en": "We could also add a test that fails when a flag is past its expiration date.",
+   "vi": "Mình cũng có thể thêm một test sẽ fail khi một flag quá hạn."
+  },
+  {
+   "s": "B",
+   "en": "I like that. Can it wait until next sprint, though? The cleanup comes first.",
+   "vi": "Ý hay đấy. Nhưng để sprint sau được không? Dọn dẹp trước đã."
+  },
+  {
+   "s": "A",
+   "en": "Sure, that's a good plan. I'll make a list of all forty, with owners and dates, by tomorrow.",
+   "vi": "Dạ được, kế hoạch vậy là ổn. Mai em sẽ lập danh sách cả bốn mươi cái, kèm người phụ trách và ngày tháng."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "How did it get this bad?",
+   "pos": "phrase",
+   "ipa": "/ˈhaʊ dɪd ɪt ɡet ˈðɪs ˈbæd/",
+   "vi": "sao lại tệ đến mức này?",
+   "explain": "Hỏi vì sao một vấn đề nhỏ lại tích tụ thành nghiêm trọng như vậy.",
+   "example": "Two hundred open bugs? How did it get this bad?",
+   "exampleVi": "Hai trăm bug chưa xử lý? Sao lại tệ đến mức này?",
+   "collocations": [
+    "get this bad",
+    "let it get worse",
+    "get out of hand"
+   ]
+  },
+  {
+   "w": "switched off",
+   "pos": "phrasal verb",
+   "ipa": "/ˌswɪtʃt ˈɔːf/",
+   "vi": "tắt",
+   "explain": "Tắt một tính năng, thiết bị hay cài đặt.",
+   "example": "We switched off the new search after users started complaining.",
+   "exampleVi": "Tụi mình đã tắt tính năng tìm kiếm mới sau khi người dùng bắt đầu phàn nàn.",
+   "collocations": [
+    "switch something off",
+    "switch on",
+    "switch off by mistake"
+   ]
+  },
+  {
+   "w": "Who owns this one?",
+   "pos": "phrase",
+   "ipa": "/ˈhuː ˈoʊnz ðɪs ˈwʌn/",
+   "vi": "cái này ai phụ trách?",
+   "explain": "Hỏi người hay nhóm chịu trách nhiệm cho một thành phần.",
+   "example": "This cron job keeps failing. Who owns this one?",
+   "exampleVi": "Cron job này cứ lỗi hoài. Cái này ai phụ trách?",
+   "collocations": [
+    "own a service",
+    "the owner of",
+    "take ownership"
+   ]
+  },
+  {
+   "w": "let's not boil the ocean",
+   "pos": "idiom",
+   "ipa": "/lets ˈnɑːt ˈbɔɪl ði ˈoʊʃn/",
+   "vi": "đừng ôm đồm quá",
+   "explain": "Đừng cố giải quyết mọi thứ cùng lúc, hãy chọn phạm vi vừa phải.",
+   "example": "We can't fix every report, so let's not boil the ocean.",
+   "exampleVi": "Mình không sửa hết mọi báo cáo được, nên đừng ôm đồm quá.",
+   "collocations": [
+    "boil the ocean",
+    "start small",
+    "keep the scope small"
+   ]
+  },
+  {
+   "w": "dead code",
+   "pos": "noun phrase",
+   "ipa": "/ˈded ˈkoʊd/",
+   "vi": "code chết, không bao giờ chạy tới",
+   "explain": "Đoạn code còn trong dự án nhưng không còn được dùng.",
+   "example": "The linter found a lot of dead code after the migration.",
+   "exampleVi": "Sau đợt migrate, linter tìm ra rất nhiều code chết.",
+   "collocations": [
+    "remove dead code",
+    "dead code path",
+    "unused code"
+   ]
+  },
+  {
+   "w": "expiration date",
+   "pos": "noun phrase",
+   "ipa": "/ˌekspəˈreɪʃn ˌdeɪt/",
+   "vi": "ngày hết hạn",
+   "explain": "Ngày mà một thứ hết hiệu lực hoặc cần được xem xét lại.",
+   "example": "Every temporary access rule has an expiration date.",
+   "exampleVi": "Mỗi quy tắc truy cập tạm thời đều có ngày hết hạn.",
+   "collocations": [
+    "set an expiration date",
+    "past its expiration date",
+    "expiration reminder"
+   ]
+  },
+  {
+   "w": "Let's go with",
+   "pos": "phrase",
+   "ipa": "/lets ˈɡoʊ wɪð/",
+   "vi": "mình chốt ...",
+   "explain": "Chốt một lựa chọn cụ thể.",
+   "example": "Both names are fine. Let's go with the shorter one.",
+   "exampleVi": "Hai tên đều được. Mình chốt tên ngắn hơn.",
+   "collocations": [
+    "let's go with that",
+    "go with option A",
+    "I'd go with"
+   ]
+  },
+  {
+   "w": "Can it wait until next sprint?",
+   "pos": "phrase",
+   "ipa": "/kən ɪt ˈweɪt ənˌtɪl ˈnekst ˈsprɪnt/",
+   "vi": "để sprint sau được không?",
+   "explain": "Hỏi xem một việc có thể hoãn sang sprint sau không.",
+   "example": "The new chart is nice to have. Can it wait until next sprint?",
+   "exampleVi": "Biểu đồ mới có thì tốt. Để sprint sau được không?",
+   "collocations": [
+    "can it wait",
+    "push it to next sprint",
+    "not urgent"
+   ]
+  },
+  {
+   "w": "I'll make a list",
+   "pos": "phrase",
+   "ipa": "/aɪl ˈmeɪk ə ˈlɪst/",
+   "vi": "tôi sẽ lập danh sách",
+   "explain": "Hứa sẽ tổng hợp các mục cần làm hay cần kiểm tra.",
+   "example": "Before the move, I'll make a list of everything we need.",
+   "exampleVi": "Trước khi chuyển, mình sẽ lập danh sách mọi thứ cần có.",
+   "collocations": [
+    "make a list of",
+    "a short list",
+    "check the list"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Feature Toggles (aka Feature Flags) — martinfowler.com",
+   "url": "https://martinfowler.com/articles/feature-toggles.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

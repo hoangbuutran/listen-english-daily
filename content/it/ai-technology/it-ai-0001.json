@@ -7,7 +7,7 @@
  "topic": "ai-technology",
  "title": "Using AI coding assistants",
  "titleVi": "Dùng trợ lý AI khi viết code",
- "scenario": "A junior developer asks his team lead how to use GitHub Copilot to write unit tests, and she explains reviewing its output, not sharing secrets, and the team's guidelines.",
+ "scenario": "A junior developer asks his team lead about using GitHub Copilot for unit tests; a generated test passes but checks nothing, and she explains reviewing its output, not sharing secrets or real data, and the team's guidelines.",
  "tags": [
   "ai",
   "github copilot",
@@ -57,8 +57,18 @@
   },
   {
    "s": "B",
-   "en": "Not straight away. Read every line first. Sometimes the tests pass but don't actually check anything.",
-   "vi": "Chưa được đâu. Em đọc từng dòng trước đã. Có khi test vẫn pass nhưng thật ra chẳng kiểm tra gì cả."
+   "en": "Not straight away. Read every line first.",
+   "vi": "Chưa được đâu. Em đọc từng dòng trước đã."
+  },
+  {
+   "s": "A",
+   "en": "Okay, let me try one now. Look, it wrote a test, and it passes!",
+   "vi": "Dạ, để em thử một cái luôn. Chị xem, nó viết xong một test, mà pass luôn!"
+  },
+  {
+   "s": "B",
+   "en": "See? It looks fine, but look closely. There's no assert. It doesn't check anything.",
+   "vi": "Thấy chưa? Nhìn thì ổn, nhưng em nhìn kỹ đi. Không có assert nào cả. Nó chẳng kiểm tra gì hết."
   },
   {
    "s": "A",
@@ -82,8 +92,8 @@
   },
   {
    "s": "A",
-   "en": "Okay. Does our team have any other rules?",
-   "vi": "Dạ. Team mình còn quy định nào khác không chị?"
+   "en": "Oops. I'll clean up that file right after lunch. Any other team rules?",
+   "vi": "Ối. Ăn trưa xong em dọn file đó ngay. Team mình còn quy định nào khác không chị?"
   },
   {
    "s": "B",
@@ -103,73 +113,59 @@
  ],
  "vocab": [
   {
-   "w": "unit test",
-   "pos": "noun phrase",
-   "ipa": "/ˈjuːnɪt test/",
-   "vi": "kiểm thử đơn vị",
-   "explain": "Đoạn code nhỏ kiểm tra một hàm hoặc một phần nhỏ của chương trình có chạy đúng không.",
-   "example": "Please add a unit test for the new discount function.",
-   "exampleVi": "Em thêm giúp chị một unit test cho hàm giảm giá mới nhé.",
+   "w": "good at",
+   "pos": "adjective phrase",
+   "ipa": "/ˈɡʊd æt/",
+   "vi": "giỏi, làm tốt (việc gì)",
+   "explain": "Dùng để nói ai đó hoặc công cụ nào đó làm tốt một việc; theo sau là danh từ hoặc V-ing.",
+   "example": "This tool is good at finding typos, but not at grammar.",
+   "exampleVi": "Công cụ này bắt lỗi chính tả giỏi, nhưng ngữ pháp thì không.",
    "collocations": [
-    "write a unit test",
-    "run the unit tests",
-    "unit test coverage"
+    "good at writing tests",
+    "really good at",
+    "not very good at"
    ]
   },
   {
-   "w": "suggest",
-   "pos": "verb",
-   "ipa": "/səɡˈdʒest/",
-   "vi": "gợi ý, đề xuất",
-   "explain": "Công cụ AI đưa ra đoạn code mà nó nghĩ bạn cần.",
-   "example": "The editor suggests a function name when you start typing.",
-   "exampleVi": "Trình soạn thảo gợi ý tên hàm khi bạn bắt đầu gõ.",
+   "w": "Not straight away",
+   "pos": "expression",
+   "ipa": "/ˌnɑːt ˌstreɪt əˈweɪ/",
+   "vi": "Chưa được ngay đâu",
+   "explain": "Câu trả lời khi việc đó được làm, nhưng phải làm bước khác trước; \"straight away\" = ngay lập tức.",
+   "example": "Can I deploy it now? — Not straight away. Let's test it on staging first.",
+   "exampleVi": "Em deploy luôn được không? — Chưa được ngay đâu. Test trên staging trước đã.",
    "collocations": [
-    "suggest a fix",
-    "suggest code",
-    "suggest a better name"
+    "do it straight away",
+    "reply straight away",
+    "right away"
    ]
   },
   {
-   "w": "accept",
-   "pos": "verb",
-   "ipa": "/əkˈsept/",
-   "vi": "chấp nhận (gợi ý)",
-   "explain": "Đồng ý dùng đoạn code mà công cụ gợi ý, thường bằng một phím tắt.",
-   "example": "Press Tab to accept the suggestion.",
-   "exampleVi": "Nhấn Tab để chấp nhận gợi ý.",
+   "w": "It looks fine, but",
+   "pos": "sentence pattern",
+   "ipa": "/ɪt ˌlʊks ˈfaɪn bʌt/",
+   "vi": "Nhìn thì ổn, nhưng…",
+   "explain": "Cách nhắc nhẹ nhàng rằng bề ngoài ổn nhưng vẫn có vấn đề, rất hay dùng khi review code.",
+   "example": "It looks fine, but did you test it with an empty list?",
+   "exampleVi": "Nhìn thì ổn, nhưng em đã test với danh sách rỗng chưa?",
    "collocations": [
-    "accept a suggestion",
-    "accept the changes",
-    "accept or reject a suggestion"
+    "look closely",
+    "Looks good to me",
+    "at first glance"
    ]
   },
   {
-   "w": "review",
-   "pos": "verb",
-   "ipa": "/rɪˈvjuː/",
-   "vi": "xem xét, kiểm tra lại (code)",
-   "explain": "Đọc kỹ code để tìm lỗi và góp ý trước khi đưa vào dự án.",
-   "example": "Two people must review the code before we merge it.",
-   "exampleVi": "Phải có hai người review code trước khi mình merge.",
+   "w": "like a colleague's code",
+   "pos": "phrase",
+   "ipa": "/laɪk ə ˈkɑːliːɡz koʊd/",
+   "vi": "giống như code của đồng nghiệp",
+   "explain": "Ý nói phải review code do AI viết cẩn thận y như review code người khác viết, không tin ngay.",
+   "example": "Treat the generated SQL like a colleague's code and check every line.",
+   "exampleVi": "Hãy xem câu SQL do AI tạo như code của đồng nghiệp và kiểm tra từng dòng.",
    "collocations": [
-    "review code",
-    "review a pull request",
-    "review carefully"
-   ]
-  },
-  {
-   "w": "paste",
-   "pos": "verb",
-   "ipa": "/peɪst/",
-   "vi": "dán (nội dung đã copy)",
-   "explain": "Đưa nội dung đã sao chép vào một chỗ khác, như khung chat hay file.",
-   "example": "Don't paste the error message into a public forum without checking it first.",
-   "exampleVi": "Đừng dán thông báo lỗi lên diễn đàn công khai khi chưa kiểm tra nó.",
-   "collocations": [
-    "copy and paste",
-    "paste into the chat",
-    "paste the code"
+    "review someone's code",
+    "treat it like…",
+    "check every line"
    ]
   },
   {
@@ -187,31 +183,59 @@
    ]
   },
   {
-   "w": "fake data",
-   "pos": "noun phrase",
-   "ipa": "/ˌfeɪk ˈdeɪtə/",
-   "vi": "dữ liệu giả",
-   "explain": "Dữ liệu tự tạo ra để test, không phải thông tin thật của người dùng.",
-   "example": "We use fake data in the demo, so nobody sees real customer names.",
-   "exampleVi": "Tụi mình dùng dữ liệu giả trong buổi demo, để không ai thấy tên khách hàng thật.",
+   "w": "Don't share those either",
+   "pos": "sentence",
+   "ipa": "/ˌdoʊnt ˈʃer ðoʊz ˈiːðər/",
+   "vi": "Mấy cái đó cũng đừng chia sẻ",
+   "explain": "\"either\" đứng cuối câu phủ định nghĩa là \"cũng không\"; dùng khi thêm một điều cấm nữa.",
+   "example": "Don't paste passwords here. And server addresses? Don't share those either.",
+   "exampleVi": "Đừng dán mật khẩu vào đây. Còn địa chỉ server á? Mấy cái đó cũng đừng chia sẻ.",
    "collocations": [
-    "generate fake data",
-    "use fake data",
-    "fake data for testing"
+    "me either",
+    "not that one either",
+    "don't share your password"
    ]
   },
   {
-   "w": "guideline",
-   "pos": "noun",
-   "ipa": "/ˈɡaɪdlaɪn/",
-   "vi": "hướng dẫn, quy tắc chung",
-   "explain": "Những quy định hoặc lời khuyên mà team thống nhất để mọi người làm theo.",
-   "example": "Our coding guidelines say every function needs a short comment.",
-   "exampleVi": "Guideline viết code của team nói mỗi hàm cần một comment ngắn.",
+   "w": "use fake data instead",
+   "pos": "verb phrase",
+   "ipa": "/ˌjuːz ˌfeɪk ˈdeɪtə ɪnˈsted/",
+   "vi": "dùng dữ liệu giả thay vào",
+   "explain": "\"instead\" ở cuối câu nghĩa là dùng cái này thay cho cái vừa nói; \"fake data\" = dữ liệu giả để test.",
+   "example": "Real customer names aren't allowed in demos, so use fake data instead.",
+   "exampleVi": "Không được dùng tên khách hàng thật khi demo, nên dùng dữ liệu giả thay vào.",
    "collocations": [
-    "follow the guidelines",
-    "team guidelines",
-    "security guidelines"
+    "generate fake data",
+    "use … instead",
+    "test data"
+   ]
+  },
+  {
+   "w": "right after lunch",
+   "pos": "phrase",
+   "ipa": "/ˌraɪt ˌæftər ˈlʌntʃ/",
+   "vi": "ngay sau bữa trưa",
+   "explain": "\"right\" trước \"after/before\" nhấn mạnh là ngay lập tức, không chần chừ.",
+   "example": "I'll send you the report right after lunch.",
+   "exampleVi": "Ngay sau bữa trưa tôi sẽ gửi bạn báo cáo.",
+   "collocations": [
+    "right after the meeting",
+    "right before lunch",
+    "right now"
+   ]
+  },
+  {
+   "w": "If you're not sure about something",
+   "pos": "sentence pattern",
+   "ipa": "/ɪf jʊr ˌnɑːt ˈʃʊr əˌbaʊt ˈsʌmθɪŋ/",
+   "vi": "Nếu có gì không chắc",
+   "explain": "Câu mở đầu lời khuyên hỏi lại người khác thay vì tự đoán; thường đi với \"just ask\".",
+   "example": "If you're not sure about something in the spec, just ask the product owner.",
+   "exampleVi": "Nếu có gì trong spec không chắc thì cứ hỏi product owner.",
+   "collocations": [
+    "just ask me",
+    "If in doubt, ask",
+    "not sure about the deadline"
    ]
   }
  ],
@@ -234,5 +258,5 @@
  },
  "author": "Claude (AI) — pilot batch 1",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

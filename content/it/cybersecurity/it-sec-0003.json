@@ -125,17 +125,31 @@
  ],
  "vocab": [
   {
-   "w": "sender",
-   "pos": "noun",
-   "ipa": "/ˈsendər/",
-   "vi": "người gửi",
-   "explain": "Người hoặc địa chỉ đã gửi email hay tin nhắn.",
-   "example": "I don't know the sender, so I won't open the attachment.",
-   "exampleVi": "Tôi không biết người gửi nên tôi sẽ không mở file đính kèm.",
+   "w": "Who sent it?",
+   "pos": "question",
+   "ipa": "/ˌhuː ˈsent ɪt/",
+   "vi": "Ai gửi vậy?",
+   "explain": "Câu hỏi đầu tiên nên hỏi khi nhận email hay tin nhắn lạ.",
+   "example": "This package isn't mine. Who sent it?",
+   "exampleVi": "Gói hàng này đâu phải của mình. Ai gửi vậy?",
    "collocations": [
-    "the sender's address",
-    "check the sender",
-    "unknown sender"
+    "Who is it from?",
+    "Who sent you this?",
+    "Where did it come from?"
+   ]
+  },
+  {
+   "w": "the sender's address",
+   "pos": "noun phrase",
+   "ipa": "/ðə ˈsendərz əˈdres/",
+   "vi": "địa chỉ người gửi",
+   "explain": "Địa chỉ email thật sự của người gửi, khác với tên hiển thị có thể bị giả mạo.",
+   "example": "The name looked right, but the sender's address was a free email account.",
+   "exampleVi": "Tên thì trông đúng, nhưng địa chỉ người gửi lại là một tài khoản email miễn phí.",
+   "collocations": [
+    "check the sender's address",
+    "the display name",
+    "a fake address"
    ]
   },
   {
@@ -153,59 +167,59 @@
    ]
   },
   {
-   "w": "locked",
-   "pos": "adjective",
-   "ipa": "/lɑːkt/",
-   "vi": "bị khóa",
-   "explain": "Không dùng được vì hệ thống đã chặn lại.",
-   "example": "My account is locked after five wrong passwords.",
-   "exampleVi": "Tài khoản của tôi bị khóa sau năm lần nhập sai mật khẩu.",
+   "w": "a common trick",
+   "pos": "noun phrase",
+   "ipa": "/ə ˌkɑːmən ˈtrɪk/",
+   "vi": "chiêu quen thuộc",
+   "explain": "Một mánh lừa đảo rất hay gặp; dùng để cảnh báo người khác.",
+   "example": "Fake delivery messages are a common trick during the holidays.",
+   "exampleVi": "Tin nhắn giao hàng giả là chiêu quen thuộc mùa lễ.",
    "collocations": [
-    "be locked",
-    "a locked account",
-    "get locked out"
-   ]
-  },
-  {
-   "w": "trick",
-   "pos": "noun",
-   "ipa": "/trɪk/",
-   "vi": "mánh khóe, chiêu lừa",
-   "explain": "Cách làm khéo léo để lừa người khác.",
-   "example": "A fake prize is an old trick to get your bank details.",
-   "exampleVi": "Giải thưởng giả là chiêu cũ để lấy thông tin ngân hàng của bạn.",
-   "collocations": [
-    "a common trick",
+    "an old trick",
     "fall for a trick",
-    "an old trick"
+    "a common scam"
    ]
   },
   {
-   "w": "panic",
-   "pos": "verb",
-   "ipa": "/ˈpænɪk/",
-   "vi": "hoảng loạn",
-   "explain": "Sợ hãi đột ngột đến mức không suy nghĩ bình tĩnh được.",
-   "example": "Don't panic if the build fails. Read the error first.",
-   "exampleVi": "Đừng hoảng nếu build bị lỗi. Đọc thông báo lỗi trước đã.",
+   "w": "click without thinking",
+   "pos": "verb phrase",
+   "ipa": "/ˈklɪk wɪˌðaʊt ˈθɪŋkɪŋ/",
+   "vi": "bấm mà không suy nghĩ",
+   "explain": "\"without + V-ing\" = làm gì mà không làm việc kia; đây là điều kẻ lừa đảo muốn bạn làm.",
+   "example": "When I'm in a hurry, I sometimes click without thinking.",
+   "exampleVi": "Lúc vội, đôi khi mình bấm mà không suy nghĩ.",
    "collocations": [
-    "don't panic",
-    "start to panic",
-    "panic and click"
+    "act without thinking",
+    "say yes without thinking",
+    "think before you click"
    ]
   },
   {
-   "w": "report",
-   "pos": "verb",
-   "ipa": "/rɪˈpɔːrt/",
-   "vi": "báo cáo, báo lại",
-   "explain": "Thông báo cho người có trách nhiệm biết về một vấn đề.",
-   "example": "Please report any strange messages to the security team.",
-   "exampleVi": "Hãy báo cho team bảo mật về bất kỳ tin nhắn lạ nào.",
+   "w": "It's good that you told me",
+   "pos": "sentence",
+   "ipa": "/ɪts ˈɡʊd ðæt juː ˈtoʊld miː/",
+   "vi": "Bạn kể với mình là tốt rồi",
+   "explain": "Câu trấn an, khen người kia đã nói ra vấn đề thay vì giấu.",
+   "example": "I broke the coffee machine. — It's good that you told me. I'll call the repair shop.",
+   "exampleVi": "Mình làm hỏng máy pha cà phê rồi. — Bạn nói với mình là tốt rồi. Để mình gọi thợ.",
    "collocations": [
-    "report a bug",
-    "report phishing",
-    "report something to someone"
+    "Thanks for telling me",
+    "I'm glad you told me",
+    "tell someone right away"
+   ]
+  },
+  {
+   "w": "report it as phishing",
+   "pos": "verb phrase",
+   "ipa": "/rɪˌpɔːrt ɪt əz ˈfɪʃɪŋ/",
+   "vi": "báo nó là email lừa đảo",
+   "explain": "Dùng chức năng báo cáo trong ứng dụng email để team bảo mật kiểm tra và chặn email đó.",
+   "example": "If an email asks for your bank details, report it as phishing.",
+   "exampleVi": "Nếu email nào hỏi thông tin ngân hàng của bạn thì báo nó là phishing.",
+   "collocations": [
+    "report it as spam",
+    "a phishing email",
+    "report a problem"
    ]
   },
   {
@@ -220,20 +234,6 @@
     "do it just to be safe",
     "just to be safe, let's",
     "back it up just to be safe"
-   ]
-  },
-  {
-   "w": "scan",
-   "pos": "verb",
-   "ipa": "/skæn/",
-   "vi": "quét (virus)",
-   "explain": "Kiểm tra máy tính hoặc file để tìm phần mềm độc hại.",
-   "example": "The antivirus scans every file you download.",
-   "exampleVi": "Phần mềm diệt virus quét mọi file bạn tải về.",
-   "collocations": [
-    "scan a laptop",
-    "scan for viruses",
-    "run a scan"
    ]
   },
   {
@@ -264,5 +264,5 @@
  },
  "author": "Claude (AI) — batch 2",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

@@ -1,0 +1,277 @@
+{
+ "id": "gen-150",
+ "area": "general",
+ "group": "intermediate",
+ "order": 250,
+ "level": "intermediate",
+ "topic": "services",
+ "title": "My shirt came back with a stain",
+ "titleVi": "Áo của tôi bị dính vết bẩn",
+ "scenario": "Khoa collects his best shirt from the dry cleaner and finds a new stain and a missing button; the owner first blames the fabric, then offers to clean it again for free.",
+ "tags": [
+  "dry cleaning",
+  "complaint",
+  "shopping",
+  "services"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Customer",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Helen",
+   "gender": "female",
+   "role": "Dry cleaner owner",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Hi there. Do you have your ticket?",
+   "vi": "Chào anh. Anh có phiếu nhận đồ không?"
+  },
+  {
+   "s": "A",
+   "en": "Here you go. It's a white shirt. I dropped it off on Monday.",
+   "vi": "Đây chị. Là một cái áo sơ mi trắng. Tôi gửi hôm thứ Hai."
+  },
+  {
+   "s": "B",
+   "en": "Here it is. You paid when you dropped it off, so you're all set.",
+   "vi": "Đây rồi. Anh trả tiền lúc gửi rồi, nên lấy về là xong."
+  },
+  {
+   "s": "A",
+   "en": "Great. But can I just check it first? I need it for a job interview tomorrow.",
+   "vi": "Tốt quá. Nhưng cho tôi xem qua trước được không? Mai tôi cần mặc đi phỏng vấn."
+  },
+  {
+   "s": "B",
+   "en": "Of course, go ahead.",
+   "vi": "Được chứ, anh cứ xem."
+  },
+  {
+   "s": "A",
+   "en": "Oh no. I'm afraid there's a problem with the shirt. There's a yellow mark on the collar.",
+   "vi": "Ôi không. Tôi e là cái áo có vấn đề rồi. Cổ áo có vết ố vàng."
+  },
+  {
+   "s": "B",
+   "en": "Let me see. Hmm, that's probably sweat. Those don't always come out.",
+   "vi": "Để tôi xem. Hừm, chắc là mồ hôi. Mấy vết đó không phải lúc nào cũng tẩy được."
+  },
+  {
+   "s": "A",
+   "en": "No, this wasn't there before. I looked carefully when I dropped it off. There was just some coffee on the sleeve.",
+   "vi": "Không, vết này trước đây không có. Lúc gửi tôi đã xem kỹ rồi. Chỉ có chút vết cà phê ở tay áo thôi."
+  },
+  {
+   "s": "B",
+   "en": "Well, sometimes old stains show up after cleaning. It depends on the fabric.",
+   "vi": "Thì đôi khi vết bẩn cũ lại hiện ra sau khi giặt. Còn tùy chất vải nữa."
+  },
+  {
+   "s": "A",
+   "en": "And a button is missing, too. Look, the second one from the top.",
+   "vi": "Còn bị mất một cái nút nữa. Chị xem, nút thứ hai từ trên xuống."
+  },
+  {
+   "s": "B",
+   "en": "Yes, I can see that. Buttons do come off in the machines sometimes.",
+   "vi": "Ừ, tôi thấy rồi. Nút áo đôi khi cũng bị bung trong máy."
+  },
+  {
+   "s": "A",
+   "en": "That's not good enough, I'm afraid. I paid for a clean shirt, and now it's worse than before.",
+   "vi": "Tôi e là nói vậy không được. Tôi trả tiền để có cái áo sạch, mà giờ nó còn tệ hơn trước."
+  },
+  {
+   "s": "B",
+   "en": "I'm sorry. I really don't think it's our fault, though.",
+   "vi": "Tôi xin lỗi. Nhưng thật sự tôi không nghĩ đó là lỗi của bên tôi."
+  },
+  {
+   "s": "A",
+   "en": "Then I'd like a refund. Or tell me, what can you do about it?",
+   "vi": "Vậy thì tôi muốn được hoàn tiền. Hoặc chị nói xem, chị có thể làm gì để giải quyết?"
+  },
+  {
+   "s": "B",
+   "en": "Okay, here's what I can do. I'll clean it again for free and sew on a new button. Ready by five.",
+   "vi": "Được rồi, tôi làm thế này nhé. Tôi giặt lại miễn phí và đơm nút mới. Năm giờ chiều là xong."
+  },
+  {
+   "s": "A",
+   "en": "By five today? I'd appreciate that. But what if the stain doesn't come out?",
+   "vi": "Năm giờ chiều nay à? Vậy thì tốt quá. Nhưng nếu vết bẩn vẫn không sạch thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Then I'll give you a full refund. Is that fair?",
+   "vi": "Thì tôi sẽ hoàn lại toàn bộ tiền cho anh. Vậy có công bằng không?"
+  },
+  {
+   "s": "A",
+   "en": "Fair enough. I'll come back at five, then.",
+   "vi": "Vậy cũng được. Năm giờ tôi quay lại."
+  },
+  {
+   "s": "B",
+   "en": "And I'll check it myself before you get here. Sorry again.",
+   "vi": "Tôi sẽ tự kiểm tra trước khi anh đến. Xin lỗi anh lần nữa."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "I'm afraid there's a problem with",
+   "pos": "sentence starter",
+   "ipa": "/aɪm əˈfreɪd ðerz ə ˈprɑːbləm wɪð/",
+   "vi": "tôi e là … có vấn đề",
+   "explain": "Cách mở đầu lịch sự khi muốn phàn nàn về một sản phẩm hay dịch vụ.",
+   "example": "I'm afraid there's a problem with my room. The shower doesn't work.",
+   "exampleVi": "Tôi e là phòng tôi có vấn đề. Vòi sen không chạy.",
+   "collocations": [
+    "there's a problem with",
+    "I'm afraid not",
+    "a problem with the order"
+   ]
+  },
+  {
+   "w": "this wasn't there before",
+   "pos": "sentence",
+   "ipa": "/ðɪs ˈwʌzənt ðer bɪˈfɔːr/",
+   "vi": "trước đây không có cái này",
+   "explain": "Chỉ ra một hư hỏng hay vết bẩn mới xuất hiện, không phải do mình.",
+   "example": "Look at this scratch on the car. This wasn't there before.",
+   "exampleVi": "Nhìn vết xước trên xe này. Trước đây không có.",
+   "collocations": [
+    "it wasn't like this before",
+    "it was fine before",
+    "brand new"
+   ]
+  },
+  {
+   "w": "dropped it off",
+   "pos": "phrasal verb",
+   "ipa": "/drɑːpt ɪt ɔːf/",
+   "vi": "đã gửi (đồ) ở đó",
+   "explain": "Mang đồ đến một nơi và để lại đó.",
+   "example": "My laptop was slow, so I dropped it off at the repair shop.",
+   "exampleVi": "Laptop mình chậm quá, nên mình đem gửi ở tiệm sửa.",
+   "collocations": [
+    "drop off the laundry",
+    "drop the kids off",
+    "pick it up later"
+   ]
+  },
+  {
+   "w": "come out",
+   "pos": "phrasal verb",
+   "ipa": "/kʌm aʊt/",
+   "vi": "(vết bẩn) được tẩy sạch",
+   "explain": "Vết bẩn biến mất sau khi giặt hoặc tẩy.",
+   "example": "I washed it twice, but the red wine didn't come out.",
+   "exampleVi": "Mình giặt hai lần mà vết rượu vang vẫn không ra.",
+   "collocations": [
+    "the stain came out",
+    "won't come out",
+    "come out in the wash"
+   ]
+  },
+  {
+   "w": "stain",
+   "pos": "noun",
+   "ipa": "/steɪn/",
+   "vi": "vết bẩn, vết ố",
+   "explain": "Vết bẩn khó tẩy trên quần áo hoặc đồ vật.",
+   "example": "There's a coffee stain on my favorite shirt.",
+   "exampleVi": "Cái áo mình thích nhất bị dính vết cà phê.",
+   "collocations": [
+    "a coffee stain",
+    "remove a stain",
+    "a stubborn stain"
+   ]
+  },
+  {
+   "w": "that's not good enough, I'm afraid",
+   "pos": "sentence",
+   "ipa": "/ðæts nɑːt ɡʊd ɪˈnʌf aɪm əˈfreɪd/",
+   "vi": "tôi e là như vậy không được",
+   "explain": "Từ chối một lời giải thích hay giải pháp chưa thỏa đáng, lịch sự nhưng cứng rắn.",
+   "example": "You want me to wait another month? That's not good enough, I'm afraid.",
+   "exampleVi": "Anh muốn tôi chờ thêm một tháng nữa à? Tôi e là như vậy không được.",
+   "collocations": [
+    "not good enough",
+    "simply not good enough",
+    "I expected better"
+   ]
+  },
+  {
+   "w": "I'd like a refund",
+   "pos": "sentence",
+   "ipa": "/aɪd laɪk ə ˈriːfʌnd/",
+   "vi": "tôi muốn được hoàn tiền",
+   "explain": "Yêu cầu trả lại tiền khi sản phẩm hay dịch vụ không như mong đợi.",
+   "example": "The headphones stopped working after a day, so I'd like a refund.",
+   "exampleVi": "Tai nghe hỏng sau một ngày, nên tôi muốn được hoàn tiền.",
+   "collocations": [
+    "a full refund",
+    "ask for a refund",
+    "get your money back"
+   ]
+  },
+  {
+   "w": "what can you do about it",
+   "pos": "question",
+   "ipa": "/wʌt kən juː duː əˈbaʊt ɪt/",
+   "vi": "anh/chị có thể làm gì để giải quyết",
+   "explain": "Yêu cầu bên kia đưa ra giải pháp cụ thể.",
+   "example": "My order is a week late. What can you do about it?",
+   "exampleVi": "Đơn hàng của tôi trễ một tuần rồi. Bên anh có thể làm gì để giải quyết?",
+   "collocations": [
+    "do something about it",
+    "there's nothing we can do",
+    "what can be done"
+   ]
+  },
+  {
+   "w": "sew on",
+   "pos": "phrasal verb",
+   "ipa": "/soʊ ɑːn/",
+   "vi": "khâu, đơm (nút)",
+   "explain": "Khâu một thứ gì đó như nút hay miếng vá lên vải.",
+   "example": "My grandmother can sew on a button in less than a minute.",
+   "exampleVi": "Bà mình đơm một cái nút chưa tới một phút.",
+   "collocations": [
+    "sew on a button",
+    "sew on a patch",
+    "sew something up"
+   ]
+  },
+  {
+   "w": "I'd appreciate that",
+   "pos": "response",
+   "ipa": "/aɪd əˈpriːʃieɪt ðæt/",
+   "vi": "vậy thì tốt quá, tôi rất cảm kích",
+   "explain": "Đáp lại lịch sự khi ai đó đề nghị giúp mình.",
+   "example": "You'll call me when it's ready? Thanks, I'd appreciate that.",
+   "exampleVi": "Khi nào xong chị gọi tôi nhé? Cảm ơn, vậy thì tốt quá.",
+   "collocations": [
+    "I'd really appreciate it",
+    "I appreciate your help",
+    "much appreciated"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

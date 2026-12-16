@@ -1,0 +1,264 @@
+{
+ "id": "gen-125",
+ "area": "general",
+ "group": "elementary",
+ "order": 225,
+ "level": "elementary",
+ "topic": "travel",
+ "title": "Has the gate changed?",
+ "titleVi": "Cổng có đổi không?",
+ "scenario": "Tuan's flight is delayed and the board shows a different gate; he asks a staff member, checks if he has time to eat, and helps a confused traveller.",
+ "tags": [
+  "airport",
+  "delay",
+  "gate change",
+  "helping"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tuan",
+   "gender": "male",
+   "role": "Passenger",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Emily",
+   "gender": "female",
+   "role": "Airport staff member",
+   "voice": "kokoro:af_heart"
+  },
+  "C": {
+   "name": "Susan",
+   "gender": "female",
+   "role": "Confused traveller",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Excuse me. My flight to Tokyo is delayed. Has the gate changed?",
+   "vi": "Xin lỗi chị. Chuyến bay đi Tokyo của tôi bị trễ. Cổng có đổi không ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Let me see your boarding pass. Yes, it's gate twenty-two now.",
+   "vi": "Cho tôi xem thẻ lên máy bay của anh. Đúng rồi, giờ là cổng hai mươi hai."
+  },
+  {
+   "s": "A",
+   "en": "Twenty-two? Is that right? My pass says fourteen.",
+   "vi": "Hai mươi hai á? Đúng không chị? Thẻ của tôi ghi cổng mười bốn."
+  },
+  {
+   "s": "B",
+   "en": "It changed an hour ago. The board is up to date.",
+   "vi": "Nó đổi từ một tiếng trước rồi. Bảng thông báo mới cập nhật đấy."
+  },
+  {
+   "s": "A",
+   "en": "I see. How long is the delay?",
+   "vi": "Tôi hiểu rồi. Trễ bao lâu vậy chị?"
+  },
+  {
+   "s": "B",
+   "en": "About ninety minutes. Boarding starts at four fifteen.",
+   "vi": "Khoảng chín mươi phút. Bốn giờ mười lăm bắt đầu lên máy bay."
+  },
+  {
+   "s": "A",
+   "en": "Do I have time to get something to eat?",
+   "vi": "Tôi có kịp đi ăn chút gì không?"
+  },
+  {
+   "s": "B",
+   "en": "Plenty of time. There's a food court next to gate twenty.",
+   "vi": "Thừa thời gian. Có khu ăn uống ngay cạnh cổng hai mươi."
+  },
+  {
+   "s": "A",
+   "en": "Great. Thank you for your help.",
+   "vi": "Tốt quá. Cảm ơn chị đã giúp."
+  },
+  {
+   "s": "C",
+   "en": "Sorry, is this the line for the Tokyo flight?",
+   "vi": "Xin lỗi, đây có phải hàng cho chuyến đi Tokyo không?"
+  },
+  {
+   "s": "A",
+   "en": "It was, but the gate changed. It's twenty-two now.",
+   "vi": "Lúc trước thì đúng, nhưng cổng đổi rồi. Giờ là cổng hai mươi hai."
+  },
+  {
+   "s": "C",
+   "en": "Oh no, really? Nobody told me.",
+   "vi": "Ôi, thật sao? Chẳng ai báo tôi cả."
+  },
+  {
+   "s": "A",
+   "en": "Me neither. I only found out from the staff.",
+   "vi": "Tôi cũng vậy. Tôi chỉ biết nhờ hỏi nhân viên."
+  },
+  {
+   "s": "C",
+   "en": "Where's gate twenty-two? This airport is so big.",
+   "vi": "Cổng hai mươi hai ở đâu nhỉ? Sân bay này rộng quá."
+  },
+  {
+   "s": "A",
+   "en": "I'm going that way. Let's go together.",
+   "vi": "Tôi cũng đi hướng đó. Mình đi cùng nhau đi."
+  },
+  {
+   "s": "C",
+   "en": "That's very kind. Sorry to bother you.",
+   "vi": "Anh tốt quá. Xin lỗi đã làm phiền anh."
+  },
+  {
+   "s": "A",
+   "en": "No worries. The delay is ninety minutes, so we can eat first.",
+   "vi": "Không sao đâu. Trễ chín mươi phút lận, nên mình ăn chút gì trước được."
+  },
+  {
+   "s": "C",
+   "en": "Ninety minutes? I didn't know that either! Food sounds good.",
+   "vi": "Chín mươi phút á? Cái đó tôi cũng không biết! Đi ăn nghe được đấy."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Has the gate changed?",
+   "pos": "question",
+   "ipa": "/hæz ðə ɡeɪt tʃeɪndʒd/",
+   "vi": "cổng có đổi không?",
+   "explain": "Thì hiện tại hoàn thành dùng để hỏi về một thay đổi vừa xảy ra.",
+   "example": "Has the gate changed? The screen says something different.",
+   "exampleVi": "Cổng có đổi không? Màn hình ghi khác rồi.",
+   "collocations": [
+    "gate change",
+    "boarding gate",
+    "go to gate ten"
+   ]
+  },
+  {
+   "w": "How long is the delay?",
+   "pos": "question",
+   "ipa": "/haʊ lɔːŋ ɪz ðə dɪˈleɪ/",
+   "vi": "trễ bao lâu?",
+   "explain": "Hỏi chuyến bay, tàu hay xe bị chậm bao lâu.",
+   "example": "The train isn't here yet. How long is the delay?",
+   "exampleVi": "Tàu chưa tới. Trễ bao lâu vậy?",
+   "collocations": [
+    "a long delay",
+    "a short delay",
+    "delayed by an hour"
+   ]
+  },
+  {
+   "w": "Do I have time to",
+   "pos": "sentence pattern",
+   "ipa": "/duː aɪ hæv taɪm tuː/",
+   "vi": "tôi có kịp ... không?",
+   "explain": "Hỏi mình có đủ thời gian làm việc gì đó không; sau to là động từ.",
+   "example": "Do I have time to buy a coffee before the bus leaves?",
+   "exampleVi": "Tôi có kịp mua ly cà phê trước khi xe chạy không?",
+   "collocations": [
+    "have time to eat",
+    "no time to",
+    "plenty of time"
+   ]
+  },
+  {
+   "w": "Is that right?",
+   "pos": "question",
+   "ipa": "/ɪz ðæt raɪt/",
+   "vi": "đúng không?",
+   "explain": "Hỏi lại khi thông tin nghe được khác với điều mình biết.",
+   "example": "You start work at seven? Is that right?",
+   "exampleVi": "Bạn bắt đầu làm lúc bảy giờ á? Đúng không?",
+   "collocations": [
+    "is that correct",
+    "that's right",
+    "are you sure"
+   ]
+  },
+  {
+   "w": "Thank you for your help",
+   "pos": "phrase",
+   "ipa": "/θæŋk juː fər jʊr help/",
+   "vi": "cảm ơn đã giúp đỡ",
+   "explain": "Lời cảm ơn lịch sự với nhân viên hoặc người lạ đã giúp mình.",
+   "example": "Thank you for your help. I found the station easily.",
+   "exampleVi": "Cảm ơn bạn đã giúp. Mình tìm thấy ga dễ dàng rồi.",
+   "collocations": [
+    "thanks for your help",
+    "thank you so much",
+    "I appreciate it"
+   ]
+  },
+  {
+   "w": "is this the line for",
+   "pos": "sentence pattern",
+   "ipa": "/ɪz ðɪs ðə laɪn fɔːr/",
+   "vi": "đây có phải hàng cho ... không?",
+   "explain": "Line (Anh-Mỹ) là hàng người xếp; tiếng Anh-Anh hay nói queue.",
+   "example": "Excuse me, is this the line for tickets?",
+   "exampleVi": "Xin lỗi, đây có phải hàng mua vé không?",
+   "collocations": [
+    "wait in line",
+    "stand in line",
+    "the line for security"
+   ]
+  },
+  {
+   "w": "Let's go together",
+   "pos": "phrase",
+   "ipa": "/lets ɡoʊ təˈɡeðər/",
+   "vi": "mình đi cùng nhau đi",
+   "explain": "Rủ người khác đi cùng khi đi chung một hướng.",
+   "example": "You're going to the library too? Let's go together.",
+   "exampleVi": "Bạn cũng đến thư viện à? Mình đi cùng nhau đi.",
+   "collocations": [
+    "go together",
+    "walk together",
+    "come with me"
+   ]
+  },
+  {
+   "w": "Sorry to bother you",
+   "pos": "phrase",
+   "ipa": "/ˈsɑːri tə ˈbɑːðər juː/",
+   "vi": "xin lỗi đã làm phiền",
+   "explain": "Câu lịch sự khi nhờ vả hoặc làm mất thời gian của người khác.",
+   "example": "Sorry to bother you, but could you take our photo?",
+   "exampleVi": "Xin lỗi làm phiền, bạn chụp giúp bọn mình tấm ảnh được không?",
+   "collocations": [
+    "bother someone",
+    "don't want to bother you",
+    "no bother"
+   ]
+  },
+  {
+   "w": "No worries",
+   "pos": "phrase",
+   "ipa": "/noʊ ˈwɜːriz/",
+   "vi": "không sao đâu",
+   "explain": "Đáp lại thân thiện khi người khác xin lỗi hoặc ngại làm phiền mình.",
+   "example": "Sorry for the late reply. — No worries.",
+   "exampleVi": "Xin lỗi trả lời muộn nhé. — Không sao đâu.",
+   "collocations": [
+    "no worries at all",
+    "no problem",
+    "it's fine"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

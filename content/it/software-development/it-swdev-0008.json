@@ -1,0 +1,279 @@
+{
+ "id": "it-swdev-0008",
+ "area": "it",
+ "group": "software-development",
+ "order": 8,
+ "level": "intermediate",
+ "topic": "software-development",
+ "title": "How long have you been stuck?",
+ "titleVi": "Em bị kẹt bao lâu rồi?",
+ "scenario": "An intern has spent a whole day on a failing local build without asking; senior developer Linh helps her debug and sets a thirty-minute rule kindly.",
+ "tags": [
+  "asking for help",
+  "mentoring",
+  "local build",
+  "npm",
+  "lock file"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Senior developer, mentor",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Developer intern",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hey Phuong, you've been staring at that terminal since this morning. How's it going?",
+   "vi": "Phương ơi, em nhìn cái terminal đó từ sáng tới giờ rồi. Sao rồi em?"
+  },
+  {
+   "s": "B",
+   "en": "Not great, to be honest. My local build keeps failing, and I can't figure out why.",
+   "vi": "Thật ra là không ổn lắm chị. Build ở máy em cứ bị lỗi mà em không hiểu tại sao."
+  },
+  {
+   "s": "A",
+   "en": "Okay. How long have you been stuck?",
+   "vi": "Ừ. Em bị kẹt bao lâu rồi?"
+  },
+  {
+   "s": "B",
+   "en": "Um, since yesterday afternoon. I didn't want to bother anyone with something so basic.",
+   "vi": "Dạ, từ chiều hôm qua. Em không muốn làm phiền ai vì chuyện cơ bản như vậy."
+  },
+  {
+   "s": "A",
+   "en": "Oh, Phuong, that's a long time. Come on, walk me through what you've tried so far.",
+   "vi": "Trời, Phương, lâu vậy rồi. Nào, kể chị nghe em đã thử những gì rồi."
+  },
+  {
+   "s": "B",
+   "en": "I deleted the node modules folder and reinstalled everything three times. I also restarted my laptop.",
+   "vi": "Em xóa thư mục node modules rồi cài lại mọi thứ ba lần. Em cũng khởi động lại laptop rồi."
+  },
+  {
+   "s": "A",
+   "en": "Good first steps. Have you tried npm ci instead of a normal install?",
+   "vi": "Mấy bước đầu vậy là đúng. Em đã thử npm ci thay vì cài kiểu bình thường chưa?",
+   "say": "Good first steps. Have you tried npm C I instead of a normal install?"
+  },
+  {
+   "s": "B",
+   "en": "I've already tried that. It fails straight away with some error about the lock file.",
+   "vi": "Em thử rồi chị. Nó báo lỗi ngay lập tức, cái gì đó về file lock."
+  },
+  {
+   "s": "A",
+   "en": "Can I see the message? Okay, it says package.json and the lock file don't match.",
+   "vi": "Cho chị xem thông báo được không? À, nó nói package.json và file lock không khớp nhau.",
+   "say": "Can I see the message? Okay, it says package dot JSON and the lock file don't match."
+  },
+  {
+   "s": "B",
+   "en": "Oh. Yesterday I added a date library. I typed it into package.json by hand.",
+   "vi": "Ơ. Hôm qua em có thêm một thư viện xử lý ngày tháng. Em gõ tay vào package.json.",
+   "say": "Oh. Yesterday I added a date library. I typed it into package dot JSON by hand."
+  },
+  {
+   "s": "A",
+   "en": "That's it, then. That command never updates the lock file, so it stops when the two files disagree.",
+   "vi": "Vậy là ra rồi. Lệnh đó không bao giờ cập nhật file lock, nên nó dừng lại khi hai file không khớp."
+  },
+  {
+   "s": "B",
+   "en": "So I should run a normal npm install once, and that updates the lock file?",
+   "vi": "Vậy em chạy npm install bình thường một lần, rồi nó sẽ cập nhật file lock hả chị?"
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Then commit both files together. See? You're on the right track. You'd already found the right error.",
+   "vi": "Đúng rồi. Sau đó commit cả hai file cùng lúc. Thấy chưa? Em đi đúng hướng mà. Em đã tìm ra đúng lỗi rồi đấy."
+  },
+  {
+   "s": "B",
+   "en": "It's building now! I can't believe I lost a whole day on that.",
+   "vi": "Build chạy rồi chị ơi! Không tin nổi em mất cả ngày vì chuyện này."
+  },
+  {
+   "s": "A",
+   "en": "It happens to everyone. But don't be afraid to ask. Let's make a simple rule for you.",
+   "vi": "Ai cũng từng bị vậy mà. Nhưng đừng ngại hỏi nhé. Mình đặt một quy tắc đơn giản cho em."
+  },
+  {
+   "s": "B",
+   "en": "Okay, what is it?",
+   "vi": "Dạ, quy tắc gì ạ?"
+  },
+  {
+   "s": "A",
+   "en": "If you're stuck for more than thirty minutes, ask. Bring what you've tried, and we'll look at it together.",
+   "vi": "Nếu em bị kẹt quá ba mươi phút thì hỏi. Mang theo những gì em đã thử, rồi mình cùng xem."
+  },
+  {
+   "s": "B",
+   "en": "Even if it's something tiny, like a typo? I was worried you'd think I'm slow.",
+   "vi": "Kể cả khi là chuyện rất nhỏ, kiểu gõ nhầm hả chị? Em sợ chị nghĩ em chậm."
+  },
+  {
+   "s": "A",
+   "en": "Especially then. No question is too small. And honestly, you figured out most of it yourself. You'll be fine.",
+   "vi": "Càng phải hỏi. Không có câu hỏi nào là quá nhỏ cả. Mà nói thật, em tự tìm ra gần hết rồi. Em sẽ ổn thôi."
+  },
+  {
+   "s": "B",
+   "en": "Thanks, Linh. Thirty minutes, then I ask. Got it.",
+   "vi": "Em cảm ơn chị Linh. Ba mươi phút, rồi hỏi. Em nhớ rồi."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "How long have you been stuck",
+   "pos": "sentence pattern",
+   "ipa": "/ˈhaʊ ˈlɔːŋ həv juː bɪn ˈstʌk/",
+   "vi": "bạn bị kẹt bao lâu rồi",
+   "explain": "Thì hiện tại hoàn thành tiếp diễn để hỏi một tình trạng đã kéo dài từ trước đến giờ.",
+   "example": "How long have you been stuck on this test?",
+   "exampleVi": "Bạn bị kẹt ở bài test này bao lâu rồi?",
+   "collocations": [
+    "be stuck on something",
+    "get stuck",
+    "stuck for hours"
+   ]
+  },
+  {
+   "w": "walk me through what you've tried so far",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwɔːk miː θruː ˈwʌt juːv ˈtraɪd ˌsoʊ ˈfɑːr/",
+   "vi": "kể tôi nghe bạn đã thử những gì",
+   "explain": "Nhờ người khác kể lại từng bước họ đã làm, rất hay dùng khi giúp debug.",
+   "example": "Before I look at the code, walk me through what you've tried so far.",
+   "exampleVi": "Trước khi mình xem code, bạn kể mình nghe bạn đã thử những gì rồi.",
+   "collocations": [
+    "walk someone through something",
+    "walk me through it",
+    "step by step"
+   ]
+  },
+  {
+   "w": "Have you tried",
+   "pos": "sentence pattern",
+   "ipa": "/həv juː ˈtraɪd/",
+   "vi": "bạn đã thử ... chưa",
+   "explain": "Cách gợi ý nhẹ nhàng một giải pháp dưới dạng câu hỏi.",
+   "example": "Have you tried clearing the browser cache?",
+   "exampleVi": "Bạn đã thử xóa cache trình duyệt chưa?",
+   "collocations": [
+    "have you tried restarting it?",
+    "try doing something",
+    "worth a try"
+   ]
+  },
+  {
+   "w": "I've already tried that",
+   "pos": "phrase",
+   "ipa": "/aɪv ɔːlˈredi ˈtraɪd ˈðæt/",
+   "vi": "tôi thử rồi",
+   "explain": "Trả lời khi người khác gợi ý một cách mà mình đã làm, nên nói thêm kết quả.",
+   "example": "I've already tried that, and the error is still the same.",
+   "exampleVi": "Mình thử rồi, mà lỗi vẫn y như cũ.",
+   "collocations": [
+    "already tried that",
+    "tried everything",
+    "no luck"
+   ]
+  },
+  {
+   "w": "You're on the right track",
+   "pos": "phrase",
+   "ipa": "/jʊr ˈɑːn ðə ˈraɪt ˈtræk/",
+   "vi": "bạn đang đi đúng hướng",
+   "explain": "Động viên người khác rằng cách họ đang làm là đúng, cứ tiếp tục.",
+   "example": "You're on the right track, the problem is somewhere in that function.",
+   "exampleVi": "Bạn đang đi đúng hướng đấy, lỗi nằm đâu đó trong hàm đó.",
+   "collocations": [
+    "on the right track",
+    "on the wrong track",
+    "keep going"
+   ]
+  },
+  {
+   "w": "Don't be afraid to ask",
+   "pos": "phrase",
+   "ipa": "/ˈdoʊnt bi əˈfreɪd tə ˈæsk/",
+   "vi": "đừng ngại hỏi",
+   "explain": "Lời khuyến khích người mới chủ động hỏi khi cần.",
+   "example": "You're new here, so don't be afraid to ask about anything.",
+   "exampleVi": "Bạn mới vào, nên có gì cứ hỏi, đừng ngại.",
+   "collocations": [
+    "don't be afraid to ask",
+    "feel free to ask",
+    "ask for help"
+   ]
+  },
+  {
+   "w": "If you're stuck for more than thirty minutes, ask",
+   "pos": "sentence pattern",
+   "ipa": "/ɪf jʊr ˈstʌk fər ˈmɔːr ðən ˈθɜːrti ˈmɪnɪts ˈæsk/",
+   "vi": "nếu bị kẹt quá ba mươi phút thì hỏi",
+   "explain": "Một quy tắc phổ biến trong team: tự thử trước, nhưng không cố quá lâu một mình.",
+   "example": "Our rule is simple: if you're stuck for more than thirty minutes, ask in the team chat.",
+   "exampleVi": "Quy tắc của team rất đơn giản: nếu bị kẹt quá ba mươi phút thì hỏi trong chat của team.",
+   "collocations": [
+    "stuck for more than an hour",
+    "the thirty-minute rule",
+    "ask early"
+   ]
+  },
+  {
+   "w": "No question is too small",
+   "pos": "phrase",
+   "ipa": "/ˈnoʊ ˈkwestʃən ɪz ˈtuː ˈsmɔːl/",
+   "vi": "không có câu hỏi nào là quá nhỏ",
+   "explain": "Câu trấn an để người khác yên tâm hỏi cả những điều cơ bản.",
+   "example": "In your first month, no question is too small.",
+   "exampleVi": "Trong tháng đầu tiên, không có câu hỏi nào là quá nhỏ cả.",
+   "collocations": [
+    "no question is too small",
+    "a silly question",
+    "there are no stupid questions"
+   ]
+  },
+  {
+   "w": "You'll be fine",
+   "pos": "phrase",
+   "ipa": "/juːl bi ˈfaɪn/",
+   "vi": "bạn sẽ ổn thôi",
+   "explain": "Câu động viên ngắn khi ai đó lo lắng.",
+   "example": "It's your first demo, but you'll be fine.",
+   "exampleVi": "Đây là buổi demo đầu tiên của bạn, nhưng bạn sẽ ổn thôi.",
+   "collocations": [
+    "you'll be fine",
+    "it'll be fine",
+    "don't worry"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "npm-ci — npm Docs",
+   "url": "https://docs.npmjs.com/cli/v10/commands/npm-ci",
+   "license": "No license stated on page — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

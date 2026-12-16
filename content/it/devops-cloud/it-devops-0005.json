@@ -133,6 +133,20 @@
    ]
   },
   {
+   "w": "Let me guess",
+   "pos": "expression",
+   "ipa": "/ˌlet miː ˈɡes/",
+   "vi": "Để mình đoán nhé",
+   "explain": "Câu mở đầu khi bạn đoán được chuyện người kia sắp nói, thường vì nó đã xảy ra nhiều lần.",
+   "example": "Let me guess. The VPN is down again?",
+   "exampleVi": "Để mình đoán nhé. VPN lại sập nữa à?",
+   "collocations": [
+    "Let me guess, you forgot?",
+    "Take a guess",
+    "my best guess"
+   ]
+  },
+  {
    "w": "re-run",
    "pos": "verb / noun",
    "ipa": "/ˌriːˈrʌn/",
@@ -147,45 +161,31 @@
    ]
   },
   {
-   "w": "trusts",
-   "pos": "verb",
-   "ipa": "/trʌsts/",
-   "vi": "tin tưởng",
-   "explain": "Tin rằng một thứ là đúng hoặc đáng tin cậy.",
-   "example": "Nobody trusts the old dashboard, because its numbers are often wrong.",
-   "exampleVi": "Không ai tin cái dashboard cũ, vì số liệu của nó hay sai.",
+   "w": "Technically yes, but",
+   "pos": "sentence pattern",
+   "ipa": "/ˈteknɪkli ˌjes bʌt/",
+   "vi": "Về lý thì được, nhưng…",
+   "explain": "Dùng khi điều gì đúng hoặc được phép về mặt kỹ thuật, nhưng làm vậy không tốt.",
+   "example": "Can I push straight to main? — Technically yes, but please open a pull request.",
+   "exampleVi": "Mình push thẳng lên main được không? — Về lý thì được, nhưng mở pull request giúp nhé.",
    "collocations": [
-    "trust the results",
-    "lose trust in",
-    "trust the tests"
+    "technically possible",
+    "Technically, it works",
+    "in theory"
    ]
   },
   {
-   "w": "suite",
-   "pos": "noun",
-   "ipa": "/swiːt/",
-   "vi": "bộ (test)",
-   "explain": "Một tập hợp nhiều test được chạy cùng nhau.",
-   "example": "Our integration suite takes twenty minutes to run.",
-   "exampleVi": "Bộ integration test của tụi mình mất hai mươi phút để chạy.",
+   "w": "on its own",
+   "pos": "phrase",
+   "ipa": "/ɑːn ɪts ˈoʊn/",
+   "vi": "riêng lẻ, một mình",
+   "explain": "Nói về việc chạy hoặc làm một thứ tách riêng, không cùng những thứ khác.",
+   "example": "The service works fine on its own, but it fails with the others.",
+   "exampleVi": "Service chạy riêng thì ổn, nhưng chạy chung với mấy cái kia thì lỗi.",
    "collocations": [
-    "test suite",
-    "run the whole suite",
-    "a regression suite"
-   ]
-  },
-  {
-   "w": "depends on",
-   "pos": "phrasal verb",
-   "ipa": "/dɪˈpendz ɑːn/",
-   "vi": "phụ thuộc vào",
-   "explain": "Cần một thứ khác thì mới hoạt động đúng.",
-   "example": "The report depends on data from three different services.",
-   "exampleVi": "Báo cáo này phụ thuộc vào dữ liệu từ ba service khác nhau.",
-   "collocations": [
-    "depend on each other",
-    "depend on the order",
-    "it depends on"
+    "run it on its own",
+    "on my own",
+    "by itself"
    ]
   },
   {
@@ -203,17 +203,17 @@
    ]
   },
   {
-   "w": "poll",
-   "pos": "verb",
-   "ipa": "/poʊl/",
-   "vi": "kiểm tra định kỳ (polling)",
-   "explain": "Hỏi đi hỏi lại trạng thái của một thứ sau mỗi khoảng thời gian.",
-   "example": "The app polls the server every five seconds for new messages.",
-   "exampleVi": "App kiểm tra server mỗi năm giây để lấy tin nhắn mới.",
+   "w": "a classic cause",
+   "pos": "noun phrase",
+   "ipa": "/ə ˌklæsɪk ˈkɔːz/",
+   "vi": "nguyên nhân kinh điển",
+   "explain": "\"classic\" ở đây nghĩa là rất điển hình, ai làm lâu cũng gặp.",
+   "example": "Time zones are a classic cause of date bugs.",
+   "exampleVi": "Múi giờ là nguyên nhân kinh điển của các bug về ngày tháng.",
    "collocations": [
-    "poll for status",
-    "poll every few seconds",
-    "poll with a timeout"
+    "a classic mistake",
+    "a common cause",
+    "the root cause"
    ]
   },
   {
@@ -243,6 +243,20 @@
     "a check that blocks merges",
     "stop blocking merges"
    ]
+  },
+  {
+   "w": "keep track of",
+   "pos": "phrasal verb",
+   "ipa": "/ˌkiːp ˈtræk əv/",
+   "vi": "theo dõi, nắm được",
+   "explain": "Theo dõi liên tục để biết tình hình của nhiều thứ, không để quên hay lẫn.",
+   "example": "We use a spreadsheet to keep track of all our API keys.",
+   "exampleVi": "Tụi mình dùng một bảng tính để theo dõi tất cả API key.",
+   "collocations": [
+    "keep track of time",
+    "lose track of",
+    "hard to keep track of"
+   ]
   }
  ],
  "sources": [
@@ -264,5 +278,5 @@
  },
  "author": "Claude (AI) — batch 2",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

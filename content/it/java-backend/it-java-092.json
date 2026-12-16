@@ -7,7 +7,7 @@
  "topic": "system-design",
  "title": "Designing an Order Management System",
  "titleVi": "Thiết kế hệ thống quản lý đơn hàng",
- "scenario": "After hundreds of orders got stuck in payment pending because an event was lost in a dual write, a tech lead and a developer redesign the order service around a transactional outbox, idempotent consumers, an orchestrated saga and an explicit state machine.",
+ "scenario": "After hundreds of orders got stuck in payment pending because the order consumer silently dropped a payment event that arrived before stock was reserved, a tech lead and a developer redesign the order service around an orchestrated saga, an explicit state machine that allows early events, partial-shipment and cancel-after-payment states, and a timeout sweeper.",
  "tags": [
   "system-design",
   "orders",
@@ -38,38 +38,28 @@
   },
   {
    "s": "B",
-   "en": "Right. The payment service committed the charge, then tried to publish the payment-succeeded event. The send timed out during a broker restart, and nothing ever retried it.",
-   "vi": "Dạ đúng. Payment service đã commit giao dịch trừ tiền, rồi mới publish event payment succeeded. Lúc đó broker đang restart nên lệnh gửi bị timeout, và không có gì retry lại nó cả."
+   "en": "Right. Inventory was slow that night, so for those orders, payment-succeeded arrived before the stock was reserved.",
+   "vi": "Dạ đúng. Tối hôm đó inventory chạy chậm, nên với những order đó, event payment succeeded tới trước khi tồn kho được giữ chỗ."
   },
   {
    "s": "A",
-   "en": "A classic dual write. And honestly, our side made it worse, because nothing in the order service notices an order sitting in one state for two days.",
-   "vi": "Đúng kiểu dual write kinh điển. Mà nói thật, phía mình còn làm nó tệ hơn, vì order service không có gì phát hiện ra một order nằm im ở một trạng thái suốt hai ngày."
+   "en": "And the handler only accepts that event in payment pending?",
+   "vi": "Và handler chỉ chấp nhận event đó khi order đang ở payment pending à?"
   },
   {
    "s": "B",
-   "en": "I was going to suggest wrapping the database commit and the Kafka send together. Couldn't we use Kafka transactions for that?",
-   "vi": "Em định đề xuất gói việc commit database và gửi Kafka lại với nhau. Mình dùng Kafka transaction cho việc đó được không chị?"
+   "en": "Yes. In any other state, it logs a warning and commits the offset. The event was consumed, then simply thrown away.",
+   "vi": "Dạ. Ở trạng thái khác thì nó chỉ log một warning rồi commit offset. Event đã được consume, rồi bị vứt đi luôn."
   },
   {
    "s": "A",
-   "en": "Not across Postgres and Kafka. Kafka's exactly-once only covers reads and writes inside Kafka. The moment a database is involved, you're back to two separate commits.",
-   "vi": "Giữa Postgres và Kafka thì không được. Exactly-once của Kafka chỉ áp dụng cho việc đọc ghi bên trong Kafka thôi. Hễ có database tham gia là em lại quay về hai lần commit riêng biệt."
+   "en": "So nothing was lost in Kafka; we dropped it ourselves. And honestly, nothing in the order service notices an order sitting in one state for two days.",
+   "vi": "Vậy là Kafka không làm mất gì cả, chính mình tự bỏ nó. Mà nói thật, order service không có gì phát hiện ra một order nằm im ở một trạng thái suốt hai ngày."
   },
   {
    "s": "B",
-   "en": "Then the outbox pattern. We write the event into an outbox table in the same local transaction, and a separate relay publishes it.",
-   "vi": "Vậy thì dùng outbox pattern. Mình ghi event vào bảng outbox trong cùng một local transaction, rồi một relay riêng sẽ publish nó."
-  },
-  {
-   "s": "A",
-   "en": "Exactly. We already run Debezium for the search index, so tailing the outbox table is cheap. The catch is that the relay can publish the same event twice.",
-   "vi": "Chính xác. Mình đang chạy Debezium cho search index rồi, nên đọc theo bảng outbox cũng chẳng tốn bao nhiêu. Có điều relay có thể publish cùng một event hai lần."
-  },
-  {
-   "s": "B",
-   "en": "Which means every consumer has to be idempotent. We'd record processed event IDs in the same transaction as the business update and skip anything we've seen.",
-   "vi": "Nghĩa là consumer nào cũng phải idempotent. Mình sẽ lưu ID của các event đã xử lý trong cùng transaction với phần cập nhật nghiệp vụ, và bỏ qua những event đã gặp rồi."
+   "en": "At least publishing isn't the problem. Every event already goes through the outbox, and our consumers are idempotent.",
+   "vi": "Ít ra phần publish không có vấn đề. Event nào cũng đã đi qua outbox, và các consumer của mình đều idempotent."
   },
   {
    "s": "A",
@@ -103,9 +93,19 @@
   },
   {
    "s": "A",
-   "en": "Let's make it an explicit state machine: an enum of states, a table of allowed transitions, and anything else throws. Plus a version column, so two consumers can't both move the same order.",
-   "say": "Let's make it an explicit state machine: an E num of states, a table of allowed transitions, and anything else throws. Plus a version column, so two consumers can't both move the same order.",
-   "vi": "Mình làm nó thành một state machine rõ ràng: một enum các trạng thái, một bảng các bước chuyển hợp lệ, còn lại thì ném exception. Thêm cột version nữa, để hai consumer không thể cùng lúc chuyển trạng thái một order."
+   "en": "Let's make it an explicit state machine: an enum of states, a table of allowed transitions, and anything else throws.",
+   "vi": "Mình làm nó thành một state machine rõ ràng: một enum các trạng thái, một bảng các bước chuyển hợp lệ, còn lại thì ném exception.",
+   "say": "Let's make it an explicit state machine: an E num of states, a table of allowed transitions, and anything else throws."
+  },
+  {
+   "s": "B",
+   "en": "And payment before stock becomes an allowed path, not an error. Plus a version column, so two consumers can't move the same order at once.",
+   "vi": "Và thanh toán trước khi giữ tồn kho sẽ là một luồng hợp lệ, không phải lỗi. Thêm cột version nữa, để hai consumer không thể cùng lúc chuyển trạng thái một order."
+  },
+  {
+   "s": "A",
+   "en": "Good. That covers the transitions.",
+   "vi": "Tốt. Vậy là ổn phần chuyển trạng thái rồi."
   },
   {
    "s": "B",
@@ -114,8 +114,18 @@
   },
   {
    "s": "A",
-   "en": "Good. So: an outbox with Debezium, idempotent consumers, an orchestrated saga, a strict state machine, and a timeout sweeper. Can you draft the state diagram by Friday?",
-   "vi": "Tốt. Vậy chốt: outbox với Debezium, consumer idempotent, saga có điều phối, state machine chặt chẽ, và job quét timeout. Em phác thảo state diagram trước thứ Sáu được không?"
+   "en": "Fine. And model the awkward cases too: a customer cancelling after payment, or an order that ships in two parts.",
+   "vi": "Được. Và mô hình hóa luôn mấy trường hợp khó: khách hủy sau khi đã thanh toán, hoặc order được giao làm hai phần."
+  },
+  {
+   "s": "B",
+   "en": "So partially shipped gets its own state, and a cancel after payment always goes through a refund.",
+   "vi": "Vậy giao một phần sẽ có trạng thái riêng, và hủy sau khi thanh toán thì luôn phải đi qua bước hoàn tiền."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. So: an orchestrated saga, a strict state machine that expects early events, and a timeout sweeper. Can you draft the state diagram by Friday?",
+   "vi": "Chính xác. Vậy chốt: saga có điều phối, state machine chặt chẽ nhưng chấp nhận event tới sớm, và job quét timeout. Em phác thảo state diagram trước thứ Sáu được không?"
   },
   {
    "s": "B",
@@ -125,30 +135,29 @@
  ],
  "vocab": [
   {
-   "w": "dual write",
-   "pos": "noun phrase",
-   "ipa": "/ˈduːəl raɪt/",
-   "vi": "ghi kép vào hai hệ thống",
-   "explain": "Ghi cùng một thay đổi vào hai nơi (như database và message broker) mà không có transaction chung, nên một bên có thể thất bại.",
-   "example": "The cache got out of sync because of a dual write that failed halfway.",
-   "exampleVi": "Cache bị lệch dữ liệu vì một lần ghi kép thất bại giữa chừng.",
+   "w": "never moved on",
+   "pos": "verb phrase",
+   "ipa": "/ˈnevər muːvd ɑːn/",
+   "vi": "không chạy tiếp, đứng yên",
+   "explain": "Nói một tiến trình hay đơn hàng bị kẹt, không sang bước tiếp theo.",
+   "example": "The ticket was approved, but the deployment never moved on to production.",
+   "exampleVi": "Ticket đã được duyệt, nhưng bản deploy không bao giờ chạy tiếp lên production.",
    "collocations": [
-    "a classic dual write",
-    "avoid dual writes",
-    "the dual write problem"
+    "move on to the next step",
+    "stuck and never moved"
    ]
   },
   {
-   "w": "outbox pattern",
-   "pos": "noun phrase",
-   "ipa": "/ˈaʊtbɑːks ˈpætərn/",
-   "vi": "mẫu thiết kế outbox",
-   "explain": "Lưu event vào một bảng outbox trong cùng transaction với dữ liệu nghiệp vụ, rồi một tiến trình khác publish nó ra broker.",
-   "example": "With the outbox pattern, an event is only published if the order really saved.",
-   "exampleVi": "Với outbox pattern, event chỉ được publish khi order thật sự đã được lưu.",
+   "w": "thrown away",
+   "pos": "verb phrase (past participle)",
+   "ipa": "/θroʊn əˈweɪ/",
+   "vi": "bị vứt đi, bị bỏ qua",
+   "explain": "Dữ liệu hay message bị bỏ đi mà không xử lý.",
+   "example": "Invalid rows were thrown away without a single log line.",
+   "exampleVi": "Các dòng không hợp lệ bị vứt đi mà không có một dòng log nào.",
    "collocations": [
-    "use the outbox pattern",
-    "implement the outbox pattern"
+    "throw away the result",
+    "silently thrown away"
    ]
   },
   {
@@ -179,9 +188,22 @@
    ]
   },
   {
+   "w": "Isn't that the point, though",
+   "pos": "sentence pattern",
+   "ipa": "/ˈɪzənt ðæt ðə pɔɪnt ðoʊ/",
+   "vi": "mục đích chẳng phải là vậy sao",
+   "explain": "Phản biện nhẹ, cho rằng điều người kia chê lại chính là mục tiêu.",
+   "example": "The tests are slow because they hit a real database. Isn't that the point, though?",
+   "exampleVi": "Test chậm vì chạy với database thật. Mục đích chẳng phải là vậy sao?",
+   "collocations": [
+    "that's the whole point",
+    "miss the point"
+   ]
+  },
+  {
    "w": "god service",
    "pos": "noun phrase",
-   "ipa": "/ɡɑːd ˈsɝːvɪs/",
+   "ipa": "/ɡɑːd ˈsɜːrvɪs/",
    "vi": "god service, service ôm đồm mọi thứ",
    "explain": "Một service biết và điều khiển quá nhiều thứ, khiến mọi thay đổi đều phải đi qua nó.",
    "example": "We split the customer module because it was turning into a god service.",
@@ -194,7 +216,7 @@
   {
    "w": "fair worry",
    "pos": "noun phrase",
-   "ipa": "/fer ˈwɝːi/",
+   "ipa": "/fer ˈwɜːri/",
    "vi": "mối lo có cơ sở",
    "explain": "Cách thừa nhận lịch sự rằng mối lo của người khác là hợp lý trước khi đưa ra quan điểm của mình.",
    "example": "Vendor lock-in is a fair worry, but the migration path is well documented.",
@@ -219,17 +241,16 @@
    ]
   },
   {
-   "w": "state machine",
-   "pos": "noun phrase",
-   "ipa": "/steɪt məˈʃiːn/",
-   "vi": "state machine, máy trạng thái",
-   "explain": "Mô hình chỉ cho phép đối tượng chuyển giữa các trạng thái theo những bước chuyển đã được định nghĩa.",
-   "example": "The refund flow is modelled as a state machine, so invalid jumps are rejected.",
-   "exampleVi": "Luồng hoàn tiền được mô hình hóa thành state machine, nên những bước nhảy không hợp lệ đều bị từ chối.",
+   "w": "anything else throws",
+   "pos": "sentence pattern",
+   "ipa": "/ˈeniθɪŋ els θroʊz/",
+   "vi": "còn lại thì ném exception",
+   "explain": "Mô tả quy tắc chặt: chỉ những trường hợp cho phép mới chạy, mọi trường hợp khác báo lỗi ngay.",
+   "example": "Only these three currencies are supported; anything else throws.",
+   "exampleVi": "Chỉ ba loại tiền này được hỗ trợ; còn lại thì ném exception.",
    "collocations": [
-    "explicit state machine",
-    "state machine transition",
-    "model it as a state machine"
+    "throw an exception",
+    "fail fast"
    ]
   },
   {
@@ -272,5 +293,5 @@
  },
  "author": "Claude (AI) — batch 3 (Java backend)",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

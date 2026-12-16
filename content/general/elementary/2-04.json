@@ -76,8 +76,8 @@
   },
   {
    "s": "B",
-   "en": "Do I need any medicine?",
-   "vi": "Tôi có cần uống thuốc không?"
+   "en": "Okay, if you say so. Do I need any medicine?",
+   "vi": "Vâng, bác sĩ đã nói vậy thì tôi nghe. Tôi có cần uống thuốc không?"
   },
   {
    "s": "A",
@@ -97,44 +97,130 @@
  ],
  "vocab": [
   {
-   "w": "cough",
-   "ipa": "/kɔːf/",
-   "vi": "ho"
+   "w": "What's the problem",
+   "pos": "question phrase",
+   "ipa": "/wʌts ðə ˈprɑːbləm/",
+   "vi": "có vấn đề gì vậy",
+   "explain": "Bác sĩ hoặc người muốn giúp hỏi mình đang gặp chuyện gì.",
+   "example": "You look upset. What's the problem?",
+   "exampleVi": "Trông bạn buồn thế. Có chuyện gì vậy?",
+   "collocations": [
+    "What's the problem?",
+    "What's wrong?",
+    "What's the matter?"
+   ]
   },
   {
    "w": "sore throat",
-   "ipa": "/sɔːr θroʊt/",
-   "vi": "đau họng"
+   "pos": "noun phrase",
+   "ipa": "/ˌsɔːr ˈθroʊt/",
+   "vi": "đau họng",
+   "explain": "Cổ họng đau rát, thường gặp khi bị cảm; nói \"have a sore throat\".",
+   "example": "I can't sing today. I've got a sore throat.",
+   "exampleVi": "Hôm nay mình không hát được. Mình bị đau họng.",
+   "collocations": [
+    "have a sore throat",
+    "a bad cough",
+    "a runny nose"
+   ]
   },
   {
-   "w": "headache",
-   "ipa": "/ˈhɛdeɪk/",
-   "vi": "đau đầu"
+   "w": "How long have you felt like this",
+   "pos": "question phrase",
+   "ipa": "/haʊ ˈlɔːŋ həv juː ˈfelt laɪk ðɪs/",
+   "vi": "anh/chị bị như vậy bao lâu rồi",
+   "explain": "Câu bác sĩ hay hỏi về thời gian bị bệnh; \"feel like this\" = cảm thấy như thế này.",
+   "example": "How long have you felt like this? Since last week?",
+   "exampleVi": "Anh bị như vậy bao lâu rồi? Từ tuần trước à?",
+   "collocations": [
+    "How long have you had it?",
+    "feel like this",
+    "for three days"
+   ]
   },
   {
-   "w": "fever",
-   "ipa": "/ˈfiːvər/",
-   "vi": "sốt"
+   "w": "Is it serious",
+   "pos": "question phrase",
+   "ipa": "/ɪz ɪt ˈsɪriəs/",
+   "vi": "có nghiêm trọng không",
+   "explain": "Hỏi xem bệnh hay vấn đề có nặng không.",
+   "example": "My cat isn't eating. Is it serious, doctor?",
+   "exampleVi": "Mèo của tôi không chịu ăn. Có nghiêm trọng không bác sĩ?",
+   "collocations": [
+    "Is it serious?",
+    "nothing serious",
+    "a serious problem"
+   ]
   },
   {
-   "w": "temperature",
-   "ipa": "/ˈtɛmprətʃər/",
-   "vi": "nhiệt độ"
+   "w": "a bad cold",
+   "pos": "noun phrase",
+   "ipa": "/ə ˌbæd ˈkoʊld/",
+   "vi": "cảm lạnh nặng",
+   "explain": "\"bad\" ở đây nghĩa là nặng; \"catch a cold\" = bị cảm.",
+   "example": "She can't come today. She has a bad cold.",
+   "exampleVi": "Hôm nay cô ấy không đến được. Cô ấy bị cảm nặng.",
+   "collocations": [
+    "catch a cold",
+    "have a bad cold",
+    "just a cold"
+   ]
   },
   {
-   "w": "medicine",
-   "ipa": "/ˈmɛdɪsən/",
-   "vi": "thuốc"
+   "w": "if you say so",
+   "pos": "expression",
+   "ipa": "/ɪf juː ˈseɪ soʊ/",
+   "vi": "anh/chị đã nói vậy thì...",
+   "explain": "Đồng ý dù hơi miễn cưỡng, vì tin lời người kia.",
+   "example": "You think it'll be sunny? Okay, if you say so.",
+   "exampleVi": "Bạn nghĩ trời sẽ nắng à? Ừ, bạn đã nói vậy thì thôi.",
+   "collocations": [
+    "Okay, if you say so.",
+    "if you insist",
+    "fair enough"
+   ]
   },
   {
    "w": "twice a day",
-   "ipa": "/twaɪs ə deɪ/",
-   "vi": "hai lần một ngày"
+   "pos": "adverb phrase",
+   "ipa": "/ˌtwaɪs ə ˈdeɪ/",
+   "vi": "hai lần một ngày",
+   "explain": "Nói số lần làm gì trong một ngày, hay dùng khi dặn uống thuốc.",
+   "example": "Brush your teeth twice a day.",
+   "exampleVi": "Đánh răng hai lần một ngày.",
+   "collocations": [
+    "once a day",
+    "twice a day after meals",
+    "three times a day"
+   ]
+  },
+  {
+   "w": "You'll feel better soon",
+   "pos": "expression",
+   "ipa": "/juːl ˌfiːl ˈbetər ˈsuːn/",
+   "vi": "anh/chị sẽ sớm khỏe thôi",
+   "explain": "Câu an ủi, động viên người đang ốm.",
+   "example": "Get some sleep. You'll feel better soon.",
+   "exampleVi": "Ngủ một chút đi. Bạn sẽ sớm khỏe thôi.",
+   "collocations": [
+    "feel better",
+    "Get well soon!",
+    "I hope you feel better."
+   ]
   },
   {
    "w": "go down",
-   "ipa": "/ɡoʊ daʊn/",
-   "vi": "giảm, hạ (sốt)"
+   "pos": "phrasal verb",
+   "ipa": "/ˌɡoʊ ˈdaʊn/",
+   "vi": "giảm, hạ xuống",
+   "explain": "Sốt, giá cả hay nhiệt độ giảm xuống.",
+   "example": "Take this, and your fever should go down tonight.",
+   "exampleVi": "Uống cái này đi, tối nay chắc sẽ hạ sốt.",
+   "collocations": [
+    "the fever goes down",
+    "prices go down",
+    "go up"
+   ]
   }
  ],
  "sources": [],
@@ -144,5 +230,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

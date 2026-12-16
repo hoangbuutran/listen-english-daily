@@ -26,13 +26,13 @@
   },
   {
    "s": "B",
-   "en": "Yes, it's in my pocket. We need milk, eggs, bread and some fruit.",
-   "vi": "Có, ở trong túi mình đây. Chúng ta cần sữa, trứng, bánh mì và ít trái cây."
+   "en": "Yes, it's right here. Not much, just breakfast stuff and some fruit.",
+   "vi": "Có, ở ngay đây. Không nhiều đâu, chỉ đồ ăn sáng với ít trái cây."
   },
   {
    "s": "A",
-   "en": "Let's get a cart. The milk and eggs are in aisle three, next to the bread.",
-   "vi": "Lấy một chiếc xe đẩy đi. Sữa và trứng ở lối đi số ba, cạnh chỗ bánh mì."
+   "en": "Let's grab a cart. Milk and eggs are in aisle three.",
+   "vi": "Lấy một xe đẩy đi. Sữa với trứng ở lối đi số ba."
   },
   {
    "s": "B",
@@ -51,8 +51,8 @@
   },
   {
    "s": "A",
-   "en": "That's cheap. Let's buy two kilos. Do we need any vegetables?",
-   "vi": "Rẻ đấy. Mua hai ký nhé. Chúng ta có cần rau không?"
+   "en": "What a deal! Let's get two kilos. Do we need any vegetables?",
+   "vi": "Hời quá! Lấy hai ký đi. Mình có cần rau không?"
   },
   {
    "s": "B",
@@ -98,43 +98,129 @@
  "vocab": [
   {
    "w": "shopping list",
-   "ipa": "/ˈʃɑːpɪŋ lɪst/",
-   "vi": "danh sách mua sắm"
+   "pos": "noun phrase",
+   "ipa": "/ˈʃɑːpɪŋ ˌlɪst/",
+   "vi": "danh sách đồ cần mua",
+   "explain": "Tờ giấy hoặc ghi chú liệt kê những thứ cần mua.",
+   "example": "I always forget something without a shopping list.",
+   "exampleVi": "Không có danh sách là mình kiểu gì cũng quên gì đó.",
+   "collocations": [
+    "make a shopping list",
+    "on the list",
+    "check the list"
+   ]
   },
   {
-   "w": "cart",
-   "ipa": "/kɑːrt/",
-   "vi": "xe đẩy hàng"
-  },
-  {
-   "w": "aisle",
-   "ipa": "/aɪl/",
-   "vi": "lối đi giữa các kệ"
+   "w": "grab a cart",
+   "pos": "verb phrase",
+   "ipa": "/ˌɡræb ə ˈkɑːrt/",
+   "vi": "lấy một xe đẩy",
+   "explain": "\"grab\" = lấy nhanh, cách nói thân mật.",
+   "example": "It's a big shop today, so grab a cart at the door.",
+   "exampleVi": "Hôm nay mua nhiều, lấy xe đẩy ở cửa nhé.",
+   "collocations": [
+    "grab a cart",
+    "grab a basket",
+    "grab a coffee"
+   ]
   },
   {
    "w": "on sale",
-   "ipa": "/ɑːn seɪl/",
-   "vi": "đang giảm giá"
+   "pos": "prepositional phrase",
+   "ipa": "/ɑːn ˈseɪl/",
+   "vi": "đang giảm giá",
+   "explain": "Được bán rẻ hơn bình thường trong một thời gian.",
+   "example": "These shoes are on sale this week.",
+   "exampleVi": "Đôi giày này tuần này đang giảm giá.",
+   "collocations": [
+    "on sale",
+    "for sale",
+    "half price"
+   ]
   },
   {
-   "w": "cheap",
-   "ipa": "/tʃiːp/",
-   "vi": "rẻ"
+   "w": "What a deal",
+   "pos": "expression",
+   "ipa": "/ˌwʌt ə ˈdiːl/",
+   "vi": "hời quá",
+   "explain": "Kêu lên khi thấy giá rất rẻ, rất có lợi.",
+   "example": "Two shirts for ten dollars? What a deal!",
+   "exampleVi": "Hai áo mười đô à? Hời quá!",
+   "collocations": [
+    "What a deal!",
+    "a good deal",
+    "a great price"
+   ]
   },
   {
-   "w": "out of",
-   "ipa": "/aʊt əv/",
-   "vi": "hết (thứ gì đó)"
+   "w": "almost out of",
+   "pos": "phrase",
+   "ipa": "/ˈɔːlmoʊst ˈaʊt əv/",
+   "vi": "sắp hết",
+   "explain": "\"be out of\" = hết; thêm \"almost\" = gần hết.",
+   "example": "We're almost out of coffee. Can you buy some?",
+   "exampleVi": "Mình sắp hết cà phê rồi. Bạn mua thêm được không?",
+   "collocations": [
+    "almost out of",
+    "run out of",
+    "out of milk"
+   ]
   },
   {
-   "w": "checkout",
-   "ipa": "/ˈtʃɛkaʊt/",
-   "vi": "quầy thanh toán"
+   "w": "Is that everything",
+   "pos": "question phrase",
+   "ipa": "/ɪz ˈðæt ˈevriθɪŋ/",
+   "vi": "đủ hết chưa",
+   "explain": "Hỏi xem đã có đủ những thứ cần chưa.",
+   "example": "Two coffees and a cake. Is that everything?",
+   "exampleVi": "Hai cà phê và một bánh. Đủ chưa ạ?",
+   "collocations": [
+    "Is that everything?",
+    "Anything else?",
+    "That's all."
+   ]
+  },
+  {
+   "w": "go to the checkout",
+   "pos": "verb phrase",
+   "ipa": "/ˌɡoʊ tə ðə ˈtʃekaʊt/",
+   "vi": "ra quầy thanh toán",
+   "explain": "\"checkout\" = quầy tính tiền trong siêu thị.",
+   "example": "Please go to the checkout near the exit.",
+   "exampleVi": "Vui lòng ra quầy thanh toán gần lối ra.",
+   "collocations": [
+    "the checkout",
+    "self-checkout",
+    "pay at the checkout"
+   ]
+  },
+  {
+   "w": "I'll be right back",
+   "pos": "expression",
+   "ipa": "/aɪl bi ˌraɪt ˈbæk/",
+   "vi": "mình quay lại ngay",
+   "explain": "Nói khi rời đi một chút rồi quay lại.",
+   "example": "Wait here. I'll be right back with the car.",
+   "exampleVi": "Đợi ở đây nhé. Mình lấy xe quay lại ngay.",
+   "collocations": [
+    "I'll be right back.",
+    "back soon",
+    "Back in a minute."
+   ]
   },
   {
    "w": "wait in line",
-   "ipa": "/weɪt ɪn laɪn/",
-   "vi": "xếp hàng chờ"
+   "pos": "verb phrase",
+   "ipa": "/ˌweɪt ɪn ˈlaɪn/",
+   "vi": "xếp hàng chờ",
+   "explain": "Đứng theo hàng để chờ đến lượt.",
+   "example": "We had to wait in line for an hour.",
+   "exampleVi": "Tụi mình phải xếp hàng chờ một tiếng.",
+   "collocations": [
+    "wait in line",
+    "stand in line",
+    "a long line"
+   ]
   }
  ],
  "sources": [],
@@ -144,5 +230,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

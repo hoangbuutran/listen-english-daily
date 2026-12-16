@@ -1,0 +1,281 @@
+{
+ "id": "it-java-107",
+ "area": "it",
+ "group": "java-backend",
+ "order": 107,
+ "level": "advanced",
+ "topic": "testing-cicd",
+ "title": "Promote or roll back?",
+ "titleVi": "Promote hay rollback?",
+ "scenario": "Thirty minutes into a canary of a new pricing service, error rate on the canary is slightly higher; the developer, an SRE and the PM decide live whether to promote, wait or roll back.",
+ "tags": [
+  "canary",
+  "deployment",
+  "rollback",
+  "incident",
+  "decision-making"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Tuấn",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Grace",
+   "gender": "female",
+   "role": "SRE",
+   "voice": "kokoro:af_heart"
+  },
+  "C": {
+   "name": "Ben",
+   "gender": "male",
+   "role": "Product manager",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Okay, we're thirty minutes into the pricing canary, at one percent of traffic. Tuan, what are we seeing?",
+   "vi": "Rồi, canary của pricing đã chạy ba mươi phút, ở mức một phần trăm traffic. Tuấn, mình đang thấy gì?"
+  },
+  {
+   "s": "A",
+   "en": "Latency matches the old version. The error rate is the odd part: zero point four percent on the canary, zero point two five on the baseline.",
+   "vi": "Latency giống hệt bản cũ. Lạ là ở tỉ lệ lỗi: canary không phẩy bốn phần trăm, còn baseline là không phẩy hai lăm."
+  },
+  {
+   "s": "C",
+   "en": "Is that a lot? Both numbers sound tiny to me.",
+   "vi": "Thế là nhiều à? Với tôi thì cả hai con số đều nhỏ xíu."
+  },
+  {
+   "s": "B",
+   "en": "In relative terms it's sixty percent higher. But the canary has only handled about four thousand requests so far.",
+   "vi": "Tính tương đối thì cao hơn sáu mươi phần trăm. Nhưng tới giờ canary mới xử lý khoảng bốn nghìn request."
+  },
+  {
+   "s": "C",
+   "en": "So is it statistically meaningful, or could it just be noise?",
+   "vi": "Vậy nó có ý nghĩa thống kê không, hay chỉ là nhiễu thôi?"
+  },
+  {
+   "s": "B",
+   "en": "Borderline. That's sixteen errors where we'd expect about ten. I wouldn't bet the launch on either reading.",
+   "vi": "Nằm ở ranh giới. Mười sáu lỗi, trong khi kỳ vọng chỉ khoảng mười. Hiểu theo hướng nào thì tôi cũng không dám đặt cược cả đợt ra mắt vào đó."
+  },
+  {
+   "s": "C",
+   "en": "The thing is, marketing starts the spring campaign tomorrow morning, and it depends on the new discount rules.",
+   "vi": "Vấn đề là sáng mai marketing bắt đầu chiến dịch mùa xuân, mà nó dựa vào các rule giảm giá mới."
+  },
+  {
+   "s": "A",
+   "en": "Let's give it ten more minutes. Meanwhile I'll break down the errors by endpoint and see if they cluster anywhere.",
+   "vi": "Cho nó thêm mười phút nữa đi. Trong lúc đó em tách lỗi theo từng endpoint xem có dồn vào chỗ nào không."
+  },
+  {
+   "s": "B",
+   "en": "Fine, but if the gap keeps growing, I'm not waiting the full ten.",
+   "vi": "Được, nhưng nếu khoảng chênh cứ tăng thì chị không đợi đủ mười phút đâu."
+  },
+  {
+   "s": "A",
+   "en": "Okay, it's not random. Almost every error is a timeout on the quote endpoint, and only for carts with a promo code.",
+   "vi": "Rồi, không phải ngẫu nhiên. Gần như mọi lỗi đều là timeout ở endpoint quote, và chỉ với giỏ hàng có mã khuyến mãi."
+  },
+  {
+   "s": "C",
+   "en": "Only promo carts? That's exactly the kind of traffic we'll get tomorrow.",
+   "vi": "Chỉ giỏ có mã khuyến mãi thôi à? Đó đúng là loại traffic mình sẽ có vào ngày mai."
+  },
+  {
+   "s": "B",
+   "en": "Then one percent is hiding the real impact. During the campaign, promo carts could be half of all quotes.",
+   "vi": "Vậy là mức một phần trăm đang che mất tác động thật. Trong chiến dịch, giỏ có mã khuyến mãi có thể chiếm một nửa số quote."
+  },
+  {
+   "s": "A",
+   "en": "My best guess is the new code calls the discount service once per item instead of once per cart. Big carts hit the timeout.",
+   "vi": "Em đoán là code mới gọi discount service cho từng món hàng thay vì một lần cho cả giỏ. Giỏ lớn là dính timeout."
+  },
+  {
+   "s": "C",
+   "en": "Can't we promote it and hotfix it tonight? Rolling back feels like losing a whole day.",
+   "vi": "Mình không promote rồi hotfix tối nay được à? Rollback cứ như mất trắng một ngày."
+  },
+  {
+   "s": "B",
+   "en": "I'd rather be safe. Promoting a known timeout right before our biggest campaign is exactly the kind of risk I'd be explaining in a postmortem.",
+   "vi": "Tôi muốn chắc ăn hơn. Promote một lỗi timeout đã biết ngay trước chiến dịch lớn nhất chính là kiểu rủi ro mà rồi tôi sẽ phải giải trình trong postmortem."
+  },
+  {
+   "s": "C",
+   "en": "Fair. You're on call, so it's your call.",
+   "vi": "Cũng đúng. Chị đang trực, nên chị quyết."
+  },
+  {
+   "s": "B",
+   "en": "We're rolling back. I'm setting the canary weight to zero now. Done, all traffic is on the stable version.",
+   "vi": "Mình rollback. Mình đang chỉnh trọng số canary về không. Xong, toàn bộ traffic đã về bản ổn định."
+  },
+  {
+   "s": "A",
+   "en": "Around twenty customers saw an error, and the app retried most of them automatically. So no harm done, really.",
+   "vi": "Khoảng hai mươi khách gặp lỗi, và app đã tự động thử lại hầu hết. Nên thật ra cũng không thiệt hại gì."
+  },
+  {
+   "s": "B",
+   "en": "Good. Let's figure out why before we try again. I don't want a second canary that fails the same way.",
+   "vi": "Tốt. Mình tìm ra nguyên nhân rồi hẵng thử lại. Chị không muốn lần canary thứ hai cũng hỏng y như vậy."
+  },
+  {
+   "s": "A",
+   "en": "I'll reproduce it in staging with large promo carts and batch the discount calls. I'll also add per-endpoint error rates to the canary checks.",
+   "vi": "Em sẽ tái hiện trên staging với giỏ lớn có mã khuyến mãi và gom các lời gọi discount lại. Em cũng sẽ thêm tỉ lệ lỗi theo từng endpoint vào phần kiểm tra canary."
+  },
+  {
+   "s": "C",
+   "en": "And I'll warn marketing that the new rules might slip a day. Better that than a broken checkout.",
+   "vi": "Còn tôi sẽ báo marketing là rule mới có thể lùi một ngày. Thà vậy còn hơn checkout bị hỏng."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "statistically meaningful",
+   "pos": "adjective phrase",
+   "ipa": "/stəˈtɪstɪkli ˈmiːnɪŋfəl/",
+   "vi": "có ý nghĩa thống kê",
+   "explain": "Khác biệt đủ lớn so với lượng dữ liệu để khó có thể chỉ là ngẫu nhiên.",
+   "example": "With only two hundred users, the drop in conversion isn't statistically meaningful yet.",
+   "exampleVi": "Mới có hai trăm người dùng thì mức giảm chuyển đổi chưa có ý nghĩa thống kê.",
+   "collocations": [
+    "statistically meaningful difference",
+    "statistically significant"
+   ]
+  },
+  {
+   "w": "noise",
+   "pos": "noun",
+   "ipa": "/nɔɪz/",
+   "vi": "nhiễu (dao động ngẫu nhiên)",
+   "explain": "Biến động ngẫu nhiên trong số liệu, không phản ánh một vấn đề thật.",
+   "example": "One slow request in a thousand is probably just noise.",
+   "exampleVi": "Một request chậm trong một nghìn chắc chỉ là nhiễu.",
+   "collocations": [
+    "just noise",
+    "signal and noise",
+    "noisy metric"
+   ]
+  },
+  {
+   "w": "borderline",
+   "pos": "adjective",
+   "ipa": "/ˈbɔːrdərlaɪn/",
+   "vi": "ở ranh giới, chưa rõ ràng",
+   "explain": "Nằm sát ngưỡng, khó kết luận theo hướng nào.",
+   "example": "The memory usage is borderline, so let's watch it for another day.",
+   "exampleVi": "Mức dùng bộ nhớ đang ở ranh giới, nên mình theo dõi thêm một ngày.",
+   "collocations": [
+    "a borderline case",
+    "borderline results"
+   ]
+  },
+  {
+   "w": "break down",
+   "pos": "phrasal verb",
+   "ipa": "/breɪk daʊn/",
+   "vi": "tách ra theo, phân tích theo",
+   "explain": "Chia một số liệu tổng thành các phần nhỏ theo một tiêu chí để thấy rõ hơn.",
+   "example": "Can you break down the latency by region?",
+   "exampleVi": "Bạn tách latency theo từng region được không?",
+   "collocations": [
+    "break down by endpoint",
+    "a breakdown by region"
+   ]
+  },
+  {
+   "w": "I'd rather be safe",
+   "pos": "expression",
+   "ipa": "/aɪd ˈræðər bi seɪf/",
+   "vi": "tôi muốn chắc ăn hơn",
+   "explain": "Chọn phương án ít rủi ro hơn dù có thể chậm hơn hoặc tốn hơn.",
+   "example": "I'd rather be safe and take a backup before the upgrade.",
+   "exampleVi": "Mình muốn chắc ăn nên sẽ backup trước khi nâng cấp.",
+   "collocations": [
+    "I'd rather be safe than sorry",
+    "better safe than sorry"
+   ]
+  },
+  {
+   "w": "it's your call",
+   "pos": "expression",
+   "ipa": "/ɪts jʊr kɔːl/",
+   "vi": "anh/chị quyết định",
+   "explain": "Trao quyền quyết định cho người có trách nhiệm.",
+   "example": "I've shared both options, but it's your call as the release owner.",
+   "exampleVi": "Tôi đã đưa ra cả hai phương án, nhưng anh là người phụ trách release nên anh quyết.",
+   "collocations": [
+    "your call",
+    "make the call"
+   ]
+  },
+  {
+   "w": "rolling back",
+   "pos": "phrasal verb",
+   "ipa": "/ˈroʊlɪŋ bæk/",
+   "vi": "quay về phiên bản trước",
+   "explain": "Đưa hệ thống trở lại phiên bản ổn định trước đó khi bản mới có vấn đề.",
+   "example": "We are rolling back the migration because the row counts do not match.",
+   "exampleVi": "Tụi mình đang rollback migration vì số dòng không khớp.",
+   "collocations": [
+    "roll back a deploy",
+    "we're rolling back",
+    "a quick rollback"
+   ]
+  },
+  {
+   "w": "no harm done",
+   "pos": "expression",
+   "ipa": "/noʊ hɑːrm dʌn/",
+   "vi": "không thiệt hại gì",
+   "explain": "Nói rằng một sự cố không gây hậu quả đáng kể.",
+   "example": "The job sent the report twice, but only to our team, so no harm done.",
+   "exampleVi": "Job gửi báo cáo hai lần, nhưng chỉ cho team mình, nên không sao cả.",
+   "collocations": [
+    "no harm done",
+    "no real harm"
+   ]
+  },
+  {
+   "w": "slip",
+   "pos": "verb",
+   "ipa": "/slɪp/",
+   "vi": "bị lùi lại, trễ hạn",
+   "explain": "Một mốc thời gian bị dời muộn hơn kế hoạch.",
+   "example": "The release might slip to next week if testing takes longer.",
+   "exampleVi": "Bản release có thể lùi sang tuần sau nếu test lâu hơn.",
+   "collocations": [
+    "slip a day",
+    "the date slipped",
+    "let it slip"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "The Site Reliability Workbook, Chapter 16: Canarying Releases",
+   "url": "https://sre.google/workbook/canarying-releases/",
+   "license": "CC BY-NC-ND 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

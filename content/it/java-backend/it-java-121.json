@@ -1,0 +1,291 @@
+{
+ "id": "it-java-121",
+ "area": "it",
+ "group": "java-backend",
+ "order": 121,
+ "level": "advanced",
+ "topic": "database",
+ "title": "Reindexing without downtime",
+ "titleVi": "Reindex không downtime",
+ "scenario": "Product search needs a new Elasticsearch mapping that folds Vietnamese accents; a developer and a search engineer plan a reindex behind an alias, with dual writes, a catch-up step for deletes and an atomic alias swap.",
+ "tags": [
+  "elasticsearch",
+  "reindex",
+  "alias",
+  "zero downtime",
+  "search"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Kate",
+   "gender": "female",
+   "role": "Search engineer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Kate, customers who type Vietnamese without the accent marks get almost nothing back. Support has been asking about it for weeks.",
+   "vi": "Kate, khách gõ tiếng Việt không dấu thì gần như chẳng tìm ra gì. Bên support hỏi chuyện này mấy tuần nay rồi."
+  },
+  {
+   "s": "B",
+   "en": "I know. The product name only uses the standard analyzer. We need ASCII folding on it, plus a second field that keeps the accents for exact matches.",
+   "vi": "Mình biết. Tên sản phẩm hiện chỉ dùng standard analyzer. Mình cần thêm ASCII folding cho nó, cộng một field thứ hai giữ nguyên dấu để khớp chính xác."
+  },
+  {
+   "s": "A",
+   "en": "Can we just update the mapping in place?",
+   "vi": "Mình sửa mapping trực tiếp luôn được không?"
+  },
+  {
+   "s": "B",
+   "en": "Not for an existing field. A different analyzer means a new index and a full reindex. That's twelve million products.",
+   "say": "Not for an existing field. A different analyzer means a new index and a full re-index. That's twelve million products.",
+   "vi": "Với field đã có thì không. Đổi analyzer nghĩa là phải tạo index mới và reindex toàn bộ. Tức là mười hai triệu sản phẩm."
+  },
+  {
+   "s": "A",
+   "en": "And it has to happen without any downtime. Search is about half our traffic.",
+   "vi": "Mà phải làm sao cho không có chút downtime nào. Search chiếm khoảng một nửa traffic của mình."
+  },
+  {
+   "s": "B",
+   "en": "That's the plan. We build version two next to the old index and switch an alias when it's ready. Walk me through how the app finds the index today.",
+   "vi": "Kế hoạch là vậy. Mình dựng phiên bản hai bên cạnh index cũ và chuyển alias khi xong. Bạn kể mình nghe hiện giờ app tìm tới index bằng cách nào."
+  },
+  {
+   "s": "A",
+   "en": "It uses the name products directly. I tried adding an alias last month, and Elasticsearch refused, something about an index with the same name.",
+   "vi": "Nó dùng thẳng tên products. Tháng trước mình thử thêm alias thì Elasticsearch từ chối, kiểu như đã có index trùng tên."
+  },
+  {
+   "s": "B",
+   "en": "That would explain it. An alias can't share a name with an existing index. So step one is a small deploy: the app goes through a new alias, pointing at the old index.",
+   "vi": "Vậy là rõ rồi. Alias không được trùng tên với index đang có. Nên bước một là một lần deploy nhỏ: app đi qua một alias mới, trỏ vào index cũ."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Then we copy everything into version two. But prices and stock change all day. What happens to updates during the copy?",
+   "vi": "Ok. Sau đó mình copy hết sang phiên bản hai. Nhưng giá và tồn kho thay đổi cả ngày. Các cập nhật trong lúc copy thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "Dual writes. Before the copy starts, the indexer writes every change to both indexes. The reindex runs with op type create, so it never overwrites a newer document.",
+   "say": "Dual writes. Before the copy starts, the indexer writes every change to both indexes. The re-index runs with op type create, so it never overwrites a newer document.",
+   "vi": "Ghi song song. Trước khi bắt đầu copy, indexer ghi mọi thay đổi vào cả hai index. Reindex chạy với op type create, nên nó không bao giờ ghi đè lên document mới hơn."
+  },
+  {
+   "s": "A",
+   "en": "Sounds solid. What could go wrong?",
+   "vi": "Nghe chắc đấy. Có thể hỏng ở đâu?"
+  },
+  {
+   "s": "B",
+   "en": "Deletes. If a product is deleted during the copy, the reindex can bring the old version back. So at the end, a catch-up step replays every delete since the start.",
+   "say": "Deletes. If a product is deleted during the copy, the re-index can bring the old version back. So at the end, a catch-up step replays every delete since the start.",
+   "vi": "Lệnh xóa. Nếu một sản phẩm bị xóa trong lúc copy, reindex có thể đưa phiên bản cũ trở lại. Nên ở cuối, một bước bù sẽ chạy lại mọi lệnh xóa kể từ lúc bắt đầu."
+  },
+  {
+   "s": "A",
+   "en": "Let me double-check that the deletes are even on the product events topic. Yes, they are, so we can replay them from a timestamp.",
+   "vi": "Để mình kiểm tra lại xem lệnh xóa có nằm trên topic product events không. Có rồi, vậy mình replay được từ một mốc thời gian."
+  },
+  {
+   "s": "B",
+   "en": "Good. Then we compare document counts and run our top hundred queries against both indexes. If the results look right, we swap the alias.",
+   "vi": "Tốt. Sau đó mình so số lượng document và chạy một trăm câu truy vấn phổ biến nhất trên cả hai index. Nếu kết quả ổn thì mình chuyển alias."
+  },
+  {
+   "s": "A",
+   "en": "Is the swap instant? I don't want users hitting an empty index for even a second.",
+   "vi": "Việc chuyển có tức thì không? Mình không muốn người dùng rơi vào một index rỗng, dù chỉ một giây."
+  },
+  {
+   "s": "B",
+   "en": "It's one atomic request: remove the alias from the old index and add it to the new one. Nobody sees anything in between.",
+   "vi": "Đó là một request atomic: gỡ alias khỏi index cũ và gắn vào index mới. Không ai thấy trạng thái ở giữa cả."
+  },
+  {
+   "s": "A",
+   "en": "And if the new analyzer makes the results worse, we just swap back?",
+   "vi": "Còn nếu analyzer mới làm kết quả tệ hơn thì mình chuyển ngược lại là xong?"
+  },
+  {
+   "s": "B",
+   "en": "Exactly. We keep the old index and the dual writes for a week, so rolling back is one more alias swap.",
+   "vi": "Chính xác. Mình giữ index cũ và việc ghi song song trong một tuần, nên rollback chỉ là thêm một lần chuyển alias."
+  },
+  {
+   "s": "A",
+   "en": "Twelve million documents in production still makes me nervous. Let's do a dry run first, on staging, with a copy of the real catalog.",
+   "vi": "Mười hai triệu document trên production vẫn làm mình hồi hộp. Mình chạy thử trước đã, trên staging, với một bản sao của catalog thật."
+  },
+  {
+   "s": "B",
+   "en": "Agreed. Better safe than sorry. It'll also tell us how long the reindex takes, so we can pick a quiet night.",
+   "say": "Agreed. Better safe than sorry. It'll also tell us how long the re-index takes, so we can pick a quiet night.",
+   "vi": "Đồng ý. Cẩn tắc vô áy náy. Chạy thử cũng cho mình biết reindex mất bao lâu, để chọn một đêm ít traffic."
+  },
+  {
+   "s": "A",
+   "en": "I'll prepare the alias deploy tomorrow, and we'll book the dry run for Thursday.",
+   "vi": "Ngày mai mình chuẩn bị bản deploy alias, và mình chốt lịch chạy thử vào thứ Năm."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "without any downtime",
+   "pos": "prepositional phrase",
+   "ipa": "/wɪˈðaʊt ˌeni ˈdaʊntaɪm/",
+   "vi": "không có chút downtime nào",
+   "explain": "Làm một thay đổi mà hệ thống vẫn chạy bình thường, người dùng không bị gián đoạn.",
+   "example": "We moved the payment database without any downtime.",
+   "exampleVi": "Bọn mình chuyển database thanh toán mà không có chút downtime nào.",
+   "collocations": [
+    "zero downtime",
+    "planned downtime",
+    "minimize downtime"
+   ]
+  },
+  {
+   "w": "in place",
+   "pos": "adverb phrase",
+   "ipa": "/ɪn ˈpleɪs/",
+   "vi": "trực tiếp tại chỗ (không tạo cái mới)",
+   "explain": "Sửa một thứ ngay trên chính nó thay vì tạo bản mới rồi thay thế.",
+   "example": "You can't change the column type in place on a table that big.",
+   "exampleVi": "Với bảng lớn như vậy thì không đổi kiểu cột tại chỗ được.",
+   "collocations": [
+    "update in place",
+    "an in-place upgrade",
+    "edit in place"
+   ]
+  },
+  {
+   "w": "Walk me through",
+   "pos": "sentence pattern",
+   "ipa": "/ˌwɔːk mi ˈθruː/",
+   "vi": "kể/giải thích từng bước cho mình",
+   "explain": "Nhờ người khác giải thích chi tiết một quy trình theo thứ tự.",
+   "example": "Walk me through what happens when a payment fails.",
+   "exampleVi": "Bạn giải thích từng bước cho mình chuyện gì xảy ra khi thanh toán thất bại.",
+   "collocations": [
+    "walk someone through",
+    "walk me through it",
+    "a step-by-step walkthrough"
+   ]
+  },
+  {
+   "w": "dual writes",
+   "pos": "noun phrase",
+   "ipa": "/ˌduːəl ˈraɪts/",
+   "vi": "ghi song song (vào hai nơi)",
+   "explain": "Ghi cùng một thay đổi vào cả hệ thống cũ và mới trong lúc chuyển đổi.",
+   "example": "We kept dual writes on for a week before turning off the old table.",
+   "exampleVi": "Bọn mình giữ chế độ ghi song song một tuần trước khi tắt bảng cũ.",
+   "collocations": [
+    "enable dual writes",
+    "turn off dual writes",
+    "dual writes during migration"
+   ]
+  },
+  {
+   "w": "What could go wrong?",
+   "pos": "question",
+   "ipa": "/wʌt kʊd ɡoʊ ˈrɔːŋ/",
+   "vi": "có thể hỏng ở đâu?",
+   "explain": "Câu hỏi để chủ động tìm rủi ro trước khi làm.",
+   "example": "Before we run the script on all accounts, what could go wrong?",
+   "exampleVi": "Trước khi chạy script cho tất cả tài khoản, có thể hỏng ở đâu?",
+   "collocations": [
+    "what can go wrong",
+    "if anything goes wrong",
+    "go wrong"
+   ]
+  },
+  {
+   "w": "catch-up step",
+   "pos": "noun phrase",
+   "ipa": "/ˈkætʃ ʌp ˌstep/",
+   "vi": "bước bù, bước đuổi kịp",
+   "explain": "Bước xử lý bù các thay đổi xảy ra trong lúc đang chuyển dữ liệu.",
+   "example": "The catch-up step only took a few seconds because the copy was fast.",
+   "exampleVi": "Bước bù chỉ mất vài giây vì lúc copy chạy nhanh.",
+   "collocations": [
+    "run a catch-up step",
+    "catch up on changes",
+    "catch-up job"
+   ]
+  },
+  {
+   "w": "swap the alias",
+   "pos": "verb phrase",
+   "ipa": "/ˌswɑːp ði ˈeɪliəs/",
+   "vi": "chuyển alias",
+   "explain": "Đổi alias từ index cũ sang index mới để ứng dụng dùng dữ liệu mới.",
+   "example": "We swap the alias at two in the morning, when traffic is lowest.",
+   "exampleVi": "Bọn mình chuyển alias lúc hai giờ sáng, khi traffic thấp nhất.",
+   "collocations": [
+    "an atomic swap",
+    "swap back",
+    "point the alias at"
+   ]
+  },
+  {
+   "w": "Let's do a dry run first",
+   "pos": "sentence pattern",
+   "ipa": "/lets ˌduː ə ˈdraɪ rʌn fɜːrst/",
+   "vi": "mình chạy thử trước đã",
+   "explain": "Đề nghị chạy thử trong môi trường an toàn trước khi làm thật.",
+   "example": "The migration touches every customer. Let's do a dry run first.",
+   "exampleVi": "Migration này đụng tới mọi khách hàng. Mình chạy thử trước đã.",
+   "collocations": [
+    "a dry run",
+    "run it in dry-run mode",
+    "rehearse the release"
+   ]
+  },
+  {
+   "w": "Better safe than sorry",
+   "pos": "idiom",
+   "ipa": "/ˌbetər ˈseɪf ðən ˈsɑːri/",
+   "vi": "cẩn tắc vô áy náy",
+   "explain": "Thà cẩn thận thêm một chút còn hơn gặp rắc rối sau.",
+   "example": "I'll take a backup before the upgrade. Better safe than sorry.",
+   "exampleVi": "Mình sẽ backup trước khi nâng cấp. Cẩn tắc vô áy náy.",
+   "collocations": [
+    "play it safe",
+    "just to be safe",
+    "err on the side of caution"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Aliases | Elastic Docs",
+   "url": "https://www.elastic.co/docs/manage-data/data-store/aliases",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Reindex documents | Elasticsearch API",
+   "url": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-reindex",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

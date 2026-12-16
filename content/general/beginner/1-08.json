@@ -27,7 +27,7 @@
   {
    "s": "B",
    "en": "Hello. Can I have a coffee, please?",
-   "vi": "Chào chị. Cho tôi một ly cà phê nhé."
+   "vi": "Chào em. Cho tôi một ly cà phê nhé."
   },
   {
    "s": "A",
@@ -67,7 +67,7 @@
   {
    "s": "B",
    "en": "So that's seven dollars. Here you are.",
-   "vi": "Vậy là bảy đô la. Tiền đây chị."
+   "vi": "Vậy là bảy đô la. Tiền đây em."
   },
   {
    "s": "A",
@@ -98,43 +98,129 @@
  "vocab": [
   {
    "w": "What would you like?",
-   "ipa": "/wʌt wʊd juː laɪk/",
-   "vi": "Bạn muốn dùng gì?"
+   "pos": "phrase",
+   "ipa": "/ˌwʌt wʊd juː ˈlaɪk/",
+   "vi": "Anh/chị muốn dùng gì?",
+   "explain": "Câu nhân viên hỏi khách muốn gọi món gì, rất lịch sự.",
+   "example": "Hi there! What would you like for dinner tonight?",
+   "exampleVi": "Chào bạn! Tối nay bạn muốn ăn gì?",
+   "collocations": [
+    "What would you like?",
+    "What would you like to drink?",
+    "I'd like…"
+   ]
   },
   {
    "w": "Can I have",
-   "ipa": "/kæn aɪ hæv/",
-   "vi": "cho tôi xin"
+   "pos": "phrase",
+   "ipa": "/kən aɪ ˈhæv/",
+   "vi": "Cho tôi …",
+   "explain": "Cách gọi món hoặc xin thứ gì đó một cách lịch sự.",
+   "example": "Can I have a bottle of water, please?",
+   "exampleVi": "Cho tôi một chai nước nhé.",
+   "collocations": [
+    "Can I have…, please?",
+    "Could I have…?",
+    "I'll have…"
+   ]
   },
   {
-   "w": "iced",
-   "ipa": "/aɪst/",
-   "vi": "có đá, lạnh"
+   "w": "Hot or iced?",
+   "pos": "phrase",
+   "ipa": "/ˈhɑːt ɔːr ˈaɪst/",
+   "vi": "Nóng hay đá?",
+   "explain": "Câu nhân viên hỏi khách muốn đồ uống nóng hay có đá.",
+   "example": "Two green teas, please. — Sure. Hot or iced?",
+   "exampleVi": "Cho hai trà xanh. — Vâng. Nóng hay đá ạ?",
+   "collocations": [
+    "hot or iced",
+    "iced coffee",
+    "hot tea"
+   ]
   },
   {
-   "w": "sugar",
-   "ipa": "/ˈʃʊɡər/",
-   "vi": "đường"
-  },
-  {
-   "w": "cake",
-   "ipa": "/keɪk/",
-   "vi": "bánh ngọt"
-  },
-  {
-   "w": "How much is it?",
-   "ipa": "/haʊ mʌtʃ ɪz ɪt/",
-   "vi": "Cái này bao nhiêu tiền?"
-  },
-  {
-   "w": "Here you are",
-   "ipa": "/hɪr juː ɑːr/",
-   "vi": "Của bạn đây"
+   "w": "with milk, but no sugar",
+   "pos": "phrase",
+   "ipa": "/wɪð ˈmɪlk bət ˌnoʊ ˈʃʊɡər/",
+   "vi": "có sữa nhưng không đường",
+   "explain": "Cách nói rõ mình muốn đồ uống pha thế nào.",
+   "example": "I'll have a tea with milk, but no sugar, please.",
+   "exampleVi": "Cho tôi một trà sữa nhưng không đường nhé.",
+   "collocations": [
+    "with milk",
+    "no sugar",
+    "less sugar"
+   ]
   },
   {
    "w": "For here or to go?",
-   "ipa": "/fɔːr hɪr ɔːr tə ɡoʊ/",
-   "vi": "Dùng ở đây hay mang đi?"
+   "pos": "phrase",
+   "ipa": "/fɔːr ˈhɪr ɔːr tə ˈɡoʊ/",
+   "vi": "Dùng ở đây hay mang đi?",
+   "explain": "Câu nhân viên hỏi khách ngồi lại hay mang đồ đi.",
+   "example": "One sandwich. — For here or to go? — To go, please.",
+   "exampleVi": "Một bánh mì kẹp. — Dùng ở đây hay mang đi? — Mang đi nhé.",
+   "collocations": [
+    "for here",
+    "to go",
+    "take away"
+   ]
+  },
+  {
+   "w": "I'm waiting for a friend",
+   "pos": "phrase",
+   "ipa": "/aɪm ˈweɪtɪŋ fɔːr ə ˈfrend/",
+   "vi": "Tôi đang đợi một người bạn",
+   "explain": "'wait for + người' là đợi ai đó.",
+   "example": "Can I sit here? I'm waiting for a friend.",
+   "exampleVi": "Tôi ngồi đây được không? Tôi đang đợi một người bạn.",
+   "collocations": [
+    "wait for a friend",
+    "wait for the bus",
+    "I'm waiting for you"
+   ]
+  },
+  {
+   "w": "something to eat",
+   "pos": "phrase",
+   "ipa": "/ˈsʌmθɪŋ tə ˈiːt/",
+   "vi": "cái gì đó để ăn",
+   "explain": "Hỏi hoặc nói về việc muốn ăn chút gì.",
+   "example": "I'm hungry. Let's get something to eat.",
+   "exampleVi": "Mình đói rồi. Đi kiếm gì ăn đi.",
+   "collocations": [
+    "something to eat",
+    "something to drink",
+    "a bite to eat"
+   ]
+  },
+  {
+   "w": "Here you are",
+   "pos": "phrase",
+   "ipa": "/ˈhɪr juː ˌɑːr/",
+   "vi": "Đây ạ / Của bạn đây",
+   "explain": "Câu nói khi đưa tiền hoặc đưa đồ cho ai đó.",
+   "example": "Can I see your ticket? — Sure, here you are.",
+   "exampleVi": "Cho tôi xem vé của anh? — Vâng, đây ạ.",
+   "collocations": [
+    "Here you are",
+    "Here you go",
+    "Here it is"
+   ]
+  },
+  {
+   "w": "take a seat",
+   "pos": "phrase",
+   "ipa": "/ˌteɪk ə ˈsiːt/",
+   "vi": "ngồi xuống, mời ngồi",
+   "explain": "Cách mời ai đó ngồi một cách lịch sự.",
+   "example": "The doctor will see you soon. Please take a seat.",
+   "exampleVi": "Bác sĩ sẽ khám cho anh ngay. Mời anh ngồi.",
+   "collocations": [
+    "Please take a seat",
+    "have a seat",
+    "Is this seat free?"
+   ]
   }
  ],
  "sources": [],
@@ -144,5 +230,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

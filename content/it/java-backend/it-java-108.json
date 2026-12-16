@@ -1,0 +1,302 @@
+{
+ "id": "it-java-108",
+ "area": "it",
+ "group": "java-backend",
+ "order": 108,
+ "level": "advanced",
+ "topic": "messaging",
+ "title": "A renamed field broke two consumers",
+ "titleVi": "Một field bị đổi tên làm hỏng hai consumer",
+ "scenario": "A producer renames a field in an Avro event and two consumers start failing; the team rolls back, drains the dead letter topic with a reader alias, and agrees on Schema Registry compatibility rules and a two-step rename.",
+ "tags": [
+  "kafka",
+  "avro",
+  "schema registry",
+  "compatibility",
+  "incident"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Tech lead",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Order service developer",
+   "voice": "kokoro:am_michael"
+  },
+  "C": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Billing developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "C",
+   "en": "Sarah, billing and loyalty both started failing about forty minutes ago. Every OrderPlaced event is going straight to the dead letter topic.",
+   "say": "Sarah, billing and loyalty both started failing about forty minutes ago. Every order placed event is going straight to the dead letter topic.",
+   "vi": "Sarah, billing và loyalty cùng bắt đầu lỗi từ khoảng bốn mươi phút trước. Event OrderPlaced nào cũng bị đẩy thẳng vào dead letter topic."
+  },
+  {
+   "s": "A",
+   "en": "Both at once? Khoa, your team deployed the order service this morning. What changed?",
+   "vi": "Cả hai cùng lúc à? Khoa, sáng nay team bạn deploy order service. Có gì thay đổi vậy?"
+  },
+  {
+   "s": "B",
+   "en": "Mostly cleanup. We renamed customerId to buyerId in the event schema, because that field holds business accounts now, too.",
+   "say": "Mostly cleanup. We renamed customer ID to buyer ID in the event schema, because that field holds business accounts now, too.",
+   "vi": "Chủ yếu là dọn dẹp. Bọn mình đổi tên customerId thành buyerId trong schema của event, vì giờ field đó chứa cả tài khoản doanh nghiệp nữa."
+  },
+  {
+   "s": "C",
+   "en": "That would explain it. Our reader schema still asks for customerId with no default, so the record can't be resolved at all.",
+   "say": "That would explain it. Our reader schema still asks for customer ID with no default, so the record can't be resolved at all.",
+   "vi": "Vậy là rõ rồi. Reader schema bên mình vẫn đòi customerId và không có default, nên hoàn toàn không resolve được record."
+  },
+  {
+   "s": "B",
+   "en": "But the registry accepted the new schema. I assumed it would reject anything incompatible.",
+   "vi": "Nhưng registry vẫn nhận schema mới mà. Mình cứ tưởng nó sẽ chặn mọi thứ không tương thích."
+  },
+  {
+   "s": "A",
+   "en": "It should have, unless someone set that subject's compatibility to NONE.",
+   "say": "It should have, unless someone set that subject's compatibility to none.",
+   "vi": "Đáng lẽ là vậy, trừ khi có ai đó đặt compatibility của subject đó thành NONE."
+  },
+  {
+   "s": "C",
+   "en": "Someone did, last spring, during the payments hotfix. It was never switched back.",
+   "vi": "Có người đặt thật, hồi mùa xuân năm nay, lúc làm hotfix cho payments. Rồi không ai đổi lại."
+  },
+  {
+   "s": "A",
+   "en": "Okay, damage first, rules later. How many events are affected?",
+   "vi": "Ok, xử lý thiệt hại trước, quy tắc tính sau. Bao nhiêu event bị ảnh hưởng?"
+  },
+  {
+   "s": "C",
+   "en": "About eighteen hundred so far. They're all parked in the dead letter topic, so nothing's lost, just delayed.",
+   "vi": "Tới giờ khoảng một nghìn tám trăm. Tất cả đang nằm trong dead letter topic, nên không mất gì, chỉ bị chậm thôi."
+  },
+  {
+   "s": "A",
+   "en": "Good. Let's roll it back first. Khoa, redeploy the previous version, so new events go out with the old schema again.",
+   "vi": "Tốt. Rollback trước đã. Khoa, deploy lại bản trước đi, để event mới lại dùng schema cũ."
+  },
+  {
+   "s": "B",
+   "en": "On it. Wouldn't that leave the eighteen hundred events stuck with the new field name, though?",
+   "vi": "Mình làm ngay. Nhưng làm vậy thì một nghìn tám trăm event kia vẫn kẹt với tên field mới, đúng không?"
+  },
+  {
+   "s": "C",
+   "en": "It would, but a reader field can declare an alias. If customerId lists buyerId as an alias, we can replay them.",
+   "say": "It would, but a reader field can declare an alias. If customer ID lists buyer ID as an alias, we can replay them.",
+   "vi": "Đúng vậy, nhưng field bên reader có thể khai báo alias. Nếu customerId có alias là buyerId thì bọn mình replay lại được."
+  },
+  {
+   "s": "A",
+   "en": "Then ship the alias in both consumers and replay the dead letter topic. And we need a rule for this. One setting shouldn't be able to break two teams.",
+   "vi": "Vậy thêm alias vào cả hai consumer rồi replay dead letter topic. Và mình cần một quy tắc cho chuyện này. Một cái setting không thể làm hỏng cả hai team được."
+  },
+  {
+   "s": "B",
+   "en": "So what you're saying is, nobody renames a field in one step anymore?",
+   "vi": "Tức là ý bạn là từ giờ không ai được đổi tên field trong một bước nữa?"
+  },
+  {
+   "s": "A",
+   "en": "Right. Add buyerId with a default, give customerId a default too, write both for a while, move the consumers over, and only then drop the old one.",
+   "say": "Right. Add buyer ID with a default, give customer ID a default too, write both for a while, move the consumers over, and only then drop the old one.",
+   "vi": "Đúng. Thêm buyerId có default, gán default cho cả customerId, ghi cả hai field một thời gian, chuyển các consumer sang, rồi mới bỏ field cũ."
+  },
+  {
+   "s": "C",
+   "en": "And set the subject to FULL, so the registry checks both directions: new readers on old data, and old readers on new data.",
+   "say": "And set the subject to full, so the registry checks both directions: new readers on old data, and old readers on new data.",
+   "vi": "Và đặt subject thành FULL, để registry kiểm tra cả hai chiều: reader mới đọc dữ liệu cũ, và reader cũ đọc dữ liệu mới."
+  },
+  {
+   "s": "B",
+   "en": "Isn't FULL a bit strict? We add fields almost every sprint.",
+   "say": "Isn't full a bit strict? We add fields almost every sprint.",
+   "vi": "FULL có hơi chặt quá không? Bọn mình gần như sprint nào cũng thêm field."
+  },
+  {
+   "s": "A",
+   "en": "Adding optional fields with defaults still passes. It only blocks the changes that would have broken someone anyway.",
+   "vi": "Thêm field optional có default thì vẫn qua. Nó chỉ chặn những thay đổi đằng nào cũng làm hỏng ai đó thôi."
+  },
+  {
+   "s": "B",
+   "en": "Fair. We should also run the check in CI before merge, instead of finding out in production.",
+   "vi": "Hợp lý. Bọn mình cũng nên chạy bước kiểm tra đó trong CI trước khi merge, thay vì tới production mới biết."
+  },
+  {
+   "s": "C",
+   "en": "The Schema Registry Maven plugin has a goal for that. Let me double-check the name, but I think it's test-compatibility.",
+   "say": "The Schema Registry Maven plug-in has a goal for that. Let me double-check the name, but I think it's test compatibility.",
+   "vi": "Maven plugin của Schema Registry có sẵn một goal cho việc đó. Để mình kiểm tra lại tên, nhưng mình nghĩ là test-compatibility."
+  },
+  {
+   "s": "A",
+   "en": "Good. Next steps: Khoa rolls back now, Daniel ships the alias and replays, and I'll write the rule and lock the subject settings.",
+   "vi": "Tốt. Các bước tiếp theo: Khoa rollback ngay, Daniel thêm alias rồi replay, còn mình sẽ viết quy tắc và khóa cấu hình của subject."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "That would explain it",
+   "pos": "sentence pattern",
+   "ipa": "/ðæt wʊd ɪkˈspleɪn ɪt/",
+   "vi": "vậy là rõ rồi, thảo nào",
+   "explain": "Câu nói khi một thông tin mới giải thích được vấn đề đang gặp.",
+   "example": "The certificate expired at midnight? That would explain it.",
+   "exampleVi": "Chứng chỉ hết hạn lúc nửa đêm à? Thảo nào.",
+   "collocations": [
+    "that would explain a lot",
+    "that explains it",
+    "that might explain why"
+   ]
+  },
+  {
+   "w": "dead letter topic",
+   "pos": "noun phrase",
+   "ipa": "/ˌded ˈletər ˈtɑːpɪk/",
+   "vi": "dead letter topic, topic chứa message lỗi",
+   "explain": "Topic riêng để chứa các message không xử lý được, để xem xét và replay sau.",
+   "example": "We check the dead letter topic every morning before standup.",
+   "exampleVi": "Sáng nào bọn mình cũng xem dead letter topic trước buổi standup.",
+   "collocations": [
+    "send to the dead letter topic",
+    "replay the dead letter topic",
+    "monitor the dead letter topic"
+   ]
+  },
+  {
+   "w": "resolved",
+   "pos": "verb",
+   "ipa": "/rɪˈzɑːlvd/",
+   "vi": "được đối chiếu và đọc được (theo schema)",
+   "explain": "Trong Avro: khớp schema của bên ghi với schema của bên đọc để đọc được dữ liệu.",
+   "example": "Without the writer's schema, the consumer can't resolve the record.",
+   "exampleVi": "Không có schema của bên ghi thì consumer không đọc được record.",
+   "collocations": [
+    "schema resolution",
+    "resolve against the reader schema",
+    "fail to resolve"
+   ]
+  },
+  {
+   "w": "switched back",
+   "pos": "phrasal verb",
+   "ipa": "/swɪtʃt ˈbæk/",
+   "vi": "đổi lại như cũ",
+   "explain": "Trả một cấu hình hoặc trạng thái về như trước khi thay đổi.",
+   "example": "The feature flag was switched back after the error rate jumped.",
+   "exampleVi": "Feature flag đã được đổi lại sau khi tỉ lệ lỗi tăng vọt.",
+   "collocations": [
+    "switch back to",
+    "switch it back",
+    "never switched back"
+   ]
+  },
+  {
+   "w": "Let's roll it back first",
+   "pos": "sentence pattern",
+   "ipa": "/lets roʊl ɪt ˈbæk fɜːrst/",
+   "vi": "rollback trước đã",
+   "explain": "Ưu tiên quay về bản ổn định để dừng thiệt hại, rồi mới điều tra kỹ.",
+   "example": "The checkout page is broken for everyone. Let's roll it back first and debug later.",
+   "exampleVi": "Trang thanh toán đang hỏng với mọi người. Rollback trước đã rồi debug sau.",
+   "collocations": [
+    "roll back a deploy",
+    "roll back to the previous version",
+    "a quick rollback"
+   ]
+  },
+  {
+   "w": "So what you're saying is",
+   "pos": "sentence pattern",
+   "ipa": "/soʊ wʌt jʊr ˈseɪɪŋ ɪz/",
+   "vi": "tức là ý bạn là...",
+   "explain": "Mẫu câu để tóm lại ý người khác và kiểm tra mình hiểu đúng chưa.",
+   "example": "So what you're saying is, we need two more weeks for testing?",
+   "exampleVi": "Tức là ý anh là mình cần thêm hai tuần để test?",
+   "collocations": [
+    "if I understand you correctly",
+    "what you mean is",
+    "in other words"
+   ]
+  },
+  {
+   "w": "we need a rule for this",
+   "pos": "sentence pattern",
+   "ipa": "/wi niːd ə ˈruːl fər ðɪs/",
+   "vi": "mình cần một quy tắc cho chuyện này",
+   "explain": "Câu dùng sau sự cố để đề xuất một quy định chung, tránh lặp lại.",
+   "example": "Three people force-pushed to main this month. We need a rule for this.",
+   "exampleVi": "Tháng này có ba người force-push lên main. Mình cần một quy tắc cho chuyện này.",
+   "collocations": [
+    "set a rule",
+    "agree on a rule",
+    "enforce a rule"
+   ]
+  },
+  {
+   "w": "compatibility",
+   "pos": "noun",
+   "ipa": "/kəmˌpætəˈbɪləti/",
+   "vi": "tính tương thích",
+   "explain": "Khả năng một phiên bản schema hoặc API mới vẫn làm việc được với bên dùng phiên bản khác.",
+   "example": "The registry checks compatibility before it accepts a new version.",
+   "exampleVi": "Registry kiểm tra tính tương thích trước khi nhận một version mới.",
+   "collocations": [
+    "backward compatibility",
+    "break compatibility",
+    "compatibility check"
+   ]
+  },
+  {
+   "w": "Let me double-check",
+   "pos": "sentence pattern",
+   "ipa": "/let mi ˌdʌbəl ˈtʃek/",
+   "vi": "để mình kiểm tra lại",
+   "explain": "Câu nói khi mình gần chắc chắn nhưng muốn xác nhận trước khi khẳng định.",
+   "example": "I think the meeting moved to Thursday, but let me double-check.",
+   "exampleVi": "Mình nghĩ cuộc họp dời sang thứ Năm, nhưng để mình kiểm tra lại.",
+   "collocations": [
+    "double-check the numbers",
+    "double-check with the team",
+    "worth double-checking"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Schema Evolution and Compatibility for Schema Registry on Confluent Platform",
+   "url": "https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html",
+   "license": "© Confluent, Inc. — All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Specification | Apache Avro",
+   "url": "https://avro.apache.org/docs/1.12.0/specification/",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

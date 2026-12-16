@@ -26,8 +26,8 @@
   },
   {
    "s": "B",
-   "en": "Thanks, Sophie. Wow, is this present for me?",
-   "vi": "Cảm ơn Sophie. Ồ, món quà này là cho mình à?"
+   "en": "Thanks, Sophie. Wow, is this for me?",
+   "vi": "Cảm ơn Sophie. Ồ, cái này cho mình à?"
   },
   {
    "s": "A",
@@ -81,8 +81,8 @@
   },
   {
    "s": "A",
-   "en": "First, let's sing the birthday song. Then you can blow out the candles and make a wish.",
-   "vi": "Trước tiên hát bài chúc mừng sinh nhật đã. Sau đó bạn thổi nến và ước một điều nhé."
+   "en": "First, let's sing the birthday song. Then blow out the candles and make a wish.",
+   "vi": "Trước tiên hát bài chúc mừng sinh nhật đã. Rồi bạn thổi nến và ước một điều nhé."
   },
   {
    "s": "B",
@@ -97,44 +97,130 @@
  ],
  "vocab": [
   {
-   "w": "Happy birthday",
-   "ipa": "/ˈhæpi ˈbɜːrθdeɪ/",
-   "vi": "Chúc mừng sinh nhật"
+   "w": "Is this for me",
+   "pos": "question phrase",
+   "ipa": "/ɪz ˈðɪs fər miː/",
+   "vi": "cái này cho mình à",
+   "explain": "Câu ngạc nhiên, vui khi được tặng quà.",
+   "example": "Flowers? Is this for me? That's so sweet!",
+   "exampleVi": "Hoa à? Cho mình à? Dễ thương quá!",
+   "collocations": [
+    "Is this for me?",
+    "This is for you.",
+    "You shouldn't have!"
+   ]
   },
   {
-   "w": "present",
-   "ipa": "/ˈprɛzənt/",
-   "vi": "món quà"
+   "w": "I'm glad you like it",
+   "pos": "expression",
+   "ipa": "/aɪm ˈɡlæd juː ˈlaɪk ɪt/",
+   "vi": "bạn thích là mình vui rồi",
+   "explain": "Đáp lại khi người nhận quà khen món quà.",
+   "example": "You're wearing my scarf! I'm glad you like it.",
+   "exampleVi": "Bạn đang quàng khăn mình tặng kìa! Bạn thích là mình vui rồi.",
+   "collocations": [
+    "I'm glad you like it.",
+    "I'm glad to hear that.",
+    "I'm so glad."
+   ]
   },
   {
-   "w": "cake",
-   "ipa": "/keɪk/",
-   "vi": "bánh kem"
+   "w": "anything special",
+   "pos": "phrase",
+   "ipa": "/ˈeniθɪŋ ˈspeʃəl/",
+   "vi": "gì đặc biệt",
+   "explain": "Hay dùng trong câu hỏi \"Did you do anything special?\"",
+   "example": "Are you doing anything special for New Year?",
+   "exampleVi": "Năm mới bạn có làm gì đặc biệt không?",
+   "collocations": [
+    "anything special",
+    "nothing special",
+    "something special"
+   ]
   },
   {
-   "w": "delicious",
-   "ipa": "/dɪˈlɪʃəs/",
-   "vi": "ngon"
+   "w": "took me out for lunch",
+   "pos": "verb phrase",
+   "ipa": "/ˈtʊk miː ˌaʊt fər ˈlʌntʃ/",
+   "vi": "dẫn mình đi ăn trưa",
+   "explain": "\"take someone out for lunch/dinner\" = mời ai đi ăn ở ngoài.",
+   "example": "My boss took me out for lunch on my first day.",
+   "exampleVi": "Hôm đầu đi làm, sếp dẫn mình đi ăn trưa.",
+   "collocations": [
+    "take someone out for dinner",
+    "eat out",
+    "go out for lunch"
+   ]
   },
   {
-   "w": "flavor",
-   "ipa": "/ˈfleɪvər/",
-   "vi": "hương vị"
+   "w": "It looks delicious",
+   "pos": "expression",
+   "ipa": "/ɪt ˌlʊks dɪˈlɪʃəs/",
+   "vi": "trông ngon quá",
+   "explain": "Câu khen món ăn trước khi ăn.",
+   "example": "Wow, you made pho? It looks delicious!",
+   "exampleVi": "Ồ, bạn nấu phở à? Trông ngon quá!",
+   "collocations": [
+    "It looks delicious.",
+    "It smells good.",
+    "It tastes great."
+   ]
   },
   {
-   "w": "candle",
-   "ipa": "/ˈkændəl/",
-   "vi": "cây nến"
+   "w": "What flavor is it",
+   "pos": "question phrase",
+   "ipa": "/wʌt ˈfleɪvər ɪz ɪt/",
+   "vi": "vị gì vậy",
+   "explain": "Hỏi vị của bánh, kem hay đồ uống.",
+   "example": "This ice cream is pink. What flavor is it?",
+   "exampleVi": "Kem này màu hồng. Vị gì vậy?",
+   "collocations": [
+    "What flavor is it?",
+    "my favorite flavor",
+    "strawberry flavor"
+   ]
+  },
+  {
+   "w": "on top",
+   "pos": "prepositional phrase",
+   "ipa": "/ɑːn ˈtɑːp/",
+   "vi": "ở trên (mặt)",
+   "explain": "Nằm ở phía trên cùng của một thứ.",
+   "example": "I like my pizza with lots of cheese on top.",
+   "exampleVi": "Mình thích pizza có thật nhiều phô mai ở trên.",
+   "collocations": [
+    "on top",
+    "on top of the cake",
+    "at the bottom"
+   ]
+  },
+  {
+   "w": "blow out the candles",
+   "pos": "verb phrase",
+   "ipa": "/ˌbloʊ aʊt ðə ˈkændəlz/",
+   "vi": "thổi nến",
+   "explain": "Việc làm quen thuộc ở tiệc sinh nhật, sau khi hát chúc mừng.",
+   "example": "The kids helped Grandma blow out the candles.",
+   "exampleVi": "Bọn trẻ giúp bà thổi nến.",
+   "collocations": [
+    "blow out the candles",
+    "light the candles",
+    "birthday candles"
+   ]
   },
   {
    "w": "make a wish",
-   "ipa": "/meɪk ə wɪʃ/",
-   "vi": "ước một điều ước"
-  },
-  {
-   "w": "special",
-   "ipa": "/ˈspɛʃəl/",
-   "vi": "đặc biệt"
+   "pos": "verb phrase",
+   "ipa": "/ˌmeɪk ə ˈwɪʃ/",
+   "vi": "ước một điều",
+   "explain": "Thầm ước điều gì, thường trước khi thổi nến.",
+   "example": "Close your eyes and make a wish!",
+   "exampleVi": "Nhắm mắt lại và ước một điều đi!",
+   "collocations": [
+    "make a wish",
+    "My wish came true.",
+    "Best wishes!"
+   ]
   }
  ],
  "sources": [],
@@ -144,5 +230,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

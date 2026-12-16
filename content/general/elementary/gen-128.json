@@ -1,0 +1,253 @@
+{
+ "id": "gen-128",
+ "area": "general",
+ "group": "elementary",
+ "order": 228,
+ "level": "elementary",
+ "topic": "shopping",
+ "title": "What would you recommend?",
+ "titleVi": "Bạn gợi ý cuốn nào?",
+ "scenario": "Minh needs a birthday book for his ten-year-old nephew who loves animals; a bookshop assistant asks questions and recommends two books.",
+ "tags": [
+  "bookshop",
+  "gifts",
+  "recommendations",
+  "children"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Customer buying a birthday present",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Olivia",
+   "gender": "female",
+   "role": "Bookshop assistant",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Excuse me. I was wondering if you could help me.",
+   "vi": "Xin lỗi chị. Không biết chị giúp tôi một chút được không?"
+  },
+  {
+   "s": "B",
+   "en": "Of course. What are you looking for?",
+   "vi": "Tất nhiên rồi. Anh đang tìm gì ạ?"
+  },
+  {
+   "s": "A",
+   "en": "A birthday present for my nephew. Something for a ten-year-old.",
+   "vi": "Một món quà sinh nhật cho cháu trai tôi. Sách gì đó cho bé mười tuổi."
+  },
+  {
+   "s": "B",
+   "en": "Okay. What kind of things does he like?",
+   "vi": "Vâng. Bé thích những thứ gì ạ?"
+  },
+  {
+   "s": "A",
+   "en": "He's really into animals. What would you recommend?",
+   "vi": "Cháu mê động vật lắm. Chị gợi ý cuốn nào?"
+  },
+  {
+   "s": "B",
+   "en": "Does he like long stories, or more pictures?",
+   "vi": "Bé thích truyện dài, hay thích nhiều hình hơn?"
+  },
+  {
+   "s": "A",
+   "en": "Pictures, I think. He gets bored with long books.",
+   "vi": "Chắc là hình. Sách dài là cháu chán ngay."
+  },
+  {
+   "s": "B",
+   "en": "Then look at this one. Big photos and lots of fun facts.",
+   "vi": "Vậy anh xem cuốn này nhé. Ảnh to và nhiều điều thú vị lắm."
+  },
+  {
+   "s": "A",
+   "en": "Oh, that looks perfect. I'll take it.",
+   "vi": "Ồ, trông được quá. Tôi lấy cuốn này."
+  },
+  {
+   "s": "B",
+   "en": "Great. Would you like a second one?",
+   "vi": "Tuyệt ạ. Anh có muốn lấy thêm cuốn nữa không?"
+  },
+  {
+   "s": "A",
+   "en": "Maybe. Have you got anything about sharks? He loves sharks.",
+   "vi": "Cũng được. Chị có cuốn nào về cá mập không? Cháu thích cá mập lắm."
+  },
+  {
+   "s": "B",
+   "en": "Let me check. Yes, this one is all about ocean animals.",
+   "vi": "Để tôi xem. Có đây, cuốn này toàn về động vật biển."
+  },
+  {
+   "s": "A",
+   "en": "He'll go crazy for this. I'll get both.",
+   "vi": "Cháu sẽ mê cuốn này lắm. Tôi lấy cả hai."
+  },
+  {
+   "s": "B",
+   "en": "Good choice. Anything else today?",
+   "vi": "Anh chọn hay đấy. Hôm nay anh cần gì nữa không?"
+  },
+  {
+   "s": "A",
+   "en": "Could you gift-wrap them? I'm terrible at wrapping.",
+   "vi": "Chị gói quà giúp tôi được không? Tôi gói dở lắm."
+  },
+  {
+   "s": "B",
+   "en": "Sure. And how about a small card? You can write him a message.",
+   "vi": "Được ạ. Anh có muốn thêm một tấm thiệp nhỏ không? Anh có thể viết lời chúc cho bé."
+  },
+  {
+   "s": "A",
+   "en": "Good idea. He'll like that.",
+   "vi": "Ý hay đấy. Cháu sẽ thích lắm."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "I was wondering if",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ wʌz ˈwʌndərɪŋ ɪf/",
+   "vi": "không biết ... được không",
+   "explain": "Cách mở lời rất lịch sự khi nhờ vả hoặc hỏi xin điều gì.",
+   "example": "I was wondering if I could leave work early today.",
+   "exampleVi": "Không biết hôm nay em về sớm được không ạ.",
+   "collocations": [
+    "I was wondering if you could",
+    "I wonder if",
+    "could you possibly"
+   ]
+  },
+  {
+   "w": "for a ten-year-old",
+   "pos": "phrase",
+   "ipa": "/fɔːr ə ˈten jɪr oʊld/",
+   "vi": "cái gì đó cho bé mười tuổi",
+   "explain": "Ten-year-old là danh từ chỉ đứa trẻ mười tuổi; year không thêm s.",
+   "example": "I need a board game for a ten-year-old.",
+   "exampleVi": "Tôi cần một trò board game cho bé mười tuổi.",
+   "collocations": [
+    "a five-year-old boy",
+    "a two-week trip",
+    "a three-hour flight"
+   ]
+  },
+  {
+   "w": "He's really into",
+   "pos": "sentence pattern",
+   "ipa": "/hiːz ˈrɪli ˈɪntuː/",
+   "vi": "cậu bé mê ...",
+   "explain": "Be into something là rất thích, mê một thứ gì đó.",
+   "example": "She's really into football these days.",
+   "exampleVi": "Dạo này con bé mê bóng đá lắm.",
+   "collocations": [
+    "be into music",
+    "be really into",
+    "not into sports"
+   ]
+  },
+  {
+   "w": "What would you recommend?",
+   "pos": "question",
+   "ipa": "/wʌt wʊd juː ˌrekəˈmend/",
+   "vi": "bạn gợi ý gì?",
+   "explain": "Nhờ người có kinh nghiệm hoặc nhân viên đưa ra lời khuyên chọn món.",
+   "example": "I've never been to this restaurant. What would you recommend?",
+   "exampleVi": "Tôi chưa ăn ở quán này bao giờ. Anh gợi ý món nào?",
+   "collocations": [
+    "recommend a book",
+    "highly recommend",
+    "a recommendation"
+   ]
+  },
+  {
+   "w": "that looks perfect",
+   "pos": "phrase",
+   "ipa": "/ðæt lʊks ˈpɜːrfɪkt/",
+   "vi": "trông được quá, hợp quá",
+   "explain": "Look + tính từ: trông có vẻ; nói khi thấy món đồ rất hợp.",
+   "example": "This jacket is warm and light. That looks perfect for the trip.",
+   "exampleVi": "Áo khoác này ấm mà nhẹ. Hợp quá cho chuyến đi.",
+   "collocations": [
+    "looks great",
+    "looks nice",
+    "perfect for"
+   ]
+  },
+  {
+   "w": "I'll take it",
+   "pos": "phrase",
+   "ipa": "/aɪl teɪk ɪt/",
+   "vi": "tôi lấy cái này",
+   "explain": "Câu ngắn khi quyết định mua một món hàng.",
+   "example": "It fits really well. I'll take it.",
+   "exampleVi": "Vừa quá. Tôi lấy cái này.",
+   "collocations": [
+    "I'll take both",
+    "I'll take this one",
+    "I'll get it"
+   ]
+  },
+  {
+   "w": "Have you got anything",
+   "pos": "sentence pattern",
+   "ipa": "/hæv juː ɡɑːt ˈeniθɪŋ/",
+   "vi": "bạn có cái nào ... không?",
+   "explain": "Hỏi cửa hàng có loại hàng mình cần không; giống Do you have anything.",
+   "example": "Have you got anything cheaper?",
+   "exampleVi": "Bạn có cái nào rẻ hơn không?",
+   "collocations": [
+    "anything smaller",
+    "anything in blue",
+    "do you have anything"
+   ]
+  },
+  {
+   "w": "gift-wrap",
+   "pos": "verb",
+   "ipa": "/ˈɡɪft ræp/",
+   "vi": "gói quà",
+   "explain": "Gói một món đồ bằng giấy đẹp để làm quà tặng.",
+   "example": "Could you gift-wrap this scarf for my mother?",
+   "exampleVi": "Bạn gói quà chiếc khăn này giúp mình tặng mẹ được không?",
+   "collocations": [
+    "gift-wrap a present",
+    "wrapping paper",
+    "wrap it up"
+   ]
+  },
+  {
+   "w": "Good idea",
+   "pos": "phrase",
+   "ipa": "/ɡʊd aɪˈdiːə/",
+   "vi": "ý hay đấy",
+   "explain": "Đáp lại khi đồng ý với một gợi ý của người khác.",
+   "example": "Let's take an umbrella. — Good idea. It looks cloudy.",
+   "exampleVi": "Mang ô theo đi. — Ý hay đấy. Trời có vẻ nhiều mây.",
+   "collocations": [
+    "great idea",
+    "that's a good idea",
+    "not a bad idea"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

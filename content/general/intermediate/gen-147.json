@@ -1,0 +1,277 @@
+{
+ "id": "gen-147",
+ "area": "general",
+ "group": "intermediate",
+ "order": 247,
+ "level": "intermediate",
+ "topic": "travel",
+ "title": "The key box won't open",
+ "titleVi": "Hộp khóa không mở được",
+ "scenario": "Arriving late at a holiday apartment, Linh can't open the key box with the code she was given; she calls the host, who realizes he sent her the old code.",
+ "tags": [
+  "travel",
+  "accommodation",
+  "problems",
+  "phone call"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Guest arriving late",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "David",
+   "gender": "male",
+   "role": "Apartment host",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Hello, David speaking.",
+   "vi": "Alô, David nghe."
+  },
+  {
+   "s": "A",
+   "en": "Hi David, it's Linh. We booked your apartment for this week. We're outside, but the code isn't working.",
+   "vi": "Chào anh David, tôi là Linh. Chúng tôi đặt căn hộ của anh tuần này. Giờ đang ở ngoài cửa mà mã không mở được."
+  },
+  {
+   "s": "B",
+   "en": "Oh no. Which code are you using?",
+   "vi": "Ôi không. Chị đang dùng mã nào vậy?"
+  },
+  {
+   "s": "A",
+   "en": "The one in your message. Four, seven, one, nine. I've tried it three times.",
+   "vi": "Mã trong tin nhắn của anh. Bốn, bảy, một, chín. Tôi thử ba lần rồi."
+  },
+  {
+   "s": "B",
+   "en": "And are you pressing the key button at the end? It's at the bottom on the right.",
+   "vi": "Chị có bấm nút hình chìa khóa ở cuối không? Nó nằm ở góc dưới bên phải."
+  },
+  {
+   "s": "A",
+   "en": "Yes. It beeps, and the light goes red. Could you double-check the code on your side?",
+   "vi": "Có. Nó kêu bíp rồi đèn chuyển đỏ. Anh kiểm tra lại mã bên anh giúp tôi được không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure, hold on. I'm out at the moment, so I need to find my notes.",
+   "vi": "Được, chị chờ chút. Tôi đang ở ngoài, nên phải tìm lại ghi chú."
+  },
+  {
+   "s": "A",
+   "en": "Okay. In the meantime, is there another way in? My kids are exhausted.",
+   "vi": "Vâng. Trong lúc đó, có cách nào khác để vào không anh? Bọn trẻ nhà tôi mệt lả rồi."
+  },
+  {
+   "s": "B",
+   "en": "Not really, I'm afraid. Wait, here's the problem. I sent you the old code.",
+   "vi": "Tiếc là không có. Khoan, ra vấn đề rồi. Tôi gửi nhầm mã cũ cho chị."
+  },
+  {
+   "s": "A",
+   "en": "The old code?",
+   "vi": "Mã cũ á?"
+  },
+  {
+   "s": "B",
+   "en": "I changed it last week, after the last guests left. I'm so sorry. The new one is two, eight, five, zero.",
+   "vi": "Tuần trước tôi đổi mã sau khi khách trước trả phòng. Thành thật xin lỗi chị. Mã mới là hai, tám, năm, không."
+  },
+  {
+   "s": "A",
+   "en": "Two, eight, five, zero. Okay, trying it now. Yes! It's open.",
+   "vi": "Hai, tám, năm, không. Rồi, tôi thử đây. Được rồi! Mở rồi."
+  },
+  {
+   "s": "B",
+   "en": "Oh, thank goodness. Sorry for the trouble, Linh. That was completely my fault.",
+   "vi": "Ôi, may quá. Xin lỗi đã làm phiền chị, Linh. Hoàn toàn là lỗi của tôi."
+  },
+  {
+   "s": "A",
+   "en": "It's fine. To be honest, I was getting a bit stressed. We've been traveling all day.",
+   "vi": "Không sao. Nói thật là tôi bắt đầu thấy căng thẳng. Cả nhà đi đường cả ngày rồi."
+  },
+  {
+   "s": "B",
+   "en": "I can imagine. Look, there's some fruit and snacks in the kitchen. Please help yourselves.",
+   "vi": "Tôi hiểu mà. Trong bếp có ít trái cây với đồ ăn vặt. Cả nhà cứ tự nhiên dùng nhé."
+  },
+  {
+   "s": "A",
+   "en": "That's really kind. And don't worry about it. These things happen.",
+   "vi": "Anh chu đáo quá. Mà anh đừng bận tâm. Chuyện thường thôi mà."
+  },
+  {
+   "s": "B",
+   "en": "Thanks for being so patient. The internet password is on the fridge, by the way.",
+   "vi": "Cảm ơn chị đã kiên nhẫn. À, mật khẩu mạng dán trên tủ lạnh đấy."
+  },
+  {
+   "s": "A",
+   "en": "Great. I think we'll go straight to bed. Good night, David.",
+   "vi": "Tuyệt. Chắc cả nhà đi ngủ luôn đây. Chúc anh ngủ ngon, David."
+  },
+  {
+   "s": "B",
+   "en": "Good night. Call me if you need anything else.",
+   "vi": "Chúc ngủ ngon. Cần gì thêm thì cứ gọi tôi nhé."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "the code isn't working",
+   "pos": "sentence",
+   "ipa": "/ðə koʊd ˈɪzənt ˈwɜːrkɪŋ/",
+   "vi": "mã không dùng được",
+   "explain": "Báo rằng mã số hoặc mật khẩu nhập vào không có tác dụng.",
+   "example": "I'm at the gate, but the code isn't working. Can you open it for me?",
+   "exampleVi": "Mình ở cổng rồi mà mã không dùng được. Bạn mở giúp mình được không?",
+   "collocations": [
+    "the card isn't working",
+    "the password isn't working",
+    "stop working"
+   ]
+  },
+  {
+   "w": "I've tried it three times",
+   "pos": "sentence",
+   "ipa": "/aɪv traɪd ɪt θriː taɪmz/",
+   "vi": "tôi thử ba lần rồi",
+   "explain": "Cho người kia biết mình đã thử nhiều lần chứ không phải nhập sai một lần.",
+   "example": "The machine won't take my card. I've tried it three times.",
+   "exampleVi": "Máy không nhận thẻ của mình. Mình thử ba lần rồi.",
+   "collocations": [
+    "try it again",
+    "tried it a few times",
+    "try one more time"
+   ]
+  },
+  {
+   "w": "double-check",
+   "pos": "verb",
+   "ipa": "/ˌdʌbəl ˈtʃek/",
+   "vi": "kiểm tra lại",
+   "explain": "Kiểm tra thêm một lần nữa cho chắc chắn.",
+   "example": "Can you double-check the time of our train?",
+   "exampleVi": "Bạn kiểm tra lại giờ tàu giúp mình được không?",
+   "collocations": [
+    "double-check the address",
+    "double-check your spelling",
+    "check and double-check"
+   ]
+  },
+  {
+   "w": "on your side",
+   "pos": "phrase",
+   "ipa": "/ɑːn jʊr saɪd/",
+   "vi": "phía bên anh/chị",
+   "explain": "Chỉ phần việc, hệ thống hoặc thông tin ở phía người kia.",
+   "example": "Everything looks fine here. Is there a problem on your side?",
+   "exampleVi": "Bên mình thấy ổn hết. Có vấn đề gì phía bên bạn không?",
+   "collocations": [
+    "on our side",
+    "on your end",
+    "from my side"
+   ]
+  },
+  {
+   "w": "in the meantime",
+   "pos": "phrase",
+   "ipa": "/ɪn ðə ˈmiːntaɪm/",
+   "vi": "trong lúc chờ đợi",
+   "explain": "Trong khoảng thời gian chờ một việc khác xảy ra.",
+   "example": "The doctor will see you soon. In the meantime, please fill in this form.",
+   "exampleVi": "Bác sĩ sẽ khám cho anh ngay. Trong lúc chờ, anh điền giúp tờ này nhé.",
+   "collocations": [
+    "meanwhile",
+    "for now",
+    "until then"
+   ]
+  },
+  {
+   "w": "is there another way in",
+   "pos": "question",
+   "ipa": "/ɪz ðer əˈnʌðər weɪ ɪn/",
+   "vi": "có lối nào khác để vào không",
+   "explain": "Hỏi cách khác để vào một nơi khi lối chính bị chặn.",
+   "example": "The front door is locked. Is there another way in?",
+   "exampleVi": "Cửa trước bị khóa. Có lối nào khác để vào không?",
+   "collocations": [
+    "another way out",
+    "the way in",
+    "a back entrance"
+   ]
+  },
+  {
+   "w": "traveling all day",
+   "pos": "verb phrase",
+   "ipa": "/ˈtrævəlɪŋ ɔːl deɪ/",
+   "vi": "đi đường cả ngày",
+   "explain": "Đi lại, di chuyển suốt cả ngày nên rất mệt.",
+   "example": "We've been traveling all day, so we just want a hot shower.",
+   "exampleVi": "Tụi mình đi đường cả ngày rồi, giờ chỉ muốn tắm nước nóng.",
+   "collocations": [
+    "travel all night",
+    "a long day of traveling",
+    "been on the road all day"
+   ]
+  },
+  {
+   "w": "sorry for the trouble",
+   "pos": "sentence",
+   "ipa": "/ˈsɑːri fər ðə ˈtrʌbəl/",
+   "vi": "xin lỗi vì đã làm phiền",
+   "explain": "Xin lỗi vì đã gây rắc rối hoặc phiền phức cho người khác.",
+   "example": "Sorry for the trouble. I'll fix the booking right away.",
+   "exampleVi": "Xin lỗi vì đã làm phiền. Tôi sẽ sửa lại đơn đặt ngay.",
+   "collocations": [
+    "sorry to trouble you",
+    "no trouble at all",
+    "go to a lot of trouble"
+   ]
+  },
+  {
+   "w": "help yourselves",
+   "pos": "phrase",
+   "ipa": "/help jʊrˈselvz/",
+   "vi": "cứ tự nhiên dùng",
+   "explain": "Mời nhiều người tự lấy đồ ăn, thức uống mà không cần hỏi.",
+   "example": "There's coffee and cake on the table, so help yourselves.",
+   "exampleVi": "Có cà phê với bánh trên bàn, mọi người cứ tự nhiên nhé.",
+   "collocations": [
+    "help yourself",
+    "help yourself to a drink",
+    "please, help yourselves"
+   ]
+  },
+  {
+   "w": "these things happen",
+   "pos": "sentence",
+   "ipa": "/ðiːz θɪŋz ˈhæpən/",
+   "vi": "chuyện thường thôi",
+   "explain": "Câu an ủi, cho người kia biết lỗi nhỏ đó không có gì nghiêm trọng.",
+   "example": "Don't worry about the broken glass. These things happen.",
+   "exampleVi": "Đừng lo vụ cái ly vỡ. Chuyện thường thôi mà.",
+   "collocations": [
+    "it happens",
+    "it's not the end of the world",
+    "no harm done"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

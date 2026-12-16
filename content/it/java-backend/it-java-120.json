@@ -1,0 +1,280 @@
+{
+ "id": "it-java-120",
+ "area": "it",
+ "group": "java-backend",
+ "order": 120,
+ "level": "upper-intermediate",
+ "topic": "spring",
+ "title": "Crossing module boundaries",
+ "titleVi": "Vượt ranh giới module",
+ "scenario": "In a modular monolith, a teammate's PR reads the billing module's repository from shipping; the reviewer explains the Spring Modulith verification test and how to call billing through a small public API instead.",
+ "tags": [
+  "modular monolith",
+  "spring modulith",
+  "code review",
+  "architecture",
+  "testing"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Anna",
+   "gender": "female",
+   "role": "Senior developer (reviewer)",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Tom",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Hey Anna, quick question about your comment on my shipping PR. You said I'm crossing a module boundary?",
+   "vi": "Chào Anna, mình hỏi nhanh về comment của bạn trên PR shipping của mình. Bạn bảo mình đang vượt ranh giới module à?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. ShipmentService injects the InvoiceRepository from the billing module. Shipping shouldn't read billing's tables directly.",
+   "say": "Yes. Shipment Service injects the Invoice Repository from the billing module. Shipping shouldn't read billing's tables directly.",
+   "vi": "Đúng. ShipmentService inject InvoiceRepository của module billing. Shipping không nên đọc thẳng bảng của billing."
+  },
+  {
+   "s": "B",
+   "en": "I went with this because I only need one thing: whether the order has been paid. A whole new API for one query felt like too much.",
+   "vi": "Mình làm vậy vì mình chỉ cần đúng một thứ: đơn hàng đã được thanh toán chưa. Làm hẳn một API mới chỉ cho một câu query thì thấy hơi thừa."
+  },
+  {
+   "s": "A",
+   "en": "I get that. But that repository sits in billing's internal package. If billing changes its schema next month, shipping breaks and nobody on billing knows why.",
+   "vi": "Mình hiểu. Nhưng repository đó nằm trong package internal của billing. Nếu tháng sau billing đổi schema, shipping sẽ hỏng mà bên billing chẳng ai biết tại sao."
+  },
+  {
+   "s": "B",
+   "en": "That's a good point. We had exactly that in the old system, actually. It took two days to track down.",
+   "vi": "Ý đó đúng. Thật ra hồi hệ thống cũ bọn mình bị y như vậy. Mất hai ngày mới tìm ra."
+  },
+  {
+   "s": "A",
+   "en": "Which is why we split it into modules. Billing decides what it exposes, and everything else stays private.",
+   "vi": "Chính vì thế mà mình mới tách ra thành module. Billing tự quyết định nó công khai cái gì, còn lại là private hết."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Could you walk me through how it should look instead?",
+   "vi": "Ok. Bạn nói mình nghe cụ thể nên làm thế nào được không?"
+  },
+  {
+   "s": "A",
+   "en": "Sure. Billing gets a small public interface in its top-level package, say BillingApi, with an isPaid method. Shipping calls that, not the repository.",
+   "say": "Sure. Billing gets a small public interface in its top-level package, say Billing API, with an is paid method. Shipping calls that, not the repository.",
+   "vi": "Được. Billing sẽ có một interface public nhỏ trong package gốc của nó, ví dụ BillingApi, có method isPaid. Shipping gọi cái đó, không gọi repository."
+  },
+  {
+   "s": "B",
+   "en": "And billing implements it with the same repository underneath?",
+   "vi": "Và billing implement nó bằng chính repository đó ở bên dưới?"
+  },
+  {
+   "s": "A",
+   "en": "Right. Inside billing, that's fine. The repository is still there. It's just billing's own business.",
+   "vi": "Đúng. Bên trong billing thì không sao. Repository vẫn ở đó. Chỉ là việc riêng của billing thôi."
+  },
+  {
+   "s": "B",
+   "en": "Got it. Do we even need the call, though? Billing already publishes an event when an invoice is paid.",
+   "vi": "Hiểu rồi. Nhưng mà có cần gọi luôn không? Billing đã publish một event khi hóa đơn được thanh toán rồi mà."
+  },
+  {
+   "s": "A",
+   "en": "Even better, long term. If shipping listens for that event, it doesn't need billing at runtime. But that's a bigger change, so do the interface for now.",
+   "vi": "Về lâu dài thì còn tốt hơn. Nếu shipping lắng nghe event đó thì lúc chạy nó không cần tới billing. Nhưng đó là thay đổi lớn hơn, nên trước mắt cứ làm interface đã."
+  },
+  {
+   "s": "B",
+   "en": "Fair. Why didn't the build catch it, though? I thought Spring Modulith checked this kind of thing.",
+   "say": "Fair. Why didn't the build catch it, though? I thought Spring Mod-you-lith checked this kind of thing.",
+   "vi": "Hợp lý. Nhưng sao build không bắt được nhỉ? Mình tưởng Spring Modulith kiểm tra mấy chuyện này."
+  },
+  {
+   "s": "A",
+   "en": "It does, but only if you ask it to. We never added the verification test. Let's add a test so it doesn't happen again.",
+   "vi": "Có, nhưng chỉ khi mình bảo nó kiểm tra. Bọn mình chưa bao giờ thêm test verify. Mình thêm một test để chuyện này không lặp lại nhé."
+  },
+  {
+   "s": "B",
+   "en": "You mean the one that builds ApplicationModules from the main class and calls verify?",
+   "say": "You mean the one that builds application modules from the main class and calls verify?",
+   "vi": "Ý bạn là cái test tạo ApplicationModules từ class main rồi gọi verify đúng không?"
+  },
+  {
+   "s": "A",
+   "en": "That's the one. It fails if any module reaches into another module's internals, or if the modules depend on each other in a cycle.",
+   "vi": "Đúng cái đó. Nó sẽ fail nếu có module nào thò vào phần internal của module khác, hoặc nếu các module phụ thuộc vòng tròn vào nhau."
+  },
+  {
+   "s": "B",
+   "en": "Then it'll probably fail on day one. I bet I'm not the only one doing this.",
+   "vi": "Vậy chắc ngày đầu nó fail luôn. Mình cá là không chỉ mình làm thế này."
+  },
+  {
+   "s": "A",
+   "en": "Probably. If it does, we filter out the known ones for now, put them in a ticket, and fix them one by one.",
+   "vi": "Có thể lắm. Nếu vậy thì trước mắt mình lọc bỏ mấy chỗ đã biết, ghi vào một ticket, rồi sửa dần từng cái."
+  },
+  {
+   "s": "B",
+   "en": "Makes sense. I'll push a fix with the interface and the test this afternoon. Sorry for the extra round.",
+   "vi": "Hợp lý. Chiều nay mình sẽ push bản sửa có interface và test. Xin lỗi vì phải thêm một vòng review."
+  },
+  {
+   "s": "A",
+   "en": "No worries. That's what reviews are for.",
+   "vi": "Không sao đâu. Review là để làm vậy mà."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "quick question about",
+   "pos": "sentence pattern",
+   "ipa": "/ˌkwɪk ˈkwestʃən əˌbaʊt/",
+   "vi": "hỏi nhanh về...",
+   "explain": "Cách mở đầu thân mật khi muốn hỏi ngắn một việc.",
+   "example": "Quick question about tomorrow's demo: are we using the staging data?",
+   "exampleVi": "Hỏi nhanh về buổi demo ngày mai: mình dùng dữ liệu staging hả?",
+   "collocations": [
+    "quick question for you",
+    "just a quick question",
+    "a quick one"
+   ]
+  },
+  {
+   "w": "module boundary",
+   "pos": "noun phrase",
+   "ipa": "/ˈmɑːdʒuːl ˌbaʊndəri/",
+   "vi": "ranh giới module",
+   "explain": "Giới hạn giữa các module; code bên ngoài chỉ được dùng phần module đó công khai.",
+   "example": "The new rule stops anyone from crossing a module boundary by accident.",
+   "exampleVi": "Quy tắc mới ngăn mọi người vô tình vượt ranh giới module.",
+   "collocations": [
+    "cross a module boundary",
+    "respect module boundaries",
+    "clear module boundaries"
+   ]
+  },
+  {
+   "w": "I went with this because",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˈwent wɪð ðɪs bɪˌkɔːz/",
+   "vi": "mình chọn cách này vì...",
+   "explain": "Mẫu câu để giải thích lý do của một quyết định trong code review.",
+   "example": "I went with this because the library is already in our project.",
+   "exampleVi": "Mình chọn cách này vì thư viện đó đã có sẵn trong project.",
+   "collocations": [
+    "go with an option",
+    "I chose this approach because",
+    "the reason I did it this way"
+   ]
+  },
+  {
+   "w": "track down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌtræk ˈdaʊn/",
+   "vi": "lần ra, tìm ra",
+   "explain": "Tìm ra nguyên nhân hoặc vị trí của một thứ sau một quá trình tìm kiếm.",
+   "example": "It took us all morning to track down the missing config value.",
+   "exampleVi": "Bọn mình mất cả buổi sáng mới lần ra giá trị cấu hình bị thiếu.",
+   "collocations": [
+    "track down a bug",
+    "track down the cause",
+    "hard to track down"
+   ]
+  },
+  {
+   "w": "Could you walk me through",
+   "pos": "question",
+   "ipa": "/kʊd ju ˌwɔːk mi ˈθruː/",
+   "vi": "bạn giải thích từng bước cho mình được không?",
+   "explain": "Câu nhờ người khác giải thích chi tiết, từng bước.",
+   "example": "Could you walk me through the release process before Friday?",
+   "exampleVi": "Trước thứ Sáu bạn hướng dẫn mình từng bước quy trình release được không?",
+   "collocations": [
+    "walk someone through",
+    "walk me through it",
+    "a quick walkthrough"
+   ]
+  },
+  {
+   "w": "reaches into",
+   "pos": "phrasal verb",
+   "ipa": "/ˈriːtʃɪz ˌɪntuː/",
+   "vi": "thò vào, can thiệp vào (phần bên trong)",
+   "explain": "Dùng trực tiếp phần bên trong của một thành phần khác mà lẽ ra không được đụng tới.",
+   "example": "This test reaches into private fields, so it breaks after every refactor.",
+   "exampleVi": "Test này thò vào các field private, nên cứ refactor là hỏng.",
+   "collocations": [
+    "reach into internals",
+    "reach into another module",
+    "reach into the database"
+   ]
+  },
+  {
+   "w": "Let's add a test so it doesn't happen again",
+   "pos": "sentence pattern",
+   "ipa": "/lets ˈæd ə ˈtest soʊ ɪt ˈdʌzənt ˈhæpən əˌɡen/",
+   "vi": "mình thêm một test để chuyện này không lặp lại",
+   "explain": "Đề nghị biến một lỗi đã gặp thành một bài test tự động.",
+   "example": "The date parsing broke twice this year. Let's add a test so it doesn't happen again.",
+   "exampleVi": "Năm nay phần parse ngày đã hỏng hai lần. Mình thêm một test để chuyện này không lặp lại nhé.",
+   "collocations": [
+    "add a regression test",
+    "write a test for it",
+    "catch it in CI"
+   ]
+  },
+  {
+   "w": "I'll push a fix",
+   "pos": "sentence pattern",
+   "ipa": "/aɪl ˌpʊʃ ə ˈfɪks/",
+   "vi": "mình sẽ push bản sửa",
+   "explain": "Câu hứa sẽ đẩy code sửa lỗi lên nhánh.",
+   "example": "Thanks for spotting the typo. I'll push a fix in ten minutes.",
+   "exampleVi": "Cảm ơn bạn đã phát hiện lỗi chính tả. Mười phút nữa mình push bản sửa.",
+   "collocations": [
+    "push a fix",
+    "ship a fix",
+    "a quick fix"
+   ]
+  },
+  {
+   "w": "No worries",
+   "pos": "response",
+   "ipa": "/ˌnoʊ ˈwɜːriz/",
+   "vi": "không sao đâu",
+   "explain": "Câu đáp thân mật khi ai đó xin lỗi hoặc cảm ơn.",
+   "example": "Sorry I'm late. No worries, we haven't started yet.",
+   "exampleVi": "Xin lỗi mình đến muộn. Không sao, bọn mình chưa bắt đầu mà.",
+   "collocations": [
+    "no worries at all",
+    "no problem",
+    "don't worry about it"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Verifying Application Module Structure :: Spring Modulith",
+   "url": "https://docs.spring.io/spring-modulith/reference/verification.html",
+   "license": "© Broadcom — All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

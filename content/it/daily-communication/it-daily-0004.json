@@ -132,6 +132,34 @@
  ],
  "vocab": [
   {
+   "w": "Have you managed to",
+   "pos": "sentence pattern",
+   "ipa": "/hæv juː ˈmænɪdʒd tuː/",
+   "vi": "Em đã làm xong/được… chưa?",
+   "explain": "\"manage to + V\" là làm được việc gì đó (thường hơi khó); câu hỏi lịch sự về tiến độ.",
+   "example": "Have you managed to fix the login bug?",
+   "exampleVi": "Em sửa được bug đăng nhập chưa?",
+   "collocations": [
+    "Have you managed to finish?",
+    "I managed to…",
+    "I didn't manage to…"
+   ]
+  },
+  {
+   "w": "Getting there",
+   "pos": "expression",
+   "ipa": "/ˈɡetɪŋ ˌðer/",
+   "vi": "Đang làm dần, sắp xong rồi",
+   "explain": "Câu trả lời ngắn khi việc chưa xong nhưng đang tiến triển tốt.",
+   "example": "How's the migration going? — Getting there. Two more tables to go.",
+   "exampleVi": "Migration tới đâu rồi? — Đang làm dần. Còn hai bảng nữa.",
+   "collocations": [
+    "We're getting there",
+    "slowly getting there",
+    "almost there"
+   ]
+  },
+  {
    "w": "set up",
    "pos": "phrasal verb",
    "ipa": "/ˌset ˈʌp/",
@@ -146,59 +174,45 @@
    ]
   },
   {
-   "w": "clone",
-   "pos": "verb",
-   "ipa": "/kloʊn/",
-   "vi": "clone, tải bản sao repo về máy",
-   "explain": "Tải toàn bộ một repository Git, kể cả lịch sử, về máy của mình.",
-   "example": "First, clone the repository, then create your own branch.",
-   "exampleVi": "Đầu tiên bạn clone repository, rồi tạo branch riêng.",
+   "w": "let's do it together",
+   "pos": "sentence",
+   "ipa": "/ˌlets ˈduː ɪt təˈɡeðər/",
+   "vi": "mình làm cùng nhau nhé",
+   "explain": "Câu đề nghị làm cùng để hướng dẫn hoặc hỗ trợ người mới, nghe thân thiện.",
+   "example": "The deployment is tricky the first time, so let's do it together.",
+   "exampleVi": "Lần đầu deploy hơi khó, nên mình làm cùng nhau nhé.",
    "collocations": [
-    "clone a repo",
-    "clone the project",
-    "clone it locally"
+    "let's go through it together",
+    "Let's pair on it",
+    "do it on your own"
    ]
   },
   {
-   "w": "switch",
-   "pos": "verb",
-   "ipa": "/swɪtʃ/",
-   "vi": "chuyển, đổi sang",
-   "explain": "Thay một thứ đang dùng bằng một thứ khác, ví dụ đổi phiên bản hay đổi branch.",
-   "example": "You can switch to another branch when your work is saved.",
-   "exampleVi": "Bạn có thể chuyển sang branch khác khi đã lưu công việc.",
+   "w": "What's next?",
+   "pos": "question",
+   "ipa": "/ˌwʌts ˈnekst/",
+   "vi": "Tiếp theo là gì?",
+   "explain": "Câu hỏi ngắn khi xong một bước và muốn biết bước tiếp theo.",
+   "example": "OK, the tests pass. What's next?",
+   "exampleVi": "Ok, test pass rồi. Tiếp theo là gì?",
    "collocations": [
-    "switch versions",
-    "switch branches",
-    "switch to Node twenty"
+    "What's the next step?",
+    "next up",
+    "What do I do next?"
    ]
   },
   {
-   "w": "local",
-   "pos": "adjective",
-   "ipa": "/ˈloʊkəl/",
-   "vi": "cục bộ, trên máy của mình",
-   "explain": "Chạy hoặc lưu trên máy tính của bạn, không phải trên server.",
-   "example": "The bug only happens on staging, not in my local environment.",
-   "exampleVi": "Lỗi chỉ xảy ra trên staging, không xảy ra trên môi trường local của mình.",
+   "w": "already in use",
+   "pos": "adjective phrase",
+   "ipa": "/ɔːlˈredi ɪn ˈjuːs/",
+   "vi": "đang được dùng rồi",
+   "explain": "Thông báo lỗi rất hay gặp khi một port, tên hay tài nguyên đã có chương trình khác chiếm.",
+   "example": "I can't start the server because port eight thousand is already in use.",
+   "exampleVi": "Mình không chạy được server vì port tám nghìn đang bị dùng rồi.",
    "collocations": [
-    "local settings",
-    "local environment",
-    "run it locally"
-   ]
-  },
-  {
-   "w": "in use",
-   "pos": "phrase",
-   "ipa": "/ɪn ˈjuːs/",
-   "vi": "đang được dùng",
-   "explain": "Đang bị một chương trình khác chiếm, nên không dùng được.",
-   "example": "Port eight thousand is in use, so the app can't start.",
-   "exampleVi": "Port tám nghìn đang được dùng, nên app không khởi động được.",
-   "collocations": [
-    "already in use",
-    "the port is in use",
-    "currently in use"
+    "The port is already in use",
+    "The name is already in use",
+    "free up a port"
    ]
   },
   {
@@ -242,20 +256,6 @@
     "easier than I expected",
     "better than expected"
    ]
-  },
-  {
-   "w": "unclear",
-   "pos": "adjective",
-   "ipa": "/ʌnˈklɪr/",
-   "vi": "không rõ ràng",
-   "explain": "Khó hiểu, người đọc không biết chính xác phải làm gì.",
-   "example": "The error message is unclear, so users don't know what to do.",
-   "exampleVi": "Thông báo lỗi không rõ ràng, nên người dùng không biết phải làm gì.",
-   "collocations": [
-    "unclear instructions",
-    "it's unclear why…",
-    "a bit unclear"
-   ]
   }
  ],
  "sources": [
@@ -277,5 +277,5 @@
  },
  "author": "Claude (AI) — batch 2",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

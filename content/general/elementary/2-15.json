@@ -46,8 +46,8 @@
   },
   {
    "s": "B",
-   "en": "We swam every day, visited some temples, and took a boat trip to an island.",
-   "vi": "Chúng mình bơi mỗi ngày, thăm vài ngôi chùa, và đi thuyền ra một hòn đảo."
+   "en": "We swam every day. And we took a boat trip to an island.",
+   "vi": "Ngày nào chúng mình cũng bơi. Còn đi thuyền ra một hòn đảo nữa."
   },
   {
    "s": "A",
@@ -66,8 +66,18 @@
   },
   {
    "s": "B",
-   "en": "Yes, I ate a lot! The street food was cheap and delicious, but some dishes were too spicy for me.",
-   "vi": "Có chứ, mình ăn rất nhiều! Đồ ăn đường phố vừa rẻ vừa ngon, nhưng vài món quá cay với mình."
+   "en": "Yes, I ate a lot! The street food was cheap and delicious.",
+   "vi": "Có chứ, mình ăn rất nhiều! Đồ ăn đường phố vừa rẻ vừa ngon."
+  },
+  {
+   "s": "A",
+   "en": "I heard Thai food is really spicy.",
+   "vi": "Nghe nói đồ Thái cay lắm."
+  },
+  {
+   "s": "B",
+   "en": "It is! Some dishes were way too spicy for me.",
+   "vi": "Đúng vậy! Có vài món cay quá với mình."
   },
   {
    "s": "A",
@@ -97,44 +107,130 @@
  ],
  "vocab": [
   {
-   "w": "vacation",
-   "ipa": "/veɪˈkeɪʃən/",
-   "vi": "kỳ nghỉ"
+   "w": "How was your vacation",
+   "pos": "question phrase",
+   "ipa": "/haʊ wəz jər veɪˈkeɪʃən/",
+   "vi": "kỳ nghỉ của bạn thế nào",
+   "explain": "Câu hỏi thăm khi gặp lại người vừa đi nghỉ về.",
+   "example": "Welcome back! How was your vacation in Da Nang?",
+   "exampleVi": "Chào mừng bạn trở lại! Kỳ nghỉ ở Đà Nẵng thế nào?",
+   "collocations": [
+    "How was your trip?",
+    "How was your weekend?",
+    "on vacation"
+   ]
   },
   {
-   "w": "wonderful",
-   "ipa": "/ˈwʌndərfəl/",
-   "vi": "tuyệt vời"
-  },
-  {
-   "w": "temple",
-   "ipa": "/ˈtɛmpəl/",
-   "vi": "ngôi chùa, đền"
+   "w": "That sounds lovely",
+   "pos": "expression",
+   "ipa": "/ðæt saʊndz ˈlʌvli/",
+   "vi": "nghe tuyệt quá",
+   "explain": "Đáp lại khi người kia kể một điều dễ chịu.",
+   "example": "A picnic by the lake? That sounds lovely.",
+   "exampleVi": "Đi picnic bên hồ à? Nghe tuyệt quá.",
+   "collocations": [
+    "That sounds lovely.",
+    "sounds fun",
+    "sounds amazing"
+   ]
   },
   {
    "w": "boat trip",
-   "ipa": "/ˈboʊt trɪp/",
-   "vi": "chuyến đi thuyền"
+   "pos": "noun phrase",
+   "ipa": "/ˈboʊt ˌtrɪp/",
+   "vi": "chuyến đi thuyền",
+   "explain": "Thường dùng với \"take a boat trip\".",
+   "example": "We took a boat trip around the bay.",
+   "exampleVi": "Tụi mình đi thuyền một vòng quanh vịnh.",
+   "collocations": [
+    "take a boat trip",
+    "a day trip",
+    "a road trip"
+   ]
   },
   {
-   "w": "local food",
-   "ipa": "/ˈloʊkəl fuːd/",
-   "vi": "đồ ăn địa phương"
+   "w": "try the local food",
+   "pos": "verb phrase",
+   "ipa": "/ˌtraɪ ðə ˈloʊkəl ˈfuːd/",
+   "vi": "thử đồ ăn địa phương",
+   "explain": "Ăn thử món đặc trưng của nơi mình đến.",
+   "example": "When I travel, I always try the local food.",
+   "exampleVi": "Đi du lịch là mình luôn thử đồ ăn địa phương.",
+   "collocations": [
+    "try the local food",
+    "street food",
+    "local dishes"
+   ]
   },
   {
-   "w": "spicy",
-   "ipa": "/ˈspaɪsi/",
-   "vi": "cay"
+   "w": "too spicy for me",
+   "pos": "adjective phrase",
+   "ipa": "/ˌtuː ˈspaɪsi fər miː/",
+   "vi": "quá cay với mình",
+   "explain": "Mẫu \"too ... for me\" để nói điều gì quá mức mình chịu được.",
+   "example": "This curry is too spicy for me. Can I have some water?",
+   "exampleVi": "Món cà ri này cay quá với mình. Cho mình xin ít nước.",
+   "collocations": [
+    "too spicy",
+    "too sweet for me",
+    "a bit spicy"
+   ]
   },
   {
-   "w": "jealous",
-   "ipa": "/ˈdʒɛləs/",
-   "vi": "ghen tị"
+   "w": "except for",
+   "pos": "preposition",
+   "ipa": "/ɪkˈsept fɔːr/",
+   "vi": "ngoại trừ",
+   "explain": "Dùng để nói một điều không giống phần còn lại.",
+   "example": "The hotel was great, except for the noisy street.",
+   "exampleVi": "Khách sạn rất tốt, trừ con phố ồn ào.",
+   "collocations": [
+    "except for",
+    "apart from",
+    "all except one"
+   ]
   },
   {
-   "w": "snorkeling",
-   "ipa": "/ˈsnɔːrkəlɪŋ/",
-   "vi": "lặn với ống thở"
+   "w": "I'm a little jealous",
+   "pos": "expression",
+   "ipa": "/aɪm ə ˌlɪtəl ˈdʒeləs/",
+   "vi": "mình hơi ghen tị đấy",
+   "explain": "Nói đùa vui khi người kia có trải nghiệm hay.",
+   "example": "You're going to Japan? I'm a little jealous!",
+   "exampleVi": "Bạn sắp đi Nhật à? Mình hơi ghen tị đấy!",
+   "collocations": [
+    "I'm so jealous!",
+    "a little jealous",
+    "Lucky you!"
+   ]
+  },
+  {
+   "w": "I'd love to",
+   "pos": "phrase",
+   "ipa": "/aɪd ˈlʌv tə/",
+   "vi": "mình rất muốn",
+   "explain": "Diễn tả mong muốn mạnh hoặc nhận lời mời.",
+   "example": "I'd love to learn how to surf one day.",
+   "exampleVi": "Mình rất muốn một ngày nào đó học lướt sóng.",
+   "collocations": [
+    "I'd love to.",
+    "I'd love to go",
+    "I'd love that."
+   ]
+  },
+  {
+   "w": "You should",
+   "pos": "expression",
+   "ipa": "/juː ˈʃʊd/",
+   "vi": "bạn nên làm đi",
+   "explain": "Khuyến khích người kia làm điều họ vừa nói muốn làm.",
+   "example": "You want to try diving? You should!",
+   "exampleVi": "Bạn muốn thử lặn biển à? Nên thử đi!",
+   "collocations": [
+    "You should!",
+    "You should go.",
+    "You won't regret it."
+   ]
   }
  ],
  "sources": [],
@@ -144,5 +240,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

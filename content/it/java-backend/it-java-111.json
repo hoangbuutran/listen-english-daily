@@ -1,0 +1,284 @@
+{
+ "id": "it-java-111",
+ "area": "it",
+ "group": "java-backend",
+ "order": 111,
+ "level": "upper-intermediate",
+ "topic": "spring",
+ "title": "Six pods, six emails",
+ "titleVi": "Sáu pod, sáu email",
+ "scenario": "After scaling a notification service to six replicas, customers receive six reminder emails; a developer and a tech lead compare ShedLock, a Kubernetes CronJob and leader election.",
+ "tags": [
+  "scheduling",
+  "shedlock",
+  "kubernetes",
+  "idempotency",
+  "scaling"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "David",
+   "gender": "male",
+   "role": "Tech lead",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "So, the reminder emails. Support says some customers got the same message six times this morning.",
+   "vi": "Rồi, chuyện email nhắc lịch. Support báo sáng nay có khách nhận cùng một email tới sáu lần."
+  },
+  {
+   "s": "A",
+   "en": "Yes, that's on me. On Friday I scaled the notification service from one pod to six, for the push traffic.",
+   "vi": "Dạ, lỗi của em. Hôm thứ Sáu em scale notification service từ một pod lên sáu để chịu traffic push."
+  },
+  {
+   "s": "B",
+   "en": "And the reminder job is a plain Scheduled method, so every pod ran it at nine o'clock.",
+   "vi": "Mà job nhắc lịch chỉ là một method Scheduled bình thường, nên pod nào cũng chạy nó lúc chín giờ.",
+   "say": "And the reminder job is a plain at Scheduled method, so every pod ran it at nine o'clock."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. About twelve thousand customers got six emails each. Sorry about the mess.",
+   "vi": "Đúng vậy. Khoảng mười hai nghìn khách, mỗi người nhận sáu email. Em xin lỗi vì vụ lộn xộn này."
+  },
+  {
+   "s": "B",
+   "en": "It happens. But how did nobody notice? That job has been there for a year.",
+   "vi": "Chuyện này vẫn xảy ra mà. Nhưng sao không ai để ý vậy? Job đó có từ cả năm nay rồi."
+  },
+  {
+   "s": "A",
+   "en": "Staging only runs one replica, and the review was about pod resources, not the code inside.",
+   "vi": "Staging chỉ chạy một replica, còn buổi review chỉ xem resource của pod chứ không xem code bên trong."
+  },
+  {
+   "s": "B",
+   "en": "Okay. So how do we make sure only one pod sends them?",
+   "vi": "Được. Vậy làm sao để chắc chỉ một pod gửi thôi?"
+  },
+  {
+   "s": "A",
+   "en": "My first thought was a Redis lock around the job, but then we'd handle expiry and renewal ourselves.",
+   "vi": "Ý đầu tiên của em là bọc job bằng một Redis lock, nhưng vậy thì mình phải tự lo chuyện hết hạn và gia hạn lock."
+  },
+  {
+   "s": "B",
+   "en": "What about ShedLock? It keeps one lock row per job in Postgres, and the other pods simply skip that run.",
+   "vi": "Còn ShedLock thì sao? Nó giữ một dòng lock cho mỗi job trong Postgres, và các pod khác đơn giản là bỏ qua lần chạy đó.",
+   "say": "What about Shed Lock? It keeps one lock row per job in Postgres, and the other pods simply skip that run."
+  },
+  {
+   "s": "A",
+   "en": "That's close to what I wanted, without writing lock code. Or we could move the reminders into a Kubernetes CronJob.",
+   "vi": "Cái đó gần với điều em muốn, mà không phải tự viết code lock. Hoặc mình chuyển phần nhắc lịch sang một CronJob của Kubernetes.",
+   "say": "That's close to what I wanted, without writing lock code. Or we could move the reminders into a Kubernetes crone job."
+  },
+  {
+   "s": "B",
+   "en": "It's simpler, but it's one more workload to build and monitor. And a CronJob can occasionally start twice as well.",
+   "vi": "Cách đó đơn giản hơn, nhưng lại thêm một workload nữa phải build và theo dõi. Mà CronJob thỉnh thoảng cũng có thể chạy hai lần.",
+   "say": "It's simpler, but it's one more workload to build and monitor. And a crone job can occasionally start twice as well."
+  },
+  {
+   "s": "A",
+   "en": "Really? I thought Kubernetes guaranteed exactly one run.",
+   "vi": "Thật ạ? Em tưởng Kubernetes đảm bảo chỉ chạy đúng một lần."
+  },
+  {
+   "s": "B",
+   "en": "Not strictly. The docs say jobs should be idempotent. We could also use leader election, so one pod owns every schedule.",
+   "vi": "Không hẳn. Tài liệu bảo job nên idempotent. Mình cũng có thể dùng leader election, để một pod nắm hết mọi lịch chạy."
+  },
+  {
+   "s": "A",
+   "en": "That feels like a lot of machinery for one email job, though.",
+   "vi": "Nhưng cho một job gửi email thì cách đó có vẻ cồng kềnh quá."
+  },
+  {
+   "s": "B",
+   "en": "Fair enough. Let's go with ShedLock for now, and keep leader election in mind if more jobs show up.",
+   "vi": "Cũng có lý. Tạm thời mình chọn ShedLock, còn leader election thì để dành nếu sau này có thêm job.",
+   "say": "Fair enough. Let's go with Shed Lock for now, and keep leader election in mind if more jobs show up."
+  },
+  {
+   "s": "A",
+   "en": "One thing. If the job finishes in two seconds and another pod's clock is slightly behind, couldn't that pod run it again?",
+   "vi": "Còn một chuyện. Nếu job chạy xong trong hai giây mà đồng hồ của pod khác hơi chậm, thì pod đó có chạy lại không ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Good catch. That's what lockAtLeastFor is for. We hold the lock for a few minutes, even when the job is quick.",
+   "vi": "Phát hiện hay đó. lockAtLeastFor sinh ra là để làm việc này. Mình giữ lock vài phút, kể cả khi job chạy nhanh.",
+   "say": "Good catch. That's what lock at least for is for. We hold the lock for a few minutes, even when the job is quick."
+  },
+  {
+   "s": "A",
+   "en": "And to be really safe, I'd store a reminder-sent flag per appointment, so a second run just skips them.",
+   "vi": "Và để thật chắc, em sẽ lưu một cờ đã gửi nhắc cho từng lịch hẹn, để lần chạy thứ hai chỉ việc bỏ qua."
+  },
+  {
+   "s": "B",
+   "en": "Yes. The lock prevents overlap, the flag prevents duplicates. How will we know it works with six pods?",
+   "vi": "Đúng. Lock chống chạy chồng, còn cờ chống gửi trùng. Làm sao mình biết nó chạy đúng với sáu pod?"
+  },
+  {
+   "s": "A",
+   "en": "I'll write a test for that. Two scheduler instances, one Postgres in Testcontainers, and we check that only one email goes out.",
+   "vi": "Em sẽ viết test cho việc đó. Hai instance scheduler, một Postgres trong Testcontainers, và kiểm tra chỉ có một email được gửi đi."
+  },
+  {
+   "s": "B",
+   "en": "Perfect. And please send those customers a short apology today. Just one email this time.",
+   "vi": "Tuyệt. À, hôm nay em gửi cho các khách đó một lời xin lỗi ngắn nhé. Lần này chỉ một email thôi."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "that's on me",
+   "pos": "expression",
+   "ipa": "/ðæts ɑːn miː/",
+   "vi": "đó là lỗi của tôi",
+   "explain": "Nhận trách nhiệm về một sai sót một cách thẳng thắn.",
+   "example": "The config change broke staging, and that's on me.",
+   "exampleVi": "Thay đổi config làm hỏng staging, đó là lỗi của mình.",
+   "collocations": [
+    "that's on me",
+    "that one's on me"
+   ]
+  },
+  {
+   "w": "sorry about the mess",
+   "pos": "expression",
+   "ipa": "/ˈsɑːri əˈbaʊt ðə mes/",
+   "vi": "xin lỗi vì sự lộn xộn",
+   "explain": "Xin lỗi vì một sự cố gây rắc rối cho người khác.",
+   "example": "Sorry about the mess with the test data, I'll clean it up now.",
+   "exampleVi": "Xin lỗi vụ dữ liệu test lộn xộn, mình dọn ngay đây.",
+   "collocations": [
+    "sorry about the mess",
+    "clean up the mess"
+   ]
+  },
+  {
+   "w": "how did nobody notice",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ dɪd ˈnoʊbɑːdi ˈnoʊtɪs/",
+   "vi": "sao không ai để ý",
+   "explain": "Câu hỏi khi một lỗi rõ ràng tồn tại lâu mà không ai phát hiện, dùng để tìm lỗ hổng trong quy trình.",
+   "example": "The dashboard was empty for a week; how did nobody notice?",
+   "exampleVi": "Dashboard trống cả tuần; sao không ai để ý vậy?",
+   "collocations": [
+    "how did nobody notice",
+    "nobody noticed"
+   ]
+  },
+  {
+   "w": "my first thought was",
+   "pos": "sentence pattern",
+   "ipa": "/maɪ fɜːrst θɔːt wəz/",
+   "vi": "ý đầu tiên của tôi là",
+   "explain": "Mở đầu một ý tưởng ban đầu, thường kèm ngụ ý rằng nó có thể chưa phải cách tốt nhất.",
+   "example": "My first thought was a bigger instance, but the profile showed a lock problem.",
+   "exampleVi": "Ý đầu tiên của mình là tăng instance, nhưng profile cho thấy vấn đề nằm ở lock.",
+   "collocations": [
+    "my first thought was",
+    "on second thought"
+   ]
+  },
+  {
+   "w": "idempotent",
+   "pos": "adjective",
+   "ipa": "/ˌaɪdəmˈpoʊtənt/",
+   "vi": "chạy nhiều lần vẫn cho cùng kết quả",
+   "explain": "Một thao tác lặp lại bao nhiêu lần cũng không gây thêm tác dụng so với chạy một lần.",
+   "example": "Make the payment callback idempotent, because the provider may retry it.",
+   "exampleVi": "Hãy làm callback thanh toán idempotent, vì bên cung cấp có thể gọi lại.",
+   "collocations": [
+    "an idempotent job",
+    "make it idempotent"
+   ]
+  },
+  {
+   "w": "leader election",
+   "pos": "noun phrase",
+   "ipa": "/ˈliːdər ɪˈlekʃən/",
+   "vi": "bầu chọn leader",
+   "explain": "Cơ chế để một node trong cụm được chọn làm việc mà chỉ một nơi được phép làm.",
+   "example": "Leader election lets one instance run the cleanup while the others stay on standby.",
+   "exampleVi": "Bầu chọn leader cho phép một instance chạy việc dọn dẹp trong khi các instance khác chờ sẵn.",
+   "collocations": [
+    "use leader election",
+    "lose leadership"
+   ]
+  },
+  {
+   "w": "a lot of machinery",
+   "pos": "noun phrase",
+   "ipa": "/ə lɑːt əv məˈʃiːnəri/",
+   "vi": "quá nhiều thứ phức tạp",
+   "explain": "Một giải pháp có quá nhiều thành phần so với vấn đề nhỏ cần giải quyết.",
+   "example": "A service mesh is a lot of machinery for two small services.",
+   "exampleVi": "Service mesh là quá cồng kềnh cho hai service nhỏ.",
+   "collocations": [
+    "a lot of machinery for",
+    "heavy machinery"
+   ]
+  },
+  {
+   "w": "let's go with",
+   "pos": "sentence pattern",
+   "ipa": "/lets ɡoʊ wɪð/",
+   "vi": "mình chọn ... nhé",
+   "explain": "Chốt một lựa chọn sau khi đã cân nhắc các phương án.",
+   "example": "Let's go with the simpler design and measure it first.",
+   "exampleVi": "Mình chọn thiết kế đơn giản hơn rồi đo trước đã.",
+   "collocations": [
+    "let's go with option two",
+    "go with the simpler one"
+   ]
+  },
+  {
+   "w": "I'll write a test for that",
+   "pos": "sentence pattern",
+   "ipa": "/aɪl raɪt ə test fɔːr ðæt/",
+   "vi": "tôi sẽ viết test cho việc đó",
+   "explain": "Cam kết biến một trường hợp lỗi thành test để nó không quay lại.",
+   "example": "The parser broke on empty lines, so I'll write a test for that.",
+   "exampleVi": "Parser lỗi với dòng trống, nên mình sẽ viết test cho trường hợp đó.",
+   "collocations": [
+    "write a test for",
+    "a regression test"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "ShedLock (GitHub README)",
+   "url": "https://github.com/lukas-krecan/ShedLock",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Kubernetes Documentation: CronJob",
+   "url": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/",
+   "license": "CC BY 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

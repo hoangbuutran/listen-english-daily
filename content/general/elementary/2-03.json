@@ -41,13 +41,13 @@
   },
   {
    "s": "A",
-   "en": "Okay. The next train leaves at nine fifteen from platform four.",
-   "vi": "Được ạ. Chuyến tàu tiếp theo khởi hành lúc chín giờ mười lăm từ sân ga số bốn."
+   "en": "Okay. The next one's at nine fifteen, from platform four.",
+   "vi": "Được ạ. Chuyến tiếp theo lúc chín giờ mười lăm, ở sân ga số bốn."
   },
   {
    "s": "B",
-   "en": "Can I get a seat by the window?",
-   "vi": "Tôi lấy ghế cạnh cửa sổ được không?"
+   "en": "That works for me. Can I get a seat by the window?",
+   "vi": "Giờ đó được đấy. Cho tôi ghế cạnh cửa sổ được không?"
   },
   {
    "s": "A",
@@ -66,8 +66,8 @@
   },
   {
    "s": "B",
-   "en": "Can I pay by card?",
-   "vi": "Tôi trả bằng thẻ được không?"
+   "en": "Two hours? Not bad. Can I pay by card?",
+   "vi": "Hai tiếng à? Cũng nhanh. Tôi trả bằng thẻ được không?"
   },
   {
    "s": "A",
@@ -97,44 +97,130 @@
  ],
  "vocab": [
   {
-   "w": "one way",
-   "ipa": "/wʌn weɪ/",
-   "vi": "một chiều"
+   "w": "I'd like a ticket to",
+   "pos": "phrase",
+   "ipa": "/aɪd ˈlaɪk ə ˈtɪkɪt tə/",
+   "vi": "cho tôi một vé đi",
+   "explain": "Câu mua vé tàu, xe ở quầy, theo sau là tên nơi đến.",
+   "example": "Hi, I'd like a ticket to Chicago for tomorrow morning.",
+   "exampleVi": "Chào chị, cho tôi một vé đi Chicago sáng mai.",
+   "collocations": [
+    "I'd like a ticket to...",
+    "two tickets to",
+    "a ticket for tomorrow"
+   ]
   },
   {
-   "w": "round trip",
-   "ipa": "/raʊnd trɪp/",
-   "vi": "khứ hồi"
+   "w": "One way or round trip",
+   "pos": "question phrase",
+   "ipa": "/ˌwʌn weɪ ɔːr ˌraʊnd ˈtrɪp/",
+   "vi": "một chiều hay khứ hồi",
+   "explain": "Câu nhân viên hỏi loại vé: chỉ đi, hay đi và về.",
+   "example": "Do you want one way or round trip for your flight?",
+   "exampleVi": "Bạn muốn vé một chiều hay khứ hồi cho chuyến bay?",
+   "collocations": [
+    "a one-way ticket",
+    "a round-trip ticket",
+    "a return ticket"
+   ]
   },
   {
-   "w": "platform",
-   "ipa": "/ˈplætˌfɔːrm/",
-   "vi": "sân ga"
+   "w": "coming back",
+   "pos": "phrasal verb",
+   "ipa": "/ˈkʌmɪŋ ˈbæk/",
+   "vi": "quay về",
+   "explain": "Dùng \"I'm coming back on...\" (hiện tại tiếp diễn) để nói kế hoạch quay về đã định.",
+   "example": "My brother is coming back from Japan next week.",
+   "exampleVi": "Tuần sau anh trai mình từ Nhật về.",
+   "collocations": [
+    "come back home",
+    "I'm coming back on...",
+    "come back later"
+   ]
   },
   {
-   "w": "leave",
-   "ipa": "/liːv/",
-   "vi": "khởi hành, rời đi"
+   "w": "That works for me",
+   "pos": "expression",
+   "ipa": "/ðæt ˈwɜːrks fər miː/",
+   "vi": "(giờ đó) được với tôi",
+   "explain": "Đồng ý vì thời gian hay kế hoạch phù hợp với mình.",
+   "example": "Lunch at twelve? That works for me.",
+   "exampleVi": "Ăn trưa lúc mười hai giờ à? Mình được.",
+   "collocations": [
+    "That works for me.",
+    "Does Monday work for you?",
+    "works for everyone"
+   ]
   },
   {
-   "w": "pay by card",
-   "ipa": "/peɪ baɪ kɑːrd/",
-   "vi": "trả bằng thẻ"
-  },
-  {
-   "w": "on time",
-   "ipa": "/ɑːn taɪm/",
-   "vi": "đúng giờ"
+   "w": "a seat by the window",
+   "pos": "noun phrase",
+   "ipa": "/ə ˈsiːt baɪ ðə ˈwɪndoʊ/",
+   "vi": "ghế cạnh cửa sổ",
+   "explain": "Cách xin chỗ ngồi gần cửa sổ trên tàu, máy bay hay ở nhà hàng.",
+   "example": "On long flights, I always ask for a seat by the window.",
+   "exampleVi": "Đi chuyến bay dài, mình luôn xin ghế cạnh cửa sổ.",
+   "collocations": [
+    "a window seat",
+    "an aisle seat",
+    "a seat by the door"
+   ]
   },
   {
    "w": "How long does the trip take",
-   "ipa": "/haʊ lɔːŋ dʌz ðə trɪp teɪk/",
-   "vi": "Chuyến đi mất bao lâu"
+   "pos": "question phrase",
+   "ipa": "/haʊ ˈlɔːŋ dʌz ðə ˈtrɪp teɪk/",
+   "vi": "chuyến đi mất bao lâu",
+   "explain": "Hỏi thời gian đi đường theo mẫu \"How long does ... take?\".",
+   "example": "How long does the trip take by bus?",
+   "exampleVi": "Đi bằng xe buýt thì mất bao lâu?",
+   "collocations": [
+    "How long does it take?",
+    "take two hours",
+    "a long trip"
+   ]
   },
   {
-   "w": "window seat",
-   "ipa": "/ˈwɪndoʊ siːt/",
-   "vi": "ghế cạnh cửa sổ"
+   "w": "pay by card",
+   "pos": "verb phrase",
+   "ipa": "/ˌpeɪ baɪ ˈkɑːrd/",
+   "vi": "trả bằng thẻ",
+   "explain": "Hỏi hoặc nói cách thanh toán bằng thẻ ngân hàng.",
+   "example": "Sorry, we don't take cash. You can only pay by card.",
+   "exampleVi": "Xin lỗi, chúng tôi không nhận tiền mặt. Anh chỉ trả bằng thẻ được thôi.",
+   "collocations": [
+    "pay by card",
+    "pay in cash",
+    "Can I pay by card?"
+   ]
+  },
+  {
+   "w": "on time",
+   "pos": "prepositional phrase",
+   "ipa": "/ɑːn ˈtaɪm/",
+   "vi": "đúng giờ",
+   "explain": "Không sớm cũng không muộn so với lịch.",
+   "example": "The bus is never on time when it rains.",
+   "exampleVi": "Trời mưa là xe buýt không bao giờ đúng giờ.",
+   "collocations": [
+    "be on time",
+    "right on time",
+    "arrive on time"
+   ]
+  },
+  {
+   "w": "Have a nice trip",
+   "pos": "expression",
+   "ipa": "/hæv ə ˌnaɪs ˈtrɪp/",
+   "vi": "chúc đi vui vẻ",
+   "explain": "Câu chúc người sắp đi xa.",
+   "example": "Have a nice trip, and send me some photos!",
+   "exampleVi": "Đi vui vẻ nhé, nhớ gửi ảnh cho mình!",
+   "collocations": [
+    "Have a nice trip!",
+    "Have a safe trip!",
+    "Enjoy your trip!"
+   ]
   }
  ],
  "sources": [],
@@ -144,5 +230,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

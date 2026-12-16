@@ -1,0 +1,262 @@
+{
+ "id": "it-product-0008",
+ "area": "it",
+ "group": "product-business",
+ "order": 8,
+ "level": "intermediate",
+ "topic": "product-business",
+ "title": "It just says 'make it faster'",
+ "titleVi": "Ticket chỉ ghi 'làm nhanh hơn'",
+ "scenario": "Developer Khoa picks up a ticket that only says 'make search faster'; he asks the PM clarifying questions about which page, how slow, for whom and what 'done' means.",
+ "tags": [
+  "clarifying questions",
+  "vague ticket",
+  "acceptance criteria",
+  "performance",
+  "product manager"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Frontend developer",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Rachel",
+   "gender": "female",
+   "role": "Product manager",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi Rachel, do you have a minute? I just picked up your ticket about search.",
+   "vi": "Chào Rachel, bạn rảnh một phút không? Mình vừa nhận ticket của bạn về tìm kiếm."
+  },
+  {
+   "s": "B",
+   "en": "Sure. The one that says make search faster?",
+   "vi": "Được chứ. Cái ticket ghi là làm tìm kiếm nhanh hơn đúng không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes. That's the whole ticket, actually. What do you mean by faster? And which search?",
+   "vi": "Đúng rồi. Mà cả ticket chỉ có vậy thôi. Ý bạn nhanh hơn là sao? Mà là tìm kiếm nào?"
+  },
+  {
+   "s": "B",
+   "en": "Fair point. The product search on our website. Customers keep saying it's slow.",
+   "vi": "Bạn nói phải. Tìm kiếm sản phẩm trên website. Khách hàng cứ than là nó chậm."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Could you give me an example? Like one search that felt really slow?",
+   "vi": "Ừ. Bạn cho mình một ví dụ được không? Kiểu một lần tìm kiếm mà thấy chậm hẳn?"
+  },
+  {
+   "s": "B",
+   "en": "Yesterday a customer typed blue shoes and waited about eight seconds. She sent us a screenshot.",
+   "vi": "Hôm qua một khách gõ \"blue shoes\" và chờ khoảng tám giây. Chị ấy có gửi ảnh chụp màn hình."
+  },
+  {
+   "s": "A",
+   "en": "Eight seconds is a lot. Is it slow for everyone, or only some people? Who's affected?",
+   "vi": "Tám giây là lâu thật. Nó chậm với tất cả mọi người hay chỉ một số người? Ai bị ảnh hưởng?"
+  },
+  {
+   "s": "B",
+   "en": "Mostly mobile users, I think. Nearly all the complaints come from phones, not laptops.",
+   "vi": "Mình nghĩ chủ yếu là người dùng điện thoại. Gần như mọi lời phàn nàn đều từ điện thoại, không phải laptop."
+  },
+  {
+   "s": "A",
+   "en": "That's useful. It could be the network, or we might be sending too much data to phones.",
+   "vi": "Thông tin đó có ích đấy. Có thể do mạng, hoặc mình đang gửi quá nhiều dữ liệu xuống điện thoại."
+  },
+  {
+   "s": "B",
+   "en": "I really don't know the technical side. I just want people to stop complaining.",
+   "vi": "Mình thật sự không rành phần kỹ thuật. Mình chỉ muốn mọi người hết phàn nàn thôi."
+  },
+  {
+   "s": "A",
+   "en": "I get it. But I need a target to aim for. What does 'done' look like for you?",
+   "vi": "Mình hiểu. Nhưng mình cần một mục tiêu cụ thể. Với bạn thì thế nào mới gọi là xong?"
+  },
+  {
+   "s": "B",
+   "en": "Hmm. I guess results should appear in under a second. Maybe two on a slow connection.",
+   "vi": "Hừm. Chắc là kết quả nên hiện ra dưới một giây. Có thể hai giây nếu mạng chậm."
+  },
+  {
+   "s": "A",
+   "en": "For every search, or for most of them? A few searches will always be slower.",
+   "vi": "Cho mọi lần tìm kiếm hay đa số thôi? Kiểu gì cũng có vài lần tìm chậm hơn."
+  },
+  {
+   "s": "B",
+   "en": "Most of them is fine. Is that something you can actually measure?",
+   "vi": "Đa số là được rồi. Cái đó bạn đo được thật à?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, we already track it. So what you're saying is, most mobile searches should finish in under a second.",
+   "vi": "Có, tụi mình đang theo dõi rồi. Vậy ý bạn là đa số lần tìm kiếm trên điện thoại phải xong trong dưới một giây."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. And even the slow ones shouldn't take more than two seconds.",
+   "vi": "Chính xác. Và kể cả những lần chậm cũng không nên quá hai giây."
+  },
+  {
+   "s": "A",
+   "en": "Got it. And are we on the same page about desktop? I'd leave that for later.",
+   "vi": "Rõ rồi. Còn bản desktop thì mình thống nhất chưa? Mình định để sau."
+  },
+  {
+   "s": "B",
+   "en": "Yes, phones first. Desktop isn't really a problem right now.",
+   "vi": "Ừ, điện thoại trước. Desktop hiện giờ chưa thật sự có vấn đề."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Let me write that up as acceptance criteria in the ticket, and you can check I got it right.",
+   "vi": "Tuyệt. Để mình ghi lại thành tiêu chí nghiệm thu trong ticket, rồi bạn xem mình ghi đúng chưa."
+  },
+  {
+   "s": "B",
+   "en": "Thanks, Khoa. Next time, I promise to write a better ticket.",
+   "vi": "Cảm ơn Khoa. Lần sau mình hứa sẽ viết ticket tốt hơn."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "What do you mean by",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʌt də juː ˈmiːn baɪ/",
+   "vi": "ý bạn ... là sao",
+   "explain": "Hỏi lại nghĩa của một từ mơ hồ để tránh hiểu sai.",
+   "example": "What do you mean by soon? This week or this month?",
+   "exampleVi": "Ý bạn sớm là sao? Tuần này hay tháng này?",
+   "collocations": [
+    "what do you mean by...?",
+    "what exactly do you mean?",
+    "mean by something"
+   ]
+  },
+  {
+   "w": "Could you give me an example",
+   "pos": "sentence pattern",
+   "ipa": "/kʊd juː ˈɡɪv miː ən ɪɡˈzæmpəl/",
+   "vi": "bạn cho tôi một ví dụ được không",
+   "explain": "Xin ví dụ cụ thể để hiểu rõ một vấn đề chung chung.",
+   "example": "You said the form is confusing. Could you give me an example?",
+   "exampleVi": "Bạn nói cái form khó hiểu. Bạn cho mình một ví dụ được không?",
+   "collocations": [
+    "give an example",
+    "a concrete example",
+    "for example"
+   ]
+  },
+  {
+   "w": "Who's affected",
+   "pos": "sentence pattern",
+   "ipa": "/ˈhuːz əˈfektɪd/",
+   "vi": "ai bị ảnh hưởng",
+   "explain": "Hỏi nhóm người dùng nào gặp vấn đề, để biết phạm vi và mức độ.",
+   "example": "Before we change the price, who's affected?",
+   "exampleVi": "Trước khi đổi giá, ai sẽ bị ảnh hưởng?",
+   "collocations": [
+    "who's affected?",
+    "affected users",
+    "be affected by something"
+   ]
+  },
+  {
+   "w": "What does 'done' look like",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʌt dʌz ˈdʌn ˈlʊk laɪk/",
+   "vi": "thế nào mới gọi là xong",
+   "explain": "Hỏi về kết quả mong đợi, để có mục tiêu rõ ràng và đo được.",
+   "example": "Before I start the redesign, what does 'done' look like?",
+   "exampleVi": "Trước khi mình bắt đầu thiết kế lại, thế nào mới gọi là xong?",
+   "collocations": [
+    "what does done look like?",
+    "definition of done",
+    "done means..."
+   ]
+  },
+  {
+   "w": "So what you're saying is",
+   "pos": "sentence pattern",
+   "ipa": "/ˌsoʊ ˈwʌt jʊr ˈseɪɪŋ ɪz/",
+   "vi": "vậy ý bạn là",
+   "explain": "Tóm tắt lại lời người kia bằng lời của mình để kiểm tra mình hiểu đúng.",
+   "example": "So what you're saying is, the old users can keep the free plan?",
+   "exampleVi": "Vậy ý bạn là người dùng cũ được giữ gói miễn phí?",
+   "collocations": [
+    "so what you're saying is",
+    "if I understand correctly",
+    "to sum up"
+   ]
+  },
+  {
+   "w": "Are we on the same page",
+   "pos": "sentence pattern",
+   "ipa": "/ɑːr wiː ɑːn ðə ˈseɪm ˈpeɪdʒ/",
+   "vi": "mình thống nhất chưa",
+   "explain": "Kiểm tra xem hai bên đã hiểu và đồng ý giống nhau chưa.",
+   "example": "We launch on the fifth, not the first. Are we on the same page?",
+   "exampleVi": "Mình ra mắt vào ngày năm, không phải ngày một. Mình thống nhất chưa?",
+   "collocations": [
+    "on the same page",
+    "get on the same page",
+    "be aligned"
+   ]
+  },
+  {
+   "w": "Let me write that up",
+   "pos": "phrase",
+   "ipa": "/let miː ˈraɪt ðæt ˈʌp/",
+   "vi": "để tôi ghi lại",
+   "explain": "Write up là ghi lại thành văn bản gọn gàng sau khi trao đổi.",
+   "example": "Good discussion. Let me write that up and share it with the team.",
+   "exampleVi": "Thảo luận hay. Để mình ghi lại rồi gửi cho cả team.",
+   "collocations": [
+    "write something up",
+    "a short write-up",
+    "write up the notes"
+   ]
+  },
+  {
+   "w": "acceptance criteria",
+   "pos": "noun phrase",
+   "ipa": "/əkˈseptəns kraɪˌtɪriə/",
+   "vi": "tiêu chí nghiệm thu",
+   "explain": "Các điều kiện cụ thể mà một ticket phải đạt thì mới được coi là xong.",
+   "example": "The story can't start until it has clear acceptance criteria.",
+   "exampleVi": "Story đó chưa thể bắt đầu cho tới khi có tiêu chí nghiệm thu rõ ràng.",
+   "collocations": [
+    "acceptance criteria",
+    "meet the criteria",
+    "write acceptance criteria"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Site Reliability Engineering: Service Level Objectives",
+   "url": "https://sre.google/sre-book/service-level-objectives/",
+   "license": "CC BY-NC-ND 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

@@ -1,0 +1,267 @@
+{
+ "id": "gen-142",
+ "area": "general",
+ "group": "intermediate",
+ "order": 242,
+ "level": "intermediate",
+ "topic": "health",
+ "title": "Can I move my appointment?",
+ "titleVi": "Tôi dời lịch hẹn được không?",
+ "scenario": "Khoa calls his dentist to move Thursday's appointment because of a work trip; the receptionist offers new times, mentions a late-change fee, and they settle on Monday.",
+ "tags": [
+  "dentist",
+  "appointments",
+  "phone call",
+  "rescheduling"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Dental clinic receptionist",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Khoa",
+   "gender": "male",
+   "role": "Patient",
+   "voice": "kokoro:am_puck"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Good morning, Bright Smile Dental, Sarah speaking. How can I help?",
+   "vi": "Chào buổi sáng, nha khoa Bright Smile, Sarah nghe đây. Tôi giúp gì được cho anh ạ?"
+  },
+  {
+   "s": "B",
+   "en": "Hi, my name's Khoa. I need to reschedule my appointment. It's on Thursday at nine.",
+   "vi": "Chào chị, tôi tên Khoa. Tôi cần dời lịch hẹn. Lịch của tôi là chín giờ sáng thứ Năm."
+  },
+  {
+   "s": "A",
+   "en": "Sure, let me pull that up. Yes, here it is. A cleaning with Doctor Clark.",
+   "vi": "Vâng, để tôi mở lịch ra. Đây rồi. Lấy cao răng với bác sĩ Clark."
+  },
+  {
+   "s": "B",
+   "en": "That's right. Something came up at work, and I'll be away until Thursday night. Sorry for the short notice.",
+   "vi": "Đúng rồi. Công ty có việc đột xuất, tôi phải đi đến tối thứ Năm mới về. Xin lỗi vì báo gấp quá."
+  },
+  {
+   "s": "A",
+   "en": "No worries. When would suit you better?",
+   "vi": "Không sao đâu anh. Vậy hôm nào anh tiện hơn?"
+  },
+  {
+   "s": "B",
+   "en": "Is there anything later in the week? Friday afternoon would be ideal.",
+   "vi": "Mấy ngày sau trong tuần còn giờ nào không chị? Chiều thứ Sáu là tốt nhất."
+  },
+  {
+   "s": "A",
+   "en": "Let me check. Friday's fully booked, I'm afraid. Does Monday work for you? I have nine thirty or two fifteen.",
+   "vi": "Để tôi xem. Tiếc là thứ Sáu kín lịch rồi. Thứ Hai có được không anh? Tôi còn chín rưỡi hoặc hai giờ mười lăm."
+  },
+  {
+   "s": "B",
+   "en": "Two fifteen could work. But before I decide, is there a fee for changing it?",
+   "vi": "Hai giờ mười lăm chắc được. Nhưng trước khi chốt, cho tôi hỏi đổi lịch có mất phí không?"
+  },
+  {
+   "s": "A",
+   "en": "Normally, yes. It's twenty dollars if you change less than forty-eight hours before.",
+   "vi": "Bình thường thì có. Nếu đổi trong vòng bốn mươi tám tiếng trước giờ hẹn thì mất hai mươi đô."
+  },
+  {
+   "s": "B",
+   "en": "Oh. It's Tuesday morning now, so that's just under forty-eight hours, isn't it?",
+   "vi": "Ồ. Giờ là sáng thứ Ba, vậy là chưa tới bốn mươi tám tiếng, đúng không chị?"
+  },
+  {
+   "s": "A",
+   "en": "It is. But since it's for work, and it's your first change, I'll waive it this time.",
+   "vi": "Đúng vậy. Nhưng vì lý do công việc, lại là lần đầu anh đổi, nên lần này tôi miễn phí cho anh."
+  },
+  {
+   "s": "B",
+   "en": "That's really kind, thank you. Would it be possible to keep Doctor Clark? I'd rather not see someone new.",
+   "vi": "Chị tốt quá, cảm ơn chị. Có thể giữ bác sĩ Clark được không? Tôi không muốn đổi bác sĩ mới."
+  },
+  {
+   "s": "A",
+   "en": "No problem, she's in on Monday afternoon. So that's Monday at two fifteen with Doctor Clark.",
+   "vi": "Được ạ, chiều thứ Hai bác sĩ có ở phòng khám. Vậy là hai giờ mười lăm thứ Hai với bác sĩ Clark nhé."
+  },
+  {
+   "s": "B",
+   "en": "That works for me. Could you send me a reminder? I'm terrible with dates.",
+   "vi": "Vậy được rồi. Chị nhắn nhắc tôi được không? Tôi hay quên ngày lắm."
+  },
+  {
+   "s": "A",
+   "en": "Of course. You'll get a text the day before. Is this still the best number for you?",
+   "vi": "Tất nhiên rồi. Anh sẽ nhận tin nhắn trước một ngày. Số này vẫn là số tốt nhất để liên lạc với anh chứ?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, this one's fine. Thanks again for being so flexible.",
+   "vi": "Vâng, số này được. Cảm ơn chị lần nữa vì đã linh động."
+  },
+  {
+   "s": "A",
+   "en": "You're welcome. Have a safe trip, and see you on Monday.",
+   "vi": "Không có gì ạ. Chúc anh đi công tác thuận lợi, hẹn gặp anh thứ Hai."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "reschedule my appointment",
+   "pos": "verb phrase",
+   "ipa": "/ˌriːˈskedʒuːl maɪ əˈpɔɪntmənt/",
+   "vi": "dời lịch hẹn của tôi",
+   "explain": "Đổi một cuộc hẹn đã đặt sang ngày hoặc giờ khác.",
+   "example": "I'm still sick, so I have to reschedule my appointment with the bank.",
+   "exampleVi": "Tôi vẫn còn ốm, nên phải dời lịch hẹn với ngân hàng.",
+   "collocations": [
+    "reschedule a meeting",
+    "reschedule for next week",
+    "cancel or reschedule"
+   ]
+  },
+  {
+   "w": "something came up",
+   "pos": "sentence",
+   "ipa": "/ˈsʌmθɪŋ keɪm ʌp/",
+   "vi": "có việc đột xuất",
+   "explain": "Cách nói ngắn gọn, lịch sự khi có chuyện bất ngờ khiến mình phải đổi kế hoạch.",
+   "example": "Sorry I missed your party. Something came up with my family.",
+   "exampleVi": "Xin lỗi mình không đến tiệc được. Nhà mình có việc đột xuất.",
+   "collocations": [
+    "something came up at work",
+    "something's come up",
+    "if anything comes up"
+   ]
+  },
+  {
+   "w": "sorry for the short notice",
+   "pos": "sentence",
+   "ipa": "/ˈsɑːri fər ðə ʃɔːrt ˈnoʊtɪs/",
+   "vi": "xin lỗi vì báo gấp",
+   "explain": "Xin lỗi vì báo tin hoặc nhờ vả quá sát giờ.",
+   "example": "Sorry for the short notice, but can you cover my shift tomorrow?",
+   "exampleVi": "Xin lỗi vì báo gấp, nhưng mai bạn làm thay ca mình được không?",
+   "collocations": [
+    "at short notice",
+    "on short notice",
+    "give someone notice"
+   ]
+  },
+  {
+   "w": "anything later in the week",
+   "pos": "noun phrase",
+   "ipa": "/ˈeniθɪŋ ˈleɪtər ɪn ðə wiːk/",
+   "vi": "giờ nào vào mấy ngày sau trong tuần",
+   "explain": "Hỏi còn lịch trống vào những ngày sau trong cùng tuần không.",
+   "example": "Tuesday's too busy for me. Do you have anything later in the week?",
+   "exampleVi": "Thứ Ba mình bận quá. Mấy ngày sau trong tuần bạn còn giờ nào không?",
+   "collocations": [
+    "later in the week",
+    "earlier in the week",
+    "later this month"
+   ]
+  },
+  {
+   "w": "does Monday work for you",
+   "pos": "question",
+   "ipa": "/dʌz ˈmʌndeɪ wɜːrk fər juː/",
+   "vi": "thứ Hai có tiện cho anh/chị không",
+   "explain": "Cách hỏi tự nhiên để đề xuất một ngày hoặc giờ.",
+   "example": "We need to meet before the deadline. Does Monday work for you?",
+   "exampleVi": "Mình cần gặp trước hạn chót. Thứ Hai bạn có tiện không?",
+   "collocations": [
+    "does that time work",
+    "it works for me",
+    "what works for you"
+   ]
+  },
+  {
+   "w": "is there a fee",
+   "pos": "question",
+   "ipa": "/ɪz ðer ə fiː/",
+   "vi": "có mất phí không",
+   "explain": "Hỏi xem một việc có phải trả thêm tiền không.",
+   "example": "I want to change my seat. Is there a fee for that?",
+   "exampleVi": "Tôi muốn đổi chỗ ngồi. Việc đó có mất phí không?",
+   "collocations": [
+    "a late fee",
+    "a cancellation fee",
+    "charge a fee"
+   ]
+  },
+  {
+   "w": "waive",
+   "pos": "verb",
+   "ipa": "/weɪv/",
+   "vi": "miễn (phí, phạt)",
+   "explain": "Quyết định không thu một khoản phí hay không áp dụng một quy định.",
+   "example": "The bank agreed to waive the late payment charge.",
+   "exampleVi": "Ngân hàng đồng ý miễn khoản phí trả chậm.",
+   "collocations": [
+    "waive a fee",
+    "waive the charge",
+    "waive the rule"
+   ]
+  },
+  {
+   "w": "would it be possible to",
+   "pos": "sentence starter",
+   "ipa": "/wʊd ɪt bi ˈpɑːsəbəl tə/",
+   "vi": "liệu có thể … được không",
+   "explain": "Cách nhờ vả hoặc đề nghị rất lịch sự.",
+   "example": "Would it be possible to get a room with a view of the sea?",
+   "exampleVi": "Liệu có thể cho tôi phòng nhìn ra biển được không?",
+   "collocations": [
+    "would it be possible",
+    "if possible",
+    "as soon as possible"
+   ]
+  },
+  {
+   "w": "that works for me",
+   "pos": "response",
+   "ipa": "/ðæt wɜːrks fər miː/",
+   "vi": "vậy được đấy, vậy tiện cho tôi",
+   "explain": "Câu đồng ý khi ai đó đề xuất thời gian hay kế hoạch.",
+   "example": "Seven o'clock at the station? That works for me.",
+   "exampleVi": "Bảy giờ ở nhà ga hả? Vậy được đấy.",
+   "collocations": [
+    "works for me",
+    "that doesn't work for me",
+    "whatever works for you"
+   ]
+  },
+  {
+   "w": "send me a reminder",
+   "pos": "verb phrase",
+   "ipa": "/send miː ə rɪˈmaɪndər/",
+   "vi": "gửi tin nhắc tôi",
+   "explain": "Nhờ ai đó gửi tin nhắn hay email để mình khỏi quên.",
+   "example": "The class is next week, so please send me a reminder on Sunday.",
+   "exampleVi": "Tuần sau mới học, nên chủ nhật nhắn nhắc mình nhé.",
+   "collocations": [
+    "a friendly reminder",
+    "set a reminder",
+    "a reminder email"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

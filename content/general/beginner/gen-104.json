@@ -1,0 +1,263 @@
+{
+ "id": "gen-104",
+ "area": "general",
+ "group": "beginner",
+ "order": 204,
+ "level": "beginner",
+ "topic": null,
+ "title": "Window or aisle?",
+ "titleVi": "Ghế cạnh cửa sổ hay lối đi?",
+ "scenario": "At an airport check-in desk, Minh puts his bag on the scale, asks for a window seat, checks if his backpack is okay as carry-on and asks which gate to go to.",
+ "tags": [
+  "airport",
+  "check-in",
+  "travel",
+  "flight"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Check-in agent",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Passenger",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Good morning. Your passport, please.",
+   "vi": "Chào anh. Cho tôi xem hộ chiếu ạ."
+  },
+  {
+   "s": "B",
+   "en": "Here it is. I'm flying to Tokyo.",
+   "vi": "Đây ạ. Tôi bay đi Tokyo."
+  },
+  {
+   "s": "A",
+   "en": "Thank you. Put your bag on the scale, please.",
+   "vi": "Cảm ơn anh. Anh đặt vali lên cân giúp tôi nhé."
+  },
+  {
+   "s": "B",
+   "en": "Sure. Is it too heavy?",
+   "vi": "Vâng. Có nặng quá không chị?"
+  },
+  {
+   "s": "A",
+   "en": "No, it's eighteen kilos. That's fine.",
+   "vi": "Không, mười tám ký. Vậy là ổn."
+  },
+  {
+   "s": "B",
+   "en": "Good. I wasn't sure.",
+   "vi": "Tốt quá. Tôi cũng không chắc."
+  },
+  {
+   "s": "A",
+   "en": "Window or aisle?",
+   "vi": "Anh muốn ghế cạnh cửa sổ hay cạnh lối đi?"
+  },
+  {
+   "s": "B",
+   "en": "Can I have a window seat, please?",
+   "vi": "Cho tôi ghế cạnh cửa sổ được không ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Let me see. Yes, there's one near the front.",
+   "vi": "Để tôi xem. Có, còn một ghế ở gần đầu máy bay."
+  },
+  {
+   "s": "B",
+   "en": "Great. My backpack has my laptop. Is this okay as carry-on?",
+   "vi": "Tuyệt. Ba lô của tôi có máy tính. Cái này xách tay được không?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, that size is fine on the plane.",
+   "vi": "Được ạ, cỡ đó mang lên máy bay thoải mái."
+  },
+  {
+   "s": "B",
+   "en": "So is it okay if I keep this with me?",
+   "vi": "Vậy tôi giữ nó bên mình được chứ?"
+  },
+  {
+   "s": "A",
+   "en": "Of course. Just put it under the seat.",
+   "vi": "Tất nhiên. Anh chỉ cần để nó dưới ghế."
+  },
+  {
+   "s": "B",
+   "en": "Thanks. Which gate is it?",
+   "vi": "Cảm ơn chị. Cổng số mấy ạ?"
+  },
+  {
+   "s": "A",
+   "en": "Gate fourteen. Boarding time is ten fifteen.",
+   "vi": "Cổng mười bốn. Giờ lên máy bay là mười giờ mười lăm."
+  },
+  {
+   "s": "B",
+   "en": "Ten fifteen. So I have time for a coffee?",
+   "vi": "Mười giờ mười lăm. Vậy tôi kịp uống cà phê chứ?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, but please be at the gate by ten.",
+   "vi": "Kịp, nhưng anh nhớ có mặt ở cổng trước mười giờ nhé."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Thanks for your help.",
+   "vi": "Vâng. Cảm ơn chị đã giúp."
+  },
+  {
+   "s": "A",
+   "en": "No worries. Have a good flight!",
+   "vi": "Không có gì. Chúc anh bay vui vẻ!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Put your bag on the scale",
+   "pos": "expression",
+   "ipa": "/pʊt jʊr bæɡ ɑːn ðə skeɪl/",
+   "vi": "đặt hành lý lên cân",
+   "explain": "Câu nhân viên sân bay hay nói để cân hành lý ký gửi.",
+   "example": "Please put your bag on the scale and wait a moment.",
+   "exampleVi": "Anh đặt hành lý lên cân và chờ một chút nhé.",
+   "collocations": [
+    "put your bag on the scale",
+    "weigh your bag",
+    "on the scale"
+   ]
+  },
+  {
+   "w": "Window or aisle",
+   "pos": "expression",
+   "ipa": "/ˈwɪndoʊ ɔːr aɪl/",
+   "vi": "cửa sổ hay lối đi?",
+   "explain": "Câu hỏi chọn ghế: cạnh cửa sổ hay cạnh lối đi giữa máy bay.",
+   "example": "Window or aisle? I always choose the aisle.",
+   "exampleVi": "Cửa sổ hay lối đi à? Mình lúc nào cũng chọn lối đi.",
+   "collocations": [
+    "window or aisle",
+    "an aisle seat",
+    "a middle seat"
+   ]
+  },
+  {
+   "w": "window seat",
+   "pos": "noun phrase",
+   "ipa": "/ˈwɪndoʊ siːt/",
+   "vi": "ghế cạnh cửa sổ",
+   "explain": "Ghế sát cửa sổ trên máy bay, xe buýt hoặc tàu.",
+   "example": "My son loves a window seat on the train.",
+   "exampleVi": "Con trai mình rất thích ngồi ghế cạnh cửa sổ trên tàu.",
+   "collocations": [
+    "a window seat",
+    "can I have a window seat",
+    "book a window seat"
+   ]
+  },
+  {
+   "w": "carry-on",
+   "pos": "noun",
+   "ipa": "/ˈkæri ɑːn/",
+   "vi": "hành lý xách tay",
+   "explain": "Túi hoặc vali nhỏ được mang theo lên máy bay.",
+   "example": "I only have one carry-on for this short trip.",
+   "exampleVi": "Chuyến đi ngắn này mình chỉ mang một túi xách tay.",
+   "collocations": [
+    "okay as carry-on",
+    "carry-on bag",
+    "carry-on only"
+   ]
+  },
+  {
+   "w": "Is it okay if I keep this with me",
+   "pos": "expression",
+   "ipa": "/ɪz ɪt oʊˈkeɪ ɪf aɪ kiːp ðɪs wɪð miː/",
+   "vi": "tôi giữ cái này bên mình được không?",
+   "explain": "Is it okay if I...? là cách xin phép lịch sự.",
+   "example": "Is it okay if I keep this with me during the test?",
+   "exampleVi": "Trong giờ kiểm tra tôi giữ cái này bên mình được không?",
+   "collocations": [
+    "is it okay if I...",
+    "keep it with me",
+    "keep your bag with you"
+   ]
+  },
+  {
+   "w": "Which gate is it",
+   "pos": "expression",
+   "ipa": "/wɪtʃ ɡeɪt ɪz ɪt/",
+   "vi": "cổng số mấy?",
+   "explain": "Hỏi cổng lên máy bay của chuyến bay.",
+   "example": "My flight is at noon. Which gate is it?",
+   "exampleVi": "Chuyến bay của tôi lúc trưa. Cổng số mấy vậy?",
+   "collocations": [
+    "which gate",
+    "gate number",
+    "at the gate"
+   ]
+  },
+  {
+   "w": "boarding time",
+   "pos": "noun phrase",
+   "ipa": "/ˈbɔːrdɪŋ taɪm/",
+   "vi": "giờ lên máy bay",
+   "explain": "Thời gian bắt đầu cho hành khách lên máy bay, sớm hơn giờ cất cánh.",
+   "example": "Check your boarding time on the ticket.",
+   "exampleVi": "Bạn xem giờ lên máy bay trên vé nhé.",
+   "collocations": [
+    "boarding time",
+    "boarding pass",
+    "start boarding"
+   ]
+  },
+  {
+   "w": "Have a good flight",
+   "pos": "expression",
+   "ipa": "/hæv ə ɡʊd flaɪt/",
+   "vi": "chúc bay vui vẻ",
+   "explain": "Lời chúc cho người sắp đi máy bay.",
+   "example": "Text me when you land. Have a good flight!",
+   "exampleVi": "Hạ cánh thì nhắn mình nhé. Chúc bay vui vẻ!",
+   "collocations": [
+    "have a good flight",
+    "have a safe trip",
+    "have a nice trip"
+   ]
+  },
+  {
+   "w": "No worries",
+   "pos": "expression",
+   "ipa": "/noʊ ˈwɜːriz/",
+   "vi": "không có gì, không sao",
+   "explain": "Câu đáp thân thiện khi ai đó cảm ơn hoặc xin lỗi.",
+   "example": "Thanks for waiting. No worries, I just got here.",
+   "exampleVi": "Cảm ơn đã đợi. Không sao, mình cũng vừa tới.",
+   "collocations": [
+    "no worries",
+    "no problem",
+    "you're welcome"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

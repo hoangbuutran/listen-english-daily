@@ -135,6 +135,20 @@
    ]
   },
   {
+   "w": "Same here at first",
+   "pos": "expression",
+   "ipa": "/ˌseɪm ˈhɪr ət ˈfɜːrst/",
+   "vi": "Lúc đầu mình cũng vậy",
+   "explain": "\"Same here\" = mình cũng vậy; thêm \"at first\" để nói lúc đầu giống nhau nhưng sau đó thì khác.",
+   "example": "I didn't like the new editor. — Same here at first, but now I love it.",
+   "exampleVi": "Mình không thích editor mới. — Lúc đầu mình cũng vậy, nhưng giờ thì mê luôn.",
+   "collocations": [
+    "Same here",
+    "Me too at first",
+    "at first, but then…"
+   ]
+  },
+  {
    "w": "narrow down",
    "pos": "phrasal verb",
    "ipa": "/ˌnæroʊ ˈdaʊn/",
@@ -146,36 +160,6 @@
     "narrow down the problem",
     "narrow down the cause",
     "narrow it down to"
-   ]
-  },
-  {
-   "w": "staging",
-   "pos": "noun",
-   "ipa": "/ˈsteɪdʒɪŋ/",
-   "vi": "môi trường staging",
-   "explain": "Môi trường giống production dùng để kiểm tra trước khi release thật.",
-   "example": "Let's deploy the fix to staging first and ask QA to check it.",
-   "exampleVi": "Mình deploy bản fix lên staging trước rồi nhờ QA kiểm tra nhé.",
-   "collocations": [
-    "on staging",
-    "deploy to staging",
-    "staging environment",
-    "staging server"
-   ]
-  },
-  {
-   "w": "timestamp",
-   "pos": "noun",
-   "ipa": "/ˈtaɪmstæmp/",
-   "vi": "mốc thời gian (ngày và giờ chính xác)",
-   "explain": "Giá trị ghi lại chính xác thời điểm một sự kiện xảy ra, gồm cả ngày và giờ.",
-   "example": "Every log entry has a timestamp, so we can see the exact order of events.",
-   "exampleVi": "Mỗi dòng log đều có timestamp, nên mình thấy được chính xác thứ tự sự kiện.",
-   "collocations": [
-    "full timestamp",
-    "UTC timestamp",
-    "store a timestamp",
-    "timestamp column"
    ]
   },
   {
@@ -193,18 +177,17 @@
    ]
   },
   {
-   "w": "endpoint",
-   "pos": "noun",
-   "ipa": "/ˈendpɔɪnt/",
-   "vi": "endpoint, một địa chỉ API cụ thể",
-   "explain": "Một đường dẫn cụ thể của API mà client gọi tới để lấy hoặc gửi dữ liệu.",
-   "example": "The mobile app calls a different endpoint to load the user profile.",
-   "exampleVi": "App mobile gọi một endpoint khác để tải profile người dùng.",
+   "w": "Has it always been like that?",
+   "pos": "question",
+   "ipa": "/hæz ɪt ˈɔːlweɪz ˌbɪn laɪk ðæt/",
+   "vi": "Trước giờ vẫn vậy à?",
+   "explain": "Câu hỏi rất hữu ích khi tìm lỗi: để biết lỗi có từ đầu hay mới xuất hiện sau một thay đổi.",
+   "example": "The page is really slow. Has it always been like that?",
+   "exampleVi": "Trang này chậm thật. Trước giờ vẫn vậy à?",
    "collocations": [
-    "call an endpoint",
-    "API endpoint",
-    "new endpoint",
-    "endpoint returns"
+    "since when?",
+    "It used to work",
+    "when did it start?"
    ]
   },
   {
@@ -223,17 +206,17 @@
    ]
   },
   {
-   "w": "serializer",
-   "pos": "noun",
-   "ipa": "/ˈsɪriəlaɪzər/",
-   "vi": "serializer, bộ chuyển dữ liệu sang JSON",
-   "explain": "Phần code chuyển object trong chương trình thành định dạng như JSON để gửi qua API.",
-   "example": "The serializer hides the password field before sending user data.",
-   "exampleVi": "Serializer ẩn trường password trước khi gửi dữ liệu người dùng đi.",
+   "w": "That explains why",
+   "pos": "sentence pattern",
+   "ipa": "/ˌðæt ɪkˈspleɪnz ˌwaɪ/",
+   "vi": "Thảo nào…",
+   "explain": "Dùng khi vừa tìm ra nguyên nhân giải thích một chuyện lạ mình đã thấy.",
+   "example": "The cache was turned off? That explains why the site was so slow.",
+   "exampleVi": "Cache bị tắt à? Thảo nào trang chậm thế.",
    "collocations": [
-    "update the serializer",
-    "JSON serializer",
-    "custom serializer"
+    "That explains it",
+    "That explains a lot",
+    "no wonder"
    ]
   },
   {
@@ -248,6 +231,20 @@
     "find the root cause",
     "root cause analysis",
     "the root cause of the issue"
+   ]
+  },
+  {
+   "w": "in case",
+   "pos": "conjunction",
+   "ipa": "/ɪn ˈkeɪs/",
+   "vi": "phòng khi",
+   "explain": "Làm gì đó trước để phòng một chuyện có thể xảy ra.",
+   "example": "I'll back up the database first, in case the migration fails.",
+   "exampleVi": "Mình sẽ backup database trước, phòng khi migration bị lỗi.",
+   "collocations": [
+    "just in case",
+    "in case of fire",
+    "in case you need it"
    ]
   }
  ],
@@ -264,5 +261,5 @@
  },
  "author": "Claude (AI) — pilot batch 1",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

@@ -1,0 +1,283 @@
+{
+ "id": "it-product-0007",
+ "area": "it",
+ "group": "product-business",
+ "order": 7,
+ "level": "upper-intermediate",
+ "topic": "product-business",
+ "title": "I want to be upfront with you",
+ "titleVi": "Tôi muốn nói thẳng với anh",
+ "scenario": "After a four-hour booking outage, tech lead Linh and an account manager call a non-technical hotel client to apologize, explain in plain words and give next steps.",
+ "tags": [
+  "customer call",
+  "apology",
+  "outage",
+  "plain language",
+  "next steps"
+ ],
+ "speakers": {
+  "A": {
+   "name": "James",
+   "gender": "male",
+   "role": "Account manager",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Hotel general manager, client",
+   "voice": "kokoro:am_fenrir"
+  },
+  "C": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Technical lead",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi Daniel, thanks for taking the call. I'm here with Linh, our technical lead, who's been working on the issue.",
+   "vi": "Chào anh Daniel, cảm ơn anh đã nhận cuộc gọi. Tôi đang ở cùng Linh, trưởng nhóm kỹ thuật, người đã xử lý sự cố này."
+  },
+  {
+   "s": "B",
+   "en": "Thanks. I'll be honest, it's been a rough weekend. Guests were calling the front desk all Saturday afternoon.",
+   "vi": "Cảm ơn. Nói thật là cuối tuần này khá vất vả. Khách gọi tới quầy lễ tân suốt cả chiều thứ Bảy."
+  },
+  {
+   "s": "C",
+   "en": "I'm really sorry for the disruption, Daniel. I want to be upfront with you: the problem was on our side, not yours.",
+   "vi": "Tôi thật sự xin lỗi vì sự gián đoạn, anh Daniel. Tôi muốn nói thẳng với anh: lỗi là ở phía chúng tôi, không phải bên anh."
+  },
+  {
+   "s": "B",
+   "en": "Okay. So what actually happened? And please, no technical jargon.",
+   "vi": "Được. Vậy thật ra đã xảy ra chuyện gì? Và làm ơn đừng dùng thuật ngữ kỹ thuật nhé."
+  },
+  {
+   "s": "C",
+   "en": "Of course. Here's what happened. On Saturday morning, we moved the booking system to new servers to make it faster.",
+   "vi": "Tất nhiên. Chuyện là thế này. Sáng thứ Bảy, chúng tôi chuyển hệ thống đặt phòng sang máy chủ mới để nó chạy nhanh hơn."
+  },
+  {
+   "s": "B",
+   "en": "And that's when it broke?",
+   "vi": "Và đó là lúc nó bị hỏng?"
+  },
+  {
+   "s": "C",
+   "en": "Yes. In plain terms, one setting was entered wrong, so the new servers couldn't see your room calendar. Guests could search, but not book.",
+   "vi": "Đúng vậy. Nói đơn giản thì một thiết lập bị nhập sai, nên máy chủ mới không đọc được lịch phòng của anh. Khách tìm được phòng nhưng không đặt được."
+  },
+  {
+   "s": "B",
+   "en": "For four hours. That's a lot of lost bookings on a busy weekend.",
+   "vi": "Suốt bốn tiếng. Mất bao nhiêu lượt đặt phòng vào một cuối tuần đông khách."
+  },
+  {
+   "s": "A",
+   "en": "I completely understand. We're checking exactly how many bookings were affected, and we'll share that number with you.",
+   "vi": "Tôi hoàn toàn hiểu. Chúng tôi đang kiểm tra chính xác bao nhiêu lượt đặt phòng bị ảnh hưởng, và sẽ gửi con số đó cho anh."
+  },
+  {
+   "s": "B",
+   "en": "Is it working now? I need to know whether my staff should keep taking bookings by phone.",
+   "vi": "Giờ nó chạy chưa? Tôi cần biết nhân viên của tôi có nên tiếp tục nhận đặt phòng qua điện thoại không."
+  },
+  {
+   "s": "C",
+   "en": "Bookings have worked normally since Saturday evening. Some confirmation emails are still delayed, and we expect it to be fully resolved by tomorrow at noon.",
+   "vi": "Đặt phòng đã chạy bình thường từ tối thứ Bảy. Một số email xác nhận vẫn còn bị chậm, và chúng tôi dự kiến xử lý xong hoàn toàn trước trưa mai."
+  },
+  {
+   "s": "B",
+   "en": "Okay. But how do I know this won't happen again next month?",
+   "vi": "Được. Nhưng làm sao tôi biết chuyện này không lặp lại vào tháng sau?"
+  },
+  {
+   "s": "C",
+   "en": "Fair question. Here's what we're doing so it doesn't happen again. First, every setting will be checked automatically before a move like this.",
+   "vi": "Câu hỏi chính đáng. Đây là những gì chúng tôi đang làm để chuyện này không lặp lại. Thứ nhất, mọi thiết lập sẽ được kiểm tra tự động trước mỗi lần chuyển như thế."
+  },
+  {
+   "s": "B",
+   "en": "And second?",
+   "vi": "Còn thứ hai?"
+  },
+  {
+   "s": "C",
+   "en": "We'll make big changes on weekday mornings, not on your busiest days. And if bookings fail, we'll get an alert within minutes, not hours.",
+   "vi": "Chúng tôi sẽ làm các thay đổi lớn vào sáng ngày thường, không phải vào những ngày đông khách nhất của anh. Và nếu đặt phòng bị lỗi, chúng tôi sẽ nhận cảnh báo trong vài phút chứ không phải vài tiếng."
+  },
+  {
+   "s": "B",
+   "en": "That helps. I'll also need something in writing for the hotel owners.",
+   "vi": "Vậy cũng đỡ. Tôi cũng cần một văn bản để gửi các chủ khách sạn."
+  },
+  {
+   "s": "A",
+   "en": "Absolutely. I'll send a short report by Thursday. We'd also like to discuss a credit on this month's invoice.",
+   "vi": "Chắc chắn rồi. Tôi sẽ gửi một báo cáo ngắn trước thứ Năm. Chúng tôi cũng muốn bàn về việc giảm trừ vào hóa đơn tháng này."
+  },
+  {
+   "s": "B",
+   "en": "I appreciate that. And thanks for being straight with me. It makes a real difference.",
+   "vi": "Tôi trân trọng điều đó. Và cảm ơn hai người đã nói thẳng với tôi. Điều đó thật sự có ý nghĩa."
+  },
+  {
+   "s": "C",
+   "en": "Thank you for your patience. If anything changes with the emails, I'll keep you posted.",
+   "vi": "Cảm ơn anh đã kiên nhẫn. Nếu có gì thay đổi về phần email, tôi sẽ cập nhật cho anh."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "I want to be upfront with you",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˈwɑːnt tə bi ˌʌpˈfrʌnt wɪð juː/",
+   "vi": "tôi muốn nói thẳng với anh",
+   "explain": "Upfront nghĩa là thẳng thắn ngay từ đầu, kể cả khi tin không vui.",
+   "example": "I want to be upfront with you: we won't finish the app by June.",
+   "exampleVi": "Tôi muốn nói thẳng với anh: chúng tôi sẽ không làm xong app trước tháng Sáu.",
+   "collocations": [
+    "be upfront with someone",
+    "be upfront about something",
+    "upfront and honest"
+   ]
+  },
+  {
+   "w": "I'm really sorry for the disruption",
+   "pos": "sentence pattern",
+   "ipa": "/aɪm ˈrɪli ˈsɑːri fər ðə dɪsˈrʌpʃən/",
+   "vi": "tôi thật sự xin lỗi vì sự gián đoạn",
+   "explain": "Lời xin lỗi chuyên nghiệp khi dịch vụ bị ngừng hoặc làm phiền công việc của khách.",
+   "example": "I'm really sorry for the disruption to your morning classes.",
+   "exampleVi": "Tôi thật sự xin lỗi vì đã làm gián đoạn các lớp học buổi sáng của anh chị.",
+   "collocations": [
+    "sorry for the disruption",
+    "cause disruption",
+    "minimize disruption"
+   ]
+  },
+  {
+   "w": "Here's what happened",
+   "pos": "phrase",
+   "ipa": "/ˈhɪrz ˈwʌt ˈhæpənd/",
+   "vi": "chuyện là thế này",
+   "explain": "Câu mở đầu để kể lại sự việc một cách rõ ràng, ngắn gọn.",
+   "example": "Here's what happened: the delivery van broke down on the highway.",
+   "exampleVi": "Chuyện là thế này: xe giao hàng bị hỏng trên đường cao tốc.",
+   "collocations": [
+    "here's what happened",
+    "explain what happened",
+    "what went wrong"
+   ]
+  },
+  {
+   "w": "In plain terms",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈpleɪn ˈtɜːrmz/",
+   "vi": "nói đơn giản thì",
+   "explain": "Báo hiệu mình sắp giải thích bằng lời dễ hiểu, không dùng thuật ngữ.",
+   "example": "In plain terms, the website was too slow for most customers.",
+   "exampleVi": "Nói đơn giản thì website quá chậm với đa số khách hàng.",
+   "collocations": [
+    "in plain terms",
+    "in plain English",
+    "in simple terms"
+   ]
+  },
+  {
+   "w": "we expect it to be fully resolved by",
+   "pos": "sentence pattern",
+   "ipa": "/wiː ɪkˈspekt ɪt tə bi ˈfʊli rɪˈzɑːlvd baɪ/",
+   "vi": "chúng tôi dự kiến xử lý xong hoàn toàn trước",
+   "explain": "Đưa ra mốc thời gian dự kiến một cách thận trọng; by chỉ hạn muộn nhất.",
+   "example": "We expect it to be fully resolved by Monday morning.",
+   "exampleVi": "Chúng tôi dự kiến xử lý xong hoàn toàn trước sáng thứ Hai.",
+   "collocations": [
+    "fully resolved",
+    "resolve an issue",
+    "expected resolution time"
+   ]
+  },
+  {
+   "w": "Here's what we're doing so it doesn't happen again",
+   "pos": "sentence pattern",
+   "ipa": "/ˈhɪrz ˈwʌt wɪr ˈduːɪŋ ˌsoʊ ɪt ˈdʌzənt ˈhæpən əˈɡen/",
+   "vi": "đây là những gì chúng tôi đang làm để chuyện này không lặp lại",
+   "explain": "Chuyển từ xin lỗi sang hành động cụ thể, giúp khách lấy lại niềm tin.",
+   "example": "I know you're frustrated, so here's what we're doing so it doesn't happen again.",
+   "exampleVi": "Tôi biết anh đang bực, nên đây là những gì chúng tôi đang làm để chuyện này không lặp lại.",
+   "collocations": [
+    "prevent it from happening again",
+    "next steps",
+    "action items"
+   ]
+  },
+  {
+   "w": "I completely understand",
+   "pos": "phrase",
+   "ipa": "/aɪ kəmˈpliːtli ˌʌndərˈstænd/",
+   "vi": "tôi hoàn toàn hiểu",
+   "explain": "Thể hiện sự đồng cảm với cảm xúc hoặc khó khăn của khách.",
+   "example": "I completely understand why your team is upset.",
+   "exampleVi": "Tôi hoàn toàn hiểu vì sao team của anh không vui.",
+   "collocations": [
+    "I completely understand",
+    "I understand your concern",
+    "I hear you"
+   ]
+  },
+  {
+   "w": "I'll keep you posted",
+   "pos": "phrase",
+   "ipa": "/aɪl ˈkiːp juː ˈpoʊstɪd/",
+   "vi": "tôi sẽ cập nhật cho anh",
+   "explain": "Hứa sẽ báo thông tin mới khi có thay đổi.",
+   "example": "The supplier hasn't replied yet, but I'll keep you posted.",
+   "exampleVi": "Nhà cung cấp chưa trả lời, nhưng tôi sẽ cập nhật cho anh.",
+   "collocations": [
+    "keep someone posted",
+    "keep me posted",
+    "keep you updated"
+   ]
+  },
+  {
+   "w": "jargon",
+   "pos": "noun",
+   "ipa": "/ˈdʒɑːrɡən/",
+   "vi": "thuật ngữ chuyên ngành",
+   "explain": "Từ ngữ chuyên môn mà người ngoài ngành khó hiểu.",
+   "example": "The report was full of jargon, so the client asked for a simpler version.",
+   "exampleVi": "Báo cáo đầy thuật ngữ, nên khách hàng xin một bản đơn giản hơn.",
+   "collocations": [
+    "technical jargon",
+    "avoid jargon",
+    "jargon-free"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Site Reliability Engineering, Chapter 14: Managing Incidents",
+   "url": "https://sre.google/sre-book/managing-incidents/",
+   "license": "CC BY-NC-ND 4.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Site Reliability Engineering, Chapter 15: Postmortem Culture — Learning from Failure",
+   "url": "https://sre.google/sre-book/postmortem-culture/",
+   "license": "CC BY-NC-ND 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

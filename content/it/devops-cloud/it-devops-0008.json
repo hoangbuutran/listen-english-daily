@@ -130,20 +130,6 @@
  ],
  "vocab": [
   {
-   "w": "rough",
-   "pos": "adjective",
-   "ipa": "/rʌf/",
-   "vi": "vất vả, khó khăn",
-   "explain": "Nói về một khoảng thời gian mệt mỏi, nhiều chuyện không suôn sẻ.",
-   "example": "It was a rough release, but we fixed every bug by Friday.",
-   "exampleVi": "Đợt release đó vất vả thật, nhưng tụi mình đã sửa hết bug trước thứ Sáu.",
-   "collocations": [
-    "a rough week",
-    "a rough night",
-    "have a rough time"
-   ]
-  },
-  {
    "w": "woken up",
    "pos": "phrasal verb (past participle)",
    "ipa": "/ˌwoʊkən ˈʌp/",
@@ -158,17 +144,31 @@
    ]
   },
   {
-   "w": "act",
-   "pos": "verb",
-   "ipa": "/ækt/",
-   "vi": "hành động, xử lý",
-   "explain": "Làm một việc cụ thể để giải quyết tình huống.",
-   "example": "When the disk is almost full, the on-call engineer has to act quickly.",
-   "exampleVi": "Khi ổ đĩa gần đầy, kỹ sư trực phải xử lý nhanh.",
+   "w": "went back down by itself",
+   "pos": "verb phrase",
+   "ipa": "/ˌwent ˌbæk ˈdaʊn baɪ ɪtˈself/",
+   "vi": "tự giảm xuống lại",
+   "explain": "\"by itself\" = tự nó, không ai can thiệp; hay dùng khi mô tả chỉ số hệ thống.",
+   "example": "Memory jumped to ninety percent, then went back down by itself.",
+   "exampleVi": "Bộ nhớ vọt lên chín mươi phần trăm rồi tự giảm xuống lại.",
    "collocations": [
-    "act quickly",
-    "act on an alert",
-    "need to act"
+    "fixed itself",
+    "go back up",
+    "by itself"
+   ]
+  },
+  {
+   "w": "page on",
+   "pos": "phrasal verb",
+   "ipa": "/ˈpeɪdʒ ɑːn/",
+   "vi": "gọi (người trực) dựa trên…",
+   "explain": "Trong vận hành hệ thống, \"page\" là gửi cảnh báo gọi người trực dậy; \"page on X\" = cảnh báo khi X xảy ra.",
+   "example": "We only page on errors that customers can see.",
+   "exampleVi": "Tụi mình chỉ gọi người trực với những lỗi mà khách hàng thấy được.",
+   "collocations": [
+    "page someone",
+    "get paged",
+    "page the on-call engineer"
    ]
   },
   {
@@ -186,45 +186,45 @@
    ]
   },
   {
-   "w": "worth",
-   "pos": "adjective",
-   "ipa": "/wɜːrθ/",
-   "vi": "đáng (để làm gì)",
-   "explain": "Đủ quan trọng hoặc có giá trị để bỏ công sức ra làm.",
-   "example": "This bug isn't worth fixing before the release.",
-   "exampleVi": "Bug này không đáng để sửa trước đợt release.",
+   "w": "isn't worth waking someone up for",
+   "pos": "phrase",
+   "ipa": "/ˌɪzənt ˈwɜːrθ ˈweɪkɪŋ ˌsʌmwʌn ˈʌp fɔːr/",
+   "vi": "không đáng để đánh thức ai dậy",
+   "explain": "\"worth + V-ing\" = đáng để làm; câu này dùng để đánh giá cảnh báo nào nên gọi người trực ban đêm.",
+   "example": "A full disk on a test server isn't worth waking someone up for.",
+   "exampleVi": "Ổ đĩa đầy trên server test thì không đáng để đánh thức ai dậy.",
    "collocations": [
-    "worth doing",
-    "not worth it",
-    "worth waking someone up for"
+    "worth checking",
+    "not worth the risk",
+    "worth it"
    ]
   },
   {
-   "w": "belonged to",
-   "pos": "phrasal verb (past)",
-   "ipa": "/bɪˈlɔːŋd tuː/",
-   "vi": "thuộc về",
-   "explain": "Là một phần của cái gì đó.",
-   "example": "We couldn't tell which customer the failed payment belonged to.",
-   "exampleVi": "Tụi mình không biết khoản thanh toán lỗi đó thuộc về khách hàng nào.",
+   "w": "couldn't tell which",
+   "pos": "sentence pattern",
+   "ipa": "/ˌkʊdənt ˈtel wɪtʃ/",
+   "vi": "không phân biệt được cái nào",
+   "explain": "\"tell\" ở đây nghĩa là nhận ra, phân biệt; dùng khi thiếu thông tin để biết cái nào là cái nào.",
+   "example": "The two error messages were the same, so I couldn't tell which server failed.",
+   "exampleVi": "Hai thông báo lỗi giống hệt nhau nên mình không biết server nào bị lỗi.",
    "collocations": [
-    "belong to a request",
-    "belong to a team",
-    "belong together"
+    "can't tell the difference",
+    "hard to tell",
+    "I can't tell which is which"
    ]
   },
   {
-   "w": "painful",
-   "pos": "adjective",
-   "ipa": "/ˈpeɪnfəl/",
-   "vi": "cực, khổ sở (khó làm)",
-   "explain": "Rất khó chịu hoặc tốn nhiều công sức.",
-   "example": "Upgrading the old framework was painful, but worth it.",
-   "exampleVi": "Nâng cấp framework cũ rất cực, nhưng đáng công.",
+   "w": "We've talked about",
+   "pos": "sentence pattern",
+   "ipa": "/wiːv ˈtɔːkt əˌbaʊt/",
+   "vi": "Tụi mình đã nói về… (mà chưa làm)",
+   "explain": "Thường đi với \"for months/for ages\" để nhấn mạnh đã bàn lâu mà vẫn chưa làm.",
+   "example": "We've talked about moving to Kubernetes for a year. Let's finally do it.",
+   "exampleVi": "Tụi mình nói chuyện chuyển sang Kubernetes cả năm rồi. Lần này làm thật đi.",
    "collocations": [
-    "painful to debug",
-    "a painful process",
-    "less painful"
+    "talk about something for months",
+    "We keep talking about it",
+    "talk it through"
    ]
   },
   {
@@ -275,5 +275,5 @@
  },
  "author": "Claude (AI) — batch 2",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

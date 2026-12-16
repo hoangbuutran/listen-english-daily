@@ -123,6 +123,34 @@
  ],
  "vocab": [
   {
+   "w": "have you got a sec?",
+   "pos": "question",
+   "ipa": "/hæv juː ˌɡɑːt ə ˈsek/",
+   "vi": "bạn rảnh chút không?",
+   "explain": "\"sec\" là cách nói tắt thân mật của \"second\"; câu hỏi nhanh trước khi nhờ đồng nghiệp.",
+   "example": "Hey Tom, have you got a sec? I need a second pair of eyes.",
+   "exampleVi": "Tom ơi, rảnh chút không? Mình cần người xem giúp.",
+   "collocations": [
+    "Got a minute?",
+    "Do you have a sec?",
+    "Just a sec"
+   ]
+  },
+  {
+   "w": "that's probably me",
+   "pos": "expression",
+   "ipa": "/ˌðæts ˈprɑːbəbli miː/",
+   "vi": "chắc tại mình",
+   "explain": "Câu nhận trách nhiệm một cách thoải mái khi đoán mình là người gây ra vấn đề.",
+   "example": "Someone broke the build? Ah, that's probably me. I'll fix it now.",
+   "exampleVi": "Ai làm hỏng build à? À, chắc tại mình. Mình sửa ngay.",
+   "collocations": [
+    "That was me",
+    "My bad",
+    "I think that's on me"
+   ]
+  },
+  {
    "w": "conflict markers",
    "pos": "noun phrase",
    "ipa": "/ˈkɑːnflɪkt ˈmɑːrkərz/",
@@ -151,31 +179,31 @@
    ]
   },
   {
-   "w": "off",
-   "pos": "adjective",
-   "ipa": "/ɑːf/",
-   "vi": "lệch, sai (một chút)",
-   "explain": "Không chính xác hoàn toàn, sai lệch so với con số đúng.",
-   "example": "The report totals are slightly off, so let's check the rounding.",
-   "exampleVi": "Tổng trong báo cáo hơi lệch, mình kiểm tra lại phần làm tròn nhé.",
+   "w": "slightly off",
+   "pos": "adjective phrase",
+   "ipa": "/ˌslaɪtli ˈɑːf/",
+   "vi": "lệch một chút",
+   "explain": "\"off\" nghĩa là không chính xác; \"slightly\" cho biết chỉ lệch một ít.",
+   "example": "The chart looks slightly off. Did you include last week's data?",
+   "exampleVi": "Biểu đồ trông hơi lệch. Bạn có tính dữ liệu tuần trước không?",
    "collocations": [
-    "slightly off",
-    "off by one",
-    "the numbers are off"
+    "a bit off",
+    "way off",
+    "The numbers are off"
    ]
   },
   {
-   "w": "combined",
-   "pos": "verb (past)",
-   "ipa": "/kəmˈbaɪnd/",
-   "vi": "đã kết hợp, gộp lại",
-   "explain": "Gộp hai hay nhiều thứ thành một. Dạng gốc: combine.",
-   "example": "We combined the two scripts into one command.",
-   "exampleVi": "Tụi mình đã gộp hai script thành một lệnh.",
+   "w": "Does this look right to you?",
+   "pos": "question",
+   "ipa": "/dʌz ðɪs ˌlʊk ˈraɪt tə juː/",
+   "vi": "Bạn xem vậy ổn chưa?",
+   "explain": "Câu nhờ người khác kiểm tra lại việc mình vừa làm, lịch sự và rất hay dùng khi pair programming.",
+   "example": "I changed the config. Does this look right to you?",
+   "exampleVi": "Mình đã sửa config. Bạn xem vậy ổn chưa?",
    "collocations": [
-    "combine changes",
-    "combine both versions",
-    "combined with"
+    "Looks right to me",
+    "Does that make sense?",
+    "Can you double-check?"
    ]
   },
   {
@@ -193,59 +221,31 @@
    ]
   },
   {
-   "w": "resolved",
-   "pos": "adjective",
-   "ipa": "/rɪˈzɑːlvd/",
-   "vi": "đã được giải quyết",
-   "explain": "Vấn đề đã xử lý xong. Dạng gốc của động từ: resolve.",
-   "example": "Mark the ticket as resolved when the fix is deployed.",
-   "exampleVi": "Đánh dấu ticket là đã giải quyết khi bản sửa được deploy.",
+   "w": "panic a bit",
+   "pos": "verb phrase",
+   "ipa": "/ˌpænɪk ə ˈbɪt/",
+   "vi": "hơi hoảng",
+   "explain": "\"a bit\" làm nhẹ cảm xúc; câu thú nhận tự nhiên khi gặp chuyện khó.",
+   "example": "I always panic a bit before a live demo.",
+   "exampleVi": "Trước buổi demo trực tiếp, lần nào mình cũng hơi hoảng.",
    "collocations": [
-    "mark as resolved",
-    "resolve a conflict",
-    "the issue is resolved"
+    "Don't panic",
+    "start to panic",
+    "a bit nervous"
    ]
   },
   {
-   "w": "stage",
-   "pos": "verb",
-   "ipa": "/steɪdʒ/",
-   "vi": "stage (đưa thay đổi vào vùng chuẩn bị commit)",
-   "explain": "Chọn những thay đổi sẽ được đưa vào lần commit tiếp theo, bằng lệnh git add.",
-   "example": "Only stage the files that belong to this fix.",
-   "exampleVi": "Chỉ stage những file thuộc về bản sửa này thôi.",
+   "w": "Everyone does at first",
+   "pos": "sentence",
+   "ipa": "/ˈevriwʌn ˈdʌz ət ˈfɜːrst/",
+   "vi": "Lúc đầu ai cũng vậy",
+   "explain": "Câu trấn an người mới rằng cảm giác của họ là bình thường.",
+   "example": "I still get lost in this codebase. — Everyone does at first.",
+   "exampleVi": "Mình vẫn bị lạc trong codebase này. — Lúc đầu ai cũng vậy.",
    "collocations": [
-    "stage a file",
-    "stage your changes",
-    "staged changes"
-   ]
-  },
-  {
-   "w": "panic",
-   "pos": "verb",
-   "ipa": "/ˈpænɪk/",
-   "vi": "hoảng hốt, hoảng loạn",
-   "explain": "Đột nhiên lo sợ đến mức không suy nghĩ bình tĩnh được.",
-   "example": "Don't panic if the build fails. Read the error message first.",
-   "exampleVi": "Đừng hoảng nếu build bị lỗi. Đọc thông báo lỗi trước đã.",
-   "collocations": [
-    "don't panic",
-    "panic a bit",
-    "start to panic"
-   ]
-  },
-  {
-   "w": "the other side",
-   "pos": "noun phrase",
-   "ipa": "/ði ˈʌðər saɪd/",
-   "vi": "phía bên kia",
-   "explain": "Ở đây: phiên bản thay đổi đến từ branch còn lại trong conflict.",
-   "example": "Before you delete it, ask who wrote the other side of the conflict.",
-   "exampleVi": "Trước khi xóa, hãy hỏi ai đã viết phía bên kia của conflict.",
-   "collocations": [
-    "the other side of the conflict",
-    "both sides",
-    "on the other side"
+    "Everyone feels that way",
+    "It gets easier",
+    "You'll get used to it"
    ]
   }
  ],
@@ -262,5 +262,5 @@
  },
  "author": "Claude (AI) — batch 2",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

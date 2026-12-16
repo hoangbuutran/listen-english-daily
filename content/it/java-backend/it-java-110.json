@@ -1,0 +1,272 @@
+{
+ "id": "it-java-110",
+ "area": "it",
+ "group": "java-backend",
+ "order": 110,
+ "level": "upper-intermediate",
+ "topic": "testing-cicd",
+ "title": "The test that fails at midnight",
+ "titleVi": "Test chỉ fail lúc nửa đêm",
+ "scenario": "A unit test passes all day but fails in the nightly build; a QA engineer and a developer find it depends on the current date, inject a Clock and agree on a rule for time in tests.",
+ "tags": [
+  "testing",
+  "time-zone",
+  "java-time",
+  "clock",
+  "ci"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "QA engineer",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "Backend developer",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Mark, the voucher expiry test failed again in the nightly build. That's four nights in a row.",
+   "vi": "Mark, test hạn dùng voucher lại fail trong nightly build. Bốn đêm liền rồi đó."
+  },
+  {
+   "s": "B",
+   "en": "Probably flaky. Can you just rerun the job? It passed on my branch this afternoon.",
+   "vi": "Chắc là flaky thôi. Bạn chạy lại job giúp mình được không? Chiều nay trên branch của mình nó pass mà."
+  },
+  {
+   "s": "A",
+   "en": "Let's not just rerun it. It's always the same test, and it always passes during the day.",
+   "vi": "Đừng chỉ chạy lại cho xong. Lúc nào cũng đúng test đó, và ban ngày thì lúc nào nó cũng pass."
+  },
+  {
+   "s": "B",
+   "en": "That's weird. Flaky tests usually fail at random, not on a schedule.",
+   "vi": "Lạ thật. Test flaky thường fail ngẫu nhiên chứ đâu có theo giờ giấc."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. It only happens at night. The nightly build starts at two in the morning.",
+   "vi": "Đúng vậy. Nó chỉ xảy ra vào ban đêm. Nightly build bắt đầu lúc hai giờ sáng."
+  },
+  {
+   "s": "B",
+   "en": "Can you reproduce it? Or do we have to wait until tonight?",
+   "vi": "Bạn tái hiện được không? Hay phải đợi tới tối nay?"
+  },
+  {
+   "s": "A",
+   "en": "I tried this morning. On my laptop it always passes. On the CI runner, it fails whenever I run it before seven.",
+   "vi": "Sáng nay mình thử rồi. Trên laptop của mình nó luôn pass. Trên CI runner thì cứ chạy trước bảy giờ là fail."
+  },
+  {
+   "s": "B",
+   "en": "Before seven our time, and the runners are on UTC. Oh, I see what's going on.",
+   "vi": "Trước bảy giờ giờ mình, mà runner thì chạy theo UTC. À, mình hiểu chuyện gì rồi."
+  },
+  {
+   "s": "A",
+   "en": "Go on.",
+   "vi": "Bạn nói tiếp đi."
+  },
+  {
+   "s": "B",
+   "en": "The service calls LocalDate.now(), which uses the JVM's default time zone. On the runner, that's UTC.",
+   "vi": "Service gọi LocalDate.now(), tức là dùng time zone mặc định của JVM. Trên runner thì đó là UTC.",
+   "say": "The service calls local date dot now, which uses the J V M's default time zone. On the runner, that's UTC."
+  },
+  {
+   "s": "A",
+   "en": "And the test builds the expected date in the Vietnam time zone. So between midnight and seven, they're a day apart.",
+   "vi": "Còn test thì tạo ngày mong đợi theo time zone Việt Nam. Vậy từ nửa đêm tới bảy giờ, hai bên lệch nhau một ngày."
+  },
+  {
+   "s": "B",
+   "en": "Right. And honestly, the test is the smaller problem. Our production pods run on UTC too.",
+   "vi": "Đúng. Mà nói thật, cái test là chuyện nhỏ. Pod production của mình cũng chạy UTC."
+  },
+  {
+   "s": "A",
+   "en": "Wait. So a customer who buys a voucher at one in the morning gets one that expires a day early?",
+   "vi": "Khoan. Vậy khách mua voucher lúc một giờ sáng sẽ nhận voucher hết hạn sớm một ngày à?"
+  },
+  {
+   "s": "B",
+   "en": "Looks like it. Good catch. That's a real customer bug, not a flaky test.",
+   "vi": "Có vẻ vậy. Bạn phát hiện hay đó. Đây là bug thật ảnh hưởng tới khách chứ không phải test flaky."
+  },
+  {
+   "s": "A",
+   "en": "So how do we fix it properly? I don't want a test whose result depends on when it runs.",
+   "vi": "Vậy sửa cho đàng hoàng thế nào? Mình không muốn một cái test mà kết quả phụ thuộc vào lúc nó chạy."
+  },
+  {
+   "s": "B",
+   "en": "We inject a Clock into the service. Production gets the system clock, and every date is calculated in the shop's time zone.",
+   "vi": "Mình inject một Clock vào service. Production dùng đồng hồ hệ thống, và mọi ngày tháng đều tính theo time zone của cửa hàng."
+  },
+  {
+   "s": "A",
+   "en": "And the test uses a fixed clock, set to one in the morning Vietnam time, plus a normal daytime case.",
+   "vi": "Còn test thì dùng một fixed clock, đặt lúc một giờ sáng giờ Việt Nam, thêm một case ban ngày bình thường."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. Then the test gives the same result at noon, at midnight, or on any runner in any zone.",
+   "vi": "Chính xác. Khi đó test cho cùng một kết quả dù chạy lúc trưa, lúc nửa đêm, hay trên runner ở bất kỳ time zone nào."
+  },
+  {
+   "s": "A",
+   "en": "Can we make that a rule? Services never call now() without a clock, and tests that touch dates always fix the time.",
+   "vi": "Mình đặt thành quy tắc được không? Service không bao giờ gọi now() mà không có clock, và test nào đụng tới ngày tháng thì luôn cố định thời gian.",
+   "say": "Can we make that a rule? Services never call now without a clock, and tests that touch dates always fix the time."
+  },
+  {
+   "s": "B",
+   "en": "Agreed. Let's add that to the checklist for code reviews. I'll open the fix today.",
+   "vi": "Đồng ý. Mình thêm cái đó vào checklist code review. Hôm nay mình sẽ mở PR sửa."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "rerun",
+   "pos": "verb",
+   "ipa": "/ˌriːˈrʌn/",
+   "vi": "chạy lại",
+   "explain": "Chạy lại một job hoặc một test, thường với hy vọng lần sau sẽ pass.",
+   "example": "Don't rerun the pipeline until we know why it failed.",
+   "exampleVi": "Đừng chạy lại pipeline khi chưa biết vì sao nó fail.",
+   "collocations": [
+    "rerun the job",
+    "rerun the tests",
+    "a rerun"
+   ]
+  },
+  {
+   "w": "flaky",
+   "pos": "adjective",
+   "ipa": "/ˈfleɪki/",
+   "vi": "chập chờn, lúc pass lúc fail",
+   "explain": "Test cho kết quả khác nhau dù code không đổi.",
+   "example": "We quarantine flaky tests so they don't block every merge.",
+   "exampleVi": "Tụi mình cách ly các test chập chờn để chúng không chặn mọi lần merge.",
+   "collocations": [
+    "a flaky test",
+    "flaky builds"
+   ]
+  },
+  {
+   "w": "reproduce",
+   "pos": "verb",
+   "ipa": "/ˌriːprəˈduːs/",
+   "vi": "tái hiện (lỗi)",
+   "explain": "Làm cho lỗi xảy ra lại một cách có chủ đích để tìm nguyên nhân.",
+   "example": "I can only reproduce the crash with a large file.",
+   "exampleVi": "Mình chỉ tái hiện được lỗi crash với file lớn.",
+   "collocations": [
+    "reproduce a bug",
+    "reproduce it locally",
+    "can't reproduce"
+   ]
+  },
+  {
+   "w": "I see what's going on",
+   "pos": "expression",
+   "ipa": "/aɪ siː wʌts ˈɡoʊɪŋ ɑːn/",
+   "vi": "tôi hiểu chuyện gì đang xảy ra rồi",
+   "explain": "Câu nói khi bỗng nhận ra nguyên nhân của một vấn đề.",
+   "example": "Oh, I see what's going on: the cache still has the old config.",
+   "exampleVi": "À, mình hiểu rồi: cache vẫn còn config cũ.",
+   "collocations": [
+    "oh, I see what's going on",
+    "see what's going on"
+   ]
+  },
+  {
+   "w": "default time zone",
+   "pos": "noun phrase",
+   "ipa": "/dɪˈfɔːlt taɪm zoʊn/",
+   "vi": "time zone mặc định",
+   "explain": "Múi giờ mà JVM tự dùng khi code không chỉ rõ múi giờ nào.",
+   "example": "Never rely on the default time zone when you format invoice dates.",
+   "exampleVi": "Đừng bao giờ dựa vào múi giờ mặc định khi định dạng ngày trên hóa đơn.",
+   "collocations": [
+    "the JVM's default time zone",
+    "set the default time zone"
+   ]
+  },
+  {
+   "w": "good catch",
+   "pos": "expression",
+   "ipa": "/ɡʊd kætʃ/",
+   "vi": "phát hiện hay đấy",
+   "explain": "Khen ai đó vì đã nhận ra một lỗi hoặc chi tiết quan trọng.",
+   "example": "Good catch on the missing null check in my pull request.",
+   "exampleVi": "Phát hiện hay đó, chỗ thiếu kiểm tra null trong pull request của mình.",
+   "collocations": [
+    "good catch",
+    "nice catch"
+   ]
+  },
+  {
+   "w": "inject",
+   "pos": "verb",
+   "ipa": "/ɪnˈdʒekt/",
+   "vi": "truyền vào (dependency injection)",
+   "explain": "Đưa một đối tượng phụ thuộc vào class từ bên ngoài thay vì để class tự tạo.",
+   "example": "We inject the payment client so tests can replace it with a fake.",
+   "exampleVi": "Tụi mình inject payment client để test có thể thay bằng bản giả.",
+   "collocations": [
+    "inject a dependency",
+    "inject a clock",
+    "constructor injection"
+   ]
+  },
+  {
+   "w": "fixed clock",
+   "pos": "noun phrase",
+   "ipa": "/fɪkst klɑːk/",
+   "vi": "đồng hồ cố định (dùng trong test)",
+   "explain": "Một Clock luôn trả về cùng một thời điểm, giúp test cho kết quả ổn định.",
+   "example": "The test uses a fixed clock set to the last day of February.",
+   "exampleVi": "Test dùng một đồng hồ cố định đặt vào ngày cuối tháng Hai.",
+   "collocations": [
+    "a fixed clock",
+    "Clock.fixed"
+   ]
+  },
+  {
+   "w": "add that to the checklist",
+   "pos": "sentence pattern",
+   "ipa": "/æd ðæt tə ðə ˈtʃeklɪst/",
+   "vi": "thêm cái đó vào checklist",
+   "explain": "Biến một bài học thành bước kiểm tra cố định để lần sau không quên.",
+   "example": "Rotating the keys was easy to forget, so let's add that to the checklist.",
+   "exampleVi": "Việc xoay vòng key dễ bị quên, nên mình thêm cái đó vào checklist nhé.",
+   "collocations": [
+    "add it to the checklist",
+    "a review checklist"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Java SE 21 API: java.time.Clock",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html",
+   "license": "Oracle — All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

@@ -124,6 +124,19 @@
  ],
  "vocab": [
   {
+   "w": "The good news is",
+   "pos": "sentence pattern",
+   "ipa": "/ðə ɡʊd nuːz ɪz/",
+   "vi": "tin tốt là",
+   "explain": "Mở đầu phần tích cực trong một tình huống xấu.",
+   "example": "The good news is that no customer data was exposed.",
+   "exampleVi": "Tin tốt là không có dữ liệu khách hàng nào bị lộ.",
+   "collocations": [
+    "the bad news is",
+    "the good news is that"
+   ]
+  },
+  {
    "w": "replay",
    "pos": "verb",
    "ipa": "/ˌriːˈpleɪ/",
@@ -135,6 +148,19 @@
     "replay events",
     "replay from an offset",
     "a replay job"
+   ]
+  },
+  {
+   "w": "Hold on",
+   "pos": "expression",
+   "ipa": "/hoʊld ɑːn/",
+   "vi": "khoan đã",
+   "explain": "Ngắt lời nhẹ nhàng để dừng một kế hoạch lại và xem xét thêm.",
+   "example": "Hold on. Did anyone check whether the backup actually finished?",
+   "exampleVi": "Khoan đã. Có ai kiểm tra xem bản backup đã chạy xong thật chưa?",
+   "collocations": [
+    "hold on a second",
+    "hold on, though"
    ]
   },
   {
@@ -166,17 +192,16 @@
    ]
   },
   {
-   "w": "overwrite",
-   "pos": "verb",
-   "ipa": "/ˌoʊvərˈraɪt/",
+   "w": "overwriting",
+   "pos": "verb (-ing)",
+   "ipa": "/ˌoʊvərˈraɪtɪŋ/",
    "vi": "ghi đè",
-   "explain": "Ghi dữ liệu mới lên chỗ có dữ liệu cũ, làm mất giá trị trước đó.",
-   "example": "Make sure the import job doesn't overwrite addresses that customers just updated.",
-   "exampleVi": "Nhớ đảm bảo job import không ghi đè lên những địa chỉ khách vừa cập nhật.",
+   "explain": "Ghi dữ liệu mới lên chỗ dữ liệu cũ, làm mất giá trị cũ.",
+   "example": "The import kept overwriting manual corrections from the support team.",
+   "exampleVi": "Job import cứ ghi đè lên những chỗ team support đã sửa tay.",
    "collocations": [
     "overwrite a value",
-    "overwrite newer data",
-    "accidentally overwrite"
+    "overwriting newer data"
    ]
   },
   {
@@ -193,16 +218,16 @@
    ]
   },
   {
-   "w": "wasteful",
-   "pos": "adjective",
-   "ipa": "/ˈweɪstfəl/",
-   "vi": "lãng phí",
-   "explain": "Tốn tài nguyên hoặc thời gian mà không mang lại lợi ích.",
-   "example": "Polling the API every second is wasteful when the data changes once a day.",
-   "exampleVi": "Gọi API mỗi giây là lãng phí khi dữ liệu mỗi ngày chỉ đổi một lần.",
+   "w": "Harmless, but wasteful",
+   "pos": "expression",
+   "ipa": "/ˈhɑːrmləs bʌt ˈweɪstfəl/",
+   "vi": "không hại gì nhưng lãng phí",
+   "explain": "Đánh giá một việc không gây lỗi nhưng tốn tài nguyên vô ích.",
+   "example": "Running the cleanup twice a night is harmless, but wasteful.",
+   "exampleVi": "Chạy job dọn dẹp hai lần mỗi đêm thì không hại gì nhưng lãng phí.",
    "collocations": [
-    "wasteful but harmless",
-    "wasteful use of resources"
+    "harmless but annoying",
+    "a wasteful approach"
    ]
   },
   {
@@ -222,7 +247,7 @@
   {
    "w": "purge",
    "pos": "verb",
-   "ipa": "/pɝːdʒ/",
+   "ipa": "/pɜːrdʒ/",
    "vi": "xóa sạch, làm mới (cache)",
    "explain": "Xóa hẳn dữ liệu cũ, thường là cache, để hệ thống lấy lại dữ liệu mới.",
    "example": "After the logo change, we had to purge the CDN cache for every page.",
@@ -231,20 +256,6 @@
     "purge the cache",
     "purge old records",
     "a cache purge"
-   ]
-  },
-  {
-   "w": "bounded",
-   "pos": "adjective",
-   "ipa": "/ˈbaʊndɪd/",
-   "vi": "có giới hạn rõ ràng",
-   "explain": "Có điểm bắt đầu và điểm kết thúc xác định, không chạy vô hạn.",
-   "example": "We only reprocess a bounded window of two hours to keep the risk small.",
-   "exampleVi": "Tụi mình chỉ xử lý lại một khoảng giới hạn hai tiếng để giảm rủi ro.",
-   "collocations": [
-    "a bounded range",
-    "bounded queue",
-    "bounded in time"
    ]
   }
  ],
@@ -267,5 +278,5 @@
  },
  "author": "Claude (AI) — batch 3 (Java backend)",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

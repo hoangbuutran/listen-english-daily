@@ -1,0 +1,292 @@
+{
+ "id": "it-java-116",
+ "area": "it",
+ "group": "java-backend",
+ "order": 116,
+ "level": "advanced",
+ "topic": "security-reliability",
+ "title": "Delete everything about me",
+ "titleVi": "Xóa mọi dữ liệu về tôi",
+ "scenario": "A customer's GDPR erasure request touches five services, Kafka topics, a cache and backups; a backend lead and the data protection officer decide what can really be deleted, what must be kept, and how to prove it.",
+ "tags": [
+  "gdpr",
+  "privacy",
+  "data deletion",
+  "kafka",
+  "backups"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Emma",
+   "gender": "female",
+   "role": "Data protection officer",
+   "voice": "kokoro:bf_emma"
+  },
+  "B": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Backend lead",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Minh, we've had an erasure request from a customer. She wants everything about her deleted, and we've got a month to respond.",
+   "vi": "Minh, mình vừa nhận một yêu cầu xóa dữ liệu từ một khách hàng. Cô ấy muốn xóa mọi dữ liệu về cô ấy, và mình có một tháng để phản hồi."
+  },
+  {
+   "s": "B",
+   "en": "Okay. Before we start, what does 'delete' actually mean here? Her data is in at least five services.",
+   "vi": "Ok. Trước khi bắt đầu, ở đây 'xóa' thực ra nghĩa là gì? Dữ liệu của cô ấy nằm trong ít nhất năm service."
+  },
+  {
+   "s": "A",
+   "en": "Legally, any personal data we no longer have a reason to keep. In practice, I need you to tell me where it all lives.",
+   "vi": "Về mặt pháp lý, là mọi dữ liệu cá nhân mà mình không còn lý do để giữ. Còn thực tế thì mình cần bạn cho biết nó nằm ở những đâu."
+  },
+  {
+   "s": "B",
+   "en": "Accounts, orders, payments, support tickets and marketing. Then there are the Kafka topics, the Redis cache and the nightly backups.",
+   "vi": "Account, order, payment, ticket hỗ trợ và marketing. Rồi còn các Kafka topic, Redis cache và bản backup hằng đêm."
+  },
+  {
+   "s": "A",
+   "en": "Can't each service simply remove her rows?",
+   "vi": "Mỗi service tự xóa các dòng của cô ấy không được à?"
+  },
+  {
+   "s": "B",
+   "en": "That's easier said than done. Every service owns its own database, and nobody has a list of which columns hold personal data.",
+   "vi": "Nói thì dễ hơn làm. Service nào cũng có database riêng, và chẳng ai có danh sách cột nào chứa dữ liệu cá nhân."
+  },
+  {
+   "s": "A",
+   "en": "Right. Then let's take the obvious ones first. What happens to her orders?",
+   "vi": "Ừ. Vậy mình xử lý mấy chỗ rõ ràng trước. Đơn hàng của cô ấy thì sao?"
+  },
+  {
+   "s": "B",
+   "en": "I'm not a lawyer, but don't we have to keep invoices for tax reasons? They include her name and address.",
+   "vi": "Mình không phải luật sư, nhưng chẳng phải mình phải giữ hóa đơn vì lý do thuế sao? Trên đó có tên và địa chỉ của cô ấy."
+  },
+  {
+   "s": "A",
+   "en": "We do. That's a legal obligation, so the invoices stay, and we say so in our reply. Her delivery notes and chat history can go.",
+   "vi": "Đúng vậy. Đó là nghĩa vụ pháp lý, nên hóa đơn được giữ lại, và mình sẽ nói rõ trong thư trả lời. Còn ghi chú giao hàng và lịch sử chat thì xóa được."
+  },
+  {
+   "s": "B",
+   "en": "Then Kafka. Most topics expire after seven days anyway. But the customer profile topic is compacted, so it keeps her latest record forever.",
+   "vi": "Tiếp là Kafka. Hầu hết topic tự hết hạn sau bảy ngày. Nhưng topic customer profile là topic compacted, nên nó giữ bản ghi mới nhất của cô ấy mãi mãi."
+  },
+  {
+   "s": "A",
+   "en": "Forever is a problem. What are our options?",
+   "vi": "Mãi mãi là có vấn đề rồi. Mình có những lựa chọn nào?"
+  },
+  {
+   "s": "B",
+   "en": "We publish a tombstone for her key, a record with no value. Once compaction runs, her old record is gone from the log. The cache expires within an hour.",
+   "vi": "Mình publish một tombstone cho key của cô ấy, tức là một record không có value. Khi compaction chạy xong, bản ghi cũ của cô ấy biến mất khỏi log. Còn cache thì hết hạn trong vòng một tiếng."
+  },
+  {
+   "s": "A",
+   "en": "And the backups? Do we have to restore every one and scrub her out?",
+   "vi": "Còn backup? Mình có phải restore từng bản rồi xóa sạch cô ấy ra không?"
+  },
+  {
+   "s": "B",
+   "en": "Let's be realistic. That's thirty-five daily snapshots, and they're immutable on purpose. Editing them would defeat the point of having them.",
+   "vi": "Thực tế một chút đi. Đó là ba mươi lăm bản snapshot hằng ngày, và chúng được cố ý làm cho không sửa được. Sửa chúng thì mất luôn ý nghĩa của việc có backup."
+  },
+  {
+   "s": "A",
+   "en": "So what would you propose instead?",
+   "vi": "Vậy bạn đề xuất cách nào?"
+  },
+  {
+   "s": "B",
+   "en": "A deletion log with only an internal ID. If we ever restore a backup, the restore job re-applies every deletion before the data goes live.",
+   "vi": "Một deletion log chỉ chứa ID nội bộ. Nếu có lúc phải restore backup, job restore sẽ chạy lại mọi lệnh xóa trước khi dữ liệu được đưa vào dùng."
+  },
+  {
+   "s": "A",
+   "en": "And the backups age out after thirty-five days in any case. It's a trade-off, but I think we can defend it. I'd want it documented, mind you.",
+   "vi": "Mà backup đằng nào cũng tự hết hạn sau ba mươi lăm ngày. Đây là một sự đánh đổi, nhưng mình nghĩ mình bảo vệ được cách này. Có điều mình muốn nó được ghi lại thành tài liệu."
+  },
+  {
+   "s": "B",
+   "en": "Agreed. And how do we prove we've actually done it?",
+   "vi": "Đồng ý. Thế mình chứng minh là đã thực sự xóa bằng cách nào?"
+  },
+  {
+   "s": "A",
+   "en": "Each service records the request ID, what it deleted and when. No personal data in that record, obviously.",
+   "vi": "Mỗi service ghi lại request ID, đã xóa những gì và lúc nào. Tất nhiên là trong bản ghi đó không có dữ liệu cá nhân."
+  },
+  {
+   "s": "B",
+   "en": "Fine. But doing this by hand will take us days. Can we put that in writing, that we'll build a proper deletion workflow next quarter?",
+   "vi": "Được. Nhưng làm tay thế này sẽ mất mấy ngày. Mình ghi rõ bằng văn bản được không, là quý sau sẽ xây một quy trình xóa dữ liệu đàng hoàng?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, I'll raise it with leadership. For now, could you send me the list of systems by Friday?",
+   "vi": "Được, mình sẽ đưa chuyện này lên ban lãnh đạo. Trước mắt, thứ Sáu bạn gửi mình danh sách các hệ thống được không?"
+  },
+  {
+   "s": "B",
+   "en": "You'll have it by Thursday.",
+   "vi": "Thứ Năm là bạn có rồi."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "erasure request",
+   "pos": "noun phrase",
+   "ipa": "/ɪˈreɪʃər rɪˌkwest/",
+   "vi": "yêu cầu xóa dữ liệu",
+   "explain": "Yêu cầu của một người muốn tổ chức xóa dữ liệu cá nhân của họ, theo GDPR.",
+   "example": "Legal forwarded us an erasure request from a former employee.",
+   "exampleVi": "Bộ phận pháp chế vừa chuyển cho bọn mình một yêu cầu xóa dữ liệu từ một nhân viên cũ.",
+   "collocations": [
+    "handle an erasure request",
+    "receive an erasure request",
+    "respond to an erasure request"
+   ]
+  },
+  {
+   "w": "That's easier said than done",
+   "pos": "idiom",
+   "ipa": "/ðæts ˈiːziər ˌsed ðən ˈdʌn/",
+   "vi": "nói thì dễ, làm mới khó",
+   "explain": "Câu nói khi một việc nghe đơn giản nhưng thực hiện thì khó.",
+   "example": "Moving all our logs to one place? That's easier said than done.",
+   "exampleVi": "Gom toàn bộ log về một chỗ á? Nói thì dễ, làm mới khó.",
+   "collocations": [
+    "easier said than done",
+    "simpler said than done",
+    "a lot harder than it sounds"
+   ]
+  },
+  {
+   "w": "I'm not a lawyer, but",
+   "pos": "sentence pattern",
+   "ipa": "/aɪm nɑːt ə ˈlɔːjər bʌt/",
+   "vi": "mình không phải luật sư, nhưng...",
+   "explain": "Mở đầu một nhận xét về pháp lý, cho thấy mình không khẳng định chắc chắn.",
+   "example": "I'm not a lawyer, but I don't think we can copy those photos.",
+   "exampleVi": "Mình không phải luật sư, nhưng mình nghĩ mình không được sao chép mấy tấm ảnh đó.",
+   "collocations": [
+    "I'm no expert, but",
+    "correct me if I'm wrong",
+    "as far as I know"
+   ]
+  },
+  {
+   "w": "legal obligation",
+   "pos": "noun phrase",
+   "ipa": "/ˈliːɡəl ˌɑːblɪˈɡeɪʃən/",
+   "vi": "nghĩa vụ pháp lý",
+   "explain": "Việc mà pháp luật bắt buộc phải làm.",
+   "example": "Keeping payroll records for several years is a legal obligation.",
+   "exampleVi": "Lưu hồ sơ bảng lương trong vài năm là nghĩa vụ pháp lý.",
+   "collocations": [
+    "have a legal obligation",
+    "meet a legal obligation",
+    "under a legal obligation"
+   ]
+  },
+  {
+   "w": "What are our options?",
+   "pos": "question",
+   "ipa": "/wʌt ɑːr ˈaʊər ˈɑːpʃənz/",
+   "vi": "mình có những lựa chọn nào?",
+   "explain": "Câu hỏi để cả nhóm cùng liệt kê các hướng xử lý.",
+   "example": "The vendor won't extend the contract. What are our options?",
+   "exampleVi": "Nhà cung cấp không gia hạn hợp đồng. Mình có những lựa chọn nào?",
+   "collocations": [
+    "weigh our options",
+    "keep our options open",
+    "limited options"
+   ]
+  },
+  {
+   "w": "tombstone",
+   "pos": "noun",
+   "ipa": "/ˈtuːmstoʊn/",
+   "vi": "tombstone, bản ghi đánh dấu xóa",
+   "explain": "Trong Kafka, một record có key nhưng value rỗng, báo cho compaction xóa các bản ghi cũ cùng key.",
+   "example": "The consumer treats a tombstone as a signal to delete the row.",
+   "exampleVi": "Consumer coi một tombstone là tín hiệu để xóa dòng tương ứng.",
+   "collocations": [
+    "publish a tombstone",
+    "send a tombstone",
+    "tombstone record"
+   ]
+  },
+  {
+   "w": "Let's be realistic",
+   "pos": "sentence pattern",
+   "ipa": "/lets bi ˌriːəˈlɪstɪk/",
+   "vi": "thực tế một chút đi",
+   "explain": "Câu kéo cuộc thảo luận về những gì thực sự làm được.",
+   "example": "Let's be realistic: we won't migrate every customer this year.",
+   "exampleVi": "Thực tế một chút đi: năm nay mình sẽ không chuyển hết khách hàng được đâu.",
+   "collocations": [
+    "be realistic about",
+    "a realistic goal",
+    "realistic expectations"
+   ]
+  },
+  {
+   "w": "defeat the point",
+   "pos": "verb phrase",
+   "ipa": "/dɪˈfiːt ðə ˈpɔɪnt/",
+   "vi": "làm mất ý nghĩa, đi ngược mục đích",
+   "explain": "Làm cho một thứ không còn đạt được mục đích ban đầu.",
+   "example": "Sharing the admin password with everyone would defeat the point of having one.",
+   "exampleVi": "Chia sẻ mật khẩu admin cho mọi người thì mất luôn ý nghĩa của việc có mật khẩu.",
+   "collocations": [
+    "defeat the purpose",
+    "that defeats the point",
+    "kind of defeats the point"
+   ]
+  },
+  {
+   "w": "Can we put that in writing",
+   "pos": "question",
+   "ipa": "/kæn wi ˈpʊt ðæt ɪn ˈraɪtɪŋ/",
+   "vi": "mình ghi rõ bằng văn bản được không?",
+   "explain": "Câu yêu cầu ghi lại một thỏa thuận để sau này có căn cứ.",
+   "example": "You'll cover the extra hosting cost? Great, can we put that in writing?",
+   "exampleVi": "Bên anh chịu phần phí hosting thêm à? Tốt quá, mình ghi rõ bằng văn bản được không?",
+   "collocations": [
+    "get it in writing",
+    "confirm in writing",
+    "put it in an email"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Art. 17 GDPR – Right to erasure ('right to be forgotten')",
+   "url": "https://gdpr-info.eu/art-17-gdpr/",
+   "license": "All rights reserved — reference only (no license stated on page)",
+   "usage": "reference"
+  },
+  {
+   "title": "Design | Apache Kafka",
+   "url": "https://kafka.apache.org/42/design/design/",
+   "license": "Apache License 2.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

@@ -32,13 +32,13 @@
  "lines": [
   {
    "s": "A",
-   "en": "Ken, I had a look at the slow query you flagged for the merchant reports. It's taking around nine seconds, and it runs every time a merchant opens the reports page.",
-   "vi": "Ken, chị đã xem câu query chậm mà em báo ở phần báo cáo cho merchant rồi. Nó mất khoảng chín giây, mà lần nào merchant mở trang báo cáo cũng chạy."
+   "en": "Ken, I had a look at that slow query you flagged. Nine seconds, every time a merchant opens the reports page.",
+   "vi": "Ken, chị xem câu query chậm em báo rồi. Chín giây, mỗi lần merchant mở trang báo cáo."
   },
   {
    "s": "B",
-   "en": "Yeah, that's the one. It filters orders by merchant and status, sorts them by creation date, and takes the latest fifty. I assumed the index on merchant ID would cover it.",
-   "vi": "Dạ đúng nó đó chị. Query lọc order theo merchant và status, sắp xếp theo ngày tạo, rồi lấy năm mươi dòng mới nhất. Em cứ tưởng index trên merchant ID là đủ rồi."
+   "en": "Yeah, that's the one. It filters by merchant and status and takes the newest fifty. I assumed the merchant ID index would cover it.",
+   "vi": "Dạ đúng nó đó chị. Nó lọc theo merchant và status rồi lấy năm mươi dòng mới nhất. Em cứ tưởng index merchant ID là đủ rồi."
   },
   {
    "s": "A",
@@ -53,8 +53,8 @@
   },
   {
    "s": "A",
-   "en": "It expected to find matches early. Instead, it threw away about four million rows first. The estimated and actual row counts are miles apart. That's always my first check.",
-   "vi": "Nó kỳ vọng sẽ gặp dòng khớp từ sớm. Nhưng thực tế nó phải loại bỏ khoảng bốn triệu dòng trước đã. Số dòng ước tính và thực tế chênh nhau một trời một vực. Đó luôn là thứ chị kiểm tra đầu tiên."
+   "en": "It expected matches early, but it threw away four million rows first. The estimated and actual row counts were miles apart.",
+   "vi": "Nó tưởng sẽ gặp dòng khớp sớm, nhưng thực tế phải bỏ qua bốn triệu dòng trước đã. Số dòng ước tính và thực tế chênh nhau một trời một vực."
   },
   {
    "s": "B",
@@ -63,8 +63,8 @@
   },
   {
    "s": "A",
-   "en": "Yes, and column order matters here. Equality filters first, merchant and status, then the sort column. Postgres can jump straight to the right slice, read rows already in order, and stop at fifty.",
-   "vi": "Đúng vậy, và thứ tự cột ở đây rất quan trọng. Các điều kiện so sánh bằng đặt trước, là merchant và status, rồi mới tới cột dùng để sort. Postgres có thể nhảy thẳng tới đúng đoạn cần đọc, đọc các dòng đã sắp xếp sẵn, và dừng ở năm mươi dòng."
+   "en": "Yes, and column order matters. Equality filters first, merchant and status, then the sort column, so Postgres reads rows already in order.",
+   "vi": "Đúng vậy, và thứ tự cột rất quan trọng. Điều kiện so sánh bằng đặt trước, là merchant và status, rồi tới cột sort, để Postgres đọc các dòng đã sắp xếp sẵn."
   },
   {
    "s": "B",
@@ -83,28 +83,28 @@
   },
   {
    "s": "A",
-   "en": "That's the trade-off. Every insert updates one more index, and since status is in the key, every status change updates it too. With orders moving from pending to paid to shipped, that adds up.",
-   "vi": "Đó chính là trade-off. Mỗi lần insert phải cập nhật thêm một index, và vì status nằm trong key nên mỗi lần đổi status cũng phải cập nhật nó. Order liên tục chuyển từ pending sang paid rồi shipped thì cộng dồn lại cũng đáng kể."
+   "en": "That's the trade-off. Every insert updates one more index, and since status is in the key, every status change does too.",
+   "vi": "Đó chính là trade-off. Mỗi lần insert phải cập nhật thêm một index, và vì status nằm trong key nên mỗi lần đổi status cũng vậy."
   },
   {
    "s": "B",
-   "en": "Do we have any numbers on that?",
-   "vi": "Mình có số liệu cụ thể chưa chị?"
+   "en": "Ouch, that adds up. Our orders change status all the time. Do we have any numbers on that?",
+   "vi": "Ui, vậy cộng dồn lại cũng nhiều đấy. Order của mình đổi status suốt. Mình có số liệu cụ thể chưa chị?"
   },
   {
    "s": "A",
-   "en": "We peak around three hundred writes per second, so expect a small but measurable cost. Still, merchant ID is the new index's leading column, so the old index is redundant and can go.",
-   "vi": "Giờ cao điểm mình khoảng ba trăm lượt ghi mỗi giây, nên sẽ tốn thêm một chút, nhỏ nhưng đo được. Nhưng bù lại, merchant ID là cột đứng đầu của index mới, nên index cũ trở nên dư thừa và có thể drop được."
+   "en": "We peak around three hundred writes a second, so expect a small but measurable cost. Still, the old merchant index becomes redundant.",
+   "vi": "Giờ cao điểm mình khoảng ba trăm lượt ghi mỗi giây, nên sẽ tốn thêm một chút, nhỏ nhưng đo được. Nhưng bù lại, index merchant cũ trở nên dư thừa."
   },
   {
    "s": "B",
-   "en": "Nice, that should soften the blow. But how do we build it without downtime? A normal create index on eighty million rows would lock the table, right?",
-   "vi": "Hay quá, vậy đỡ hơn nhiều. Nhưng làm sao build index mà không bị downtime ạ? Create index bình thường trên tám mươi triệu dòng sẽ khóa bảng đúng không chị?"
+   "en": "So we can drop that one. That should soften the blow. But how do we build it without downtime?",
+   "vi": "Vậy mình drop được cái đó. Như vậy cũng đỡ hơn. Nhưng làm sao build index mà không bị downtime ạ?"
   },
   {
    "s": "A",
-   "en": "It would block writes, not reads, but for checkout that's just as bad. So we'll build it concurrently. It's slower and scans the table twice, but writes keep flowing.",
-   "vi": "Nó sẽ chặn ghi, không chặn đọc, nhưng với checkout thì vậy cũng tệ như nhau. Nên mình sẽ build theo kiểu concurrently. Cách này chậm hơn và phải quét bảng hai lần, nhưng việc ghi vẫn chạy bình thường."
+   "en": "A normal create index on eighty million rows would block writes, and checkout can't wait. So we'll build it concurrently.",
+   "vi": "Create index bình thường trên tám mươi triệu dòng sẽ chặn ghi, mà checkout thì không chờ được. Nên mình sẽ build theo kiểu concurrently."
   },
   {
    "s": "B",
@@ -118,44 +118,61 @@
   },
   {
    "s": "B",
-   "en": "Got it. And if the build fails halfway, it leaves an invalid index behind, right? I'll write the migration, test it on staging, and schedule it for Thursday night.",
-   "vi": "Em hiểu rồi. Mà nếu build lỗi giữa chừng thì nó sẽ để lại một index invalid đúng không chị? Em sẽ viết migration, test trên staging, rồi lên lịch chạy vào tối thứ Năm."
+   "en": "Got it. And if the build fails halfway, it leaves an invalid index behind, right?",
+   "vi": "Em hiểu rồi. Mà nếu build lỗi giữa chừng thì nó sẽ để lại một index invalid đúng không chị?"
   },
   {
    "s": "A",
-   "en": "Right, and an invalid index still slows down writes, so we'd drop it and retry. Once it's live, let's rerun EXPLAIN ANALYZE to confirm the planner picks it.",
-   "say": "Right, and an invalid index still slows down writes, so we'd drop it and retry. Once it's live, let's rerun explain analyze to confirm the planner picks it.",
-   "vi": "Đúng vậy, mà index invalid vẫn làm chậm việc ghi, nên mình sẽ drop nó rồi chạy lại. Khi lên production rồi thì mình chạy lại EXPLAIN ANALYZE để chắc chắn planner chọn index mới nhé."
+   "en": "Right, and that still slows down writes, so we'd just drop it and retry.",
+   "vi": "Đúng vậy, mà index invalid vẫn làm chậm việc ghi, nên mình sẽ drop nó rồi chạy lại."
+  },
+  {
+   "s": "B",
+   "en": "Then I'll write the migration, test it on staging, run it Thursday night, and recheck the plan afterwards.",
+   "vi": "Vậy em sẽ viết migration, test trên staging, chạy vào tối thứ Năm, rồi kiểm tra lại execution plan sau đó."
   }
  ],
  "vocab": [
   {
-   "w": "planner",
-   "pos": "noun",
-   "ipa": "/ˈplænər/",
-   "vi": "query planner, bộ lập kế hoạch thực thi query",
-   "explain": "Thành phần của database tự chọn cách chạy query, ví dụ dùng index nào, dựa trên ước tính chi phí.",
-   "example": "After we updated the table statistics, the planner finally chose a better join order.",
-   "exampleVi": "Sau khi cập nhật thống kê của bảng, planner cuối cùng cũng chọn thứ tự join tốt hơn.",
+   "w": "I had a look at",
+   "pos": "verb phrase",
+   "ipa": "/aɪ ˌhæd ə ˈlʊk æt/",
+   "vi": "mình đã xem qua…",
+   "explain": "Cách nói tự nhiên rằng mình đã kiểm tra hoặc xem xét một việc; \"have a look at\" nhẹ hơn \"examine\".",
+   "example": "I had a look at your pull request, and I left a few comments.",
+   "exampleVi": "Mình đã xem pull request của bạn và để lại vài comment.",
    "collocations": [
-    "query planner",
-    "the planner chooses",
-    "planner estimates",
-    "trick the planner"
+    "have a quick look at",
+    "take a look at",
+    "have another look"
    ]
   },
   {
-   "w": "sequential scan",
-   "pos": "noun phrase",
-   "ipa": "/sɪˈkwenʃəl skæn/",
-   "vi": "quét tuần tự toàn bảng",
-   "explain": "Cách database đọc lần lượt mọi dòng trong bảng thay vì dùng index.",
-   "example": "For a small lookup table, a sequential scan is often faster than using an index.",
-   "exampleVi": "Với một bảng tra cứu nhỏ, quét tuần tự thường nhanh hơn dùng index.",
+   "w": "that's the one",
+   "pos": "expression",
+   "ipa": "/ˈðæts ðə ˌwʌn/",
+   "vi": "đúng cái đó",
+   "explain": "Câu xác nhận khi người kia nhắc đúng thứ mình đang nói tới.",
+   "example": "Is it the ticket about the login timeout? — Yes, that's the one.",
+   "exampleVi": "Có phải ticket về timeout lúc đăng nhập không? — Đúng cái đó.",
    "collocations": [
-    "do a sequential scan",
-    "avoid a sequential scan",
-    "full sequential scan"
+    "That's the one I meant",
+    "Which one?",
+    "the one with…"
+   ]
+  },
+  {
+   "w": "miles apart",
+   "pos": "adjective phrase",
+   "ipa": "/ˌmaɪlz əˈpɑːrt/",
+   "vi": "chênh nhau một trời một vực",
+   "explain": "Dùng khi hai con số, hai ý kiến khác nhau rất xa.",
+   "example": "The estimate and the real cost were miles apart.",
+   "exampleVi": "Chi phí ước tính và chi phí thực tế chênh nhau một trời một vực.",
+   "collocations": [
+    "miles apart on price",
+    "far apart",
+    "worlds apart"
    ]
   },
   {
@@ -173,30 +190,31 @@
    ]
   },
   {
-   "w": "leading column",
-   "pos": "noun phrase",
-   "ipa": "/ˈliːdɪŋ ˈkɑːləm/",
-   "vi": "cột đứng đầu của index",
-   "explain": "Cột đầu tiên trong index nhiều cột; query lọc theo cột này sẽ tận dụng index hiệu quả nhất.",
-   "example": "The query doesn't filter on the leading column, so the index barely helps.",
-   "exampleVi": "Query không lọc theo cột đứng đầu, nên index gần như không giúp được gì.",
+   "w": "trade-off",
+   "pos": "noun",
+   "ipa": "/ˈtreɪd ɑːf/",
+   "vi": "sự đánh đổi",
+   "explain": "Khi được cái này thì phải chấp nhận mất cái kia; rất hay dùng khi bàn thiết kế hệ thống.",
+   "example": "Caching makes reads faster, but the trade-off is stale data.",
+   "exampleVi": "Cache giúp đọc nhanh hơn, nhưng đánh đổi lại là dữ liệu có thể cũ.",
    "collocations": [
-    "the leading column of the index",
-    "filter on the leading column"
+    "That's the trade-off",
+    "a trade-off between speed and cost",
+    "worth the trade-off"
    ]
   },
   {
-   "w": "trade-off",
-   "pos": "noun",
-   "ipa": "/ˈtreɪd ɔːf/",
-   "vi": "sự đánh đổi",
-   "explain": "Được lợi ở mặt này thì phải chịu thiệt ở mặt khác, ví dụ đọc nhanh hơn nhưng ghi chậm hơn.",
-   "example": "Denormalizing the data is a trade-off between read speed and consistency.",
-   "exampleVi": "Phi chuẩn hóa dữ liệu là sự đánh đổi giữa tốc độ đọc và tính nhất quán.",
+   "w": "that adds up",
+   "pos": "expression",
+   "ipa": "/ˌðæt ˌædz ˈʌp/",
+   "vi": "cộng dồn lại cũng nhiều đấy",
+   "explain": "Dùng khi từng phần nhỏ nhưng cộng lại thành con số đáng kể.",
+   "example": "It's only a few cents per request, but with a million requests, that adds up.",
+   "exampleVi": "Mỗi request chỉ vài xu, nhưng với một triệu request thì cộng dồn lại cũng nhiều đấy.",
    "collocations": [
-    "make a trade-off",
-    "the real trade-off",
-    "a trade-off between X and Y"
+    "It all adds up",
+    "the costs add up",
+    "small things add up"
    ]
   },
   {
@@ -228,23 +246,9 @@
    ]
   },
   {
-   "w": "block writes",
-   "pos": "verb phrase",
-   "ipa": "/blɑːk raɪts/",
-   "vi": "chặn thao tác ghi",
-   "explain": "Khóa bảng khiến các lệnh insert, update, delete phải chờ cho tới khi khóa được nhả.",
-   "example": "Adding a column with a default value used to block writes on older database versions.",
-   "exampleVi": "Thêm cột có giá trị mặc định từng chặn thao tác ghi trên các phiên bản database cũ.",
-   "collocations": [
-    "block writes to a table",
-    "block writes but not reads",
-    "avoid blocking writes"
-   ]
-  },
-  {
    "w": "concurrently",
    "pos": "adverb",
-   "ipa": "/kənˈkɝːəntli/",
+   "ipa": "/kənˈkɜːrəntli/",
    "vi": "song song, không chặn các thao tác khác",
    "explain": "Ở đây là cách tạo index trong PostgreSQL mà vẫn cho phép ghi dữ liệu trong lúc build, đổi lại chạy lâu hơn.",
    "example": "We rebuilt the bloated index concurrently, so users never noticed.",
@@ -256,18 +260,17 @@
    ]
   },
   {
-   "w": "migration",
-   "pos": "noun",
-   "ipa": "/maɪˈɡreɪʃən/",
-   "vi": "migration, script thay đổi cấu trúc database",
-   "explain": "Một file script có phiên bản dùng để thay đổi schema database một cách có kiểm soát.",
-   "example": "The deploy failed because one migration tried to add a column that already existed.",
-   "exampleVi": "Deploy bị lỗi vì một migration cố thêm một cột đã tồn tại.",
+   "w": "there's a catch",
+   "pos": "expression",
+   "ipa": "/ðerz ə ˈkætʃ/",
+   "vi": "có một vấn đề / có điều kiện kèm theo",
+   "explain": "\"a catch\" là một điểm bất lợi ẩn sau thứ nghe có vẻ tốt.",
+   "example": "The new plan is cheaper, but there's a catch: you have to sign up for two years.",
+   "exampleVi": "Gói mới rẻ hơn, nhưng có một vấn đề: bạn phải đăng ký hai năm.",
    "collocations": [
-    "write a migration",
-    "run a migration",
-    "roll back a migration",
-    "migration tool"
+    "What's the catch?",
+    "There's always a catch",
+    "the only catch is…"
    ]
   }
  ],
@@ -296,5 +299,5 @@
  },
  "author": "Claude (AI) — pilot batch 1",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

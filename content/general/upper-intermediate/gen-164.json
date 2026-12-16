@@ -1,0 +1,283 @@
+{
+ "id": "gen-164",
+ "area": "general",
+ "group": "upper-intermediate",
+ "order": 264,
+ "level": "upper-intermediate",
+ "topic": "customer service",
+ "title": "I'd like to cancel my membership",
+ "titleVi": "Tôi muốn hủy thẻ thành viên",
+ "scenario": "Trang calls her gym to cancel; the retention agent offers a free month, a discount and a pause, and she stays polite but firm until the cancellation is confirmed.",
+ "tags": [
+  "phone call",
+  "gym",
+  "cancelling a membership",
+  "saying no",
+  "customer service"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Gym member",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Membership agent",
+   "voice": "kokoro:am_michael"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Thanks for calling Peak Fitness, this is Daniel. How can I help you today?",
+   "vi": "Cảm ơn chị đã gọi Peak Fitness, tôi là Daniel. Hôm nay tôi giúp gì được cho chị?"
+  },
+  {
+   "s": "A",
+   "en": "Hi Daniel. My name's Trang, and I'd like to cancel my membership, please.",
+   "vi": "Chào anh Daniel. Tôi tên Trang, tôi muốn hủy thẻ thành viên."
+  },
+  {
+   "s": "B",
+   "en": "Sorry to hear that, Trang. Can I ask why you're thinking of leaving?",
+   "vi": "Tiếc quá, chị Trang. Cho tôi hỏi vì sao chị muốn nghỉ được không?"
+  },
+  {
+   "s": "A",
+   "en": "I'm moving to the other side of the city, and there's no branch near my new place.",
+   "vi": "Tôi chuyển sang đầu kia thành phố, mà gần chỗ mới không có chi nhánh nào."
+  },
+  {
+   "s": "B",
+   "en": "I see. Before you go, we could give you a free month to try the commute and see how it feels.",
+   "vi": "Tôi hiểu. Trước khi chị nghỉ, bên tôi có thể tặng chị một tháng miễn phí để thử đi lại xem sao."
+  },
+  {
+   "s": "A",
+   "en": "I appreciate the offer, but it's an hour each way. It just won't work.",
+   "vi": "Cảm ơn anh đã đề nghị, nhưng mỗi chiều mất một tiếng. Không được đâu."
+  },
+  {
+   "s": "B",
+   "en": "What about fifty percent off for the next six months? That's our best deal.",
+   "vi": "Vậy giảm năm mươi phần trăm trong sáu tháng tới thì sao? Đó là ưu đãi tốt nhất của bên tôi."
+  },
+  {
+   "s": "A",
+   "en": "Thanks, but I'll pass. It's not really about the price.",
+   "vi": "Cảm ơn, nhưng thôi ạ. Vấn đề không nằm ở giá."
+  },
+  {
+   "s": "B",
+   "en": "Then maybe a pause? We can freeze your account for up to three months, free of charge.",
+   "vi": "Hay là tạm ngưng? Bên tôi có thể tạm khóa tài khoản của chị tối đa ba tháng, không mất phí."
+  },
+  {
+   "s": "A",
+   "en": "That's not what I'm asking for. I don't want to pause it, I want to end it.",
+   "vi": "Đó không phải điều tôi yêu cầu. Tôi không muốn tạm ngưng, tôi muốn chấm dứt hẳn."
+  },
+  {
+   "s": "B",
+   "en": "Of course. I'm required to mention the options. You're sure you won't reconsider?",
+   "vi": "Vâng. Tôi bắt buộc phải nêu các lựa chọn. Chị chắc là không cân nhắc lại chứ?"
+  },
+  {
+   "s": "A",
+   "en": "I'm sure. My mind's made up.",
+   "vi": "Tôi chắc. Tôi quyết rồi."
+  },
+  {
+   "s": "B",
+   "en": "Understood. Would you mind doing a quick survey about your experience with us?",
+   "vi": "Tôi hiểu. Chị có phiền làm một khảo sát ngắn về trải nghiệm ở bên tôi không?"
+  },
+  {
+   "s": "A",
+   "en": "I'd rather not, if that's okay. I'm a little short on time.",
+   "vi": "Tôi xin phép thôi, nếu được. Tôi hơi gấp."
+  },
+  {
+   "s": "B",
+   "en": "No problem. Your membership ends on the thirtieth, and there are no further charges after that.",
+   "vi": "Không sao ạ. Thẻ của chị sẽ hết hạn vào ngày ba mươi, sau đó không phát sinh phí nào nữa."
+  },
+  {
+   "s": "A",
+   "en": "Great. Could you confirm that by email? Just so I have a record of it.",
+   "vi": "Tốt quá. Anh xác nhận giúp tôi qua email được không? Để tôi có cái lưu lại."
+  },
+  {
+   "s": "B",
+   "en": "Absolutely, you'll get it within the hour. Oh, and we have a partner gym near your new area, if you're interested.",
+   "vi": "Chắc chắn rồi, trong vòng một tiếng chị sẽ nhận được. À, gần khu chị mới chuyển có một phòng tập đối tác, nếu chị quan tâm."
+  },
+  {
+   "s": "A",
+   "en": "I'm not interested, thanks. Is there anything else I need to do?",
+   "vi": "Tôi không quan tâm, cảm ơn anh. Tôi còn cần làm gì nữa không?"
+  },
+  {
+   "s": "B",
+   "en": "Just return your key card at the front desk, or mail it to us. That's it.",
+   "vi": "Chị chỉ cần trả thẻ từ ở quầy lễ tân, hoặc gửi bưu điện cho bên tôi. Vậy thôi."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Thanks for your help, Daniel. Have a good day.",
+   "vi": "Tốt quá. Cảm ơn anh đã giúp, Daniel. Chúc anh một ngày tốt lành."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "I'd like to cancel my membership",
+   "pos": "sentence pattern",
+   "ipa": "/aɪd ˈlaɪk tə ˈkænsəl maɪ ˈmembərʃɪp/",
+   "vi": "tôi muốn hủy thẻ thành viên",
+   "explain": "Câu nói rõ ràng, lịch sự để yêu cầu chấm dứt một dịch vụ đăng ký.",
+   "example": "Hello, I'd like to cancel my membership at the swimming club.",
+   "exampleVi": "Xin chào, tôi muốn hủy thẻ thành viên ở câu lạc bộ bơi.",
+   "collocations": [
+    "cancel a subscription",
+    "cancel my account",
+    "renew my membership"
+   ]
+  },
+  {
+   "w": "I appreciate the offer, but",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ əˈpriːʃieɪt ði ˈɔːfər bʌt/",
+   "vi": "cảm ơn lời đề nghị, nhưng …",
+   "explain": "Từ chối lịch sự sau khi ghi nhận thiện ý của người kia.",
+   "example": "I appreciate the offer, but I already have a ride home.",
+   "exampleVi": "Cảm ơn bạn, nhưng mình có người đưa về rồi.",
+   "collocations": [
+    "thanks for the offer",
+    "turn down an offer",
+    "a generous offer"
+   ]
+  },
+  {
+   "w": "I'll pass",
+   "pos": "phrase",
+   "ipa": "/aɪl ˈpæs/",
+   "vi": "thôi, tôi không lấy đâu",
+   "explain": "Cách từ chối ngắn gọn, thân thiện một lời mời hay đề nghị.",
+   "example": "More cake? Thanks, but I'll pass. I'm full.",
+   "exampleVi": "Thêm bánh nữa không? Cảm ơn, mình thôi. No rồi.",
+   "collocations": [
+    "I think I'll pass",
+    "pass on the offer",
+    "I'll pass this time"
+   ]
+  },
+  {
+   "w": "That's not what I'm asking for",
+   "pos": "sentence pattern",
+   "ipa": "/ðæts ˈnɑːt wʌt aɪm ˈæskɪŋ fɔːr/",
+   "vi": "đó không phải điều tôi yêu cầu",
+   "explain": "Kéo cuộc nói chuyện về đúng yêu cầu khi người kia lái sang hướng khác.",
+   "example": "A voucher is nice, but that's not what I'm asking for. I want a refund.",
+   "exampleVi": "Phiếu quà tặng thì hay đấy, nhưng đó không phải điều tôi yêu cầu. Tôi muốn hoàn tiền.",
+   "collocations": [
+    "what I'm asking for is",
+    "ask for a refund",
+    "exactly what I asked for"
+   ]
+  },
+  {
+   "w": "My mind's made up",
+   "pos": "idiom",
+   "ipa": "/maɪ ˈmaɪndz ˈmeɪd ˈʌp/",
+   "vi": "tôi quyết rồi",
+   "explain": "Nói rằng mình đã quyết định dứt khoát, không đổi nữa.",
+   "example": "Don't bother arguing. My mind's made up.",
+   "exampleVi": "Đừng cãi nữa. Mình quyết rồi.",
+   "collocations": [
+    "make up your mind",
+    "change your mind",
+    "my mind is made up"
+   ]
+  },
+  {
+   "w": "I'd rather not",
+   "pos": "phrase",
+   "ipa": "/aɪd ˈræðər ˈnɑːt/",
+   "vi": "tôi xin phép không",
+   "explain": "Từ chối nhẹ nhàng, lịch sự khi không muốn làm gì.",
+   "example": "Would you like to sing first? I'd rather not, honestly.",
+   "exampleVi": "Bạn có muốn hát trước không? Thật lòng mình xin thôi.",
+   "collocations": [
+    "I'd rather not say",
+    "I'd rather not talk about it",
+    "I'd rather wait"
+   ]
+  },
+  {
+   "w": "short on time",
+   "pos": "phrase",
+   "ipa": "/ˈʃɔːrt ɑːn ˈtaɪm/",
+   "vi": "không có nhiều thời gian, đang gấp",
+   "explain": "Không còn nhiều thời gian để làm việc gì.",
+   "example": "We're short on time, so let's skip the introductions.",
+   "exampleVi": "Mình đang gấp, nên bỏ qua phần giới thiệu nhé.",
+   "collocations": [
+    "short on money",
+    "run short on time",
+    "a bit short on time"
+   ]
+  },
+  {
+   "w": "Could you confirm that by email",
+   "pos": "sentence pattern",
+   "ipa": "/kʊd juː kənˈfɜːrm ðæt baɪ ˈiːmeɪl/",
+   "vi": "anh/chị xác nhận qua email giúp tôi được không",
+   "explain": "Yêu cầu bằng chứng bằng văn bản sau một cuộc gọi.",
+   "example": "Thanks for moving my appointment. Could you confirm that by email?",
+   "exampleVi": "Cảm ơn đã dời lịch hẹn giúp tôi. Anh xác nhận qua email được không?",
+   "collocations": [
+    "confirm a booking",
+    "send a confirmation",
+    "confirm in writing"
+   ]
+  },
+  {
+   "w": "I'm not interested, thanks",
+   "pos": "phrase",
+   "ipa": "/aɪm ˈnɑːt ˈɪntrestɪd θæŋks/",
+   "vi": "tôi không quan tâm, cảm ơn",
+   "explain": "Từ chối ngắn gọn nhưng vẫn lịch sự một lời chào mời.",
+   "example": "A new credit card? I'm not interested, thanks.",
+   "exampleVi": "Thẻ tín dụng mới à? Tôi không quan tâm, cảm ơn.",
+   "collocations": [
+    "not interested at all",
+    "be interested in",
+    "sorry, not interested"
+   ]
+  },
+  {
+   "w": "Is there anything else I need to do",
+   "pos": "sentence pattern",
+   "ipa": "/ɪz ðer ˈeniθɪŋ ˈels aɪ ˈniːd tə ˈduː/",
+   "vi": "tôi còn cần làm gì nữa không",
+   "explain": "Hỏi để chắc chắn đã hoàn tất mọi thủ tục.",
+   "example": "I've signed the form. Is there anything else I need to do?",
+   "exampleVi": "Tôi ký đơn rồi. Tôi còn cần làm gì nữa không?",
+   "collocations": [
+    "anything else I should know",
+    "is that everything",
+    "anything else you need"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

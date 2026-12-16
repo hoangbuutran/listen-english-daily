@@ -1,0 +1,284 @@
+{
+ "id": "it-swdev-0006",
+ "area": "it",
+ "group": "software-development",
+ "order": 6,
+ "level": "upper-intermediate",
+ "topic": "software-development",
+ "title": "I see your point, but...",
+ "titleVi": "Em hiểu ý anh, nhưng...",
+ "scenario": "Trang is the author of a pull request; a senior reviewer asks her to rewrite a retry helper, and she explains her choice, accepts two comments and suggests talking about the rest offline.",
+ "tags": [
+  "code review",
+  "pull request",
+  "retries",
+  "pushback",
+  "idempotency"
+ ],
+ "speakers": {
+  "A": {
+   "name": "David",
+   "gender": "male",
+   "role": "Senior developer, reviewer",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Backend developer, author of the pull request",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Hi Trang, I left a few comments on your pull request. Got a minute to go through them before standup?",
+   "vi": "Chào Trang, anh để lại vài comment trong pull request của em. Em có chút thời gian xem qua trước buổi standup không?"
+  },
+  {
+   "s": "B",
+   "en": "Sure. I saw the big one. You'd like me to drop my retry helper and use the shared HTTP client instead?",
+   "vi": "Dạ được. Em thấy cái comment lớn rồi. Anh muốn em bỏ hàm retry của em và dùng HTTP client chung thay vào đúng không?"
+  },
+  {
+   "s": "A",
+   "en": "Right. The client already has retries built in, so a second helper feels like extra code we'll have to maintain.",
+   "vi": "Đúng rồi. Client đó đã có sẵn retry, nên thêm một hàm nữa thì anh thấy như là code thừa mà mình phải bảo trì."
+  },
+  {
+   "s": "B",
+   "en": "I see your point, but the shared client only retries on timeouts. This service also gets a lot of 503 errors from the payment provider.",
+   "vi": "Em hiểu ý anh, nhưng client chung chỉ retry khi bị timeout thôi. Service này còn hay bị lỗi 503 từ bên cổng thanh toán nữa.",
+   "say": "I see your point, but the shared client only retries on timeouts. This service also gets a lot of five oh three errors from the payment provider."
+  },
+  {
+   "s": "A",
+   "en": "Hmm, I didn't know that. Could you say more about how often it happens?",
+   "vi": "Hừm, anh không biết chuyện đó. Em nói rõ hơn được không, nó xảy ra thường xuyên cỡ nào?"
+  },
+  {
+   "s": "B",
+   "en": "A few hundred times a day, usually in short bursts. I went with this because it adds backoff and jitter, so we don't hammer them all at once.",
+   "vi": "Vài trăm lần một ngày, thường dồn vào từng đợt ngắn. Em chọn cách này vì nó có backoff và jitter, để mình không dội request vào họ cùng một lúc."
+  },
+  {
+   "s": "A",
+   "en": "Okay, that makes sense. But now we might retry in two places, in your helper and in the client. That multiplies the load.",
+   "vi": "Ừ, vậy thì hợp lý. Nhưng giờ mình có thể retry ở hai chỗ, trong hàm của em và trong client. Như vậy tải sẽ nhân lên."
+  },
+  {
+   "s": "B",
+   "en": "Good catch. I'll turn off the client retries for this call, so only one layer is doing it.",
+   "vi": "Anh để ý hay quá. Em sẽ tắt retry của client cho lời gọi này, để chỉ một tầng làm việc đó thôi."
+  },
+  {
+   "s": "A",
+   "en": "Thanks. The other thing is the refund request. You're retrying that too, and it's a POST, so it isn't idempotent.",
+   "vi": "Cảm ơn em. Chuyện thứ hai là request hoàn tiền. Em cũng retry cái đó, mà nó là POST, nên không có tính idempotent."
+  },
+  {
+   "s": "B",
+   "en": "Oh, you're right. If the first call actually went through, we could refund the customer twice. That's a serious one.",
+   "vi": "Ồ, anh nói đúng. Nếu lần gọi đầu thật ra đã thành công thì mình có thể hoàn tiền cho khách hai lần. Cái này nghiêm trọng đấy."
+  },
+  {
+   "s": "A",
+   "en": "Exactly. Either remove the retry there, or send an idempotency key if the provider supports one.",
+   "vi": "Chính xác. Hoặc là bỏ retry ở chỗ đó, hoặc gửi kèm idempotency key nếu bên cổng thanh toán hỗ trợ."
+  },
+  {
+   "s": "B",
+   "en": "They do. I'll add a key and write a test for the duplicate case. What about your naming comments?",
+   "vi": "Họ có hỗ trợ. Em sẽ thêm key và viết test cho trường hợp bị trùng. Còn mấy comment về cách đặt tên thì sao anh?"
+  },
+  {
+   "s": "A",
+   "en": "Those are minor. I'd call it a retry policy rather than a helper, but it's your code.",
+   "vi": "Mấy cái đó nhỏ thôi. Anh thì sẽ gọi nó là retry policy chứ không phải helper, nhưng code là của em mà."
+  },
+  {
+   "s": "B",
+   "en": "Happy to change it if you feel strongly. Otherwise I'd keep the name, since the rest of the module uses it.",
+   "vi": "Nếu anh thấy thật sự cần thì em sẵn sàng đổi. Còn không thì em muốn giữ tên này, vì cả module đang dùng nó."
+  },
+  {
+   "s": "A",
+   "en": "No, keep it. I'm still not sure we need our own helper long term, though. The platform team might add this to the client.",
+   "vi": "Không, giữ đi em. Nhưng anh vẫn chưa chắc về lâu dài mình có cần hàm riêng không. Team platform có thể sẽ thêm cái này vào client."
+  },
+  {
+   "s": "B",
+   "en": "That's a bigger question, and probably not for this PR. Let's take this offline and invite someone from the platform team.",
+   "vi": "Đó là câu hỏi lớn hơn, chắc không thuộc PR này. Mình bàn riêng sau nhé, và mời thêm một người bên team platform."
+  },
+  {
+   "s": "A",
+   "en": "Fair. I'll set up fifteen minutes on Thursday. Is anything blocking you right now?",
+   "vi": "Được. Anh sẽ đặt lịch mười lăm phút vào thứ Năm. Giờ em có đang bị vướng gì không?"
+  },
+  {
+   "s": "B",
+   "en": "No, I'm good. I'll push a fix for the refund retry and the double retries this morning, and ping you when it's ready.",
+   "vi": "Không ạ, em ổn. Sáng nay em sẽ đẩy bản sửa cho phần retry hoàn tiền và vụ retry hai tầng, xong em nhắn anh."
+  },
+  {
+   "s": "A",
+   "en": "Perfect. Nice work on the tests, by the way. They made the review a lot easier.",
+   "vi": "Tuyệt. À mà phần test em viết tốt lắm. Nhờ nó mà review dễ hơn nhiều."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "I see your point, but",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˈsiː jʊr ˈpɔɪnt bʌt/",
+   "vi": "tôi hiểu ý bạn, nhưng",
+   "explain": "Công nhận ý người kia trước rồi mới nêu ý kiến khác, giúp phản biện mà không gay gắt.",
+   "example": "I see your point, but moving the meeting to Friday won't give us more time.",
+   "exampleVi": "Mình hiểu ý bạn, nhưng dời cuộc họp sang thứ Sáu cũng không cho mình thêm thời gian.",
+   "collocations": [
+    "I see your point, but...",
+    "I see your point about...",
+    "I take your point"
+   ]
+  },
+  {
+   "w": "I went with this because",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˈwent wɪð ˈðɪs bɪˈkɔːz/",
+   "vi": "tôi chọn cách này vì",
+   "explain": "Giải thích lý do mình đã chọn một giải pháp, hay dùng khi trả lời reviewer.",
+   "example": "I went with this because the library we use doesn't support streaming yet.",
+   "exampleVi": "Mình chọn cách này vì thư viện đang dùng chưa hỗ trợ streaming.",
+   "collocations": [
+    "go with an option",
+    "I went with this approach",
+    "we went with Postgres"
+   ]
+  },
+  {
+   "w": "Good catch",
+   "pos": "phrase",
+   "ipa": "/ˌɡʊd ˈkætʃ/",
+   "vi": "phát hiện hay đấy",
+   "explain": "Khen người khác vì đã phát hiện ra một lỗi hoặc điểm mình bỏ sót.",
+   "example": "Good catch, that variable is never reset after the loop.",
+   "exampleVi": "Phát hiện hay đấy, biến đó không bao giờ được reset sau vòng lặp.",
+   "collocations": [
+    "good catch",
+    "nice catch",
+    "thanks for catching that"
+   ]
+  },
+  {
+   "w": "Happy to change it if you feel strongly",
+   "pos": "sentence pattern",
+   "ipa": "/ˈhæpi tə ˈtʃeɪndʒ ɪt ɪf juː ˈfiːl ˈstrɔːŋli/",
+   "vi": "nếu bạn thấy thật sự cần thì tôi sẵn sàng đổi",
+   "explain": "Cách nhượng bộ lịch sự: mình vẫn thích cách cũ nhưng sẵn sàng đổi nếu người kia rất muốn.",
+   "example": "I prefer tabs here, but I'm happy to change it if you feel strongly.",
+   "exampleVi": "Mình thích dùng tab ở đây hơn, nhưng nếu bạn thấy thật sự cần thì mình sẵn sàng đổi.",
+   "collocations": [
+    "feel strongly about something",
+    "happy to change it",
+    "I don't feel strongly either way"
+   ]
+  },
+  {
+   "w": "Could you say more about",
+   "pos": "sentence pattern",
+   "ipa": "/kʊd juː ˈseɪ ˈmɔːr əˈbaʊt/",
+   "vi": "bạn nói rõ hơn về ... được không",
+   "explain": "Mời người kia giải thích thêm một điểm, nghe tò mò chứ không nghe như chất vấn.",
+   "example": "Could you say more about why the old approach didn't work?",
+   "exampleVi": "Bạn nói rõ hơn được không, vì sao cách cũ không hiệu quả?",
+   "collocations": [
+    "say more about something",
+    "could you say more?",
+    "can you expand on that?"
+   ]
+  },
+  {
+   "w": "Let's take this offline",
+   "pos": "phrase",
+   "ipa": "/lets ˈteɪk ðɪs ˌɔːfˈlaɪn/",
+   "vi": "mình bàn riêng sau nhé",
+   "explain": "Đề nghị chuyển một chủ đề dài sang buổi nói chuyện riêng, để không làm lan man cuộc trao đổi hiện tại.",
+   "example": "This is getting too detailed for the whole team, so let's take this offline.",
+   "exampleVi": "Chuyện này đi vào chi tiết quá so với cả team, nên mình bàn riêng sau nhé.",
+   "collocations": [
+    "take something offline",
+    "discuss offline",
+    "follow up offline"
+   ]
+  },
+  {
+   "w": "push a fix",
+   "pos": "collocation",
+   "ipa": "/ˌpʊʃ ə ˈfɪks/",
+   "vi": "đẩy bản sửa lỗi lên",
+   "explain": "Commit và đẩy code sửa lỗi lên nhánh hoặc repo để người khác xem.",
+   "example": "I'll push a fix to the branch after lunch.",
+   "exampleVi": "Sau bữa trưa mình sẽ đẩy bản sửa lên nhánh.",
+   "collocations": [
+    "push a fix",
+    "push a change",
+    "push to the branch"
+   ]
+  },
+  {
+   "w": "idempotent",
+   "pos": "adjective",
+   "ipa": "/ˌaɪdemˈpoʊtənt/",
+   "vi": "có tính idempotent (gọi nhiều lần cũng như một lần)",
+   "explain": "Một thao tác mà gọi một lần hay nhiều lần thì kết quả trên server vẫn như nhau, nên retry an toàn.",
+   "example": "A DELETE request should be idempotent, so retrying it is safe.",
+   "exampleVi": "Request DELETE nên có tính idempotent, nên retry nó là an toàn.",
+   "collocations": [
+    "idempotent request",
+    "make an operation idempotent",
+    "idempotency key"
+   ]
+  },
+  {
+   "w": "backoff",
+   "pos": "noun",
+   "ipa": "/ˈbækˌɔːf/",
+   "vi": "thời gian chờ tăng dần giữa các lần thử lại",
+   "explain": "Chờ lâu dần giữa các lần retry để không dồn tải lên hệ thống đang gặp sự cố.",
+   "example": "With exponential backoff, the client waits one, two, then four seconds.",
+   "exampleVi": "Với exponential backoff, client chờ một, hai rồi bốn giây.",
+   "collocations": [
+    "exponential backoff",
+    "backoff and jitter",
+    "retry with backoff"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "How to handle reviewer comments — Google Engineering Practices",
+   "url": "https://google.github.io/eng-practices/review/developer/handling-comments.html",
+   "license": "CC BY 3.0",
+   "usage": "reference"
+  },
+  {
+   "title": "Timeouts, retries, and backoff with jitter — AWS Builder Center",
+   "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Idempotent — MDN Web Docs Glossary",
+   "url": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent",
+   "license": "CC BY-SA 2.5",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

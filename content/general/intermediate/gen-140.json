@@ -1,0 +1,289 @@
+{
+ "id": "gen-140",
+ "area": "general",
+ "group": "intermediate",
+ "order": 240,
+ "level": "intermediate",
+ "topic": "driving",
+ "title": "Broken down on the motorway",
+ "titleVi": "Xe chết máy trên đường cao tốc",
+ "scenario": "Minh's car stops on a UK motorway; he calls roadside assistance, explains where he is, and later a mechanic gives a quote and he decides what to fix now.",
+ "tags": [
+  "driving",
+  "car",
+  "breakdown",
+  "roadside assistance",
+  "UK"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Minh",
+   "gender": "male",
+   "role": "Driver",
+   "voice": "kokoro:am_puck"
+  },
+  "B": {
+   "name": "Helen",
+   "gender": "female",
+   "role": "Roadside assistance operator",
+   "voice": "kokoro:bf_emma"
+  },
+  "C": {
+   "name": "Tom",
+   "gender": "male",
+   "role": "Mechanic",
+   "voice": "kokoro:bm_george"
+  }
+ },
+ "lines": [
+  {
+   "s": "B",
+   "en": "Roadside assistance, this is Helen. How can I help?",
+   "vi": "Cứu hộ giao thông xin nghe, tôi là Helen. Tôi giúp gì được cho anh?"
+  },
+  {
+   "s": "A",
+   "en": "Hi. My car has broken down on the motorway.",
+   "vi": "Chào chị. Xe tôi bị chết máy trên đường cao tốc."
+  },
+  {
+   "s": "B",
+   "en": "Are you somewhere safe right now?",
+   "vi": "Hiện giờ anh đang ở chỗ an toàn chứ?"
+  },
+  {
+   "s": "A",
+   "en": "Yes, I'm on the hard shoulder, and I'm standing behind the barrier.",
+   "vi": "Vâng, tôi đang ở làn dừng khẩn cấp, và tôi đứng sau rào chắn."
+  },
+  {
+   "s": "B",
+   "en": "Good. Can you tell me exactly where you are?",
+   "vi": "Tốt. Anh cho tôi biết chính xác anh đang ở đâu?"
+  },
+  {
+   "s": "A",
+   "en": "Just after junction twelve, going north. There's a blue sign nearby.",
+   "vi": "Ngay sau nút giao số mười hai, đi về hướng bắc. Gần đó có một biển báo màu xanh."
+  },
+  {
+   "s": "B",
+   "en": "Thanks. And what happened, exactly?",
+   "vi": "Cảm ơn anh. Chuyện gì đã xảy ra vậy?"
+  },
+  {
+   "s": "A",
+   "en": "All the lights on the dashboard came on, then the engine just stopped.",
+   "vi": "Đèn trên bảng đồng hồ bật sáng hết, rồi máy tự dưng tắt."
+  },
+  {
+   "s": "B",
+   "en": "Okay. A mechanic is on the way.",
+   "vi": "Được rồi. Thợ máy đang trên đường tới."
+  },
+  {
+   "s": "A",
+   "en": "How long will it take?",
+   "vi": "Mất bao lâu vậy chị?"
+  },
+  {
+   "s": "B",
+   "en": "About forty minutes. Please stay behind the barrier until then.",
+   "vi": "Khoảng bốn mươi phút. Anh cứ đứng sau rào chắn cho tới lúc đó nhé."
+  },
+  {
+   "s": "C",
+   "en": "Right, it's the battery. It's completely flat, and it's quite old.",
+   "vi": "Rồi, là do bình ắc quy. Hết sạch điện, mà nó cũng khá cũ rồi."
+  },
+  {
+   "s": "A",
+   "en": "If you jump-start it, is it safe to drive?",
+   "vi": "Nếu anh kích bình thì xe có lái an toàn được không?"
+  },
+  {
+   "s": "C",
+   "en": "For a short trip, yes. But your brake pads are quite worn, too.",
+   "vi": "Đi quãng ngắn thì được. Nhưng má phanh của anh cũng mòn khá nhiều rồi."
+  },
+  {
+   "s": "A",
+   "en": "Oh, great. What are my options?",
+   "vi": "Ôi, tuyệt thật. Vậy tôi có những lựa chọn nào?"
+  },
+  {
+   "s": "C",
+   "en": "A new battery today is about a hundred pounds. Brakes would be another two hundred.",
+   "vi": "Thay bình mới hôm nay khoảng một trăm bảng. Phanh thì thêm hai trăm nữa."
+  },
+  {
+   "s": "A",
+   "en": "Hmm. What would you do?",
+   "vi": "Hừm. Nếu là anh thì anh sẽ làm gì?"
+  },
+  {
+   "s": "C",
+   "en": "Honestly? Do the battery today. The brakes can wait a couple of weeks, but no longer.",
+   "vi": "Thật lòng á? Hôm nay thay bình đi. Phanh thì đợi vài tuần cũng được, nhưng đừng lâu hơn."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Let's just fix the battery for now. I'll book the brakes for next week.",
+   "vi": "Được. Giờ cứ sửa bình trước đã. Tôi sẽ đặt lịch thay phanh tuần sau."
+  },
+  {
+   "s": "C",
+   "en": "Sensible. You'll be back on the road in twenty minutes.",
+   "vi": "Hợp lý. Hai mươi phút nữa là anh lại lên đường được."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "broken down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌbroʊkən ˈdaʊn/",
+   "vi": "bị hỏng, chết máy",
+   "explain": "\"Break down\" là xe hay máy móc đột nhiên ngừng hoạt động.",
+   "example": "Our washing machine has broken down again.",
+   "exampleVi": "Máy giặt nhà mình lại hỏng nữa rồi.",
+   "collocations": [
+    "my car has broken down",
+    "break down on the way",
+    "a breakdown service"
+   ]
+  },
+  {
+   "w": "hard shoulder",
+   "pos": "noun",
+   "ipa": "/ˌhɑːrd ˈʃoʊldər/",
+   "vi": "làn dừng khẩn cấp",
+   "explain": "Làn bên lề đường cao tốc ở Anh, chỉ dùng khi xe gặp sự cố; người Mỹ gọi là \"shoulder\".",
+   "example": "Never stop on the hard shoulder unless it's an emergency.",
+   "exampleVi": "Đừng bao giờ dừng ở làn khẩn cấp trừ khi có sự cố.",
+   "collocations": [
+    "on the hard shoulder",
+    "pull onto the hard shoulder",
+    "pull over"
+   ]
+  },
+  {
+   "w": "on the way",
+   "pos": "phrase",
+   "ipa": "/ɑːn ðə ˈweɪ/",
+   "vi": "đang trên đường tới",
+   "explain": "Nói rằng ai đó hoặc thứ gì đó đang đến.",
+   "example": "Don't worry, the pizza is on the way.",
+   "exampleVi": "Đừng lo, pizza đang trên đường tới rồi.",
+   "collocations": [
+    "help is on the way",
+    "on my way",
+    "on the way home"
+   ]
+  },
+  {
+   "w": "How long will it take",
+   "pos": "phrase",
+   "ipa": "/ˌhaʊ ˈlɔːŋ wɪl ɪt ˈteɪk/",
+   "vi": "mất bao lâu",
+   "explain": "Câu hỏi về thời gian cần để làm xong hoặc để tới nơi.",
+   "example": "I need a new key. How long will it take?",
+   "exampleVi": "Tôi cần làm chìa khóa mới. Mất bao lâu vậy?",
+   "collocations": [
+    "how long will it take",
+    "it'll take an hour",
+    "take a while"
+   ]
+  },
+  {
+   "w": "completely flat",
+   "pos": "phrase",
+   "ipa": "/kəmˈpliːtli ˈflæt/",
+   "vi": "hết sạch điện",
+   "explain": "\"Flat\" (Anh-Anh) nói về pin hoặc ắc quy hết điện; người Mỹ hay nói \"dead\".",
+   "example": "I left the lights on all night, and now the battery is completely flat.",
+   "exampleVi": "Mình để đèn sáng cả đêm, giờ ắc quy hết sạch điện.",
+   "collocations": [
+    "a flat battery",
+    "a flat tyre",
+    "a dead battery"
+   ]
+  },
+  {
+   "w": "jump-start",
+   "pos": "verb",
+   "ipa": "/ˈdʒʌmp ˌstɑːrt/",
+   "vi": "kích bình (câu bình)",
+   "explain": "Dùng dây nối với ắc quy xe khác để khởi động xe bị hết điện.",
+   "example": "My neighbour helped me jump-start the car this morning.",
+   "exampleVi": "Sáng nay hàng xóm giúp mình kích bình xe.",
+   "collocations": [
+    "jump-start a car",
+    "jump leads",
+    "start the engine"
+   ]
+  },
+  {
+   "w": "worn",
+   "pos": "adjective",
+   "ipa": "/wɔːrn/",
+   "vi": "mòn",
+   "explain": "Bị hao mòn sau thời gian dài sử dụng.",
+   "example": "These shoes are so worn that water gets in.",
+   "exampleVi": "Đôi giày này mòn tới mức nước ngấm vào.",
+   "collocations": [
+    "worn brake pads",
+    "worn tyres",
+    "worn out"
+   ]
+  },
+  {
+   "w": "What are my options",
+   "pos": "phrase",
+   "ipa": "/ˌwʌt ɑːr maɪ ˈɑːpʃənz/",
+   "vi": "tôi có những lựa chọn nào",
+   "explain": "Câu hỏi khi cần biết các cách giải quyết trước khi quyết định.",
+   "example": "My flight is cancelled. What are my options?",
+   "exampleVi": "Chuyến bay của tôi bị hủy. Tôi có những lựa chọn nào?",
+   "collocations": [
+    "what are my options",
+    "weigh up the options",
+    "the cheapest option"
+   ]
+  },
+  {
+   "w": "What would you do",
+   "pos": "phrase",
+   "ipa": "/ˌwʌt wʊd juː ˈduː/",
+   "vi": "nếu là anh thì anh làm gì",
+   "explain": "Câu xin lời khuyên bằng cách hỏi người kia sẽ làm gì nếu ở vị trí mình.",
+   "example": "Both jobs look good. What would you do?",
+   "exampleVi": "Cả hai công việc đều ổn. Nếu là bạn thì bạn làm gì?",
+   "collocations": [
+    "what would you do",
+    "if you were me",
+    "what do you suggest"
+   ]
+  },
+  {
+   "w": "for now",
+   "pos": "phrase",
+   "ipa": "/fər ˈnaʊ/",
+   "vi": "trước mắt, tạm thời",
+   "explain": "Chỉ trong lúc này, sau đó có thể thay đổi.",
+   "example": "Let's keep the old sofa for now and buy a new one later.",
+   "exampleVi": "Tạm thời cứ giữ cái sofa cũ, sau này mua cái mới.",
+   "collocations": [
+    "for now",
+    "that's all for now",
+    "just for now"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

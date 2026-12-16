@@ -21,13 +21,13 @@
  "lines": [
   {
    "s": "A",
-   "en": "How old are you, Ben?",
-   "vi": "Bạn bao nhiêu tuổi, Ben?"
+   "en": "Ben, was your birthday last week? How old are you now?",
+   "vi": "Ben, sinh nhật bạn là tuần trước à? Giờ bạn bao nhiêu tuổi rồi?"
   },
   {
    "s": "B",
-   "en": "I'm twenty-five. How old are you, Sara?",
-   "vi": "Mình hai mươi lăm tuổi. Còn bạn bao nhiêu tuổi, Sara?"
+   "en": "Yes! I'm twenty-five now. How old are you, Sara?",
+   "vi": "Ừ! Giờ mình hai mươi lăm rồi. Còn bạn bao nhiêu tuổi, Sara?"
   },
   {
    "s": "A",
@@ -97,44 +97,130 @@
  ],
  "vocab": [
   {
-   "w": "How old are you?",
-   "ipa": "/haʊ oʊld ɑːr juː/",
-   "vi": "Bạn bao nhiêu tuổi?"
+   "w": "How old are you",
+   "pos": "phrase",
+   "ipa": "/haʊ ˈoʊld ɑːr juː/",
+   "vi": "Bạn bao nhiêu tuổi",
+   "explain": "Câu hỏi tuổi; nên dùng với bạn bè, người quen thân.",
+   "example": "You look so young! How old are you, if I can ask?",
+   "exampleVi": "Trông bạn trẻ quá! Bạn bao nhiêu tuổi, nếu mình được hỏi?",
+   "collocations": [
+    "How old are you now?",
+    "How old is he?",
+    "I'm twenty"
+   ]
   },
   {
-   "w": "twenty-five",
-   "ipa": "/ˌtwenti ˈfaɪv/",
-   "vi": "hai mươi lăm"
+   "w": "happy early birthday",
+   "pos": "phrase",
+   "ipa": "/ˈhæpi ˈɜːrli ˈbɜːrθdeɪ/",
+   "vi": "chúc mừng sinh nhật sớm",
+   "explain": "Lời chúc khi sinh nhật của người kia sắp tới.",
+   "example": "I won't see you on Friday, so happy early birthday!",
+   "exampleVi": "Thứ Sáu mình không gặp bạn được, nên chúc mừng sinh nhật sớm nhé!",
+   "collocations": [
+    "happy early birthday",
+    "happy belated birthday",
+    "happy birthday"
+   ]
   },
   {
-   "w": "birthday",
-   "ipa": "/ˈbɜːrθdeɪ/",
-   "vi": "sinh nhật"
+   "w": "How old will you be",
+   "pos": "phrase",
+   "ipa": "/haʊ ˈoʊld wɪl juː ˈbiː/",
+   "vi": "Bạn sẽ bao nhiêu tuổi",
+   "explain": "Hỏi số tuổi người kia sẽ tròn vào sinh nhật sắp tới.",
+   "example": "Your birthday is in May? How old will you be?",
+   "exampleVi": "Sinh nhật bạn vào tháng Năm à? Bạn sẽ bao nhiêu tuổi?",
+   "collocations": [
+    "How old will you be?",
+    "I'll be thirty",
+    "turn thirty"
+   ]
   },
   {
-   "w": "next week",
-   "ipa": "/nekst wiːk/",
-   "vi": "tuần sau"
+   "w": "How many people are coming",
+   "pos": "phrase",
+   "ipa": "/haʊ ˈmeni ˈpiːpəl ɑːr ˈkʌmɪŋ/",
+   "vi": "Có bao nhiêu người sẽ đến",
+   "explain": "Hỏi số khách sẽ đến một buổi tiệc hay sự kiện.",
+   "example": "How many people are coming to dinner tonight?",
+   "exampleVi": "Tối nay có bao nhiêu người đến ăn tối?",
+   "collocations": [
+    "How many people are coming?",
+    "Who's coming?",
+    "come to the party"
+   ]
   },
   {
-   "w": "How many",
-   "ipa": "/haʊ ˈmeni/",
-   "vi": "bao nhiêu (đếm được)"
+   "w": "What's your phone number?",
+   "pos": "phrase",
+   "ipa": "/ˌwʌts jʊr ˈfoʊn ˌnʌmbər/",
+   "vi": "Số điện thoại của bạn là bao nhiêu?",
+   "explain": "Câu hỏi xin số điện thoại để liên lạc.",
+   "example": "Let's keep in touch. What's your phone number?",
+   "exampleVi": "Mình giữ liên lạc nhé. Số điện thoại của bạn là bao nhiêu?",
+   "collocations": [
+    "What's your phone number?",
+    "send you a message",
+    "call you later"
+   ]
   },
   {
-   "w": "fifteen",
-   "ipa": "/ˌfɪfˈtiːn/",
-   "vi": "mười lăm"
+   "w": "Got it",
+   "pos": "phrase",
+   "ipa": "/ˈɡɑːt ɪt/",
+   "vi": "Hiểu rồi / Ghi lại rồi",
+   "explain": "Câu thân mật cho biết mình đã hiểu hoặc đã ghi nhận thông tin.",
+   "example": "Turn left at the bank. — Got it, thanks!",
+   "exampleVi": "Rẽ trái ở ngân hàng nhé. — Hiểu rồi, cảm ơn!",
+   "collocations": [
+    "Got it!",
+    "Got it, thanks",
+    "I got it"
+   ]
   },
   {
-   "w": "phone number",
-   "ipa": "/foʊn ˈnʌmbər/",
-   "vi": "số điện thoại"
+   "w": "Can I bring anything",
+   "pos": "phrase",
+   "ipa": "/kən aɪ ˈbrɪŋ ˈeniθɪŋ/",
+   "vi": "Mình mang gì đến được không",
+   "explain": "Câu lịch sự khi được mời dự tiệc, hỏi xem có cần mang gì không.",
+   "example": "Thanks for inviting me! Can I bring anything?",
+   "exampleVi": "Cảm ơn bạn đã mời! Mình mang gì đến được không?",
+   "collocations": [
+    "Can I bring anything?",
+    "bring some drinks",
+    "bring a friend"
+   ]
   },
   {
-   "w": "juice",
-   "ipa": "/dʒuːs/",
-   "vi": "nước trái cây"
+   "w": "No problem",
+   "pos": "phrase",
+   "ipa": "/ˌnoʊ ˈprɑːbləm/",
+   "vi": "Không thành vấn đề",
+   "explain": "Câu đồng ý vui vẻ khi ai đó nhờ mình làm gì.",
+   "example": "Can you help me carry this box? — No problem.",
+   "exampleVi": "Bạn giúp mình bê cái thùng này được không? — Không thành vấn đề.",
+   "collocations": [
+    "No problem!",
+    "no problem at all",
+    "That's no problem"
+   ]
+  },
+  {
+   "w": "don't be late",
+   "pos": "phrase",
+   "ipa": "/ˌdoʊnt bi ˈleɪt/",
+   "vi": "đừng đến muộn",
+   "explain": "Lời nhắc ai đó đến đúng giờ.",
+   "example": "The movie starts at eight, so don't be late!",
+   "exampleVi": "Phim chiếu lúc tám giờ, nên đừng đến muộn nhé!",
+   "collocations": [
+    "Don't be late!",
+    "be on time",
+    "late for work"
+   ]
   }
  ],
  "sources": [],
@@ -144,5 +230,5 @@
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }

@@ -7,7 +7,7 @@
  "topic": "directions",
  "title": "Which way is north?",
  "titleVi": "Hướng bắc là hướng nào?",
- "scenario": "Two hikers on a mountain top have no phone signal, so they use a paper map, a compass, a river and the sun to find the right trail back to the village before dark.",
+ "scenario": "Two hikers on a mountain top have no phone signal, so they use a paper map, a compass and the snowy peaks as a landmark to find the right trail back to the village before dark.",
  "tags": [
   "compass directions",
   "map reading",
@@ -41,13 +41,13 @@
   },
   {
    "s": "A",
-   "en": "Right here. The needle says north is that way, toward the snowy peaks.",
-   "vi": "Đây nè. Kim chỉ hướng bắc là phía kia, về phía mấy đỉnh núi phủ tuyết."
+   "en": "Right here. The needle points at those snowy peaks, so that's north.",
+   "vi": "Đây nè. Kim chỉ về phía mấy đỉnh núi tuyết kia, vậy đó là hướng bắc."
   },
   {
    "s": "B",
-   "en": "Good. On the map, the village is southeast of this summit, down in the valley.",
-   "vi": "Tốt. Trên bản đồ, làng nằm ở phía đông nam của đỉnh này, dưới thung lũng."
+   "en": "Good. And the village is the other way, down in the valley.",
+   "vi": "Tốt. Còn làng thì ở hướng ngược lại, dưới thung lũng."
   },
   {
    "s": "A",
@@ -56,18 +56,18 @@
   },
   {
    "s": "B",
-   "en": "Wait. If north is over there, southeast should be behind us and to the right.",
-   "vi": "Khoan. Nếu hướng bắc ở đằng kia thì đông nam phải ở phía sau, lệch bên phải chứ."
+   "en": "Wait. That one curves back toward the peaks. We want the trail behind us, into the valley.",
+   "vi": "Khoan. Đường đó vòng ngược về phía mấy đỉnh núi. Mình phải đi đường mòn sau lưng, xuống thung lũng cơ."
   },
   {
    "s": "A",
-   "en": "Oh, you're right. I always mix up east and west.",
-   "vi": "Ồ, bạn nói đúng. Mình lúc nào cũng lẫn lộn đông với tây."
+   "en": "Oh, you're right. I always mix things up when I read a map.",
+   "vi": "Ồ, bạn nói đúng. Cứ đọc bản đồ là mình lại nhầm lung tung."
   },
   {
    "s": "B",
-   "en": "Here's a trick: when you face north, east is always on your right hand.",
-   "vi": "Mẹo nè: khi bạn quay mặt về hướng bắc, hướng đông luôn ở phía tay phải."
+   "en": "Here's a trick: pick one big landmark, like those peaks, and keep checking where it is.",
+   "vi": "Mẹo nè: chọn một cột mốc lớn, như mấy đỉnh núi kia, rồi thường xuyên xem nó đang ở đâu."
   },
   {
    "s": "A",
@@ -76,8 +76,8 @@
   },
   {
    "s": "B",
-   "en": "There's a river. It flows south from a lake and runs right past the village.",
-   "vi": "Có một con sông. Nó chảy từ một cái hồ xuống phía nam, ngang qua làng luôn."
+   "en": "Yes, there's a river down there. It runs right past the village.",
+   "vi": "Có, dưới đó có một con sông. Nó chảy ngang qua làng luôn."
   },
   {
    "s": "A",
@@ -112,59 +112,59 @@
  ],
  "vocab": [
   {
-   "w": "compass",
-   "pos": "noun",
-   "ipa": "/ˈkʌmpəs/",
-   "vi": "la bàn",
-   "explain": "Dụng cụ có kim luôn chỉ về hướng bắc, giúp xác định phương hướng.",
-   "example": "Sailors used a compass long before GPS existed.",
-   "exampleVi": "Thủy thủ đã dùng la bàn từ rất lâu trước khi có GPS.",
+   "w": "made it to the top",
+   "pos": "verb phrase",
+   "ipa": "/ˌmeɪd ɪt tə ðə ˈtɑːp/",
+   "vi": "lên được tới đỉnh",
+   "explain": "\"make it to + nơi chốn\" nghĩa là đến được nơi đó sau khi cố gắng; hay dùng khi leo núi, đi đường xa.",
+   "example": "It was a hard climb, but we finally made it to the top.",
+   "exampleVi": "Đường leo khó thật, nhưng cuối cùng tụi mình cũng lên được tới đỉnh.",
    "collocations": [
-    "read a compass",
-    "a compass needle",
-    "use a map and compass"
+    "make it to the station",
+    "make it to the end",
+    "We made it!"
    ]
   },
   {
-   "w": "southeast",
-   "pos": "noun / adverb",
-   "ipa": "/ˌsaʊθˈiːst/",
-   "vi": "hướng đông nam",
-   "explain": "Hướng nằm giữa hướng nam và hướng đông.",
-   "example": "The storm is moving southeast toward the coast.",
-   "exampleVi": "Cơn bão đang di chuyển về hướng đông nam, phía bờ biển.",
+   "w": "Have you got",
+   "pos": "sentence pattern",
+   "ipa": "/hæv juː ˈɡɑːt/",
+   "vi": "Bạn có mang… không?",
+   "explain": "Cách hỏi ai đó có mang theo hay đang có một món đồ; phổ biến trong văn nói, nhất là tiếng Anh-Anh.",
+   "example": "Have you got a pen? Mine just ran out of ink.",
+   "exampleVi": "Bạn có bút không? Bút mình vừa hết mực.",
    "collocations": [
-    "southeast of the city",
-    "head southeast",
-    "the southeast coast"
+    "Have you got a minute?",
+    "Have you got the tickets?",
+    "Have you got any water?"
    ]
   },
   {
-   "w": "summit",
-   "pos": "noun",
-   "ipa": "/ˈsʌmɪt/",
-   "vi": "đỉnh núi",
-   "explain": "Điểm cao nhất của một ngọn núi.",
-   "example": "We reached the summit just before sunrise.",
-   "exampleVi": "Chúng tôi lên đến đỉnh núi ngay trước lúc mặt trời mọc.",
+   "w": "mix things up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌmɪks θɪŋz ˈʌp/",
+   "vi": "nhầm lẫn, lẫn lộn lung tung",
+   "explain": "\"mix up\" là nhầm cái này với cái kia; \"mix things up\" là hay nhầm lẫn nói chung.",
+   "example": "When I'm tired, I always mix things up at work.",
+   "exampleVi": "Hễ mệt là mình lại làm nhầm lung tung ở chỗ làm.",
    "collocations": [
-    "reach the summit",
-    "the summit of the mountain",
-    "a snowy summit"
+    "mix up the names",
+    "mix up the dates",
+    "get mixed up"
    ]
   },
   {
-   "w": "valley",
-   "pos": "noun",
-   "ipa": "/ˈvæli/",
-   "vi": "thung lũng",
-   "explain": "Vùng đất thấp nằm giữa các ngọn núi hoặc đồi, thường có sông chảy qua.",
-   "example": "The farm is in a quiet valley between two hills.",
-   "exampleVi": "Trang trại nằm trong một thung lũng yên tĩnh giữa hai ngọn đồi.",
+   "w": "Here's a trick",
+   "pos": "expression",
+   "ipa": "/ˌhɪrz ə ˈtrɪk/",
+   "vi": "Mẹo nè",
+   "explain": "Câu mở đầu khi bạn sắp chia sẻ một mẹo nhỏ giúp người khác làm việc gì dễ hơn.",
+   "example": "Here's a trick: put your keys in your shoes, and you'll never forget them.",
+   "exampleVi": "Mẹo nè: bỏ chìa khóa vào giày là bạn sẽ không bao giờ quên.",
    "collocations": [
-    "down in the valley",
-    "a green valley",
-    "a river valley"
+    "a simple trick",
+    "Here's a tip",
+    "the trick is to…"
    ]
   },
   {
@@ -182,34 +182,6 @@
    ]
   },
   {
-   "w": "mix up",
-   "pos": "phrasal verb",
-   "ipa": "/mɪks ʌp/",
-   "vi": "nhầm lẫn, lẫn lộn",
-   "explain": "Nhầm cái này với cái kia vì chúng giống nhau.",
-   "example": "I often mix up the names of the twins.",
-   "exampleVi": "Tôi hay nhầm tên hai anh em sinh đôi.",
-   "collocations": [
-    "mix up two words",
-    "mix up the dates",
-    "get mixed up"
-   ]
-  },
-  {
-   "w": "flows",
-   "pos": "verb",
-   "ipa": "/floʊz/",
-   "vi": "chảy (sông, nước)",
-   "explain": "Nước di chuyển liên tục theo một hướng.",
-   "example": "The Mekong flows through six countries.",
-   "exampleVi": "Sông Mê Kông chảy qua sáu quốc gia.",
-   "collocations": [
-    "flows south",
-    "flows into the sea",
-    "flows through the city"
-   ]
-  },
-  {
    "w": "downstream",
    "pos": "adverb",
    "ipa": "/ˌdaʊnˈstriːm/",
@@ -224,31 +196,59 @@
    ]
   },
   {
-   "w": "daylight",
-   "pos": "noun",
-   "ipa": "/ˈdeɪlaɪt/",
-   "vi": "ánh sáng ban ngày",
-   "explain": "Khoảng thời gian trời còn sáng do mặt trời.",
-   "example": "In winter we only have about eight hours of daylight.",
-   "exampleVi": "Vào mùa đông chúng tôi chỉ có khoảng tám tiếng trời sáng.",
+   "w": "daylight left",
+   "pos": "noun phrase",
+   "ipa": "/ˈdeɪlaɪt ˌleft/",
+   "vi": "thời gian trời còn sáng",
+   "explain": "\"have … of daylight left\" là còn bao lâu nữa thì trời tối; rất hay dùng khi đi bộ đường dài, cắm trại.",
+   "example": "We've only got an hour of daylight left, so let's set up the tent now.",
+   "exampleVi": "Tụi mình chỉ còn một tiếng trời sáng, dựng lều luôn đi.",
    "collocations": [
-    "hours of daylight",
-    "in broad daylight",
-    "daylight left"
+    "an hour of daylight left",
+    "time left",
+    "money left"
    ]
   },
   {
-   "w": "make it",
+   "w": "make it before dark",
    "pos": "verb phrase",
-   "ipa": "/ˈmeɪk ɪt/",
-   "vi": "đến kịp, làm kịp",
-   "explain": "Đến được nơi nào đó đúng lúc, hoặc thành công làm được việc gì.",
-   "example": "If we run, we can still make it to the last train.",
-   "exampleVi": "Nếu chạy thì mình vẫn kịp chuyến tàu cuối.",
+   "ipa": "/ˌmeɪk ɪt bɪˌfɔːr ˈdɑːrk/",
+   "vi": "về (đến) kịp trước khi trời tối",
+   "explain": "\"make it\" = đến kịp hoặc làm kịp; \"before dark\" = trước khi trời tối.",
+   "example": "The campsite is far, but if we leave now, we can make it before dark.",
+   "exampleVi": "Khu cắm trại thì xa, nhưng nếu đi bây giờ thì mình vẫn tới kịp trước khi trời tối.",
    "collocations": [
     "make it on time",
     "make it home",
-    "make it before dark"
+    "be back before dark"
+   ]
+  },
+  {
+   "w": "you're in charge of",
+   "pos": "phrase",
+   "ipa": "/jʊr ɪn ˈtʃɑːrdʒ əv/",
+   "vi": "bạn lo phần…, bạn phụ trách…",
+   "explain": "Dùng để giao cho ai đó trách nhiệm lo một việc, thường nói vui giữa bạn bè.",
+   "example": "I'll cook, and you're in charge of the music tonight.",
+   "exampleVi": "Mình nấu ăn, còn bạn lo phần nhạc tối nay nhé.",
+   "collocations": [
+    "in charge of the food",
+    "be in charge",
+    "put someone in charge"
+   ]
+  },
+  {
+   "w": "Fair enough",
+   "pos": "expression",
+   "ipa": "/ˌfer ɪˈnʌf/",
+   "vi": "Cũng được / Cũng hợp lý",
+   "explain": "Câu đồng ý khi thấy lời người kia nói là có lý, dù có thể không hoàn toàn hài lòng.",
+   "example": "You cooked, so I'll wash the dishes. — Fair enough.",
+   "exampleVi": "Bạn nấu rồi thì mình rửa bát. — Cũng hợp lý.",
+   "collocations": [
+    "That's fair enough",
+    "Fair enough, but…",
+    "That's fair"
    ]
   }
  ],
@@ -258,5 +258,5 @@
  },
  "author": "Claude (AI) — batch 2",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

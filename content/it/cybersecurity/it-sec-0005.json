@@ -1,0 +1,291 @@
+{
+ "id": "it-sec-0005",
+ "area": "it",
+ "group": "cybersecurity",
+ "order": 5,
+ "level": "intermediate",
+ "topic": "cybersecurity",
+ "title": "I left my laptop in a taxi",
+ "titleVi": "Tôi để quên laptop trên taxi",
+ "scenario": "Developer Phuong realizes her work laptop is in a taxi; she calls the IT helpdesk right away, answers their questions, and they lock it remotely and rotate her tokens.",
+ "tags": [
+  "security",
+  "lost device",
+  "helpdesk",
+  "incident response",
+  "tokens"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "IT helpdesk engineer",
+   "voice": "kokoro:am_michael"
+  },
+  "B": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_heart"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "IT help desk, this is Mark. How can I help?",
+   "vi": "Bộ phận hỗ trợ IT, tôi là Mark đây. Tôi giúp gì được cho chị?"
+  },
+  {
+   "s": "B",
+   "en": "It's Phuong from the payments team. I need to report something. I think I left my work laptop in a taxi.",
+   "vi": "Tôi là Phương bên team thanh toán. Tôi cần báo một chuyện. Hình như tôi để quên laptop công ty trên taxi rồi."
+  },
+  {
+   "s": "A",
+   "en": "Okay, thanks for calling straight away. When did you last have it?",
+   "vi": "Được rồi, cảm ơn chị đã gọi ngay. Lần cuối chị còn cầm nó là lúc nào?"
+  },
+  {
+   "s": "B",
+   "en": "About twenty minutes ago. I only realized when I got to the office and my bag felt too light.",
+   "vi": "Khoảng hai mươi phút trước. Đến lúc lên tới văn phòng thấy túi nhẹ hều tôi mới nhận ra."
+  },
+  {
+   "s": "A",
+   "en": "Got it. Was the lid closed when you got out of the car?",
+   "vi": "Tôi hiểu rồi. Lúc chị xuống xe thì laptop có đang gập lại không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, it was in its sleeve on the back seat. What should I do first?",
+   "vi": "Có, nó nằm trong túi chống sốc ở ghế sau. Giờ tôi nên làm gì trước?"
+  },
+  {
+   "s": "A",
+   "en": "First, try to reach the driver. Did you book the ride through an app?",
+   "vi": "Trước hết chị thử liên lạc với tài xế. Chị đặt xe qua app phải không?"
+  },
+  {
+   "s": "B",
+   "en": "I did. I've already sent him a message, but there's no reply yet.",
+   "vi": "Đúng rồi. Tôi đã nhắn cho anh ấy rồi, nhưng chưa thấy trả lời."
+  },
+  {
+   "s": "A",
+   "en": "Okay. Meanwhile, I'll look up your device. Was it encrypted, do you know?",
+   "vi": "Được. Trong lúc đó tôi sẽ tra máy của chị. Chị có biết máy có được mã hóa không?"
+  },
+  {
+   "s": "B",
+   "en": "I'm not sure. It's just the standard laptop they gave me on my first day.",
+   "vi": "Tôi không chắc. Đó chỉ là chiếc laptop tiêu chuẩn công ty phát cho tôi hôm đầu đi làm."
+  },
+  {
+   "s": "A",
+   "en": "Then it is. All company laptops have full disk encryption, so without your password nobody can get to the data.",
+   "vi": "Vậy là có. Laptop công ty đều được mã hóa toàn bộ ổ đĩa, nên không có mật khẩu của chị thì không ai lấy được dữ liệu."
+  },
+  {
+   "s": "B",
+   "en": "That's a relief. But will you have to wipe it? I had some code on it that I hadn't pushed.",
+   "vi": "Vậy thì yên tâm rồi. Nhưng anh có phải xóa sạch máy không? Trong máy có ít code tôi chưa push lên."
+  },
+  {
+   "s": "A",
+   "en": "No, I'll lock it remotely, and that doesn't erase anything. If the driver brings it back, we just unlock it.",
+   "vi": "Không, tôi sẽ khóa máy từ xa, mà khóa thì không xóa gì cả. Nếu tài xế mang trả lại thì mình chỉ cần mở khóa."
+  },
+  {
+   "s": "B",
+   "en": "Okay, good. Is there anything else I should do?",
+   "vi": "Vậy thì tốt. Tôi có cần làm gì thêm không?"
+  },
+  {
+   "s": "A",
+   "en": "I'm also signing you out everywhere. And please rotate your access tokens today. Better safe than sorry.",
+   "vi": "Tôi cũng sẽ đăng xuất chị khỏi mọi nơi. Và chị nhớ đổi các access token ngay hôm nay nhé. Cẩn tắc vô áy náy."
+  },
+  {
+   "s": "B",
+   "en": "Sure. One of my tokens is also used on the build server. Who's the right person to talk to about that?",
+   "vi": "Được. Có một token của tôi còn được dùng trên build server nữa. Chuyện đó thì tôi nên nói với ai?"
+  },
+  {
+   "s": "A",
+   "en": "That's the platform team. I'll open a ticket and add them to it. Thanks for telling us so quickly, by the way.",
+   "vi": "Cái đó là team platform. Tôi sẽ mở ticket và thêm họ vào. À, cảm ơn chị đã báo cho chúng tôi nhanh như vậy."
+  },
+  {
+   "s": "B",
+   "en": "No problem. If the driver replies, I'll call you back right away.",
+   "vi": "Không có gì. Nếu tài xế trả lời thì tôi sẽ gọi lại cho anh ngay."
+  },
+  {
+   "s": "A",
+   "en": "Great. I'll keep you posted on the ticket as well.",
+   "vi": "Tốt quá. Tôi cũng sẽ cập nhật cho chị qua ticket."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "I need to report something",
+   "pos": "phrase",
+   "ipa": "/aɪ ˈniːd tə rɪˈpɔːrt ˈsʌmθɪŋ/",
+   "vi": "tôi cần báo một chuyện",
+   "explain": "Câu mở đầu lịch sự khi gọi bộ phận hỗ trợ hay quản lý để báo một sự cố.",
+   "example": "Hi, I need to report something: my badge stopped working this morning.",
+   "exampleVi": "Chào anh, tôi cần báo một chuyện: thẻ ra vào của tôi không dùng được từ sáng nay.",
+   "collocations": [
+    "report an incident",
+    "report a problem",
+    "report it right away"
+   ]
+  },
+  {
+   "w": "I only realized when",
+   "pos": "phrase",
+   "ipa": "/aɪ ˈoʊnli ˈriːəlaɪzd wen/",
+   "vi": "đến lúc ... tôi mới nhận ra",
+   "explain": "Dùng để kể rằng mình nhận ra vấn đề muộn, vào một thời điểm cụ thể.",
+   "example": "I only realized when I checked my bank app that the payment had failed.",
+   "exampleVi": "Đến lúc mở app ngân hàng tôi mới nhận ra là thanh toán bị lỗi.",
+   "collocations": [
+    "only realized later",
+    "realize too late",
+    "didn't realize until"
+   ]
+  },
+  {
+   "w": "What should I do first?",
+   "pos": "phrase",
+   "ipa": "/wʌt ʃʊd aɪ duː ˈfɜːrst/",
+   "vi": "tôi nên làm gì trước?",
+   "explain": "Câu hỏi ngắn để xin hướng dẫn ưu tiên khi gặp sự cố.",
+   "example": "The server is down and my manager is away. What should I do first?",
+   "exampleVi": "Server sập mà quản lý lại đi vắng. Tôi nên làm gì trước?",
+   "collocations": [
+    "what to do first",
+    "the first step",
+    "do it first"
+   ]
+  },
+  {
+   "w": "encrypted",
+   "pos": "adjective",
+   "ipa": "/ɪnˈkrɪptɪd/",
+   "vi": "được mã hóa",
+   "explain": "Dữ liệu đã được mã hóa, người không có khóa hoặc mật khẩu thì không đọc được.",
+   "example": "Make sure the backup drive is encrypted before you take it home.",
+   "exampleVi": "Nhớ đảm bảo ổ backup đã được mã hóa trước khi mang về nhà.",
+   "collocations": [
+    "encrypted disk",
+    "fully encrypted",
+    "encrypted at rest"
+   ]
+  },
+  {
+   "w": "lock it remotely",
+   "pos": "phrase",
+   "ipa": "/ˈlɑːk ɪt rɪˈmoʊtli/",
+   "vi": "khóa máy từ xa",
+   "explain": "Khóa thiết bị qua hệ thống quản lý mà không cần cầm máy trong tay.",
+   "example": "If you lose your phone, the admin can lock it remotely in a few seconds.",
+   "exampleVi": "Nếu bạn làm mất điện thoại, admin có thể khóa máy từ xa trong vài giây.",
+   "collocations": [
+    "remote lock",
+    "wipe it remotely",
+    "manage devices remotely"
+   ]
+  },
+  {
+   "w": "rotate",
+   "pos": "verb",
+   "ipa": "/ˈroʊteɪt/",
+   "vi": "đổi (mật khẩu, token, khóa) định kỳ hoặc khi bị lộ",
+   "explain": "Thay một thông tin bí mật bằng cái mới và vô hiệu hóa cái cũ.",
+   "example": "We rotate the API keys every ninety days.",
+   "exampleVi": "Chúng tôi đổi API key chín mươi ngày một lần.",
+   "collocations": [
+    "rotate a token",
+    "rotate credentials",
+    "rotate keys regularly"
+   ]
+  },
+  {
+   "w": "Better safe than sorry",
+   "pos": "idiom",
+   "ipa": "/ˈbetər ˈseɪf ðən ˈsɑːri/",
+   "vi": "cẩn tắc vô áy náy",
+   "explain": "Thà cẩn thận hơi thừa còn hơn để xảy ra chuyện rồi hối hận.",
+   "example": "I'll bring an umbrella anyway. Better safe than sorry.",
+   "exampleVi": "Tôi vẫn mang ô theo. Cẩn tắc vô áy náy.",
+   "collocations": [
+    "better safe than sorry, so...",
+    "just to be safe",
+    "play it safe"
+   ]
+  },
+  {
+   "w": "Who's the right person to talk to",
+   "pos": "phrase",
+   "ipa": "/huːz ðə ˈraɪt ˈpɜːrsən tə ˈtɔːk tuː/",
+   "vi": "tôi nên nói chuyện với ai",
+   "explain": "Câu hỏi lịch sự để tìm đúng người phụ trách một việc.",
+   "example": "Who's the right person to talk to about a refund?",
+   "exampleVi": "Muốn hỏi về hoàn tiền thì tôi nên nói chuyện với ai?",
+   "collocations": [
+    "the right person to ask",
+    "talk to the right team",
+    "point me to the right person"
+   ]
+  },
+  {
+   "w": "Thanks for telling us so quickly",
+   "pos": "phrase",
+   "ipa": "/ˈθæŋks fər ˈtelɪŋ ʌs ˈsoʊ ˈkwɪkli/",
+   "vi": "cảm ơn bạn đã báo nhanh như vậy",
+   "explain": "Lời cảm ơn khi ai đó báo sự cố sớm, khuyến khích họ tiếp tục làm vậy.",
+   "example": "Thanks for telling us so quickly; we fixed the typo before the email went out.",
+   "exampleVi": "Cảm ơn bạn đã báo nhanh như vậy, tụi mình sửa được lỗi chính tả trước khi gửi email.",
+   "collocations": [
+    "thanks for letting us know",
+    "tell someone right away",
+    "report it quickly"
+   ]
+  },
+  {
+   "w": "I'll keep you posted",
+   "pos": "phrase",
+   "ipa": "/aɪl ˈkiːp juː ˈpoʊstɪd/",
+   "vi": "tôi sẽ cập nhật cho bạn",
+   "explain": "Hứa sẽ báo tin mới cho người kia khi có tiến triển.",
+   "example": "The vendor hasn't answered yet, but I'll keep you posted.",
+   "exampleVi": "Bên nhà cung cấp chưa trả lời, nhưng tôi sẽ cập nhật cho anh.",
+   "collocations": [
+    "keep me posted",
+    "keep everyone posted",
+    "keep someone in the loop"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Device Action: Remote Lock — Microsoft Intune | Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/intune/intune-service/remote-actions/device-remote-lock",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Secrets Management Cheat Sheet — OWASP Cheat Sheet Series",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+   "license": "CC BY-SA 4.0",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

@@ -1,0 +1,245 @@
+{
+ "id": "gen-123",
+ "area": "general",
+ "group": "elementary",
+ "order": 223,
+ "level": "elementary",
+ "topic": "food-and-drink",
+ "title": "I'm easy",
+ "titleVi": "Mình sao cũng được",
+ "scenario": "At noon, three coworkers can't decide where to eat; one says she's easy, one had noodles yesterday, and they finally choose the new salad place.",
+ "tags": [
+  "lunch",
+  "coworkers",
+  "suggestions",
+  "deciding"
+ ],
+ "speakers": {
+  "A": {
+   "name": "David",
+   "gender": "male",
+   "role": "Coworker",
+   "voice": "kokoro:am_fenrir"
+  },
+  "B": {
+   "name": "Linh",
+   "gender": "female",
+   "role": "Coworker",
+   "voice": "kokoro:af_heart"
+  },
+  "C": {
+   "name": "Sarah",
+   "gender": "female",
+   "role": "Coworker",
+   "voice": "kokoro:af_bella"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "It's almost twelve. Where do you want to eat?",
+   "vi": "Gần mười hai giờ rồi. Các bạn muốn ăn ở đâu?"
+  },
+  {
+   "s": "B",
+   "en": "I'm easy. Anything's fine.",
+   "vi": "Mình sao cũng được. Gì cũng được hết."
+  },
+  {
+   "s": "C",
+   "en": "Linh, you always say that!",
+   "vi": "Linh, lần nào bạn cũng nói vậy!"
+  },
+  {
+   "s": "B",
+   "en": "Because it's true. I'm just hungry.",
+   "vi": "Vì đúng thế mà. Mình chỉ đói thôi."
+  },
+  {
+   "s": "A",
+   "en": "Okay. How about the noodle place next door?",
+   "vi": "Được rồi. Quán mì bên cạnh thì sao?"
+  },
+  {
+   "s": "C",
+   "en": "Hmm, I had that yesterday. Something different?",
+   "vi": "Ừm, hôm qua mình ăn rồi. Món gì khác đi?"
+  },
+  {
+   "s": "A",
+   "en": "Fair. What about pizza, then?",
+   "vi": "Cũng phải. Vậy pizza thì sao?"
+  },
+  {
+   "s": "C",
+   "en": "Too heavy for lunch. I'll be sleepy all afternoon.",
+   "vi": "Nặng bụng quá. Mình sẽ buồn ngủ cả buổi chiều mất."
+  },
+  {
+   "s": "B",
+   "en": "Why don't we try the new salad place on the corner?",
+   "vi": "Hay mình thử quán salad mới mở ở góc đường đi?"
+  },
+  {
+   "s": "A",
+   "en": "Salad? Will that be enough for me?",
+   "vi": "Salad á? Ăn vậy mình có đủ no không?"
+  },
+  {
+   "s": "B",
+   "en": "They have rice bowls with chicken, too. My friend says they're huge.",
+   "vi": "Họ có cả cơm tô gà nữa. Bạn mình bảo phần ăn to lắm."
+  },
+  {
+   "s": "C",
+   "en": "Ooh, I've wanted to try that place all week.",
+   "vi": "Ồ, mình muốn thử quán đó cả tuần nay rồi."
+  },
+  {
+   "s": "A",
+   "en": "Is it expensive, though?",
+   "vi": "Nhưng có đắt không?"
+  },
+  {
+   "s": "B",
+   "en": "Not really. About the same as the noodles.",
+   "vi": "Không hẳn. Giá cũng ngang quán mì thôi."
+  },
+  {
+   "s": "A",
+   "en": "Fine, let's go with that.",
+   "vi": "Được, vậy chốt quán đó nhé."
+  },
+  {
+   "s": "C",
+   "en": "Let's go now, before it gets busy.",
+   "vi": "Đi luôn đi, kẻo lát đông người."
+  },
+  {
+   "s": "B",
+   "en": "See? I'm easy, but I have good ideas.",
+   "vi": "Thấy chưa? Mình dễ tính, nhưng ý tưởng hay đấy chứ."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Where do you want to eat?",
+   "pos": "question",
+   "ipa": "/wer duː juː wɑːnt tə iːt/",
+   "vi": "bạn muốn ăn ở đâu?",
+   "explain": "Câu hỏi quen thuộc khi rủ nhau đi ăn; nói nhanh nghe như wanna.",
+   "example": "It's my treat tonight. Where do you want to eat?",
+   "exampleVi": "Tối nay mình mời. Bạn muốn ăn ở đâu?",
+   "collocations": [
+    "where should we eat",
+    "what do you want to eat",
+    "grab lunch"
+   ]
+  },
+  {
+   "w": "I'm easy",
+   "pos": "phrase",
+   "ipa": "/aɪm ˈiːzi/",
+   "vi": "mình sao cũng được",
+   "explain": "Nói khi bạn không có ý kiến riêng và chọn gì cũng được.",
+   "example": "Do you want tea or coffee? — I'm easy.",
+   "exampleVi": "Bạn muốn trà hay cà phê? — Mình sao cũng được.",
+   "collocations": [
+    "I don't mind",
+    "up to you",
+    "either is fine"
+   ]
+  },
+  {
+   "w": "Anything's fine",
+   "pos": "phrase",
+   "ipa": "/ˈeniθɪŋz faɪn/",
+   "vi": "gì cũng được",
+   "explain": "Cách nói mình không kén chọn, cái gì cũng chấp nhận.",
+   "example": "What movie should we watch? — Anything's fine, just not horror.",
+   "exampleVi": "Mình xem phim gì? — Gì cũng được, miễn không phải phim kinh dị.",
+   "collocations": [
+    "anything is okay",
+    "whatever you like",
+    "anywhere is fine"
+   ]
+  },
+  {
+   "w": "How about",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ əˈbaʊt/",
+   "vi": "... thì sao?",
+   "explain": "Dùng để đưa ra gợi ý; sau How about là danh từ hoặc động từ thêm -ing.",
+   "example": "How about meeting at the station at six?",
+   "exampleVi": "Sáu giờ gặp ở ga thì sao?",
+   "collocations": [
+    "how about tomorrow",
+    "how about going out",
+    "what about"
+   ]
+  },
+  {
+   "w": "I had that yesterday",
+   "pos": "sentence",
+   "ipa": "/aɪ hæd ðæt ˈjestərdeɪ/",
+   "vi": "hôm qua mình ăn món đó rồi",
+   "explain": "Lý do tự nhiên để từ chối một món ăn mà không làm người gợi ý phật lòng.",
+   "example": "Burgers again? I had that yesterday.",
+   "exampleVi": "Lại burger à? Hôm qua mình ăn rồi.",
+   "collocations": [
+    "had pizza for lunch",
+    "have that every day",
+    "something different"
+   ]
+  },
+  {
+   "w": "Why don't we try",
+   "pos": "sentence pattern",
+   "ipa": "/waɪ doʊnt wiː traɪ/",
+   "vi": "hay mình thử ... đi?",
+   "explain": "Gợi ý nhẹ nhàng cho cả nhóm cùng làm một việc mới.",
+   "example": "Why don't we try the new Korean place tonight?",
+   "exampleVi": "Tối nay mình thử quán Hàn mới mở đi?",
+   "collocations": [
+    "why don't we go",
+    "why don't we ask",
+    "let's try"
+   ]
+  },
+  {
+   "w": "let's go with that",
+   "pos": "phrase",
+   "ipa": "/lets ɡoʊ wɪð ðæt/",
+   "vi": "chốt cái đó nhé",
+   "explain": "Nói khi cả nhóm quyết định chọn một phương án.",
+   "example": "The blue design looks best. Let's go with that.",
+   "exampleVi": "Mẫu màu xanh đẹp nhất. Chốt mẫu đó nhé.",
+   "collocations": [
+    "go with the cheaper one",
+    "let's go for it",
+    "decide on"
+   ]
+  },
+  {
+   "w": "before it gets busy",
+   "pos": "phrase",
+   "ipa": "/bɪˈfɔːr ɪt ɡets ˈbɪzi/",
+   "vi": "trước khi đông người",
+   "explain": "Get + tính từ diễn tả sự thay đổi; busy ở đây là đông khách.",
+   "example": "Let's go to the gym early, before it gets busy.",
+   "exampleVi": "Mình đi tập sớm đi, trước khi phòng tập đông.",
+   "collocations": [
+    "get crowded",
+    "get dark",
+    "get cold"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

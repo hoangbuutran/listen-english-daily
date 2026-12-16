@@ -1,0 +1,280 @@
+{
+ "id": "it-java-115",
+ "area": "it",
+ "group": "java-backend",
+ "order": 115,
+ "level": "upper-intermediate",
+ "topic": "spring",
+ "title": "It crashed at row three million",
+ "titleVi": "Crash ở dòng thứ ba triệu",
+ "scenario": "A five-million-row Spring Batch import dies at row three million; a developer and a tech lead discuss restartability, chunk size, skip and retry rules and idempotent writes.",
+ "tags": [
+  "spring-batch",
+  "import",
+  "restart",
+  "skip-retry",
+  "idempotency"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Trang",
+   "gender": "female",
+   "role": "Backend developer",
+   "voice": "kokoro:af_heart"
+  },
+  "B": {
+   "name": "Daniel",
+   "gender": "male",
+   "role": "Tech lead",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Daniel, the supplier import failed last night. It stopped at row three million, out of five.",
+   "vi": "Anh Daniel, job import của nhà cung cấp tối qua bị fail. Nó dừng ở dòng thứ ba triệu, trên tổng số năm triệu."
+  },
+  {
+   "s": "B",
+   "en": "What killed it?",
+   "vi": "Cái gì làm nó chết vậy?"
+  },
+  {
+   "s": "A",
+   "en": "One row had a price with a comma instead of a decimal point. The processor threw, and the whole step failed.",
+   "vi": "Có một dòng ghi giá bằng dấu phẩy thay vì dấu chấm thập phân. Processor ném exception, và cả step bị fail."
+  },
+  {
+   "s": "B",
+   "en": "Annoying, but fixable. What state is the data in right now?",
+   "vi": "Phiền thật, nhưng sửa được. Dữ liệu bây giờ đang ở trạng thái nào?"
+  },
+  {
+   "s": "A",
+   "en": "About three million products are updated, and the rest are still yesterday's. Do we have to start from scratch?",
+   "vi": "Khoảng ba triệu sản phẩm đã được cập nhật, phần còn lại vẫn là dữ liệu hôm qua. Mình có phải chạy lại từ đầu không anh?"
+  },
+  {
+   "s": "B",
+   "en": "No. If you restart the same job instance, Spring Batch reads the saved position and continues after the last committed chunk.",
+   "vi": "Không. Nếu em restart đúng job instance đó, Spring Batch sẽ đọc vị trí đã lưu và chạy tiếp sau chunk cuối cùng đã commit."
+  },
+  {
+   "s": "A",
+   "en": "Okay, but what happens if the failing chunk was half written when it crashed?",
+   "vi": "Vâng, nhưng nếu chunk bị lỗi đang ghi dở lúc crash thì sao ạ?"
+  },
+  {
+   "s": "B",
+   "en": "It wasn't. Each chunk is one transaction, so that chunk was rolled back completely. Only full chunks get committed.",
+   "vi": "Không có chuyện đó. Mỗi chunk là một transaction, nên chunk đó đã rollback hoàn toàn. Chỉ những chunk trọn vẹn mới được commit."
+  },
+  {
+   "s": "A",
+   "en": "That makes sense. But our writer also pushes changes to the search index, and that's not part of the transaction.",
+   "vi": "Vậy là hợp lý. Nhưng writer của mình còn đẩy thay đổi sang search index, mà phần đó không nằm trong transaction."
+  },
+  {
+   "s": "B",
+   "en": "Right, so some of those items may be sent twice. That's fine if the writes are idempotent. Is it an upsert by product code?",
+   "vi": "Đúng, nên có thể vài item bị gửi hai lần. Không sao nếu việc ghi là idempotent. Có phải upsert theo mã sản phẩm không?",
+   "say": "Right, so some of those items may be sent twice. That's fine if the writes are idempotent. Is it an up-sert by product code?"
+  },
+  {
+   "s": "A",
+   "en": "The database write is. The search update should be too, but let me check that before the restart.",
+   "vi": "Phần ghi database thì đúng vậy. Phần cập nhật search chắc cũng thế, nhưng để em kiểm tra trước khi restart."
+  },
+  {
+   "s": "B",
+   "en": "Good. And what chunk size are we using?",
+   "vi": "Tốt. Còn chunk size mình đang dùng là bao nhiêu?"
+  },
+  {
+   "s": "A",
+   "en": "Fifty thousand. Someone raised it last year to make the import faster.",
+   "vi": "Năm mươi nghìn ạ. Năm ngoái có người tăng lên cho import nhanh hơn."
+  },
+  {
+   "s": "B",
+   "en": "It might be worth going down to a thousand. A failure would roll back far less, and the transactions stay short.",
+   "vi": "Có lẽ nên giảm xuống một nghìn. Khi lỗi thì phải rollback ít hơn nhiều, mà transaction cũng ngắn."
+  },
+  {
+   "s": "A",
+   "en": "Sure. And for bad rows like that price, can we just skip parse errors and keep going?",
+   "vi": "Vâng. Còn những dòng hỏng như cái giá đó, mình bỏ qua lỗi parse rồi chạy tiếp được không?"
+  },
+  {
+   "s": "B",
+   "en": "Skip them, yes, but let's not skip silently. Set a skip limit, say a hundred, and write every skipped row to a rejects table.",
+   "vi": "Bỏ qua thì được, nhưng đừng bỏ qua âm thầm. Đặt skip limit, ví dụ một trăm, và ghi mọi dòng bị bỏ qua vào một bảng rejects."
+  },
+  {
+   "s": "A",
+   "en": "Then the supplier gets a report of the rejected rows. And for deadlocks or timeouts, we retry a few times instead of skipping.",
+   "vi": "Rồi nhà cung cấp sẽ nhận báo cáo các dòng bị từ chối. Còn với deadlock hay timeout thì mình retry vài lần thay vì bỏ qua."
+  },
+  {
+   "s": "B",
+   "en": "Exactly. Retry the temporary errors, skip the bad data, and fail the job on anything else. How long for the last two million?",
+   "vi": "Chính xác. Retry lỗi tạm thời, bỏ qua dữ liệu hỏng, còn lại thì cho job fail. Hai triệu dòng còn lại mất bao lâu?"
+  },
+  {
+   "s": "A",
+   "en": "Give or take forty minutes, if the database isn't busy. Don't hold me to that, though.",
+   "vi": "Khoảng bốn mươi phút, xê dịch chút, nếu database không bận. Nhưng anh đừng bắt em giữ đúng con số đó nhé."
+  },
+  {
+   "s": "B",
+   "en": "Fine. Restart it after the fix and the search check, and I'll tell the catalog team it's coming.",
+   "vi": "Được. Sửa xong và kiểm tra search rồi thì restart, còn anh sẽ báo team catalog là dữ liệu sắp về."
+  },
+  {
+   "s": "A",
+   "en": "I'll keep you posted. I'll message you when it passes four million.",
+   "vi": "Em sẽ cập nhật cho anh. Khi nào qua mốc bốn triệu em nhắn anh."
+  }
+ ],
+ "vocab": [
+  {
+   "w": "start from scratch",
+   "pos": "verb phrase",
+   "ipa": "/stɑːrt frəm skrætʃ/",
+   "vi": "làm lại từ đầu",
+   "explain": "Bắt đầu lại hoàn toàn, bỏ hết những gì đã làm.",
+   "example": "The migration script failed halfway, but luckily we don't have to start from scratch.",
+   "exampleVi": "Script migration lỗi giữa chừng, nhưng may là không phải làm lại từ đầu.",
+   "collocations": [
+    "start from scratch",
+    "rewrite from scratch",
+    "build from scratch"
+   ]
+  },
+  {
+   "w": "what happens if",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt ˈhæpənz ɪf/",
+   "vi": "chuyện gì xảy ra nếu",
+   "explain": "Câu hỏi để kiểm tra một tình huống xấu hoặc trường hợp biên.",
+   "example": "What happens if the payment provider times out halfway through?",
+   "exampleVi": "Chuyện gì xảy ra nếu bên thanh toán bị timeout giữa chừng?",
+   "collocations": [
+    "what happens if it fails",
+    "what happens when"
+   ]
+  },
+  {
+   "w": "committed chunk",
+   "pos": "noun phrase",
+   "ipa": "/kəˈmɪtɪd tʃʌŋk/",
+   "vi": "chunk đã commit",
+   "explain": "Một nhóm bản ghi đã được ghi xong trong một transaction thành công.",
+   "example": "After a restart, the reader skips every item in a committed chunk.",
+   "exampleVi": "Sau khi restart, reader bỏ qua mọi item thuộc chunk đã commit.",
+   "collocations": [
+    "the last committed chunk",
+    "chunk size"
+   ]
+  },
+  {
+   "w": "idempotent",
+   "pos": "adjective",
+   "ipa": "/ˌaɪdəmˈpoʊtənt/",
+   "vi": "ghi lặp lại vẫn cho cùng kết quả",
+   "explain": "Một thao tác chạy lại nhiều lần không làm sai dữ liệu so với chạy một lần.",
+   "example": "An idempotent writer lets us replay a chunk without creating duplicates.",
+   "exampleVi": "Writer idempotent cho phép mình chạy lại một chunk mà không tạo bản trùng.",
+   "collocations": [
+    "idempotent writes",
+    "make the consumer idempotent"
+   ]
+  },
+  {
+   "w": "it might be worth",
+   "pos": "sentence pattern",
+   "ipa": "/ɪt maɪt bi wɜːrθ/",
+   "vi": "có lẽ nên",
+   "explain": "Gợi ý một hướng làm một cách nhẹ nhàng.",
+   "example": "It might be worth adding an index before the next import.",
+   "exampleVi": "Có lẽ nên thêm index trước lần import tới.",
+   "collocations": [
+    "it might be worth trying",
+    "it might be worth a look"
+   ]
+  },
+  {
+   "w": "skip silently",
+   "pos": "verb phrase",
+   "ipa": "/skɪp ˈsaɪləntli/",
+   "vi": "bỏ qua một cách âm thầm",
+   "explain": "Bỏ qua lỗi mà không ghi log hay báo cho ai, khiến dữ liệu mất mà không ai biết.",
+   "example": "Never skip silently in a payment job; log every rejected record.",
+   "exampleVi": "Đừng bao giờ âm thầm bỏ qua trong job thanh toán; hãy ghi log mọi bản ghi bị từ chối.",
+   "collocations": [
+    "skip silently",
+    "fail silently"
+   ]
+  },
+  {
+   "w": "give or take",
+   "pos": "expression",
+   "ipa": "/ɡɪv ɔːr teɪk/",
+   "vi": "xê dịch một chút, khoảng chừng",
+   "explain": "Đưa ra con số ước lượng, có thể nhiều hơn hoặc ít hơn một chút.",
+   "example": "The rebuild takes two hours, give or take.",
+   "exampleVi": "Việc build lại mất khoảng hai tiếng, xê dịch chút.",
+   "collocations": [
+    "give or take a few minutes",
+    "give or take ten percent"
+   ]
+  },
+  {
+   "w": "don't hold me to that",
+   "pos": "expression",
+   "ipa": "/doʊnt hoʊld miː tə ðæt/",
+   "vi": "đừng bắt tôi giữ đúng lời đó",
+   "explain": "Nói rằng con số hay lời hứa chỉ là ước lượng, có thể thay đổi.",
+   "example": "We might ship on Friday, but don't hold me to that.",
+   "exampleVi": "Có thể thứ Sáu mình ship, nhưng đừng bắt mình giữ đúng lời đó.",
+   "collocations": [
+    "don't hold me to that",
+    "I can't promise"
+   ]
+  },
+  {
+   "w": "keep you posted",
+   "pos": "verb phrase",
+   "ipa": "/kiːp juː ˈpoʊstɪd/",
+   "vi": "cập nhật tình hình cho bạn",
+   "explain": "Hứa sẽ thông báo tiến độ thường xuyên.",
+   "example": "The vendor is still investigating; I'll keep you posted.",
+   "exampleVi": "Bên cung cấp vẫn đang điều tra; mình sẽ cập nhật cho bạn.",
+   "collocations": [
+    "I'll keep you posted",
+    "keep everyone posted"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Spring Batch Reference: Configuring a Step for Restart",
+   "url": "https://docs.spring.io/spring-batch/reference/step/chunk-oriented-processing/restart.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  },
+  {
+   "title": "Spring Batch Reference: Configuring Skip Logic",
+   "url": "https://docs.spring.io/spring-batch/reference/step/chunk-oriented-processing/configuring-skip.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
+  }
+ ],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 4",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}

@@ -7,7 +7,7 @@
  "topic": "testing-cicd",
  "title": "Root Cause Analysis After an Outage",
  "titleVi": "Phân tích nguyên nhân gốc sau một sự cố",
- "scenario": "In a blameless review of a forty-seven-minute catalog outage, a manager, a backend lead and an SRE separate the trigger (an empty Redis cluster) from the root causes: an unprotected cache-miss path, retries stacked at two layers without backoff, and a late alert, then assign owned action items.",
+ "scenario": "In a blameless review of a forty-seven-minute catalog outage, a manager, a backend lead and an SRE separate the trigger (a Redis cluster replaced with persistence off, so it came up empty) from the root causes: no warm-up step, connection pools far larger than Postgres can handle, and a late alert, then assign owned action items.",
  "tags": [
   "postmortem",
   "root-cause-analysis",
@@ -38,8 +38,8 @@
  "lines": [
   {
    "s": "A",
-   "en": "Thanks for joining. This is the review of Friday's catalog outage: forty-seven minutes of failing product pages. As always, it's blameless. We're looking for what in the system let this happen, not who.",
-   "vi": "Cảm ơn mọi người đã tham gia. Đây là buổi review sự cố catalog hôm thứ Sáu: bốn mươi bảy phút trang sản phẩm bị lỗi. Như mọi khi, không đổ lỗi cho ai. Mình tìm xem điều gì trong hệ thống đã để chuyện này xảy ra, chứ không tìm ai."
+   "en": "Thanks for joining. This is the review of Friday's catalog outage, forty-seven minutes of failing product pages. As always, it's blameless.",
+   "vi": "Cảm ơn mọi người đã tham gia. Đây là buổi review sự cố catalog hôm thứ Sáu, bốn mươi bảy phút trang sản phẩm bị lỗi. Như mọi khi, không đổ lỗi cho ai."
   },
   {
    "s": "C",
@@ -58,8 +58,8 @@
   },
   {
    "s": "B",
-   "en": "Every request missed the cache and went to Postgres. Our hottest products got hundreds of identical queries at the same moment, a classic cache stampede. Database CPU hit a hundred percent within ninety seconds.",
-   "vi": "Mọi request đều miss cache và đi thẳng xuống Postgres. Mấy sản phẩm hot nhất nhận hàng trăm query giống hệt nhau cùng một lúc, đúng kiểu cache stampede kinh điển. CPU của database lên một trăm phần trăm trong vòng chín mươi giây."
+   "en": "Every request missed the cache and went to Postgres, a classic stampede on our hottest products. Database CPU hit a hundred percent within ninety seconds.",
+   "vi": "Mọi request đều miss cache và đi thẳng xuống Postgres, đúng kiểu stampede kinh điển trên mấy sản phẩm hot nhất. CPU của database lên một trăm phần trăm trong vòng chín mươi giây."
   },
   {
    "s": "A",
@@ -68,44 +68,43 @@
   },
   {
    "s": "B",
-   "en": "Because of retries. The mobile backend retried three times with no delay, and our service retried every database call up to three times as well. One click could turn into nine queries.",
-   "vi": "Vì retry. Mobile backend retry ba lần không có độ trễ, và service của mình cũng retry mỗi lời gọi database tối đa ba lần. Một cú click có thể biến thành chín query."
+   "en": "Because every pool grew at once. A pod normally uses a few connections, but Hikari is allowed thirty, and we run forty pods.",
+   "vi": "Vì tất cả pool cùng phình ra một lúc. Bình thường mỗi pod chỉ dùng vài connection, nhưng Hikari được phép mở tới ba mươi, mà mình chạy bốn mươi pod."
   },
   {
    "s": "C",
-   "en": "So the more the database struggled, the harder we hit it. That's why it never recovered on its own, even after Redis was healthy again.",
-   "vi": "Vậy là database càng đuối thì mình càng dội mạnh hơn. Thảo nào nó không tự phục hồi được, kể cả khi Redis đã khỏe lại."
+   "en": "So the more the database struggled, the harder we hit it. Twelve hundred connections allowed, against a limit of five hundred.",
+   "vi": "Vậy là database càng đuối thì mình càng dội mạnh hơn. Các pool được phép mở tới một nghìn hai trăm connection, trong khi giới hạn chỉ là năm trăm."
   },
   {
    "s": "A",
-   "en": "Hold on, though. Retries exist for a reason. Are we saying they were wrong, or just badly configured?",
-   "vi": "Khoan đã. Retry có lý do để tồn tại mà. Mình đang nói là retry sai, hay chỉ là cấu hình tệ?"
+   "en": "Hold on, though. Big pools exist for a reason. Are we saying they were wrong, or just badly sized?",
+   "vi": "Khoan đã. Pool lớn cũng có lý do của nó. Mình đang nói là chúng sai, hay chỉ là cấu hình kích thước tệ?"
   },
   {
    "s": "B",
-   "en": "Badly layered. Retrying at two levels multiplies the load, and retrying instantly just lands on the same overloaded database. We should retry at one layer only, with exponential backoff and jitter.",
-   "vi": "Phân tầng tệ. Retry ở hai tầng thì tải nhân lên, còn retry ngay lập tức thì chỉ dội vào đúng cái database đang quá tải. Mình nên chỉ retry ở một tầng, với exponential backoff và jitter."
+   "en": "Badly sized. Past a few dozen active connections, Postgres spends its CPU juggling them. Smaller pools would have queued the work in our service instead.",
+   "vi": "Kích thước tệ. Quá vài chục connection đang chạy thì Postgres tốn CPU vào việc xoay xở giữa chúng. Pool nhỏ hơn thì việc đã được xếp hàng chờ ngay trong service của mình."
   },
   {
    "s": "A",
-   "en": "Fine, but that only slows down the amplification. What stops the stampede itself?",
-   "vi": "Được, nhưng như vậy chỉ làm chậm sự khuếch đại thôi. Cái gì chặn được chính cơn stampede?"
+   "en": "Fine, but that only limits the damage. What stops the stampede itself?",
+   "vi": "Được, nhưng như vậy chỉ hạn chế thiệt hại thôi. Cái gì chặn được chính cơn stampede?"
   },
   {
    "s": "B",
-   "en": "Coalescing the misses. With @Cacheable and sync set to true, only one thread per instance loads a given key, and the others wait for that result.",
-   "vi": "Gộp các lần miss lại. Với @Cacheable và sync bằng true, mỗi instance chỉ có một thread load một key nhất định, các thread khác chờ kết quả đó.",
-   "say": "Coalescing the misses. With Cacheable and sync set to true, only one thread per instance loads a given key, and the others wait for that result."
+   "en": "Not swapping the whole cluster at once. If we replace one node at a time, with replication on, the cache never goes cold.",
+   "vi": "Đừng thay cả cluster một lúc. Nếu mình thay từng node một, có bật replication, thì cache không bao giờ bị lạnh."
   },
   {
    "s": "C",
-   "en": "Per instance, though. With forty pods, that's still forty queries for one hot product.",
-   "vi": "Nhưng chỉ trong từng instance thôi. Với bốn mươi pod thì vẫn là bốn mươi query cho một sản phẩm hot."
+   "en": "That works for upgrades. But if we ever lose the data anyway, say during a region move, we're back to a cold start.",
+   "vi": "Cách đó ổn cho việc nâng cấp. Nhưng nếu lỡ mất dữ liệu kiểu gì đó, ví dụ lúc chuyển region, thì mình lại quay về khởi động lạnh."
   },
   {
    "s": "B",
-   "en": "True, but forty queries is something Postgres shrugs off. Hundreds per second wasn't. If we need more, we can add a distributed lock later, but I'd start simple.",
-   "vi": "Đúng, nhưng bốn mươi query thì Postgres xử lý nhẹ nhàng. Hàng trăm query mỗi giây thì không. Nếu cần hơn nữa, sau này mình thêm distributed lock, nhưng tôi muốn bắt đầu đơn giản."
+   "en": "Then we warm it first: load last week's top ten thousand products before switching traffic. Spread over a few minutes, that's something Postgres shrugs off.",
+   "vi": "Vậy thì warm nó trước: load mười nghìn sản phẩm được xem nhiều nhất tuần trước rồi mới chuyển traffic. Rải ra trong vài phút thì Postgres xử lý nhẹ nhàng."
   },
   {
    "s": "A",
@@ -119,19 +118,19 @@
   },
   {
    "s": "A",
-   "en": "So the contributing factors are an empty cache, an unprotected miss path, stacked retries and a slow alert. I'd like an owner and a date for each.",
-   "vi": "Vậy các yếu tố góp phần là cache trống, đường xử lý miss không được bảo vệ, retry chồng nhiều tầng, và alert chậm. Tôi muốn mỗi cái có một người phụ trách và một hạn chót."
+   "en": "So the contributing factors are a cold cache with no warm-up, oversized pools, and a slow alert. I'd like an owner and a date for each.",
+   "vi": "Vậy các yếu tố góp phần là cache lạnh mà không có bước warm-up, pool quá lớn, và alert chậm. Tôi muốn mỗi cái có một người phụ trách và một hạn chót."
   },
   {
    "s": "B",
-   "en": "I'll take the cache sync and the retry policy, together with the mobile team, by the end of next sprint.",
-   "vi": "Tôi nhận phần cache sync và retry policy, làm cùng team mobile, xong trước cuối sprint sau."
+   "en": "I'll take the pool sizing and the warm-up job, by the end of next sprint.",
+   "vi": "Tôi nhận phần chỉnh kích thước pool và job warm-up, xong trước cuối sprint sau."
   },
   {
    "s": "C",
-   "en": "I'll add cache warming and a traffic check to the Redis runbook, plus an alert on database CPU, this week.",
-   "vi": "Tôi sẽ thêm bước warm cache và kiểm tra traffic vào runbook của Redis, cộng với một alert cho CPU database, ngay trong tuần này.",
-   "say": "I'll add cache warming and a traffic check to the Redis run book, plus an alert on database CPU, this week."
+   "en": "I'll change the Redis runbook to replace nodes one at a time, plus an alert on database CPU, this week.",
+   "vi": "Tôi sẽ sửa runbook của Redis để thay từng node một, cộng với một alert cho CPU database, ngay trong tuần này.",
+   "say": "I'll change the Redis run book to replace nodes one at a time, plus an alert on database CPU, this week."
   },
   {
    "s": "A",
@@ -169,73 +168,55 @@
    ]
   },
   {
-   "w": "root cause",
-   "pos": "noun phrase",
-   "ipa": "/ruːt kɔːz/",
-   "vi": "nguyên nhân gốc",
-   "explain": "Lý do sâu xa nhất khiến sự cố xảy ra; sửa nó thì sự cố không lặp lại.",
-   "example": "The expired token was a symptom; the root cause was a missing renewal job.",
-   "exampleVi": "Token hết hạn chỉ là triệu chứng; nguyên nhân gốc là thiếu job gia hạn.",
+   "w": "the trigger, not the root cause",
+   "pos": "expression",
+   "ipa": "/ðə ˈtrɪɡər nɑːt ðə ruːt kɔːz/",
+   "vi": "yếu tố kích hoạt, chứ không phải nguyên nhân gốc",
+   "explain": "Phân biệt sự kiện châm ngòi cho sự cố với điểm yếu thật sự của hệ thống.",
+   "example": "The bad config push was the trigger, not the root cause; nothing validated it.",
+   "exampleVi": "Lần đẩy config sai là yếu tố kích hoạt, không phải nguyên nhân gốc; không có gì kiểm tra nó cả.",
    "collocations": [
     "find the root cause",
-    "root cause analysis",
-    "the real root cause"
+    "what triggered it"
    ]
   },
   {
-   "w": "trigger",
-   "pos": "noun",
-   "ipa": "/ˈtrɪɡər/",
-   "vi": "yếu tố kích hoạt",
-   "explain": "Sự kiện làm sự cố bùng phát, khác với nguyên nhân gốc khiến hệ thống dễ bị tổn thương.",
-   "example": "The config push was the trigger, but the missing timeout was the real weakness.",
-   "exampleVi": "Lần đẩy config là yếu tố kích hoạt, nhưng thiếu timeout mới là điểm yếu thật.",
+   "w": "the harder we hit it",
+   "pos": "expression",
+   "ipa": "/ðə ˈhɑːrdər wi hɪt ɪt/",
+   "vi": "mình càng dội mạnh vào nó",
+   "explain": "Mô tả vòng lặp xấu: hệ thống càng yếu thì tải dồn vào càng nặng.",
+   "example": "The slower the API got, the more the clients retried, and the harder we hit it.",
+   "exampleVi": "API càng chậm thì client càng retry, và mình càng dội mạnh vào nó.",
    "collocations": [
-    "the trigger, not the root cause",
-    "an immediate trigger",
-    "identify the trigger"
+    "the more ..., the harder ...",
+    "hit it hard"
    ]
   },
   {
-   "w": "exponential backoff",
-   "pos": "noun phrase",
-   "ipa": "/ˌekspəˈnenʃəl ˈbækɔːf/",
-   "vi": "chờ tăng dần theo cấp số nhân",
-   "explain": "Mỗi lần retry thì thời gian chờ tăng gấp bội, ví dụ một trăm, hai trăm, bốn trăm mili giây.",
-   "example": "The client uses exponential backoff, starting at two hundred milliseconds.",
-   "exampleVi": "Client dùng exponential backoff, bắt đầu từ hai trăm mili giây.",
+   "w": "Hold on, though",
+   "pos": "expression",
+   "ipa": "/hoʊld ɑːn ðoʊ/",
+   "vi": "khoan đã",
+   "explain": "Ngắt lời để phản biện hoặc xem lại một kết luận vội.",
+   "example": "Hold on, though. If we remove the cache, who protects the database?",
+   "exampleVi": "Khoan đã. Nếu bỏ cache thì ai bảo vệ database?",
    "collocations": [
-    "retry with exponential backoff",
-    "exponential backoff and jitter",
-    "backoff multiplier"
+    "hold on a second",
+    "wait, though"
    ]
   },
   {
-   "w": "jitter",
-   "pos": "noun",
-   "ipa": "/ˈdʒɪtər/",
-   "vi": "độ trễ ngẫu nhiên thêm vào",
-   "explain": "Một khoảng thời gian ngẫu nhiên cộng vào thời gian chờ, để các client không retry cùng một lúc.",
-   "example": "Without jitter, all the clients retried at exactly the same second.",
-   "exampleVi": "Không có jitter, tất cả client retry đúng cùng một giây.",
+   "w": "badly sized",
+   "pos": "adjective phrase",
+   "ipa": "/ˈbædli saɪzd/",
+   "vi": "kích thước cấu hình không hợp lý",
+   "explain": "Nói một pool, cluster hay tài nguyên được đặt quá lớn hoặc quá nhỏ so với nhu cầu.",
+   "example": "The thread pool was badly sized: two hundred threads on a two-core container.",
+   "exampleVi": "Thread pool cấu hình kích thước tệ: hai trăm thread trên một container hai core.",
    "collocations": [
-    "add jitter",
-    "random jitter",
-    "backoff with jitter"
-   ]
-  },
-  {
-   "w": "amplification",
-   "pos": "noun",
-   "ipa": "/ˌæmpləfɪˈkeɪʃən/",
-   "vi": "sự khuếch đại",
-   "explain": "Khi một yêu cầu ban đầu bị nhân lên thành nhiều yêu cầu ở tầng dưới, làm tải tăng gấp nhiều lần.",
-   "example": "Nested retries caused a nine-times amplification on the payment database.",
-   "exampleVi": "Retry lồng nhau gây khuếch đại gấp chín lần lên database thanh toán.",
-   "collocations": [
-    "load amplification",
-    "retry amplification",
-    "limit the amplification"
+    "right-sized",
+    "oversized pools"
    ]
   },
   {
@@ -267,9 +248,22 @@
    ]
   },
   {
+   "w": "an owner and a date",
+   "pos": "noun phrase",
+   "ipa": "/ən ˈoʊnər ənd ə deɪt/",
+   "vi": "người phụ trách và hạn chót",
+   "explain": "Yêu cầu mỗi việc cần làm phải có người nhận và thời hạn rõ ràng.",
+   "example": "Every action item from the review needs an owner and a date.",
+   "exampleVi": "Mỗi việc cần làm sau buổi review đều cần người phụ trách và hạn chót.",
+   "collocations": [
+    "assign an owner",
+    "set a due date"
+   ]
+  },
+  {
    "w": "circulate",
    "pos": "verb",
-   "ipa": "/ˈsɝːkjəleɪt/",
+   "ipa": "/ˈsɜːrkjəleɪt/",
    "vi": "gửi cho mọi người đọc",
    "explain": "Chia sẻ một tài liệu cho nhiều người trong tổ chức.",
    "example": "Please circulate the draft before Friday so people can comment.",
@@ -289,14 +283,14 @@
    "usage": "reference"
   },
   {
-   "title": "Resilience4j Documentation: Retry",
-   "url": "https://resilience4j.readme.io/docs/retry",
+   "title": "HikariCP Wiki — About Pool Sizing",
+   "url": "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing",
    "license": "All rights reserved — reference only",
    "usage": "reference"
   },
   {
-   "title": "Spring Framework Reference: Declarative Annotation-based Caching (Synchronized Caching)",
-   "url": "https://docs.spring.io/spring-framework/reference/integration/cache/annotations.html",
+   "title": "Redis replication",
+   "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/replication/",
    "license": "All rights reserved — reference only",
    "usage": "reference"
   }
@@ -306,5 +300,5 @@
  },
  "author": "Claude (AI) — batch 3 (Java backend)",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

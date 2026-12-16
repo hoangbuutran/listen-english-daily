@@ -7,7 +7,7 @@
  "topic": "core-java-jvm",
  "title": "Deadlocks and Race Conditions",
  "titleVi": "Deadlock và Race Condition",
- "scenario": "During an incident, an SRE and a backend developer read a thread dump that reports a Java-level deadlock between stock transfers in opposite directions, reject removing a lock because it creates a race, and agree on lock ordering plus tryLock and deadlock detection.",
+ "scenario": "During an incident, an SRE and a backend developer read a thread dump that reports a Java-level deadlock between stock transfers in opposite directions, reject removing a lock because it creates a race, and agree on lock ordering, row locks in the database because the service runs on several pods, and deadlock detection.",
  "tags": [
   "concurrency",
   "deadlock",
@@ -58,8 +58,8 @@
   },
   {
    "s": "B",
-   "en": "That's the transfer method. It synchronizes on the source warehouse, then on the target. When two transfers go in opposite directions at the same moment, each grabs its first lock and waits forever.",
-   "vi": "Đó là method transfer. Nó synchronized trên kho nguồn trước, rồi tới kho đích. Khi hai lần chuyển kho đi ngược chiều nhau cùng lúc, mỗi bên chiếm được lock đầu tiên rồi chờ nhau mãi mãi."
+   "en": "That's the transfer method. It synchronizes on the source warehouse, then the target. Two opposite transfers each grab one lock and wait forever.",
+   "vi": "Đó là method transfer. Nó synchronized trên kho nguồn trước, rồi tới kho đích. Hai lần chuyển ngược chiều nhau, mỗi bên giữ một lock rồi chờ nhau mãi mãi."
   },
   {
    "s": "A",
@@ -102,6 +102,27 @@
    "en": "Exactly. No cycle, no deadlock. I'll still move to ReentrantLock with tryLock as a backup, and log loudly if it ever times out.",
    "vi": "Chính xác. Không có vòng chờ thì không có deadlock. Mình vẫn sẽ chuyển sang ReentrantLock, dùng tryLock làm phương án dự phòng, và log thật rõ nếu có lúc nào nó bị timeout.",
    "say": "Exactly. No cycle, no deadlock. I'll still move to a reentrant lock with try lock as a backup, and log loudly if it ever times out."
+  },
+  {
+   "s": "A",
+   "en": "Hold on, we run several pods, though. Does a Java lock stop two pods from moving the same stock?",
+   "vi": "Khoan, nhưng mình chạy nhiều pod mà. Lock của Java có ngăn được hai pod cùng chuyển một lô hàng không?"
+  },
+  {
+   "s": "B",
+   "en": "No, it only works inside one JVM. Across pods, we could still oversell the same warehouse.",
+   "vi": "Không, nó chỉ có tác dụng trong một JVM thôi. Giữa các pod với nhau thì mình vẫn có thể bán lố hàng của cùng một kho."
+  },
+  {
+   "s": "A",
+   "en": "So the real lock has to live in the database?",
+   "vi": "Vậy lock thật sự phải nằm ở database à?"
+  },
+  {
+   "s": "B",
+   "en": "Yes. The transfer locks both stock rows with SELECT FOR UPDATE, lower ID first, so the ordering holds across pods too.",
+   "vi": "Đúng. Lệnh transfer sẽ khóa cả hai dòng stock bằng SELECT FOR UPDATE, ID nhỏ hơn trước, nên thứ tự lock vẫn được giữ kể cả giữa các pod.",
+   "say": "Yes. The transfer locks both stock rows with select for update, lower ID first, so the ordering holds across pods too."
   },
   {
    "s": "A",
@@ -232,9 +253,22 @@
    ]
   },
   {
+   "w": "has to live in",
+   "pos": "verb phrase",
+   "ipa": "/hæz tə lɪv ɪn/",
+   "vi": "phải nằm ở, phải đặt ở (chỗ nào trong hệ thống)",
+   "explain": "Dùng khi nói một logic, dữ liệu hay cơ chế bắt buộc phải đặt ở một tầng nhất định mới đúng.",
+   "example": "The validation has to live in the backend, not just in the mobile app.",
+   "exampleVi": "Phần validation phải nằm ở backend, chứ không chỉ ở app mobile.",
+   "collocations": [
+    "has to live in one place",
+    "logic that has to live in the service"
+   ]
+  },
+  {
    "w": "waits its turn",
    "pos": "verb phrase",
-   "ipa": "/weɪts ɪts tɝːn/",
+   "ipa": "/weɪts ɪts tɜːrn/",
    "vi": "chờ tới lượt",
    "explain": "Đợi cho tới khi bên kia xong việc rồi mới được làm.",
    "example": "Each job waits its turn in the queue instead of running in parallel.",
@@ -257,6 +291,12 @@
    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html",
    "license": "All rights reserved — reference only",
    "usage": "reference"
+  },
+  {
+   "title": "PostgreSQL Documentation — 13.3. Explicit Locking",
+   "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+   "license": "All rights reserved — reference only",
+   "usage": "reference"
   }
  ],
  "license": {
@@ -264,5 +304,5 @@
  },
  "author": "Claude (AI) — batch 3 (Java backend)",
  "createdAt": "2026-12-14",
- "rev": 2
+ "rev": 3
 }

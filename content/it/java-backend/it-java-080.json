@@ -7,7 +7,7 @@
  "topic": "security-reliability",
  "title": "Designing Highly Available Services",
  "titleVi": "Thiết kế service có tính sẵn sàng cao",
- "scenario": "An architect, an SRE and a backend developer explain why a booking API used fifty-two minutes of a twenty-two-minute monthly error budget, and agree on a pre-stop sleep with a longer grace period, three zone-spread replicas with a disruption budget, probes that ignore the database and driver socket timeouts.",
+ "scenario": "An architect, an SRE and a backend developer explain why a booking API used fifty-two minutes of a twenty-two-minute monthly error budget, and agree on a pre-stop sleep with a longer grace period, three zone-spread replicas with a disruption budget, the cluster endpoint instead of an instance address, and driver socket timeouts.",
  "tags": [
   "reliability",
   "high-availability",
@@ -104,30 +104,28 @@
   },
   {
    "s": "B",
-   "en": "The failover itself took about ninety seconds. The rest was on us. Pods kept queries hanging on the dead primary, and our liveness probe checked the database.",
-   "vi": "Bản thân failover chỉ mất khoảng chín mươi giây. Phần còn lại là lỗi của mình. Các pod để query treo trên primary đã chết, và liveness probe của mình lại kiểm tra database.",
-   "say": "The failover itself took about ninety seconds. The rest was on us. Pods kept queries hanging on the dead primary, and our live ness probe checked the database."
+   "en": "The failover itself took about ninety seconds. The rest was on us. Our pods kept sending queries to the old primary.",
+   "vi": "Bản thân failover chỉ mất khoảng chín mươi giây. Phần còn lại là lỗi của mình. Các pod cứ tiếp tục gửi query tới primary cũ."
   },
   {
    "s": "C",
-   "en": "So when the database went away, Kubernetes restarted every pod, again and again?",
-   "vi": "Vậy là khi database mất kết nối, Kubernetes restart mọi pod, hết lần này tới lần khác?"
+   "en": "Wouldn't they just get connection errors and reconnect?",
+   "vi": "Chẳng lẽ chúng không nhận lỗi kết nối rồi tự kết nối lại sao?"
   },
   {
    "s": "B",
-   "en": "Exactly, a restart loop on top of an outage. Liveness should only tell whether the application itself is broken. External systems don't belong there.",
-   "vi": "Chính xác, một vòng restart chồng lên sự cố. Liveness chỉ nên cho biết bản thân ứng dụng có bị hỏng không. Các hệ thống bên ngoài không nên nằm trong đó.",
-   "say": "Exactly, a restart loop on top of an outage. Live ness should only tell whether the application itself is broken. External systems don't belong there."
+   "en": "Not when the host vanishes without closing its sockets. Without a socket timeout, each query just waits for a reply that never comes.",
+   "vi": "Không, khi host biến mất mà không đóng socket. Không có socket timeout thì mỗi query cứ chờ một phản hồi không bao giờ tới."
   },
   {
    "s": "A",
-   "en": "I'd keep the database out of readiness too. If every pod goes unready together, we serve nothing at all, instead of fast errors for writes and cached reads.",
-   "vi": "Mình sẽ để database ngoài readiness luôn. Nếu mọi pod cùng chuyển sang unready, mình không phục vụ được gì cả, thay vì trả lỗi nhanh cho thao tác ghi và đọc từ cache."
+   "en": "And let me guess: our connection string points at one specific instance, not the cluster endpoint.",
+   "vi": "Để mình đoán nhé: connection string của mình đang trỏ vào một instance cụ thể, chứ không phải endpoint của cluster."
   },
   {
    "s": "C",
-   "en": "And the hanging queries? I assumed Hikari would replace broken connections by itself.",
-   "vi": "Còn mấy query bị treo thì sao? Mình cứ nghĩ Hikari sẽ tự thay các connection bị hỏng."
+   "en": "It does, I took it straight from the console. I also assumed Hikari would replace broken connections by itself.",
+   "vi": "Đúng vậy, mình lấy nó thẳng từ console. Mình cũng cứ nghĩ Hikari sẽ tự thay các connection bị hỏng."
   },
   {
    "s": "B",
@@ -136,13 +134,13 @@
   },
   {
    "s": "A",
-   "en": "Let me sum up: pre-stop sleep and a longer grace period, three replicas across zones with a disruption budget, probes without the database, and the driver timeouts. Khoa, can you take the app side?",
-   "vi": "Để mình tổng kết: preStop sleep và grace period dài hơn, ba replica trải qua các zone kèm disruption budget, probe không kiểm tra database, và timeout cho driver. Khoa, bạn nhận phần ứng dụng nhé?"
+   "en": "Let me sum up: pre-stop sleep, a longer grace period, three replicas across zones with a disruption budget, and the driver fixes. Khoa, can you take the app side?",
+   "vi": "Để mình tổng kết: preStop sleep, grace period dài hơn, ba replica trải qua các zone kèm disruption budget, và phần sửa driver. Khoa, bạn nhận phần ứng dụng nhé?"
   },
   {
    "s": "C",
-   "en": "Sure, the probes, the shutdown settings and the driver config. Mark, can you handle the deployment manifests?",
-   "vi": "Được, mình lo phần probe, cấu hình shutdown và config của driver. Mark, bạn lo phần deployment manifest được không?"
+   "en": "Sure, the shutdown settings and the driver config. Mark, can you handle the deployment manifests?",
+   "vi": "Được, mình lo phần cấu hình shutdown và config của driver. Mark, bạn lo phần deployment manifest được không?"
   },
   {
    "s": "B",
@@ -152,17 +150,16 @@
  ],
  "vocab": [
   {
-   "w": "buckets",
-   "pos": "noun (plural)",
-   "ipa": "/ˈbʌkɪts/",
-   "vi": "nhóm, hạng mục",
-   "explain": "Cách nói thân mật khi chia một tổng số thành vài nhóm nguyên nhân.",
-   "example": "We sorted last quarter's incidents into three buckets.",
-   "exampleVi": "Tụi mình chia các sự cố quý trước thành ba nhóm.",
+   "w": "where did the minutes go",
+   "pos": "sentence pattern",
+   "ipa": "/wer dɪd ðə ˈmɪnɪts ɡoʊ/",
+   "vi": "số phút đó đi đâu hết",
+   "explain": "Hỏi để phân tích thời gian (downtime, ngân sách lỗi) đã bị tiêu vào đâu.",
+   "example": "The batch used to take ten minutes and now takes forty. Where did the minutes go?",
+   "exampleVi": "Job batch trước chạy mười phút, giờ mất bốn mươi phút. Số phút đó đi đâu hết?",
    "collocations": [
-    "put it in buckets",
-    "the biggest bucket",
-    "three buckets"
+    "where did the time go",
+    "where did the money go"
    ]
   },
   {
@@ -180,6 +177,19 @@
    ]
   },
   {
+   "w": "Doesn't that cover it",
+   "pos": "sentence pattern",
+   "ipa": "/ˈdʌzənt ðæt ˈkʌvər ɪt/",
+   "vi": "vậy chưa đủ sao",
+   "explain": "Hỏi lại xem giải pháp đã có có giải quyết được vấn đề chưa, thường để phản biện nhẹ.",
+   "example": "We already back up the database every night. Doesn't that cover it?",
+   "exampleVi": "Mình đã backup database mỗi đêm rồi. Vậy chưa đủ sao?",
+   "collocations": [
+    "that should cover it",
+    "does that cover everything"
+   ]
+  },
+  {
    "w": "catches up",
    "pos": "phrasal verb",
    "ipa": "/ˈkætʃɪz ʌp/",
@@ -191,20 +201,6 @@
     "catch up with",
     "let it catch up",
     "the replica catches up"
-   ]
-  },
-  {
-   "w": "midway",
-   "pos": "adverb",
-   "ipa": "/ˌmɪdˈweɪ/",
-   "vi": "giữa chừng",
-   "explain": "Đang làm được một nửa thì bị dừng.",
-   "example": "The batch job crashed midway and left half the rows updated.",
-   "exampleVi": "Batch job bị crash giữa chừng và để lại một nửa số dòng đã cập nhật.",
-   "collocations": [
-    "stop midway",
-    "fail midway",
-    "midway through"
    ]
   },
   {
@@ -250,37 +246,35 @@
    ]
   },
   {
-   "w": "on us",
-   "pos": "phrase",
-   "ipa": "/ɑːn ʌs/",
-   "vi": "do lỗi của chúng tôi",
-   "explain": "Nhận trách nhiệm: phần lỗi đó là do mình gây ra.",
-   "example": "The provider fixed their side quickly; the long recovery was on us.",
-   "exampleVi": "Bên provider sửa phía họ rất nhanh; việc phục hồi lâu là do lỗi của mình.",
+   "w": "The rest was on us",
+   "pos": "expression",
+   "ipa": "/ðə rest wʌz ɑːn ʌs/",
+   "vi": "phần còn lại là lỗi của mình",
+   "explain": "Thừa nhận phần trách nhiệm của team mình trong một sự cố.",
+   "example": "The vendor was down for five minutes. The rest was on us.",
+   "exampleVi": "Bên vendor sập năm phút. Phần còn lại là lỗi của mình.",
    "collocations": [
-    "that's on us",
-    "the rest was on us",
-    "on me"
+    "that one's on us",
+    "it's on me"
    ]
   },
   {
-   "w": "restart loop",
-   "pos": "noun phrase",
-   "ipa": "/ˈriːstɑːrt luːp/",
-   "vi": "vòng lặp restart",
-   "explain": "Tình trạng ứng dụng bị khởi động lại liên tục vì lần nào cũng fail kiểm tra.",
-   "example": "A missing config value put the new pods into a restart loop.",
-   "exampleVi": "Một giá trị config bị thiếu khiến các pod mới rơi vào vòng lặp restart.",
+   "w": "let me guess",
+   "pos": "expression",
+   "ipa": "/let mi ɡes/",
+   "vi": "để mình đoán nhé",
+   "explain": "Dùng khi đoán trước được nguyên nhân, thường hơi hài hước vì chuyện quen thuộc.",
+   "example": "Let me guess: the certificate expired over the weekend again.",
+   "exampleVi": "Để mình đoán nhé: chứng chỉ lại hết hạn vào cuối tuần.",
    "collocations": [
-    "stuck in a restart loop",
-    "cause a restart loop",
-    "crash loop"
+    "let me guess, the cache",
+    "I bet"
    ]
   },
   {
    "w": "rehearse",
    "pos": "verb",
-   "ipa": "/rɪˈhɝːs/",
+   "ipa": "/rɪˈhɜːrs/",
    "vi": "diễn tập",
    "explain": "Thực hành trước một tình huống để biết chính xác điều gì sẽ xảy ra.",
    "example": "We rehearse the disaster recovery plan twice a year.",
@@ -317,5 +311,5 @@
  },
  "author": "Claude (AI) — batch 3 (Java backend)",
  "createdAt": "2026-12-14",
- "rev": 1
+ "rev": 2
 }
