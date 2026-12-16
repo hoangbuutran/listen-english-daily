@@ -21,19 +21,20 @@ Cập nhật: 2026-12-16 · commit trước đợt 4: `f82392d` · nhánh `main`
 
 ## 2. Có gì (số liệu thật, 2026-12-16)
 
-Có **423 bài, khoảng 11,4 giờ audio, 7.729 câu, audio tổng 246 MB**.
+Có **443 bài, khoảng 11,8 giờ audio, 8.112 câu, audio tổng 255 MB**.
 
 | Khu vực / nhóm | Số bài | Số câu mỗi bài | Giọng |
 |---|---|---|---|
-| General: Beginner | 63 (15 bài cũ `1-01…1-15` + 48 `gen-*`) | 14–19 | bài cũ: Edge; bài mới: Kokoro |
-| General: Elementary | 75 (15 cũ `2-xx` + 60) | 14–20 | như trên |
-| General: Intermediate | 57 (15 cũ `3-xx` + 42) | 15–20 | như trên |
-| General: Upper-intermediate | 35 (15 cũ `4-xx` + 20) | 16–20 | như trên |
+| General: Beginner | 68 (15 bài cũ `1-01…1-15` + 53 `gen-*`) | 14–19 | bài cũ: Edge; bài mới: Kokoro |
+| General: Elementary | 80 (15 cũ `2-xx` + 65) | 14–20 | như trên |
+| General: Intermediate | 62 (15 cũ `3-xx` + 47) | 15–20 | như trên |
+| General: Upper-intermediate | 40 (15 cũ `4-xx` + 25) | 16–20 | như trên |
 | IT: 8 chủ đề (software-development, daily-communication, devops-cloud, job-interview, database-backend, cybersecurity, product-business, ai-technology) | 63 | 13–20 | Kokoro |
 | IT: java-backend (`it-java-001…130`) | 130 | 16–22 | Kokoro |
 
 - **Từ vựng:** mọi bài có đủ trường (w, pos, ipa, vi, explain, example, exampleVi, collocations), kể cả 60 bài cũ.
-- **Đợt 4 (2026-12-16):** nâng cấp 96 bài cũ (giữ id), thêm 123 bài (gen-101…170, it-java-101…130, 23 bài IT chủ đề). Kế hoạch và review ở `build_cache/audit/`, `build_cache/reviews/` (chỉ local).
+- **Đợt 4 (2026-12-16):** nâng cấp 96 bài cũ (giữ id), thêm 123 bài (gen-101…170, it-java-101…130, 23 bài IT chủ đề).
+- **Đợt 5 (2026-12-16):** thêm 20 bài General gen-171…190 (5 bài mỗi level), không sửa bài cũ. Kế hoạch và review ở `build_cache/audit/`, `build_cache/reviews/` (chỉ local).
 - **Giọng Edge (`edge:en-US-*`):** chỉ dùng cho 60 bài General cũ, id dạng `N-NN`.
 - **Giọng Kokoro:** dùng cho mọi bài còn lại. Nữ: af_heart, af_bella, bf_emma. Nam: am_michael, am_fenrir, am_puck, bm_george.
 
@@ -93,6 +94,7 @@ Có **423 bài, khoảng 11,4 giờ audio, 7.729 câu, audio tổng 246 MB**.
 
 ## 6. Kết quả kiểm thử gần nhất (2026-12-16)
 
+- **Đợt 5:** lint 443 bài, 0 lỗi, 8 cảnh báo cũ; build `423 reused, 20 built`, 383 câu Kokoro mới, catalog `2026-12-16.c261d42b`; Whisper 20 bài, 383 câu, trung bình 0,995 (`build_cache/reports/verify-batch5.json`); e2e 84/84.
 - **Lint:** 423 bài, 0 lỗi, 8 cảnh báo.
 - **Build:** `244 reused, 179 built` (khoảng 2.700 câu tạo mới, 5.030 câu dùng lại). Catalog `2026-12-16.d5edf2b2`, 13 pack, app shell `0a2499ba07`.
 - **Whisper (ASR, không phải tai người):** 179 bài mới hoặc đổi audio, 3.345 câu, trung bình 0,989, thấp nhất gen-127 0,93; 34 câu dưới 0,85, chủ yếu do cách viết số. Report: `build_cache/reports/verify-batch4-A.json`, `verify-batch4-B.json`.
@@ -110,4 +112,5 @@ Có **423 bài, khoảng 11,4 giờ audio, 7.729 câu, audio tổng 246 MB**.
 | `cee0cf6` | Sửa 63 lỗi nội dung ở 60 bài cũ |
 | `b160f40` | Kéo dài 60 bài cũ lên chuẩn mới (thêm 254 câu) |
 | `f82392d` | Dọn file thừa, cập nhật README |
-| (đợt 4) | Nâng cấp 96 bài, thêm 123 bài (tổng 423) |
+| `eb85c28` | Nâng cấp 96 bài, thêm 123 bài (tổng 423) |
+| (đợt 5) | Thêm 20 bài General (tổng 443) |

@@ -1,0 +1,268 @@
+{
+ "id": "gen-180",
+ "area": "general",
+ "group": "elementary",
+ "order": 280,
+ "level": "elementary",
+ "topic": "transport",
+ "title": "Do you know how this works?",
+ "titleVi": "Anh có biết dùng máy này không?",
+ "scenario": "At a train station, Phuong cannot work out the ticket machine, so a friendly stranger shows her how to buy a single ticket to the airport and pay with cash.",
+ "tags": [
+  "train station",
+  "ticket machine",
+  "asking for help",
+  "strangers"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Phương",
+   "gender": "female",
+   "role": "Traveler",
+   "voice": "kokoro:af_bella"
+  },
+  "B": {
+   "name": "Mark",
+   "gender": "male",
+   "role": "Passenger",
+   "voice": "kokoro:am_fenrir"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "en": "Excuse me, do you know how this works? I've never used one before.",
+   "vi": "Xin lỗi, anh có biết dùng máy này không? Tôi chưa dùng bao giờ."
+  },
+  {
+   "s": "B",
+   "en": "Sure. Where are you going?",
+   "vi": "Được chứ. Chị đi đâu?"
+  },
+  {
+   "s": "A",
+   "en": "To the airport.",
+   "vi": "Ra sân bay."
+  },
+  {
+   "s": "B",
+   "en": "Okay. First, you need to touch the screen to start.",
+   "vi": "Được. Đầu tiên, chị cần chạm vào màn hình để bắt đầu."
+  },
+  {
+   "s": "A",
+   "en": "Like this? Oh, now there are so many options.",
+   "vi": "Như này hả? Ôi, giờ có nhiều lựa chọn quá."
+  },
+  {
+   "s": "B",
+   "en": "Let me show you. Press this button for one-way tickets.",
+   "vi": "Để tôi chỉ cho. Bấm nút này để mua vé một chiều."
+  },
+  {
+   "s": "A",
+   "en": "One-way? Not a round trip?",
+   "vi": "Một chiều à? Không phải khứ hồi sao?"
+  },
+  {
+   "s": "B",
+   "en": "Are you coming back to the city today?",
+   "vi": "Hôm nay chị có quay lại thành phố không?"
+  },
+  {
+   "s": "A",
+   "en": "No, I'm flying home tonight.",
+   "vi": "Không, tối nay tôi bay về nước rồi."
+  },
+  {
+   "s": "B",
+   "en": "Then one-way is fine. Now choose Airport from the list.",
+   "vi": "Vậy vé một chiều là được. Giờ chọn Airport trong danh sách."
+  },
+  {
+   "s": "A",
+   "en": "Got it. It says nine dollars fifty. Does it take cash?",
+   "vi": "Rồi. Máy ghi chín đô năm mươi. Máy có nhận tiền mặt không?"
+  },
+  {
+   "s": "B",
+   "en": "Yes, coins or bills. But only up to twenty dollars.",
+   "vi": "Có, tiền xu hoặc tiền giấy. Nhưng chỉ tới tờ hai mươi đô thôi."
+  },
+  {
+   "s": "A",
+   "en": "I have a twenty. Will it give me change?",
+   "vi": "Tôi có tờ hai mươi. Máy có thối tiền không?"
+  },
+  {
+   "s": "B",
+   "en": "It will. Put it in here, face up.",
+   "vi": "Có. Chị đưa tiền vào đây, mặt phải hướng lên."
+  },
+  {
+   "s": "A",
+   "en": "Oh, it took it! And here's my change.",
+   "vi": "Ồ, máy nhận rồi! Đây là tiền thối."
+  },
+  {
+   "s": "B",
+   "en": "Don't forget your ticket. It's at the bottom, in the tray.",
+   "vi": "Đừng quên vé nhé. Vé ở khay phía dưới."
+  },
+  {
+   "s": "A",
+   "en": "Thank you so much. That's very kind of you.",
+   "vi": "Cảm ơn anh nhiều. Anh tốt bụng quá."
+  },
+  {
+   "s": "B",
+   "en": "No problem. You're all set. It's platform two, in ten minutes.",
+   "vi": "Không có gì. Xong hết rồi đó. Sân ga số hai, mười phút nữa tàu chạy."
+  },
+  {
+   "s": "A",
+   "en": "Platform two. Perfect.",
+   "vi": "Sân ga số hai. Tuyệt quá."
+  },
+  {
+   "s": "B",
+   "en": "Have a safe trip!",
+   "vi": "Chúc chị thượng lộ bình an!"
+  }
+ ],
+ "vocab": [
+  {
+   "w": "Excuse me, do you know how this works?",
+   "pos": "question",
+   "ipa": "/ɪkˈskjuːz miː duː juː noʊ haʊ ðɪs wɜːrks/",
+   "vi": "xin lỗi, bạn có biết dùng cái này không?",
+   "explain": "Câu mở lời lịch sự để nhờ người lạ chỉ cách dùng máy hoặc thiết bị.",
+   "example": "Excuse me, do you know how this works? I want to print one page.",
+   "exampleVi": "Xin lỗi, bạn biết dùng máy này không? Mình muốn in một trang.",
+   "collocations": [
+    "how does this work",
+    "how do I use this",
+    "show me how"
+   ]
+  },
+  {
+   "w": "you need to",
+   "pos": "sentence pattern",
+   "ipa": "/juː niːd tuː/",
+   "vi": "bạn cần phải...",
+   "explain": "Dùng khi hướng dẫn từng bước người khác phải làm gì.",
+   "example": "You need to scan your card before you get on the bus.",
+   "exampleVi": "Bạn cần quẹt thẻ trước khi lên xe buýt.",
+   "collocations": [
+    "first, you need to",
+    "you just need to",
+    "you don't need to"
+   ]
+  },
+  {
+   "w": "Let me show you",
+   "pos": "sentence",
+   "ipa": "/let miː ʃoʊ juː/",
+   "vi": "để mình chỉ cho",
+   "explain": "Câu đề nghị giúp bằng cách làm mẫu cho người kia xem.",
+   "example": "This app is a bit confusing. Let me show you.",
+   "exampleVi": "Ứng dụng này hơi rối. Để mình chỉ cho.",
+   "collocations": [
+    "show you how",
+    "let me help",
+    "I'll show you"
+   ]
+  },
+  {
+   "w": "Press this button",
+   "pos": "sentence",
+   "ipa": "/pres ðɪs ˈbʌtən/",
+   "vi": "bấm nút này",
+   "explain": "Câu hướng dẫn ngắn khi chỉ vào một nút trên máy.",
+   "example": "To call the elevator, press this button.",
+   "exampleVi": "Muốn gọi thang máy thì bấm nút này.",
+   "collocations": [
+    "press the green button",
+    "push the button",
+    "hold down the button"
+   ]
+  },
+  {
+   "w": "one-way",
+   "pos": "adjective",
+   "ipa": "/ˌwʌn ˈweɪ/",
+   "vi": "một chiều",
+   "explain": "Vé chỉ đi một lượt, không có chiều về; vé hai chiều là round trip.",
+   "example": "A one-way ticket to Boston, please.",
+   "exampleVi": "Cho tôi một vé một chiều đi Boston.",
+   "collocations": [
+    "one-way ticket",
+    "round trip",
+    "one-way street"
+   ]
+  },
+  {
+   "w": "Does it take cash?",
+   "pos": "question",
+   "ipa": "/dʌz ɪt teɪk kæʃ/",
+   "vi": "có nhận tiền mặt không?",
+   "explain": "Take ở đây là chấp nhận một hình thức thanh toán.",
+   "example": "The parking machine is broken. Does it take cash?",
+   "exampleVi": "Máy gửi xe bị hỏng. Nó có nhận tiền mặt không?",
+   "collocations": [
+    "take cards",
+    "cash only",
+    "pay by card"
+   ]
+  },
+  {
+   "w": "That's very kind of you",
+   "pos": "phrase",
+   "ipa": "/ðæts ˈveri kaɪnd əv juː/",
+   "vi": "bạn thật tốt bụng",
+   "explain": "Cách cảm ơn lịch sự với người lạ đã giúp mình.",
+   "example": "You carried my bags all the way? That's very kind of you.",
+   "exampleVi": "Anh xách túi giúp tôi suốt đường à? Anh thật tốt bụng.",
+   "collocations": [
+    "kind of you",
+    "so nice of you",
+    "thanks a lot"
+   ]
+  },
+  {
+   "w": "You're all set",
+   "pos": "phrase",
+   "ipa": "/jʊr ɔːl set/",
+   "vi": "xong hết rồi đó",
+   "explain": "Nói khi mọi thứ đã sẵn sàng, người kia có thể đi hoặc bắt đầu.",
+   "example": "Here's your room key. You're all set.",
+   "exampleVi": "Chìa khóa phòng của anh đây. Xong xuôi rồi ạ.",
+   "collocations": [
+    "all set",
+    "ready to go",
+    "good to go"
+   ]
+  },
+  {
+   "w": "Have a safe trip!",
+   "pos": "exclamation",
+   "ipa": "/hæv ə seɪf trɪp/",
+   "vi": "chúc đi đường bình an!",
+   "explain": "Lời chúc khi chia tay người sắp đi xa.",
+   "example": "Have a safe trip! Call me when you land.",
+   "exampleVi": "Đi đường bình an nhé! Hạ cánh thì gọi mình.",
+   "collocations": [
+    "safe travels",
+    "have a good flight",
+    "enjoy your trip"
+   ]
+  }
+ ],
+ "sources": [],
+ "license": {
+  "text": "CC BY 4.0"
+ },
+ "author": "Claude (AI) — batch 5",
+ "createdAt": "2026-12-16",
+ "rev": 1
+}
