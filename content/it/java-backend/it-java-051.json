@@ -136,128 +136,227 @@
  ],
  "vocab": [
   {
+   "w": "peak",
+   "pos": "noun",
+   "ipa": "/piːk/",
+   "vi": "lúc cao điểm, mức đỉnh",
+   "explain": "'At peak' là vào lúc tải cao nhất; cũng là động từ 'peak at' (đạt đỉnh ở mức).",
+   "example": "Quick context: the tracking service handles about four hundred carrier webhooks per second at peak, and for each one it calls three services over REST.",
+   "exampleVi": "Bối cảnh nhanh nhé: tracking service xử lý khoảng bốn trăm webhook từ các hãng vận chuyển mỗi giây lúc cao điểm, và với mỗi webhook nó gọi ba service qua REST.",
+   "collocations": [
+    "at peak",
+    "peak traffic",
+    "peak hours"
+   ]
+  },
+  {
    "w": "coupling",
    "pos": "noun",
    "ipa": "/ˈkʌplɪŋ/",
-   "vi": "sự phụ thuộc chặt giữa các thành phần",
-   "explain": "Mức độ một service phụ thuộc vào service khác; coupling càng chặt thì một bên chậm hay lỗi càng kéo bên kia theo.",
-   "example": "Calling the email service synchronously creates tight coupling between checkout and marketing.",
-   "exampleVi": "Gọi email service một cách đồng bộ tạo ra sự phụ thuộc chặt giữa checkout và marketing.",
+   "vi": "sự phụ thuộc chặt giữa các service",
+   "explain": "'Break the coupling' là tách để service này lỗi không kéo service kia sập theo.",
+   "example": "That's the coupling we want to break.",
+   "exampleVi": "Đó chính là sự phụ thuộc chặt mà mình muốn phá bỏ.",
    "collocations": [
     "tight coupling",
-    "loose coupling",
-    "break the coupling"
-   ]
-  },
-  {
-   "w": "pin down",
-   "pos": "phrasal verb",
-   "ipa": "/pɪn daʊn/",
-   "vi": "chốt lại, xác định rõ",
-   "explain": "Quyết định hoặc làm rõ một chi tiết cụ thể sau khi đã thống nhất hướng chung.",
-   "example": "Before we write any code, let's pin down the exact format of the event.",
-   "exampleVi": "Trước khi viết code, mình chốt lại định dạng chính xác của event đã.",
-   "collocations": [
-    "pin down the details",
-    "hard to pin down",
-    "pin down a date"
-   ]
-  },
-  {
-   "w": "message key",
-   "pos": "noun phrase",
-   "ipa": "/ˈmesɪdʒ kiː/",
-   "vi": "key của message trong Kafka",
-   "explain": "Giá trị đi kèm message, được dùng để chọn partition; các message cùng key luôn vào cùng một partition.",
-   "example": "We chose the customer ID as the message key so each customer's events stay in order.",
-   "exampleVi": "Tụi mình chọn customer ID làm message key để event của từng khách hàng giữ đúng thứ tự.",
-   "collocations": [
-    "choose a message key",
-    "null message key",
-    "key by customer ID"
-   ]
-  },
-  {
-   "w": "up front",
-   "pos": "adverb",
-   "ipa": "/ʌp frʌnt/",
-   "vi": "ngay từ đầu, trước khi bắt đầu",
-   "explain": "Làm hoặc quyết định một việc từ sớm thay vì để sau mới sửa.",
-   "example": "It's cheaper to agree on naming rules up front than to rename forty topics later.",
-   "exampleVi": "Thống nhất quy tắc đặt tên ngay từ đầu rẻ hơn nhiều so với đổi tên bốn mươi topic về sau.",
-   "collocations": [
-    "decide up front",
-    "pay up front",
-    "plan it up front"
+    "break the coupling",
+    "loose coupling"
    ]
   },
   {
    "w": "headroom",
    "pos": "noun",
    "ipa": "/ˈhedruːm/",
-   "vi": "dư địa, khoảng dự phòng",
-   "explain": "Phần năng lực còn dư so với tải hiện tại để chịu được tăng trưởng hoặc đột biến.",
-   "example": "The cluster runs at forty percent CPU, which gives us plenty of headroom for the holiday peak.",
-   "exampleVi": "Cluster đang chạy ở bốn mươi phần trăm CPU, nên còn nhiều dư địa cho đợt cao điểm mùa lễ.",
+   "vi": "dư địa, phần công suất dự phòng",
+   "explain": "Nghĩa gốc là khoảng trống trên đầu; trong capacity planning là phần dư để chịu tải tăng.",
+   "example": "Four hundred at peak means eight consumers, so I'd go with twenty-four partitions to leave headroom.",
+   "exampleVi": "Cao điểm bốn trăm thì cần tám consumer, nên mình chọn hai mươi bốn partition để còn dư địa.",
    "collocations": [
     "leave headroom",
     "enough headroom",
-    "headroom for growth"
+    "capacity headroom"
    ]
   },
   {
-   "w": "replication factor",
-   "pos": "noun phrase",
-   "ipa": "/ˌreplɪˈkeɪʃən ˈfæktər/",
-   "vi": "hệ số nhân bản",
-   "explain": "Số bản sao của mỗi partition được lưu trên các broker khác nhau để không mất dữ liệu khi một broker hỏng.",
-   "example": "With a replication factor of one, losing a single broker means losing data.",
-   "exampleVi": "Với replication factor bằng một, mất một broker là mất dữ liệu.",
+   "w": "durability",
+   "pos": "noun",
+   "ipa": "/ˌdʊrəˈbɪləti/",
+   "vi": "độ bền dữ liệu (không bị mất)",
+   "explain": "Chữ D trong ACID: dữ liệu đã ghi thì không mất khi sự cố; nghĩa thường là độ bền của đồ vật.",
+   "example": "What about durability?",
+   "exampleVi": "Còn độ bền dữ liệu thì sao?",
    "collocations": [
-    "replication factor of three",
-    "increase the replication factor"
+    "data durability",
+    "durability guarantee",
+    "durable storage"
    ]
   },
   {
-   "w": "push back",
-   "pos": "phrasal verb",
-   "ipa": "/pʊʃ bæk/",
-   "vi": "phản đối, không đồng ý ngay",
-   "explain": "Lịch sự đưa ra ý kiến ngược lại hoặc yêu cầu xem xét lại một đề xuất.",
-   "example": "I had to push back on the deadline because the migration needed more testing.",
-   "exampleVi": "Mình phải phản đối deadline vì migration cần test thêm.",
+   "w": "explicitly",
+   "pos": "adverb",
+   "ipa": "/ɪkˈsplɪsɪtli/",
+   "vi": "một cách rõ ràng, tường minh",
+   "explain": "Trong cấu hình là ghi rõ giá trị ra thay vì dựa vào mặc định; ngược lại là 'implicitly'.",
+   "example": "Acks all is the client default now, but I'd still set it explicitly.",
+   "exampleVi": "Acks all giờ là mặc định của client rồi, nhưng mình vẫn muốn set rõ ràng.",
    "collocations": [
-    "push back on",
-    "push back a bit",
-    "get push-back"
+    "set it explicitly",
+    "explicitly configure",
+    "explicit setting"
    ]
   },
   {
-   "w": "keep it lean",
-   "pos": "expression",
-   "ipa": "/kiːp ɪt liːn/",
-   "vi": "giữ cho gọn nhẹ",
-   "explain": "Chỉ giữ những gì thật sự cần, tránh thêm thứ thừa làm hệ thống nặng nề.",
-   "example": "The first version only needs three endpoints, so let's keep it lean.",
-   "exampleVi": "Bản đầu chỉ cần ba endpoint thôi, nên mình giữ nó gọn nhẹ nhé.",
+   "w": "acknowledge",
+   "pos": "verb",
+   "ipa": "/əkˈnɑːlɪdʒ/",
+   "vi": "xác nhận đã nhận (request, message)",
+   "explain": "Trong hệ thống là trả lời 'đã nhận' (ack); nghĩa thường là thừa nhận, ghi nhận.",
+   "example": "We only acknowledge the webhook after the broker confirms the write.",
+   "exampleVi": "Mình chỉ xác nhận webhook sau khi broker xác nhận đã ghi xong.",
    "collocations": [
-    "keep it lean",
-    "a lean payload",
-    "lean and simple"
+    "acknowledge the message",
+    "acknowledge receipt",
+    "acknowledge the alert"
    ]
   },
   {
    "w": "retention",
    "pos": "noun",
    "ipa": "/rɪˈtenʃən/",
-   "vi": "thời gian lưu giữ dữ liệu",
-   "explain": "Khoảng thời gian Kafka giữ lại message trong topic trước khi xóa.",
-   "example": "We raised the retention on the audit topic to ninety days for compliance.",
-   "exampleVi": "Tụi mình tăng retention của topic audit lên chín mươi ngày để đáp ứng quy định.",
+   "vi": "retention, thời gian giữ dữ liệu",
+   "explain": "Với Kafka topic là dữ liệu được giữ bao lâu trước khi bị xóa; trong kinh doanh còn là giữ chân khách hàng.",
+   "example": "Let's start with fourteen days of retention and revisit with analytics.",
+   "exampleVi": "Tạm thời để retention mười bốn ngày rồi bàn lại với analytics.",
    "collocations": [
     "retention period",
     "seven days of retention",
-    "increase retention"
+    "customer retention"
+   ]
+  },
+  {
+   "w": "timed out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌtaɪmd ˈaʊt/",
+   "vi": "bị timeout, hết thời gian chờ",
+   "explain": "Động từ 'time out': request/handler không xong trong thời gian cho phép nên bị ngắt.",
+   "example": "And last Friday analytics slowed down, the webhook handler timed out, and the carriers kept retrying.",
+   "exampleVi": "Mà thứ Sáu tuần trước analytics bị chậm, webhook handler bị timeout, rồi các hãng vận chuyển cứ gửi lại liên tục.",
+   "collocations": [
+    "the request timed out",
+    "time out after five seconds",
+    "connection timed out"
+   ]
+  },
+  {
+   "w": "pin down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpɪn ˈdaʊn/",
+   "vi": "chốt lại, xác định rõ",
+   "explain": "Làm cho một chi tiết trở nên cụ thể, chắc chắn; cũng dùng 'pin down the cause' là xác định nguyên nhân.",
+   "example": "Let's pin down the topic first.",
+   "exampleVi": "Trước tiên chốt lại topic đã.",
+   "collocations": [
+    "pin down the details",
+    "pin down the cause",
+    "hard to pin down"
+   ]
+  },
+  {
+   "w": "Not that I know of",
+   "pos": "response",
+   "ipa": "/ˌnɑːt ðət aɪ ˈnoʊ əv/",
+   "vi": "Theo mình biết thì không",
+   "explain": "Câu trả lời 'không' nhưng chừa khả năng mình chưa biết hết; rất tự nhiên trong hội thoại.",
+   "example": "Not that I know of.",
+   "exampleVi": "Theo mình biết thì không.",
+   "collocations": [
+    "not as far as I know",
+    "not that I'm aware of",
+    "as far as I know"
+   ]
+  },
+  {
+   "w": "up front",
+   "pos": "phrase",
+   "ipa": "/ˌʌp ˈfrʌnt/",
+   "vi": "ngay từ đầu, trước",
+   "explain": "Làm hoặc tính trước khi bắt đầu; 'pay up front' là trả tiền trước.",
+   "example": "We can add partitions later, but that sends existing keys to different partitions, so I'd rather size it properly up front.",
+   "exampleVi": "Sau này thêm partition được, nhưng làm vậy sẽ đẩy các key đang có sang partition khác, nên mình muốn tính đúng kích thước ngay từ đầu.",
+   "collocations": [
+    "decide up front",
+    "pay up front",
+    "up-front cost"
+   ]
+  },
+  {
+   "w": "replication factor",
+   "pos": "collocation",
+   "ipa": "/ˌreplɪˈkeɪʃən ˌfæktər/",
+   "vi": "replication factor, số bản sao của mỗi partition",
+   "explain": "Số broker giữ bản sao dữ liệu; replication factor ba nghĩa là mỗi partition có ba bản.",
+   "example": "Replication factor three, minimum in-sync replicas two, and the producer uses acks all.",
+   "exampleVi": "Replication factor là ba, min in-sync replicas là hai, và producer dùng acks all.",
+   "collocations": [
+    "in-sync replicas",
+    "replication factor of three",
+    "acks all"
+   ]
+  },
+  {
+   "w": "push back",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpʊʃ ˈbæk/",
+   "vi": "phản đối, không đồng ý (một cách lịch sự)",
+   "explain": "Trong họp hay review, 'push back on X' là phản biện X; còn có nghĩa lùi lịch (push back the deadline).",
+   "example": "I'd push back a bit on the payload, though.",
+   "exampleVi": "Nhưng mình hơi phản đối phần payload.",
+   "collocations": [
+    "push back on a request",
+    "push back the deadline",
+    "get pushback"
+   ]
+  },
+  {
+   "w": "keep it lean",
+   "pos": "expression",
+   "ipa": "/ˌkiːp ɪt ˈliːn/",
+   "vi": "giữ nó gọn nhẹ",
+   "explain": "'Lean' là gọn, không thừa; dùng cho payload, team, quy trình.",
+   "example": "Good, keep it lean.",
+   "exampleVi": "Tốt, cứ giữ nó gọn nhẹ.",
+   "collocations": [
+    "keep it simple",
+    "a lean payload",
+    "lean process"
+   ]
+  },
+  {
+   "w": "from day one",
+   "pos": "idiom",
+   "ipa": "/frəm ˌdeɪ ˈwʌn/",
+   "vi": "ngay từ ngày đầu",
+   "explain": "Nhấn mạnh nên làm việc gì đó ngay khi bắt đầu, không để sau.",
+   "example": "And put a schema on it from day one, so a producer change can't silently break billing.",
+   "exampleVi": "Và áp schema ngay từ ngày đầu, để một thay đổi ở producer không âm thầm làm hỏng billing.",
+   "collocations": [
+    "right from day one",
+    "since day one",
+    "plan it from day one"
+   ]
+  },
+  {
+   "w": "write up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌraɪt ˈʌp/",
+   "vi": "viết thành tài liệu hoàn chỉnh",
+   "explain": "'Write up a design doc' là viết lại đầy đủ những gì đã thống nhất; danh từ là 'a write-up'.",
+   "example": "I'll write up the design doc today and create the topic in staging with a load test by Thursday.",
+   "exampleVi": "Hôm nay mình sẽ viết design doc và tạo topic trên staging kèm load test trước thứ Năm.",
+   "collocations": [
+    "write up the notes",
+    "write up a proposal",
+    "a quick write-up"
    ]
   }
  ],

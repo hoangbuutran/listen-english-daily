@@ -122,31 +122,45 @@
  ],
  "vocab": [
   {
-   "w": "Sorry, could you say that again",
-   "pos": "expression",
-   "ipa": "/ˈsɑːri kʊd juː seɪ ðæt əˈɡen/",
-   "vi": "xin lỗi, bạn nói lại được không?",
-   "explain": "Câu lịch sự để nhờ người khác nhắc lại khi mình nghe không kịp.",
-   "example": "Sorry, could you say that again? The music is loud.",
-   "exampleVi": "Xin lỗi, bạn nói lại được không? Nhạc to quá.",
+   "w": "homework",
+   "pos": "noun",
+   "ipa": "/ˈhoʊmwɜːrk/",
+   "vi": "bài tập về nhà",
+   "explain": "Danh từ không đếm được: không nói \"a homework\" hay \"homeworks\".",
+   "example": "It's the last day to give me your homework.",
+   "exampleVi": "Là ngày cuối cùng để nộp bài cho thầy.",
    "collocations": [
-    "could you say that again",
-    "could you repeat that",
-    "say it one more time"
+    "do homework",
+    "give homework",
+    "homework for Thursday"
    ]
   },
   {
-   "w": "Could you slow down a little",
-   "pos": "expression",
-   "ipa": "/kʊd juː sloʊ daʊn ə ˈlɪtəl/",
-   "vi": "bạn nói chậm lại chút được không?",
-   "explain": "Slow down là chậm lại; a little làm câu nhẹ nhàng hơn.",
-   "example": "Could you slow down a little? I'm writing it down.",
-   "exampleVi": "Bạn nói chậm lại chút được không? Mình đang ghi lại.",
+   "w": "exercises",
+   "pos": "noun (plural)",
+   "ipa": "/ˈeksərsaɪzɪz/",
+   "vi": "bài tập (trong sách)",
+   "explain": "Ở đây là bài tập trong sách; \"exercise\" còn là tập thể dục.",
+   "example": "Page forty-two, exercises one to five.",
+   "exampleVi": "Trang bốn mươi hai, bài một đến năm.",
    "collocations": [
-    "slow down",
-    "speak more slowly",
-    "a little slower"
+    "exercises one to five",
+    "do the exercises",
+    "grammar exercises"
+   ]
+  },
+  {
+   "w": "excited",
+   "pos": "adjective",
+   "ipa": "/ɪkˈsaɪtɪd/",
+   "vi": "hào hứng, phấn khích",
+   "explain": "Chỉ cảm xúc của người; \"exciting\" là sự việc gây hào hứng.",
+   "example": "I talk fast when I'm excited.",
+   "exampleVi": "Thầy hào hứng là nói nhanh.",
+   "collocations": [
+    "get excited",
+    "excited about",
+    "so excited"
    ]
   },
   {
@@ -154,97 +168,148 @@
    "pos": "noun",
    "ipa": "/ˈdedlaɪn/",
    "vi": "hạn chót",
-   "explain": "Ngày hoặc giờ cuối cùng phải xong một việc.",
-   "example": "The deadline for the form is next Monday.",
-   "exampleVi": "Hạn chót nộp mẫu đơn là thứ Hai tuần sau.",
+   "explain": "Thời điểm cuối cùng phải nộp hoặc xong việc; rất hay dùng ở trường và công sở.",
+   "example": "So, the deadline is Thursday.",
+   "exampleVi": "Vậy nhé, hạn chót là thứ Năm.",
    "collocations": [
     "meet the deadline",
     "miss the deadline",
-    "a tight deadline"
+    "the deadline is Thursday"
+   ]
+  },
+  {
+   "w": "spell",
+   "pos": "verb",
+   "ipa": "/spel/",
+   "vi": "đánh vần, viết (từ)",
+   "explain": "Hỏi cách viết một từ: \"How do you spell...?\"",
+   "example": "How do you spell that?",
+   "exampleVi": "Từ đó viết thế nào ạ?",
+   "collocations": [
+    "spell your name",
+    "how do you spell it?",
+    "spell it out"
+   ]
+  },
+  {
+   "w": "board",
+   "pos": "noun",
+   "ipa": "/bɔːrd/",
+   "vi": "bảng (trong lớp)",
+   "explain": "Bảng trong lớp học; \"on board\" lại có nghĩa là ở trên tàu/xe.",
+   "example": "I'll write it on the board.",
+   "exampleVi": "Thầy viết lên bảng nhé.",
+   "collocations": [
+    "write it on the board",
+    "whiteboard",
+    "look at the board"
+   ]
+  },
+  {
+   "w": "scary",
+   "pos": "adjective",
+   "ipa": "/ˈskeri/",
+   "vi": "đáng sợ",
+   "explain": "Chỉ sự việc gây sợ; người thấy sợ thì dùng \"scared\".",
+   "example": "A bit scary, too!",
+   "exampleVi": "Mà hơi đáng sợ nữa!",
+   "collocations": [
+    "a bit scary",
+    "scary movie",
+    "really scary"
+   ]
+  },
+  {
+   "w": "could you say that again",
+   "pos": "sentence pattern",
+   "ipa": "/ˌkʊd juː ˌseɪ ðæt əˈɡen/",
+   "vi": "bạn nói lại được không?",
+   "explain": "Cách lịch sự nhờ người khác nhắc lại khi mình nghe chưa kịp.",
+   "example": "Sorry, could you say that again?",
+   "exampleVi": "Em xin lỗi, thầy nói lại được không ạ?",
+   "collocations": [
+    "sorry, could you repeat that?",
+    "say that again"
+   ]
+  },
+  {
+   "w": "slow down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌsloʊ ˈdaʊn/",
+   "vi": "chậm lại",
+   "explain": "Dùng cho tốc độ nói, đi, làm việc.",
+   "example": "Could you slow down a little?",
+   "exampleVi": "Thầy nói chậm lại một chút được không ạ?",
+   "collocations": [
+    "slow down a little",
+    "please slow down",
+    "speak slowly"
    ]
   },
   {
    "w": "What does that mean",
-   "pos": "expression",
-   "ipa": "/wʌt dʌz ðæt miːn/",
+   "pos": "sentence pattern",
+   "ipa": "/ˌwʌt dʌz ðæt ˈmiːn/",
    "vi": "nghĩa là gì vậy?",
-   "explain": "Hỏi nghĩa của một từ hay câu mình chưa hiểu.",
-   "example": "My friend said 'chill out'. What does that mean?",
-   "exampleVi": "Bạn mình nói 'chill out'. Nghĩa là gì vậy?",
+   "explain": "Hỏi nghĩa một từ mới; có thể nói \"What does X mean?\".",
+   "example": "What does that mean?",
+   "exampleVi": "Nghĩa là gì vậy thầy?",
    "collocations": [
-    "what does that mean",
-    "what does this word mean",
-    "what do you mean"
+    "what does this word mean?",
+    "what do you mean?"
    ]
   },
   {
-   "w": "How do you spell that",
-   "pos": "expression",
-   "ipa": "/haʊ duː juː spel ðæt/",
-   "vi": "từ đó đánh vần / viết thế nào?",
-   "explain": "Nhờ người khác đánh vần một từ hoặc một cái tên.",
-   "example": "Your last name is Nguyen? How do you spell that?",
-   "exampleVi": "Họ của bạn là Nguyễn à? Viết thế nào nhỉ?",
+   "w": "too late",
+   "pos": "collocation",
+   "ipa": "/ˌtuː ˈleɪt/",
+   "vi": "quá trễ",
+   "explain": "\"Too\" mang nghĩa quá mức, không chấp nhận được.",
+   "example": "So Thursday is okay, but Friday is too late?",
+   "exampleVi": "Vậy thứ Năm thì được, còn thứ Sáu là trễ ạ?",
    "collocations": [
-    "how do you spell that",
-    "spell your name",
-    "spell it for me"
+    "too late for",
+    "it's never too late",
+    "too early"
    ]
   },
   {
    "w": "Is that right",
    "pos": "expression",
-   "ipa": "/ɪz ðæt raɪt/",
-   "vi": "đúng không?",
-   "explain": "Nhắc lại thông tin để kiểm tra mình hiểu đúng.",
-   "example": "The class starts at seven. Is that right?",
-   "exampleVi": "Lớp bắt đầu lúc bảy giờ. Đúng không?",
+   "ipa": "/ˌɪz ðæt ˈraɪt/",
+   "vi": "đúng không ạ?",
+   "explain": "Dùng sau khi nhắc lại thông tin để kiểm tra mình hiểu đúng.",
+   "example": "Is that right?",
+   "exampleVi": "Đúng không ạ?",
    "collocations": [
-    "is that right?",
     "that's right",
-    "am I right?"
+    "is that correct?"
    ]
   },
   {
    "w": "fair enough",
-   "pos": "expression",
-   "ipa": "/fer ɪˈnʌf/",
-   "vi": "cũng đúng, hợp lý",
-   "explain": "Câu đồng ý rằng ý kiến của người kia là hợp lý.",
-   "example": "You want to rest first? Fair enough.",
-   "exampleVi": "Bạn muốn nghỉ trước à? Cũng hợp lý.",
+   "pos": "response",
+   "ipa": "/ˌfer ɪˈnʌf/",
+   "vi": "cũng đúng, có lý",
+   "explain": "Chấp nhận ý kiến của người khác là hợp lý.",
+   "example": "Ha, fair enough.",
+   "exampleVi": "Ha, cũng đúng.",
    "collocations": [
-    "fair enough",
     "that's fair",
-    "you have a point"
+    "fair point"
    ]
   },
   {
    "w": "Got it",
-   "pos": "expression",
-   "ipa": "/ɡɑːt ɪt/",
+   "pos": "response",
+   "ipa": "/ˈɡɑːt ɪt/",
    "vi": "hiểu rồi",
-   "explain": "Câu ngắn, thân mật để nói mình đã hiểu.",
-   "example": "Turn left at the bank? Got it.",
-   "exampleVi": "Rẽ trái ở ngân hàng à? Hiểu rồi.",
+   "explain": "Thân mật, nghĩa là đã hiểu hoặc đã ghi nhận.",
+   "example": "Got it.",
+   "exampleVi": "Em hiểu rồi.",
    "collocations": [
-    "got it",
-    "I get it",
-    "I see"
-   ]
-  },
-  {
-   "w": "Thank you so much",
-   "pos": "expression",
-   "ipa": "/θæŋk juː soʊ mʌtʃ/",
-   "vi": "cảm ơn rất nhiều",
-   "explain": "Lời cảm ơn mạnh hơn thank you.",
-   "example": "Thank you so much for the ride home.",
-   "exampleVi": "Cảm ơn bạn rất nhiều vì đã chở mình về.",
-   "collocations": [
-    "thank you so much",
-    "thanks a lot",
-    "I really appreciate it"
+    "I got it",
+    "got it, thanks"
    ]
   }
  ],

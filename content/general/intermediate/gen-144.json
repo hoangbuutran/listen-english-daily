@@ -127,27 +127,125 @@
  ],
  "vocab": [
   {
+   "w": "shelter",
+   "pos": "noun",
+   "ipa": "/ˈʃeltər/",
+   "vi": "trại cứu hộ (động vật)",
+   "explain": "Nơi nuôi chó mèo bị bỏ rơi chờ người nhận nuôi; nghĩa chung là nơi trú ẩn.",
+   "example": "He's at the shelter near my office, and he needs a home.",
+   "exampleVi": "Nó ở trại cứu hộ gần chỗ em làm, đang cần người nhận nuôi.",
+   "collocations": [
+    "an animal shelter",
+    "adopt from a shelter",
+    "a homeless shelter"
+   ]
+  },
+  {
+   "w": "adorable",
+   "pos": "adjective",
+   "ipa": "/əˈdɔːrəbəl/",
+   "vi": "đáng yêu, dễ thương",
+   "explain": "Mạnh hơn 'cute', hay dùng cho em bé, thú cưng.",
+   "example": "Oh, he's adorable.",
+   "exampleVi": "Ôi, dễ thương quá.",
+   "collocations": [
+    "an adorable puppy",
+    "absolutely adorable",
+    "look adorable"
+   ]
+  },
+  {
+   "w": "house-trained",
+   "pos": "adjective",
+   "ipa": "/ˈhaʊs treɪnd/",
+   "vi": "đã được dạy đi vệ sinh đúng chỗ",
+   "explain": "Dùng cho thú cưng biết đi vệ sinh ngoài nhà hoặc đúng chỗ; Mỹ hay nói 'housebroken'.",
+   "example": "He's three, he's house-trained, and apparently he loves people.",
+   "exampleVi": "Nó ba tuổi, đã được dạy đi vệ sinh đúng chỗ, và nghe nói rất quấn người.",
+   "collocations": [
+    "fully house-trained",
+    "house-train a puppy",
+    "housebroken"
+   ]
+  },
+  {
+   "w": "apparently",
+   "pos": "adverb",
+   "ipa": "/əˈpærəntli/",
+   "vi": "nghe nói, có vẻ như",
+   "explain": "Dùng khi nói điều mình nghe người khác kể, chưa tự kiểm chứng.",
+   "example": "He's three, he's house-trained, and apparently he loves people.",
+   "exampleVi": "Nó ba tuổi, đã được dạy đi vệ sinh đúng chỗ, và nghe nói rất quấn người.",
+   "collocations": [
+    "apparently not",
+    "apparently so",
+    "apparently, he's moving"
+   ]
+  },
+  {
+   "w": "landlord",
+   "pos": "noun",
+   "ipa": "/ˈlændlɔːrd/",
+   "vi": "chủ nhà (cho thuê)",
+   "explain": "Người cho thuê nhà; nếu là nữ có thể nói 'landlady', người thuê là 'tenant'.",
+   "example": "On the other hand, the landlord might not even allow pets.",
+   "exampleVi": "Nhưng mặt khác, chủ nhà chưa chắc đã cho nuôi thú cưng.",
+   "collocations": [
+    "ask the landlord",
+    "landlord and tenant",
+    "a strict landlord"
+   ]
+  },
+  {
+   "w": "foster",
+   "pos": "verb",
+   "ipa": "/ˈfɑːstər/",
+   "vi": "nhận nuôi tạm",
+   "explain": "Chăm sóc thú cưng hoặc trẻ em trong một thời gian, chưa nhận nuôi hẳn ('adopt').",
+   "example": "What if we fostered him first?",
+   "exampleVi": "Hay mình nhận nuôi tạm trước?",
+   "collocations": [
+    "foster a dog",
+    "foster parents",
+    "foster care"
+   ]
+  },
+  {
+   "w": "cope",
+   "pos": "verb",
+   "ipa": "/koʊp/",
+   "vi": "thích nghi, chịu được",
+   "explain": "'Cope with' là xoay xở được với hoàn cảnh khó; dùng cho người và vật nuôi.",
+   "example": "We'd find out if he copes with the flat.",
+   "exampleVi": "Mình sẽ biết nó có quen được với căn hộ không.",
+   "collocations": [
+    "cope with stress",
+    "cope well",
+    "can't cope"
+   ]
+  },
+  {
    "w": "in two minds",
    "pos": "idiom",
    "ipa": "/ɪn tuː maɪndz/",
    "vi": "phân vân, lưỡng lự",
-   "explain": "Chưa quyết được vì thấy cả hai lựa chọn đều có lý (cách nói kiểu Anh).",
-   "example": "I'm in two minds about the new job. The pay is good, but it's far.",
-   "exampleVi": "Mình đang phân vân về công việc mới. Lương thì tốt, nhưng xa quá.",
+   "explain": "Chưa quyết được giữa hai lựa chọn; người Mỹ hay nói 'of two minds'.",
+   "example": "But I'm in two minds about it.",
+   "exampleVi": "Nhưng anh vẫn còn phân vân.",
    "collocations": [
-    "be in two minds about",
-    "still in two minds",
-    "torn between"
+    "in two minds about something",
+    "of two minds",
+    "can't make up my mind"
    ]
   },
   {
    "w": "the thing is",
-   "pos": "sentence starter",
+   "pos": "sentence pattern",
    "ipa": "/ðə θɪŋ ɪz/",
    "vi": "vấn đề là",
-   "explain": "Mở đầu khi sắp nói lý do hoặc khó khăn chính.",
-   "example": "I'd love to come. The thing is, I have to work on Saturday.",
-   "exampleVi": "Mình rất muốn đi. Vấn đề là thứ Bảy mình phải làm.",
+   "explain": "Dùng để đưa ra lý do hoặc khó khăn chính, thường trước một lời phản đối nhẹ.",
+   "example": "The thing is, our flat is tiny, and we're both out of the house ten hours a day.",
+   "exampleVi": "Vấn đề là căn hộ mình bé tí, mà ngày nào hai đứa cũng ra khỏi nhà mười tiếng.",
    "collocations": [
     "the thing is that",
     "the problem is",
@@ -156,86 +254,72 @@
   },
   {
    "w": "I see your point, but",
-   "pos": "sentence starter",
+   "pos": "sentence pattern",
    "ipa": "/aɪ siː jʊr pɔɪnt bʌt/",
-   "vi": "tôi hiểu ý bạn, nhưng",
-   "explain": "Ghi nhận ý người kia trước khi đưa ra ý khác.",
-   "example": "I see your point, but the train is still cheaper than flying.",
-   "exampleVi": "Mình hiểu ý bạn, nhưng đi tàu vẫn rẻ hơn đi máy bay.",
+   "vi": "tôi hiểu ý anh/chị, nhưng",
+   "explain": "Công nhận ý người kia trước khi đưa ra ý trái lại; giúp tranh luận nhẹ nhàng.",
+   "example": "I see your point, but I work from home on Wednesdays and Fridays now.",
+   "exampleVi": "Em hiểu ý anh, nhưng giờ thứ Tư với thứ Sáu em làm ở nhà mà.",
    "collocations": [
     "I take your point",
     "that's a fair point",
-    "you have a point"
+    "I see what you mean"
+   ]
+  },
+  {
+   "w": "on his own",
+   "pos": "collocation",
+   "ipa": "/ɑːn hɪz oʊn/",
+   "vi": "một mình",
+   "explain": "'On one's own' là một mình, không có ai bên cạnh, hoặc tự làm không cần giúp.",
+   "example": "He'd be on his own all day.",
+   "exampleVi": "Nó sẽ ở một mình cả ngày.",
+   "collocations": [
+    "on my own",
+    "live on your own",
+    "do it on your own"
    ]
   },
   {
    "w": "on the other hand",
-   "pos": "linking phrase",
+   "pos": "expression",
    "ipa": "/ɑːn ði ˈʌðər hænd/",
    "vi": "mặt khác",
-   "explain": "Dùng để đưa ra mặt ngược lại của vấn đề.",
-   "example": "The city is exciting. On the other hand, it's really expensive.",
-   "exampleVi": "Thành phố thì sôi động. Mặt khác, nó lại rất đắt đỏ.",
+   "explain": "Đưa ra một khía cạnh trái ngược để cân nhắc hai mặt của vấn đề.",
+   "example": "On the other hand, the landlord might not even allow pets.",
+   "exampleVi": "Nhưng mặt khác, chủ nhà chưa chắc đã cho nuôi thú cưng.",
    "collocations": [
     "on the one hand",
     "but on the other hand",
-    "then again"
+    "however"
    ]
   },
   {
    "w": "if you ask me",
-   "pos": "sentence starter",
+   "pos": "expression",
    "ipa": "/ɪf juː æsk miː/",
    "vi": "theo tôi thì",
-   "explain": "Mở đầu khi nói ý kiến riêng của mình, kể cả khi người kia chưa hỏi.",
-   "example": "If you ask me, that film was far too long.",
-   "exampleVi": "Theo mình thì bộ phim đó dài quá.",
+   "explain": "Mở đầu khi nêu ý kiến cá nhân, giọng thân mật và khá chắc chắn.",
+   "example": "If you ask me, there's never a perfect time.",
+   "exampleVi": "Theo em thì chẳng bao giờ có lúc nào hoàn hảo đâu.",
    "collocations": [
     "in my opinion",
-    "personally",
-    "if you want my opinion"
+    "if you ask me, ...",
+    "personally"
    ]
   },
   {
-   "w": "what if we",
-   "pos": "suggestion",
-   "ipa": "/wʌt ɪf wiː/",
-   "vi": "hay là mình …",
-   "explain": "Đưa ra gợi ý một cách nhẹ nhàng, mở để bàn tiếp.",
-   "example": "What if we left a bit earlier to miss the traffic?",
-   "exampleVi": "Hay là mình đi sớm hơn chút để tránh kẹt xe?",
+   "w": "rush it",
+   "pos": "collocation",
+   "ipa": "/rʌʃ ɪt/",
+   "vi": "vội vàng (quyết định)",
+   "explain": "Làm hoặc quyết định quá nhanh, chưa suy nghĩ kỹ; hay nói 'Don't rush it.'",
+   "example": "I don't want to rush it and then have to give him back.",
+   "exampleVi": "Anh không muốn vội vàng rồi lại phải trả nó về.",
    "collocations": [
-    "what if we tried",
-    "what if we just",
-    "how about we"
-   ]
-  },
-  {
-   "w": "foster",
-   "pos": "verb",
-   "ipa": "/ˈfɑːstər/",
-   "vi": "nhận nuôi tạm",
-   "explain": "Chăm sóc một con vật hoặc đứa trẻ trong một thời gian, chưa nhận nuôi chính thức.",
-   "example": "My sister fosters kittens until they find a permanent home.",
-   "exampleVi": "Chị mình nhận nuôi tạm mèo con cho đến khi chúng có chủ mới.",
-   "collocations": [
-    "foster a dog",
-    "foster family",
-    "foster parents"
-   ]
-  },
-  {
-   "w": "that makes sense",
-   "pos": "response",
-   "ipa": "/ðæt meɪks sens/",
-   "vi": "vậy hợp lý đấy",
-   "explain": "Đồng ý vì thấy ý kiến hoặc lời giải thích có lý.",
-   "example": "You took the bus because of the rain? That makes sense.",
-   "exampleVi": "Bạn đi xe buýt vì trời mưa à? Vậy cũng hợp lý.",
-   "collocations": [
-    "it makes sense to",
-    "doesn't make sense",
-    "makes perfect sense"
+    "don't rush it",
+    "rush into a decision",
+    "take your time"
    ]
   },
   {
@@ -243,27 +327,13 @@
    "pos": "idiom",
    "ipa": "/sliːp ɑːn ɪt/",
    "vi": "để qua đêm suy nghĩ thêm",
-   "explain": "Hoãn quyết định đến hôm sau để có thời gian nghĩ kỹ.",
-   "example": "Don't sign the contract today. Sleep on it and call them tomorrow.",
-   "exampleVi": "Đừng ký hợp đồng hôm nay. Để qua đêm suy nghĩ rồi mai gọi họ.",
+   "explain": "Chưa quyết ngay, để đến hôm sau suy nghĩ lại; dùng cho quyết định quan trọng.",
+   "example": "Let's sleep on it.",
+   "exampleVi": "Để qua đêm nay suy nghĩ đã.",
    "collocations": [
     "let me sleep on it",
-    "sleep on the idea",
-    "think it over"
-   ]
-  },
-  {
-   "w": "house-trained",
-   "pos": "adjective",
-   "ipa": "/ˈhaʊs treɪnd/",
-   "vi": "đã được dạy đi vệ sinh đúng chỗ",
-   "explain": "Nói về thú cưng đã biết đi vệ sinh ở ngoài hoặc đúng chỗ, không làm bẩn nhà.",
-   "example": "Our puppy isn't house-trained yet, so we're cleaning the floor a lot.",
-   "exampleVi": "Chó con nhà mình chưa biết đi vệ sinh đúng chỗ, nên lau sàn suốt.",
-   "collocations": [
-    "fully house-trained",
-    "house-train a puppy",
-    "potty-trained"
+    "think it over",
+    "decide tomorrow"
    ]
   }
  ],

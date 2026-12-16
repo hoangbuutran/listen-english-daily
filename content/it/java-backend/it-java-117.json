@@ -141,143 +141,213 @@
  ],
  "vocab": [
   {
-   "w": "I like where this is going",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈlaɪk wer ðɪs ɪz ˈɡoʊɪŋ/",
-   "vi": "tôi thấy hướng đi này ổn",
-   "explain": "Lời khen mở đầu khi review, cho thấy mình ủng hộ hướng làm dù còn góp ý.",
-   "example": "I like where this is going, but the error messages need work.",
-   "exampleVi": "Mình thấy hướng đi này ổn, nhưng thông báo lỗi cần sửa thêm.",
+   "w": "canonical",
+   "pos": "adjective",
+   "ipa": "/kəˈnɑːnɪkəl/",
+   "vi": "chuẩn, chính tắc",
+   "explain": "Trong Java, \"canonical constructor\" của record là constructor nhận đủ mọi field; nói chung là \"dạng chuẩn được công nhận\".",
+   "example": "It just calls the canonical constructor instead of setters.",
+   "exampleVi": "Nó chỉ gọi canonical constructor thay vì setter thôi.",
    "collocations": [
-    "where this is going",
-    "on the right track",
-    "a good direction"
+    "canonical constructor",
+    "canonical form",
+    "canonical name"
    ]
   },
   {
-   "w": "Have you thought about",
-   "pos": "phrase",
-   "ipa": "/hæv juː ˈθɔːt əˌbaʊt/",
-   "vi": "bạn đã nghĩ tới ... chưa?",
-   "explain": "Cách gợi ý nhẹ nhàng, dưới dạng câu hỏi thay vì ra lệnh.",
-   "example": "Have you thought about caching the result?",
-   "exampleVi": "Bạn đã nghĩ tới việc cache kết quả chưa?",
+   "w": "painful",
+   "pos": "adjective",
+   "ipa": "/ˈpeɪnfəl/",
+   "vi": "cực, mệt, khổ sở",
+   "explain": "Trong công việc chỉ việc tẻ nhạt, mất công, dễ lỗi; nghĩa đen là \"đau\".",
+   "example": "Copying them by hand every time would be painful.",
+   "exampleVi": "Lần nào cũng copy bằng tay thì cực lắm.",
+   "collocations": [
+    "painful to maintain",
+    "a painful migration",
+    "painfully slow"
+   ]
+  },
+  {
+   "w": "scary",
+   "pos": "adjective",
+   "ipa": "/ˈskeri/",
+   "vi": "đáng sợ",
+   "explain": "Dùng thân mật cho thay đổi có rủi ro cao; \"less scary\" là bớt rủi ro, bớt ngại.",
+   "example": "Then converting them is much less scary.",
+   "exampleVi": "Vậy thì chuyển đổi đỡ đáng sợ hơn nhiều.",
+   "collocations": [
+    "less scary",
+    "a scary change",
+    "sounds scary"
+   ]
+  },
+  {
+   "w": "messy",
+   "pos": "adjective",
+   "ipa": "/ˈmesi/",
+   "vi": "rối, lộn xộn",
+   "explain": "Dùng cho code hay tình huống khó theo dõi; \"get messy\" là trở nên rối.",
+   "example": "Yeah, that part got messy.",
+   "exampleVi": "Dạ, phần đó rối thật.",
+   "collocations": [
+    "get messy",
+    "messy code",
+    "a messy situation"
+   ]
+  },
+  {
+   "w": "declined",
+   "pos": "adjective",
+   "ipa": "/dɪˈklaɪnd/",
+   "vi": "bị từ chối (giao dịch)",
+   "explain": "Trạng thái thanh toán bị ngân hàng từ chối; \"decline\" còn nghĩa \"suy giảm\" hoặc \"từ chối lời mời\".",
+   "example": "Approved has a transaction ID, declined has a reason, and pending has a retry time.",
+   "exampleVi": "Approved thì có transaction ID, declined có lý do, còn pending có thời điểm retry.",
+   "collocations": [
+    "payment declined",
+    "card declined",
+    "decline an invitation"
+   ]
+  },
+  {
+   "w": "compile",
+   "pos": "verb",
+   "ipa": "/kəmˈpaɪl/",
+   "vi": "biên dịch, compile",
+   "explain": "Code \"won't compile\" là có lỗi biên dịch; nghĩa chung là \"tập hợp, biên soạn\" (compile a list).",
+   "example": "If someone adds a fourth type, it won't compile until they handle it.",
+   "exampleVi": "Nếu ai đó thêm kiểu thứ tư thì code sẽ không compile cho tới khi họ xử lý nó.",
+   "collocations": [
+    "won't compile",
+    "compile error",
+    "compile a list"
+   ]
+  },
+  {
+   "w": "suffix",
+   "pos": "noun",
+   "ipa": "/ˈsʌfɪks/",
+   "vi": "hậu tố",
+   "explain": "Phần thêm vào cuối tên (như \"DTO\", \"-Impl\"); ngược lại là \"prefix\" (tiền tố).",
+   "example": "Since it's not really a DTO anymore, maybe drop the suffix?",
+   "exampleVi": "Vì nó không còn là DTO đúng nghĩa nữa, hay mình bỏ hậu tố đi?",
+   "collocations": [
+    "drop the suffix",
+    "naming suffix",
+    "prefix and suffix"
+   ]
+  },
+  {
+   "w": "I like where this is going",
+   "pos": "expression",
+   "ipa": "/aɪ laɪk wer ðɪs ɪz ˈɡoʊɪŋ/",
+   "vi": "tôi thấy hướng đi này ổn",
+   "explain": "Lời khen mở đầu khi review, cho thấy mình ủng hộ hướng chung trước khi góp ý chi tiết.",
+   "example": "Overall, I like where this is going.",
+   "exampleVi": "Nhìn chung anh thấy hướng đi này ổn.",
+   "collocations": [
+    "I like where this is going",
+    "on the right track",
+    "looks promising"
+   ]
+  },
+  {
+   "w": "have you thought about",
+   "pos": "sentence pattern",
+   "ipa": "/hæv juː θɔːt əˈbaʊt/",
+   "vi": "em đã nghĩ tới chuyện... chưa",
+   "explain": "Cách gợi ý nhẹ nhàng trong review, dưới dạng câu hỏi; theo sau là danh từ hoặc V-ing.",
+   "example": "Have you thought about making them records?",
+   "exampleVi": "Em đã nghĩ tới chuyện chuyển chúng thành record chưa?",
    "collocations": [
     "have you considered",
     "what about",
-    "thought about doing"
+    "have you tried"
    ]
   },
   {
-   "w": "immutable",
-   "pos": "adjective",
-   "ipa": "/ɪˈmjuːtəbl/",
-   "vi": "bất biến, không thay đổi được",
-   "explain": "Đối tượng tạo ra rồi thì không sửa giá trị bên trong được nữa.",
-   "example": "Immutable objects are safe to share between threads.",
-   "exampleVi": "Đối tượng bất biến có thể chia sẻ an toàn giữa các thread.",
+   "w": "that's kind of the point",
+   "pos": "expression",
+   "ipa": "/ðæts kaɪnd əv ðə pɔɪnt/",
+   "vi": "đó chính là mục đích mà",
+   "explain": "Đáp lại một lo ngại bằng cách chỉ ra rằng điều đó chính là chủ đích của thiết kế.",
+   "example": "That's kind of the point.",
+   "exampleVi": "Đó chính là mục đích mà.",
    "collocations": [
-    "immutable object",
-    "make it immutable",
-    "immutable by default"
+    "that's the whole point",
+    "that's the idea",
+    "by design"
    ]
   },
   {
    "w": "I see your point, but",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈsiː jʊr ˈpɔɪnt bʌt/",
-   "vi": "tôi hiểu ý bạn, nhưng",
-   "explain": "Công nhận ý người khác trước khi nêu lo ngại của mình.",
-   "example": "I see your point, but the client needs it by Friday.",
-   "exampleVi": "Mình hiểu ý bạn, nhưng khách cần nó trước thứ sáu.",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ siː jʊr pɔɪnt bʌt/",
+   "vi": "tôi hiểu ý anh, nhưng",
+   "explain": "Công nhận ý người kia rồi mới phản biện; giữ không khí review nhẹ nhàng.",
+   "example": "I see your point, but some of these have twelve fields.",
+   "exampleVi": "Em hiểu ý anh, nhưng có mấy cái tới mười hai field.",
    "collocations": [
-    "see someone's point",
-    "I take your point",
+    "I see what you mean",
+    "I get that, but",
+    "I take your point"
+   ]
+  },
+  {
+   "w": "fair enough",
+   "pos": "response",
+   "ipa": "/fer ɪˈnʌf/",
+   "vi": "cũng đúng",
+   "explain": "Chấp nhận lý lẽ của người kia, thường rồi đưa ra cách dung hòa.",
+   "example": "Fair enough.",
+   "exampleVi": "Cũng đúng.",
+   "collocations": [
+    "fair enough",
+    "that's fair",
     "point taken"
    ]
   },
   {
-   "w": "Fair enough",
-   "pos": "phrase",
-   "ipa": "/ˌfer ɪˈnʌf/",
-   "vi": "cũng đúng, được thôi",
-   "explain": "Chấp nhận lý do của người khác là hợp lý.",
-   "example": "Fair enough, let's leave the old endpoint for one more release.",
-   "exampleVi": "Cũng đúng, mình giữ endpoint cũ thêm một bản release nữa.",
+   "w": "while you're at it",
+   "pos": "expression",
+   "ipa": "/waɪl jʊr æt ɪt/",
+   "vi": "nhân tiện làm luôn",
+   "explain": "Nhờ thêm một việc liên quan khi người kia đang làm việc tương tự.",
+   "example": "Do you want to do the same in the order module while you're at it?",
+   "exampleVi": "Em có muốn làm luôn cho order module không?",
    "collocations": [
-    "that's fair",
-    "fair point",
-    "fair enough, but"
+    "while you're at it",
+    "while we're at it",
+    "at the same time"
    ]
   },
   {
-   "w": "a perfect fit",
-   "pos": "noun phrase",
-   "ipa": "/ə ˈpɜːrfɪkt ˈfɪt/",
-   "vi": "rất phù hợp",
-   "explain": "Một giải pháp rất hợp với vấn đề hay hoàn cảnh cụ thể.",
-   "example": "A queue is a perfect fit for sending emails in the background.",
-   "exampleVi": "Hàng đợi rất phù hợp cho việc gửi email ngầm.",
-   "collocations": [
-    "a good fit for",
-    "fit the problem",
-    "not a great fit"
-   ]
-  },
-  {
-   "w": "It reads much better",
-   "pos": "phrase",
-   "ipa": "/ɪt ˈriːdz ˈmʌtʃ ˈbetər/",
-   "vi": "đọc dễ hơn hẳn",
-   "explain": "Nhận xét rằng code hay văn bản sau khi sửa dễ đọc hơn nhiều.",
-   "example": "I renamed the variables, and it reads much better now.",
-   "exampleVi": "Mình đổi tên biến rồi, giờ đọc dễ hơn hẳn.",
-   "collocations": [
-    "reads well",
-    "easier to read",
-    "reads like plain English"
-   ]
-  },
-  {
-   "w": "let's not change everything at once",
-   "pos": "phrase",
-   "ipa": "/lets ˈnɑːt ˈtʃeɪndʒ ˈevriθɪŋ ət ˈwʌns/",
-   "vi": "đừng đổi tất cả cùng lúc",
-   "explain": "Đề nghị thay đổi từng phần để giảm rủi ro.",
-   "example": "The new framework looks great, but let's not change everything at once.",
-   "exampleVi": "Framework mới trông hay đấy, nhưng mình đừng đổi tất cả cùng lúc.",
-   "collocations": [
-    "all at once",
-    "one step at a time",
-    "change things gradually"
-   ]
-  },
-  {
-   "w": "Happy to change it if you feel strongly",
-   "pos": "phrase",
-   "ipa": "/ˈhæpi tə ˈtʃeɪndʒ ɪt ɪf juː ˈfiːl ˈstrɔːŋli/",
-   "vi": "nếu bạn thấy thật sự cần thì tôi sửa",
-   "explain": "Giữ ý mình nhưng sẵn sàng nhượng bộ nếu người review rất muốn.",
-   "example": "I prefer the shorter name, but happy to change it if you feel strongly.",
-   "exampleVi": "Mình thích tên ngắn hơn, nhưng nếu bạn thấy thật sự cần thì mình sửa.",
+   "w": "feel strongly",
+   "pos": "collocation",
+   "ipa": "/fiːl ˈstrɔːŋli/",
+   "vi": "thấy thật sự cần, có quan điểm mạnh",
+   "explain": "\"If you feel strongly\" là mời người kia quyết nếu họ coi trọng việc đó; rất lịch sự trong review.",
+   "example": "Happy to change it if you feel strongly.",
+   "exampleVi": "Nếu anh thấy thật sự cần thì em sửa luôn.",
    "collocations": [
     "feel strongly about",
-    "not strongly",
-    "happy to go either way"
+    "if you feel strongly",
+    "not strongly"
    ]
   },
   {
-   "w": "nit",
-   "pos": "noun",
-   "ipa": "/nɪt/",
-   "vi": "góp ý nhỏ, tiểu tiết",
-   "explain": "Một góp ý rất nhỏ trong code review, không bắt buộc phải sửa.",
-   "example": "Just a nit: there's an extra blank line at the end of the file.",
-   "exampleVi": "Góp ý nhỏ thôi: cuối file có dư một dòng trống.",
+   "w": "in one go",
+   "pos": "idiom",
+   "ipa": "/ɪn wʌn ɡoʊ/",
+   "vi": "một lượt, một lần",
+   "explain": "Làm hết một lần thay vì chia nhỏ.",
+   "example": "Keep it for now, and we'll rename the whole module in one go later.",
+   "exampleVi": "Cứ giữ vậy đã, sau này mình đổi tên cả module một lượt.",
    "collocations": [
-    "a small nit",
-    "nit-picking",
-    "just a nit"
+    "in one go",
+    "all at once",
+    "in a single pass"
    ]
   }
  ],

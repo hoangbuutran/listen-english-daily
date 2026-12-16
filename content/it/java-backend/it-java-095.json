@@ -134,134 +134,227 @@
  ],
  "vocab": [
   {
-   "w": "write-heavy",
-   "pos": "adjective",
-   "ipa": "/ˈraɪt ˌhevi/",
-   "vi": "ghi nhiều hơn đọc",
-   "explain": "Mô tả hệ thống hoặc workload có lượng ghi lớn, thường cần tối ưu khác với hệ thống đọc nhiều.",
-   "example": "Logging pipelines are write-heavy, so we avoid extra indexes on those tables.",
-   "exampleVi": "Pipeline ghi log là loại ghi nhiều, nên tụi mình tránh thêm index trên các bảng đó.",
+   "w": "draft",
+   "pos": "noun",
+   "ipa": "/dræft/",
+   "vi": "bản nháp",
+   "explain": "Phiên bản đầu, chưa hoàn chỉnh của tài liệu; động từ \"draft\" là soạn thảo.",
+   "example": "Trang, I read your draft for the link shortener.",
+   "exampleVi": "Trang, anh đọc bản nháp thiết kế dịch vụ rút gọn link của em rồi.",
    "collocations": [
-    "write-heavy workload",
-    "write-heavy tables"
+    "a first draft",
+    "draft a proposal",
+    "draft design"
+   ]
+  },
+  {
+   "w": "recipient",
+   "pos": "noun",
+   "ipa": "/rɪˈsɪpiənt/",
+   "vi": "người nhận",
+   "explain": "Người nhận tin nhắn, email, tiền hay giải thưởng; trang trọng hơn \"receiver\".",
+   "example": "Legal wants our own domain in every SMS, and each recipient gets a personal link, so we know exactly who clicked.",
+   "exampleVi": "Bên pháp chế muốn mọi tin SMS đều dùng domain của mình, và mỗi người nhận có một link riêng, để mình biết chính xác ai đã bấm.",
+   "collocations": [
+    "each recipient",
+    "email recipients",
+    "recipient list"
+   ]
+  },
+  {
+   "w": "batch",
+   "pos": "noun",
+   "ipa": "/bætʃ/",
+   "vi": "lô, đợt xử lý (batch)",
+   "explain": "Một nhóm việc xử lý cùng lúc; \"batch job\" là job xử lý theo lô, khác với xử lý từng cái theo thời gian thực.",
+   "example": "All the links are created in one batch, about an hour before sending.",
+   "exampleVi": "Toàn bộ link được tạo trong một batch, khoảng một tiếng trước khi gửi.",
+   "collocations": [
+    "in one batch",
+    "batch job",
+    "batch insert"
+   ]
+  },
+  {
+   "w": "gap",
+   "pos": "noun",
+   "ipa": "/ɡæp/",
+   "vi": "lỗ hổng, khoảng trống (trong dãy số)",
+   "explain": "Chỗ bị thiếu giữa các giá trị liên tiếp; nghĩa rộng là khoảng cách, chênh lệch.",
+   "example": "Gaps don't matter here; the only rule is that every code is unique.",
+   "exampleVi": "Ở đây có lỗ hổng trong dãy số cũng không sao; quy tắc duy nhất là mọi mã phải là duy nhất.",
+   "collocations": [
+    "gaps in the sequence",
+    "fill the gap",
+    "a knowledge gap"
+   ]
+  },
+  {
+   "w": "guess",
+   "pos": "verb",
+   "ipa": "/ɡes/",
+   "vi": "đoán",
+   "explain": "\"Easy to guess\" là dễ đoán, một rủi ro bảo mật với mã và mật khẩu; danh từ \"guess\" là lần đoán.",
+   "example": "But sequential codes are easy to guess.",
+   "exampleVi": "Nhưng mã tăng dần thì rất dễ đoán.",
+   "collocations": [
+    "easy to guess",
+    "make a guess",
+    "hard to guess"
+   ]
+  },
+  {
+   "w": "reversible",
+   "pos": "adjective",
+   "ipa": "/rɪˈvɜːrsəbəl/",
+   "vi": "đảo ngược được",
+   "explain": "Có thể quay lại trạng thái ban đầu; trong quyết định kỹ thuật, \"reversible decision\" là quyết định dễ thay đổi sau.",
+   "example": "Each ID goes through a keyed, reversible mixing function before encoding, so neighboring codes look random, and they're long enough that guesses almost never hit.",
+   "exampleVi": "Mỗi ID đi qua một hàm xáo trộn có khóa bí mật và đảo ngược được trước khi mã hóa, nên các mã gần nhau trông ngẫu nhiên, và mã đủ dài để đoán bừa gần như không bao giờ trúng.",
+   "collocations": [
+    "a reversible function",
+    "a reversible decision",
+    "irreversible"
+   ]
+  },
+  {
+   "w": "partition",
+   "pos": "verb",
+   "ipa": "/pɑːrˈtɪʃən/",
+   "vi": "chia bảng thành các partition",
+   "explain": "Chia một bảng lớn thành nhiều phần theo khóa (ví dụ theo tháng) để truy vấn và xóa nhanh hơn; cũng là danh từ.",
+   "example": "I'd partition the table by month, then drop whole partitions instead of running huge deletes.",
+   "exampleVi": "Em sẽ partition bảng theo tháng, rồi drop nguyên partition thay vì chạy những lệnh delete khổng lồ.",
+   "collocations": [
+    "partition by month",
+    "drop a partition",
+    "partition key"
+   ]
+  },
+  {
+   "w": "spike",
+   "pos": "verb",
+   "ipa": "/spaɪk/",
+   "vi": "tăng vọt",
+   "explain": "Tăng đột ngột trong thời gian ngắn rồi thường giảm lại; danh từ \"a spike in traffic\".",
+   "example": "Clicks spike right after sending.",
+   "exampleVi": "Lượt click sẽ tăng vọt ngay sau khi gửi tin.",
+   "collocations": [
+    "traffic spikes",
+    "a sudden spike",
+    "spike in errors"
+   ]
+  },
+  {
+   "w": "how many are we talking about",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ ˈmeni ɑːr wi ˈtɔːkɪŋ əˈbaʊt/",
+   "vi": "vậy là bao nhiêu",
+   "explain": "Hỏi về quy mô, con số cụ thể một cách tự nhiên; tương tự \"how much are we talking about?\" cho tiền.",
+   "example": "How many are we talking about?",
+   "exampleVi": "Vậy là bao nhiêu link?",
+   "collocations": [
+    "how much are we talking about?",
+    "what kind of numbers?",
+    "roughly how many?"
    ]
   },
   {
    "w": "in bursts",
    "pos": "phrase",
-   "ipa": "/ɪn bɝːsts/",
+   "ipa": "/ɪn bɜːrsts/",
    "vi": "theo từng đợt dồn dập",
-   "explain": "Xảy ra thành từng đợt ngắn với cường độ cao, thay vì đều đặn.",
-   "example": "Traffic arrives in bursts every time a newsletter goes out.",
-   "exampleVi": "Traffic tới theo từng đợt dồn dập mỗi khi bản tin được gửi đi.",
+   "explain": "Xảy ra dồn dập trong thời gian ngắn rồi dừng; \"burst traffic\" là lưu lượng tăng đột ngột.",
+   "example": "So unlike most shorteners, this one is write-heavy, in bursts.",
+   "exampleVi": "Vậy khác với đa số dịch vụ rút gọn link, cái này ghi rất nhiều, theo từng đợt dồn dập.",
    "collocations": [
-    "arrive in bursts",
-    "traffic in bursts"
+    "write-heavy",
+    "a burst of traffic",
+    "come in bursts"
    ]
   },
   {
    "w": "hands them out",
    "pos": "phrasal verb",
-   "ipa": "/hændz ðəm aʊt/",
-   "vi": "cấp phát, phân phát dần",
-   "explain": "Đưa từng thứ cho người hay nơi cần; ở đây là cấp từng ID từ một khối đã giữ sẵn.",
-   "example": "The ticket service reserves a batch of seat numbers and hands them out to each booking.",
-   "exampleVi": "Service bán vé giữ trước một loạt số ghế rồi cấp dần cho từng lượt đặt.",
+   "ipa": "/hændz ðəm ˈaʊt/",
+   "vi": "cấp phát dần, phát ra",
+   "explain": "\"Hand out\" là phát cho từng người; trong code là cấp từng giá trị từ một khối đã lấy trước.",
+   "example": "Each instance grabs a block and hands them out from memory, so the database sees one call per thousand links.",
+   "exampleVi": "Mỗi instance của app lấy một khối số rồi cấp phát dần từ bộ nhớ, nên database chỉ nhận một lần gọi cho mỗi nghìn link.",
    "collocations": [
     "hand out IDs",
-    "hand them out from memory"
+    "hand out flyers",
+    "a handout"
    ]
   },
   {
    "w": "halfway through",
    "pos": "phrase",
    "ipa": "/ˌhæfweɪ ˈθruː/",
-   "vi": "giữa chừng",
-   "explain": "Khi một việc mới làm được một phần, chưa xong.",
-   "example": "The migration stopped halfway through, so some rows had the new format and some didn't.",
-   "exampleVi": "Migration dừng giữa chừng, nên có dòng có định dạng mới, có dòng thì chưa.",
+   "vi": "đang làm dở, giữa chừng",
+   "explain": "Ở giữa một quá trình; hay dùng khi nói việc bị gián đoạn.",
+   "example": "And if an instance crashes halfway through a block?",
+   "exampleVi": "Thế nếu một instance bị crash khi đang dùng dở một khối thì sao?",
    "collocations": [
-    "fail halfway through",
-    "stop halfway through"
-   ]
-  },
-  {
-   "w": "reversible",
-   "pos": "adjective",
-   "ipa": "/rɪˈvɝːsəbəl/",
-   "vi": "có thể đảo ngược",
-   "explain": "Có thể biến đổi trở lại trạng thái ban đầu; ở đây là từ mã có thể tính ngược ra ID.",
-   "example": "Base64 is reversible, so it should never be used to hide passwords.",
-   "exampleVi": "Base64 có thể giải ngược, nên tuyệt đối không dùng để giấu mật khẩu.",
-   "collocations": [
-    "reversible function",
-    "reversible change",
-    "fully reversible"
-   ]
-  },
-  {
-   "w": "partition the table",
-   "pos": "verb phrase",
-   "ipa": "/pɑːrˈtɪʃən ðə ˈteɪbəl/",
-   "vi": "chia bảng thành các partition",
-   "explain": "Chia một bảng lớn thành nhiều phần nhỏ theo một khóa, ví dụ theo tháng, để quản lý và xóa dữ liệu dễ hơn.",
-   "example": "If we partition the table by region, each country's data can be archived separately.",
-   "exampleVi": "Nếu chia bảng theo khu vực, dữ liệu của từng nước có thể được lưu trữ riêng.",
-   "collocations": [
-    "partition the table by month",
-    "range partitioning"
-   ]
-  },
-  {
-   "w": "replica lag",
-   "pos": "noun phrase",
-   "ipa": "/ˈreplɪkə læɡ/",
-   "vi": "độ trễ của replica",
-   "explain": "Khoảng thời gian dữ liệu trên replica chậm hơn so với primary.",
-   "example": "Users saw old profile photos because of replica lag after the upload.",
-   "exampleVi": "Người dùng thấy ảnh đại diện cũ vì độ trễ replica sau khi upload.",
-   "collocations": [
-    "replica lag spikes",
-    "monitor replica lag"
+    "halfway through the job",
+    "stop halfway",
+    "halfway there"
    ]
   },
   {
    "w": "bite you",
    "pos": "idiom",
    "ipa": "/baɪt juː/",
-   "vi": "gây rắc rối cho bạn (sau này)",
-   "explain": "Một vấn đề tưởng nhỏ nhưng sau này sẽ gây hậu quả.",
-   "example": "Hard-coded time zones will bite you as soon as you launch in a second country.",
-   "exampleVi": "Time zone viết cứng sẽ gây rắc rối ngay khi bạn ra mắt ở nước thứ hai.",
+   "vi": "gây rắc rối cho bạn",
+   "explain": "\"Something will bite you\" là nó sẽ gây hậu quả bất ngờ; \"come back to bite you\" là để lại hậu quả về sau.",
+   "example": "Replica lag could bite you, though.",
+   "exampleVi": "Nhưng độ trễ của replica có thể gây rắc rối đấy.",
    "collocations": [
     "come back to bite you",
-    "could bite you"
+    "replica lag",
+    "it bit us in production"
+   ]
+  },
+  {
+   "w": "good catch",
+   "pos": "response",
+   "ipa": "/ɡʊd kætʃ/",
+   "vi": "tinh ý thật, phát hiện hay",
+   "explain": "Khen ai đó phát hiện ra lỗi hay rủi ro mình bỏ sót; rất hay dùng trong code review.",
+   "example": "Good catch.",
+   "exampleVi": "Anh tinh ý thật.",
+   "collocations": [
+    "nice catch",
+    "good spot",
+    "thanks for catching that"
    ]
   },
   {
    "w": "fall back to",
    "pos": "phrasal verb",
-   "ipa": "/fɑːl bæk tuː/",
-   "vi": "chuyển sang dùng phương án dự phòng",
-   "explain": "Dùng một lựa chọn khác khi lựa chọn chính không có sẵn hoặc thất bại.",
-   "example": "If the recommendation service is down, the page can fall back to best-sellers.",
-   "exampleVi": "Nếu service gợi ý bị sập, trang có thể chuyển sang hiển thị sản phẩm bán chạy.",
+   "ipa": "/fɔːl ˈbæk tuː/",
+   "vi": "quay về dùng (phương án dự phòng)",
+   "explain": "Dùng cách thay thế khi cách chính không được; danh từ là \"fallback\".",
+   "example": "On a miss, we fall back to the primary before returning not found.",
+   "exampleVi": "Khi không tìm thấy, mình sẽ quay về đọc từ primary trước khi trả về not found.",
    "collocations": [
-    "fall back to the primary",
-    "fall back to defaults"
+    "fall back to the database",
+    "a fallback option",
+    "fall back on"
    ]
   },
   {
    "w": "warm the cache",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/wɔːrm ðə kæʃ/",
    "vi": "làm nóng cache",
-   "explain": "Nạp trước dữ liệu vào cache để những request đầu tiên không bị chậm.",
-   "example": "After each deploy, a script runs to warm the cache with the top products.",
-   "exampleVi": "Sau mỗi lần deploy, một script chạy để làm nóng cache bằng các sản phẩm hàng đầu.",
+   "explain": "Nạp sẵn dữ liệu vào cache trước khi traffic tới, để tránh cache miss hàng loạt.",
+   "example": "And we'll warm the cache with the campaign's links before sending.",
+   "exampleVi": "Và mình sẽ làm nóng cache bằng các link của chiến dịch trước khi gửi.",
    "collocations": [
-    "warm the cache before launch",
-    "cache warming"
+    "cache warm-up",
+    "a cold cache",
+    "pre-warm the cache"
    ]
   }
  ],

@@ -122,115 +122,199 @@
  ],
  "vocab": [
   {
-   "w": "I'm locked out",
-   "pos": "phrase",
-   "ipa": "/aɪm lɑːkt ˈaʊt/",
-   "vi": "mình bị khóa ngoài cửa",
-   "explain": "Be locked out: không vào được nhà, phòng hay xe vì cửa khóa mà không có chìa.",
-   "example": "I'm locked out of my car. The keys are in the ignition.",
-   "exampleVi": "Mình bị khóa ngoài xe. Chìa còn cắm trong ổ.",
+   "w": "keys",
+   "pos": "noun",
+   "ipa": "/kiːz/",
+   "vi": "chìa khóa",
+   "explain": "Số nhiều của \"key\"; \"a set of keys\" = chùm chìa khóa.",
+   "example": "I left my keys inside.",
+   "exampleVi": "Mình để quên chìa khóa trong nhà.",
    "collocations": [
-    "locked out of the house",
-    "lock yourself out",
-    "get locked out"
+    "car keys",
+    "house keys",
+    "lose your keys"
    ]
   },
   {
-   "w": "I left my keys inside",
-   "pos": "sentence",
-   "ipa": "/aɪ left maɪ kiːz ˌɪnˈsaɪd/",
-   "vi": "mình để quên chìa khóa bên trong",
-   "explain": "Leave something somewhere: để quên đồ ở đâu đó.",
-   "example": "I left my keys inside the car again.",
-   "exampleVi": "Mình lại để quên chìa khóa trong xe rồi.",
+   "w": "inside",
+   "pos": "adverb",
+   "ipa": "/ˌɪnˈsaɪd/",
+   "vi": "ở bên trong",
+   "explain": "Trái nghĩa \"outside\"; ở đây là trong nhà.",
+   "example": "I left my keys inside.",
+   "exampleVi": "Mình để quên chìa khóa trong nhà.",
    "collocations": [
-    "leave something behind",
-    "left it at home",
-    "forget your keys"
+    "stay inside",
+    "go inside",
+    "inside the house"
+   ]
+  },
+  {
+   "w": "panic",
+   "pos": "verb",
+   "ipa": "/ˈpænɪk/",
+   "vi": "hoảng, hoảng loạn",
+   "explain": "\"Don't panic\" = bình tĩnh, đừng hoảng; quá khứ là \"panicked\".",
+   "example": "Okay, don't panic.",
+   "exampleVi": "Được rồi, đừng hoảng.",
+   "collocations": [
+    "don't panic",
+    "start to panic",
+    "panic attack"
+   ]
+  },
+  {
+   "w": "spare",
+   "pos": "adjective",
+   "ipa": "/sper/",
+   "vi": "dự phòng, thừa ra",
+   "explain": "Đồ để dành khi cần (spare key, spare tire); \"spare time\" = thời gian rảnh.",
+   "example": "Do you have a spare key?",
+   "exampleVi": "Bạn có chìa dự phòng không?",
+   "collocations": [
+    "a spare key",
+    "spare time",
+    "a spare room"
+   ]
+  },
+  {
+   "w": "midnight",
+   "pos": "noun",
+   "ipa": "/ˈmɪdnaɪt/",
+   "vi": "nửa đêm",
+   "explain": "12 giờ đêm; dùng \"at midnight\", \"before midnight\", \"until midnight\".",
+   "example": "Only mine, and I can't leave until midnight.",
+   "exampleVi": "Chỉ có chìa của mình thôi, mà mình không về được trước nửa đêm.",
+   "collocations": [
+    "at midnight",
+    "until midnight",
+    "after midnight"
+   ]
+  },
+  {
+   "w": "warm",
+   "pos": "adjective",
+   "ipa": "/wɔːrm/",
+   "vi": "ấm",
+   "explain": "Ấm áp, dễ chịu; ấm hơn \"cool\", nhẹ hơn \"hot\".",
+   "example": "It's warm in there.",
+   "exampleVi": "Trong đó ấm.",
+   "collocations": [
+    "nice and warm",
+    "keep warm",
+    "a warm room"
+   ]
+  },
+  {
+   "w": "wallet",
+   "pos": "noun",
+   "ipa": "/ˈwɑːlɪt/",
+   "vi": "ví (tiền)",
+   "explain": "Ví nhỏ đựng tiền, thẻ; ví nữ to hơn thường gọi là \"purse\".",
+   "example": "And maybe keep a key in your wallet!",
+   "exampleVi": "Mà chắc bạn nên để một chìa trong ví đi!",
+   "collocations": [
+    "in your wallet",
+    "lose my wallet",
+    "a leather wallet"
+   ]
+  },
+  {
+   "w": "What's up?",
+   "pos": "expression",
+   "ipa": "/wʌts ˈʌp/",
+   "vi": "có chuyện gì vậy?",
+   "explain": "Thân mật; khi nghe điện thoại nghĩa là \"có việc gì?\", khi gặp mặt là câu chào \"khỏe không\".",
+   "example": "What's up?",
+   "exampleVi": "Có chuyện gì vậy?",
+   "collocations": [
+    "hey, what's up?",
+    "what's up with you?",
+    "not much"
+   ]
+  },
+  {
+   "w": "locked out",
+   "pos": "phrasal verb",
+   "ipa": "/lɑːkt ˈaʊt/",
+   "vi": "bị khóa ngoài cửa",
+   "explain": "Không vào được nhà/xe/tài khoản vì quên chìa hoặc mật khẩu.",
+   "example": "Amy, I'm locked out!",
+   "exampleVi": "Amy ơi, mình bị khóa ngoài cửa rồi!",
+   "collocations": [
+    "get locked out",
+    "locked out of the house",
+    "locked out of my account"
    ]
   },
   {
    "w": "What should I do?",
-   "pos": "question",
+   "pos": "sentence pattern",
    "ipa": "/wʌt ʃʊd aɪ duː/",
    "vi": "mình phải làm sao?",
-   "explain": "Hỏi xin lời khuyên khi gặp chuyện khó.",
-   "example": "My flight is cancelled. What should I do?",
-   "exampleVi": "Chuyến bay của mình bị hủy. Mình phải làm sao?",
+   "explain": "Hỏi lời khuyên khi gặp chuyện khó; \"should\" để xin ý kiến.",
+   "example": "What should I do?",
+   "exampleVi": "Giờ mình phải làm sao?",
    "collocations": [
-    "what should we do",
-    "what can I do",
-    "any ideas"
+    "what should we do?",
+    "what should I say?",
+    "what do I do now?"
    ]
   },
   {
-   "w": "don't panic",
-   "pos": "phrase",
-   "ipa": "/doʊnt ˈpænɪk/",
-   "vi": "đừng hoảng",
-   "explain": "Khuyên người khác bình tĩnh khi có chuyện bất ngờ.",
-   "example": "Don't panic. We still have time to catch the bus.",
-   "exampleVi": "Đừng hoảng. Mình vẫn kịp bắt xe buýt mà.",
+   "w": "Let me think",
+   "pos": "expression",
+   "ipa": "/let miː ˈθɪŋk/",
+   "vi": "để mình nghĩ đã",
+   "explain": "Xin vài giây để suy nghĩ trước khi trả lời.",
+   "example": "Let me think.",
+   "exampleVi": "Để mình nghĩ đã.",
    "collocations": [
-    "stay calm",
-    "calm down",
-    "no need to panic"
-   ]
-  },
-  {
-   "w": "Do you have a spare key?",
-   "pos": "question",
-   "ipa": "/duː juː hæv ə sper kiː/",
-   "vi": "bạn có chìa dự phòng không?",
-   "explain": "Spare: dự phòng, để dùng khi cái chính bị mất hoặc hỏng.",
-   "example": "The car won't open. Do you have a spare key?",
-   "exampleVi": "Xe không mở được. Anh có chìa dự phòng không?",
-   "collocations": [
-    "a spare key",
-    "a spare room",
-    "spare batteries"
-   ]
-  },
-  {
-   "w": "Can you wait twenty minutes?",
-   "pos": "question",
-   "ipa": "/kən juː weɪt ˈtwenti ˈmɪnɪts/",
-   "vi": "bạn chờ hai mươi phút được không?",
-   "explain": "Wait + khoảng thời gian, không cần for khi nói nhanh trong văn nói.",
-   "example": "The doctor is busy. Can you wait twenty minutes?",
-   "exampleVi": "Bác sĩ đang bận. Anh chờ hai mươi phút được không?",
-   "collocations": [
-    "wait a minute",
-    "wait for an hour",
-    "can't wait"
+    "let me think about it",
+    "let me see",
+    "give me a second"
    ]
   },
   {
    "w": "close by",
-   "pos": "adverb",
+   "pos": "expression",
    "ipa": "/kloʊs ˈbaɪ/",
    "vi": "ở gần đây",
-   "explain": "Ở gần, chỉ cách một đoạn ngắn.",
-   "example": "There's a good bakery close by.",
-   "exampleVi": "Gần đây có một tiệm bánh ngon.",
+   "explain": "\"Close\" ở đây đọc /kloʊs/ (gần), khác động từ \"close\" /kloʊz/ (đóng).",
+   "example": "He lives close by.",
+   "exampleVi": "Anh ấy ở gần đây.",
    "collocations": [
     "live close by",
-    "somewhere close by",
+    "close by the station",
     "nearby"
    ]
   },
   {
+   "w": "I'll text you",
+   "pos": "expression",
+   "ipa": "/aɪl ˈtekst juː/",
+   "vi": "mình sẽ nhắn tin cho bạn",
+   "explain": "\"Text\" dùng như động từ = nhắn tin điện thoại.",
+   "example": "I'll text you when he leaves.",
+   "exampleVi": "Khi nào anh ấy đi mình nhắn bạn.",
+   "collocations": [
+    "text me",
+    "text you later",
+    "send a text"
+   ]
+  },
+  {
    "w": "You saved me",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/juː seɪvd miː/",
    "vi": "bạn cứu mình rồi",
-   "explain": "Câu cảm ơn mạnh khi ai đó giúp mình thoát khỏi rắc rối.",
-   "example": "You found my passport? You saved me!",
-   "exampleVi": "Bạn tìm thấy hộ chiếu của mình à? Bạn cứu mình rồi!",
+   "explain": "Cảm ơn nhiệt tình khi ai đó giúp mình qua tình huống khó.",
+   "example": "You saved me.",
+   "exampleVi": "Bạn cứu mình rồi.",
    "collocations": [
     "you saved my life",
-    "a lifesaver",
-    "thanks a million"
+    "you're a lifesaver",
+    "save the day"
    ]
   }
  ],

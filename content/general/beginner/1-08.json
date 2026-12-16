@@ -97,129 +97,191 @@
  ],
  "vocab": [
   {
-   "w": "What would you like?",
-   "pos": "phrase",
-   "ipa": "/ˌwʌt wʊd juː ˈlaɪk/",
-   "vi": "Anh/chị muốn dùng gì?",
-   "explain": "Câu nhân viên hỏi khách muốn gọi món gì, rất lịch sự.",
-   "example": "Hi there! What would you like for dinner tonight?",
-   "exampleVi": "Chào bạn! Tối nay bạn muốn ăn gì?",
+   "w": "iced",
+   "pos": "adjective",
+   "ipa": "/aɪst/",
+   "vi": "(đồ uống) có đá, ướp lạnh",
+   "explain": "Dùng trước tên đồ uống: iced coffee, iced tea; đọc một âm tiết /aɪst/.",
+   "example": "Iced, please.",
+   "exampleVi": "Cho tôi cà phê đá.",
    "collocations": [
-    "What would you like?",
-    "What would you like to drink?",
-    "I'd like…"
+    "iced coffee",
+    "iced tea",
+    "hot or iced"
+   ]
+  },
+  {
+   "w": "sugar",
+   "pos": "noun",
+   "ipa": "/ˈʃʊɡər/",
+   "vi": "đường",
+   "explain": "Danh từ không đếm được; chú ý chữ \"s\" đọc là /ʃ/.",
+   "example": "With milk, but no sugar.",
+   "exampleVi": "Có sữa nhưng không đường.",
+   "collocations": [
+    "no sugar",
+    "less sugar",
+    "milk and sugar"
+   ]
+  },
+  {
+   "w": "waiting",
+   "pos": "verb",
+   "ipa": "/ˈweɪtɪŋ/",
+   "vi": "đang đợi, chờ",
+   "explain": "Luôn dùng \"wait for + người/vật\"; không nói \"wait someone\".",
+   "example": "I'm waiting for a friend.",
+   "exampleVi": "Tôi đang đợi một người bạn.",
+   "collocations": [
+    "wait for a friend",
+    "wait for the bus",
+    "wait for me"
+   ]
+  },
+  {
+   "w": "piece",
+   "pos": "noun",
+   "ipa": "/piːs/",
+   "vi": "miếng, mẩu",
+   "explain": "Dùng để đếm danh từ không đếm được: a piece of cake, a piece of paper.",
+   "example": "Yes, I'd like a piece of chocolate cake.",
+   "exampleVi": "Có, tôi muốn một miếng bánh sô cô la.",
+   "collocations": [
+    "a piece of cake",
+    "a piece of paper",
+    "two pieces"
+   ]
+  },
+  {
+   "w": "glass",
+   "pos": "noun",
+   "ipa": "/ɡlæs/",
+   "vi": "cái ly, cốc (thủy tinh)",
+   "explain": "\"A glass of water\" là một ly nước; \"glasses\" còn có nghĩa là kính đeo mắt.",
+   "example": "Do you want a glass of water too?",
+   "exampleVi": "Anh có muốn thêm một ly nước lọc không ạ?",
+   "collocations": [
+    "a glass of water",
+    "a glass of juice",
+    "an empty glass"
+   ]
+  },
+  {
+   "w": "bring",
+   "pos": "verb",
+   "ipa": "/brɪŋ/",
+   "vi": "mang ra, đem đến",
+   "explain": "Nhân viên quán hay nói \"I'll bring it to you\" khi mang đồ ra bàn.",
+   "example": "I'll bring it to you.",
+   "exampleVi": "Em sẽ mang ra cho anh ạ.",
+   "collocations": [
+    "bring it to you",
+    "bring the bill",
+    "bring some water"
+   ]
+  },
+  {
+   "w": "What would you like?",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt wʊd juː ˈlaɪk/",
+   "vi": "Anh/chị muốn dùng gì?",
+   "explain": "Câu hỏi lịch sự của nhân viên phục vụ; \"would like\" lịch sự hơn \"want\".",
+   "example": "What would you like?",
+   "exampleVi": "Anh muốn dùng gì ạ?",
+   "collocations": [
+    "Would you like something to eat?",
+    "I'd like a coffee"
    ]
   },
   {
    "w": "Can I have",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/kən aɪ ˈhæv/",
-   "vi": "Cho tôi …",
-   "explain": "Cách gọi món hoặc xin thứ gì đó một cách lịch sự.",
-   "example": "Can I have a bottle of water, please?",
-   "exampleVi": "Cho tôi một chai nước nhé.",
+   "vi": "cho tôi …",
+   "explain": "Mẫu gọi món tự nhiên, lịch sự; thêm \"please\" ở cuối.",
+   "example": "Can I have a coffee, please?",
+   "exampleVi": "Cho tôi một ly cà phê nhé.",
    "collocations": [
-    "Can I have…, please?",
-    "Could I have…?",
-    "I'll have…"
-   ]
-  },
-  {
-   "w": "Hot or iced?",
-   "pos": "phrase",
-   "ipa": "/ˈhɑːt ɔːr ˈaɪst/",
-   "vi": "Nóng hay đá?",
-   "explain": "Câu nhân viên hỏi khách muốn đồ uống nóng hay có đá.",
-   "example": "Two green teas, please. — Sure. Hot or iced?",
-   "exampleVi": "Cho hai trà xanh. — Vâng. Nóng hay đá ạ?",
-   "collocations": [
-    "hot or iced",
-    "iced coffee",
-    "hot tea"
-   ]
-  },
-  {
-   "w": "with milk, but no sugar",
-   "pos": "phrase",
-   "ipa": "/wɪð ˈmɪlk bət ˌnoʊ ˈʃʊɡər/",
-   "vi": "có sữa nhưng không đường",
-   "explain": "Cách nói rõ mình muốn đồ uống pha thế nào.",
-   "example": "I'll have a tea with milk, but no sugar, please.",
-   "exampleVi": "Cho tôi một trà sữa nhưng không đường nhé.",
-   "collocations": [
-    "with milk",
-    "no sugar",
-    "less sugar"
+    "Can I have the bill?",
+    "Could I have a tea?"
    ]
   },
   {
    "w": "For here or to go?",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/fɔːr ˈhɪr ɔːr tə ˈɡoʊ/",
    "vi": "Dùng ở đây hay mang đi?",
-   "explain": "Câu nhân viên hỏi khách ngồi lại hay mang đồ đi.",
-   "example": "One sandwich. — For here or to go? — To go, please.",
-   "exampleVi": "Một bánh mì kẹp. — Dùng ở đây hay mang đi? — Mang đi nhé.",
+   "explain": "Câu hỏi quen thuộc ở quán Mỹ; người Anh nói \"Eat in or take away?\".",
+   "example": "For here or to go?",
+   "exampleVi": "Anh dùng ở đây hay mang đi ạ?",
    "collocations": [
-    "for here",
-    "to go",
-    "take away"
-   ]
-  },
-  {
-   "w": "I'm waiting for a friend",
-   "pos": "phrase",
-   "ipa": "/aɪm ˈweɪtɪŋ fɔːr ə ˈfrend/",
-   "vi": "Tôi đang đợi một người bạn",
-   "explain": "'wait for + người' là đợi ai đó.",
-   "example": "Can I sit here? I'm waiting for a friend.",
-   "exampleVi": "Tôi ngồi đây được không? Tôi đang đợi một người bạn.",
-   "collocations": [
-    "wait for a friend",
-    "wait for the bus",
-    "I'm waiting for you"
+    "to go, please",
+    "for here, please"
    ]
   },
   {
    "w": "something to eat",
    "pos": "phrase",
    "ipa": "/ˈsʌmθɪŋ tə ˈiːt/",
-   "vi": "cái gì đó để ăn",
-   "explain": "Hỏi hoặc nói về việc muốn ăn chút gì.",
-   "example": "I'm hungry. Let's get something to eat.",
-   "exampleVi": "Mình đói rồi. Đi kiếm gì ăn đi.",
+   "vi": "món gì đó để ăn",
+   "explain": "Mẫu \"something + to + động từ\": something to drink, something to read.",
+   "example": "Would you like something to eat?",
+   "exampleVi": "Anh có muốn ăn gì không ạ?",
    "collocations": [
-    "something to eat",
     "something to drink",
-    "a bite to eat"
+    "anything to eat"
+   ]
+  },
+  {
+   "w": "How much is it?",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ ˈmʌtʃ ɪz ɪt/",
+   "vi": "Bao nhiêu tiền vậy?",
+   "explain": "Hỏi giá một món; nhiều món thì hỏi \"How much are they?\".",
+   "example": "How much is it?",
+   "exampleVi": "Bao nhiêu tiền vậy?",
+   "collocations": [
+    "How much is this?",
+    "How much are they?"
    ]
   },
   {
    "w": "Here you are",
-   "pos": "phrase",
-   "ipa": "/ˈhɪr juː ˌɑːr/",
-   "vi": "Đây ạ / Của bạn đây",
-   "explain": "Câu nói khi đưa tiền hoặc đưa đồ cho ai đó.",
-   "example": "Can I see your ticket? — Sure, here you are.",
-   "exampleVi": "Cho tôi xem vé của anh? — Vâng, đây ạ.",
+   "pos": "expression",
+   "ipa": "/ˈhɪr juː ɑːr/",
+   "vi": "đây ạ, gửi bạn",
+   "explain": "Nói khi đưa tiền hoặc đồ vật cho người khác.",
+   "example": "Here you are.",
+   "exampleVi": "Tiền đây em.",
    "collocations": [
-    "Here you are",
-    "Here you go",
-    "Here it is"
+    "here you go",
+    "here it is"
    ]
   },
   {
    "w": "take a seat",
-   "pos": "phrase",
+   "pos": "collocation",
    "ipa": "/ˌteɪk ə ˈsiːt/",
-   "vi": "ngồi xuống, mời ngồi",
-   "explain": "Cách mời ai đó ngồi một cách lịch sự.",
-   "example": "The doctor will see you soon. Please take a seat.",
-   "exampleVi": "Bác sĩ sẽ khám cho anh ngay. Mời anh ngồi.",
+   "vi": "mời ngồi",
+   "explain": "Cách mời ngồi lịch sự, hay dùng ở quán, văn phòng, phòng chờ.",
+   "example": "Please take a seat.",
+   "exampleVi": "Mời anh ngồi.",
    "collocations": [
-    "Please take a seat",
     "have a seat",
-    "Is this seat free?"
+    "please take a seat"
+   ]
+  },
+  {
+   "w": "You're welcome",
+   "pos": "response",
+   "ipa": "/jʊr ˈwelkəm/",
+   "vi": "không có gì",
+   "explain": "Đáp lại lời cảm ơn; khác với \"Welcome!\" ở đầu bài nghĩa là \"chào mừng\".",
+   "example": "You're welcome.",
+   "exampleVi": "Dạ không có gì.",
+   "collocations": [
+    "no problem",
+    "my pleasure"
    ]
   }
  ],

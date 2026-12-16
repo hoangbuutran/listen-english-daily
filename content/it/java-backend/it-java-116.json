@@ -143,129 +143,227 @@
  ],
  "vocab": [
   {
-   "w": "erasure request",
-   "pos": "noun phrase",
-   "ipa": "/ɪˈreɪʃər rɪˌkwest/",
-   "vi": "yêu cầu xóa dữ liệu",
-   "explain": "Yêu cầu của một người muốn tổ chức xóa dữ liệu cá nhân của họ, theo GDPR.",
-   "example": "Legal forwarded us an erasure request from a former employee.",
-   "exampleVi": "Bộ phận pháp chế vừa chuyển cho bọn mình một yêu cầu xóa dữ liệu từ một nhân viên cũ.",
+   "w": "erasure",
+   "pos": "noun",
+   "ipa": "/ɪˈreɪʃər/",
+   "vi": "việc xóa (dữ liệu cá nhân)",
+   "explain": "Thuật ngữ GDPR: \"right to erasure\" là quyền được xóa dữ liệu; trang trọng hơn \"deletion\".",
+   "example": "Minh, we've had an erasure request from a customer.",
+   "exampleVi": "Minh, mình vừa nhận một yêu cầu xóa dữ liệu từ một khách hàng.",
    "collocations": [
-    "handle an erasure request",
-    "receive an erasure request",
-    "respond to an erasure request"
+    "erasure request",
+    "right to erasure",
+    "data erasure"
    ]
   },
   {
-   "w": "That's easier said than done",
-   "pos": "idiom",
-   "ipa": "/ðæts ˈiːziər ˌsed ðən ˈdʌn/",
-   "vi": "nói thì dễ, làm mới khó",
-   "explain": "Câu nói khi một việc nghe đơn giản nhưng thực hiện thì khó.",
-   "example": "Moving all our logs to one place? That's easier said than done.",
-   "exampleVi": "Gom toàn bộ log về một chỗ á? Nói thì dễ, làm mới khó.",
+   "w": "legally",
+   "pos": "adverb",
+   "ipa": "/ˈliːɡəli/",
+   "vi": "về mặt pháp lý",
+   "explain": "Thường đặt đầu câu để đối lập với \"in practice\" (trên thực tế).",
+   "example": "Legally, any personal data we no longer have a reason to keep.",
+   "exampleVi": "Về mặt pháp lý, là mọi dữ liệu cá nhân mà mình không còn lý do để giữ.",
    "collocations": [
-    "easier said than done",
-    "simpler said than done",
-    "a lot harder than it sounds"
+    "legally required",
+    "legally binding",
+    "legally speaking"
    ]
   },
   {
-   "w": "I'm not a lawyer, but",
-   "pos": "sentence pattern",
-   "ipa": "/aɪm nɑːt ə ˈlɔːjər bʌt/",
-   "vi": "mình không phải luật sư, nhưng...",
-   "explain": "Mở đầu một nhận xét về pháp lý, cho thấy mình không khẳng định chắc chắn.",
-   "example": "I'm not a lawyer, but I don't think we can copy those photos.",
-   "exampleVi": "Mình không phải luật sư, nhưng mình nghĩ mình không được sao chép mấy tấm ảnh đó.",
+   "w": "obligation",
+   "pos": "noun",
+   "ipa": "/ˌɑːblɪˈɡeɪʃən/",
+   "vi": "nghĩa vụ",
+   "explain": "Việc bắt buộc phải làm theo luật hoặc hợp đồng; trang trọng.",
+   "example": "That's a legal obligation, so the invoices stay, and we say so in our reply.",
+   "exampleVi": "Đó là nghĩa vụ pháp lý, nên hóa đơn được giữ lại, và mình sẽ nói rõ trong thư trả lời.",
    "collocations": [
-    "I'm no expert, but",
-    "correct me if I'm wrong",
-    "as far as I know"
+    "legal obligation",
+    "contractual obligation",
+    "be under an obligation"
    ]
   },
   {
-   "w": "legal obligation",
-   "pos": "noun phrase",
-   "ipa": "/ˈliːɡəl ˌɑːblɪˈɡeɪʃən/",
-   "vi": "nghĩa vụ pháp lý",
-   "explain": "Việc mà pháp luật bắt buộc phải làm.",
-   "example": "Keeping payroll records for several years is a legal obligation.",
-   "exampleVi": "Lưu hồ sơ bảng lương trong vài năm là nghĩa vụ pháp lý.",
+   "w": "compacted",
+   "pos": "adjective",
+   "ipa": "/kəmˈpæktɪd/",
+   "vi": "compacted, chỉ giữ bản ghi mới nhất cho mỗi key",
+   "explain": "Trong Kafka, topic compacted không xóa theo thời gian mà giữ giá trị cuối của mỗi key; giữ nguyên tiếng Anh.",
+   "example": "But the customer profile topic is compacted, so it keeps her latest record forever.",
+   "exampleVi": "Nhưng topic customer profile là topic compacted, nên nó giữ bản ghi mới nhất của cô ấy mãi mãi.",
    "collocations": [
-    "have a legal obligation",
-    "meet a legal obligation",
-    "under a legal obligation"
-   ]
-  },
-  {
-   "w": "What are our options?",
-   "pos": "question",
-   "ipa": "/wʌt ɑːr ˈaʊər ˈɑːpʃənz/",
-   "vi": "mình có những lựa chọn nào?",
-   "explain": "Câu hỏi để cả nhóm cùng liệt kê các hướng xử lý.",
-   "example": "The vendor won't extend the contract. What are our options?",
-   "exampleVi": "Nhà cung cấp không gia hạn hợp đồng. Mình có những lựa chọn nào?",
-   "collocations": [
-    "weigh our options",
-    "keep our options open",
-    "limited options"
+    "compacted topic",
+    "log compaction",
+    "compaction runs"
    ]
   },
   {
    "w": "tombstone",
    "pos": "noun",
    "ipa": "/ˈtuːmstoʊn/",
-   "vi": "tombstone, bản ghi đánh dấu xóa",
-   "explain": "Trong Kafka, một record có key nhưng value rỗng, báo cho compaction xóa các bản ghi cũ cùng key.",
-   "example": "The consumer treats a tombstone as a signal to delete the row.",
-   "exampleVi": "Consumer coi một tombstone là tín hiệu để xóa dòng tương ứng.",
+   "vi": "tombstone, bản ghi đánh dấu đã xóa",
+   "explain": "Nghĩa đen là bia mộ; trong Kafka/database là record có value rỗng để báo key đã bị xóa.",
+   "example": "We publish a tombstone for her key, a record with no value.",
+   "exampleVi": "Mình publish một tombstone cho key của cô ấy, tức là một record không có value.",
    "collocations": [
     "publish a tombstone",
-    "send a tombstone",
-    "tombstone record"
+    "tombstone record",
+    "tombstone marker"
    ]
   },
   {
-   "w": "Let's be realistic",
+   "w": "scrub",
+   "pos": "verb",
+   "ipa": "/skrʌb/",
+   "vi": "xóa sạch, tẩy (dữ liệu nhạy cảm)",
+   "explain": "Nghĩa đen là chà rửa; trong dữ liệu là loại bỏ thông tin cá nhân khỏi bản ghi, log.",
+   "example": "Do we have to restore every one and scrub her out?",
+   "exampleVi": "Mình có phải restore từng bản rồi xóa sạch cô ấy ra không?",
+   "collocations": [
+    "scrub the logs",
+    "scrub personal data",
+    "scrub out"
+   ]
+  },
+  {
+   "w": "immutable",
+   "pos": "adjective",
+   "ipa": "/ɪˈmjuːtəbəl/",
+   "vi": "bất biến, không sửa được",
+   "explain": "Với backup là chống bị sửa/xóa (kể cả bởi ransomware); với code là đối tượng không đổi trạng thái.",
+   "example": "That's thirty-five daily snapshots, and they're immutable on purpose.",
+   "exampleVi": "Đó là ba mươi lăm bản snapshot hằng ngày, và chúng được cố ý làm cho không sửa được.",
+   "collocations": [
+    "immutable backups",
+    "immutable object",
+    "immutable by design"
+   ]
+  },
+  {
+   "w": "propose",
+   "pos": "verb",
+   "ipa": "/prəˈpoʊz/",
+   "vi": "đề xuất",
+   "explain": "Đưa ra phương án để người khác cân nhắc; danh từ là \"proposal\". Còn nghĩa \"cầu hôn\".",
+   "example": "So what would you propose instead?",
+   "exampleVi": "Vậy bạn đề xuất cách nào?",
+   "collocations": [
+    "propose a solution",
+    "propose instead",
+    "I'd propose that"
+   ]
+  },
+  {
+   "w": "easier said than done",
+   "pos": "idiom",
+   "ipa": "/ˈiːziər sed ðən dʌn/",
+   "vi": "nói thì dễ hơn làm",
+   "explain": "Dùng khi một ý tưởng nghe đơn giản nhưng thực hiện rất khó.",
+   "example": "That's easier said than done.",
+   "exampleVi": "Nói thì dễ hơn làm.",
+   "collocations": [
+    "easier said than done",
+    "not as simple as it sounds",
+    "that's tricky"
+   ]
+  },
+  {
+   "w": "I'm not a lawyer, but",
    "pos": "sentence pattern",
+   "ipa": "/aɪm nɑːt ə ˈlɔːjər bʌt/",
+   "vi": "tôi không phải luật sư, nhưng",
+   "explain": "Rào đón trước khi nêu ý về pháp lý, để người nghe biết mình không phải chuyên gia; mẫu \"I'm not a ..., but\" dùng cho mọi lĩnh vực.",
+   "example": "I'm not a lawyer, but don't we have to keep invoices for tax reasons?",
+   "exampleVi": "Mình không phải luật sư, nhưng chẳng phải mình phải giữ hóa đơn vì lý do thuế sao?",
+   "collocations": [
+    "I'm not an expert, but",
+    "correct me if I'm wrong",
+    "as far as I know"
+   ]
+  },
+  {
+   "w": "what are our options",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt ɑːr ˈaʊər ˈɑːpʃənz/",
+   "vi": "mình có những lựa chọn nào",
+   "explain": "Câu hỏi mở để cùng bàn phương án khi gặp vấn đề.",
+   "example": "What are our options?",
+   "exampleVi": "Mình có những lựa chọn nào?",
+   "collocations": [
+    "what are our options",
+    "weigh the options",
+    "the best option"
+   ]
+  },
+  {
+   "w": "let's be realistic",
+   "pos": "expression",
    "ipa": "/lets bi ˌriːəˈlɪstɪk/",
    "vi": "thực tế một chút đi",
-   "explain": "Câu kéo cuộc thảo luận về những gì thực sự làm được.",
-   "example": "Let's be realistic: we won't migrate every customer this year.",
-   "exampleVi": "Thực tế một chút đi: năm nay mình sẽ không chuyển hết khách hàng được đâu.",
+   "explain": "Kéo cuộc bàn bạc về điều làm được, khi đề xuất nghe quá tốn công hoặc phi thực tế.",
+   "example": "Let's be realistic.",
+   "exampleVi": "Thực tế một chút đi.",
    "collocations": [
-    "be realistic about",
-    "a realistic goal",
-    "realistic expectations"
+    "let's be realistic",
+    "realistically speaking",
+    "be realistic about"
    ]
   },
   {
    "w": "defeat the point",
-   "pos": "verb phrase",
-   "ipa": "/dɪˈfiːt ðə ˈpɔɪnt/",
+   "pos": "idiom",
+   "ipa": "/dɪˈfiːt ðə pɔɪnt/",
    "vi": "làm mất ý nghĩa, đi ngược mục đích",
-   "explain": "Làm cho một thứ không còn đạt được mục đích ban đầu.",
-   "example": "Sharing the admin password with everyone would defeat the point of having one.",
-   "exampleVi": "Chia sẻ mật khẩu admin cho mọi người thì mất luôn ý nghĩa của việc có mật khẩu.",
+   "explain": "Một hành động làm hỏng chính mục đích ban đầu; cũng nói \"defeat the purpose\".",
+   "example": "Editing them would defeat the point of having them.",
+   "exampleVi": "Sửa chúng thì mất luôn ý nghĩa của việc có backup.",
    "collocations": [
     "defeat the purpose",
-    "that defeats the point",
-    "kind of defeats the point"
+    "defeat the point of",
+    "miss the point"
    ]
   },
   {
-   "w": "Can we put that in writing",
-   "pos": "question",
-   "ipa": "/kæn wi ˈpʊt ðæt ɪn ˈraɪtɪŋ/",
-   "vi": "mình ghi rõ bằng văn bản được không?",
-   "explain": "Câu yêu cầu ghi lại một thỏa thuận để sau này có căn cứ.",
-   "example": "You'll cover the extra hosting cost? Great, can we put that in writing?",
-   "exampleVi": "Bên anh chịu phần phí hosting thêm à? Tốt quá, mình ghi rõ bằng văn bản được không?",
+   "w": "age out",
+   "pos": "phrasal verb",
+   "ipa": "/eɪdʒ aʊt/",
+   "vi": "tự hết hạn và bị xóa theo thời gian",
+   "explain": "Dùng cho dữ liệu, backup, log bị loại khi quá thời gian lưu giữ (retention).",
+   "example": "And the backups age out after thirty-five days in any case.",
+   "exampleVi": "Mà backup đằng nào cũng tự hết hạn sau ba mươi lăm ngày.",
    "collocations": [
+    "age out after",
+    "retention period",
+    "expire automatically"
+   ]
+  },
+  {
+   "w": "mind you",
+   "pos": "expression",
+   "ipa": "/maɪnd juː/",
+   "vi": "có điều là, nói thêm là",
+   "explain": "Thêm một lưu ý hoặc điều kiện vào câu vừa nói; thân mật, hay đặt cuối câu.",
+   "example": "I'd want it documented, mind you.",
+   "exampleVi": "Có điều mình muốn nó được ghi lại thành tài liệu.",
+   "collocations": [
+    "mind you",
+    "having said that",
+    "that said"
+   ]
+  },
+  {
+   "w": "put that in writing",
+   "pos": "collocation",
+   "ipa": "/pʊt ðæt ɪn ˈraɪtɪŋ/",
+   "vi": "ghi rõ bằng văn bản",
+   "explain": "Yêu cầu một cam kết được viết ra chính thức để sau này có căn cứ.",
+   "example": "Can we put that in writing, that we'll build a proper deletion workflow next quarter?",
+   "exampleVi": "Mình ghi rõ bằng văn bản được không, là quý sau sẽ xây một quy trình xóa dữ liệu đàng hoàng?",
+   "collocations": [
+    "put it in writing",
     "get it in writing",
-    "confirm in writing",
-    "put it in an email"
+    "in writing"
    ]
   }
  ],

@@ -139,115 +139,87 @@
  ],
  "vocab": [
   {
-   "w": "That was my change",
-   "pos": "sentence pattern",
-   "ipa": "/ðæt wəz ˈmaɪ ˈtʃeɪndʒ/",
-   "vi": "đó là thay đổi của tôi",
-   "explain": "Câu nhận trách nhiệm thẳng thắn khi một thay đổi của mình gây ra sự cố.",
-   "example": "The deploy that broke the search page? That was my change.",
-   "exampleVi": "Lần deploy làm hỏng trang tìm kiếm à? Đó là thay đổi của mình.",
+   "w": "capped",
+   "pos": "verb",
+   "ipa": "/kæpt/",
+   "vi": "giới hạn tối đa ở",
+   "explain": "Cap something at là đặt mức trần; danh từ cap nghĩa là mức trần, cũng là cái mũ lưỡi trai.",
+   "example": "It capped the discount at a hundred percent, so about two hundred products showed a price of zero.",
+   "exampleVi": "Hệ thống chặn mức giảm ở một trăm phần trăm, nên khoảng hai trăm sản phẩm hiện giá bằng không.",
    "collocations": [
-    "that was my change",
-    "my change caused it",
-    "roll back my change"
+    "cap at",
+    "a price cap",
+    "rate cap"
    ]
   },
   {
-   "w": "Here's what happened",
-   "pos": "phrase",
-   "ipa": "/ˈhɪrz ˈwʌt ˈhæpənd/",
-   "vi": "chuyện là thế này",
-   "explain": "Câu mở đầu trước khi kể lại diễn biến một sự việc một cách rõ ràng.",
-   "example": "Here's what happened: the backup job ran during the migration.",
-   "exampleVi": "Chuyện là thế này: job backup chạy đúng lúc đang migration.",
-   "collocations": [
-    "here's what happened",
-    "explain what happened",
-    "walk through what happened"
-   ]
-  },
-  {
-   "w": "The impact was",
-   "pos": "sentence pattern",
-   "ipa": "/ðə ˈɪmpækt wəz/",
-   "vi": "hậu quả là, mức ảnh hưởng là",
-   "explain": "Dùng để nói rõ sự cố đã ảnh hưởng đến ai và bao nhiêu.",
-   "example": "The impact was about three hundred failed payments in one hour.",
-   "exampleVi": "Mức ảnh hưởng là khoảng ba trăm giao dịch thanh toán thất bại trong một giờ.",
+   "w": "impact",
+   "pos": "noun",
+   "ipa": "/ˈɪmpækt/",
+   "vi": "hậu quả, mức ảnh hưởng",
+   "explain": "Trong báo cáo sự cố, impact là nêu rõ bao nhiêu người hay đơn hàng bị ảnh hưởng.",
+   "example": "The impact was a hundred and twelve orders at zero dollars, before support noticed and called me.",
+   "exampleVi": "Hậu quả là một trăm mười hai đơn hàng giá không đồng, trước khi bộ phận hỗ trợ phát hiện và gọi cho em.",
    "collocations": [
     "the impact was",
     "customer impact",
-    "limit the impact"
-   ]
-  },
-  {
-   "w": "That's on me",
-   "pos": "phrase",
-   "ipa": "/ˈðæts ˈɑːn ˈmiː/",
-   "vi": "lỗi là ở tôi",
-   "explain": "Cách nói tự nhiên để nhận lỗi, không đổ cho người khác.",
-   "example": "I forgot to send the invite. That's on me.",
-   "exampleVi": "Mình quên gửi lời mời. Lỗi là ở mình.",
-   "collocations": [
-    "that's on me",
-    "that one's on me",
-    "my fault"
-   ]
-  },
-  {
-   "w": "I should have tested",
-   "pos": "sentence pattern",
-   "ipa": "/aɪ ˈʃʊd əv ˈtestɪd/",
-   "vi": "lẽ ra tôi phải test",
-   "explain": "Should have + V3 diễn tả việc lẽ ra nên làm nhưng đã không làm.",
-   "example": "I should have tested the form on a small screen.",
-   "exampleVi": "Lẽ ra mình phải test cái form trên màn hình nhỏ.",
-   "collocations": [
-    "should have tested",
-    "should have checked",
-    "should have asked"
-   ]
-  },
-  {
-   "w": "It won't happen again",
-   "pos": "phrase",
-   "ipa": "/ɪt ˈwoʊnt ˈhæpən əˈɡen/",
-   "vi": "chuyện này sẽ không lặp lại",
-   "explain": "Lời hứa sau khi nhận lỗi; nên đi kèm việc cụ thể sẽ làm để giữ lời.",
-   "example": "Sorry I missed the deadline. It won't happen again.",
-   "exampleVi": "Xin lỗi vì mình trễ hạn. Chuyện này sẽ không lặp lại.",
-   "collocations": [
-    "it won't happen again",
-    "make sure it won't happen again",
-    "prevent it from happening again"
-   ]
-  },
-  {
-   "w": "Thanks for being so understanding",
-   "pos": "phrase",
-   "ipa": "/ˈθæŋks fər ˈbiːɪŋ ˈsoʊ ˌʌndərˈstændɪŋ/",
-   "vi": "cảm ơn bạn đã thông cảm",
-   "explain": "Cảm ơn người khác vì đã bình tĩnh, không trách móc khi mình gặp sự cố.",
-   "example": "Thanks for being so understanding about the late delivery.",
-   "exampleVi": "Cảm ơn anh đã thông cảm cho việc giao hàng trễ.",
-   "collocations": [
-    "be understanding",
-    "thanks for understanding",
-    "very understanding"
+    "reduce the impact"
    ]
   },
   {
    "w": "reverted",
    "pos": "verb",
    "ipa": "/rɪˈvɜːrtɪd/",
-   "vi": "hoàn tác, quay lại bản trước",
-   "explain": "Revert là đưa code hoặc cấu hình về trạng thái trước khi thay đổi.",
-   "example": "We reverted the commit and the tests passed again.",
-   "exampleVi": "Tụi mình revert commit đó và test lại chạy qua.",
+   "vi": "revert, khôi phục về bản trước",
+   "explain": "Hủy một thay đổi để quay về trạng thái cũ; dev Việt hay nói revert.",
+   "example": "I reverted the config right away.",
+   "exampleVi": "Em revert config ngay lập tức.",
    "collocations": [
     "revert a commit",
-    "revert the config",
-    "revert to the old version"
+    "revert the change",
+    "roll back"
+   ]
+  },
+  {
+   "w": "voucher",
+   "pos": "noun",
+   "ipa": "/ˈvaʊtʃər/",
+   "vi": "phiếu giảm giá, voucher",
+   "explain": "Phiếu đổi lấy tiền hoặc giảm giá, hay dùng để đền bù cho khách.",
+   "example": "Then support and I canceled the orders and emailed each customer a voucher.",
+   "exampleVi": "Sau đó em với bên hỗ trợ hủy các đơn và gửi email kèm voucher cho từng khách.",
+   "collocations": [
+    "a discount voucher",
+    "gift voucher",
+    "redeem a voucher"
+   ]
+  },
+  {
+   "w": "typo",
+   "pos": "noun",
+   "ipa": "/ˈtaɪpoʊ/",
+   "vi": "lỗi gõ nhầm",
+   "explain": "Lỗi đánh máy nhỏ; viết tắt của typographical error.",
+   "example": "But I'd also ask why one typo could reach production so easily.",
+   "exampleVi": "Nhưng chị cũng muốn hỏi vì sao một lỗi gõ nhầm lại lên production dễ như vậy.",
+   "collocations": [
+    "fix a typo",
+    "a small typo",
+    "spot a typo"
+   ]
+  },
+  {
+   "w": "validation",
+   "pos": "noun",
+   "ipa": "/ˌvælɪˈdeɪʃən/",
+   "vi": "validation, kiểm tra dữ liệu đầu vào",
+   "explain": "Kiểm tra giá trị nhập vào có hợp lệ không trước khi chấp nhận; động từ validate.",
+   "example": "I've already added validation, so the discount field only accepts values between zero and one.",
+   "exampleVi": "Em đã thêm validation rồi, giờ ô giảm giá chỉ nhận giá trị từ không đến một.",
+   "collocations": [
+    "input validation",
+    "add validation",
+    "validation error"
    ]
   },
   {
@@ -255,13 +227,139 @@
    "pos": "adjective",
    "ipa": "/ˈbleɪmləs/",
    "vi": "không đổ lỗi",
-   "explain": "Postmortem kiểu blameless tìm nguyên nhân trong quy trình, không quy lỗi cho cá nhân.",
-   "example": "Our postmortems are blameless, so people share the full story.",
-   "exampleVi": "Postmortem của team không đổ lỗi, nên mọi người kể lại đầy đủ.",
+   "explain": "Blameless postmortem là văn hóa phân tích sự cố tập trung vào quy trình, không trách cá nhân.",
+   "example": "Send me the draft before lunch, and let's keep it blameless.",
+   "exampleVi": "Gửi chị bản nháp trước bữa trưa nhé, và giữ tinh thần không đổ lỗi.",
    "collocations": [
     "blameless postmortem",
     "blameless culture",
-    "keep it blameless"
+    "no finger-pointing"
+   ]
+  },
+  {
+   "w": "That was my change",
+   "pos": "expression",
+   "ipa": "/ðæt wəz maɪ ˈtʃeɪndʒ/",
+   "vi": "đó là thay đổi của em",
+   "explain": "Chủ động nhận mình đã gây ra sự cố; thể hiện sự trung thực, được đánh giá cao.",
+   "example": "That was my change.",
+   "exampleVi": "Đó là thay đổi của em.",
+   "collocations": [
+    "That's on me.",
+    "own a mistake",
+    "take responsibility"
+   ]
+  },
+  {
+   "w": "Here's what happened",
+   "pos": "expression",
+   "ipa": "/hɪrz wʌt ˈhæpənd/",
+   "vi": "chuyện là thế này",
+   "explain": "Mở đầu phần kể lại sự cố một cách rõ ràng theo trình tự.",
+   "example": "Here's what happened.",
+   "exampleVi": "Chuyện là thế này.",
+   "collocations": [
+    "Let me explain.",
+    "timeline of events",
+    "what went wrong"
+   ]
+  },
+  {
+   "w": "right away",
+   "pos": "phrase",
+   "ipa": "/ˌraɪt əˈweɪ/",
+   "vi": "ngay lập tức",
+   "explain": "Đồng nghĩa immediately, straight away.",
+   "example": "I reverted the config right away.",
+   "exampleVi": "Em revert config ngay lập tức.",
+   "collocations": [
+    "fix it right away",
+    "straight away",
+    "immediately"
+   ]
+  },
+  {
+   "w": "that's on me",
+   "pos": "idiom",
+   "ipa": "/ðæts ˈɑːn miː/",
+   "vi": "lỗi là ở em",
+   "explain": "Cách nói thân mật để nhận trách nhiệm; ngắn gọn hơn It's my fault.",
+   "example": "Honestly, that's on me.",
+   "exampleVi": "Nói thật, lỗi là ở em.",
+   "collocations": [
+    "my bad",
+    "my fault",
+    "take the blame"
+   ]
+  },
+  {
+   "w": "I should have tested",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˈʃʊd əv ˈtestɪd/",
+   "vi": "lẽ ra em phải test",
+   "explain": "Should have + V3 diễn tả việc lẽ ra nên làm nhưng đã không làm.",
+   "example": "I should have tested it on staging before the sale started.",
+   "exampleVi": "Lẽ ra em phải test trên staging trước khi đợt sale bắt đầu.",
+   "collocations": [
+    "should have checked",
+    "should have asked",
+    "test on staging"
+   ]
+  },
+  {
+   "w": "Thanks for owning it",
+   "pos": "expression",
+   "ipa": "/ˈθæŋks fər ˈoʊnɪŋ ɪt/",
+   "vi": "cảm ơn em đã nhận trách nhiệm",
+   "explain": "Own a mistake là nhận trách nhiệm về lỗi; câu khen ngợi thái độ trung thực.",
+   "example": "Thanks for owning it.",
+   "exampleVi": "Cảm ơn em đã nhận trách nhiệm.",
+   "collocations": [
+    "own a mistake",
+    "take ownership",
+    "ownership"
+   ]
+  },
+  {
+   "w": "process gap",
+   "pos": "collocation",
+   "ipa": "/ˈprɑːses ˌɡæp/",
+   "vi": "lỗ hổng quy trình",
+   "explain": "Thiếu một bước kiểm soát trong quy trình khiến lỗi lọt qua.",
+   "example": "That's a process gap, not just you.",
+   "exampleVi": "Đó là lỗ hổng quy trình, không chỉ do em.",
+   "collocations": [
+    "close a gap",
+    "process improvement",
+    "a gap in testing"
+   ]
+  },
+  {
+   "w": "It won't happen again",
+   "pos": "expression",
+   "ipa": "/ɪt ˈwoʊnt ˈhæpən əˈɡen/",
+   "vi": "chuyện này sẽ không lặp lại",
+   "explain": "Lời cam kết sau khi mắc lỗi; nên kèm hành động cụ thể để đáng tin.",
+   "example": "It won't happen again, at least not this way.",
+   "exampleVi": "Chuyện này sẽ không lặp lại, ít nhất là không theo kiểu này.",
+   "collocations": [
+    "prevent it from happening again",
+    "postmortem",
+    "action items"
+   ]
+  },
+  {
+   "w": "Thanks for being so understanding",
+   "pos": "expression",
+   "ipa": "/ˈθæŋks fər ˈbiːɪŋ soʊ ˌʌndərˈstændɪŋ/",
+   "vi": "cảm ơn mọi người đã thông cảm",
+   "explain": "Understanding ở đây là tính từ: biết cảm thông.",
+   "example": "And thanks for being so understanding.",
+   "exampleVi": "Và cảm ơn mọi người đã thông cảm.",
+   "collocations": [
+    "very understanding",
+    "thanks for your patience",
+    "I appreciate it"
    ]
   }
  ],

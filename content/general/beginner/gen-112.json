@@ -123,129 +123,194 @@
  ],
  "vocab": [
   {
-   "w": "Which floor",
-   "pos": "phrase",
-   "ipa": "/wɪtʃ ˈflɔːr/",
-   "vi": "bạn lên tầng mấy?",
-   "explain": "Câu hỏi ngắn trong thang máy để bấm nút giúp người khác.",
-   "example": "The doors closed, and the man asked me, \"Which floor?\"",
-   "exampleVi": "Cửa đóng lại, và người đàn ông hỏi tôi: \"Lên tầng mấy?\"",
+   "w": "floor",
+   "pos": "noun",
+   "ipa": "/flɔːr/",
+   "vi": "tầng (nhà)",
+   "explain": "Hỏi trong thang máy: \"Which floor?\"; \"floor\" cũng là sàn nhà.",
+   "example": "Which floor?",
+   "exampleVi": "Em lên tầng mấy?",
    "collocations": [
-    "which floor do you live on",
-    "the top floor",
-    "the ground floor"
+    "which floor?",
+    "the eighth floor",
+    "on the ground floor"
+   ]
+  },
+  {
+   "w": "hall",
+   "pos": "noun",
+   "ipa": "/hɔːl/",
+   "vi": "hành lang",
+   "explain": "Ở chung cư, \"hall\" là hành lang; \"hall\" còn là hội trường.",
+   "example": "I'm Daniel, at the end of the hall.",
+   "exampleVi": "Anh là Daniel, ở phòng cuối hành lang.",
+   "collocations": [
+    "at the end of the hall",
+    "down the hall",
+    "hallway"
+   ]
+  },
+  {
+   "w": "bright",
+   "pos": "adjective",
+   "ipa": "/braɪt/",
+   "vi": "sáng sủa",
+   "explain": "Phòng có nhiều ánh sáng; nói về người thì nghĩa là sáng dạ.",
+   "example": "My room is small, but it's bright.",
+   "exampleVi": "Phòng nhỏ nhưng sáng sủa.",
+   "collocations": [
+    "a bright room",
+    "bright colors",
+    "bright and sunny"
+   ]
+  },
+  {
+   "w": "trash",
+   "pos": "noun",
+   "ipa": "/træʃ/",
+   "vi": "rác",
+   "explain": "Mỹ dùng \"trash\", Anh dùng \"rubbish\".",
+   "example": "Do you know where the trash room is?",
+   "exampleVi": "Em biết phòng để rác ở đâu chưa?",
+   "collocations": [
+    "trash room",
+    "take out the trash",
+    "trash can"
+   ]
+  },
+  {
+   "w": "downstairs",
+   "pos": "adverb",
+   "ipa": "/ˌdaʊnˈsterz/",
+   "vi": "ở tầng dưới",
+   "explain": "Trái nghĩa \"upstairs\" (ở tầng trên); không cần giới từ đi kèm.",
+   "example": "Downstairs, next to the bikes.",
+   "exampleVi": "Ở dưới tầng một, cạnh chỗ để xe đạp.",
+   "collocations": [
+    "go downstairs",
+    "upstairs",
+    "live downstairs"
+   ]
+  },
+  {
+   "w": "elevator",
+   "pos": "noun",
+   "ipa": "/ˈeləveɪtər/",
+   "vi": "thang máy",
+   "explain": "Mỹ: \"elevator\"; Anh: \"lift\".",
+   "example": "Why is this elevator so slow?",
+   "exampleVi": "Sao thang máy này chậm thế nhỉ?",
+   "collocations": [
+    "take the elevator",
+    "the elevator is slow",
+    "lift"
+   ]
+  },
+  {
+   "w": "noisy",
+   "pos": "adjective",
+   "ipa": "/ˈnɔɪzi/",
+   "vi": "ồn ào",
+   "explain": "Tính từ của \"noise\" (tiếng ồn); trái nghĩa \"quiet\".",
+   "example": "And it's really noisy at night.",
+   "exampleVi": "Ban đêm còn ồn nữa.",
+   "collocations": [
+    "really noisy",
+    "noisy neighbors",
+    "a noisy street"
    ]
   },
   {
    "w": "Are you new here",
-   "pos": "phrase",
-   "ipa": "/ɑːr juː ˈnuː hɪr/",
-   "vi": "bạn mới đến đây à?",
-   "explain": "Câu mở lời thân thiện với người mình chưa gặp ở một nơi quen thuộc.",
-   "example": "I haven't seen you before. Are you new here?",
-   "exampleVi": "Trước giờ mình chưa thấy bạn. Bạn mới đến à?",
+   "pos": "sentence pattern",
+   "ipa": "/ɑːr juː ˌnuː ˈhɪr/",
+   "vi": "bạn mới đến à?",
+   "explain": "Câu bắt chuyện thân thiện với hàng xóm, đồng nghiệp mới.",
+   "example": "Are you new here?",
+   "exampleVi": "Em mới đến à?",
    "collocations": [
-    "new in town",
-    "new to the job",
-    "I'm new here"
+    "I'm new here",
+    "are you new in town?"
    ]
   },
   {
-   "w": "I just moved in",
-   "pos": "phrase",
-   "ipa": "/aɪ dʒʌst ˈmuːvd ˈɪn/",
-   "vi": "tôi mới chuyển đến",
-   "explain": "Move in nghĩa là dọn vào ở một nhà mới; 'just' nhấn mạnh việc vừa xảy ra.",
-   "example": "I just moved in, so my apartment is full of boxes.",
-   "exampleVi": "Mình mới chuyển đến nên nhà toàn thùng các-tông.",
+   "w": "moved in",
+   "pos": "phrasal verb",
+   "ipa": "/ˌmuːvd ˈɪn/",
+   "vi": "đã chuyển đến ở",
+   "explain": "\"Move in\" = dọn đến nhà mới; \"move out\" = dọn đi.",
+   "example": "I just moved in last Friday.",
+   "exampleVi": "Em mới chuyển đến hôm thứ Sáu tuần trước.",
    "collocations": [
     "move in",
     "move out",
-    "move in together"
-   ]
-  },
-  {
-   "w": "Welcome to the building",
-   "pos": "phrase",
-   "ipa": "/ˈwelkəm tə ðə ˈbɪldɪŋ/",
-   "vi": "chào mừng bạn đến tòa nhà!",
-   "explain": "Mẫu 'Welcome to...!' dùng để chào người mới đến một nơi.",
-   "example": "Welcome to the building! The gym is on the second floor.",
-   "exampleVi": "Chào mừng bạn đến tòa nhà! Phòng gym ở tầng hai nhé.",
-   "collocations": [
-    "Welcome to the neighborhood!",
-    "Welcome to the team!",
-    "Welcome back!"
-   ]
-  },
-  {
-   "w": "Nice to meet you",
-   "pos": "phrase",
-   "ipa": "/ˈnaɪs tə ˈmiːt juː/",
-   "vi": "rất vui được gặp bạn",
-   "explain": "Câu nói khi gặp ai đó lần đầu, thường sau khi biết tên nhau.",
-   "example": "Hi, I'm Lisa. Nice to meet you.",
-   "exampleVi": "Chào bạn, mình là Lisa. Rất vui được gặp bạn.",
-   "collocations": [
-    "nice to meet you too",
-    "nice to see you",
-    "pleased to meet you"
+    "move into a new flat"
    ]
   },
   {
    "w": "How do you like it so far",
-   "pos": "phrase",
-   "ipa": "/ˌhaʊ duː juː ˈlaɪk ɪt soʊ ˈfɑːr/",
+   "pos": "sentence pattern",
+   "ipa": "/ˌhaʊ duː juː ˈlaɪk ɪt soʊ ˌfɑːr/",
    "vi": "đến giờ bạn thấy thế nào?",
-   "explain": "Hỏi cảm nhận của ai đó về một nơi hoặc việc mới; 'so far' là từ trước đến giờ.",
-   "example": "You started the course last week. How do you like it so far?",
-   "exampleVi": "Bạn bắt đầu khóa học tuần trước. Đến giờ bạn thấy thế nào?",
+   "explain": "Hỏi cảm nhận về nơi ở, công việc mới; \"so far\" = cho tới bây giờ.",
+   "example": "How do you like it so far?",
+   "exampleVi": "Đến giờ em thấy ở đây thế nào?",
    "collocations": [
     "so far, so good",
-    "how do you like the city",
-    "so far"
+    "how do you like your new job?"
    ]
   },
   {
-   "w": "That's too bad",
-   "pos": "phrase",
-   "ipa": "/ðæts ˈtuː ˈbæd/",
-   "vi": "tiếc thật, chán nhỉ",
-   "explain": "Câu đáp khi nghe một chuyện không vui nhưng không quá nghiêm trọng.",
-   "example": "\"The pool is closed today.\" \"Oh, that's too bad.\"",
-   "exampleVi": "\"Hôm nay hồ bơi đóng cửa.\" \"Ồ, tiếc thật.\"",
+   "w": "Not yet",
+   "pos": "response",
+   "ipa": "/ˌnɑːt ˈjet/",
+   "vi": "chưa",
+   "explain": "Trả lời phủ định cho việc sẽ làm sau này.",
+   "example": "No, not yet.",
+   "exampleVi": "Chưa ạ.",
    "collocations": [
-    "that's too bad",
-    "what a shame",
-    "that's a pity"
+    "not yet, but soon",
+    "already"
    ]
   },
   {
    "w": "get used to",
    "pos": "phrase",
-   "ipa": "/ɡet ˈjuːst tə/",
-   "vi": "quen với",
-   "explain": "Dần dần thấy một việc lạ hoặc khó chịu trở nên bình thường.",
-   "example": "The bed is hard, but I'm sure I'll get used to it.",
-   "exampleVi": "Giường hơi cứng, nhưng chắc mình sẽ quen thôi.",
+   "ipa": "/ˌɡet ˈjuːst tuː/",
+   "vi": "quen dần với",
+   "explain": "Theo sau là danh từ hoặc V-ing; \"used\" ở đây đọc /juːst/.",
+   "example": "You get used to it, though.",
+   "exampleVi": "Nhưng rồi em sẽ quen thôi.",
    "collocations": [
     "get used to it",
     "get used to the noise",
-    "be used to"
+    "get used to living alone"
+   ]
+  },
+  {
+   "w": "After you",
+   "pos": "expression",
+   "ipa": "/ˈæftər juː/",
+   "vi": "mời bạn đi trước",
+   "explain": "Lịch sự nhường người khác ra/vào cửa, thang máy trước.",
+   "example": "After you.",
+   "exampleVi": "Em ra trước đi.",
+   "collocations": [
+    "after you, please",
+    "go ahead"
    ]
   },
   {
    "w": "See you around",
-   "pos": "phrase",
-   "ipa": "/ˈsiː juː əˈraʊnd/",
-   "vi": "hẹn gặp lại nhé",
-   "explain": "Câu chào tạm biệt thân mật với người mình có thể gặp lại tình cờ.",
-   "example": "Nice talking to you. See you around!",
-   "exampleVi": "Nói chuyện với bạn vui lắm. Hẹn gặp lại nhé!",
+   "pos": "expression",
+   "ipa": "/ˌsiː juː əˈraʊnd/",
+   "vi": "hẹn gặp lại (quanh đây)",
+   "explain": "Chào tạm biệt khi không hẹn cụ thể, chắc sẽ còn gặp nhau.",
+   "example": "See you around, Phuong.",
+   "exampleVi": "Hẹn gặp lại nhé, Phương.",
    "collocations": [
-    "see you around",
     "see you later",
-    "see you soon"
+    "see you"
    ]
   }
  ],

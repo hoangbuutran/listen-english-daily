@@ -128,100 +128,185 @@
  ],
  "vocab": [
   {
-   "w": "walk me through",
-   "pos": "phrasal verb",
-   "ipa": "/wɑːk miː θruː/",
-   "vi": "giải thích từng bước cho tôi",
-   "explain": "Cách lịch sự để nhờ ai đó trình bày lần lượt lý do hoặc các bước của một việc.",
-   "example": "Can you walk me through how the release pipeline works before I touch it?",
-   "exampleVi": "Bạn giải thích từng bước pipeline release hoạt động thế nào trước khi mình đụng vào được không?",
+   "w": "instinct",
+   "pos": "noun",
+   "ipa": "/ˈɪnstɪŋkt/",
+   "vi": "cảm giác tự nhiên, phản xạ suy nghĩ",
+   "explain": "'I get the instinct' là mình hiểu vì sao bạn nghĩ vậy, dùng trước khi phản biện nhẹ nhàng; nghĩa gốc là bản năng.",
+   "example": "I get the instinct.",
+   "exampleVi": "Chị hiểu vì sao em nghĩ vậy.",
    "collocations": [
-    "walk me through the code",
-    "walk someone through a process",
-    "walk me through your reasoning"
+    "trust your instinct",
+    "my first instinct",
+    "gut instinct"
    ]
   },
   {
-   "w": "business capabilities",
-   "pos": "noun phrase",
-   "ipa": "/ˈbɪznɪs ˌkeɪpəˈbɪlətiz/",
-   "vi": "các năng lực nghiệp vụ",
-   "explain": "Những việc doanh nghiệp làm để tạo ra giá trị, như quản lý đơn hàng hay thanh toán; thường dùng để chia service.",
-   "example": "We grouped the code by business capabilities instead of by technical layers.",
-   "exampleVi": "Tụi mình nhóm code theo năng lực nghiệp vụ thay vì theo tầng kỹ thuật.",
+   "w": "boundaries",
+   "pos": "noun",
+   "ipa": "/ˈbaʊndəriz/",
+   "vi": "ranh giới (giữa các domain/service)",
+   "explain": "Trong kiến trúc là chỗ chia trách nhiệm giữa các phần hệ thống; nghĩa đời thường là giới hạn cá nhân.",
+   "example": "Do we even know where the boundaries are?",
+   "exampleVi": "Mình đã thật sự biết ranh giới nằm ở đâu chưa?",
    "collocations": [
-    "map business capabilities",
-    "split by business capabilities",
-    "core business capabilities"
+    "service boundaries",
+    "draw the boundaries",
+    "set boundaries"
+   ]
+  },
+  {
+   "w": "consistent",
+   "pos": "adjective",
+   "ipa": "/kənˈsɪstənt/",
+   "vi": "nhất quán",
+   "explain": "Dữ liệu ở các nơi khớp nhau; 'eventually consistent' là sau một lúc mới khớp.",
+   "example": "Any of those calls can fail halfway, so we'd need retries, timeouts, and a way to keep data consistent without one local transaction.",
+   "exampleVi": "Lần gọi nào cũng có thể lỗi giữa chừng, nên mình sẽ cần retry, timeout, và cách giữ dữ liệu nhất quán khi không còn một transaction cục bộ nữa.",
+   "collocations": [
+    "keep data consistent",
+    "eventually consistent",
+    "a consistent style"
+   ]
+  },
+  {
+   "w": "spread",
+   "pos": "verb",
+   "ipa": "/spred/",
+   "vi": "rải ra, lan ra",
+   "explain": "Động từ bất quy tắc (spread - spread - spread); ở đây ý là làm vấn đề lan rộng hơn chứ không biến mất.",
+   "example": "They just spread it across the network.",
+   "exampleVi": "Nó chỉ rải cái tệ đó ra khắp network thôi.",
+   "collocations": [
+    "spread the load",
+    "spread across",
+    "spread the word"
+   ]
+  },
+  {
+   "w": "convinced",
+   "pos": "adjective",
+   "ipa": "/kənˈvɪnst/",
+   "vi": "bị thuyết phục, tin chắc",
+   "explain": "'I'm convinced' là mình đã đồng ý sau khi nghe lý lẽ; động từ 'convince someone'.",
+   "example": "Alright, I'm convinced on the timing.",
+   "exampleVi": "Dạ, em bị thuyết phục về thời điểm rồi.",
+   "collocations": [
+    "I'm convinced",
+    "not convinced",
+    "convince the team"
+   ]
+  },
+  {
+   "w": "deployable",
+   "pos": "noun",
+   "ipa": "/dɪˈplɔɪəbəl/",
+   "vi": "deployable, một đơn vị deploy riêng",
+   "explain": "Một artifact chạy và deploy độc lập; thường là tính từ 'deployable' (có thể deploy).",
+   "example": "One deployable, but each domain gets its own package and its own Postgres schema, with no foreign keys across schemas.",
+   "exampleVi": "Chỉ một deployable, nhưng mỗi domain có package riêng và schema Postgres riêng, không có foreign key nào đi xuyên qua các schema.",
+   "collocations": [
+    "a single deployable",
+    "independently deployable",
+    "a deployable artifact"
+   ]
+  },
+  {
+   "w": "untangling",
+   "pos": "verb",
+   "ipa": "/ʌnˈtæŋɡəlɪŋ/",
+   "vi": "gỡ rối",
+   "explain": "Gỡ những thứ bị rối vào nhau (dây, code, quan hệ dữ liệu); 'tangled' là rối.",
+   "example": "So moving a domain out later is mostly about copying a schema, not untangling joins.",
+   "exampleVi": "Vậy sau này muốn tách một domain ra thì chủ yếu là copy một schema, chứ không phải gỡ rối mấy câu join.",
+   "collocations": [
+    "untangle dependencies",
+    "untangle the code",
+    "tangled code"
+   ]
+  },
+  {
+   "w": "Walk me through why",
+   "pos": "sentence pattern",
+   "ipa": "/wɔːk miː θruː waɪ/",
+   "vi": "giải thích cho mình nghe lý do đi",
+   "explain": "Đề nghị trình bày lập luận từng bước; lịch sự và mang tính hướng dẫn hơn 'Why?'.",
+   "example": "Walk me through why.",
+   "exampleVi": "Em giải thích cho chị nghe lý do đi.",
+   "collocations": [
+    "walk me through it",
+    "walk me through the code",
+    "talk me through"
    ]
   },
   {
    "w": "network hops",
-   "pos": "noun phrase",
-   "ipa": "/ˈnetwɝːk hɑːps/",
+   "pos": "collocation",
+   "ipa": "/ˈnetwɜːrk hɑːps/",
    "vi": "các lần gọi qua mạng",
-   "explain": "Mỗi lần request phải đi qua mạng sang một service hoặc máy khác, có thêm độ trễ và rủi ro lỗi.",
-   "example": "The page loads slowly because one click causes five network hops.",
-   "exampleVi": "Trang tải chậm vì một cú click gây ra năm lần gọi qua mạng.",
+   "explain": "Mỗi lần request đi qua thêm một service; càng nhiều hop càng nhiều chỗ có thể lỗi.",
+   "example": "That's three network hops instead of three method calls.",
+   "exampleVi": "Tức là ba lần gọi qua mạng thay vì ba lần gọi method.",
    "collocations": [
-    "add network hops",
-    "extra network hops",
-    "reduce network hops"
+    "network hops",
+    "an extra hop",
+    "a method call"
    ]
   },
   {
-   "w": "big ball of mud",
+   "w": "a big ball of mud",
    "pos": "idiom",
-   "ipa": "/bɪɡ bɑːl əv mʌd/",
-   "vi": "mớ code hỗn độn, không có cấu trúc",
-   "explain": "Một hệ thống mà code dính chặt vào nhau lộn xộn, không còn ranh giới rõ ràng.",
-   "example": "After years of quick fixes, the billing module became a big ball of mud.",
-   "exampleVi": "Sau nhiều năm vá tạm, module billing đã thành một mớ code hỗn độn.",
+   "ipa": "/ə bɪɡ bɔːl əv mʌd/",
+   "vi": "một mớ code hỗn độn, không cấu trúc",
+   "explain": "Thuật ngữ kiến trúc phần mềm chỉ hệ thống lớn mà mọi thứ dính chặt vào nhau, khó sửa.",
+   "example": "But wouldn't a single Spring Boot app turn into a big ball of mud within a year?",
+   "exampleVi": "Nhưng một app Spring Boot duy nhất thì chưa tới một năm có biến thành một mớ hỗn độn không chị?",
    "collocations": [
-    "turn into a big ball of mud",
-    "avoid a big ball of mud",
-    "a classic big ball of mud"
+    "a big ball of mud",
+    "spaghetti code",
+    "tightly coupled"
    ]
   },
   {
    "w": "pay off",
    "pos": "phrasal verb",
-   "ipa": "/peɪ ɑːf/",
-   "vi": "đáng công, mang lại lợi ích",
-   "explain": "Một khoản đầu tư hay nỗ lực cuối cùng mang lại kết quả tốt.",
-   "example": "Writing contract tests felt slow at first, but it will pay off during the migration.",
-   "exampleVi": "Viết contract test lúc đầu thấy chậm, nhưng nó sẽ rất đáng công trong đợt migration.",
+   "ipa": "/peɪ ˈɔːf/",
+   "vi": "đáng giá, mang lại lợi ích",
+   "explain": "Công sức hay chi phí bỏ ra mang lại kết quả xứng đáng; nghĩa khác là trả hết nợ.",
+   "example": "Independent deployments pay off when several teams keep blocking each other, and we're not there yet.",
+   "exampleVi": "Deploy độc lập chỉ thật sự đáng khi nhiều team cứ chặn nhau, mà mình chưa tới mức đó.",
    "collocations": [
-    "really pay off",
     "pay off in the long run",
-    "the effort paid off"
+    "the effort paid off",
+    "pay off a loan"
    ]
   },
   {
-   "w": "microservice premium",
-   "pos": "noun phrase",
-   "ipa": "/ˈmaɪkroʊˌsɝːvɪs ˈpriːmiəm/",
-   "vi": "chi phí phụ trội của microservices",
-   "explain": "Chi phí thêm về vận hành, giám sát và phối hợp mà kiến trúc microservices đòi hỏi.",
-   "example": "For a small internal tool, the microservice premium is rarely worth it.",
-   "exampleVi": "Với một công cụ nội bộ nhỏ, chi phí phụ trội của microservices hiếm khi đáng.",
+   "w": "the microservice premium",
+   "pos": "collocation",
+   "ipa": "/ðə ˈmaɪkroʊˌsɜːrvɪs ˈpriːmiəm/",
+   "vi": "cái giá phụ trội của microservices",
+   "explain": "Chi phí vận hành thêm (tracing, on-call, contract test) khi tách nhiều service; 'premium' là khoản phải trả thêm.",
+   "example": "So you're saying we'd pay the microservice premium without getting the benefits.",
+   "exampleVi": "Vậy ý chị là mình sẽ phải trả cái giá của microservices mà không nhận được lợi ích gì.",
    "collocations": [
-    "pay the microservice premium",
-    "worth the microservice premium"
+    "pay a premium",
+    "operational overhead",
+    "a price premium"
    ]
   },
   {
    "w": "on-call rotation",
-   "pos": "noun phrase",
-   "ipa": "/ˈɑːn kɑːl roʊˈteɪʃən/",
+   "pos": "collocation",
+   "ipa": "/ˈɑːn kɔːl roʊˈteɪʃən/",
    "vi": "lịch trực on-call luân phiên",
-   "explain": "Lịch phân công người trực xử lý sự cố ngoài giờ, thay nhau theo tuần.",
-   "example": "Every new service needs an owner on the on-call rotation.",
-   "exampleVi": "Mỗi service mới đều cần một người phụ trách trong lịch trực on-call.",
+   "explain": "Các kỹ sư thay phiên trực để xử lý sự cố ngoài giờ.",
+   "example": "The templates make the first deploy cheap, but not the tracing, the on-call rotation, or the contract tests between six services.",
+   "exampleVi": "Template giúp lần deploy đầu tiên rẻ, nhưng tracing, lịch trực on-call, hay contract test giữa sáu service thì không rẻ chút nào.",
    "collocations": [
-    "join the on-call rotation",
-    "a weekly on-call rotation",
-    "on-call rotation schedule"
+    "an on-call rotation",
+    "be on call",
+    "an on-call engineer"
    ]
   },
   {
@@ -229,26 +314,27 @@
    "pos": "idiom",
    "ipa": "/peɪnt ˌaʊərˈselvz ˈɪntuː ə ˈkɔːrnər/",
    "vi": "tự đẩy mình vào thế kẹt",
-   "explain": "Tự đưa ra quyết định khiến sau này không còn lựa chọn nào khác.",
-   "example": "Let's not paint ourselves into a corner by choosing a vendor-specific queue.",
-   "exampleVi": "Mình đừng tự đẩy mình vào thế kẹt bằng cách chọn một hàng đợi gắn chặt với một nhà cung cấp.",
+   "explain": "Hình ảnh sơn sàn rồi tự kẹt ở góc phòng; chỉ quyết định khiến sau này không còn lựa chọn.",
+   "example": "But I don't want us to paint ourselves into a corner.",
+   "exampleVi": "Nhưng em không muốn mình tự đẩy mình vào thế kẹt.",
    "collocations": [
     "paint yourself into a corner",
-    "avoid painting ourselves into a corner"
+    "keep options open",
+    "a dead end"
    ]
   },
   {
-   "w": "deployable",
-   "pos": "noun",
-   "ipa": "/dɪˈplɔɪəbəl/",
-   "vi": "một đơn vị deploy (một artifact chạy độc lập)",
-   "explain": "Một gói ứng dụng được build và deploy như một khối duy nhất.",
-   "example": "The whole back office ships as one deployable, so releases are simple.",
-   "exampleVi": "Toàn bộ back office được đóng gói thành một đơn vị deploy, nên release rất đơn giản.",
+   "w": "write down",
+   "pos": "phrasal verb",
+   "ipa": "/raɪt daʊn/",
+   "vi": "ghi lại",
+   "explain": "Ghi thành văn bản để không quên hoặc để làm căn cứ sau này.",
+   "example": "And let's write down the triggers in an architecture decision record: a second team joining, very different scaling needs, or builds taking over fifteen minutes.",
+   "exampleVi": "Mình ghi các điều kiện để tách vào một architecture decision record nhé: có team thứ hai tham gia, nhu cầu scale khác hẳn nhau, hoặc build mất hơn mười lăm phút.",
    "collocations": [
-    "a single deployable",
-    "one deployable per team",
-    "independent deployables"
+    "write down the decision",
+    "write it down",
+    "note down"
    ]
   }
  ],

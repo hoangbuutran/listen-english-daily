@@ -133,143 +133,227 @@
  ],
  "vocab": [
   {
-   "w": "unusual payment",
-   "pos": "noun phrase",
-   "ipa": "/ʌnˈjuːʒuəl ˈpeɪmənt/",
-   "vi": "giao dịch bất thường",
-   "explain": "Khoản thanh toán khác hẳn thói quen chi tiêu, thường khiến ngân hàng nghi là gian lận.",
-   "example": "My bank texted me about an unusual payment in another country.",
-   "exampleVi": "Ngân hàng nhắn tin báo cho mình về một giao dịch bất thường ở nước khác.",
+   "w": "fraud",
+   "pos": "noun",
+   "ipa": "/frɔːd/",
+   "vi": "gian lận, lừa đảo",
+   "explain": "Hành vi lừa đảo để chiếm tiền; 'fraud team' là bộ phận chống gian lận của ngân hàng.",
+   "example": "This is Rachel from your bank's fraud team.",
+   "exampleVi": "Tôi là Rachel, bộ phận chống gian lận của ngân hàng anh.",
    "collocations": [
-    "an unusual payment",
-    "unusual activity",
-    "a suspicious transaction"
+    "credit card fraud",
+    "fraud team",
+    "commit fraud"
    ]
   },
   {
-   "w": "How do I know",
-   "pos": "sentence pattern",
-   "ipa": "/ˌhaʊ duː aɪ ˈnoʊ/",
-   "vi": "làm sao tôi biết",
-   "explain": "Mẫu câu hỏi để kiểm tra xem điều người khác nói có thật không.",
-   "example": "How do I know this email is really from my boss?",
-   "exampleVi": "Làm sao tôi biết email này đúng là của sếp tôi?",
+   "w": "unusual",
+   "pos": "adjective",
+   "ipa": "/ʌnˈjuːʒuəl/",
+   "vi": "bất thường",
+   "explain": "Khác với thường lệ; ngân hàng dùng để chỉ giao dịch đáng ngờ.",
+   "example": "We noticed an unusual payment on your card about an hour ago.",
+   "exampleVi": "Bên tôi phát hiện một giao dịch bất thường trên thẻ của anh khoảng một tiếng trước.",
    "collocations": [
-    "how do I know this is real",
-    "how do I know for sure",
-    "how can I be sure"
+    "unusual activity",
+    "an unusual payment",
+    "nothing unusual"
+   ]
+  },
+  {
+   "w": "stole",
+   "pos": "verb",
+   "ipa": "/stoʊl/",
+   "vi": "đánh cắp",
+   "explain": "Quá khứ của 'steal'; 'steal something from someone' (khác 'rob' đi với người/nơi bị cướp).",
+   "example": "Then someone probably stole your card details online.",
+   "exampleVi": "Vậy có lẽ ai đó đã đánh cắp thông tin thẻ của anh trên mạng.",
+   "collocations": [
+    "steal money",
+    "stolen card",
+    "identity theft"
+   ]
+  },
+  {
+   "w": "block",
+   "pos": "verb",
+   "ipa": "/blɑːk/",
+   "vi": "khóa (thẻ)",
+   "explain": "Ngăn không cho thẻ hoạt động; còn dùng 'freeze' hoặc 'cancel the card'.",
+   "example": "For security reasons, I'll block this card right now.",
+   "exampleVi": "Vì lý do bảo mật, tôi sẽ khóa thẻ này ngay.",
+   "collocations": [
+    "block a card",
+    "block a number",
+    "unblock"
+   ]
+  },
+  {
+   "w": "refund",
+   "pos": "verb",
+   "ipa": "/rɪˈfʌnd/",
+   "vi": "hoàn tiền",
+   "explain": "Động từ nhấn âm 2 /rɪˈfʌnd/; danh từ nhấn âm 1 /ˈriːfʌnd/ (get a refund).",
+   "example": "Yes, we'll refund it while we investigate.",
+   "exampleVi": "Có ạ, bên tôi sẽ hoàn tiền trong lúc điều tra.",
+   "collocations": [
+    "get a refund",
+    "refund the money",
+    "a full refund"
+   ]
+  },
+  {
+   "w": "investigate",
+   "pos": "verb",
+   "ipa": "/ɪnˈvestɪɡeɪt/",
+   "vi": "điều tra",
+   "explain": "Tìm hiểu kỹ để biết sự thật; danh từ 'investigation'.",
+   "example": "Yes, we'll refund it while we investigate.",
+   "exampleVi": "Có ạ, bên tôi sẽ hoàn tiền trong lúc điều tra.",
+   "collocations": [
+    "investigate a case",
+    "under investigation",
+    "look into"
+   ]
+  },
+  {
+   "w": "suspicious",
+   "pos": "adjective",
+   "ipa": "/səˈspɪʃəs/",
+   "vi": "nghi ngờ; đáng ngờ",
+   "explain": "Nói về người là hay nghi ngờ; nói về sự việc là đáng ngờ (a suspicious email).",
+   "example": "Sorry I was so suspicious earlier.",
+   "exampleVi": "Xin lỗi lúc nãy tôi nghi ngờ quá.",
+   "collocations": [
+    "suspicious of someone",
+    "a suspicious email",
+    "suspicious activity"
+   ]
+  },
+  {
+   "w": "speaking",
+   "pos": "response",
+   "ipa": "/ˈspiːkɪŋ/",
+   "vi": "Tôi đây (nghe máy)",
+   "explain": "Khi người gọi hỏi tên mình, đáp 'Speaking' nghĩa là chính tôi đang nghe.",
+   "example": "Yes, speaking.",
+   "exampleVi": "Vâng, tôi đây.",
+   "collocations": [
+    "this is he/she",
+    "who's speaking?",
+    "speaking of which"
    ]
   },
   {
    "w": "call you back",
    "pos": "phrasal verb",
-   "ipa": "/ˌkɔːl juː ˈbæk/",
+   "ipa": "/ˌkɔːl ju ˈbæk/",
    "vi": "gọi lại cho bạn",
-   "explain": "Gọi điện lại cho người vừa gọi mình, ở đây là để tự kiểm tra qua số chính thức.",
-   "example": "I'm driving right now. Can I call you back in ten minutes?",
-   "exampleVi": "Tôi đang lái xe. Mười phút nữa tôi gọi lại cho anh được không?",
+   "explain": "Gọi lại sau; với cuộc gọi lạ, nên gọi lại qua số chính thức để kiểm tra.",
+   "example": "Still, can I call you back on the official number?",
+   "exampleVi": "Dù vậy, tôi gọi lại cho chị qua số chính thức được không?",
    "collocations": [
-    "call you back on the official number",
-    "call back later",
-    "return a call"
+    "call someone back",
+    "return a call",
+    "call back later"
    ]
   },
   {
    "w": "put me through",
    "pos": "phrasal verb",
-   "ipa": "/ˌpʊt miː ˈθruː/",
+   "ipa": "/ˌpʊt mi ˈθruː/",
    "vi": "chuyển máy cho tôi",
-   "explain": "Nối cuộc gọi của mình tới đúng người hoặc đúng bộ phận.",
-   "example": "Could you put me through to the sales department, please?",
-   "exampleVi": "Chị chuyển máy giúp tôi tới phòng kinh doanh được không?",
+   "explain": "Tổng đài nối máy tới người/bộ phận khác; 'Could you put me through to…?'",
+   "example": "They put me through to you.",
+   "exampleVi": "Họ chuyển máy cho tôi gặp chị.",
    "collocations": [
-    "put me through to",
-    "get through to someone",
-    "transfer a call"
-   ]
-  },
-  {
-   "w": "I didn't make that payment",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈdɪdənt ˌmeɪk ðæt ˈpeɪmənt/",
-   "vi": "tôi không thực hiện giao dịch đó",
-   "explain": "Câu khẳng định rõ ràng với ngân hàng rằng khoản chi đó không phải do mình.",
-   "example": "I didn't make that payment, so please cancel it.",
-   "exampleVi": "Tôi không thực hiện giao dịch đó, nên làm ơn hủy giúp.",
-   "collocations": [
-    "make a payment",
-    "a late payment",
-    "a payment to"
+    "put someone through to",
+    "transfer a call",
+    "hold the line"
    ]
   },
   {
    "w": "Bear with me",
-   "pos": "phrase",
-   "ipa": "/ˈber wɪð miː/",
-   "vi": "chờ tôi một chút",
-   "explain": "Câu lịch sự xin người kia kiên nhẫn chờ trong lúc mình tìm hoặc làm gì đó.",
-   "example": "Bear with me, I'm just looking for your booking.",
-   "exampleVi": "Anh chờ tôi một chút, tôi đang tìm đơn đặt chỗ của anh.",
+   "pos": "expression",
+   "ipa": "/ˈber wɪð ˌmiː/",
+   "vi": "Chờ tôi một chút",
+   "explain": "Lịch sự xin người kia kiên nhẫn chờ khi mình đang tìm hoặc làm gì đó.",
+   "example": "Bear with me, it's in my other bag.",
+   "exampleVi": "Chị chờ tôi chút, nó ở trong túi kia.",
    "collocations": [
-    "bear with me",
-    "bear with me a second",
-    "thanks for your patience"
+    "bear with me a moment",
+    "hold on a second",
+    "one moment, please"
    ]
   },
   {
    "w": "card details",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈkɑːrd ˌdiːteɪlz/",
    "vi": "thông tin thẻ",
-   "explain": "Số thẻ, ngày hết hạn và mã bảo mật in trên thẻ.",
-   "example": "Never give your card details to someone who calls you.",
-   "exampleVi": "Đừng bao giờ đưa thông tin thẻ cho người lạ gọi tới.",
+   "explain": "Số thẻ, ngày hết hạn, mã bảo mật; kẻ gian có thể lấy cắp qua mạng.",
+   "example": "Then someone probably stole your card details online.",
+   "exampleVi": "Vậy có lẽ ai đó đã đánh cắp thông tin thẻ của anh trên mạng.",
    "collocations": [
     "enter your card details",
-    "steal card details",
-    "save card details"
+    "bank details",
+    "personal details"
    ]
   },
   {
    "w": "For security reasons",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/fər sɪˈkjʊrəti ˌriːzənz/",
-   "vi": "vì lý do bảo mật",
-   "explain": "Cụm mở đầu để giải thích một biện pháp là nhằm giữ an toàn.",
-   "example": "For security reasons, please don't leave your bag here.",
-   "exampleVi": "Vì lý do an ninh, vui lòng không để túi ở đây.",
+   "vi": "Vì lý do bảo mật",
+   "explain": "Cụm trang trọng hay dùng trong ngân hàng, sân bay, công ty để giải thích một quy định.",
+   "example": "For security reasons, I'll block this card right now.",
+   "exampleVi": "Vì lý do bảo mật, tôi sẽ khóa thẻ này ngay.",
    "collocations": [
-    "for security reasons",
     "for safety reasons",
-    "a security check"
+    "for privacy reasons",
+    "security check"
    ]
   },
   {
-   "w": "What happens next",
-   "pos": "phrase",
-   "ipa": "/ˌwʌt ˈhæpənz ˈnekst/",
-   "vi": "tiếp theo sẽ thế nào",
-   "explain": "Câu hỏi về các bước tiếp theo trong một quy trình.",
-   "example": "I've sent the form. What happens next?",
-   "exampleVi": "Tôi gửi đơn rồi. Tiếp theo sẽ thế nào?",
+   "w": "business days",
+   "pos": "collocation",
+   "ipa": "/ˈbɪznəs ˌdeɪz/",
+   "vi": "ngày làm việc",
+   "explain": "Ngày làm việc trong tuần, không tính cuối tuần và ngày lễ; cũng gọi 'working days'.",
+   "example": "You'll get a new one in five business days.",
+   "exampleVi": "Anh sẽ nhận thẻ mới trong năm ngày làm việc.",
    "collocations": [
-    "so what happens next",
-    "the next step",
-    "what now"
+    "working days",
+    "within three business days",
+    "business hours"
    ]
   },
   {
-   "w": "Thanks for letting me know",
-   "pos": "phrase",
-   "ipa": "/θæŋks fər ˌletɪŋ miː ˈnoʊ/",
+   "w": "show up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌʃoʊ ˈʌp/",
+   "vi": "hiện ra, về (tài khoản)",
+   "explain": "Ở đây là tiền hiện trong tài khoản; nghĩa khác là có mặt, xuất hiện (show up late).",
+   "example": "It should show up in a few days.",
+   "exampleVi": "Vài ngày nữa tiền sẽ về tài khoản.",
+   "collocations": [
+    "show up on your statement",
+    "show up late",
+    "turn up"
+   ]
+  },
+  {
+   "w": "thanks for letting me know",
+   "pos": "expression",
+   "ipa": "/ˈθæŋks fər ˌletɪŋ mi ˈnoʊ/",
    "vi": "cảm ơn đã báo cho tôi",
-   "explain": "Câu cảm ơn khi ai đó báo tin, kể cả tin không vui.",
-   "example": "The train is delayed? Thanks for letting me know.",
-   "exampleVi": "Tàu bị trễ à? Cảm ơn đã báo cho tôi.",
+   "explain": "Cảm ơn khi được thông báo tin gì đó, dùng cả trong công việc và đời thường.",
+   "example": "Well, thanks for letting me know so quickly.",
+   "exampleVi": "Dù sao cũng cảm ơn chị đã báo cho tôi nhanh như vậy.",
    "collocations": [
-    "thanks for letting me know",
     "let me know",
-    "keep me posted"
+    "keep me posted",
+    "thanks for the heads-up"
    ]
   }
  ],

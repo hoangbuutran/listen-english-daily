@@ -132,13 +132,111 @@
  ],
  "vocab": [
   {
+   "w": "offer",
+   "pos": "noun",
+   "ipa": "/ˈɔːfər/",
+   "vi": "ưu đãi, khuyến mãi",
+   "explain": "Trong bán hàng, 'offer' là chương trình giảm giá hoặc tặng kèm; nghĩa chung là lời đề nghị.",
+   "example": "We have a special offer this week.",
+   "exampleVi": "Tuần này bên em có ưu đãi đặc biệt.",
+   "collocations": [
+    "a special offer",
+    "a limited-time offer",
+    "accept an offer"
+   ]
+  },
+  {
+   "w": "unlimited",
+   "pos": "adjective",
+   "ipa": "/ʌnˈlɪmɪtɪd/",
+   "vi": "không giới hạn",
+   "explain": "Hay gặp trong gói cước điện thoại, Internet, dịch vụ trả theo tháng.",
+   "example": "Unlimited data for just twenty-five dollars a month.",
+   "exampleVi": "Dữ liệu không giới hạn chỉ hai mươi lăm đô một tháng.",
+   "collocations": [
+    "unlimited data",
+    "unlimited calls",
+    "unlimited access"
+   ]
+  },
+  {
+   "w": "plan",
+   "pos": "noun",
+   "ipa": "/plæn/",
+   "vi": "gói cước",
+   "explain": "Trong dịch vụ điện thoại, Internet, 'plan' là gói cước; nghĩa thường gặp hơn là kế hoạch.",
+   "example": "That's kind of you, but I'm happy with my current plan.",
+   "exampleVi": "Cảm ơn em, nhưng tôi hài lòng với gói cước hiện tại rồi.",
+   "collocations": [
+    "a phone plan",
+    "a monthly plan",
+    "change your plan"
+   ]
+  },
+  {
+   "w": "brand-new",
+   "pos": "adjective",
+   "ipa": "/ˌbrænd ˈnuː/",
+   "vi": "mới tinh",
+   "explain": "Hoàn toàn mới, chưa ai dùng; nhấn mạnh hơn 'new'.",
+   "example": "A brand-new phone, completely free.",
+   "exampleVi": "Điện thoại mới tinh, hoàn toàn miễn phí.",
+   "collocations": [
+    "a brand-new car",
+    "brand-new shoes",
+    "look brand-new"
+   ]
+  },
+  {
+   "w": "qualify",
+   "pos": "verb",
+   "ipa": "/ˈkwɑːlɪfaɪ/",
+   "vi": "đủ điều kiện",
+   "explain": "Đáp ứng điều kiện để nhận ưu đãi, trợ cấp, vào vòng sau; 'qualify for something'.",
+   "example": "I just need your date of birth to check if you qualify.",
+   "exampleVi": "Em chỉ cần ngày sinh của anh để kiểm tra anh có đủ điều kiện không.",
+   "collocations": [
+    "qualify for a discount",
+    "qualify for the final",
+    "do I qualify"
+   ]
+  },
+  {
+   "w": "remove",
+   "pos": "verb",
+   "ipa": "/rɪˈmuːv/",
+   "vi": "xóa, gỡ bỏ",
+   "explain": "Bỏ một thứ ra khỏi danh sách, hệ thống hoặc vị trí; trang trọng hơn 'take off'.",
+   "example": "I'll remove your number today.",
+   "exampleVi": "Hôm nay em sẽ xóa số của anh.",
+   "collocations": [
+    "remove someone from a list",
+    "remove a stain",
+    "remove the cover"
+   ]
+  },
+  {
+   "w": "interrupting",
+   "pos": "verb",
+   "ipa": "/ˌɪntəˈrʌptɪŋ/",
+   "vi": "làm phiền, cắt ngang",
+   "explain": "Chen vào khi người khác đang làm hay nói việc gì; 'Sorry for interrupting' là câu xin lỗi rất phổ biến.",
+   "example": "Sorry for interrupting your dinner.",
+   "exampleVi": "Xin lỗi vì đã làm phiền bữa tối của anh.",
+   "collocations": [
+    "sorry for interrupting",
+    "interrupt a meeting",
+    "don't interrupt"
+   ]
+  },
+  {
    "w": "sitting down to dinner",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/ˈsɪtɪŋ daʊn tə ˈdɪnər/",
-   "vi": "chuẩn bị ngồi vào ăn tối",
-   "explain": "Vừa ngồi vào bàn ăn, một lý do lịch sự để không nói chuyện lâu.",
-   "example": "Can I call you back? We're just sitting down to dinner.",
-   "exampleVi": "Mình gọi lại sau được không? Nhà mình vừa ngồi vào ăn tối.",
+   "vi": "đang chuẩn bị ăn tối",
+   "explain": "'Sit down to a meal' là ngồi vào bàn ăn; câu lịch sự ngầm báo 'giờ không tiện nói chuyện'.",
+   "example": "Actually, we're just sitting down to dinner.",
+   "exampleVi": "Thật ra nhà tôi đang chuẩn bị ăn tối.",
    "collocations": [
     "sit down to dinner",
     "sit down to eat",
@@ -146,129 +244,101 @@
    ]
   },
   {
-   "w": "I'm happy with my current plan",
-   "pos": "sentence",
-   "ipa": "/aɪm ˈhæpi wɪð maɪ ˈkɜːrənt plæn/",
-   "vi": "tôi hài lòng với gói hiện tại",
-   "explain": "Từ chối lời mời đổi dịch vụ vì mình đã hài lòng với cái đang dùng.",
-   "example": "Thanks for the offer, but I'm happy with my current plan.",
-   "exampleVi": "Cảm ơn lời mời, nhưng tôi hài lòng với gói hiện tại rồi.",
+   "w": "I'd rather not say",
+   "pos": "expression",
+   "ipa": "/aɪd ˈræðər nɑːt seɪ/",
+   "vi": "tôi không muốn nói",
+   "explain": "Từ chối trả lời câu hỏi riêng tư một cách lịch sự.",
+   "example": "I'd rather not say, sorry.",
+   "exampleVi": "Tôi không muốn nói, xin lỗi.",
    "collocations": [
-    "my current plan",
-    "happy with what I have",
-    "switch plans"
+    "I'd rather not",
+    "I'd prefer not to say",
+    "that's private"
    ]
   },
   {
-   "w": "I'd rather not",
-   "pos": "phrase",
-   "ipa": "/aɪd ˈræðər nɑːt/",
-   "vi": "tôi không muốn …",
-   "explain": "Từ chối nhẹ nhàng, không cần giải thích nhiều.",
-   "example": "You can ask me anything, but I'd rather not talk about my salary.",
-   "exampleVi": "Hỏi gì cũng được, nhưng mình không muốn nói về lương.",
-   "collocations": [
-    "I'd rather not say",
-    "I'd rather not go",
-    "if you don't mind"
-   ]
-  },
-  {
-   "w": "I'm not interested, thanks",
-   "pos": "sentence",
+   "w": "I'm not interested, thanks.",
+   "pos": "response",
    "ipa": "/aɪm nɑːt ˈɪntrəstɪd θæŋks/",
-   "vi": "tôi không có nhu cầu, cảm ơn",
-   "explain": "Câu từ chối ngắn gọn, rõ ràng với người chào hàng.",
-   "example": "A man stopped me in the street to sell tickets. I said, I'm not interested, thanks.",
-   "exampleVi": "Có người chặn mình ngoài đường bán vé. Mình nói: tôi không có nhu cầu, cảm ơn.",
+   "vi": "Tôi không có nhu cầu, cảm ơn.",
+   "explain": "Câu từ chối ngắn, rõ ràng với người chào hàng mà vẫn lịch sự.",
+   "example": "I'm not interested, thanks.",
+   "exampleVi": "Tôi không có nhu cầu, cảm ơn.",
    "collocations": [
     "not interested",
-    "not really interested",
-    "no, thank you"
+    "no, thank you",
+    "not right now"
    ]
   },
   {
-   "w": "thanks, but I'll pass",
-   "pos": "sentence",
-   "ipa": "/θæŋks bət aɪl pæs/",
-   "vi": "cảm ơn, nhưng tôi xin thôi",
-   "explain": "Từ chối lịch sự một lời mời hoặc đề nghị.",
-   "example": "Another piece of cake? Thanks, but I'll pass.",
-   "exampleVi": "Thêm miếng bánh nữa nhé? Cảm ơn, nhưng mình xin thôi.",
+   "w": "I'll pass",
+   "pos": "response",
+   "ipa": "/aɪl pæs/",
+   "vi": "tôi xin phép không nhận/không tham gia",
+   "explain": "Cách từ chối nhẹ nhàng một lời mời hoặc lời đề nghị; thân mật nhưng không bất lịch sự.",
+   "example": "Thanks, but I'll pass.",
+   "exampleVi": "Cảm ơn, nhưng tôi xin phép không nhận.",
    "collocations": [
-    "I'll pass",
     "I think I'll pass",
-    "pass on something"
+    "pass on the offer",
+    "give it a miss"
    ]
   },
   {
-   "w": "I'm going to stop you there",
-   "pos": "sentence",
+   "w": "I'm going to stop you there.",
+   "pos": "expression",
    "ipa": "/aɪm ˈɡoʊɪŋ tə stɑːp juː ðer/",
-   "vi": "tôi xin ngắt lời ở đây",
-   "explain": "Ngắt lời người khác một cách lịch sự nhưng dứt khoát.",
-   "example": "I'm going to stop you there. We've already decided, so let's move on.",
-   "exampleVi": "Mình xin ngắt lời ở đây. Tụi mình quyết định rồi, nên chuyển sang việc khác đi.",
+   "vi": "Tôi xin ngắt lời bạn ở đây.",
+   "explain": "Ngắt lời người khác một cách lịch sự nhưng dứt khoát, khi họ đi quá xa.",
+   "example": "I'm going to stop you there.",
+   "exampleVi": "Tôi xin ngắt lời em ở đây.",
    "collocations": [
     "let me stop you there",
-    "can I stop you there",
-    "stop someone mid-sentence"
+    "sorry to interrupt",
+    "hold on"
    ]
   },
   {
-   "w": "personal details",
-   "pos": "noun phrase",
-   "ipa": "/ˈpɜːrsənəl ˈdiːteɪlz/",
-   "vi": "thông tin cá nhân",
-   "explain": "Những thông tin như tên, ngày sinh, địa chỉ, số tài khoản.",
-   "example": "Never share your personal details with someone you don't know.",
-   "exampleVi": "Đừng bao giờ chia sẻ thông tin cá nhân với người lạ.",
+   "w": "give out",
+   "pos": "phrasal verb",
+   "ipa": "/ɡɪv aʊt/",
+   "vi": "cung cấp, đưa ra (thông tin)",
+   "explain": "Đưa thông tin hoặc đồ cho người khác; 'give out personal details' hay dùng khi nói về an toàn thông tin.",
+   "example": "I don't give out personal details over the phone.",
+   "exampleVi": "Tôi không cung cấp thông tin cá nhân qua điện thoại.",
    "collocations": [
     "give out personal details",
-    "update your personal details",
-    "personal information"
+    "give out flyers",
+    "give out your number"
    ]
   },
   {
    "w": "take me off your list",
-   "pos": "verb phrase",
+   "pos": "expression",
    "ipa": "/teɪk miː ɔːf jʊr lɪst/",
-   "vi": "xóa tôi khỏi danh sách",
-   "explain": "Yêu cầu công ty ngừng gọi điện hoặc gửi quảng cáo cho mình.",
-   "example": "I keep getting your emails. Please take me off your list.",
-   "exampleVi": "Tôi cứ nhận email của bên anh. Làm ơn xóa tôi khỏi danh sách.",
+   "vi": "xóa tôi khỏi danh sách của bạn",
+   "explain": "Yêu cầu ngừng gọi điện hoặc gửi quảng cáo; 'take off' ở đây là xóa khỏi.",
+   "example": "Please take me off your list.",
+   "exampleVi": "Làm ơn xóa tôi khỏi danh sách của bên em.",
    "collocations": [
-    "take someone off a list",
-    "a mailing list",
-    "a do-not-call list"
+    "take me off the mailing list",
+    "unsubscribe",
+    "remove my number"
    ]
   },
   {
    "w": "miss out on",
    "pos": "phrasal verb",
    "ipa": "/mɪs aʊt ɑːn/",
-   "vi": "bỏ lỡ",
-   "explain": "Không có được một cơ hội hay điều tốt vì không tham gia.",
-   "example": "Book early, or you'll miss out on the cheap seats.",
-   "exampleVi": "Đặt sớm đi, không thì sẽ bỏ lỡ chỗ giá rẻ.",
+   "vi": "bỏ lỡ (cơ hội)",
+   "explain": "Không có được điều tốt vì không tham gia; người bán hàng hay dùng để tạo áp lực.",
+   "example": "You'll miss out on all our future offers.",
+   "exampleVi": "Anh sẽ bỏ lỡ hết các ưu đãi sau này đấy.",
    "collocations": [
     "miss out on a chance",
     "don't miss out",
-    "fear of missing out"
-   ]
-  },
-  {
-   "w": "have a good evening",
-   "pos": "phrase",
-   "ipa": "/hæv ə ɡʊd ˈiːvnɪŋ/",
-   "vi": "chúc buổi tối vui vẻ",
-   "explain": "Câu chào lịch sự khi kết thúc cuộc nói chuyện vào buổi tối.",
-   "example": "Thanks for your help today. Have a good evening.",
-   "exampleVi": "Cảm ơn bạn đã giúp hôm nay. Chúc buổi tối vui vẻ.",
-   "collocations": [
-    "have a good night",
-    "have a nice day",
-    "enjoy your evening"
+    "miss out on the fun"
    ]
   }
  ],

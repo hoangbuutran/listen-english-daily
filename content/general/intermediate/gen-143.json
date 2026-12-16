@@ -133,115 +133,59 @@
  ],
  "vocab": [
   {
-   "w": "I've already tried that",
-   "pos": "sentence",
-   "ipa": "/aɪv ɔːlˈredi traɪd ðæt/",
-   "vi": "tôi thử rồi",
-   "explain": "Cho người kia biết cách họ gợi ý mình đã làm rồi mà không hiệu quả.",
-   "example": "Restart the app? I've already tried that, and it still crashes.",
-   "exampleVi": "Khởi động lại ứng dụng à? Mình thử rồi, mà nó vẫn bị văng.",
+   "w": "down",
+   "pos": "adjective",
+   "ipa": "/daʊn/",
+   "vi": "bị sập, không hoạt động (mạng, hệ thống)",
+   "explain": "Nói mạng, máy chủ, website ngừng hoạt động; trái nghĩa là 'back up' hoặc 'up and running'.",
+   "example": "My internet has been down for two days, and I really need it fixed today.",
+   "exampleVi": "Mạng nhà tôi mất hai ngày rồi, tôi thật sự cần sửa ngay hôm nay.",
    "collocations": [
-    "I've tried everything",
-    "tried that already",
-    "it didn't help"
+    "the internet is down",
+    "the server went down",
+    "be down for hours"
    ]
   },
   {
-   "w": "it's been like this since",
-   "pos": "sentence starter",
-   "ipa": "/ɪts bɪn laɪk ðɪs sɪns/",
-   "vi": "nó bị như vậy từ …",
-   "explain": "Nói một vấn đề đã kéo dài từ thời điểm nào đến giờ.",
-   "example": "My back hurts. It's been like this since I moved house.",
-   "exampleVi": "Lưng mình đau. Nó bị vậy từ hồi mình chuyển nhà.",
+   "w": "router",
+   "pos": "noun",
+   "ipa": "/ˈraʊtər/",
+   "vi": "bộ phát wifi, router",
+   "explain": "Thiết bị chia mạng trong nhà; người Việt thường gọi luôn là 'router' hoặc 'cục wifi'.",
+   "example": "So it's not my router at all.",
+   "exampleVi": "Vậy là hoàn toàn không phải do router của tôi.",
    "collocations": [
-    "since last week",
-    "since this morning",
-    "it's been like that for days"
-   ]
-  },
-  {
-   "w": "I work from home",
-   "pos": "sentence",
-   "ipa": "/aɪ wɜːrk frəm hoʊm/",
-   "vi": "tôi làm việc ở nhà",
-   "explain": "Nói mình làm việc tại nhà, hay dùng để giải thích vì sao một việc rất quan trọng với mình.",
-   "example": "I work from home on Fridays, so I can take the delivery.",
-   "exampleVi": "Thứ Sáu mình làm ở nhà, nên mình nhận hàng được.",
-   "collocations": [
-    "work from home",
-    "working remotely",
-    "a home office"
-   ]
-  },
-  {
-   "w": "is there anything you can do",
-   "pos": "question",
-   "ipa": "/ɪz ðer ˈeniθɪŋ juː kən duː/",
-   "vi": "anh/chị có cách nào giúp không",
-   "explain": "Nhờ người khác tìm giải pháp cho mình, nhất là khi đang gặp khó.",
-   "example": "My flight was canceled. Is there anything you can do?",
-   "exampleVi": "Chuyến bay của tôi bị hủy. Anh có cách nào giúp không?",
-   "collocations": [
-    "anything else you can do",
-    "there's nothing I can do",
-    "do something about it"
-   ]
-  },
-  {
-   "w": "speak to a supervisor",
-   "pos": "verb phrase",
-   "ipa": "/spiːk tə ə ˈsuːpərvaɪzər/",
-   "vi": "nói chuyện với quản lý",
-   "explain": "Yêu cầu gặp người có quyền cao hơn khi nhân viên không giải quyết được.",
-   "example": "If they can't help you, ask to speak to a supervisor.",
-   "exampleVi": "Nếu họ không giúp được, hãy xin nói chuyện với quản lý.",
-   "collocations": [
-    "ask for a supervisor",
-    "speak to the manager",
-    "put me through to"
-   ]
-  },
-  {
-   "w": "that's not good enough, I'm afraid",
-   "pos": "sentence",
-   "ipa": "/ðæts nɑːt ɡʊd ɪˈnʌf aɪm əˈfreɪd/",
-   "vi": "tôi e là như vậy không được",
-   "explain": "Từ chối một giải pháp chưa đủ tốt một cách lịch sự nhưng cứng rắn.",
-   "example": "A voucher for five dollars? That's not good enough, I'm afraid.",
-   "exampleVi": "Phiếu giảm giá năm đô à? Tôi e là như vậy không được.",
-   "collocations": [
-    "not good enough",
-    "good enough for me",
-    "I'm afraid not"
-   ]
-  },
-  {
-   "w": "get that in writing",
-   "pos": "verb phrase",
-   "ipa": "/ɡet ðæt ɪn ˈraɪtɪŋ/",
-   "vi": "có văn bản xác nhận",
-   "explain": "Yêu cầu lời hứa được ghi ra giấy hoặc email để làm bằng chứng.",
-   "example": "The landlord promised to fix the heater, but I want to get that in writing.",
-   "exampleVi": "Chủ nhà hứa sửa máy sưởi, nhưng tôi muốn có văn bản xác nhận.",
-   "collocations": [
-    "put it in writing",
-    "in writing",
-    "a written confirmation"
+    "restart the router",
+    "a wifi router",
+    "reset the router"
    ]
   },
   {
    "w": "flashing",
-   "pos": "adjective / verb (-ing)",
+   "pos": "verb",
    "ipa": "/ˈflæʃɪŋ/",
    "vi": "nhấp nháy",
-   "explain": "Đèn sáng tắt liên tục, thường là dấu hiệu báo lỗi.",
-   "example": "There's a flashing light on my dashboard. Should I stop the car?",
-   "exampleVi": "Trên bảng đồng hồ có đèn nhấp nháy. Mình có nên dừng xe không?",
+   "explain": "Đèn bật tắt liên tục; 'keep flashing' là cứ nhấp nháy mãi, thường báo lỗi.",
+   "example": "The light just keeps flashing red.",
+   "exampleVi": "Đèn cứ nhấp nháy đỏ hoài.",
    "collocations": [
     "a flashing light",
-    "keeps flashing",
-    "flashing red"
+    "keep flashing",
+    "flash red"
+   ]
+  },
+  {
+   "w": "fault",
+   "pos": "noun",
+   "ipa": "/fɔːlt/",
+   "vi": "sự cố, lỗi kỹ thuật",
+   "explain": "Ở đây là hỏng hóc trong hệ thống/đường dây; nghĩa khác hay gặp là 'lỗi của ai' (It's my fault).",
+   "example": "Okay, it looks like there's a fault in your area.",
+   "exampleVi": "Rồi, có vẻ khu vực của chị đang bị sự cố.",
+   "collocations": [
+    "a technical fault",
+    "a fault on the line",
+    "it's not your fault"
    ]
   },
   {
@@ -249,27 +193,153 @@
    "pos": "noun",
    "ipa": "/tekˈnɪʃən/",
    "vi": "kỹ thuật viên",
-   "explain": "Người có chuyên môn đến sửa hoặc lắp đặt thiết bị.",
-   "example": "The technician fixed our washing machine in twenty minutes.",
-   "exampleVi": "Kỹ thuật viên sửa máy giặt nhà mình trong hai mươi phút.",
+   "explain": "Người đến sửa thiết bị, đường dây; 'book a technician' là đặt lịch thợ đến.",
+   "example": "I can book a technician for you.",
+   "exampleVi": "Tôi có thể đặt lịch kỹ thuật viên cho chị.",
    "collocations": [
     "book a technician",
     "send a technician",
-    "a technician visit"
+    "a repair technician"
+   ]
+  },
+  {
+   "w": "supervisor",
+   "pos": "noun",
+   "ipa": "/ˈsuːpərvaɪzər/",
+   "vi": "người quản lý, trưởng ca",
+   "explain": "Người giám sát nhân viên; khách hàng hay xin gặp supervisor khi nhân viên không giải quyết được.",
+   "example": "Then I'd like to speak to a supervisor, please.",
+   "exampleVi": "Vậy cho tôi nói chuyện với người quản lý.",
+   "collocations": [
+    "speak to a supervisor",
+    "team supervisor",
+    "ask for a supervisor"
+   ]
+  },
+  {
+   "w": "discount",
+   "pos": "noun",
+   "ipa": "/ˈdɪskaʊnt/",
+   "vi": "khoản giảm giá",
+   "explain": "Số tiền được giảm; khi là động từ thường đọc /dɪsˈkaʊnt/.",
+   "example": "You'll get an email with the visit time and the discount in the next ten minutes.",
+   "exampleVi": "Trong mười phút nữa chị sẽ nhận được email ghi rõ giờ hẹn và khoản giảm giá.",
+   "collocations": [
+    "get a discount",
+    "a 10% discount",
+    "offer a discount"
+   ]
+  },
+  {
+   "w": "I've already tried that.",
+   "pos": "response",
+   "ipa": "/aɪv ɔːlˈredi traɪd ðæt/",
+   "vi": "Tôi thử rồi.",
+   "explain": "Đáp lại khi người hỗ trợ gợi ý một cách mình đã làm; nói nhẹ nhàng để khỏi nghe khó chịu.",
+   "example": "I've already tried that.",
+   "exampleVi": "Tôi thử rồi.",
+   "collocations": [
+    "I've tried everything",
+    "try turning it off and on",
+    "already tried"
+   ]
+  },
+  {
+   "w": "go through",
+   "pos": "phrasal verb",
+   "ipa": "/ɡoʊ θruː/",
+   "vi": "làm lần lượt, xem qua",
+   "explain": "Làm từng bước theo quy trình hoặc đọc kỹ tài liệu; câu 14 dùng 'gone through your notes' là đã xem ghi chú.",
+   "example": "I'm sorry, I have to go through the standard checks.",
+   "exampleVi": "Xin lỗi chị, tôi phải làm theo các bước kiểm tra chuẩn.",
+   "collocations": [
+    "go through the steps",
+    "go through your notes",
+    "go through a checklist"
+   ]
+  },
+  {
+   "w": "it's been like this since",
+   "pos": "sentence pattern",
+   "ipa": "/ɪts bɪn laɪk ðɪs sɪns/",
+   "vi": "nó bị như vậy từ…",
+   "explain": "Dùng thì hiện tại hoàn thành để nói tình trạng kéo dài từ một mốc đến giờ.",
+   "example": "Look, it's been like this since Tuesday.",
+   "exampleVi": "Anh nghe này, từ thứ Ba tới giờ nó cứ như vậy.",
+   "collocations": [
+    "it's been like this for days",
+    "since Tuesday",
+    "it's been broken since"
+   ]
+  },
+  {
+   "w": "Is there anything you can do?",
+   "pos": "expression",
+   "ipa": "/ɪz ðer ˈeniθɪŋ juː kən duː/",
+   "vi": "Anh/chị có cách nào giúp không?",
+   "explain": "Câu hỏi lịch sự nhưng có sức ép, nhờ nhân viên tìm giải pháp.",
+   "example": "Is there anything you can do?",
+   "exampleVi": "Anh có cách nào giúp không?",
+   "collocations": [
+    "anything else I can do",
+    "what can you do",
+    "is there any way"
+   ]
+  },
+  {
+   "w": "That's not good enough, I'm afraid.",
+   "pos": "expression",
+   "ipa": "/ðæts nɑːt ɡʊd ɪˈnʌf aɪm əˈfreɪd/",
+   "vi": "Tôi e là như vậy không được.",
+   "explain": "Phàn nàn một cách lịch sự nhưng cứng rắn khi giải pháp chưa thỏa đáng; 'I'm afraid' làm câu mềm hơn.",
+   "example": "That's not good enough, I'm afraid.",
+   "exampleVi": "Tôi e là như vậy không được.",
+   "collocations": [
+    "not good enough",
+    "I'm afraid not",
+    "that's unacceptable"
+   ]
+  },
+  {
+   "w": "back online",
+   "pos": "collocation",
+   "ipa": "/bæk ˌɑːnˈlaɪn/",
+   "vi": "có mạng lại, hoạt động lại",
+   "explain": "Kết nối Internet trở lại hoặc hệ thống chạy lại sau sự cố.",
+   "example": "I just need to be back online.",
+   "exampleVi": "Tôi chỉ cần có mạng lại thôi.",
+   "collocations": [
+    "get back online",
+    "come back online",
+    "go offline"
    ]
   },
   {
    "w": "take a week off your bill",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/teɪk ə wiːk ɔːf jʊr bɪl/",
    "vi": "trừ một tuần tiền cước",
-   "explain": "Giảm hóa đơn bằng cách không tính tiền một khoảng thời gian.",
-   "example": "The gym was closed for repairs, so they'll take a week off your bill.",
-   "exampleVi": "Phòng gym đóng cửa sửa chữa, nên họ sẽ trừ một tuần trong hóa đơn của bạn.",
+   "explain": "'Take something off the bill/price' là trừ bớt tiền; cách nói tự nhiên khi bồi thường cho khách.",
+   "example": "I can get a technician to you tomorrow morning, and I'll take a week off your bill.",
+   "exampleVi": "Tôi có thể cho kỹ thuật viên đến nhà chị sáng mai, và tôi sẽ trừ một tuần tiền cước cho chị.",
    "collocations": [
-    "take ten percent off",
-    "knock something off the bill",
-    "a discount on your bill"
+    "take 10% off",
+    "take it off the bill",
+    "money off"
+   ]
+  },
+  {
+   "w": "get that in writing",
+   "pos": "collocation",
+   "ipa": "/ɡet ðæt ɪn ˈraɪtɪŋ/",
+   "vi": "có xác nhận bằng văn bản",
+   "explain": "Yêu cầu lời hứa được ghi lại (email, giấy) để làm bằng chứng sau này.",
+   "example": "Can I get that in writing?",
+   "exampleVi": "Chị gửi văn bản xác nhận cho tôi được không?",
+   "collocations": [
+    "put it in writing",
+    "confirm in writing",
+    "in writing"
    ]
   }
  ],

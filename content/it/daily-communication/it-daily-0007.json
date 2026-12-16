@@ -139,129 +139,213 @@
  ],
  "vocab": [
   {
-   "w": "sorry to chase you on this",
-   "pos": "phrase",
-   "ipa": "/ˈsɑːri tə ˈtʃeɪs juː ɑːn ˈðɪs/",
-   "vi": "xin lỗi lại hối bạn chuyện này",
-   "explain": "Câu mở đầu lịch sự khi bạn nhắc lại một yêu cầu mà người kia chưa trả lời.",
-   "example": "Sorry to chase you on this, but did you get a chance to review my PR?",
-   "exampleVi": "Xin lỗi lại hối bạn, nhưng bạn đã kịp review PR của mình chưa?",
+   "w": "chase",
+   "pos": "verb",
+   "ipa": "/tʃeɪs/",
+   "vi": "hối, nhắc (ai đó làm việc đã hứa)",
+   "explain": "Khẩu ngữ công sở: nhắc đi nhắc lại để có câu trả lời; 'sorry to chase you' là cách mở lời lịch sự khi hối người khác.",
+   "example": "Hi David, sorry to chase you on this.",
+   "exampleVi": "Chào David, xin lỗi lại hối bạn chuyện này.",
    "collocations": [
     "chase someone up",
     "chase a reply",
-    "a gentle reminder"
+    "chase it myself"
    ]
   },
   {
-   "w": "Who's the right person to talk to?",
-   "pos": "question",
-   "ipa": "/ˈhuːz ðə ˈraɪt ˈpɜːrsən tə ˈtɔːk tuː/",
-   "vi": "Mình nên hỏi ai mới đúng?",
-   "explain": "Câu hỏi khi bạn không biết ai phụ trách một việc.",
-   "example": "I need access to the logs. Who's the right person to talk to?",
-   "exampleVi": "Mình cần quyền xem log. Mình nên hỏi ai mới đúng?",
+   "w": "own",
+   "pos": "verb",
+   "ipa": "/oʊn/",
+   "vi": "phụ trách, chịu trách nhiệm (về một thứ)",
+   "explain": "Trong công ty 'who owns X?' = ai là người phụ trách X; nghĩa gốc là sở hữu.",
+   "example": "Honestly, I'm not sure who owns those keys now.",
+   "exampleVi": "Nói thật là giờ mình cũng không chắc ai phụ trách mấy key đó.",
    "collocations": [
-    "the right person",
-    "who owns this?",
-    "point me to"
+    "who owns this service?",
+    "own a project",
+    "the owner of"
+   ]
+  },
+  {
+   "w": "nag",
+   "pos": "verb",
+   "ipa": "/næɡ/",
+   "vi": "cằn nhằn, hối thúc liên tục",
+   "explain": "Nhắc đi nhắc lại đến mức gây khó chịu; nghĩa tiêu cực hơn 'chase' hay 'remind'.",
+   "example": "I don't want to keep nagging him.",
+   "exampleVi": "Em không muốn cứ hối anh ấy hoài.",
+   "collocations": [
+    "keep nagging",
+    "nag someone about",
+    "stop nagging"
+   ]
+  },
+  {
+   "w": "suggest",
+   "pos": "verb",
+   "ipa": "/səɡˈdʒest/",
+   "vi": "đề xuất, gợi ý",
+   "explain": "'What do you suggest?' = hỏi ý kiến người khác về cách làm; không dùng 'suggest someone to do'.",
+   "example": "What do you suggest?",
+   "exampleVi": "Em đề xuất sao?",
+   "collocations": [
+    "What do you suggest?",
+    "suggest a solution",
+    "I'd suggest waiting"
+   ]
+  },
+  {
+   "w": "politely",
+   "pos": "adverb",
+   "ipa": "/pəˈlaɪtli/",
+   "vi": "một cách lịch sự",
+   "explain": "Trạng từ của 'polite'; nhấn mạnh rằng mình đã hỏi đúng mực, không gây áp lực.",
+   "example": "You asked twice, politely.",
+   "exampleVi": "Em đã hỏi hai lần, rất lịch sự.",
+   "collocations": [
+    "ask politely",
+    "politely decline",
+    "be polite"
+   ]
+  },
+  {
+   "w": "delay",
+   "pos": "noun",
+   "ipa": "/dɪˈleɪ/",
+   "vi": "sự chậm trễ",
+   "explain": "'Sorry for the delay' = xin lỗi vì để bạn chờ; cũng là động từ 'delay a release'.",
+   "example": "Sorry for the delay.",
+   "exampleVi": "Xin lỗi để bạn chờ.",
+   "collocations": [
+    "sorry for the delay",
+    "a short delay",
+    "without delay"
+   ]
+  },
+  {
+   "w": "inbox",
+   "pos": "noun",
+   "ipa": "/ˈɪnbɑːks/",
+   "vi": "hộp thư đến",
+   "explain": "Nơi chứa email nhận được; 'in your inbox' = đã gửi tới email của bạn.",
+   "example": "The key is in your inbox now.",
+   "exampleVi": "Key đã nằm trong hộp thư của bạn rồi.",
+   "collocations": [
+    "check your inbox",
+    "in your inbox",
+    "a full inbox"
+   ]
+  },
+  {
+   "w": "Any news on",
+   "pos": "sentence pattern",
+   "ipa": "/ˌeni ˈnuːz ɑːn/",
+   "vi": "có tin gì về … chưa?",
+   "explain": "Câu hỏi ngắn, lịch sự để hỏi tiến độ một việc đang chờ; tương tự 'Any update on…?'.",
+   "example": "Any news on the sandbox API key?",
+   "exampleVi": "Có tin gì về API key sandbox chưa?",
+   "collocations": [
+    "Any update on…?",
+    "Any news yet?",
+    "Any progress on…?"
+   ]
+  },
+  {
+   "w": "Let me see what I can do",
+   "pos": "expression",
+   "ipa": "/ˌlet mi ˌsiː wʌt aɪ kən ˈduː/",
+   "vi": "để mình xem làm được gì",
+   "explain": "Câu hứa sẽ cố gắng giúp mà không cam kết chắc chắn kết quả.",
+   "example": "Let me see what I can do.",
+   "exampleVi": "Để mình xem làm được gì.",
+   "collocations": [
+    "I'll see what I can do",
+    "Let me check",
+    "Leave it with me"
+   ]
+  },
+  {
+   "w": "Just so you know",
+   "pos": "expression",
+   "ipa": "/ˌdʒʌst soʊ juː ˈnoʊ/",
+   "vi": "nói để bạn biết",
+   "explain": "Mở đầu khi báo một thông tin quan trọng mà người nghe nên biết, giọng nhẹ nhàng.",
+   "example": "Just so you know, I'm blocked on testing until we get it.",
+   "exampleVi": "Nói để bạn biết, mình đang bị kẹt phần test cho tới khi có key.",
+   "collocations": [
+    "Just so you know",
+    "FYI",
+    "for your information"
    ]
   },
   {
    "w": "I'm blocked on",
    "pos": "sentence pattern",
    "ipa": "/aɪm ˈblɑːkt ɑːn/",
-   "vi": "mình đang bị kẹt ở…",
-   "explain": "Nói rằng bạn không làm tiếp một phần việc được vì đang thiếu thứ gì đó từ người khác.",
-   "example": "I'm blocked on the mobile release until design sends the new icons.",
-   "exampleVi": "Mình đang kẹt bản release mobile cho tới khi team design gửi icon mới.",
+   "vi": "mình đang bị kẹt ở (việc gì)",
+   "explain": "'blocked on + việc' = không làm tiếp được việc đó vì đang chờ thứ khác.",
+   "example": "Just so you know, I'm blocked on testing until we get it.",
+   "exampleVi": "Nói để bạn biết, mình đang bị kẹt phần test cho tới khi có key.",
    "collocations": [
-    "be blocked by",
-    "unblock someone",
-    "a blocker"
+    "blocked on a review",
+    "blocked by another team",
+    "unblock me"
    ]
   },
   {
-   "w": "I'll get back to you",
-   "pos": "phrase",
-   "ipa": "/aɪl ˌɡet ˈbæk tə juː/",
-   "vi": "mình sẽ trả lời bạn sau",
-   "explain": "Hứa sẽ liên lạc lại khi có câu trả lời.",
-   "example": "Let me ask the team, and I'll get back to you tomorrow.",
-   "exampleVi": "Để mình hỏi team, rồi mai mình trả lời bạn.",
+   "w": "get back to you",
+   "pos": "phrasal verb",
+   "ipa": "/ˌɡet ˈbæk tə juː/",
+   "vi": "trả lời bạn sau, báo lại cho bạn",
+   "explain": "'get back to someone' = liên lạc lại sau khi đã tìm hiểu; câu hứa rất phổ biến trong công việc.",
+   "example": "I'll get back to you this afternoon.",
+   "exampleVi": "Chiều nay mình sẽ trả lời bạn.",
    "collocations": [
-    "get back to someone",
-    "get back to you on that",
-    "by end of day"
-   ]
-  },
-  {
-   "w": "I'm waiting on",
-   "pos": "sentence pattern",
-   "ipa": "/aɪm ˈweɪtɪŋ ɑːn/",
-   "vi": "mình đang chờ…",
-   "explain": "Nói rằng việc của bạn phụ thuộc vào một người hoặc một thứ chưa tới.",
-   "example": "I'm waiting on legal before we can publish the new terms.",
-   "exampleVi": "Mình đang chờ bên pháp lý rồi mới đăng điều khoản mới được.",
-   "collocations": [
-    "waiting on a reply",
-    "waiting on approval",
-    "still waiting on"
+    "I'll get back to you",
+    "get back to me by Friday",
+    "get back to work"
    ]
   },
   {
    "w": "holding you up",
-   "pos": "verb phrase",
-   "ipa": "/ˈhoʊldɪŋ juː ˈʌp/",
-   "vi": "làm bạn bị chậm lại",
-   "explain": "Hold someone up là làm ai đó bị trễ hoặc không làm tiếp được.",
-   "example": "Am I holding you up? I can call you back later.",
-   "exampleVi": "Mình có đang làm bạn bị chậm không? Mình gọi lại sau cũng được.",
+   "pos": "phrasal verb",
+   "ipa": "/ˈhoʊldɪŋ juː ˌʌp/",
+   "vi": "làm bạn bị chậm, cản trở bạn",
+   "explain": "'hold someone/something up' = làm chậm trễ; danh từ 'a hold-up'.",
+   "example": "How much is it holding you up?",
+   "exampleVi": "Chuyện này làm em chậm tới mức nào?",
    "collocations": [
-    "hold up a release",
-    "what's the hold-up?",
-    "get held up"
-   ]
-  },
-  {
-   "w": "This is blocking us",
-   "pos": "phrase",
-   "ipa": "/ˈðɪs ɪz ˈblɑːkɪŋ ʌs/",
-   "vi": "việc này đang chặn tụi mình",
-   "explain": "Câu ngắn để nói rõ mức độ nghiêm trọng: cả nhóm không làm tiếp được.",
-   "example": "This is blocking us, so could you look at it before lunch?",
-   "exampleVi": "Việc này đang chặn tụi mình, bạn xem giúp trước giờ trưa được không?",
-   "collocations": [
-    "a blocking issue",
-    "blocking the release",
-    "a hard blocker"
+    "hold up the release",
+    "Sorry to hold you up",
+    "What's the hold-up?"
    ]
   },
   {
    "w": "loop in",
    "pos": "phrasal verb",
-   "ipa": "/ˈluːp ɪn/",
-   "vi": "kéo ai đó vào cuộc trao đổi",
-   "explain": "Thêm một người vào email, thread hay cuộc họp để họ nắm thông tin.",
-   "example": "Let's loop in the security team before we change the login flow.",
-   "exampleVi": "Mình kéo team bảo mật vào trước khi đổi luồng đăng nhập nhé.",
+   "ipa": "/ˌluːp ˈɪn/",
+   "vi": "kéo (ai) vào cuộc trao đổi",
+   "explain": "'loop someone in' = thêm ai vào email/chat để họ nắm thông tin; 'keep me in the loop' = luôn cập nhật cho tôi.",
+   "example": "Can we loop in their manager?",
+   "exampleVi": "Mình kéo quản lý bên đó vào được không chị?",
    "collocations": [
-    "loop someone in",
-    "keep someone in the loop",
-    "loop in your manager"
+    "loop in the manager",
+    "loop me in",
+    "keep me in the loop"
    ]
   },
   {
-   "w": "Thanks for jumping on this",
-   "pos": "phrase",
-   "ipa": "/ˈθæŋks fər ˈdʒʌmpɪŋ ɑːn ˈðɪs/",
-   "vi": "cảm ơn đã xử lý ngay",
-   "explain": "Jump on something là bắt tay vào xử lý một việc ngay lập tức.",
-   "example": "The site is back up. Thanks for jumping on this so fast.",
-   "exampleVi": "Trang web chạy lại rồi. Cảm ơn bạn đã xử lý nhanh vậy.",
+   "w": "going over David's head",
+   "pos": "idiom",
+   "ipa": "/ˌɡoʊɪŋ ˌoʊvər ˈdeɪvɪdz ˈhed/",
+   "vi": "qua mặt David (báo thẳng lên cấp trên của anh ấy)",
+   "explain": "'go over someone's head' = bỏ qua ai để làm việc trực tiếp với cấp trên của họ, dễ gây mất lòng.",
+   "example": "I just don't want it to look like I'm going over David's head.",
+   "exampleVi": "Em chỉ không muốn bị coi là qua mặt David.",
    "collocations": [
-    "jump on a call",
-    "jump on a bug",
-    "thanks for the quick fix"
+    "go over someone's head",
+    "escalate to a manager",
+    "go through the proper channels"
    ]
   }
  ],

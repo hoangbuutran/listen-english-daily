@@ -123,87 +123,87 @@
  ],
  "vocab": [
   {
-   "w": "slow us down",
-   "pos": "phrasal verb",
-   "ipa": "/ˌsloʊ ʌs ˈdaʊn/",
-   "vi": "làm chúng ta chậm lại",
-   "explain": "Khiến team làm việc chậm hơn bình thường. Dạng gốc: slow down.",
-   "example": "Long meetings every morning slow us down more than we think.",
-   "exampleVi": "Họp dài mỗi sáng làm team chậm lại nhiều hơn mình tưởng.",
+   "w": "concrete",
+   "pos": "adjective",
+   "ipa": "/ˈkɑːŋkriːt/",
+   "vi": "cụ thể",
+   "explain": "A concrete example là ví dụ thật, rõ ràng; nghĩa gốc danh từ là bê tông.",
+   "example": "Here's a concrete example.",
+   "exampleVi": "Ví dụ cụ thể nhé.",
    "collocations": [
-    "slow someone down",
-    "slow down development",
-    "really slow us down"
+    "a concrete example",
+    "concrete steps",
+    "concrete evidence"
    ]
   },
   {
-   "w": "technical debt",
-   "pos": "noun phrase",
-   "ipa": "/ˈteknɪkəl det/",
-   "vi": "nợ kỹ thuật",
-   "explain": "Những chỗ code làm tạm hoặc chưa tốt, khiến mọi thay đổi về sau tốn thêm công sức.",
-   "example": "We took on some technical debt to hit the launch date.",
-   "exampleVi": "Tụi mình chấp nhận một ít nợ kỹ thuật để kịp ngày ra mắt.",
+   "w": "requirements",
+   "pos": "noun",
+   "ipa": "/rɪˈkwaɪərmənts/",
+   "vi": "yêu cầu (của tính năng)",
+   "explain": "Những gì phần mềm phải làm; yêu cầu thay đổi liên tục cũng làm chậm dự án.",
+   "example": "And that's because of the code itself, not because the requirements kept changing?",
+   "exampleVi": "Và đó là do chính code, chứ không phải do yêu cầu cứ thay đổi?",
    "collocations": [
-    "take on technical debt",
-    "reduce technical debt",
-    "a lot of technical debt"
+    "changing requirements",
+    "gather requirements",
+    "business requirements"
    ]
   },
   {
-   "w": "paying the interest",
-   "pos": "phrase",
-   "ipa": "/ˈpeɪɪŋ ði ˈɪntrəst/",
-   "vi": "trả lãi (tốn thêm công vì nợ kỹ thuật)",
-   "explain": "Ẩn dụ: công sức tốn thêm mỗi lần làm việc với phần code chưa tốt.",
-   "example": "Every bug in that old module means we're paying the interest again.",
-   "exampleVi": "Mỗi bug trong module cũ đó nghĩa là mình lại đang trả lãi.",
+   "w": "rewrite",
+   "pos": "noun",
+   "ipa": "/ˈriːraɪt/",
+   "vi": "việc viết lại toàn bộ",
+   "explain": "Danh từ đọc /ˈriːraɪt/, động từ đọc /ˌriːˈraɪt/; full rewrite thường rủi ro và dễ trễ hạn.",
+   "example": "But I'll be honest, a full rewrite is a hard sell.",
+   "exampleVi": "Nhưng nói thật, viết lại toàn bộ thì rất khó được duyệt.",
    "collocations": [
-    "pay the interest",
-    "interest on technical debt",
-    "keep paying the interest"
+    "a full rewrite",
+    "rewrite from scratch",
+    "rewrite the module"
    ]
   },
   {
-   "w": "hard sell",
-   "pos": "noun phrase",
-   "ipa": "/ˌhɑːrd ˈsel/",
-   "vi": "điều khó thuyết phục người khác chấp nhận",
-   "explain": "Một ý tưởng hoặc đề xuất mà người khác khó đồng ý.",
-   "example": "A two-month freeze on new features is a hard sell to the sales team.",
-   "exampleVi": "Ngừng làm tính năng mới hai tháng là chuyện rất khó thuyết phục đội sales.",
+   "w": "gradually",
+   "pos": "adverb",
+   "ipa": "/ˈɡrædʒuəli/",
+   "vi": "dần dần",
+   "explain": "Làm từng chút theo thời gian thay vì một lần lớn.",
+   "example": "I'd rather pay it down gradually, cleaning up the parts we touch as we build each new promotion type.",
+   "exampleVi": "Em muốn trả dần, dọn dẹp những phần mình đụng tới mỗi khi làm một loại khuyến mãi mới.",
    "collocations": [
-    "a hard sell",
-    "an easy sell",
-    "be a hard sell to someone"
+    "improve gradually",
+    "gradual change",
+    "step by step"
    ]
   },
   {
-   "w": "pay it down",
-   "pos": "phrasal verb",
-   "ipa": "/ˌpeɪ ɪt ˈdaʊn/",
-   "vi": "trả dần (nợ)",
-   "explain": "Giảm dần một khoản nợ, ở đây là nợ kỹ thuật, qua từng bước nhỏ.",
-   "example": "We can't fix all the debt at once, but we can pay it down every sprint.",
-   "exampleVi": "Mình không sửa hết nợ một lần được, nhưng có thể trả dần mỗi sprint.",
+   "w": "capacity",
+   "pos": "noun",
+   "ipa": "/kəˈpæsəti/",
+   "vi": "nguồn lực, khả năng làm việc (của team)",
+   "explain": "Trong lập kế hoạch, capacity là lượng công việc team làm được trong một khoảng thời gian.",
+   "example": "How much capacity are we talking about?",
+   "exampleVi": "Vậy cần bao nhiêu nguồn lực?",
    "collocations": [
-    "pay down debt",
-    "pay it down gradually",
-    "pay down technical debt"
+    "team capacity",
+    "at full capacity",
+    "capacity planning"
    ]
   },
   {
-   "w": "leave those alone",
-   "pos": "phrase",
-   "ipa": "/ˌliːv ðoʊz əˈloʊn/",
-   "vi": "để yên, không đụng vào",
-   "explain": "Không thay đổi hoặc can thiệp vào một thứ. Dạng chung: leave something alone.",
-   "example": "Those old scripts work fine, so let's leave those alone for now.",
-   "exampleVi": "Mấy script cũ đó vẫn chạy tốt, nên tạm thời cứ để yên.",
+   "w": "messy",
+   "pos": "adjective",
+   "ipa": "/ˈmesi/",
+   "vi": "lộn xộn",
+   "explain": "Code messy là khó đọc, thiếu tổ chức; thân mật hơn poorly structured.",
+   "example": "They're messy, but they rarely change, so they aren't really costing us anything.",
+   "exampleVi": "Code lộn xộn, nhưng hiếm khi thay đổi, nên thật ra không làm mình tốn thêm gì.",
    "collocations": [
-    "leave it alone",
-    "leave the code alone",
-    "leave well alone"
+    "messy code",
+    "a messy situation",
+    "clean up the mess"
    ]
   },
   {
@@ -211,13 +211,13 @@
    "pos": "adjective",
    "ipa": "/ˈtɑːrɡɪtɪd/",
    "vi": "có trọng tâm, nhắm đúng chỗ",
-   "explain": "Chỉ tập trung vào đúng phần cần thiết, không làm tràn lan.",
-   "example": "We made a few targeted fixes instead of changing the whole system.",
-   "exampleVi": "Tụi mình sửa vài chỗ có trọng tâm thay vì thay đổi cả hệ thống.",
+   "explain": "Chỉ tập trung vào phần quan trọng, không dàn trải.",
+   "example": "I like that it's targeted.",
+   "exampleVi": "Chị thích là nó có trọng tâm.",
    "collocations": [
-    "a targeted fix",
-    "targeted refactoring",
-    "highly targeted"
+    "a targeted approach",
+    "targeted fix",
+    "targeted improvements"
    ]
   },
   {
@@ -225,13 +225,97 @@
    "pos": "noun",
    "ipa": "/ˈliːdərʃɪp/",
    "vi": "ban lãnh đạo",
-   "explain": "Nhóm những người quản lý cấp cao trong công ty.",
-   "example": "Leadership wants a short update on the project every month.",
-   "exampleVi": "Ban lãnh đạo muốn có một bản cập nhật ngắn về dự án mỗi tháng.",
+   "explain": "Ở đây chỉ nhóm người lãnh đạo công ty; nghĩa khác là khả năng lãnh đạo.",
+   "example": "What would I show leadership in, say, three months, to prove it's working?",
+   "exampleVi": "Khoảng ba tháng nữa, chị sẽ đưa gì cho ban lãnh đạo xem để chứng minh là có hiệu quả?",
    "collocations": [
-    "present to leadership",
     "senior leadership",
-    "get buy-in from leadership"
+    "leadership team",
+    "strong leadership"
+   ]
+  },
+  {
+   "w": "slow us down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌsloʊ ʌs ˈdaʊn/",
+   "vi": "làm team chậm lại",
+   "explain": "Slow someone down là cản trở tốc độ làm việc; tân ngữ đứng giữa slow và down.",
+   "example": "I wanted to talk about the promotions module before we plan next quarter, because it's really starting to slow us down.",
+   "exampleVi": "Em muốn bàn về module khuyến mãi trước khi lên kế hoạch quý tới, vì nó đang bắt đầu làm team chậm lại thật sự.",
+   "collocations": [
+    "slow down delivery",
+    "speed up",
+    "hold us back"
+   ]
+  },
+  {
+   "w": "technical debt",
+   "pos": "collocation",
+   "ipa": "/ˌteknɪkəl ˈdet/",
+   "vi": "technical debt, nợ kỹ thuật",
+   "explain": "Chi phí tích tụ khi code làm tắt hoặc kém chất lượng; chữ b trong debt câm.",
+   "example": "So it's technical debt.",
+   "exampleVi": "Vậy là nợ kỹ thuật.",
+   "collocations": [
+    "pay down technical debt",
+    "tech debt",
+    "accumulate debt"
+   ]
+  },
+  {
+   "w": "paying the interest",
+   "pos": "idiom",
+   "ipa": "/ˈpeɪɪŋ ðə ˈɪntrəst/",
+   "vi": "trả lãi (cho nợ kỹ thuật)",
+   "explain": "Ẩn dụ: mỗi lần làm việc với code xấu là mất thêm thời gian, giống trả lãi cho khoản nợ.",
+   "example": "Right now, we'd be paying the interest on every single one.",
+   "exampleVi": "Cứ như hiện tại thì cái nào mình cũng phải trả lãi.",
+   "collocations": [
+    "pay interest on",
+    "pay off the debt",
+    "the cost of delay"
+   ]
+  },
+  {
+   "w": "a hard sell",
+   "pos": "idiom",
+   "ipa": "/ə ˌhɑːrd ˈsel/",
+   "vi": "khó thuyết phục, khó được duyệt",
+   "explain": "Một ý tưởng khó làm người khác chấp nhận; ngược lại là an easy sell.",
+   "example": "But I'll be honest, a full rewrite is a hard sell.",
+   "exampleVi": "Nhưng nói thật, viết lại toàn bộ thì rất khó được duyệt.",
+   "collocations": [
+    "an easy sell",
+    "sell an idea",
+    "convince stakeholders"
+   ]
+  },
+  {
+   "w": "pay it down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpeɪ ɪt ˈdaʊn/",
+   "vi": "trả dần (nợ)",
+   "explain": "Giảm nợ từng phần; với nợ kỹ thuật là dọn code dần dần.",
+   "example": "I'd rather pay it down gradually, cleaning up the parts we touch as we build each new promotion type.",
+   "exampleVi": "Em muốn trả dần, dọn dẹp những phần mình đụng tới mỗi khi làm một loại khuyến mãi mới.",
+   "collocations": [
+    "pay down debt",
+    "pay off",
+    "clean up as you go"
+   ]
+  },
+  {
+   "w": "leave those alone",
+   "pos": "phrase",
+   "ipa": "/ˌliːv ðoʊz əˈloʊn/",
+   "vi": "để yên mấy phần đó",
+   "explain": "Leave something alone là không đụng tới, không sửa.",
+   "example": "Honestly, we'd leave those alone.",
+   "exampleVi": "Thật ra mình cứ để yên mấy phần đó.",
+   "collocations": [
+    "leave it alone",
+    "don't touch it",
+    "if it ain't broke, don't fix it"
    ]
   },
   {
@@ -239,27 +323,27 @@
    "pos": "phrasal verb",
    "ipa": "/ˌweɪ ðəm ˈʌp/",
    "vi": "cân nhắc",
-   "explain": "Suy nghĩ kỹ về ưu và nhược điểm trước khi quyết định. Dạng chung: weigh something up.",
-   "example": "There are three options, so let's weigh them up before the meeting.",
-   "exampleVi": "Có ba phương án, nên mình cân nhắc trước buổi họp nhé.",
+   "explain": "Weigh something up là so sánh lợi hại trước khi quyết định.",
+   "example": "Can you put the debt items in the backlog with rough estimates, so the product owner can weigh them up?",
+   "exampleVi": "Em đưa các hạng mục nợ vào backlog kèm ước lượng sơ bộ nhé, để product owner cân nhắc.",
    "collocations": [
     "weigh up the options",
-    "weigh up the risks",
-    "weigh up pros and cons"
+    "weigh the pros and cons",
+    "trade-off"
    ]
   },
   {
    "w": "carry more weight",
-   "pos": "phrase",
-   "ipa": "/ˈkæri mɔːr ˈweɪt/",
-   "vi": "có sức nặng hơn, thuyết phục hơn",
-   "explain": "Được người khác coi trọng và tin hơn.",
-   "example": "Feedback from real users will carry more weight than our opinions.",
-   "exampleVi": "Phản hồi từ người dùng thật sẽ có sức nặng hơn ý kiến của tụi mình.",
+   "pos": "idiom",
+   "ipa": "/ˌkæri ˈmɔːr ˈweɪt/",
+   "vi": "có sức nặng hơn",
+   "explain": "Có ảnh hưởng, sức thuyết phục lớn hơn.",
+   "example": "It'll carry more weight if we present it as a joint proposal.",
+   "exampleVi": "Trình bày như một đề xuất chung thì sẽ có sức nặng hơn.",
    "collocations": [
-    "carry more weight",
-    "carry a lot of weight",
-    "carry weight with someone"
+    "carry weight",
+    "a joint proposal",
+    "have more influence"
    ]
   }
  ],

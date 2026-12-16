@@ -128,44 +128,157 @@
  ],
  "vocab": [
   {
-   "w": "rolling deploy",
-   "pos": "noun phrase",
-   "ipa": "/ˈroʊlɪŋ dɪˈplɔɪ/",
-   "vi": "rolling deploy, deploy cuốn chiếu",
-   "explain": "Thay dần từng instance sang phiên bản mới thay vì dừng tất cả cùng lúc.",
-   "example": "During a rolling deploy, old and new pods serve traffic side by side for a few minutes.",
-   "exampleVi": "Trong lúc rolling deploy, pod cũ và pod mới cùng phục vụ traffic vài phút.",
+   "w": "replay",
+   "pos": "verb",
+   "ipa": "/ˌriːˈpleɪ/",
+   "vi": "replay, xử lý lại (các event cũ)",
+   "explain": "Trong Kafka là đọc lại message từ một offset cũ; nghĩa thường là 'phát lại' video, trận đấu.",
+   "example": "A rolling deploy shouldn't replay that many events, though.",
+   "exampleVi": "Nhưng một lần rolling deploy đâu đến mức replay nhiều event như vậy.",
    "collocations": [
-    "do a rolling deploy",
-    "rolling deploy strategy",
-    "during a rolling deploy"
+    "replay events",
+    "replay from an offset",
+    "replay the topic"
+   ]
+  },
+  {
+   "w": "triggered",
+   "pos": "verb",
+   "ipa": "/ˈtrɪɡərd/",
+   "vi": "gây ra, kích hoạt",
+   "explain": "'What triggered it?' là câu hỏi điển hình khi tìm nguyên nhân sự cố.",
+   "example": "What triggered it?",
+   "exampleVi": "Cái gì gây ra?",
+   "collocations": [
+    "trigger a rebalance",
+    "trigger an alert",
+    "triggered by a deploy"
+   ]
+  },
+  {
+   "w": "stuck",
+   "pos": "adjective",
+   "ipa": "/stʌk/",
+   "vi": "bị treo, bị kẹt",
+   "explain": "Dùng cho process, consumer, request không tiến triển; 'get stuck' cũng là bí, không làm tiếp được.",
+   "example": "Which is longer than the max poll interval, so that consumer was treated as stuck and removed from the group.",
+   "exampleVi": "Tức là lâu hơn max poll interval, nên consumer đó bị coi là treo và bị loại khỏi group.",
+   "collocations": [
+    "get stuck",
+    "stuck consumer",
+    "stuck in a loop"
    ]
   },
   {
    "w": "rebalance",
    "pos": "noun",
    "ipa": "/ˌriːˈbæləns/",
-   "vi": "rebalance (chia lại partition trong consumer group)",
-   "explain": "Khi consumer vào hoặc rời group, Kafka chia lại các partition cho các consumer còn lại.",
-   "example": "Every rebalance pauses consumption for a few seconds on the affected partitions.",
-   "exampleVi": "Mỗi lần rebalance làm việc consume trên các partition liên quan dừng lại vài giây.",
+   "vi": "rebalance, chia lại partition trong consumer group",
+   "explain": "Khi consumer vào/ra group, Kafka phân lại partition; trong lúc đó việc xử lý bị dừng.",
+   "example": "That triggered a rebalance before its offsets were committed, so another pod picked up the same batch from the last committed offset.",
+   "exampleVi": "Việc đó kích hoạt rebalance trước khi offset kịp commit, nên một pod khác nhận lại đúng batch đó từ offset đã commit gần nhất.",
    "collocations": [
     "trigger a rebalance",
-    "frequent rebalances",
+    "rebalance rate",
     "rebalance storm"
    ]
   },
   {
-   "w": "at-least-once delivery",
-   "pos": "noun phrase",
-   "ipa": "/ət ˌliːst ˈwʌns dɪˈlɪvəri/",
-   "vi": "giao ít nhất một lần",
-   "explain": "Cam kết message không bị mất, nhưng có thể được giao nhiều hơn một lần.",
-   "example": "Our queue offers at-least-once delivery, so every handler must tolerate repeats.",
-   "exampleVi": "Hàng đợi của tụi mình đảm bảo giao ít nhất một lần, nên mọi handler phải chịu được việc lặp lại.",
+   "w": "duplicate",
+   "pos": "noun",
+   "ipa": "/ˈduːplɪkət/",
+   "vi": "bản trùng, message bị xử lý lặp",
+   "explain": "Danh từ và tính từ đọc /ˈduːplɪkət/; động từ 'to duplicate' đọc /ˈduːplɪkeɪt/.",
+   "example": "Okay, so the duplicates are expected behavior, not a Kafka bug.",
+   "exampleVi": "Okay, vậy chuyện trùng lặp là hành vi bình thường, không phải bug của Kafka.",
    "collocations": [
-    "guarantee at-least-once delivery",
-    "at-least-once delivery semantics"
+    "duplicate message",
+    "detect duplicates",
+    "skip the duplicate"
+   ]
+  },
+  {
+   "w": "unfortunately",
+   "pos": "adverb",
+   "ipa": "/ʌnˈfɔːrtʃənətli/",
+   "vi": "tiếc là, không may là",
+   "explain": "Mở đầu câu trả lời 'không' một cách lịch sự, nhẹ nhàng.",
+   "example": "Unfortunately not.",
+   "exampleVi": "Tiếc là không.",
+   "collocations": [
+    "unfortunately not",
+    "unfortunately, yes",
+    "fortunately"
+   ]
+  },
+  {
+   "w": "reverse",
+   "pos": "verb",
+   "ipa": "/rɪˈvɜːrs/",
+   "vi": "đảo ngược, trừ lại (khoản đã cộng)",
+   "explain": "Trong nghiệp vụ là hủy bỏ tác động của một giao dịch; danh từ là 'reversal'.",
+   "example": "I'll write a one-off script to find them by order ID and reverse the extra points.",
+   "exampleVi": "Mình sẽ viết một script chạy một lần để tìm chúng theo order ID và trừ lại phần điểm thừa.",
+   "collocations": [
+    "reverse a transaction",
+    "reverse the charge",
+    "reverse the change"
+   ]
+  },
+  {
+   "w": "rolling deploy",
+   "pos": "collocation",
+   "ipa": "/ˌroʊlɪŋ dɪˈplɔɪ/",
+   "vi": "rolling deploy, deploy cuốn chiếu từng pod",
+   "explain": "Thay lần lượt từng instance sang bản mới để không dừng dịch vụ.",
+   "example": "A rolling deploy shouldn't replay that many events, though.",
+   "exampleVi": "Nhưng một lần rolling deploy đâu đến mức replay nhiều event như vậy.",
+   "collocations": [
+    "rolling update",
+    "blue-green deploy",
+    "do a rolling restart"
+   ]
+  },
+  {
+   "w": "picked up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpɪkt ˈʌp/",
+   "vi": "nhận lấy (việc để xử lý)",
+   "explain": "'Pick up' một task, batch, ticket là nhận về để làm; còn có nghĩa đón người, nhặt lên.",
+   "example": "That triggered a rebalance before its offsets were committed, so another pod picked up the same batch from the last committed offset.",
+   "exampleVi": "Việc đó kích hoạt rebalance trước khi offset kịp commit, nên một pod khác nhận lại đúng batch đó từ offset đã commit gần nhất.",
+   "collocations": [
+    "pick up a ticket",
+    "pick up the work",
+    "pick up where it left off"
+   ]
+  },
+  {
+   "w": "at-least-once delivery",
+   "pos": "collocation",
+   "ipa": "/ət ˌliːst ˈwʌns dɪˈlɪvəri/",
+   "vi": "at-least-once delivery, giao ít nhất một lần",
+   "explain": "Đảm bảo không mất message nhưng có thể giao trùng, nên consumer phải tự chống trùng.",
+   "example": "With at-least-once delivery, duplicates will happen sooner or later.",
+   "exampleVi": "Với at-least-once delivery thì sớm muộn gì cũng có trùng.",
+   "collocations": [
+    "exactly-once semantics",
+    "at-most-once delivery",
+    "delivery guarantee"
+   ]
+  },
+  {
+   "w": "sooner or later",
+   "pos": "idiom",
+   "ipa": "/ˌsuːnər ɔːr ˈleɪtər/",
+   "vi": "sớm muộn gì cũng",
+   "explain": "Nhấn mạnh việc chắc chắn sẽ xảy ra, chỉ chưa biết lúc nào.",
+   "example": "With at-least-once delivery, duplicates will happen sooner or later.",
+   "exampleVi": "Với at-least-once delivery thì sớm muộn gì cũng có trùng.",
+   "collocations": [
+    "happen sooner or later",
+    "sooner rather than later",
+    "it'll break sooner or later"
    ]
   },
   {
@@ -173,68 +286,69 @@
    "pos": "expression",
    "ipa": "/bi ˈdʌn wɪð ɪt/",
    "vi": "cho xong chuyện",
-   "explain": "Làm một việc đơn giản để giải quyết dứt điểm, thường là quá đơn giản hóa.",
-   "example": "Why don't we just restart the cluster and be done with it?",
-   "exampleVi": "Sao mình không khởi động lại cluster cho xong chuyện?",
+   "explain": "Ý muốn giải quyết nhanh gọn một lần; thường đi với 'and': 'just do X and be done with it'.",
+   "example": "Can't we switch on exactly-once in the config and be done with it?",
+   "exampleVi": "Mình không bật exactly-once trong config cho xong chuyện được à?",
    "collocations": [
-    "just be done with it",
-    "and be done with it"
+    "just do it and be done with it",
+    "be done with the migration",
+    "I'm done with it"
    ]
   },
   {
    "w": "side effect",
-   "pos": "noun",
+   "pos": "collocation",
    "ipa": "/ˈsaɪd ɪˌfekt/",
-   "vi": "tác động bên ngoài, hiệu ứng phụ",
-   "explain": "Việc một thao tác làm thay đổi thứ gì đó bên ngoài nó, như ghi database hay gửi email.",
-   "example": "Sending an SMS is a side effect that no retry can undo.",
-   "exampleVi": "Gửi SMS là một tác động bên ngoài mà không lần retry nào hoàn tác được.",
+   "vi": "tác động ra bên ngoài (ghi DB, gửi mail…)",
+   "explain": "Trong lập trình là việc thay đổi trạng thái ngoài hàm; nghĩa thường là 'tác dụng phụ' của thuốc.",
+   "example": "Our side effect is a row in Postgres, and Kafka can't roll that back.",
+   "exampleVi": "Tác động của mình là một dòng trong Postgres, mà Kafka đâu rollback được cái đó.",
    "collocations": [
+    "no side effects",
     "external side effect",
-    "have a side effect",
     "side-effect free"
    ]
   },
   {
    "w": "in between",
-   "pos": "adverb",
+   "pos": "phrase",
    "ipa": "/ˌɪn bɪˈtwiːn/",
    "vi": "ở giữa (hai bước)",
-   "explain": "Khoảng thời gian giữa hai việc, nơi có thể xảy ra lỗi.",
-   "example": "The service saved the file and updated the index, but crashed in between.",
-   "exampleVi": "Service đã lưu file và cập nhật index, nhưng bị crash ở giữa hai bước đó.",
+   "explain": "Đứng cuối câu, chỉ khoảng giữa hai việc vừa nhắc tới.",
+   "example": "If we crash in between, we either lose points or credit them twice.",
+   "exampleVi": "Crash ở giữa là hoặc mất điểm, hoặc cộng hai lần.",
    "collocations": [
     "crash in between",
-    "fail in between",
-    "right in between"
+    "somewhere in between",
+    "in between the two writes"
    ]
   },
   {
    "w": "unique constraint",
-   "pos": "noun phrase",
-   "ipa": "/juːˈniːk kənˈstreɪnt/",
-   "vi": "ràng buộc unique",
-   "explain": "Quy tắc trong database không cho phép hai dòng có cùng giá trị ở một hoặc nhiều cột.",
-   "example": "A unique constraint on the email column stops duplicate sign-ups.",
-   "exampleVi": "Ràng buộc unique trên cột email ngăn việc đăng ký trùng.",
+   "pos": "collocation",
+   "ipa": "/juˌniːk kənˈstreɪnt/",
+   "vi": "unique constraint, ràng buộc không trùng",
+   "explain": "Database từ chối insert nếu giá trị đã tồn tại; hay dùng để chống xử lý trùng.",
+   "example": "And if the insert hits the unique constraint, it's a duplicate, so you roll back, skip it and commit the offset.",
+   "exampleVi": "Và nếu lệnh insert vướng unique constraint thì đó là bản trùng, bạn rollback, bỏ qua nó rồi commit offset.",
    "collocations": [
+    "hit the unique constraint",
     "add a unique constraint",
-    "violate a unique constraint",
-    "hit the unique constraint"
+    "unique key"
    ]
   },
   {
    "w": "one-off script",
-   "pos": "noun phrase",
-   "ipa": "/ˌwʌnˈɑːf skrɪpt/",
+   "pos": "collocation",
+   "ipa": "/ˌwʌn ˈɔːf skrɪpt/",
    "vi": "script chạy một lần",
-   "explain": "Script viết để xử lý một tình huống cụ thể rồi không dùng lại nữa.",
-   "example": "We ran a one-off script to backfill the missing country codes.",
-   "exampleVi": "Tụi mình chạy một script một lần để điền bù các mã quốc gia bị thiếu.",
+   "explain": "'One-off' là chỉ làm một lần, không lặp lại; dùng cho script sửa dữ liệu, việc đặc biệt.",
+   "example": "I'll write a one-off script to find them by order ID and reverse the extra points.",
+   "exampleVi": "Mình sẽ viết một script chạy một lần để tìm chúng theo order ID và trừ lại phần điểm thừa.",
    "collocations": [
-    "write a one-off script",
-    "run a one-off script",
-    "a one-off fix"
+    "a one-off fix",
+    "a one-off job",
+    "one-off migration"
    ]
   }
  ],

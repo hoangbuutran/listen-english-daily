@@ -113,59 +113,59 @@
  ],
  "vocab": [
   {
+   "w": "essay",
+   "pos": "noun",
+   "ipa": "/ˈeseɪ/",
+   "vi": "bài luận",
+   "explain": "Bài viết ngắn bàn về một chủ đề, thường là bài tập ở trường.",
+   "example": "My laptop won't turn on, and my essay is due tomorrow morning.",
+   "exampleVi": "Laptop em không mở lên được, mà sáng mai em phải nộp bài luận rồi.",
+   "collocations": [
+    "write an essay",
+    "hand in an essay",
+    "an essay on"
+   ]
+  },
+  {
    "w": "due",
    "pos": "adjective",
    "ipa": "/duː/",
-   "vi": "đến hạn (nộp, trả)",
-   "explain": "Phải được nộp, trả hoặc hoàn thành trước một thời điểm nhất định.",
-   "example": "The rent is due on the first of the month.",
-   "exampleVi": "Tiền nhà phải trả vào ngày mùng một hằng tháng.",
+   "vi": "đến hạn (nộp)",
+   "explain": "'Be due + thời gian' là hạn chót phải nộp hoặc trả; 'due date' là ngày đến hạn.",
+   "example": "My laptop won't turn on, and my essay is due tomorrow morning.",
+   "exampleVi": "Laptop em không mở lên được, mà sáng mai em phải nộp bài luận rồi.",
    "collocations": [
-    "due tomorrow",
     "due date",
-    "the report is due"
+    "due on Friday",
+    "overdue"
    ]
   },
   {
-   "w": "power button",
-   "pos": "noun phrase",
-   "ipa": "/ˈpaʊər ˌbʌtən/",
-   "vi": "nút nguồn",
-   "explain": "Nút dùng để bật hoặc tắt máy.",
-   "example": "Hold the power button for ten seconds to restart the phone.",
-   "exampleVi": "Giữ nút nguồn mười giây để khởi động lại điện thoại.",
+   "w": "panic",
+   "pos": "verb",
+   "ipa": "/ˈpænɪk/",
+   "vi": "hoảng loạn",
+   "explain": "'Don't panic' là câu trấn an phổ biến; dạng quá khứ là 'panicked'.",
+   "example": "Okay, don't panic.",
+   "exampleVi": "Rồi, đừng hoảng.",
    "collocations": [
-    "press the power button",
-    "hold the power button",
-    "a broken power button"
+    "don't panic",
+    "panic attack",
+    "in a panic"
    ]
   },
   {
-   "w": "plugged in",
-   "pos": "adjective phrase",
-   "ipa": "/ˌplʌɡd ˈɪn/",
-   "vi": "đang cắm điện",
-   "explain": "Thiết bị đang được nối vào ổ điện.",
-   "example": "Make sure the printer is plugged in.",
-   "exampleVi": "Nhớ kiểm tra máy in đã cắm điện chưa.",
+   "w": "charge",
+   "pos": "verb",
+   "ipa": "/tʃɑːrdʒ/",
+   "vi": "sạc (pin)",
+   "explain": "Sạc điện cho thiết bị; nghĩa khác là tính tiền (charge a fee).",
+   "example": "When did you last charge it?",
+   "exampleVi": "Lần cuối em sạc là lúc nào?",
    "collocations": [
-    "keep it plugged in",
-    "plugged in all night",
-    "plugged into the wall"
-   ]
-  },
-  {
-   "w": "power strip",
-   "pos": "noun phrase",
-   "ipa": "/ˈpaʊər strɪp/",
-   "vi": "ổ cắm nối dài",
-   "explain": "Dây điện có nhiều ổ cắm, thường có công tắc riêng.",
-   "example": "We need a power strip for all these chargers.",
-   "exampleVi": "Tụi mình cần một ổ cắm nối dài cho đống sạc này.",
-   "collocations": [
-    "plug into a power strip",
-    "switch on the power strip",
-    "a power strip with a switch"
+    "charge your phone",
+    "fully charged",
+    "a charger"
    ]
   },
   {
@@ -173,41 +173,27 @@
    "pos": "noun",
    "ipa": "/ˈbækʌp/",
    "vi": "bản sao lưu",
-   "explain": "Bản sao dữ liệu cất ở chỗ khác, phòng khi bản chính bị mất.",
-   "example": "I keep a backup of my photos on an external drive.",
-   "exampleVi": "Mình giữ một bản sao lưu ảnh trong ổ cứng ngoài.",
+   "explain": "Danh từ viết liền; động từ viết tách là 'back up' (back up your files).",
+   "example": "Always keep a backup.",
+   "exampleVi": "Lúc nào cũng phải có bản sao lưu.",
    "collocations": [
     "keep a backup",
-    "make a backup",
-    "an automatic backup"
+    "back up your files",
+    "a backup plan"
    ]
   },
   {
    "w": "upload",
    "pos": "verb",
-   "ipa": "/ˌʌpˈloʊd/",
+   "ipa": "/ˈʌploʊd/",
    "vi": "tải lên",
-   "explain": "Đưa file từ máy của mình lên mạng hoặc lên máy chủ.",
-   "example": "It takes ages to upload videos on this Wi-Fi.",
-   "exampleVi": "Mạng Wi-Fi này tải video lên lâu kinh khủng.",
+   "explain": "Đưa tệp từ máy lên mạng; ngược lại là 'download' (tải xuống).",
+   "example": "Okay, I'll upload a copy to my school account right now.",
+   "exampleVi": "Dạ, em tải một bản lên tài khoản của trường ngay đây.",
    "collocations": [
     "upload a file",
-    "upload photos",
-    "upload to the cloud"
-   ]
-  },
-  {
-   "w": "auto-save",
-   "pos": "noun",
-   "ipa": "/ˈɔːtoʊseɪv/",
-   "vi": "tự động lưu",
-   "explain": "Chức năng tự lưu file sau mỗi vài phút.",
-   "example": "Auto-save rescued my work when the power went out.",
-   "exampleVi": "Nhờ tính năng tự động lưu mà bài của mình không mất khi cúp điện.",
-   "collocations": [
-    "turn on auto-save",
-    "auto-save is on",
-    "auto-save every minute"
+    "upload to the cloud",
+    "download"
    ]
   },
   {
@@ -215,27 +201,139 @@
    "pos": "noun",
    "ipa": "/ˈlaɪfˌseɪvər/",
    "vi": "cứu tinh",
-   "explain": "Người hoặc vật giúp bạn thoát khỏi rắc rối đúng lúc.",
-   "example": "This umbrella is a lifesaver in the rainy season.",
-   "exampleVi": "Cái ô này đúng là cứu tinh mùa mưa.",
+   "explain": "Cách cảm ơn thân mật người giúp mình đúng lúc khó khăn.",
+   "example": "You're a lifesaver.",
+   "exampleVi": "Anh đúng là cứu tinh.",
    "collocations": [
-    "a real lifesaver",
     "you're a lifesaver",
-    "an absolute lifesaver"
+    "a real lifesaver",
+    "save my life"
+   ]
+  },
+  {
+   "w": "won't turn on",
+   "pos": "phrase",
+   "ipa": "/ˌwoʊnt ˌtɜːrn ˈɑːn/",
+   "vi": "không mở lên được",
+   "explain": "'Won't' ở đây chỉ máy móc không chịu hoạt động; 'turn on' là bật.",
+   "example": "My laptop won't turn on, and my essay is due tomorrow morning.",
+   "exampleVi": "Laptop em không mở lên được, mà sáng mai em phải nộp bài luận rồi.",
+   "collocations": [
+    "the car won't start",
+    "turn off",
+    "won't open"
+   ]
+  },
+  {
+   "w": "power button",
+   "pos": "collocation",
+   "ipa": "/ˈpaʊər ˌbʌtən/",
+   "vi": "nút nguồn",
+   "explain": "Nút bật/tắt thiết bị; động từ đi kèm thường là 'press' hoặc 'hold down'.",
+   "example": "What happens when you press the power button?",
+   "exampleVi": "Em bấm nút nguồn thì nó thế nào?",
+   "collocations": [
+    "press the power button",
+    "hold down the button",
+    "power on"
+   ]
+  },
+  {
+   "w": "plugged in",
+   "pos": "phrasal verb",
+   "ipa": "/ˌplʌɡd ˈɪn/",
+   "vi": "được cắm điện",
+   "explain": "'Plug in' là cắm phích vào ổ điện; ngược lại là 'unplug'.",
+   "example": "It's been plugged in all evening.",
+   "exampleVi": "Nó cắm sạc cả buổi tối rồi mà.",
+   "collocations": [
+    "plug in the charger",
+    "unplug",
+    "keep it plugged in"
+   ]
+  },
+  {
+   "w": "power strip",
+   "pos": "collocation",
+   "ipa": "/ˈpaʊər ˌstrɪp/",
+   "vi": "ổ cắm nối dài",
+   "explain": "Dải ổ cắm có nhiều lỗ, thường có công tắc; tiếng Anh-Anh gọi là 'extension lead'.",
+   "example": "Is the power strip switched on?",
+   "exampleVi": "Ổ cắm nối dài có bật không?",
+   "collocations": [
+    "extension cord",
+    "a power outlet",
+    "plug into the power strip"
+   ]
+  },
+  {
+   "w": "Mystery solved",
+   "pos": "expression",
+   "ipa": "/ˈmɪstəri ˌsɑːlvd/",
+   "vi": "Ra thủ phạm rồi, hiểu ra rồi",
+   "explain": "Nói vui khi tìm ra nguyên nhân của một vấn đề khó hiểu.",
+   "example": "Mystery solved.",
+   "exampleVi": "Ra thủ phạm rồi nhé.",
+   "collocations": [
+    "solve a mystery",
+    "solve the problem",
+    "that explains it"
+   ]
+  },
+  {
+   "w": "starting up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌstɑːrtɪŋ ˈʌp/",
+   "vi": "đang khởi động",
+   "explain": "Máy tính đang khởi động; tương tự 'boot up'. 'Start up' còn là thành lập công ty.",
+   "example": "And the laptop's starting up.",
+   "exampleVi": "Laptop cũng đang khởi động.",
+   "collocations": [
+    "boot up",
+    "shut down",
+    "restart"
+   ]
+  },
+  {
+   "w": "Thank goodness",
+   "pos": "expression",
+   "ipa": "/ˌθæŋk ˈɡʊdnəs/",
+   "vi": "May quá, ơn trời",
+   "explain": "Thể hiện nhẹ nhõm khi điều xấu không xảy ra.",
+   "example": "Thank goodness.",
+   "exampleVi": "May quá.",
+   "collocations": [
+    "thank God",
+    "what a relief",
+    "phew"
    ]
   },
   {
    "w": "I owe you one",
    "pos": "expression",
-   "ipa": "/aɪ ˈoʊ juː wʌn/",
-   "vi": "mình nợ bạn một lần",
-   "explain": "Câu cảm ơn thân mật, ý là sau này sẽ giúp lại người kia.",
-   "example": "Thanks for covering my shift. I owe you one.",
-   "exampleVi": "Cảm ơn đã làm thay ca cho mình. Mình nợ bạn một lần nhé.",
+   "ipa": "/aɪ ˈoʊ ju ˌwʌn/",
+   "vi": "Mình nợ bạn một lần",
+   "explain": "Cảm ơn thân mật, hứa sẽ giúp lại khi người kia cần.",
+   "example": "I owe you one.",
+   "exampleVi": "Em nợ anh một lần nhé.",
    "collocations": [
-    "I owe you one",
+    "I owe you",
     "I owe you a coffee",
-    "owe someone a favor"
+    "return the favor"
+   ]
+  },
+  {
+   "w": "pay me back",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpeɪ mi ˈbæk/",
+   "vi": "trả ơn, trả lại (cho tôi)",
+   "explain": "Nghĩa gốc là trả lại tiền đã mượn; ở đây nói đùa là đền đáp.",
+   "example": "You can pay me back by keeping the cat away from the power strip.",
+   "exampleVi": "Em trả ơn bằng cách giữ con mèo tránh xa cái ổ cắm là được.",
+   "collocations": [
+    "pay someone back",
+    "pay back a loan",
+    "pay it forward"
    ]
   }
  ],

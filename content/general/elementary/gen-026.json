@@ -129,44 +129,45 @@
  ],
  "vocab": [
   {
-   "w": "are we there yet",
-   "pos": "expression",
-   "ipa": "/ɑːr wiː ˈðer jet/",
-   "vi": "sắp tới chưa?",
-   "explain": "Câu trẻ con hay hỏi liên tục khi đi xa, nghĩa là đã đến nơi chưa.",
-   "example": "The kids asked \"Are we there yet?\" every ten minutes.",
-   "exampleVi": "Bọn trẻ cứ mười phút lại hỏi \"Tới chưa?\".",
-   "collocations": [
-    "keep asking are we there yet",
-    "are we there yet, Mom?"
-   ]
-  },
-  {
    "w": "bored",
    "pos": "adjective",
    "ipa": "/bɔːrd/",
    "vi": "chán, buồn chán",
-   "explain": "Cảm thấy không vui vì không có gì thú vị để làm.",
-   "example": "I get bored on long flights, so I bring a book.",
-   "exampleVi": "Tôi hay chán khi bay đường dài, nên tôi mang theo sách.",
+   "explain": "Dùng 'bored' khi mình thấy chán; 'boring' là cái gì đó gây chán, đừng nhầm hai từ.",
+   "example": "But I'm bored.",
+   "exampleVi": "Nhưng con chán lắm.",
    "collocations": [
     "get bored",
-    "feel bored",
-    "bored to death"
+    "bored of waiting",
+    "feel bored"
+   ]
+  },
+  {
+   "w": "battery",
+   "pos": "noun",
+   "ipa": "/ˈbætəri/",
+   "vi": "pin (của thiết bị)",
+   "explain": "Hay đi với 'dead', 'low', 'full' để nói tình trạng pin điện thoại, máy tính bảng.",
+   "example": "And my tablet's battery is dead.",
+   "exampleVi": "Máy tính bảng của con lại hết pin rồi.",
+   "collocations": [
+    "battery is low",
+    "charge the battery",
+    "battery life"
    ]
   },
   {
    "w": "dead",
    "pos": "adjective",
    "ipa": "/ded/",
-   "vi": "hết pin",
-   "explain": "Khi nói về pin, điện thoại hay máy móc, dead nghĩa là hết sạch pin, không dùng được.",
-   "example": "My phone is dead. Can I borrow your charger?",
-   "exampleVi": "Điện thoại mình hết pin rồi. Cho mình mượn sạc được không?",
+   "vi": "hết pin, hết điện (trong ngữ cảnh này)",
+   "explain": "Nghĩa gốc là 'chết', nhưng với pin, điện thoại, xe thì 'dead' nghĩa là hết pin, không chạy được.",
+   "example": "And my tablet's battery is dead.",
+   "exampleVi": "Máy tính bảng của con lại hết pin rồi.",
    "collocations": [
-    "a dead battery",
     "my phone is dead",
-    "go dead"
+    "a dead battery",
+    "the car is dead"
    ]
   },
   {
@@ -174,27 +175,27 @@
    "pos": "noun",
    "ipa": "/ˈeɡzɪt/",
    "vi": "lối ra (trên đường cao tốc)",
-   "explain": "Đường rẽ để rời khỏi đường cao tốc, thường có đánh số.",
-   "example": "Take the next exit and turn left at the lights.",
-   "exampleVi": "Đi vào lối ra tiếp theo rồi rẽ trái ở đèn giao thông.",
+   "explain": "Trên đường cao tốc, 'exit' là lối rẽ ra khỏi đường, thường có số; trong tòa nhà là cửa thoát.",
+   "example": "It was exit twelve.",
+   "exampleVi": "Là lối ra số mười hai.",
    "collocations": [
     "take the exit",
     "miss the exit",
-    "exit number five"
+    "emergency exit"
    ]
   },
   {
-   "w": "turn around",
-   "pos": "phrasal verb",
-   "ipa": "/ˌtɜːrn əˈraʊnd/",
-   "vi": "quay đầu (xe)",
-   "explain": "Quay xe hoặc quay người để đi về hướng ngược lại.",
-   "example": "We went the wrong way, so we had to turn around.",
-   "exampleVi": "Tụi mình đi nhầm đường, nên phải quay đầu lại.",
+   "w": "pass",
+   "pos": "verb",
+   "ipa": "/pæs/",
+   "vi": "đi qua, vượt qua (một chỗ)",
+   "explain": "Dùng khi đi ngang qua một địa điểm; cũng có nghĩa 'đậu (kỳ thi)' hoặc 'đưa giùm' trong ngữ cảnh khác.",
+   "example": "We just passed it!",
+   "exampleVi": "Mình vừa đi qua mất rồi!",
    "collocations": [
-    "turn the car around",
-    "turn around and go back",
-    "turn around at the corner"
+    "pass the exit",
+    "pass a car",
+    "pass the salt"
    ]
   },
   {
@@ -202,13 +203,97 @@
    "pos": "adjective",
    "ipa": "/ˈstɑːrvɪŋ/",
    "vi": "đói lả, đói muốn xỉu",
-   "explain": "Cách nói thân mật nghĩa là rất đói.",
-   "example": "I skipped lunch, so I'm starving now.",
-   "exampleVi": "Mình bỏ bữa trưa, nên giờ đói lả luôn.",
+   "explain": "Cách nói phóng đại, thân mật của 'very hungry'; nghĩa đen là chết đói.",
+   "example": "I'm starving.",
+   "exampleVi": "Con đói muốn xỉu rồi.",
    "collocations": [
     "I'm starving",
     "absolutely starving",
-    "come home starving"
+    "starving kids"
+   ]
+  },
+  {
+   "w": "snack",
+   "pos": "noun",
+   "ipa": "/snæk/",
+   "vi": "đồ ăn vặt",
+   "explain": "Món ăn nhẹ giữa các bữa; có thể dùng làm động từ 'snack on something'.",
+   "example": "Can we at least stop for snacks?",
+   "exampleVi": "Thế ít ra mình dừng lại mua đồ ăn vặt được không?",
+   "collocations": [
+    "stop for snacks",
+    "a healthy snack",
+    "snack bar"
+   ]
+  },
+  {
+   "w": "are we there yet",
+   "pos": "expression",
+   "ipa": "/ɑːr wiː ˈðer jet/",
+   "vi": "sắp tới chưa?, tới nơi chưa?",
+   "explain": "Câu quen thuộc của trẻ con khi đi đường xa; người lớn hay dùng đùa khi chờ việc gì lâu.",
+   "example": "Mom, are we there yet?",
+   "exampleVi": "Mẹ ơi, sắp tới chưa?",
+   "collocations": [
+    "are we there yet?",
+    "we're almost there",
+    "we're not there yet"
+   ]
+  },
+  {
+   "w": "not yet",
+   "pos": "response",
+   "ipa": "/ˌnɑːt ˈjet/",
+   "vi": "chưa đâu, chưa",
+   "explain": "Câu trả lời ngắn khi việc gì đó chưa xảy ra nhưng sẽ xảy ra.",
+   "example": "Not yet, sweetie.",
+   "exampleVi": "Chưa đâu con yêu.",
+   "collocations": [
+    "not yet",
+    "not just yet",
+    "haven't finished yet"
+   ]
+  },
+  {
+   "w": "look out the window",
+   "pos": "collocation",
+   "ipa": "/lʊk aʊt ðə ˈwɪndoʊ/",
+   "vi": "nhìn ra ngoài cửa sổ",
+   "explain": "'Look out' + nơi chốn là nhìn ra ngoài; riêng 'Look out!' là câu cảnh báo 'Coi chừng!'.",
+   "example": "Why don't you look out the window?",
+   "exampleVi": "Sao con không nhìn ra cửa sổ?",
+   "collocations": [
+    "look out the window",
+    "stare out the window",
+    "look out!"
+   ]
+  },
+  {
+   "w": "why don't you",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwaɪ doʊnt juː/",
+   "vi": "sao bạn không…, hay là bạn…",
+   "explain": "Mẫu câu gợi ý nhẹ nhàng, không phải hỏi lý do: 'Why don't you + động từ nguyên mẫu?'.",
+   "example": "Why don't you look out the window?",
+   "exampleVi": "Sao con không nhìn ra cửa sổ?",
+   "collocations": [
+    "why don't you try",
+    "why don't we go",
+    "why don't you ask him"
+   ]
+  },
+  {
+   "w": "turn around",
+   "pos": "phrasal verb",
+   "ipa": "/ˌtɜːrn əˈraʊnd/",
+   "vi": "quay đầu (xe), quay lại",
+   "explain": "Dùng khi lái xe quay đầu đi ngược lại, hoặc khi người quay người ra sau.",
+   "example": "I'll turn around at the next one.",
+   "exampleVi": "Tới lối ra sau anh quay đầu lại.",
+   "collocations": [
+    "turn around the car",
+    "turn around and leave",
+    "turn around at the light"
    ]
   },
   {
@@ -216,41 +301,41 @@
    "pos": "phrase",
    "ipa": "/ˌkʌmɪŋ ˈʌp/",
    "vi": "sắp tới, ở phía trước",
-   "explain": "Sắp xuất hiện hoặc sắp xảy ra, ví dụ một chỗ ở ngay phía trước trên đường.",
-   "example": "There's a rest stop coming up in five miles.",
-   "exampleVi": "Năm dặm nữa có một trạm dừng chân.",
+   "explain": "Dùng cho địa điểm sắp tới trên đường hoặc sự kiện sắp diễn ra.",
+   "example": "There's a gas station coming up.",
+   "exampleVi": "Sắp tới có một trạm xăng.",
    "collocations": [
     "coming up on the left",
-    "coming up next",
-    "the exam is coming up"
+    "exams are coming up",
+    "coming up next"
    ]
   },
   {
    "w": "fill up the tank",
-   "pos": "phrase",
+   "pos": "collocation",
    "ipa": "/ˌfɪl ʌp ðə ˈtæŋk/",
    "vi": "đổ đầy bình xăng",
-   "explain": "Đổ xăng cho xe đến khi bình đầy.",
-   "example": "Let's fill up the tank before we drive into the mountains.",
-   "exampleVi": "Mình đổ đầy bình xăng trước khi chạy vào vùng núi nhé.",
+   "explain": "'Fill up' là đổ đầy; ở trạm xăng người Mỹ hay nói ngắn 'fill it up'.",
+   "example": "We can fill up the tank, too.",
+   "exampleVi": "Mình đổ đầy bình xăng luôn.",
    "collocations": [
-    "fill up the car",
-    "fill up with gas",
-    "fill it up"
+    "fill up the tank",
+    "fill it up",
+    "fill up with gas"
    ]
   },
   {
-   "w": "deal",
-   "pos": "noun / exclamation",
+   "w": "Deal?",
+   "pos": "expression",
    "ipa": "/diːl/",
-   "vi": "chịu không? / chịu!, thỏa thuận",
-   "explain": "Hỏi \"Deal?\" là hỏi người kia có đồng ý không; trả lời \"Deal!\" là đồng ý.",
-   "example": "You wash the dishes and I'll cook. Deal?",
-   "exampleVi": "Bạn rửa bát còn mình nấu ăn. Chịu không?",
+   "vi": "chịu không?, thỏa thuận nhé?",
+   "explain": "Hỏi 'Deal?' để chốt một thỏa thuận, trả lời 'Deal!' nghĩa là đồng ý.",
+   "example": "Deal?",
+   "exampleVi": "Chịu không?",
    "collocations": [
     "it's a deal",
-    "make a deal",
-    "deal?"
+    "Deal!",
+    "make a deal"
    ]
   }
  ],

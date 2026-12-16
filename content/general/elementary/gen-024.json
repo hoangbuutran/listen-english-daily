@@ -122,17 +122,17 @@
  ],
  "vocab": [
   {
-   "w": "lost and found",
-   "pos": "noun phrase",
-   "ipa": "/ˌlɑːst ən ˈfaʊnd/",
-   "vi": "nơi giữ đồ thất lạc",
-   "explain": "Văn phòng hoặc chỗ cất giữ những đồ vật người khác đánh rơi, bỏ quên.",
-   "example": "I asked at the lost and found, but my umbrella wasn't there.",
-   "exampleVi": "Tôi đã hỏi ở chỗ giữ đồ thất lạc, nhưng cây dù của tôi không có ở đó.",
+   "w": "wallet",
+   "pos": "noun",
+   "ipa": "/ˈwɑːlɪt/",
+   "vi": "cái ví",
+   "explain": "Ví nam hoặc ví nhỏ đựng tiền, thẻ; túi xách nữ là 'purse' (Mỹ).",
+   "example": "I think I left my wallet on the number twelve bus yesterday.",
+   "exampleVi": "Tôi nghĩ hôm qua tôi để quên ví trên xe buýt số mười hai.",
    "collocations": [
-    "the lost and found office",
-    "check the lost and found",
-    "take it to the lost and found"
+    "lose a wallet",
+    "leave my wallet",
+    "a leather wallet"
    ]
   },
   {
@@ -140,13 +140,13 @@
    "pos": "verb",
    "ipa": "/dɪˈskraɪb/",
    "vi": "mô tả",
-   "explain": "Nói cho người khác biết một thứ trông như thế nào.",
-   "example": "Can you describe the man you saw?",
-   "exampleVi": "Anh có thể mô tả người đàn ông anh đã thấy không?",
+   "explain": "Describe + vật/người; không dùng 'describe about'.",
+   "example": "Can you describe it?",
+   "exampleVi": "Chị mô tả cái ví được không?",
    "collocations": [
     "describe it",
-    "describe in detail",
-    "hard to describe"
+    "describe the problem",
+    "a description"
    ]
   },
   {
@@ -154,9 +154,9 @@
    "pos": "noun",
    "ipa": "/ˈleðər/",
    "vi": "da (thuộc)",
-   "explain": "Chất liệu làm từ da động vật, dùng làm ví, giày, túi.",
-   "example": "These shoes are made of real leather.",
-   "exampleVi": "Đôi giày này được làm bằng da thật.",
+   "explain": "Chất liệu da; 'made of leather' là làm bằng da.",
+   "example": "It's small and brown, made of leather.",
+   "exampleVi": "Ví nhỏ, màu nâu, bằng da.",
    "collocations": [
     "made of leather",
     "a leather jacket",
@@ -164,17 +164,31 @@
    ]
   },
   {
-   "w": "in cash",
-   "pos": "phrase",
-   "ipa": "/ɪn kæʃ/",
-   "vi": "bằng tiền mặt",
-   "explain": "Dạng tiền giấy và tiền xu, không phải thẻ.",
-   "example": "The taxi driver wants us to pay in cash.",
-   "exampleVi": "Tài xế taxi muốn chúng tôi trả bằng tiền mặt.",
+   "w": "zipper",
+   "pos": "noun",
+   "ipa": "/ˈzɪpər/",
+   "vi": "dây kéo, khóa kéo",
+   "explain": "Tiếng Mỹ 'zipper', tiếng Anh-Anh 'zip'.",
+   "example": "It has a zipper on the side.",
+   "exampleVi": "Bên hông có dây kéo.",
    "collocations": [
-    "pay in cash",
-    "fifty dollars in cash",
-    "keep some money in cash"
+    "a zipper on the side",
+    "zip it up",
+    "a broken zipper"
+   ]
+  },
+  {
+   "w": "inside",
+   "pos": "adverb",
+   "ipa": "/ˌɪnˈsaɪd/",
+   "vi": "bên trong",
+   "explain": "Có thể là trạng từ (What was inside?) hoặc giới từ (inside the bag).",
+   "example": "And what was inside?",
+   "exampleVi": "Thế bên trong có gì?",
+   "collocations": [
+    "inside the wallet",
+    "go inside",
+    "outside"
    ]
   },
   {
@@ -182,69 +196,125 @@
    "pos": "verb",
    "ipa": "/ˈkænsəl/",
    "vi": "hủy, khóa (thẻ)",
-   "explain": "Làm cho một thứ không còn hiệu lực, ví dụ khóa thẻ để người khác không dùng được.",
-   "example": "I had to cancel my credit card after I lost it.",
-   "exampleVi": "Tôi phải khóa thẻ tín dụng sau khi làm mất nó.",
+   "explain": "Với thẻ ngân hàng bị mất là khóa thẻ; thường gặp: cancel a meeting/order.",
+   "example": "First, call your bank and cancel your cards, just to be safe.",
+   "exampleVi": "Trước hết, chị gọi ngân hàng để khóa thẻ, cho chắc ăn.",
    "collocations": [
     "cancel a card",
-    "cancel an order",
-    "cancel a meeting"
+    "cancel a meeting",
+    "cancel an order"
    ]
   },
   {
-   "w": "to be safe",
-   "pos": "phrase",
-   "ipa": "/tuː biː seɪf/",
-   "vi": "cho chắc ăn, cho an toàn",
-   "explain": "Làm thêm một việc để tránh rủi ro, dù có thể không cần.",
-   "example": "Take an umbrella, just to be safe.",
-   "exampleVi": "Mang theo cây dù đi, cho chắc ăn.",
+   "w": "lost and found",
+   "pos": "collocation",
+   "ipa": "/ˌlɔːst ən ˈfaʊnd/",
+   "vi": "phòng đồ thất lạc",
+   "explain": "Nơi giữ đồ người khác đánh rơi ở trường, nhà ga, công ty xe buýt.",
+   "example": "Good morning, lost and found.",
+   "exampleVi": "Chào chị, đây là phòng đồ thất lạc.",
    "collocations": [
-    "just to be safe",
+    "the lost and found office",
+    "lost property",
+    "check the lost and found"
+   ]
+  },
+  {
+   "w": "I'm sorry to hear that",
+   "pos": "expression",
+   "ipa": "/aɪm ˈsɑːri tə ˈhɪr ðæt/",
+   "vi": "rất tiếc khi nghe vậy",
+   "explain": "Câu thông cảm khi ai đó gặp chuyện không may.",
+   "example": "I'm sorry to hear that.",
+   "exampleVi": "Rất tiếc chị ạ.",
+   "collocations": [
+    "Sorry to hear that",
+    "That's too bad",
+    "Oh no"
+   ]
+  },
+  {
+   "w": "in cash",
+   "pos": "collocation",
+   "ipa": "/ɪn ˈkæʃ/",
+   "vi": "bằng tiền mặt",
+   "explain": "Dùng 'in cash' nhưng 'by card'.",
+   "example": "My ID card, two bank cards and about forty dollars in cash.",
+   "exampleVi": "Thẻ căn cước, hai thẻ ngân hàng và khoảng bốn mươi đô tiền mặt.",
+   "collocations": [
+    "pay in cash",
+    "forty dollars in cash",
+    "by card"
+   ]
+  },
+  {
+   "w": "brought in",
+   "pos": "phrasal verb",
+   "ipa": "/ˌbrɔːt ˈɪn/",
+   "vi": "mang tới, nộp lại",
+   "explain": "'Bring in' là mang đồ đến nơi nào đó (văn phòng, quầy).",
+   "example": "Sorry, nobody has brought in a brown wallet yet.",
+   "exampleVi": "Xin lỗi chị, vẫn chưa có ai mang tới cái ví nâu nào.",
+   "collocations": [
+    "bring in",
+    "hand in",
+    "turn in"
+   ]
+  },
+  {
+   "w": "just to be safe",
+   "pos": "expression",
+   "ipa": "/ˌdʒʌst tə bi ˈseɪf/",
+   "vi": "cho chắc ăn, cho an toàn",
+   "explain": "Dùng khi khuyên làm thêm một bước đề phòng.",
+   "example": "First, call your bank and cancel your cards, just to be safe.",
+   "exampleVi": "Trước hết, chị gọi ngân hàng để khóa thẻ, cho chắc ăn.",
+   "collocations": [
     "to be on the safe side",
-    "better to be safe"
+    "just in case",
+    "better safe than sorry"
    ]
   },
   {
    "w": "right away",
-   "pos": "phrase",
-   "ipa": "/raɪt əˈweɪ/",
+   "pos": "collocation",
+   "ipa": "/ˌraɪt əˈweɪ/",
    "vi": "ngay lập tức",
-   "explain": "Làm ngay bây giờ, không chờ đợi.",
-   "example": "Please call me right away if you hear any news.",
-   "exampleVi": "Có tin gì thì gọi tôi ngay nhé.",
+   "explain": "Đồng nghĩa 'immediately', thân mật hơn.",
+   "example": "I'll do it right away.",
+   "exampleVi": "Tôi sẽ làm ngay.",
    "collocations": [
-    "do it right away",
-    "start right away",
-    "answer right away"
+    "right away",
+    "right now",
+    "immediately"
    ]
   },
   {
-   "w": "fill out",
+   "w": "fill out this form",
    "pos": "phrasal verb",
-   "ipa": "/fɪl aʊt/",
-   "vi": "điền (đơn, mẫu)",
-   "explain": "Viết thông tin cần thiết vào các ô trống của một mẫu đơn.",
-   "example": "You need to fill out this form before you see the doctor.",
-   "exampleVi": "Bạn cần điền vào mẫu này trước khi gặp bác sĩ.",
+   "ipa": "/ˌfɪl aʊt ðɪs ˈfɔːrm/",
+   "vi": "điền vào mẫu đơn này",
+   "explain": "Tiếng Mỹ 'fill out', tiếng Anh-Anh hay dùng 'fill in'.",
+   "example": "Then please fill out this form.",
+   "exampleVi": "Sau đó chị điền vào mẫu đơn này.",
    "collocations": [
     "fill out a form",
-    "fill out an application",
-    "fill it out online"
+    "fill in a form",
+    "fill out an application"
    ]
   },
   {
    "w": "turn up",
    "pos": "phrasal verb",
-   "ipa": "/tɜːrn ʌp/",
+   "ipa": "/ˌtɜːrn ˈʌp/",
    "vi": "được tìm thấy, xuất hiện lại",
-   "explain": "Một vật bị mất được tìm thấy lại, thường là bất ngờ.",
-   "example": "Don't worry, your keys will turn up somewhere.",
-   "exampleVi": "Đừng lo, chìa khóa của bạn rồi sẽ tìm thấy ở đâu đó thôi.",
+   "explain": "Với đồ thất lạc là tự dưng tìm lại được; với người là xuất hiện, đến.",
+   "example": "Do lost wallets usually turn up?",
+   "exampleVi": "Ví bị mất thường có tìm lại được không anh?",
    "collocations": [
     "turn up later",
-    "finally turn up",
-    "turn up somewhere"
+    "turn up at the party",
+    "show up"
    ]
   }
  ],

@@ -117,31 +117,31 @@
  ],
  "vocab": [
   {
-   "w": "make an appointment",
-   "pos": "verb phrase",
-   "ipa": "/meɪk ən əˈpɔɪntmənt/",
-   "vi": "đặt lịch hẹn",
-   "explain": "Sắp xếp một giờ cụ thể để gặp bác sĩ, thợ cắt tóc, v.v.",
-   "example": "I need to make an appointment with the dentist.",
-   "exampleVi": "Mình cần đặt lịch hẹn với nha sĩ.",
+   "w": "patient",
+   "pos": "noun",
+   "ipa": "/ˈpeɪʃənt/",
+   "vi": "bệnh nhân (có hồ sơ ở phòng khám)",
+   "explain": "Danh từ: người khám chữa bệnh; tính từ patient lại nghĩa là 'kiên nhẫn'.",
+   "example": "Are you already a patient here?",
+   "exampleVi": "Anh đã có hồ sơ khám ở đây chưa ạ?",
    "collocations": [
-    "make an appointment with",
-    "book an appointment",
-    "cancel an appointment"
+    "a new patient",
+    "a regular patient",
+    "be patient"
    ]
   },
   {
-   "w": "fully booked",
-   "pos": "adjective phrase",
-   "ipa": "/ˌfʊli ˈbʊkt/",
-   "vi": "kín lịch, hết chỗ",
-   "explain": "Không còn giờ trống hoặc chỗ trống nào.",
-   "example": "The hotel is fully booked for the holiday weekend.",
-   "exampleVi": "Khách sạn đã kín phòng cho dịp cuối tuần lễ.",
+   "w": "worse",
+   "pos": "adjective",
+   "ipa": "/wɜːrs/",
+   "vi": "tệ hơn, nặng hơn",
+   "explain": "So sánh hơn của bad; với bệnh: get worse = nặng hơn.",
+   "example": "It's worse in the morning.",
+   "exampleVi": "Buổi sáng thì đau hơn.",
    "collocations": [
-    "fully booked until",
-    "fully booked tonight",
-    "be fully booked"
+    "get worse",
+    "even worse",
+    "better"
    ]
   },
   {
@@ -149,9 +149,9 @@
    "pos": "adverb",
    "ipa": "/ˈsuːnər/",
    "vi": "sớm hơn",
-   "explain": "Vào một thời điểm trước thời điểm đã nói.",
-   "example": "Can you finish the report sooner than Friday?",
-   "exampleVi": "Anh hoàn thành báo cáo sớm hơn thứ Sáu được không?",
+   "explain": "Anything sooner? = có lịch nào sớm hơn không; the sooner the better = càng sớm càng tốt.",
+   "example": "Is there anything sooner?",
+   "exampleVi": "Có lịch nào sớm hơn không chị?",
    "collocations": [
     "anything sooner",
     "the sooner the better",
@@ -162,70 +162,56 @@
    "w": "slot",
    "pos": "noun",
    "ipa": "/slɑːt/",
-   "vi": "khung giờ, suất",
-   "explain": "Một khoảng thời gian trống trong lịch để làm việc gì đó.",
-   "example": "There's a free slot at two o'clock on Monday.",
-   "exampleVi": "Có một khung giờ trống lúc hai giờ chiều thứ Hai.",
+   "vi": "khung giờ, suất (trong lịch hẹn)",
+   "explain": "Một khoảng thời gian trống trong lịch; time slot là cách nói đầy đủ.",
+   "example": "Even a late slot is fine.",
+   "exampleVi": "Khung giờ muộn cũng được.",
    "collocations": [
-    "a free slot",
     "a time slot",
-    "book a slot"
+    "a free slot",
+    "an afternoon slot"
    ]
   },
   {
    "w": "canceled",
-   "pos": "verb (past)",
+   "pos": "verb",
    "ipa": "/ˈkænsəld/",
-   "vi": "đã hủy",
-   "explain": "Báo rằng việc đã hẹn sẽ không diễn ra nữa.",
-   "example": "Our flight was canceled because of the storm.",
-   "exampleVi": "Chuyến bay của tụi mình bị hủy vì bão.",
+   "vi": "hủy (lịch hẹn)",
+   "explain": "Chính tả Mỹ: canceled; Anh: cancelled. Danh từ là cancellation.",
+   "example": "Oh, someone just canceled.",
+   "exampleVi": "À, vừa có người hủy lịch.",
    "collocations": [
     "cancel an appointment",
     "cancel a booking",
-    "be canceled at the last minute"
+    "a cancellation"
    ]
   },
   {
-   "w": "insurance card",
-   "pos": "noun phrase",
-   "ipa": "/ɪnˈʃʊrəns kɑːrd/",
-   "vi": "thẻ bảo hiểm (y tế)",
-   "explain": "Thẻ chứng minh bạn có bảo hiểm, thường phải đưa ra khi đi khám.",
-   "example": "Don't forget your insurance card when you go to the hospital.",
-   "exampleVi": "Đừng quên thẻ bảo hiểm khi bạn đi bệnh viện nhé.",
+   "w": "arrive",
+   "pos": "verb",
+   "ipa": "/əˈraɪv/",
+   "vi": "đến (nơi)",
+   "explain": "Arrive at + địa điểm cụ thể, arrive in + thành phố; arrive early = đến sớm.",
+   "example": "Great. Please arrive ten minutes early, and bring your insurance card.",
+   "exampleVi": "Tốt quá. Anh nhớ đến sớm mười phút và mang theo thẻ bảo hiểm nhé.",
    "collocations": [
-    "show your insurance card",
-    "health insurance",
-    "a copy of your insurance card"
+    "arrive early",
+    "arrive at the clinic",
+    "arrive on time"
    ]
   },
   {
-   "w": "fill out",
-   "pos": "phrasal verb",
-   "ipa": "/fɪl aʊt/",
-   "vi": "điền (đơn, tờ khai)",
-   "explain": "Viết thông tin vào các chỗ trống trên một mẫu giấy.",
-   "example": "Please fill out this form and sign at the bottom.",
-   "exampleVi": "Anh vui lòng điền tờ này và ký ở cuối trang.",
+   "w": "form",
+   "pos": "noun",
+   "ipa": "/fɔːrm/",
+   "vi": "tờ khai, mẫu đơn",
+   "explain": "Giấy tờ cần điền thông tin; fill out a form = điền tờ khai.",
+   "example": "Just a short form about your back pain.",
+   "exampleVi": "Chỉ một tờ khai ngắn về chuyện đau lưng thôi.",
    "collocations": [
     "fill out a form",
-    "fill out an application",
-    "fill it out online"
-   ]
-  },
-  {
-   "w": "running late",
-   "pos": "verb phrase",
-   "ipa": "/ˈrʌnɪŋ leɪt/",
-   "vi": "bị trễ, đến muộn",
-   "explain": "Đang chậm hơn giờ đã hẹn.",
-   "example": "Sorry, I'm running late. I'll be there in ten minutes.",
-   "exampleVi": "Xin lỗi, mình bị trễ. Mười phút nữa mình tới.",
-   "collocations": [
-    "be running late",
-    "running a bit late",
-    "running late for work"
+    "a medical form",
+    "an application form"
    ]
   },
   {
@@ -233,13 +219,125 @@
    "pos": "verb",
    "ipa": "/ˌriːˈskedʒuːl/",
    "vi": "dời lịch, đổi lịch hẹn",
-   "explain": "Chuyển một cuộc hẹn hay sự kiện sang thời gian khác.",
-   "example": "Can we reschedule the meeting for next week?",
-   "exampleVi": "Mình dời cuộc họp sang tuần sau được không?",
+   "explain": "Đổi lịch sang thời gian khác; giọng Mỹ đọc /ˈskedʒ-/, Anh hay đọc /ˈʃedʒ-/.",
+   "example": "If you're more than fifteen minutes late, we may need to reschedule.",
+   "exampleVi": "Nếu trễ hơn mười lăm phút thì có thể phải dời lịch sang hôm khác.",
    "collocations": [
-    "reschedule an appointment",
+    "reschedule a meeting",
     "reschedule for Monday",
-    "ask to reschedule"
+    "postpone"
+   ]
+  },
+  {
+   "w": "make an appointment",
+   "pos": "collocation",
+   "ipa": "/ˌmeɪk ən əˈpɔɪntmənt/",
+   "vi": "đặt lịch hẹn (khám bệnh)",
+   "explain": "Đi với make hoặc book; appointment là hẹn công việc/khám bệnh, khác date (hẹn hò).",
+   "example": "Hi. I'd like to make an appointment with Doctor Clark, please.",
+   "exampleVi": "Chào chị. Tôi muốn đặt lịch khám với bác sĩ Clark.",
+   "collocations": [
+    "book an appointment",
+    "a doctor's appointment",
+    "cancel an appointment"
+   ]
+  },
+  {
+   "w": "has been hurting",
+   "pos": "sentence pattern",
+   "ipa": "/hæz bɪn ˈhɜːrtɪŋ/",
+   "vi": "đau suốt … nay",
+   "explain": "Hiện tại hoàn thành tiếp diễn + for + khoảng thời gian để nói triệu chứng kéo dài tới giờ.",
+   "example": "My back has been hurting for about a week.",
+   "exampleVi": "Lưng tôi bị đau khoảng một tuần nay rồi.",
+   "collocations": [
+    "has been hurting for days",
+    "back pain",
+    "It hurts"
+   ]
+  },
+  {
+   "w": "fully booked",
+   "pos": "collocation",
+   "ipa": "/ˌfʊli ˈbʊkt/",
+   "vi": "kín lịch, hết chỗ",
+   "explain": "Dùng cho lịch bác sĩ, khách sạn, nhà hàng khi không còn chỗ trống.",
+   "example": "Doctor Clark is fully booked until Thursday.",
+   "exampleVi": "Lịch của bác sĩ Clark kín hết đến thứ Năm.",
+   "collocations": [
+    "fully booked until",
+    "booked up",
+    "no availability"
+   ]
+  },
+  {
+   "w": "Let me check",
+   "pos": "expression",
+   "ipa": "/ˌlet miː ˈtʃek/",
+   "vi": "Để tôi xem",
+   "explain": "Câu nhân viên hay nói khi tra lịch, tra thông tin cho khách.",
+   "example": "Let me check.",
+   "exampleVi": "Để tôi xem.",
+   "collocations": [
+    "Let me see",
+    "Let me check for you",
+    "One moment"
+   ]
+  },
+  {
+   "w": "insurance card",
+   "pos": "collocation",
+   "ipa": "/ɪnˈʃʊrəns kɑːrd/",
+   "vi": "thẻ bảo hiểm (y tế)",
+   "explain": "Thẻ chứng minh có bảo hiểm y tế; health insurance = bảo hiểm y tế.",
+   "example": "Great. Please arrive ten minutes early, and bring your insurance card.",
+   "exampleVi": "Tốt quá. Anh nhớ đến sớm mười phút và mang theo thẻ bảo hiểm nhé.",
+   "collocations": [
+    "health insurance",
+    "bring your insurance card",
+    "ID card"
+   ]
+  },
+  {
+   "w": "Will do",
+   "pos": "response",
+   "ipa": "/ˈwɪl duː/",
+   "vi": "Vâng, tôi sẽ làm vậy",
+   "explain": "Cách đáp ngắn gọn, thân mật khi được dặn làm gì (= I will do that).",
+   "example": "Will do.",
+   "exampleVi": "Vâng.",
+   "collocations": [
+    "Sure thing",
+    "No problem",
+    "Got it"
+   ]
+  },
+  {
+   "w": "fill out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌfɪl ˈaʊt/",
+   "vi": "điền (tờ khai)",
+   "explain": "Người Mỹ nói fill out a form; người Anh hay nói fill in a form.",
+   "example": "Do I need to fill out any forms?",
+   "exampleVi": "Tôi có cần điền giấy tờ gì không?",
+   "collocations": [
+    "fill out a form",
+    "fill in",
+    "sign the form"
+   ]
+  },
+  {
+   "w": "running late",
+   "pos": "expression",
+   "ipa": "/ˈrʌnɪŋ ˈleɪt/",
+   "vi": "bị trễ (so với giờ hẹn)",
+   "explain": "Be running late = đang trên đường và sẽ đến muộn; hay dùng để báo trước.",
+   "example": "And if I'm running late, should I call you?",
+   "exampleVi": "Còn nếu tôi bị trễ thì tôi có nên gọi báo không?",
+   "collocations": [
+    "I'm running late",
+    "running a bit late",
+    "on time"
    ]
   }
  ],

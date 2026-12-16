@@ -145,82 +145,152 @@
    "pos": "verb",
    "ipa": "/ˈsʌməraɪz/",
    "vi": "tóm tắt",
-   "explain": "Nói lại ngắn gọn những ý chính của một sự việc.",
-   "example": "Could you summarize the root cause in two sentences for the status page?",
-   "exampleVi": "Bạn tóm tắt nguyên nhân gốc trong hai câu cho trang trạng thái được không?",
+   "explain": "Hay dùng trong họp và review sự cố để nhờ ai đó kể lại ngắn gọn; danh từ 'summary'.",
+   "example": "Trang, can you summarize what happened from our side?",
+   "exampleVi": "Trang, em tóm tắt lại những gì đã xảy ra từ phía mình được không?",
    "collocations": [
     "summarize the incident",
-    "briefly summarize",
-    "summarize the findings"
+    "a short summary",
+    "to summarize"
    ]
   },
   {
-   "w": "the assumption",
-   "pos": "noun phrase",
-   "ipa": "/ði əˈsʌmpʃən/",
+   "w": "assumption",
+   "pos": "noun",
+   "ipa": "/əˈsʌmpʃən/",
    "vi": "giả định",
-   "explain": "Điều mọi người tin là đúng mà chưa kiểm chứng.",
-   "example": "The assumption was that nobody called the old endpoint anymore.",
-   "exampleVi": "Giả định là không còn ai gọi endpoint cũ nữa.",
+   "explain": "Điều mình tin là đúng mà chưa kiểm chứng; review sự cố thường tìm ra giả định sai.",
+   "example": "That was the assumption.",
+   "exampleVi": "Mình đã giả định như vậy.",
    "collocations": [
-    "challenge the assumption",
-    "the assumption was wrong",
-    "based on the assumption"
+    "a wrong assumption",
+    "make assumptions",
+    "challenge the assumption"
+   ]
+  },
+  {
+   "w": "weakness",
+   "pos": "noun",
+   "ipa": "/ˈwiːknəs/",
+   "vi": "điểm yếu",
+   "explain": "Chỉ chỗ dễ hỏng hoặc dễ bị tấn công trong hệ thống, cũng dùng cho người.",
+   "example": "Does our own code have the same weakness?",
+   "exampleVi": "Code của chính mình có điểm yếu đó không?",
+   "collocations": [
+    "the same weakness",
+    "a security weakness",
+    "strengths and weaknesses"
+   ]
+  },
+  {
+   "w": "fallback",
+   "pos": "noun",
+   "ipa": "/ˈfɔːlbæk/",
+   "vi": "fallback, giá trị/phương án dự phòng",
+   "explain": "Thứ được dùng khi lựa chọn chính không hoạt động; động từ 'fall back on'.",
+   "example": "Unknown enum values still blow up, unless you configure a fallback.",
+   "exampleVi": "Nhưng giá trị enum lạ thì vẫn gây lỗi, trừ khi mình cấu hình một giá trị dự phòng.",
+   "collocations": [
+    "a fallback value",
+    "a fallback plan",
+    "fall back to a default"
+   ]
+  },
+  {
+   "w": "bypassing",
+   "pos": "verb",
+   "ipa": "/ˈbaɪpæsɪŋ/",
+   "vi": "lách qua, đi vòng qua (bước kiểm tra)",
+   "explain": "Bỏ qua một quy trình hay bước kiểm soát bằng đường tắt; nghĩa gốc là đi đường vòng tránh.",
+   "example": "I don't want people bypassing a check that cries wolf.",
+   "exampleVi": "Anh không muốn mọi người lách qua một bước kiểm tra cứ báo động giả.",
+   "collocations": [
+    "bypass a check",
+    "bypass the cache",
+    "bypass security"
+   ]
+  },
+  {
+   "w": "extensible",
+   "pos": "adjective",
+   "ipa": "/ɪkˈstensəbəl/",
+   "vi": "có thể mở rộng (thêm giá trị mới)",
+   "explain": "Thiết kế cho phép thêm phần mới mà không phá cái cũ; gần nghĩa 'open for extension'.",
+   "example": "Add that to our API guidelines too: response enums are extensible, and new values are announced two weeks in advance.",
+   "exampleVi": "Thêm điều đó vào API guideline của mình luôn: enum trong response có thể mở rộng, và giá trị mới phải được thông báo trước hai tuần.",
+   "collocations": [
+    "an extensible design",
+    "extensible enums",
+    "easy to extend"
+   ]
+  },
+  {
+   "w": "guidance",
+   "pos": "noun",
+   "ipa": "/ˈɡaɪdəns/",
+   "vi": "hướng dẫn",
+   "explain": "Danh từ không đếm được, chỉ lời khuyên hay chỉ dẫn chính thức; không nói 'a guidance'.",
+   "example": "I'll ship the refund status field this sprint, set up the diff check, and send the partner guidance by Friday.",
+   "exampleVi": "Em sẽ ship field refund status trong sprint này, cài đặt bước kiểm tra diff, và gửi hướng dẫn cho partner trước thứ Sáu.",
+   "collocations": [
+    "publish guidance",
+    "clear guidance",
+    "under the guidance of"
    ]
   },
   {
    "w": "blow up",
    "pos": "phrasal verb",
    "ipa": "/bloʊ ʌp/",
-   "vi": "gây lỗi, nổ tung",
-   "explain": "Cách nói thân mật khi chương trình ném lỗi hoặc crash.",
-   "example": "The parser will blow up if the date has the wrong format.",
-   "exampleVi": "Parser sẽ nổ lỗi nếu ngày tháng sai định dạng.",
+   "vi": "gây lỗi, làm sập (khẩu ngữ)",
+   "explain": "Dev hay dùng khi code ném exception hay crash; nghĩa khác là nổ tung, hoặc nổi giận.",
+   "example": "Unknown enum values still blow up, unless you configure a fallback.",
+   "exampleVi": "Nhưng giá trị enum lạ thì vẫn gây lỗi, trừ khi mình cấu hình một giá trị dự phòng.",
    "collocations": [
     "blow up in production",
-    "blow up at runtime",
-    "the job blew up"
+    "blow up on null",
+    "the app blew up"
    ]
   },
   {
    "w": "rolled back",
-   "pos": "phrasal verb (past)",
+   "pos": "phrasal verb",
    "ipa": "/roʊld bæk/",
    "vi": "đã rollback, đã hoàn tác",
-   "explain": "Quay về phiên bản hoặc trạng thái trước đó sau khi thay đổi gây lỗi.",
-   "example": "We rolled back the release within ten minutes of the first alert.",
-   "exampleVi": "Tụi mình rollback bản release trong vòng mười phút sau cảnh báo đầu tiên.",
+   "explain": "Đưa thay đổi về trạng thái trước khi release; gốc 'roll back', danh từ 'rollback'.",
+   "example": "We rolled back the new value.",
+   "exampleVi": "Mình rollback giá trị mới đó.",
    "collocations": [
     "roll back a release",
     "roll back the change",
-    "rolled back quickly"
+    "a quick rollback"
    ]
   },
   {
    "w": "rely on",
    "pos": "phrasal verb",
    "ipa": "/rɪˈlaɪ ɑːn/",
-   "vi": "trông cậy vào, dựa vào",
-   "explain": "Phụ thuộc vào một người hay một thứ để mọi việc diễn ra đúng.",
-   "example": "We shouldn't rely on manual steps for something this important.",
-   "exampleVi": "Mình không nên dựa vào các bước làm tay cho một việc quan trọng như vậy.",
+   "vi": "trông vào, dựa vào",
+   "explain": "Phụ thuộc vào ai hay cái gì để mọi thứ ổn; câu ở đây ý là không muốn phụ thuộc trí nhớ con người.",
+   "example": "But I don't want to rely on people remembering it.",
+   "exampleVi": "Nhưng anh không muốn trông vào việc mọi người nhớ chuyện này.",
    "collocations": [
     "rely on memory",
-    "rely on a manual check",
-    "can't rely on"
+    "rely on a library",
+    "can't rely on it"
    ]
   },
   {
-   "w": "sign-off",
-   "pos": "noun",
-   "ipa": "/ˈsaɪn ɔːf/",
-   "vi": "sự phê duyệt chính thức",
-   "explain": "Sự đồng ý chính thức của người có trách nhiệm trước khi tiếp tục.",
-   "example": "The schema change needs a sign-off from the data team.",
-   "exampleVi": "Thay đổi schema cần được team dữ liệu phê duyệt.",
+   "w": "needs a sign-off",
+   "pos": "collocation",
+   "ipa": "/niːdz ə ˈsaɪn ɔːf/",
+   "vi": "cần có người duyệt chính thức",
+   "explain": "'sign-off' là sự phê duyệt cuối cùng của người có thẩm quyền; động từ 'sign off on'.",
+   "example": "First, an OpenAPI diff in the pipeline that treats new enum values in responses as breaking, so the release needs a sign-off.",
+   "exampleVi": "Thứ nhất, một bước OpenAPI diff trong pipeline coi giá trị enum mới trong response là thay đổi gây hỏng, nên bản release cần có người duyệt.",
    "collocations": [
-    "get a sign-off",
-    "need a sign-off",
+    "get sign-off",
+    "sign off on a release",
     "final sign-off"
    ]
   },
@@ -228,56 +298,56 @@
    "w": "cries wolf",
    "pos": "idiom",
    "ipa": "/kraɪz wʊlf/",
-   "vi": "báo động giả nhiều lần",
-   "explain": "Cảnh báo quá thường xuyên khi không có vấn đề thật, khiến mọi người không còn tin.",
-   "example": "An alert that cries wolf every night will soon be ignored.",
-   "exampleVi": "Một cảnh báo đêm nào cũng báo động giả thì chẳng mấy chốc sẽ bị phớt lờ.",
+   "vi": "báo động giả nhiều lần (nên không ai tin nữa)",
+   "explain": "Từ truyện cậu bé chăn cừu; dùng cho alert hay bước kiểm tra báo sai quá nhiều khiến người ta bỏ qua.",
+   "example": "I don't want people bypassing a check that cries wolf.",
+   "exampleVi": "Anh không muốn mọi người lách qua một bước kiểm tra cứ báo động giả.",
    "collocations": [
-    "an alert that cries wolf",
-    "stop crying wolf",
-    "cry wolf too often"
+    "cry wolf",
+    "false alarms",
+    "alert fatigue"
    ]
   },
   {
    "w": "contract tests",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈkɑːntrækt tests/",
    "vi": "contract test, kiểm thử hợp đồng API",
-   "explain": "Test kiểm tra rằng API của bên cung cấp vẫn đúng với kỳ vọng mà bên sử dụng đã thống nhất.",
-   "example": "Our contract tests caught the renamed field before it reached staging.",
-   "exampleVi": "Contract test của tụi mình đã bắt được field bị đổi tên trước khi nó lên staging.",
+   "explain": "Test kiểm tra API vẫn đáp ứng đúng kỳ vọng của bên gọi; dev Việt thường giữ nguyên tiếng Anh.",
+   "example": "Contract tests with our three biggest partners.",
+   "exampleVi": "Contract test với ba partner lớn nhất.",
    "collocations": [
-    "write contract tests",
     "consumer-driven contract tests",
-    "contract tests fail"
-   ]
-  },
-  {
-   "w": "extensible",
-   "pos": "adjective",
-   "ipa": "/ɪkˈstensəbəl/",
-   "vi": "có thể mở rộng",
-   "explain": "Được thiết kế để có thể thêm giá trị hoặc tính năng mới mà không làm hỏng cái cũ.",
-   "example": "Treat the event type list as extensible and ignore types you don't know.",
-   "exampleVi": "Hãy coi danh sách loại sự kiện là có thể mở rộng và bỏ qua những loại bạn không biết.",
-   "collocations": [
-    "an extensible enum",
-    "extensible by design",
-    "keep the format extensible"
+    "run contract tests",
+    "break the contract"
    ]
   },
   {
    "w": "in advance",
-   "pos": "phrase",
+   "pos": "collocation",
    "ipa": "/ɪn ədˈvæns/",
-   "vi": "trước, sớm",
-   "explain": "Trước khi việc gì đó xảy ra.",
-   "example": "Please book the maintenance window at least a week in advance.",
-   "exampleVi": "Vui lòng đặt lịch bảo trì trước ít nhất một tuần.",
+   "vi": "trước (một khoảng thời gian)",
+   "explain": "Đặt sau khoảng thời gian: two weeks in advance = trước hai tuần; 'thanks in advance' là cảm ơn trước.",
+   "example": "Add that to our API guidelines too: response enums are extensible, and new values are announced two weeks in advance.",
+   "exampleVi": "Thêm điều đó vào API guideline của mình luôn: enum trong response có thể mở rộng, và giá trị mới phải được thông báo trước hai tuần.",
    "collocations": [
     "two weeks in advance",
     "plan in advance",
-    "notify in advance"
+    "thanks in advance"
+   ]
+  },
+  {
+   "w": "Will do",
+   "pos": "response",
+   "ipa": "/wɪl duː/",
+   "vi": "dạ, em sẽ làm",
+   "explain": "Câu đáp ngắn, thân mật khi nhận một việc; dạng rút gọn của 'I will do that'.",
+   "example": "Will do.",
+   "exampleVi": "Dạ.",
+   "collocations": [
+    "will do",
+    "on it",
+    "sure thing"
    ]
   }
  ],

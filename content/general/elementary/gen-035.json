@@ -112,57 +112,141 @@
  ],
  "vocab": [
   {
-   "w": "check with the kitchen",
-   "pos": "verb phrase",
-   "ipa": "/tʃek wɪð ðə ˈkɪtʃən/",
-   "vi": "hỏi lại nhà bếp",
-   "explain": "Check with someone là hỏi người đó để xác nhận thông tin.",
-   "example": "I'm not sure if we have any soup left. Let me check with the kitchen.",
-   "exampleVi": "Tôi không chắc còn súp không. Để tôi hỏi lại bếp.",
+   "w": "order",
+   "pos": "verb",
+   "ipa": "/ˈɔːrdər/",
+   "vi": "gọi món",
+   "explain": "Ở nhà hàng 'order' là gọi món; danh từ 'order' là đơn gọi món, đơn hàng.",
+   "example": "What did you order?",
+   "exampleVi": "Chị đã gọi món gì ạ?",
+   "collocations": [
+    "order food",
+    "take your order",
+    "place an order"
+   ]
+  },
+  {
+   "w": "grilled",
+   "pos": "adjective",
+   "ipa": "/ɡrɪld/",
+   "vi": "nướng (trên vỉ)",
+   "explain": "Dùng cho món nướng trên vỉ hoặc lửa; khác 'baked' (nướng lò) và 'fried' (chiên).",
+   "example": "The grilled salmon with salad.",
+   "exampleVi": "Món cá hồi nướng ăn kèm salad.",
+   "collocations": [
+    "grilled chicken",
+    "grilled fish",
+    "grilled cheese"
+   ]
+  },
+  {
+   "w": "quick",
+   "pos": "adjective",
+   "ipa": "/kwɪk/",
+   "vi": "nhanh, nhanh chóng",
+   "explain": "'Be quick' là lời giục nhanh lên; 'quick' hay dùng cho việc làm trong thời gian ngắn.",
+   "example": "Please be quick.",
+   "exampleVi": "Nhanh giúp tôi nhé.",
+   "collocations": [
+    "be quick",
+    "a quick question",
+    "a quick lunch"
+   ]
+  },
+  {
+   "w": "wait",
+   "pos": "noun",
+   "ipa": "/weɪt/",
+   "vi": "sự chờ đợi",
+   "explain": "Ở đây là danh từ: 'the wait' = khoảng thời gian phải chờ; 'wait' cũng là động từ 'chờ'.",
+   "example": "Sorry about the wait.",
+   "exampleVi": "Xin lỗi vì để chị chờ lâu.",
+   "collocations": [
+    "a long wait",
+    "sorry about the wait",
+    "worth the wait"
+   ]
+  },
+  {
+   "w": "pack",
+   "pos": "verb",
+   "ipa": "/pæk/",
+   "vi": "gói (đồ ăn mang đi)",
+   "explain": "Ở nhà hàng là gói đồ ăn; ngoài ra 'pack' là xếp đồ vào vali.",
+   "example": "I can pack the salmon to go.",
+   "exampleVi": "Tôi gói món cá hồi cho chị mang đi nhé.",
+   "collocations": [
+    "pack it to go",
+    "pack a bag",
+    "pack lunch"
+   ]
+  },
+  {
+   "w": "kind",
+   "pos": "adjective",
+   "ipa": "/kaɪnd/",
+   "vi": "tử tế, chu đáo",
+   "explain": "'That's very kind of you' là câu cảm ơn lịch sự khi ai đó giúp mình.",
+   "example": "That's very kind of you.",
+   "exampleVi": "Anh chu đáo quá.",
+   "collocations": [
+    "kind of you",
+    "be kind to",
+    "a kind person"
+   ]
+  },
+  {
+   "w": "quieter",
+   "pos": "adjective",
+   "ipa": "/ˈkwaɪətər/",
+   "vi": "vắng hơn, yên tĩnh hơn",
+   "explain": "So sánh hơn của 'quiet'; với nhà hàng, cửa hàng nghĩa là ít khách.",
+   "example": "I'll come back on a quieter day.",
+   "exampleVi": "Hôm nào vắng khách tôi sẽ quay lại.",
+   "collocations": [
+    "a quiet day",
+    "a quiet restaurant",
+    "keep quiet"
+   ]
+  },
+  {
+   "w": "check with",
+   "pos": "phrasal verb",
+   "ipa": "/ˈtʃek wɪð/",
+   "vi": "hỏi lại, kiểm tra với (ai)",
+   "explain": "Dùng khi cần hỏi người khác để xác nhận thông tin.",
+   "example": "Let me check with the kitchen.",
+   "exampleVi": "Để tôi hỏi lại bếp.",
    "collocations": [
     "check with the kitchen",
-    "check with my boss",
-    "check with the manager"
+    "check with your manager",
+    "let me check"
    ]
   },
   {
    "w": "I'll be right back",
    "pos": "expression",
-   "ipa": "/aɪl bi raɪt bæk/",
-   "vi": "Tôi quay lại ngay",
-   "explain": "Câu nói khi bạn rời đi một chút và sẽ trở lại nhanh.",
-   "example": "Wait here. I'll be right back with your coat.",
-   "exampleVi": "Chờ ở đây nhé. Tôi lấy áo khoác cho anh rồi quay lại ngay.",
+   "ipa": "/aɪl bi ˌraɪt ˈbæk/",
+   "vi": "tôi quay lại ngay",
+   "explain": "Câu nói khi rời đi một lát; nhân viên phục vụ dùng rất nhiều.",
+   "example": "I'll be right back.",
+   "exampleVi": "Tôi quay lại ngay ạ.",
    "collocations": [
     "I'll be right back",
     "be back in a minute",
-    "come right back"
-   ]
-  },
-  {
-   "w": "Sorry about the wait",
-   "pos": "expression",
-   "ipa": "/ˈsɑːri əˈbaʊt ðə weɪt/",
-   "vi": "Xin lỗi vì để quý khách chờ",
-   "explain": "Câu xin lỗi khi để khách phải đợi lâu.",
-   "example": "Sorry about the wait. We're very busy this evening.",
-   "exampleVi": "Xin lỗi vì để anh chờ. Tối nay quán đông quá.",
-   "collocations": [
-    "sorry about the wait",
-    "a long wait",
-    "worth the wait"
+    "right away"
    ]
   },
   {
    "w": "mixed up",
    "pos": "phrasal verb",
-   "ipa": "/mɪkst ʌp/",
+   "ipa": "/ˌmɪkst ˈʌp/",
    "vi": "làm lẫn, nhầm lẫn",
-   "explain": "Nhầm hai thứ với nhau, ví dụ đưa món của bàn này cho bàn khác.",
-   "example": "The teacher mixed up our names again.",
-   "exampleVi": "Cô giáo lại nhầm tên tụi mình với nhau.",
+   "explain": "'Mix up A and B' là nhầm hai thứ với nhau; danh từ 'a mix-up' là sự nhầm lẫn.",
+   "example": "The kitchen mixed up two orders.",
+   "exampleVi": "Bếp làm lẫn hai đơn rồi.",
    "collocations": [
-    "mixed up the orders",
+    "mix up two orders",
     "get mixed up",
     "a mix-up"
    ]
@@ -170,71 +254,71 @@
   {
    "w": "to go",
    "pos": "phrase",
-   "ipa": "/tə ɡoʊ/",
+   "ipa": "/tə ˈɡoʊ/",
    "vi": "mang đi",
-   "explain": "Đồ ăn hoặc đồ uống gói lại để mang đi, không ăn tại chỗ.",
-   "example": "Two coffees to go, please.",
-   "exampleVi": "Cho tôi hai ly cà phê mang đi.",
+   "explain": "Cách nói kiểu Mỹ khi mua đồ ăn mang về; người Anh nói 'takeaway'.",
+   "example": "I can pack the salmon to go.",
+   "exampleVi": "Tôi gói món cá hồi cho chị mang đi nhé.",
    "collocations": [
-    "to go",
+    "for here or to go?",
     "a coffee to go",
-    "for here or to go"
+    "to go, please"
    ]
   },
   {
-   "w": "That works",
-   "pos": "expression",
-   "ipa": "/ðæt wɜːrks/",
-   "vi": "Vậy cũng được",
-   "explain": "Câu đồng ý khi một giải pháp phù hợp với bạn.",
-   "example": "Can we meet at three instead? Yes, that works.",
-   "exampleVi": "Mình gặp lúc ba giờ được không? Ừ, vậy cũng được.",
+   "w": "that works",
+   "pos": "response",
+   "ipa": "/ðæt ˈwɜːrks/",
+   "vi": "vậy cũng được, ổn đấy",
+   "explain": "Đồng ý với một giải pháp; 'work' ở đây nghĩa là phù hợp, ổn.",
+   "example": "Okay, that works.",
+   "exampleVi": "Thôi được, vậy cũng ổn.",
    "collocations": [
-    "that works",
     "that works for me",
-    "does that work for you"
+    "does that work?",
+    "it works"
    ]
   },
   {
    "w": "on the house",
-   "pos": "phrase",
-   "ipa": "/ɑːn ðə haʊs/",
+   "pos": "idiom",
+   "ipa": "/ɑːn ðə ˈhaʊs/",
    "vi": "nhà hàng mời, miễn phí",
-   "explain": "Món ăn hoặc đồ uống được quán tặng, khách không phải trả tiền.",
-   "example": "It's your birthday? Then dessert is on the house.",
-   "exampleVi": "Hôm nay sinh nhật chị à? Vậy món tráng miệng quán mời nhé.",
+   "explain": "Dùng khi quán tặng món hoặc đồ uống, khách không phải trả tiền.",
+   "example": "And the salmon is on the house today.",
+   "exampleVi": "Còn món cá hồi hôm nay nhà hàng xin mời chị.",
    "collocations": [
-    "on the house",
+    "it's on the house",
     "drinks on the house",
     "dessert is on the house"
    ]
   },
   {
-   "w": "the least we can do",
+   "w": "It's the least we can do",
    "pos": "expression",
-   "ipa": "/ðə liːst wi kən duː/",
-   "vi": "việc tối thiểu chúng tôi có thể làm",
-   "explain": "Câu khiêm tốn khi bạn bù đắp cho người khác sau một lỗi.",
-   "example": "You helped us so much. Buying you lunch is the least we can do.",
-   "exampleVi": "Bạn giúp tụi mình nhiều quá. Mời bạn bữa trưa là điều tối thiểu tụi mình làm được.",
+   "ipa": "/ɪts ðə ˈliːst wi kən ˈduː/",
+   "vi": "đó là điều tối thiểu chúng tôi có thể làm",
+   "explain": "Nói khiêm tốn khi được cảm ơn sau khi mình bù đắp một lỗi.",
+   "example": "It's the least we can do.",
+   "exampleVi": "Đó là điều tối thiểu bên tôi có thể làm mà chị.",
    "collocations": [
-    "it's the least we can do",
-    "the least I can do",
-    "it's the least I could do"
+    "it's the least I can do",
+    "the least you could do",
+    "at least"
    ]
   },
   {
    "w": "for the road",
    "pos": "phrase",
-   "ipa": "/fər ðə roʊd/",
-   "vi": "để ăn uống dọc đường",
-   "explain": "Đồ ăn hoặc đồ uống mang theo để dùng trên đường đi.",
-   "example": "Take an apple for the road.",
-   "exampleVi": "Cầm theo quả táo ăn dọc đường nhé.",
+   "ipa": "/fər ðə ˈroʊd/",
+   "vi": "để ăn/uống dọc đường",
+   "explain": "Dùng với đồ ăn, đồ uống mang theo khi rời đi.",
+   "example": "Here's a cookie for the road, too.",
+   "exampleVi": "Chị cầm thêm cái bánh quy này ăn dọc đường nhé.",
    "collocations": [
     "one for the road",
     "a snack for the road",
-    "something for the road"
+    "coffee for the road"
    ]
   }
  ],

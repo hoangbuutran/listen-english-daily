@@ -112,87 +112,171 @@
  ],
  "vocab": [
   {
-   "w": "a nervous wreck",
-   "pos": "noun phrase",
-   "ipa": "/ə ˌnɜːrvəs ˈrek/",
-   "vi": "người lo lắng cực độ",
-   "explain": "Người đang cực kỳ căng thẳng, lo âu.",
-   "example": "Before my wedding, I was a nervous wreck.",
-   "exampleVi": "Trước đám cưới, tôi lo đến phát run.",
+   "w": "audience",
+   "pos": "noun",
+   "ipa": "/ˈɔːdiəns/",
+   "vi": "khán giả, người nghe",
+   "explain": "Những người nghe bài thuyết trình hoặc đối tượng của sản phẩm; 'know your audience' là hiểu người nghe.",
+   "example": "First, who's your audience?",
+   "exampleVi": "Trước hết, khán giả của chị là ai?",
    "collocations": [
-    "be a nervous wreck",
-    "a bundle of nerves",
-    "nerves of steel"
+    "target audience",
+    "know your audience",
+    "a live audience"
    ]
   },
   {
-   "w": "keep it tight",
-   "pos": "phrase",
-   "ipa": "/ˌkiːp ɪt ˈtaɪt/",
-   "vi": "giữ ngắn gọn, chặt chẽ",
-   "explain": "Nói hoặc viết ngắn gọn, không thừa chữ.",
-   "example": "You only have five minutes, so keep it tight.",
-   "exampleVi": "Bạn chỉ có năm phút thôi, nên nói ngắn gọn nhé.",
+   "w": "fluff",
+   "pos": "noun",
+   "ipa": "/flʌf/",
+   "vi": "nội dung rườm rà, vô ích",
+   "explain": "Thân mật: phần chữ hay lời nói dài dòng mà không có giá trị; nghĩa gốc là 'lông tơ, bụi bông'.",
+   "example": "They're busy, and they have no patience for fluff.",
+   "exampleVi": "Họ bận, và chẳng có kiên nhẫn với mấy thứ rườm rà.",
    "collocations": [
-    "keep it short",
-    "keep it brief",
-    "get to the point"
+    "cut the fluff",
+    "marketing fluff",
+    "no fluff"
+   ]
+  },
+  {
+   "w": "evidence",
+   "pos": "noun",
+   "ipa": "/ˈevɪdəns/",
+   "vi": "bằng chứng",
+   "explain": "Danh từ không đếm được: 'some evidence', 'a piece of evidence'.",
+   "example": "Open with your key message in the first minute, then back it up with evidence.",
+   "exampleVi": "Mở đầu bằng thông điệp chính trong phút đầu, rồi củng cố bằng bằng chứng.",
+   "collocations": [
+    "strong evidence",
+    "evidence of",
+    "there's no evidence"
+   ]
+  },
+  {
+   "w": "visuals",
+   "pos": "noun",
+   "ipa": "/ˈvɪʒuəlz/",
+   "vi": "hình ảnh minh họa",
+   "explain": "Hình, biểu đồ, video trong bài thuyết trình; tính từ 'visual' là 'thuộc thị giác'.",
+   "example": "Less is more. One idea per slide, and use visuals wherever you can.",
+   "exampleVi": "Càng ít càng hay. Mỗi slide một ý, và dùng hình ảnh bất cứ khi nào có thể.",
+   "collocations": [
+    "use visuals",
+    "strong visuals",
+    "visual aids"
+   ]
+  },
+  {
+   "w": "backup",
+   "pos": "noun",
+   "ipa": "/ˈbækʌp/",
+   "vi": "dự phòng",
+   "explain": "Dùng như tính từ trước danh từ: backup file/plan; động từ viết tách 'back up'.",
+   "example": "Pick the three that tell the story best, and keep the rest in a backup file in case someone asks.",
+   "exampleVi": "Chọn ba cái thể hiện câu chuyện rõ nhất, phần còn lại để trong một file dự phòng phòng khi có người hỏi.",
+   "collocations": [
+    "a backup plan",
+    "backup file",
+    "as a backup"
+   ]
+  },
+  {
+   "w": "memorize",
+   "pos": "verb",
+   "ipa": "/ˈmeməraɪz/",
+   "vi": "học thuộc lòng",
+   "explain": "Ghi nhớ nguyên văn; Anh-Anh viết 'memorise'.",
+   "example": "Should I memorize my script?",
+   "exampleVi": "Tôi có nên học thuộc lòng bài không?",
+   "collocations": [
+    "memorize a speech",
+    "memorize vocabulary",
+    "learn by heart"
+   ]
+  },
+  {
+   "w": "stiff",
+   "pos": "adjective",
+   "ipa": "/stɪf/",
+   "vi": "cứng nhắc, gượng gạo",
+   "explain": "Nói về cách nói chuyện hay cư xử thiếu tự nhiên; nghĩa gốc là 'cứng, mỏi' (stiff neck).",
+   "example": "Memorizing can make you sound stiff.",
+   "exampleVi": "Học thuộc có thể khiến chị nói cứng nhắc.",
+   "collocations": [
+    "sound stiff",
+    "a stiff smile",
+    "a stiff neck"
+   ]
+  },
+  {
+   "w": "a nervous wreck",
+   "pos": "idiom",
+   "ipa": "/ə ˌnɜːrvəs ˈrek/",
+   "vi": "người lo lắng cực độ",
+   "explain": "Chỉ trạng thái căng thẳng tới mức rối bời; 'wreck' nghĩa gốc là 'xác tàu, đống đổ nát'.",
+   "example": "Daniel, I've got a big presentation on Friday and I'm a nervous wreck.",
+   "exampleVi": "Daniel, thứ Sáu tôi có một buổi thuyết trình lớn và tôi lo lắng vô cùng.",
+   "collocations": [
+    "be a nervous wreck",
+    "a bundle of nerves",
+    "nervous as a cat"
    ]
   },
   {
    "w": "back it up",
    "pos": "phrasal verb",
    "ipa": "/ˌbæk ɪt ˈʌp/",
-   "vi": "chứng minh bằng bằng chứng",
-   "explain": "Đưa ra số liệu, bằng chứng để củng cố điều mình nói.",
-   "example": "That's a big claim. Can you back it up with data?",
-   "exampleVi": "Đó là một khẳng định lớn. Bạn có số liệu chứng minh không?",
+   "vi": "củng cố bằng chứng cứ",
+   "explain": "'Back up a claim with evidence' là chứng minh lời nói; trong máy tính 'back up' là sao lưu.",
+   "example": "Open with your key message in the first minute, then back it up with evidence.",
+   "exampleVi": "Mở đầu bằng thông điệp chính trong phút đầu, rồi củng cố bằng bằng chứng.",
    "collocations": [
-    "back up a claim",
-    "back it up with evidence",
-    "back up your argument"
+    "back up your claims",
+    "back it up with data",
+    "back up files"
    ]
   },
   {
    "w": "the bottom line",
-   "pos": "noun phrase",
+   "pos": "idiom",
    "ipa": "/ðə ˌbɑːtəm ˈlaɪn/",
    "vi": "điều cốt lõi, kết luận chính",
-   "explain": "Điểm quan trọng nhất, kết luận cuối cùng.",
-   "example": "The bottom line is we can't afford a new car this year.",
-   "exampleVi": "Nói gọn lại là năm nay ta không đủ tiền mua xe mới.",
+   "explain": "Ý quan trọng nhất, kết quả cuối cùng; trong kế toán là dòng lãi/lỗ cuối bảng.",
+   "example": "That works for a story, but managers want the bottom line up front.",
+   "exampleVi": "Cách đó hợp với một câu chuyện, nhưng quản lý muốn thấy kết luận ngay từ đầu.",
    "collocations": [
+    "the bottom line is",
     "bottom line up front",
-    "the bottom line is...",
-    "get to the point"
+    "affect the bottom line"
    ]
   },
   {
    "w": "Less is more",
-   "pos": "saying",
+   "pos": "idiom",
    "ipa": "/ˌles ɪz ˈmɔːr/",
    "vi": "càng ít càng hay",
-   "explain": "Đơn giản, ít mà chọn lọc thường hiệu quả hơn nhiều mà rối.",
-   "example": "When it comes to makeup, less is more.",
-   "exampleVi": "Trang điểm thì càng nhẹ càng đẹp.",
+   "explain": "Câu nói khuyên đơn giản hóa: bớt chi tiết thì hiệu quả hơn.",
+   "example": "Less is more.",
+   "exampleVi": "Càng ít càng hay.",
    "collocations": [
     "keep it simple",
-    "simple is best",
-    "less clutter"
+    "less is more in design",
+    "cut it down"
    ]
   },
   {
-   "w": "follow up",
+   "w": "look into it",
    "pos": "phrasal verb",
-   "ipa": "/ˌfɑːloʊ ˈʌp/",
-   "vi": "liên hệ lại sau",
-   "explain": "Liên lạc lại sau một buổi gặp để bổ sung thông tin hoặc kiểm tra tiến độ.",
-   "example": "I'll follow up with the client tomorrow to confirm the price.",
-   "exampleVi": "Mai tôi sẽ liên hệ lại với khách hàng để xác nhận giá.",
+   "ipa": "/ˌlʊk ˈɪntuː ɪt/",
+   "vi": "tìm hiểu, xem xét",
+   "explain": "'Look into something' là điều tra, kiểm tra một vấn đề; câu lịch sự khi chưa có câu trả lời.",
+   "example": "Say you'll look into it and follow up by email.",
+   "exampleVi": "Nói rằng chị sẽ tìm hiểu và trả lời qua email sau.",
    "collocations": [
-    "follow up by email",
-    "follow up on a request",
-    "a follow-up call"
+    "look into the problem",
+    "I'll look into it",
+    "follow up by email"
    ]
   },
   {
@@ -200,55 +284,41 @@
    "pos": "idiom",
    "ipa": "/ˈpɪkɪŋ ˈhoʊlz ɪn/",
    "vi": "bới lỗi, soi lỗi",
-   "explain": "Cố tìm ra các lỗi nhỏ trong ý kiến hay công việc của người khác.",
-   "example": "My brother loves picking holes in every movie we watch.",
-   "exampleVi": "Anh tôi rất thích soi lỗi mọi bộ phim chúng tôi xem.",
+   "explain": "'Pick holes in something' là cố tìm chỗ sai trong lập luận, kế hoạch hay số liệu của người khác.",
+   "example": "And if one of them starts picking holes in my numbers in front of everyone?",
+   "exampleVi": "Còn nếu có người bắt đầu bới lỗi số liệu của tôi trước mặt mọi người thì sao?",
    "collocations": [
     "pick holes in an argument",
-    "pick holes in a plan",
-    "find fault with"
+    "find fault with",
+    "nitpick"
    ]
   },
   {
    "w": "takes the pressure off",
-   "pos": "phrase",
-   "ipa": "/ˌteɪks ðə ˈpreʃər ˌɔːf/",
+   "pos": "collocation",
+   "ipa": "/ˌteɪks ðə ˈpreʃər ˈɔːf/",
    "vi": "giảm bớt áp lực",
-   "explain": "Làm cho ai đó thấy nhẹ nhõm, bớt căng thẳng.",
-   "example": "Having a backup plan really takes the pressure off.",
-   "exampleVi": "Có phương án dự phòng giúp đỡ áp lực hẳn.",
+   "explain": "'Take the pressure off (someone)' là làm ai bớt căng thẳng; ngược lại 'put pressure on'.",
+   "example": "That takes the pressure off.",
+   "exampleVi": "Nghe vậy đỡ áp lực hơn.",
    "collocations": [
-    "take the pressure off someone",
+    "take the pressure off",
     "put pressure on",
     "under pressure"
    ]
   },
   {
-   "w": "do a dry run",
+   "w": "a dry run",
    "pos": "collocation",
-   "ipa": "/ˌduː ə ˈdraɪ ˌrʌn/",
-   "vi": "chạy thử, tập dượt",
-   "explain": "Làm thử toàn bộ một lần trước sự kiện thật để kiểm tra.",
-   "example": "Let's do a dry run of the wedding speech tonight.",
-   "exampleVi": "Tối nay mình tập thử bài phát biểu đám cưới nhé.",
+   "ipa": "/ə ˌdraɪ ˈrʌn/",
+   "vi": "buổi chạy thử, tập dượt",
+   "explain": "Thực hành thử toàn bộ trước sự kiện thật; 'do a dry run'.",
+   "example": "Let's do a dry run now.",
+   "exampleVi": "Giờ ta chạy thử nhé.",
    "collocations": [
-    "a dry run before the launch",
-    "rehearse",
-    "a trial run"
-   ]
-  },
-  {
-   "w": "here goes nothing",
-   "pos": "idiom",
-   "ipa": "/ˌhɪr ɡoʊz ˈnʌθɪŋ/",
-   "vi": "liều thôi",
-   "explain": "Câu nói trước khi thử làm điều mình không chắc sẽ thành công.",
-   "example": "I've never tried surfing before. Here goes nothing!",
-   "exampleVi": "Tôi chưa lướt sóng bao giờ. Liều thôi!",
-   "collocations": [
-    "here goes",
-    "wish me luck",
-    "fingers crossed"
+    "do a dry run",
+    "a trial run",
+    "a practice run"
    ]
   }
  ],

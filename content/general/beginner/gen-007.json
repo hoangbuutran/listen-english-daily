@@ -107,17 +107,17 @@
  ],
  "vocab": [
   {
-   "w": "It's so late",
-   "pos": "expression",
-   "ipa": "/ɪts soʊ leɪt/",
-   "vi": "Muộn quá rồi",
-   "explain": "Câu cảm thán khi bạn bất ngờ nhận ra đã khuya.",
-   "example": "It's so late! We should go to bed.",
-   "exampleVi": "Muộn quá rồi! Mình nên đi ngủ thôi.",
+   "w": "ending",
+   "pos": "noun",
+   "ipa": "/ˈendɪŋ/",
+   "vi": "đoạn kết, cái kết (phim, truyện)",
+   "explain": "\"A happy ending\" là kết có hậu; \"the end\" chỉ điểm kết thúc nói chung.",
+   "example": "Yeah, the ending was amazing.",
+   "exampleVi": "Ừ, cái kết tuyệt thật.",
    "collocations": [
-    "it's so late",
-    "it's getting late",
-    "too late"
+    "a happy ending",
+    "a sad ending",
+    "the ending of the movie"
    ]
   },
   {
@@ -125,41 +125,13 @@
    "pos": "verb",
    "ipa": "/ˈnoʊtɪs/",
    "vi": "để ý, nhận ra",
-   "explain": "Nhìn thấy hoặc nhận ra điều gì đó.",
-   "example": "Did you notice her new haircut?",
-   "exampleVi": "Bạn có để ý kiểu tóc mới của cô ấy không?",
+   "explain": "Nhận thấy điều gì bằng mắt hoặc cảm giác; danh từ \"notice\" là thông báo.",
+   "example": "I didn't notice.",
+   "exampleVi": "Mình không để ý luôn.",
    "collocations": [
     "didn't notice",
-    "notice a change",
-    "notice the time"
-   ]
-  },
-  {
-   "w": "Time flies",
-   "pos": "expression",
-   "ipa": "/taɪm flaɪz/",
-   "vi": "Thời gian trôi nhanh quá",
-   "explain": "Câu nói khi thấy thời gian qua nhanh, nhất là lúc đang vui.",
-   "example": "We've known each other for ten years? Time flies!",
-   "exampleVi": "Tụi mình quen nhau mười năm rồi á? Thời gian trôi nhanh thật!",
-   "collocations": [
-    "time flies",
-    "time flies when you're having fun",
-    "how time flies"
-   ]
-  },
-  {
-   "w": "the last bus",
-   "pos": "noun phrase",
-   "ipa": "/ðə læst bʌs/",
-   "vi": "chuyến xe buýt cuối",
-   "explain": "Chuyến xe buýt chạy sau cùng trong ngày.",
-   "example": "We ran to the stop and caught the last bus.",
-   "exampleVi": "Tụi mình chạy ra trạm và kịp chuyến xe buýt cuối.",
-   "collocations": [
-    "catch the last bus",
-    "miss the last bus",
-    "the last train"
+    "notice the time",
+    "notice a change"
    ]
   },
   {
@@ -167,13 +139,27 @@
    "pos": "verb",
    "ipa": "/mɪst/",
    "vi": "lỡ, nhỡ (chuyến xe)",
-   "explain": "Đến muộn nên không kịp đi xe, tàu hoặc máy bay.",
-   "example": "She missed her flight because of the traffic.",
-   "exampleVi": "Cô ấy bị lỡ chuyến bay vì kẹt xe.",
+   "explain": "\"Miss the bus\" là lỡ xe; \"miss\" còn nghĩa là nhớ ai đó.",
+   "example": "So you missed it.",
+   "exampleVi": "Vậy là bạn lỡ chuyến rồi.",
    "collocations": [
-    "missed the bus",
-    "missed a flight",
-    "just missed it"
+    "miss the bus",
+    "miss the train",
+    "miss a class"
+   ]
+  },
+  {
+   "w": "expensive",
+   "pos": "adjective",
+   "ipa": "/ɪkˈspensɪv/",
+   "vi": "đắt",
+   "explain": "Trái nghĩa là \"cheap\"; \"too expensive\" là đắt quá mức chấp nhận.",
+   "example": "A taxi is too expensive at night.",
+   "exampleVi": "Taxi ban đêm đắt lắm.",
+   "collocations": [
+    "too expensive",
+    "really expensive",
+    "an expensive taxi"
    ]
   },
   {
@@ -181,13 +167,26 @@
    "pos": "verb",
    "ipa": "/ˈbɑːðər/",
    "vi": "làm phiền",
-   "explain": "Gây bất tiện hoặc làm mất thời gian của người khác.",
-   "example": "Sorry to bother you, but can I ask a question?",
-   "exampleVi": "Xin lỗi làm phiền bạn, mình hỏi một câu được không?",
+   "explain": "\"I don't want to bother you\" là câu lịch sự khi ngại nhờ vả; \"Sorry to bother you\" khi mở lời.",
+   "example": "I don't want to bother you.",
+   "exampleVi": "Mình không muốn làm phiền bạn.",
    "collocations": [
     "sorry to bother you",
-    "don't want to bother you",
+    "don't bother",
     "bother someone"
+   ]
+  },
+  {
+   "w": "pillow",
+   "pos": "noun",
+   "ipa": "/ˈpɪloʊ/",
+   "vi": "cái gối",
+   "explain": "Gối để kê đầu khi ngủ; \"cushion\" là gối tựa trên ghế sofa.",
+   "example": "I'll get you a pillow and a blanket.",
+   "exampleVi": "Để mình lấy cho bạn cái gối với cái chăn.",
+   "collocations": [
+    "a soft pillow",
+    "a pillow and a blanket"
    ]
   },
   {
@@ -195,27 +194,105 @@
    "pos": "noun",
    "ipa": "/ˈblæŋkɪt/",
    "vi": "cái chăn, cái mền",
-   "explain": "Tấm vải dày để đắp cho ấm khi ngủ.",
-   "example": "It's cold tonight, so take an extra blanket.",
-   "exampleVi": "Tối nay lạnh, lấy thêm một cái chăn nhé.",
+   "explain": "Chăn đắp khi ngủ; \"a warm blanket\" là chăn ấm.",
+   "example": "I'll get you a pillow and a blanket.",
+   "exampleVi": "Để mình lấy cho bạn cái gối với cái chăn.",
    "collocations": [
     "a warm blanket",
-    "an extra blanket",
-    "pillow and blanket"
+    "an extra blanket"
+   ]
+  },
+  {
+   "w": "what a great movie",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʌt ə ˈɡreɪt ˈmuːvi/",
+   "vi": "phim hay quá",
+   "explain": "Mẫu cảm thán \"What a + tính từ + danh từ!\" để khen hoặc than.",
+   "example": "Wow, what a great movie!",
+   "exampleVi": "Chà, phim hay quá!",
+   "collocations": [
+    "What a nice day!",
+    "What a surprise!"
+   ]
+  },
+  {
+   "w": "ten to twelve",
+   "pos": "phrase",
+   "ipa": "/ˈten tə ˈtwelv/",
+   "vi": "mười hai giờ kém mười",
+   "explain": "Cách nói giờ \"phút + to + giờ\" = 11:50; \"ten past twelve\" là 12:10.",
+   "example": "It's ten to twelve.",
+   "exampleVi": "Mười hai giờ kém mười rồi.",
+   "collocations": [
+    "five to nine",
+    "ten past twelve",
+    "a quarter to"
+   ]
+  },
+  {
+   "w": "Me neither",
+   "pos": "response",
+   "ipa": "/ˌmiː ˈniːðər/",
+   "vi": "mình cũng không",
+   "explain": "Đồng ý với một câu phủ định (I didn't notice → Me neither); câu khẳng định thì dùng \"Me too\".",
+   "example": "Me neither.",
+   "exampleVi": "Mình cũng vậy.",
+   "collocations": [
+    "me too",
+    "neither do I"
+   ]
+  },
+  {
+   "w": "Time flies when you're having fun",
+   "pos": "idiom",
+   "ipa": "/ˈtaɪm ˈflaɪz wen jʊr ˈhævɪŋ ˈfʌn/",
+   "vi": "vui quá nên thời gian trôi nhanh",
+   "explain": "Thành ngữ rất phổ biến; nói gọn là \"Time flies!\".",
+   "example": "Time flies when you're having fun.",
+   "exampleVi": "Vui quá nên thời gian trôi nhanh thật.",
+   "collocations": [
+    "time flies",
+    "where did the time go?"
+   ]
+  },
+  {
+   "w": "Are you sure?",
+   "pos": "expression",
+   "ipa": "/ɑːr juː ˈʃʊr/",
+   "vi": "bạn chắc chứ?",
+   "explain": "Hỏi lại cho chắc khi người khác đề nghị giúp, tránh làm phiền họ.",
+   "example": "Are you sure?",
+   "exampleVi": "Bạn chắc chứ?",
+   "collocations": [
+    "Are you sure about that?",
+    "I'm sure"
    ]
   },
   {
    "w": "set an alarm",
-   "pos": "verb phrase",
-   "ipa": "/set ən əˈlɑːrm/",
+   "pos": "collocation",
+   "ipa": "/ˌset ən əˈlɑːrm/",
    "vi": "đặt báo thức",
-   "explain": "Cài giờ để đồng hồ hoặc điện thoại kêu đánh thức bạn.",
-   "example": "I always set an alarm on my phone for six.",
-   "exampleVi": "Mình luôn đặt báo thức trên điện thoại lúc sáu giờ.",
+   "explain": "\"Set an alarm for + giờ\" là đặt báo thức lúc mấy giờ.",
+   "example": "Just set an alarm for six thirty.",
+   "exampleVi": "Đặt báo thức lúc sáu rưỡi là được.",
    "collocations": [
-    "set an alarm",
-    "turn off the alarm",
-    "the alarm goes off"
+    "set an alarm for six",
+    "the alarm goes off",
+    "alarm clock"
+   ]
+  },
+  {
+   "w": "no more",
+   "pos": "phrase",
+   "ipa": "/ˌnoʊ ˈmɔːr/",
+   "vi": "không … nữa",
+   "explain": "\"No more + danh từ\" là không thêm cái gì nữa, hay dùng khi tự nhắc, đặt quy tắc.",
+   "example": "And no more movies tonight!",
+   "exampleVi": "Và tối nay không xem phim nữa nhé!",
+   "collocations": [
+    "no more coffee",
+    "no more excuses"
    ]
   }
  ],

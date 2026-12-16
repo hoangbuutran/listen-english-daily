@@ -137,97 +137,87 @@
  ],
  "vocab": [
   {
+   "w": "parse",
+   "pos": "verb",
+   "ipa": "/pɑːrs/",
+   "vi": "parse, phân tích cú pháp (đọc chuỗi thành dữ liệu có cấu trúc)",
+   "explain": "Dev Việt thường nói \"parse\"; ví dụ parse JSON, parse token, parse ngày tháng.",
+   "example": "My filter parses the JWT with a shared secret and puts the user in the security context.",
+   "exampleVi": "Em viết một filter parse JWT bằng shared secret rồi đưa user vào security context.",
+   "collocations": [
+    "parse the JWT",
+    "parse JSON",
+    "parse error"
+   ]
+  },
+  {
+   "w": "concern",
+   "pos": "noun",
+   "ipa": "/kənˈsɜːrn/",
+   "vi": "mối lo ngại",
+   "explain": "\"My main concern\" là điều mình lo nhất; trong thiết kế phần mềm còn có \"separation of concerns\" (tách biệt trách nhiệm).",
+   "example": "That's my main concern.",
+   "exampleVi": "Đó là điều anh lo nhất.",
+   "collocations": [
+    "main concern",
+    "raise a concern",
+    "security concern"
+   ]
+  },
+  {
    "w": "mint",
    "pos": "verb",
    "ipa": "/mɪnt/",
-   "vi": "phát hành, tạo ra (token)",
-   "explain": "Tạo ra một token hay khóa mới có giá trị hợp lệ.",
-   "example": "Only the auth service should be able to mint tokens for our users.",
-   "exampleVi": "Chỉ auth service mới nên có quyền tạo token cho user của mình.",
+   "vi": "tạo ra, phát hành (token)",
+   "explain": "Nghĩa gốc là đúc tiền; trong bảo mật dùng cho việc tự tạo token hợp lệ.",
+   "example": "With a shared secret, any of those six services can also mint valid tokens.",
+   "exampleVi": "Với shared secret, bất kỳ service nào trong sáu cái đó cũng có thể tự tạo token hợp lệ.",
    "collocations": [
-    "mint tokens",
-    "mint a new key"
+    "mint a token",
+    "mint new coins",
+    "freshly minted"
    ]
   },
   {
    "w": "leaked",
    "pos": "adjective",
    "ipa": "/liːkt/",
-   "vi": "bị lộ",
-   "explain": "Thông tin bí mật bị lộ ra ngoài, ví dụ qua log hoặc repo công khai.",
-   "example": "We rotated the database password right after the leaked credentials were found.",
-   "exampleVi": "Tụi mình đổi mật khẩu database ngay khi phát hiện thông tin đăng nhập bị lộ.",
+   "vi": "bị lộ, bị rò rỉ",
+   "explain": "Dùng cho secret, mật khẩu, tài liệu bị lộ ra ngoài; động từ \"leak\".",
+   "example": "One leaked config, and someone can sign tokens as anyone.",
+   "exampleVi": "Lộ một file config thôi là người ta ký token dưới danh nghĩa bất kỳ ai.",
    "collocations": [
-    "a leaked secret",
-    "leaked credentials",
-    "leaked key"
+    "leaked password",
+    "leaked config",
+    "a data leak"
    ]
   },
   {
-   "w": "asymmetric keys",
-   "pos": "noun phrase",
-   "ipa": "/ˌeɪsɪˈmetrɪk kiːz/",
-   "vi": "khóa bất đối xứng",
-   "explain": "Cặp khóa gồm private key để ký và public key để xác minh.",
-   "example": "With asymmetric keys, the verifying services never hold anything that can sign.",
-   "exampleVi": "Với khóa bất đối xứng, các service xác minh không bao giờ giữ thứ gì có thể ký.",
+   "w": "verify",
+   "pos": "verb",
+   "ipa": "/ˈverɪfaɪ/",
+   "vi": "xác minh",
+   "explain": "Kiểm tra để chắc chắn là thật hoặc đúng, ví dụ chữ ký số; danh từ \"verification\".",
+   "example": "They can verify, but never sign.",
+   "exampleVi": "Chúng xác minh được nhưng không bao giờ ký được.",
    "collocations": [
-    "use asymmetric keys",
-    "sign with asymmetric keys"
-   ]
-  },
-  {
-   "w": "key rotation",
-   "pos": "noun phrase",
-   "ipa": "/ˈkiː roʊˌteɪʃən/",
-   "vi": "xoay vòng khóa",
-   "explain": "Việc định kỳ thay khóa mới để giảm thiệt hại nếu khóa cũ bị lộ.",
-   "example": "Automatic key rotation runs every ninety days without downtime.",
-   "exampleVi": "Việc xoay vòng khóa tự động chạy chín mươi ngày một lần mà không gây downtime.",
-   "collocations": [
-    "automatic key rotation",
-    "support key rotation"
-   ]
-  },
-  {
-   "w": "get right",
-   "pos": "verb phrase",
-   "ipa": "/ɡet raɪt/",
-   "vi": "làm cho đúng",
-   "explain": "Làm đúng một việc khó, nơi dễ mắc lỗi.",
-   "example": "Time zones are hard to get right, so use the library instead.",
-   "exampleVi": "Múi giờ rất khó làm cho đúng, nên hãy dùng thư viện.",
-   "collocations": [
-    "hard to get right",
-    "get it right the first time"
-   ]
-  },
-  {
-   "w": "audience",
-   "pos": "noun",
-   "ipa": "/ˈɔːdiəns/",
-   "vi": "audience, đối tượng nhận token",
-   "explain": "Claim cho biết token được cấp cho service nào; service khác nên từ chối nó.",
-   "example": "The gateway rejects any token whose audience doesn't match its own name.",
-   "exampleVi": "Gateway từ chối mọi token có audience không khớp với tên của nó.",
-   "collocations": [
-    "check the audience",
-    "audience claim",
-    "wrong audience"
+    "verify the signature",
+    "verify the fix",
+    "verify your email"
    ]
   },
   {
    "w": "revoke",
    "pos": "verb",
    "ipa": "/rɪˈvoʊk/",
-   "vi": "thu hồi",
-   "explain": "Làm cho một token, quyền hay khóa không còn hiệu lực trước khi hết hạn.",
-   "example": "When an employee leaves, we revoke all of their sessions immediately.",
-   "exampleVi": "Khi nhân viên nghỉ việc, tụi mình thu hồi ngay tất cả session của họ.",
+   "vi": "thu hồi, hủy hiệu lực",
+   "explain": "Dùng cho token, quyền truy cập, giấy phép; trang trọng hơn \"cancel\".",
+   "example": "We can't revoke a JWT once it's out.",
+   "exampleVi": "Một khi JWT đã phát ra thì mình không thu hồi được.",
    "collocations": [
     "revoke a token",
     "revoke access",
-    "revoke on the server"
+    "revoke a license"
    ]
   },
   {
@@ -235,26 +225,125 @@
    "pos": "adjective",
    "ipa": "/ɪnˈkrɪptɪd/",
    "vi": "được mã hóa",
-   "explain": "Dữ liệu đã bị biến đổi bằng khóa, chỉ người có khóa mới đọc được; khác với chỉ encode.",
-   "example": "The backups are encrypted, so a stolen disk doesn't expose customer data.",
-   "exampleVi": "Các bản backup đều được mã hóa, nên mất ổ đĩa cũng không lộ dữ liệu khách hàng.",
+   "explain": "Khác \"encoded\" (chỉ đổi định dạng như Base64, ai cũng giải được); encrypted cần khóa mới đọc được.",
+   "example": "The payload is only encoded, not encrypted.",
+   "exampleVi": "Payload chỉ được encode chứ không được mã hóa.",
    "collocations": [
-    "encrypted at rest",
-    "encrypted payload",
-    "not encrypted"
+    "encrypted data",
+    "end-to-end encrypted",
+    "encrypt the payload"
+   ]
+  },
+  {
+   "w": "so far",
+   "pos": "phrase",
+   "ipa": "/soʊ ˈfɑːr/",
+   "vi": "tới giờ",
+   "explain": "Chỉ tình hình tính đến thời điểm hiện tại; hay đi với thì hiện tại hoàn thành.",
+   "example": "Six services so far.",
+   "exampleVi": "Tới giờ là sáu service.",
+   "collocations": [
+    "so far, so good",
+    "so far this week",
+    "up to now"
+   ]
+  },
+  {
+   "w": "key rotation",
+   "pos": "collocation",
+   "ipa": "/ˈkiː roʊˌteɪʃən/",
+   "vi": "key rotation, xoay vòng khóa định kỳ",
+   "explain": "Thay khóa mã hóa hay khóa ký theo định kỳ để giảm rủi ro khi khóa bị lộ.",
+   "example": "And key rotation?",
+   "exampleVi": "Còn key rotation thì sao anh?",
+   "collocations": [
+    "rotate the keys",
+    "key rotation policy",
+    "password rotation"
+   ]
+  },
+  {
+   "w": "get right",
+   "pos": "collocation",
+   "ipa": "/ɡet ˈraɪt/",
+   "vi": "làm cho đúng",
+   "explain": "\"Get something right\" là làm chính xác, không sai; đối lập \"get it wrong\".",
+   "example": "That's less code we have to get right.",
+   "exampleVi": "Bớt được bao nhiêu code mà mình phải viết cho đúng.",
+   "collocations": [
+    "get it right",
+    "get the details right",
+    "get it wrong"
+   ]
+  },
+  {
+   "w": "meant for",
+   "pos": "phrase",
+   "ipa": "/ˈment fɔːr/",
+   "vi": "dành cho",
+   "explain": "\"Be meant for somebody/something\" là được tạo ra cho ai hoặc mục đích nào.",
+   "example": "Set the audiences property, so we reject tokens meant for someone else.",
+   "exampleVi": "Em đặt thuộc tính audiences, để mình từ chối token dành cho người khác.",
+   "collocations": [
+    "meant for internal use",
+    "not meant for production",
+    "meant to be"
+   ]
+  },
+  {
+   "w": "far too long",
+   "pos": "phrase",
+   "ipa": "/ˌfɑːr tuː ˈlɔːŋ/",
+   "vi": "quá dài",
+   "explain": "\"Far too\" nhấn mạnh mức độ quá đáng hơn \"too\", ví dụ far too slow, far too many.",
+   "example": "Far too long.",
+   "exampleVi": "Vậy là quá dài.",
+   "collocations": [
+    "far too many",
+    "far too slow",
+    "way too long"
+   ]
+  },
+  {
+   "w": "oh, right",
+   "pos": "response",
+   "ipa": "/oʊ ˈraɪt/",
+   "vi": "à đúng rồi",
+   "explain": "Dùng khi chợt nhận ra hoặc nhớ ra điều người kia vừa nhắc.",
+   "example": "Oh, right.",
+   "exampleVi": "À đúng rồi.",
+   "collocations": [
+    "oh, right, I forgot",
+    "right, of course",
+    "oh, I see"
+   ]
+  },
+  {
+   "w": "keep working",
+   "pos": "collocation",
+   "ipa": "/kiːp ˈwɜːrkɪŋ/",
+   "vi": "vẫn chạy được",
+   "explain": "Mẫu \"keep + V-ing\" nghĩa là tiếp tục; ở đây là giữ cho chức năng cũ không bị hỏng.",
+   "example": "Configure the authentication converter to read our roles claim with the role prefix, so the existing checks keep working.",
+   "exampleVi": "Em cấu hình authentication converter đọc claim roles của mình với tiền tố role, để các chỗ kiểm tra hiện có vẫn chạy.",
+   "collocations": [
+    "keep working",
+    "keep going",
+    "stop working"
    ]
   },
   {
    "w": "run it past",
    "pos": "phrasal verb",
-   "ipa": "/rʌn ɪt pæst/",
+   "ipa": "/rʌn ɪt ˈpæst/",
    "vi": "đưa cho ai xem qua để góp ý",
-   "explain": "Trình bày ý tưởng cho ai đó để họ kiểm tra hoặc đồng ý trước khi làm.",
-   "example": "Let me run it past the DBA before we change the index.",
-   "exampleVi": "Để mình đưa DBA xem qua trước khi đổi index.",
+   "explain": "Dạng gốc \"run something past somebody\"; hỏi ý kiến người có thẩm quyền trước khi chốt.",
+   "example": "Write it up as a short decision record, and let's run it past the security team on Friday.",
+   "exampleVi": "Em viết lại thành một decision record ngắn, rồi thứ Sáu mình đưa team security xem qua.",
    "collocations": [
     "run it past the team",
-    "run the idea past"
+    "run an idea past you",
+    "check with"
    ]
   }
  ],

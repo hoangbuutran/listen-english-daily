@@ -145,45 +145,157 @@
  ],
  "vocab": [
   {
-   "w": "ship it",
-   "pos": "verb phrase",
-   "ipa": "/ʃɪp ɪt/",
-   "vi": "đưa lên production, phát hành",
-   "explain": "Cách nói thân mật của dân phần mềm khi đưa một thay đổi tới người dùng.",
-   "example": "The feature is ready, but we'll ship it behind a flag.",
-   "exampleVi": "Tính năng đã xong, nhưng tụi mình sẽ phát hành nó sau một feature flag.",
+   "w": "rename",
+   "pos": "verb",
+   "ipa": "/ˌriːˈneɪm/",
+   "vi": "đổi tên",
+   "explain": "Đổi tên cột, biến, file; với cột database cần cẩn thận vì code cũ còn dùng tên cũ.",
+   "example": "Tuan, your pull request renames customer email to contact email.",
+   "exampleVi": "Tuấn, pull request của em đổi tên cột customer email thành contact email.",
    "collocations": [
-    "ship it today",
-    "ready to ship",
-    "ship it behind a flag"
-   ]
-  },
-  {
-   "w": "expand and contract",
-   "pos": "noun phrase",
-   "ipa": "/ɪkˈspænd ən ˈkɑːntrækt/",
-   "vi": "mô hình mở rộng rồi thu gọn schema",
-   "explain": "Cách đổi schema qua nhiều bước: thêm cấu trúc mới, chuyển dần sang dùng nó, cuối cùng mới xóa cấu trúc cũ.",
-   "example": "We split the table using expand and contract, so no release needed downtime.",
-   "exampleVi": "Tụi mình tách bảng theo kiểu expand and contract, nên không release nào cần downtime.",
-   "collocations": [
-    "use expand and contract",
-    "the expand and contract pattern",
-    "expand phase"
+    "rename a column",
+    "rename a variable",
+    "a rename"
    ]
   },
   {
    "w": "backfill",
    "pos": "verb",
    "ipa": "/ˈbækfɪl/",
-   "vi": "điền dữ liệu cho các dòng cũ",
-   "explain": "Chạy một lần để điền giá trị cho cột mới ở những dòng đã có sẵn.",
-   "example": "We need to backfill the region code for orders created before March.",
-   "exampleVi": "Tụi mình cần điền mã khu vực cho các đơn tạo trước tháng Ba.",
+   "vi": "backfill, điền dữ liệu cho các dòng cũ",
+   "explain": "Chép hoặc tính dữ liệu cho cột mới trên các dòng đã có sẵn.",
+   "example": "Then I backfill the existing rows.",
+   "exampleVi": "Sau đó tôi backfill các dòng có sẵn.",
    "collocations": [
-    "backfill the data",
-    "run a backfill",
-    "backfill job"
+    "backfill the rows",
+    "a backfill query",
+    "backfill in batches"
+   ]
+  },
+  {
+   "w": "lag",
+   "pos": "verb",
+   "ipa": "/læɡ/",
+   "vi": "bị trễ, chậm theo kịp",
+   "explain": "Replica 'lag' là dữ liệu chậm hơn primary; danh từ 'replication lag'.",
+   "example": "About twelve million, so I'll do it in batches of ten thousand, to keep locks short and replicas from lagging.",
+   "exampleVi": "Khoảng mười hai triệu dòng, nên tôi sẽ làm theo từng đợt mười nghìn dòng, để lock ngắn và replica không bị trễ.",
+   "collocations": [
+    "replicas lagging",
+    "replication lag",
+    "lag behind"
+   ]
+  },
+  {
+   "w": "reversible",
+   "pos": "adjective",
+   "ipa": "/rɪˈvɜːrsəbl/",
+   "vi": "đảo ngược được, rollback được",
+   "explain": "Thay đổi có thể quay lại trạng thái cũ an toàn; trái nghĩa 'irreversible'.",
+   "example": "Three small releases, and each one is reversible.",
+   "exampleVi": "Ba release nhỏ, và cái nào cũng đảo ngược được.",
+   "collocations": [
+    "reversible change",
+    "irreversible",
+    "roll back safely"
+   ]
+  },
+  {
+   "w": "boring",
+   "pos": "adjective",
+   "ipa": "/ˈbɔːrɪŋ/",
+   "vi": "nhàm chán (không có bất ngờ)",
+   "explain": "Trong vận hành, 'boring deploy' là lời khen: mọi thứ diễn ra êm, không sự cố.",
+   "example": "It's slower on paper, but every step is boring.",
+   "exampleVi": "Trên giấy thì chậm hơn, nhưng bước nào cũng nhàm chán, không có bất ngờ.",
+   "collocations": [
+    "boring deploys",
+    "boring is good",
+    "no surprises"
+   ]
+  },
+  {
+   "w": "nullable",
+   "pos": "adjective",
+   "ipa": "/ˈnʌləbl/",
+   "vi": "nullable, cho phép giá trị null",
+   "explain": "Cột hay biến được phép để trống (null); trái nghĩa 'not null'.",
+   "example": "And adding a nullable column without a default doesn't rewrite the table in Postgres, so step one is quick, as long as we set a short lock timeout.",
+   "exampleVi": "Với lại trong Postgres, thêm một cột nullable không có default thì không phải ghi lại bảng, nên bước một chạy rất nhanh, miễn là mình đặt lock timeout ngắn.",
+   "collocations": [
+    "nullable column",
+    "not null",
+    "default value"
+   ]
+  },
+  {
+   "w": "pause",
+   "pos": "verb",
+   "ipa": "/pɔːz/",
+   "vi": "tạm dừng",
+   "explain": "Dừng tạm thời, có thể tiếp tục sau; 'kubectl rollout pause'.",
+   "example": "And let's watch the error rate after the first new pod, ready to pause the rollout.",
+   "exampleVi": "Và theo dõi error rate sau pod mới đầu tiên, sẵn sàng pause rollout.",
+   "collocations": [
+    "pause the rollout",
+    "resume",
+    "put on hold"
+   ]
+  },
+  {
+   "w": "My worry is",
+   "pos": "sentence pattern",
+   "ipa": "/maɪ ˈwɜːri ɪz/",
+   "vi": "Cái tôi lo là",
+   "explain": "Cách nêu mối lo ngại một cách rõ ràng, chuyên nghiệp trong họp.",
+   "example": "My worry is everything around it.",
+   "exampleVi": "Cái tôi lo là mọi thứ xung quanh nó.",
+   "collocations": [
+    "my worry is",
+    "my concern is",
+    "what worries me is"
+   ]
+  },
+  {
+   "w": "Same here.",
+   "pos": "response",
+   "ipa": "/seɪm ˈhɪr/",
+   "vi": "Chị cũng vậy.",
+   "explain": "Đồng tình ngắn gọn với cảm nhận của người khác.",
+   "example": "Same here.",
+   "exampleVi": "Chị cũng vậy.",
+   "collocations": [
+    "same here",
+    "me too",
+    "I agree"
+   ]
+  },
+  {
+   "w": "the moment",
+   "pos": "conjunction",
+   "ipa": "/ðə ˈmoʊmənt/",
+   "vi": "ngay lúc, ngay khi",
+   "explain": "'the moment + mệnh đề' nghĩa là ngay lúc điều gì xảy ra; giống 'as soon as'.",
+   "example": "And the moment the first new pod migrates, the old ones are still selecting customer email, which no longer exists.",
+   "exampleVi": "Vậy ngay khi pod mới đầu tiên chạy migration, mấy pod cũ vẫn đang select customer email, mà cột đó đâu còn nữa.",
+   "collocations": [
+    "the moment it starts",
+    "as soon as",
+    "right when"
+   ]
+  },
+  {
+   "w": "expand and contract",
+   "pos": "collocation",
+   "ipa": "/ɪkˈspænd ən ˈkɑːntrækt/",
+   "vi": "expand and contract, mở rộng rồi thu gọn schema",
+   "explain": "Thay đổi schema qua nhiều release: thêm cái mới, chuyển dần, rồi mới xoá cái cũ.",
+   "example": "Expand and contract.",
+   "exampleVi": "Expand and contract (mở rộng rồi thu gọn).",
+   "collocations": [
+    "expand and contract",
+    "parallel change",
+    "zero-downtime migration"
    ]
   },
   {
@@ -191,83 +303,69 @@
    "pos": "phrase",
    "ipa": "/ɪn ˈbætʃɪz/",
    "vi": "theo từng đợt, từng lô",
-   "explain": "Xử lý dữ liệu thành từng phần nhỏ thay vì một lần, để giảm tải và thời gian giữ lock.",
-   "example": "The cleanup job deletes old events in batches of five thousand.",
-   "exampleVi": "Job dọn dẹp xóa event cũ theo từng lô năm nghìn dòng.",
+   "explain": "Xử lý dữ liệu lớn thành nhiều phần nhỏ để tránh lock lâu.",
+   "example": "About twelve million, so I'll do it in batches of ten thousand, to keep locks short and replicas from lagging.",
+   "exampleVi": "Khoảng mười hai triệu dòng, nên tôi sẽ làm theo từng đợt mười nghìn dòng, để lock ngắn và replica không bị trễ.",
    "collocations": [
-    "process in batches",
-    "in small batches",
+    "in batches of",
+    "batch processing",
     "batch size"
    ]
   },
   {
-   "w": "lagging",
-   "pos": "adjective",
-   "ipa": "/ˈlæɡɪŋ/",
-   "vi": "bị trễ, chậm theo kịp",
-   "explain": "Replica nhận và áp dụng thay đổi chậm hơn so với node chính.",
-   "example": "Reports showed old numbers because the read replica was lagging.",
-   "exampleVi": "Báo cáo hiển thị số liệu cũ vì read replica đang bị trễ.",
-   "collocations": [
-    "replica lagging",
-    "lagging behind",
-    "replication lag"
-   ]
-  },
-  {
-   "w": "reversible",
-   "pos": "adjective",
-   "ipa": "/rɪˈvɝːsəbəl/",
-   "vi": "đảo ngược được",
-   "explain": "Có thể quay lại trạng thái trước mà không mất dữ liệu hay gây lỗi.",
-   "example": "Keep each migration reversible until the new code has run for a week.",
-   "exampleVi": "Giữ mỗi migration có thể đảo ngược được cho tới khi code mới chạy ổn một tuần.",
-   "collocations": [
-    "fully reversible",
-    "a reversible change",
-    "not reversible"
-   ]
-  },
-  {
    "w": "on paper",
-   "pos": "phrase",
+   "pos": "idiom",
    "ipa": "/ɑːn ˈpeɪpər/",
-   "vi": "trên lý thuyết, trên giấy",
-   "explain": "Nhìn qua kế hoạch hoặc con số thì có vẻ như vậy, nhưng thực tế có thể khác.",
-   "example": "On paper the new instance type is cheaper, but it has less memory.",
-   "exampleVi": "Trên giấy thì loại instance mới rẻ hơn, nhưng nó có ít memory hơn.",
+   "vi": "trên giấy, trên lý thuyết",
+   "explain": "Nhìn qua thì có vẻ vậy, nhưng thực tế có thể khác.",
+   "example": "It's slower on paper, but every step is boring.",
+   "exampleVi": "Trên giấy thì chậm hơn, nhưng bước nào cũng nhàm chán, không có bất ngờ.",
    "collocations": [
-    "looks good on paper",
-    "slower on paper",
-    "on paper, at least"
+    "on paper",
+    "in theory",
+    "in practice"
+   ]
+  },
+  {
+   "w": "far more than",
+   "pos": "collocation",
+   "ipa": "/fɑːr mɔːr ðæn/",
+   "vi": "hơn nhiều so với",
+   "explain": "'far' nhấn mạnh so sánh hơn: far more, far better, far cheaper.",
+   "example": "A failed rollback at peak time costs us far more than two extra deploys.",
+   "exampleVi": "Một lần rollback hỏng vào giờ cao điểm tốn kém hơn nhiều so với hai lần deploy thêm.",
+   "collocations": [
+    "far more than",
+    "far better",
+    "much more"
    ]
   },
   {
    "w": "full capacity",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/fʊl kəˈpæsəti/",
    "vi": "công suất đầy đủ",
-   "explain": "Số lượng pod hoặc tài nguyên đủ để phục vụ toàn bộ traffic bình thường.",
-   "example": "During the migration, the cluster ran below full capacity for an hour.",
-   "exampleVi": "Trong lúc migration, cluster chạy dưới công suất đầy đủ suốt một tiếng.",
+   "explain": "Toàn bộ khả năng phục vụ của hệ thống; 'drop below full capacity' là bị thiếu năng lực.",
+   "example": "Set max unavailable to zero, so we never drop below full capacity.",
+   "exampleVi": "Đặt max unavailable bằng không, để mình không bao giờ tụt dưới full capacity.",
    "collocations": [
-    "run at full capacity",
-    "drop below full capacity",
-    "spare capacity"
+    "full capacity",
+    "at capacity",
+    "drop below"
    ]
   },
   {
    "w": "dual writes",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈduːəl raɪts/",
-   "vi": "ghi song song vào hai nơi",
-   "explain": "Ghi cùng một dữ liệu vào cả chỗ cũ và chỗ mới trong giai đoạn chuyển đổi.",
-   "example": "Dual writes kept the old and new tables in sync during the switch.",
-   "exampleVi": "Việc ghi song song giữ bảng cũ và bảng mới đồng bộ trong lúc chuyển đổi.",
+   "vi": "dual writes, ghi song song vào hai nơi",
+   "explain": "Ghi cùng dữ liệu vào cả cột cũ và mới trong lúc chuyển đổi.",
+   "example": "I'll split the pull request into three, starting with the new column and the dual writes.",
+   "exampleVi": "Em sẽ tách pull request thành ba, bắt đầu với cột mới và việc ghi song song vào hai cột.",
    "collocations": [
-    "enable dual writes",
-    "remove the dual writes",
-    "dual write period"
+    "dual writes",
+    "write to both",
+    "double write"
    ]
   }
  ],

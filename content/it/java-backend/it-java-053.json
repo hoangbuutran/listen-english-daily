@@ -124,138 +124,227 @@
  ],
  "vocab": [
   {
-   "w": "The good news is",
-   "pos": "sentence pattern",
-   "ipa": "/ðə ɡʊd nuːz ɪz/",
-   "vi": "tin tốt là",
-   "explain": "Mở đầu phần tích cực trong một tình huống xấu.",
-   "example": "The good news is that no customer data was exposed.",
-   "exampleVi": "Tin tốt là không có dữ liệu khách hàng nào bị lộ.",
+   "w": "cleanup",
+   "pos": "noun",
+   "ipa": "/ˈkliːnʌp/",
+   "vi": "phần dọn dẹp (sửa dữ liệu sau sự cố)",
+   "explain": "Danh từ viết liền; động từ là 'clean up' tách rời.",
+   "example": "Now the cleanup.",
+   "exampleVi": "Giờ tới phần dọn dẹp.",
    "collocations": [
-    "the bad news is",
-    "the good news is that"
+    "data cleanup",
+    "post-incident cleanup",
+    "clean up the mess"
    ]
   },
   {
    "w": "replay",
    "pos": "verb",
    "ipa": "/ˌriːˈpleɪ/",
-   "vi": "phát lại, xử lý lại các message cũ",
-   "explain": "Đọc lại các message đã có trong topic từ một vị trí cũ để xử lý thêm lần nữa.",
-   "example": "After fixing the parser, we replayed last week's events into the search index.",
-   "exampleVi": "Sau khi sửa parser, tụi mình xử lý lại các event tuần trước vào search index.",
+   "vi": "replay, chạy lại các event cũ",
+   "explain": "Đọc lại event còn trong topic và xử lý lại bằng code mới; cũng dùng như danh từ (a replay job).",
+   "example": "Retention is seven days, so we can replay them through the fixed code.",
+   "exampleVi": "Retention bảy ngày, nên mình có thể replay chúng qua code đã sửa.",
    "collocations": [
-    "replay events",
-    "replay from an offset",
-    "a replay job"
-   ]
-  },
-  {
-   "w": "Hold on",
-   "pos": "expression",
-   "ipa": "/hoʊld ɑːn/",
-   "vi": "khoan đã",
-   "explain": "Ngắt lời nhẹ nhàng để dừng một kế hoạch lại và xem xét thêm.",
-   "example": "Hold on. Did anyone check whether the backup actually finished?",
-   "exampleVi": "Khoan đã. Có ai kiểm tra xem bản backup đã chạy xong thật chưa?",
-   "collocations": [
-    "hold on a second",
-    "hold on, though"
-   ]
-  },
-  {
-   "w": "side effects",
-   "pos": "noun phrase",
-   "ipa": "/saɪd ɪˈfekts/",
-   "vi": "tác dụng phụ, hành động phát sinh ra bên ngoài",
-   "explain": "Những việc xử lý gây ra ngoài việc ghi dữ liệu chính, như gửi email hay gọi API bên thứ ba.",
-   "example": "The test passed, but it had side effects: it sent real emails to customers.",
-   "exampleVi": "Test pass, nhưng có tác dụng phụ: nó gửi email thật cho khách hàng.",
-   "collocations": [
-    "external side effects",
-    "avoid side effects",
-    "trigger side effects"
-   ]
-  },
-  {
-   "w": "pile up",
-   "pos": "phrasal verb",
-   "ipa": "/paɪl ʌp/",
-   "vi": "dồn lại, chất đống",
-   "explain": "Số lượng việc hoặc message tăng dần vì không được xử lý kịp.",
-   "example": "If the worker stays down overnight, the jobs will pile up in the queue.",
-   "exampleVi": "Nếu worker chết cả đêm thì job sẽ dồn lại trong hàng đợi.",
-   "collocations": [
-    "requests pile up",
-    "let things pile up",
-    "work piles up"
+    "replay the events",
+    "replay job",
+    "replay from an offset"
    ]
   },
   {
    "w": "overwriting",
-   "pos": "verb (-ing)",
+   "pos": "verb",
    "ipa": "/ˌoʊvərˈraɪtɪŋ/",
    "vi": "ghi đè",
-   "explain": "Ghi dữ liệu mới lên chỗ dữ liệu cũ, làm mất giá trị cũ.",
-   "example": "The import kept overwriting manual corrections from the support team.",
-   "exampleVi": "Job import cứ ghi đè lên những chỗ team support đã sửa tay.",
+   "explain": "'Stop X from overwriting Y' là chặn việc dữ liệu cũ đè lên dữ liệu mới.",
+   "example": "What stops the replay from overwriting a newer price?",
+   "exampleVi": "Cái gì ngăn replay ghi đè lên giá mới hơn?",
    "collocations": [
-    "overwrite a value",
-    "overwriting newer data"
+    "overwrite a newer value",
+    "overwrite the row",
+    "prevent overwriting"
    ]
   },
   {
-   "w": "nice catch",
-   "pos": "expression",
-   "ipa": "/naɪs kætʃ/",
-   "vi": "phát hiện hay đấy",
-   "explain": "Câu khen khi ai đó tìm ra một lỗi hoặc chi tiết dễ bị bỏ sót.",
-   "example": "Nice catch on the time zone bug, that would have broken every report.",
-   "exampleVi": "Phát hiện lỗi múi giờ hay đấy, không thì báo cáo nào cũng hỏng.",
+   "w": "strictly",
+   "pos": "adverb",
+   "ipa": "/ˈstrɪktli/",
+   "vi": "hẳn, chặt chẽ (so sánh lớn hơn hẳn)",
+   "explain": "'Strictly greater' là lớn hơn hẳn (>), khác 'at least' (>=); 'strictly speaking' là nói cho chính xác.",
+   "example": "Not strictly greater?",
+   "exampleVi": "Không phải lớn hơn hẳn sao?",
    "collocations": [
-    "nice catch on",
-    "good catch"
+    "strictly greater than",
+    "strictly speaking",
+    "strictly necessary"
    ]
   },
   {
-   "w": "Harmless, but wasteful",
-   "pos": "expression",
-   "ipa": "/ˈhɑːrmləs bʌt ˈweɪstfəl/",
-   "vi": "không hại gì nhưng lãng phí",
-   "explain": "Đánh giá một việc không gây lỗi nhưng tốn tài nguyên vô ích.",
-   "example": "Running the cleanup twice a night is harmless, but wasteful.",
-   "exampleVi": "Chạy job dọn dẹp hai lần mỗi đêm thì không hại gì nhưng lãng phí.",
+   "w": "harmless",
+   "pos": "adjective",
+   "ipa": "/ˈhɑːrmləs/",
+   "vi": "không gây hại",
+   "explain": "Dùng khi một việc không làm hỏng gì, dù có thể vô ích.",
+   "example": "Harmless, but wasteful.",
+   "exampleVi": "Không hại gì nhưng lãng phí.",
    "collocations": [
-    "harmless but annoying",
-    "a wasteful approach"
+    "harmless but wasteful",
+    "mostly harmless",
+    "harmless warning"
    ]
   },
   {
-   "w": "dry run",
-   "pos": "noun phrase",
-   "ipa": "/draɪ rʌn/",
-   "vi": "chạy thử, không tác động thật",
-   "explain": "Chạy một quy trình để xem kết quả nhưng không thay đổi hệ thống thật.",
-   "example": "We did a dry run of the migration on a copy of production data.",
-   "exampleVi": "Tụi mình chạy thử migration trên một bản sao dữ liệu production.",
+   "w": "wasteful",
+   "pos": "adjective",
+   "ipa": "/ˈweɪstfəl/",
+   "vi": "lãng phí",
+   "explain": "Tốn tài nguyên, thời gian mà không mang lại lợi ích.",
+   "example": "Harmless, but wasteful.",
+   "exampleVi": "Không hại gì nhưng lãng phí.",
    "collocations": [
-    "do a dry run",
-    "dry run mode",
-    "a dry run first"
+    "wasteful process",
+    "wasteful queries",
+    "a waste of time"
    ]
   },
   {
    "w": "purge",
    "pos": "verb",
    "ipa": "/pɜːrdʒ/",
-   "vi": "xóa sạch, làm mới (cache)",
-   "explain": "Xóa hẳn dữ liệu cũ, thường là cache, để hệ thống lấy lại dữ liệu mới.",
-   "example": "After the logo change, we had to purge the CDN cache for every page.",
-   "exampleVi": "Sau khi đổi logo, tụi mình phải xóa cache CDN của mọi trang.",
+   "vi": "xóa sạch (cache)",
+   "explain": "Mạnh hơn 'clear': loại bỏ hoàn toàn; hay dùng với cache, CDN, queue.",
+   "example": "They'll purge the cache for those products.",
+   "exampleVi": "Họ sẽ xóa cache của những sản phẩm đó.",
    "collocations": [
     "purge the cache",
-    "purge old records",
-    "a cache purge"
+    "purge the queue",
+    "CDN purge"
+   ]
+  },
+  {
+   "w": "is live",
+   "pos": "phrase",
+   "ipa": "/ɪz ˈlaɪv/",
+   "vi": "đã lên production, đang chạy thật",
+   "explain": "'Live' /laɪv/ (tính từ) khác 'live' /lɪv/ (động từ sống); 'go live' là chính thức chạy.",
+   "example": "Okay, the fix for the rounding bug is live.",
+   "exampleVi": "Rồi, bản sửa lỗi làm tròn đã lên production.",
+   "collocations": [
+    "go live",
+    "the feature is live",
+    "live traffic"
+   ]
+  },
+  {
+   "w": "The good news is",
+   "pos": "sentence pattern",
+   "ipa": "/ðə ˌɡʊd ˈnuːz ɪz/",
+   "vi": "Tin tốt là",
+   "explain": "Mở đầu điểm tích cực khi đang nói về sự cố; thường đi cặp với 'the bad news is'.",
+   "example": "The good news is the input events are still in the topic.",
+   "exampleVi": "Tin tốt là các event đầu vào vẫn còn trong topic.",
+   "collocations": [
+    "the bad news is",
+    "the good news is that",
+    "on the bright side"
+   ]
+  },
+  {
+   "w": "Hold on",
+   "pos": "expression",
+   "ipa": "/ˌhoʊld ˈɑːn/",
+   "vi": "Khoan đã",
+   "explain": "Dùng để chặn lại khi thấy có vấn đề cần xem xét; cũng là 'chờ máy' khi gọi điện.",
+   "example": "Hold on.",
+   "exampleVi": "Khoan đã.",
+   "collocations": [
+    "hold on a second",
+    "wait a minute",
+    "hang on"
+   ]
+  },
+  {
+   "w": "side effects",
+   "pos": "collocation",
+   "ipa": "/ˈsaɪd ɪˌfekts/",
+   "vi": "tác động ra ngoài (gửi thông báo, ghi DB…)",
+   "explain": "Những việc consumer làm ngoài việc chính, như gửi email/notification; replay sẽ lặp lại chúng.",
+   "example": "Replaying is easy; replaying the side effects is the dangerous part.",
+   "exampleVi": "Replay thì dễ, replay luôn cả side effect mới là phần nguy hiểm.",
+   "collocations": [
+    "no side effects",
+    "external side effects",
+    "side-effect free"
+   ]
+  },
+  {
+   "w": "pile up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpaɪl ˈʌp/",
+   "vi": "dồn lại, chất đống",
+   "explain": "Dùng cho message, việc, email tích tụ khi không được xử lý kịp.",
+   "example": "And while the consumer is stopped, live price updates pile up.",
+   "exampleVi": "Mà trong lúc consumer dừng, các cập nhật giá mới sẽ dồn lại.",
+   "collocations": [
+    "messages pile up",
+    "work piles up",
+    "pile-up of requests"
+   ]
+  },
+  {
+   "w": "switched off",
+   "pos": "phrasal verb",
+   "ipa": "/ˌswɪtʃt ˈɔːf/",
+   "vi": "tắt",
+   "explain": "'Switch off/turn off' một tính năng; ngược lại 'switch on'.",
+   "example": "Its own group ID, starting from the offsets for nine o'clock, with notifications switched off.",
+   "exampleVi": "Group ID riêng, bắt đầu từ offset lúc chín giờ, và tắt thông báo.",
+   "collocations": [
+    "switch off notifications",
+    "switch on",
+    "turn off a feature flag"
+   ]
+  },
+  {
+   "w": "Nice catch",
+   "pos": "response",
+   "ipa": "/ˌnaɪs ˈkætʃ/",
+   "vi": "Phát hiện hay đó",
+   "explain": "Khen ai đó vừa phát hiện ra lỗi hoặc chi tiết quan trọng; rất hay gặp trong code review.",
+   "example": "Nice catch.",
+   "exampleVi": "Phát hiện hay đó.",
+   "collocations": [
+    "good catch",
+    "nice find",
+    "well spotted"
+   ]
+  },
+  {
+   "w": "look up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌlʊk ˈʌp/",
+   "vi": "tra cứu",
+   "explain": "Tìm một thông tin cụ thể trong hệ thống, tài liệu, từ điển.",
+   "example": "I'll look up the offsets for twelve forty-five on each partition and stop there.",
+   "exampleVi": "Em sẽ tra offset tại thời điểm mười hai giờ bốn mươi lăm trên từng partition và dừng ở đó.",
+   "collocations": [
+    "look up the offsets",
+    "look it up",
+    "lookup table"
+   ]
+  },
+  {
+   "w": "dry run",
+   "pos": "collocation",
+   "ipa": "/ˌdraɪ ˈrʌn/",
+   "vi": "chạy thử (không ghi thật)",
+   "explain": "Chạy để xem kết quả mà không tác động lên dữ liệu thật; nhiều tool có cờ --dry-run.",
+   "example": "Do a dry run first: write the new prices into a temporary table, and we compare a sample against the pricing team's spreadsheet.",
+   "exampleVi": "Chạy thử trước đã: ghi giá mới vào một bảng tạm, rồi mình so một phần mẫu với bảng tính của team pricing.",
+   "collocations": [
+    "do a dry run",
+    "dry-run mode",
+    "run it as a dry run"
    ]
   }
  ],

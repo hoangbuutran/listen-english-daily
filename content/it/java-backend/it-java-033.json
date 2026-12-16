@@ -142,31 +142,45 @@
  ],
  "vocab": [
   {
-   "w": "nested loop",
-   "pos": "noun phrase",
-   "ipa": "/ˈnestɪd luːp/",
-   "vi": "nested loop, phép join lồng vòng lặp",
-   "explain": "Cách join mà với mỗi dòng bên ngoài, database lại tìm các dòng khớp ở bên trong; rất nhanh khi bên ngoài ít dòng.",
-   "example": "The nested loop was fine in testing because the outer table had only ten rows.",
-   "exampleVi": "Nested loop chạy ổn lúc test vì bảng bên ngoài chỉ có mười dòng.",
+   "w": "reconciliation",
+   "pos": "noun",
+   "ipa": "/ˌrekənˌsɪliˈeɪʃən/",
+   "vi": "đối soát (dữ liệu, giao dịch)",
+   "explain": "Trong tài chính là so khớp hai nguồn số liệu; nghĩa thường là sự hòa giải.",
+   "example": "The nightly reconciliation job used to finish in forty seconds.",
+   "exampleVi": "Job đối soát hằng đêm trước giờ chạy xong trong bốn mươi giây.",
    "collocations": [
-    "choose a nested loop",
-    "nested loop join",
-    "inner side of a nested loop"
+    "a reconciliation job",
+    "bank reconciliation",
+    "reconcile the accounts"
    ]
   },
   {
-   "w": "hash join",
-   "pos": "noun phrase",
-   "ipa": "/hæʃ dʒɔɪn/",
-   "vi": "phép join dùng bảng băm",
-   "explain": "Cách join dựng một bảng băm trong bộ nhớ từ một phía rồi dò phía còn lại; hợp với lượng dữ liệu lớn.",
-   "example": "Once the statistics were fresh, the planner picked a hash join for the big report.",
-   "exampleVi": "Khi thống kê được cập nhật, planner chọn hash join cho báo cáo lớn.",
+   "w": "restored",
+   "pos": "verb",
+   "ipa": "/rɪˈstɔːrd/",
+   "vi": "khôi phục (từ bản sao lưu)",
+   "explain": "Đưa dữ liệu về trạng thái ở một thời điểm cũ từ backup; 'point-in-time restore'.",
+   "example": "I restored a copy of the database to ten past one last night, right after the import, and ran EXPLAIN ANALYZE with buffers there.",
+   "exampleVi": "Mình đã restore một bản sao database về thời điểm một giờ mười đêm qua, ngay sau đợt import, rồi chạy EXPLAIN ANALYZE kèm buffers trên đó.",
    "collocations": [
-    "switch to a hash join",
-    "hash join on",
-    "build the hash table"
+    "restore a backup",
+    "a restored copy",
+    "point-in-time restore"
+   ]
+  },
+  {
+   "w": "roughly",
+   "pos": "adverb",
+   "ipa": "/ˈrʌfli/",
+   "vi": "đại khái, khoảng chừng",
+   "explain": "Dùng khi đưa con số gần đúng; đứng một mình làm câu trả lời ngắn.",
+   "example": "Roughly.",
+   "exampleVi": "Đại khái vậy.",
+   "collocations": [
+    "roughly ten minutes",
+    "roughly the same",
+    "roughly speaking"
    ]
   },
   {
@@ -174,41 +188,125 @@
    "pos": "verb",
    "ipa": "/ˌmɪsˈriːd/",
    "vi": "đọc nhầm, hiểu sai",
-   "explain": "Đọc hoặc diễn giải một thông tin không đúng.",
-   "example": "It's easy to misread a graph when the axis doesn't start at zero.",
-   "exampleVi": "Rất dễ đọc nhầm biểu đồ khi trục không bắt đầu từ số không.",
+   "explain": "Tiền tố 'mis-' nghĩa là sai; quá khứ viết giống nhưng đọc /ˌmɪsˈred/.",
+   "example": "People misread that line all the time.",
+   "exampleVi": "Người ta đọc nhầm dòng đó suốt.",
    "collocations": [
-    "misread a plan",
-    "easy to misread",
-    "misread the numbers"
+    "misread the plan",
+    "misread the situation",
+    "misunderstand"
    ]
   },
   {
-   "w": "table statistics",
-   "pos": "noun phrase",
-   "ipa": "/ˈteɪbəl stəˈtɪstɪks/",
-   "vi": "thống kê của bảng",
-   "explain": "Dữ liệu mẫu về số dòng và phân bố giá trị mà planner dùng để ước tính chi phí.",
-   "example": "Outdated table statistics made the planner think the archive table was almost empty.",
-   "exampleVi": "Thống kê của bảng bị cũ khiến planner tưởng bảng archive gần như trống.",
+   "w": "multiply",
+   "pos": "verb",
+   "ipa": "/ˈmʌltɪplaɪ/",
+   "vi": "nhân (với)",
+   "explain": "'multiply A by B' là nhân A với B; nghĩa khác là tăng lên nhiều lần.",
+   "example": "Multiply it by a hundred and sixty thousand and you get almost the whole eleven minutes.",
+   "exampleVi": "Nhân với một trăm sáu mươi nghìn là ra gần trọn mười một phút.",
    "collocations": [
-    "update table statistics",
-    "stale table statistics",
-    "rely on table statistics"
+    "multiply by",
+    "divide by",
+    "multiply quickly"
    ]
   },
   {
    "w": "bulk-loaded",
    "pos": "verb",
    "ipa": "/ˈbʌlk ˌloʊdɪd/",
-   "vi": "nạp hàng loạt dữ liệu",
-   "explain": "Đưa một lượng lớn dữ liệu vào bảng trong một lần, ví dụ bằng COPY.",
-   "example": "We bulk-loaded three years of history into the new table over the weekend.",
-   "exampleVi": "Tụi mình đã nạp hàng loạt dữ liệu ba năm lịch sử vào bảng mới trong cuối tuần.",
+   "vi": "bulk-load, nạp dữ liệu hàng loạt",
+   "explain": "Nạp một lượng lớn dữ liệu trong một lần thay vì insert từng dòng; sau đó thống kê bảng dễ bị cũ.",
+   "example": "The partner team bulk-loaded yesterday's card transactions at one in the morning, and our job started at one fifteen.",
+   "exampleVi": "Team đối tác bulk-load giao dịch thẻ của ngày hôm qua lúc một giờ sáng, còn job của mình bắt đầu lúc một giờ mười lăm.",
    "collocations": [
-    "bulk-loaded data",
-    "be bulk-loaded overnight",
-    "bulk load"
+    "bulk-load data",
+    "a bulk insert",
+    "in bulk"
+   ]
+  },
+  {
+   "w": "switches",
+   "pos": "verb",
+   "ipa": "/ˈswɪtʃɪz/",
+   "vi": "chuyển sang (cách khác)",
+   "explain": "'switch to' là đổi sang lựa chọn khác; danh từ 'switch' là công tắc (như ở câu 'a debugging switch').",
+   "example": "I tried it on the restored copy: the planner switches to a hash join and finishes in thirty-five seconds.",
+   "exampleVi": "Mình đã thử trên bản restore: planner chuyển sang hash join và chạy xong trong ba mươi lăm giây.",
+   "collocations": [
+    "switch to",
+    "switch off",
+    "a debugging switch"
+   ]
+  },
+  {
+   "w": "thanks for jumping on this",
+   "pos": "expression",
+   "ipa": "/θæŋks fɔːr ˈdʒʌmpɪŋ ɑːn ðɪs/",
+   "vi": "cảm ơn đã nhảy vào xử lý ngay",
+   "explain": "'jump on something' là bắt tay xử lý ngay lập tức; câu cảm ơn đồng nghiệp thường gặp khi có sự cố.",
+   "example": "George, thanks for jumping on this.",
+   "exampleVi": "George, cảm ơn bạn đã nhảy vào xử lý.",
+   "collocations": [
+    "jump on a call",
+    "jump on it",
+    "thanks for looking into this"
+   ]
+  },
+  {
+   "w": "held up",
+   "pos": "phrasal verb",
+   "ipa": "/held ʌp/",
+   "vi": "làm kẹt, làm chậm trễ",
+   "explain": "'hold up' là làm trì hoãn việc khác; danh từ 'a hold-up' là sự chậm trễ. Nghĩa khác là cướp.",
+   "example": "Last night it ran for eleven minutes and held up the settlement export.",
+   "exampleVi": "Đêm qua nó chạy mười một phút và làm kẹt luôn bước export quyết toán.",
+   "collocations": [
+    "hold up the release",
+    "get held up in traffic",
+    "what's the hold-up"
+   ]
+  },
+  {
+   "w": "nested loop",
+   "pos": "collocation",
+   "ipa": "/ˈnestɪd luːp/",
+   "vi": "nested loop, phép join lồng vòng lặp",
+   "explain": "Với mỗi dòng bên ngoài lại quét phía bên trong; nhanh khi ít dòng, rất chậm khi nhiều dòng.",
+   "example": "OK, so why a nested loop at all?",
+   "exampleVi": "Được, vậy sao lại là nested loop?",
+   "collocations": [
+    "a nested loop join",
+    "nested loops",
+    "inner and outer loop"
+   ]
+  },
+  {
+   "w": "hash join",
+   "pos": "collocation",
+   "ipa": "/hæʃ dʒɔɪn/",
+   "vi": "hash join, phép join dùng bảng băm",
+   "explain": "Dựng bảng băm từ một phía rồi dò phía kia; hợp khi join nhiều dòng.",
+   "example": "With that many rows I'd expect a hash join.",
+   "exampleVi": "Nhiều dòng như vậy thì mình nghĩ phải là hash join chứ.",
+   "collocations": [
+    "a hash join",
+    "a merge join",
+    "a hash table"
+   ]
+  },
+  {
+   "w": "table statistics",
+   "pos": "collocation",
+   "ipa": "/ˈteɪbəl stəˈtɪstɪks/",
+   "vi": "table statistics, thống kê dữ liệu của bảng",
+   "explain": "Số liệu planner dùng để ước lượng số dòng; cũ thì planner chọn plan sai.",
+   "example": "From table statistics.",
+   "exampleVi": "Từ table statistics.",
+   "collocations": [
+    "stale statistics",
+    "update statistics",
+    "run ANALYZE"
    ]
   },
   {
@@ -216,41 +314,41 @@
    "pos": "phrasal verb",
    "ipa": "/pʊʃ bæk ɑːn/",
    "vi": "phản đối, không đồng ý với",
-   "explain": "Lịch sự bày tỏ ý kiến trái chiều với một đề xuất.",
-   "example": "The DBA will push back on any plan to add a trigger to every table.",
-   "exampleVi": "DBA sẽ phản đối bất kỳ kế hoạch nào thêm trigger cho mọi bảng.",
+   "explain": "Cách lịch sự trong công việc để phản biện đề xuất của người khác.",
+   "example": "I'd push back on that.",
+   "exampleVi": "Cái đó mình không đồng ý.",
    "collocations": [
-    "push back on a proposal",
-    "I'd push back on that",
-    "push back hard"
+    "push back on a request",
+    "get pushback",
+    "push back gently"
    ]
   },
   {
    "w": "kick in",
    "pos": "phrasal verb",
    "ipa": "/kɪk ɪn/",
-   "vi": "bắt đầu có tác dụng",
-   "explain": "Một cơ chế tự động bắt đầu hoạt động khi điều kiện được thỏa mãn.",
-   "example": "The autoscaler should kick in when CPU stays above seventy percent.",
-   "exampleVi": "Autoscaler sẽ bắt đầu hoạt động khi CPU nằm trên bảy mươi phần trăm.",
+   "vi": "bắt đầu chạy, bắt đầu có tác dụng",
+   "explain": "Chỉ cơ chế tự động hay thuốc bắt đầu hoạt động; nghĩa khác là góp tiền.",
+   "example": "Should we also make the automatic analyze kick in sooner for that table?",
+   "exampleVi": "Mình có nên chỉnh để analyze tự động chạy sớm hơn cho bảng đó không?",
    "collocations": [
-    "kick in automatically",
     "kick in sooner",
-    "before the limit kicks in"
+    "autoscaling kicks in",
+    "the medicine kicked in"
    ]
   },
   {
    "w": "safety net",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈseɪfti net/",
-   "vi": "lưới an toàn",
-   "explain": "Biện pháp dự phòng để đỡ lỗi khi cách chính không hoạt động.",
-   "example": "The nightly backup is our safety net if a migration goes wrong.",
-   "exampleVi": "Bản backup hằng đêm là lưới an toàn nếu migration gặp sự cố.",
+   "vi": "lưới an toàn, phương án dự phòng",
+   "explain": "Cơ chế bảo vệ phòng khi cách chính thất bại, không phải giải pháp chính.",
+   "example": "Yes, lower its analyze scale factor, but treat that as a safety net.",
+   "exampleVi": "Có, giảm analyze scale factor của bảng đó, nhưng coi đó là lưới an toàn thôi.",
    "collocations": [
+    "a safety net",
     "act as a safety net",
-    "a safety net for",
-    "without a safety net"
+    "a social safety net"
    ]
   }
  ],

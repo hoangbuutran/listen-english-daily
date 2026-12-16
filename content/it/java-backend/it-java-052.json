@@ -133,114 +133,213 @@
  ],
  "vocab": [
   {
-   "w": "sits idle",
-   "pos": "verb phrase",
-   "ipa": "/sɪts ˈaɪdəl/",
-   "vi": "ngồi không, không có việc để làm",
-   "explain": "Một tài nguyên được cấp nhưng không làm gì, ví dụ consumer không được giao partition nào.",
-   "example": "Half the cluster sits idle at night, so we scale it down after midnight.",
-   "exampleVi": "Một nửa cluster ngồi không vào ban đêm, nên tụi mình scale nó xuống sau nửa đêm.",
+   "w": "scaled",
+   "pos": "verb",
+   "ipa": "/skeɪld/",
+   "vi": "đã scale, tăng số instance",
+   "explain": "'Scale from X to Y' là tăng/giảm số pod, instance; 'scale up/out' tăng, 'scale down/back' giảm.",
+   "example": "I scaled the invoice consumer from six pods to twelve this morning, but the lag is exactly where it was.",
+   "exampleVi": "Sáng nay em scale invoice consumer từ sáu pod lên mười hai, mà lag vẫn y nguyên.",
+   "collocations": [
+    "scale out",
+    "scale to twelve pods",
+    "scale horizontally"
+   ]
+  },
+  {
+   "w": "idle",
+   "pos": "adjective",
+   "ipa": "/ˈaɪdəl/",
+   "vi": "rảnh, không có việc làm",
+   "explain": "Dùng cho máy, process hay người đang không làm gì; 'sit idle' là ngồi không.",
+   "example": "With six partitions, the seventh pod just sits idle.",
+   "exampleVi": "Có sáu partition thì pod thứ bảy chỉ ngồi chơi thôi.",
    "collocations": [
     "sit idle",
-    "leave servers idle",
-    "idle consumer"
+    "idle connection",
+    "idle timeout"
    ]
   },
   {
    "w": "bump",
    "pos": "verb",
    "ipa": "/bʌmp/",
-   "vi": "tăng lên (cách nói thân mật)",
-   "explain": "Tăng một con số hoặc phiên bản lên một chút, thường dùng với 'up' hoặc 'to'.",
-   "example": "We had to bump the heap to four gigabytes after the new cache went live.",
-   "exampleVi": "Tụi mình phải tăng heap lên bốn gigabyte sau khi cache mới chạy.",
+   "vi": "tăng lên (một con số, phiên bản)",
+   "explain": "Cách nói thân mật cho 'increase'; 'bump the version' là tăng số phiên bản.",
+   "example": "Then can't I just bump the topic up to twelve partitions?",
+   "exampleVi": "Vậy em tăng topic lên mười hai partition luôn được không chị?",
    "collocations": [
+    "bump up the limit",
     "bump the version",
-    "bump it up to",
-    "bump the limit"
+    "bump the timeout"
    ]
   },
   {
-   "w": "hash to",
-   "pos": "verb phrase",
-   "ipa": "/hæʃ tuː/",
-   "vi": "được băm vào, được phân vào (theo hàm băm)",
-   "explain": "Kết quả hàm băm của key quyết định message rơi vào partition nào.",
-   "example": "Two popular keys happened to hash to the same partition, so it got twice the traffic.",
-   "exampleVi": "Hai key phổ biến tình cờ bị băm vào cùng một partition, nên nó nhận gấp đôi traffic.",
+   "w": "sequence",
+   "pos": "noun",
+   "ipa": "/ˈsiːkwəns/",
+   "vi": "thứ tự liên tiếp",
+   "explain": "'In sequence' là lần lượt theo đúng thứ tự; còn là chuỗi, dãy (sequence of events).",
+   "example": "Customer ID, because invoices for one customer have to be numbered in sequence.",
+   "exampleVi": "Customer ID ạ, vì hóa đơn của một khách hàng phải được đánh số theo thứ tự.",
+   "collocations": [
+    "in sequence",
+    "sequence number",
+    "out of sequence"
+   ]
+  },
+  {
+   "w": "hash",
+   "pos": "verb",
+   "ipa": "/hæʃ/",
+   "vi": "hash, băm (key để chọn partition)",
+   "explain": "Kafka băm key để quyết định message vào partition nào; số partition đổi thì kết quả băm đổi theo.",
+   "example": "If you add partitions, a customer's new requests may hash to a different partition than the old ones in the backlog.",
+   "exampleVi": "Nếu thêm partition, request mới của một khách có thể bị hash vào partition khác với các request cũ còn tồn trong backlog.",
    "collocations": [
     "hash to a partition",
-    "hash to the same bucket"
+    "hash the key",
+    "hash function"
    ]
   },
   {
    "w": "backlog",
    "pos": "noun",
-   "ipa": "/ˈbækˌlɑːɡ/",
-   "vi": "lượng việc tồn đọng",
-   "explain": "Những message hoặc công việc đang chờ xử lý vì hệ thống chưa kịp làm.",
-   "example": "After the outage, the email queue had a backlog of two hundred thousand messages.",
-   "exampleVi": "Sau sự cố, hàng đợi email tồn đọng hai trăm nghìn message.",
+   "ipa": "/ˈbæklɔːɡ/",
+   "vi": "backlog, lượng việc/message còn tồn đọng",
+   "explain": "Trong Kafka là message chưa xử lý; trong Scrum là danh sách việc chờ làm (product backlog).",
+   "example": "If you add partitions, a customer's new requests may hash to a different partition than the old ones in the backlog.",
+   "exampleVi": "Nếu thêm partition, request mới của một khách có thể bị hash vào partition khác với các request cũ còn tồn trong backlog.",
    "collocations": [
     "clear the backlog",
-    "a growing backlog",
-    "work through the backlog"
+    "growing backlog",
+    "product backlog"
+   ]
+  },
+  {
+   "w": "bothers",
+   "pos": "verb",
+   "ipa": "/ˈbɑːðərz/",
+   "vi": "làm thấy lạ, làm băn khoăn",
+   "explain": "'Something bothers me' là có điều khiến mình thấy không ổn; cũng là làm phiền (sorry to bother you).",
+   "example": "Something else bothers me, though.",
+   "exampleVi": "Mà có chuyện khác làm chị thấy lạ.",
+   "collocations": [
+    "what bothers me is",
+    "sorry to bother you",
+    "don't bother"
+   ]
+  },
+  {
+   "w": "reprocess",
+   "pos": "verb",
+   "ipa": "/ˌriːˈprɑːses/",
+   "vi": "xử lý lại",
+   "explain": "Đọc lại message từ offset cũ và chạy lại logic; cần idempotent để không tạo bản trùng.",
+   "example": "Once reporting has its own group ID, we stop our consumers, move our offsets back to Monday morning and reprocess.",
+   "exampleVi": "Khi reporting có group ID riêng rồi, mình dừng consumer, lùi offset về sáng thứ Hai rồi xử lý lại.",
+   "collocations": [
+    "reprocess the messages",
+    "reprocess from Monday",
+    "safe to reprocess"
+   ]
+  },
+  {
+   "w": "do you have a minute",
+   "pos": "sentence pattern",
+   "ipa": "/duː jə ˌhæv ə ˈmɪnɪt/",
+   "vi": "có rảnh một chút không",
+   "explain": "Câu mở đầu lịch sự khi muốn hỏi hoặc nhờ ai đó; tương tự 'got a sec?'.",
+   "example": "Linh, do you have a minute?",
+   "exampleVi": "Chị Linh, chị rảnh một phút không ạ?",
+   "collocations": [
+    "got a minute?",
+    "have you got a sec?",
+    "can I borrow you for a minute?"
+   ]
+  },
+  {
+   "w": "at a time",
+   "pos": "phrase",
+   "ipa": "/ət ə ˈtaɪm/",
+   "vi": "tại một thời điểm, mỗi lần",
+   "explain": "Nhấn mạnh giới hạn số lượng cùng lúc: 'one at a time' là từng cái một.",
+   "example": "Inside one consumer group, each partition goes to only one consumer at a time.",
+   "exampleVi": "Trong một Consumer Group, mỗi partition chỉ giao cho một consumer tại một thời điểm.",
+   "collocations": [
+    "one at a time",
+    "at a time",
+    "step by step"
    ]
   },
   {
    "w": "consumer group",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/kənˈsuːmər ɡruːp/",
-   "vi": "Consumer Group, nhóm consumer cùng chia nhau đọc topic",
-   "explain": "Nhóm các consumer có cùng group ID; Kafka chia partition cho họ và lưu offset theo từng group.",
-   "example": "Each downstream service should have its own consumer group so it reads every event.",
-   "exampleVi": "Mỗi service phía sau nên có Consumer Group riêng để đọc được mọi event.",
+   "vi": "consumer group (nhóm consumer chia nhau partition)",
+   "explain": "Các consumer cùng group ID chia nhau partition và chung offset; khác group thì đọc độc lập.",
+   "example": "So: reporting gets its own consumer group today, we scale back to six pods, and we discuss the partition count after month-end.",
+   "exampleVi": "Vậy chốt: hôm nay reporting có Consumer Group riêng, mình scale về lại sáu pod, và bàn chuyện số partition sau đợt cuối tháng.",
    "collocations": [
+    "group ID",
     "join a consumer group",
-    "its own consumer group",
-    "consumer group lag"
+    "its own consumer group"
+   ]
+  },
+  {
+   "w": "out of order",
+   "pos": "phrase",
+   "ipa": "/ˌaʊt əv ˈɔːrdər/",
+   "vi": "lộn thứ tự",
+   "explain": "Ở đây là sai thứ tự; trong đời thường còn nghĩa là hỏng (máy out of order).",
+   "example": "And the invoice numbers could come out of order.",
+   "exampleVi": "Và số hóa đơn có thể bị lộn thứ tự.",
+   "collocations": [
+    "come out of order",
+    "arrive out of order",
+    "in order"
    ]
   },
   {
    "w": "committed offsets",
-   "pos": "noun phrase",
-   "ipa": "/kəˈmɪtɪd ˈɑːfsets/",
-   "vi": "offset đã commit",
-   "explain": "Vị trí đã được lưu cho từng partition, cho biết group sẽ đọc tiếp từ đâu sau khi khởi động lại.",
-   "example": "The new pods started from the committed offsets, so nothing was read twice.",
-   "exampleVi": "Các pod mới bắt đầu từ offset đã commit, nên không có gì bị đọc hai lần.",
+   "pos": "collocation",
+   "ipa": "/kəˌmɪtɪd ˈɔːfsets/",
+   "vi": "đã commit offset",
+   "explain": "Commit offset là báo Kafka rằng group đã xử lý tới vị trí đó; commit sai thì message coi như đã xong.",
+   "example": "They committed offsets for those partitions, so as far as our group knows, those invoice requests are done.",
+   "exampleVi": "Họ đã commit offset cho những partition đó, nên theo group của mình thì những invoice request đó coi như đã xử lý xong.",
    "collocations": [
-    "commit offsets",
-    "reset committed offsets",
-    "per-partition offsets"
+    "commit the offset",
+    "reset offsets",
+    "last committed offset"
    ]
   },
   {
    "w": "scale back",
    "pos": "phrasal verb",
-   "ipa": "/skeɪl bæk/",
-   "vi": "giảm quy mô lại",
-   "explain": "Giảm số lượng instance hoặc mức độ của một thứ về như trước.",
-   "example": "Once the sale ends, we can scale back to three replicas.",
-   "exampleVi": "Khi đợt sale kết thúc, mình có thể giảm lại còn ba replica.",
+   "ipa": "/ˌskeɪl ˈbæk/",
+   "vi": "giảm về lại (quy mô)",
+   "explain": "Giảm số instance hoặc thu hẹp kế hoạch; 'scale back the scope' là thu nhỏ phạm vi.",
+   "example": "So: reporting gets its own consumer group today, we scale back to six pods, and we discuss the partition count after month-end.",
+   "exampleVi": "Vậy chốt: hôm nay reporting có Consumer Group riêng, mình scale về lại sáu pod, và bàn chuyện số partition sau đợt cuối tháng.",
    "collocations": [
-    "scale back to",
-    "scale back the plan",
-    "scale back costs"
+    "scale back to six pods",
+    "scale back the scope",
+    "scale down"
    ]
   },
   {
-   "w": "unique constraint",
-   "pos": "noun phrase",
-   "ipa": "/juːˈniːk kənˈstreɪnt/",
-   "vi": "ràng buộc duy nhất",
-   "explain": "Quy tắc trong database không cho phép hai dòng có cùng giá trị ở một cột hoặc nhóm cột.",
-   "example": "A unique constraint on the payment reference stopped the double charge.",
-   "exampleVi": "Unique constraint trên mã tham chiếu thanh toán đã chặn được việc trừ tiền hai lần.",
+   "w": "Makes sense",
+   "pos": "response",
+   "ipa": "/ˌmeɪks ˈsens/",
+   "vi": "Hợp lý",
+   "explain": "Câu đáp ngắn để đồng ý vì thấy lời giải thích có lý.",
+   "example": "Makes sense.",
+   "exampleVi": "Hợp lý ạ.",
    "collocations": [
-    "add a unique constraint",
-    "violate a unique constraint",
-    "unique constraint on"
+    "that makes sense",
+    "it makes sense to",
+    "doesn't make sense"
    ]
   }
  ],

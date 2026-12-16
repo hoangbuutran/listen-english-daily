@@ -139,143 +139,213 @@
  ],
  "vocab": [
   {
-   "w": "You're on mute",
-   "pos": "phrase",
-   "ipa": "/jʊr ɑːn ˈmjuːt/",
-   "vi": "bạn đang tắt mic",
-   "explain": "Câu nhắc quen thuộc nhất trong các cuộc họp online khi ai đó nói mà không bật mic.",
-   "example": "You're on mute again, Tom. Click the microphone icon.",
-   "exampleVi": "Tom ơi, bạn lại tắt mic rồi. Bấm vào biểu tượng micro đi.",
+   "w": "record",
+   "pos": "verb",
+   "ipa": "/rɪˈkɔːrd/",
+   "vi": "ghi hình, ghi âm (cuộc họp)",
+   "explain": "Động từ nhấn âm sau /rɪˈkɔːrd/, danh từ nhấn âm đầu /ˈrekərd/; nên xin phép trước khi ghi hình cuộc họp.",
+   "example": "While we wait, is it okay if I record this?",
+   "exampleVi": "Trong lúc chờ, mình ghi hình buổi này được không?",
    "collocations": [
-    "mute yourself",
-    "unmute",
-    "go on mute"
+    "record the meeting",
+    "start recording",
+    "a recording"
+   ]
+  },
+  {
+   "w": "notification",
+   "pos": "noun",
+   "ipa": "/ˌnoʊtɪfɪˈkeɪʃən/",
+   "vi": "thông báo",
+   "explain": "Tin báo tự động hiện lên trên app/máy; 'get a notification' = nhận được thông báo.",
+   "example": "Everyone gets a notification when the recording starts anyway.",
+   "exampleVi": "Dù gì lúc bắt đầu ghi, mọi người cũng nhận được thông báo mà.",
+   "collocations": [
+    "get a notification",
+    "turn off notifications",
+    "push notification"
+   ]
+  },
+  {
+   "w": "anyway",
+   "pos": "adverb",
+   "ipa": "/ˈeniweɪ/",
+   "vi": "dù sao thì, dù gì cũng",
+   "explain": "Đứng cuối câu nghĩa là 'đằng nào cũng vậy'; đứng đầu câu dùng để chuyển chủ đề ('Anyway, …').",
+   "example": "Everyone gets a notification when the recording starts anyway.",
+   "exampleVi": "Dù gì lúc bắt đầu ghi, mọi người cũng nhận được thông báo mà.",
+   "collocations": [
+    "anyway, let's start",
+    "it's fine anyway",
+    "I'll do it anyway"
+   ]
+  },
+  {
+   "w": "tab",
+   "pos": "noun",
+   "ipa": "/tæb/",
+   "vi": "tab (thẻ trình duyệt)",
+   "explain": "Mỗi trang mở trong trình duyệt; chia sẻ riêng một tab thường mượt và an toàn hơn chia sẻ cả màn hình.",
+   "example": "Let me share just the browser tab instead.",
+   "exampleVi": "Để mình chia sẻ riêng tab trình duyệt thôi.",
+   "collocations": [
+    "browser tab",
+    "open a new tab",
+    "close the tab"
+   ]
+  },
+  {
+   "w": "dashboard",
+   "pos": "noun",
+   "ipa": "/ˈdæʃbɔːrd/",
+   "vi": "dashboard, bảng tổng quan",
+   "explain": "Trang hiển thị số liệu, biểu đồ tổng hợp; nghĩa gốc là bảng đồng hồ trên xe.",
+   "example": "Can you see the dashboard?",
+   "exampleVi": "Bạn thấy dashboard chưa?",
+   "collocations": [
+    "a monitoring dashboard",
+    "on the dashboard",
+    "build a dashboard"
+   ]
+  },
+  {
+   "w": "live",
+   "pos": "adjective",
+   "ipa": "/laɪv/",
+   "vi": "thật, đang chạy thật (dữ liệu production)",
+   "explain": "Đọc /laɪv/ khi là tính từ; 'live data' = dữ liệu thật, 'go live' = chính thức chạy. Động từ 'live' đọc /lɪv/.",
+   "example": "I just wanted to ask if this is live data.",
+   "exampleVi": "Mình chỉ muốn hỏi đây có phải dữ liệu thật không.",
+   "collocations": [
+    "live data",
+    "go live",
+    "live captions"
+   ]
+  },
+  {
+   "w": "invite",
+   "pos": "noun",
+   "ipa": "/ˈɪnvaɪt/",
+   "vi": "lời mời họp (lịch họp)",
+   "explain": "Khẩu ngữ: danh từ nhấn âm đầu /ˈɪnvaɪt/ = 'invitation'; động từ đọc /ɪnˈvaɪt/.",
+   "example": "I'll send the invite.",
+   "exampleVi": "Mình sẽ gửi lời mời họp.",
+   "collocations": [
+    "send the invite",
+    "a calendar invite",
+    "accept the invite"
+   ]
+  },
+  {
+   "w": "stayed in",
+   "pos": "phrasal verb",
+   "ipa": "/ˌsteɪd ˈɪn/",
+   "vi": "ở nhà, không ra ngoài",
+   "explain": "'stay in' = ở trong nhà; trái nghĩa 'go out'.",
+   "example": "We had snow, so I stayed in.",
+   "exampleVi": "Bên mình có tuyết nên mình ở nhà luôn.",
+   "collocations": [
+    "stay in tonight",
+    "stay at home",
+    "go out"
+   ]
+  },
+  {
+   "w": "on mute",
+   "pos": "collocation",
+   "ipa": "/ɑːn ˈmjuːt/",
+   "vi": "đang tắt mic",
+   "explain": "'You're on mute' là câu cực kỳ phổ biến trong họp online; 'mute/unmute' = tắt/bật mic.",
+   "example": "I can see your lips moving, but you're on mute.",
+   "exampleVi": "Mình thấy bạn đang nói mà bạn tắt mic rồi.",
+   "collocations": [
+    "You're on mute",
+    "unmute yourself",
+    "mute your mic"
    ]
   },
   {
    "w": "Loud and clear",
-   "pos": "phrase",
-   "ipa": "/ˈlaʊd ən ˈklɪr/",
+   "pos": "response",
+   "ipa": "/ˌlaʊd ən ˈklɪr/",
    "vi": "nghe rõ lắm",
-   "explain": "Câu đáp khi người kia hỏi bạn có nghe được họ không.",
-   "example": "Can you hear me? — Yes, loud and clear.",
-   "exampleVi": "Nghe mình nói không? — Có, rõ lắm.",
+   "explain": "Câu đáp khi người khác hỏi 'Can you hear me?'; cũng có nghĩa bóng 'hiểu rất rõ ý bạn'.",
+   "example": "Loud and clear.",
+   "exampleVi": "Nghe rõ lắm.",
    "collocations": [
-    "hear you loud and clear",
-    "I can hear you fine",
-    "crystal clear"
+    "I can hear you",
+    "Can you hear me now?",
+    "loud and clear"
    ]
   },
   {
-   "w": "Let's give it two more minutes",
-   "pos": "phrase",
-   "ipa": "/ˈlets ˈɡɪv ɪt ˈtuː ˈmɔːr ˈmɪnɪts/",
-   "vi": "mình đợi thêm hai phút nhé",
-   "explain": "Đề nghị chờ thêm một chút trước khi bắt đầu, thường để đợi người đến trễ.",
-   "example": "Only three people are here. Let's give it two more minutes.",
-   "exampleVi": "Mới có ba người. Mình đợi thêm hai phút nhé.",
+   "w": "can't make it",
+   "pos": "expression",
+   "ipa": "/ˌkænt ˈmeɪk ɪt/",
+   "vi": "không tham dự được, không đến được",
+   "explain": "'make it' = có mặt được (ở cuộc họp, sự kiện); 'Can you make it on Friday?'.",
+   "example": "My boss can't make it.",
+   "exampleVi": "Sếp mình không tham dự được.",
    "collocations": [
-    "give it a minute",
-    "wait a few more minutes",
-    "start on time"
+    "I can't make it",
+    "Can you make it?",
+    "make it on time"
    ]
   },
   {
-   "w": "Is it okay if I record this?",
-   "pos": "question",
-   "ipa": "/ɪz ɪt oʊˈkeɪ ɪf aɪ rɪˈkɔːrd ðɪs/",
-   "vi": "mình ghi hình buổi này được không?",
-   "explain": "Hỏi xin phép trước khi ghi lại cuộc họp, rất nên làm khi có người ngoài công ty.",
-   "example": "Is it okay if I record this? I'll share it with the team later.",
-   "exampleVi": "Mình ghi hình buổi này được không? Sau đó mình sẽ gửi cho team.",
+   "w": "Fine by me",
+   "pos": "response",
+   "ipa": "/ˈfaɪn baɪ ˌmiː/",
+   "vi": "mình thì không sao, mình đồng ý",
+   "explain": "Câu đồng ý thân mật khi ai đó xin phép hoặc đề xuất.",
+   "example": "Fine by me.",
+   "exampleVi": "Mình thì không sao.",
    "collocations": [
-    "record a meeting",
-    "the recording",
-    "share the recording"
+    "Fine with me",
+    "OK by me",
+    "Sounds good to me"
    ]
   },
   {
-   "w": "Can everyone see my screen?",
-   "pos": "question",
-   "ipa": "/kæn ˈevriwʌn ˈsiː maɪ ˈskriːn/",
-   "vi": "mọi người thấy màn hình của mình chưa?",
-   "explain": "Câu hỏi ngay sau khi bắt đầu chia sẻ màn hình.",
-   "example": "Okay, I'm sharing now. Can everyone see my screen?",
-   "exampleVi": "OK, mình đang chia sẻ. Mọi người thấy màn hình của mình chưa?",
+   "w": "go ahead",
+   "pos": "phrasal verb",
+   "ipa": "/ˌɡoʊ əˈhed/",
+   "vi": "cứ nói/làm trước đi",
+   "explain": "Dùng khi nhường lời trong cuộc họp hoặc cho phép ai làm gì.",
+   "example": "Sorry, go ahead.",
+   "exampleVi": "Xin lỗi, bạn nói trước đi.",
    "collocations": [
-    "share your screen",
-    "stop sharing",
-    "share a tab"
-   ]
-  },
-  {
-   "w": "You cut out for a second",
-   "pos": "phrase",
-   "ipa": "/juː ˈkʌt ˈaʊt fər ə ˈsekənd/",
-   "vi": "tiếng bạn bị mất một chút",
-   "explain": "Cut out là tiếng bị mất tạm thời vì mạng yếu.",
-   "example": "Sorry, you cut out for a second. Can you repeat the last part?",
-   "exampleVi": "Xin lỗi, tiếng bạn bị mất một chút. Bạn nhắc lại đoạn cuối được không?",
-   "collocations": [
-    "the audio cut out",
-    "you're breaking up",
-    "a bad connection"
-   ]
-  },
-  {
-   "w": "Sorry, go ahead",
-   "pos": "phrase",
-   "ipa": "/ˈsɑːri ˌɡoʊ əˈhed/",
-   "vi": "xin lỗi, bạn nói trước đi",
-   "explain": "Câu nhường lời khi hai người lỡ nói cùng lúc.",
-   "example": "Oh, you were saying something. Sorry, go ahead.",
-   "exampleVi": "Ồ, bạn đang nói dở. Xin lỗi, bạn nói trước đi.",
-   "collocations": [
+    "go ahead",
     "after you",
-    "you first",
-    "please, go ahead"
-   ]
-  },
-  {
-   "w": "No, you go",
-   "pos": "phrase",
-   "ipa": "/ˈnoʊ juː ˈɡoʊ/",
-   "vi": "không, bạn nói đi",
-   "explain": "Đáp lại lời nhường, để mời người kia nói trước.",
-   "example": "Sorry, you first. — No, you go. It's your meeting.",
-   "exampleVi": "Xin lỗi, bạn trước đi. — Không, bạn nói đi. Buổi họp của bạn mà.",
-   "collocations": [
-    "you go first",
-    "after you",
-    "go for it"
+    "you go first"
    ]
   },
   {
    "w": "drop off",
    "pos": "phrasal verb",
    "ipa": "/ˌdrɑːp ˈɔːf/",
-   "vi": "rời cuộc gọi",
-   "explain": "Trong cuộc họp online, drop off là rời cuộc gọi trước khi họp xong.",
-   "example": "I have to drop off in five minutes for another call.",
-   "exampleVi": "Năm phút nữa mình phải rời để vào một cuộc gọi khác.",
+   "vi": "rời (cuộc gọi, cuộc họp)",
+   "explain": "'drop off (a call)' = rời cuộc gọi sớm; nghĩa khác: thả ai xuống xe, ngủ gật.",
+   "example": "Sorry, everyone, I need to drop off at half past.",
+   "exampleVi": "Xin lỗi mọi người, mình phải rời lúc rưỡi.",
    "collocations": [
-    "drop off a call",
-    "hop off",
-    "leave early"
+    "drop off the call",
+    "leave the meeting",
+    "drop someone off"
    ]
   },
   {
-   "w": "your time",
-   "pos": "phrase",
-   "ipa": "/jʊr ˈtaɪm/",
-   "vi": "theo giờ bên bạn",
-   "explain": "Khi họp với người ở múi giờ khác, nói rõ giờ là giờ của ai để khỏi nhầm.",
-   "example": "Can we meet at four your time? That's ten in the evening for me.",
-   "exampleVi": "Mình họp lúc bốn giờ giờ bên bạn được không? Bên mình là mười giờ tối.",
+   "w": "does nine your time work",
+   "pos": "sentence pattern",
+   "ipa": "/dʌz ˈnaɪn jʊr ˈtaɪm ˈwɜːrk/",
+   "vi": "9 giờ theo giờ bên bạn có được không?",
+   "explain": "Mẫu 'Does + giờ + work (for you)?' để đề xuất lịch; 'your time' = theo múi giờ của bạn, rất cần khi làm việc khác múi giờ.",
+   "example": "Tuan, does nine your time work on Thursday?",
+   "exampleVi": "Tuấn, chín giờ thứ Năm theo giờ bên bạn có được không?",
    "collocations": [
-    "my time",
-    "in your time zone",
-    "local time"
+    "Does Monday work for you?",
+    "your time",
+    "my time"
    ]
   }
  ],

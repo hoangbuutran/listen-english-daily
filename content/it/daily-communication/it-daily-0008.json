@@ -139,143 +139,227 @@
  ],
  "vocab": [
   {
-   "w": "Sorry, I didn't catch that",
-   "pos": "phrase",
-   "ipa": "/ˈsɑːri aɪ ˈdɪdənt ˈkætʃ ðæt/",
-   "vi": "xin lỗi, mình nghe không kịp",
-   "explain": "Catch ở đây là nghe rõ; câu này lịch sự hơn nói thẳng là không hiểu.",
-   "example": "Sorry, I didn't catch that. Was it room five or room nine?",
-   "exampleVi": "Xin lỗi, mình nghe không kịp. Là phòng năm hay phòng chín?",
+   "w": "reckon",
+   "pos": "verb",
+   "ipa": "/ˈrekən/",
+   "vi": "nghĩ, cho rằng",
+   "explain": "Khẩu ngữ Anh-Anh/Úc, nghĩa như 'think'; 'we reckon we'll…' = tụi anh nghĩ là sẽ….",
+   "example": "So yeah, we reckon we'll push the mobile release and sort out the login thing first.",
+   "exampleVi": "Vậy đó, tụi anh nghĩ sẽ push bản release mobile và xử lý vụ đăng nhập trước.",
    "collocations": [
-    "catch someone's name",
-    "I didn't quite catch that",
-    "I missed that"
-   ]
-  },
-  {
-   "w": "Could you say that again?",
-   "pos": "question",
-   "ipa": "/kʊd juː ˈseɪ ðæt əˈɡen/",
-   "vi": "bạn nói lại được không?",
-   "explain": "Câu nhờ người khác nhắc lại khi bạn chưa nghe rõ.",
-   "example": "The line is bad. Could you say that again?",
-   "exampleVi": "Đường truyền tệ quá. Bạn nói lại giúp mình được không?",
-   "collocations": [
-    "say that one more time",
-    "could you repeat that?",
-    "come again?"
-   ]
-  },
-  {
-   "w": "Could you slow down a little?",
-   "pos": "question",
-   "ipa": "/kʊd juː ˈsloʊ ˈdaʊn ə ˈlɪtəl/",
-   "vi": "bạn nói chậm lại chút được không?",
-   "explain": "Câu nhờ người khác nói chậm lại, rất bình thường khi họp với người bản xứ.",
-   "example": "Could you slow down a little? I'm taking notes.",
-   "exampleVi": "Bạn nói chậm lại chút được không? Mình đang ghi chú.",
-   "collocations": [
-    "slow down",
-    "speak more slowly",
-    "a bit slower, please"
-   ]
-  },
-  {
-   "w": "You cut out for a second",
-   "pos": "phrase",
-   "ipa": "/juː ˈkʌt ˈaʊt fər ə ˈsekənd/",
-   "vi": "tiếng của bạn bị mất một chút",
-   "explain": "Cut out là tiếng hoặc hình bị mất tạm thời trong cuộc gọi.",
-   "example": "You cut out for a second. Did you say Monday?",
-   "exampleVi": "Tiếng bạn bị mất một chút. Bạn nói thứ Hai hả?",
-   "collocations": [
-    "the sound cut out",
-    "you're breaking up",
-    "a bad connection"
-   ]
-  },
-  {
-   "w": "What do you mean by",
-   "pos": "sentence pattern",
-   "ipa": "/ˈwʌt duː juː ˈmiːn baɪ/",
-   "vi": "ý bạn là gì khi nói…",
-   "explain": "Hỏi lại nghĩa của một từ hay cụm từ mà người kia vừa dùng.",
-   "example": "What do you mean by soon? This week or this month?",
-   "exampleVi": "Bạn nói sớm là sao? Tuần này hay tháng này?",
-   "collocations": [
-    "what do you mean?",
-    "what exactly do you mean by",
-    "meaning?"
+    "I reckon so",
+    "What do you reckon?",
+    "I reckon it'll work"
    ]
   },
   {
    "w": "push",
    "pos": "verb",
    "ipa": "/pʊʃ/",
-   "vi": "dời lại (hoặc đẩy lên)",
-   "explain": "Trong công việc, push a date/release thường là dời lại; nghĩa dễ nhầm nên nên hỏi lại cho chắc.",
-   "example": "Can we push the meeting to three? I'm stuck in traffic.",
-   "exampleVi": "Mình dời cuộc họp sang ba giờ được không? Mình đang kẹt xe.",
+   "vi": "dời lại (lịch, bản release)",
+   "explain": "Dễ nhầm: 'push a release' có thể là dời lịch (push back) hoặc đẩy lên; còn 'git push' là đẩy code lên. Nên hỏi lại khi chưa rõ.",
+   "example": "So, we're pushing the mobile release.",
+   "exampleVi": "Tóm lại là tụi anh push bản release mobile.",
    "collocations": [
-    "push back a deadline",
-    "push the meeting",
-    "push to next week"
+    "push back the release",
+    "push to Friday",
+    "git push"
    ]
   },
   {
-   "w": "So what you're saying is",
-   "pos": "sentence pattern",
-   "ipa": "/ˈsoʊ ˈwʌt jʊr ˈseɪɪŋ ɪz/",
-   "vi": "vậy ý bạn là…",
-   "explain": "Nhắc lại ý người kia bằng lời của mình để kiểm tra đã hiểu đúng chưa.",
-   "example": "So what you're saying is the old API stays until June?",
-   "exampleVi": "Vậy ý bạn là API cũ vẫn giữ tới tháng Sáu?",
+   "w": "dodgy",
+   "pos": "adjective",
+   "ipa": "/ˈdɑːdʒi/",
+   "vi": "chập chờn, không ổn định; đáng ngờ",
+   "explain": "Khẩu ngữ Anh-Anh: 'dodgy internet' = mạng chập chờn; 'a dodgy website' = trang đáng ngờ.",
+   "example": "My internet's been dodgy all morning.",
+   "exampleVi": "Mạng của anh chập chờn cả sáng nay.",
    "collocations": [
-    "in other words",
-    "if I understand correctly",
-    "so basically"
+    "dodgy internet",
+    "a dodgy connection",
+    "dodgy code"
    ]
   },
   {
-   "w": "Could you put that in the chat?",
-   "pos": "question",
-   "ipa": "/kʊd juː ˈpʊt ðæt ɪn ðə ˈtʃæt/",
-   "vi": "bạn gửi vào khung chat được không?",
-   "explain": "Nhờ người khác viết thông tin quan trọng (số, link, tên) vào chat của cuộc họp.",
-   "example": "Could you put that in the chat? I'll copy the link.",
-   "exampleVi": "Bạn gửi vào khung chat được không? Mình sẽ copy cái link.",
+   "w": "stable",
+   "pos": "adjective",
+   "ipa": "/ˈsteɪbəl/",
+   "vi": "ổn định",
+   "explain": "Phần mềm/bản sửa chạy ổn, không còn lỗi lớn; trái nghĩa 'unstable', danh từ 'stability'.",
+   "example": "So what you're saying is the release waits until the login fix is stable?",
+   "exampleVi": "Vậy ý anh là bản release sẽ chờ tới khi bản sửa đăng nhập ổn định?",
    "collocations": [
-    "drop it in the chat",
-    "type it in the chat",
-    "post the link"
+    "a stable version",
+    "stable connection",
+    "stable release"
    ]
   },
   {
-   "w": "Just to make sure I understood",
-   "pos": "phrase",
-   "ipa": "/ˈdʒʌst tə ˈmeɪk ˈʃʊr aɪ ˌʌndərˈstʊd/",
-   "vi": "để chắc là mình hiểu đúng",
-   "explain": "Câu dẫn trước khi tóm tắt lại việc cần làm.",
-   "example": "Just to make sure I understood, you need the slides by noon?",
-   "exampleVi": "Để chắc là mình hiểu đúng, bạn cần slide trước buổi trưa hả?",
+   "w": "crash",
+   "pos": "noun",
+   "ipa": "/kræʃ/",
+   "vi": "lỗi crash (ứng dụng bị văng/tắt đột ngột)",
+   "explain": "Dân IT giữ nguyên 'crash'; 'crash report' = báo cáo tự động gửi về khi app bị văng. Cũng là động từ: 'the app crashed'.",
+   "example": "Khoa, can you also check the crash reports from Android?",
+   "exampleVi": "Khoa, em kiểm tra luôn báo cáo crash bên Android được không?",
    "collocations": [
-    "just to confirm",
-    "just to be clear",
-    "let me check I've got this"
+    "crash report",
+    "the app crashed",
+    "crash on startup"
+   ]
+  },
+  {
+   "w": "latest",
+   "pos": "adjective",
+   "ipa": "/ˈleɪtɪst/",
+   "vi": "mới nhất",
+   "explain": "'the latest version' = phiên bản mới nhất; khác 'last' (cuối cùng, trước đó).",
+   "example": "The latest one, four point two.",
+   "exampleVi": "Bản mới nhất, bốn chấm hai.",
+   "collocations": [
+    "the latest version",
+    "latest news",
+    "latest release"
+   ]
+  },
+  {
+   "w": "summary",
+   "pos": "noun",
+   "ipa": "/ˈsʌməri/",
+   "vi": "bản tóm tắt",
+   "explain": "'send a quick summary' = gửi tóm tắt ngắn sau cuộc họp/công việc; động từ 'summarize'.",
+   "example": "And send us a quick summary afterwards.",
+   "exampleVi": "Và gửi tụi anh một bản tóm tắt ngắn sau đó.",
+   "collocations": [
+    "a quick summary",
+    "in summary",
+    "summarize the meeting"
+   ]
+  },
+  {
+   "w": "accent",
+   "pos": "noun",
+   "ipa": "/ˈæksent/",
+   "vi": "giọng (vùng miền)",
+   "explain": "Cách phát âm đặc trưng của một vùng hay quốc gia; 'a strong accent' = giọng nặng.",
+   "example": "Even my own team needs them for my accent!",
+   "exampleVi": "Đến team của anh còn phải bật vì giọng của anh mà!",
+   "collocations": [
+    "a strong accent",
+    "a British accent",
+    "understand his accent"
    ]
   },
   {
    "w": "sort out",
    "pos": "phrasal verb",
-   "ipa": "/ˈsɔːrt ˈaʊt/",
-   "vi": "xử lý, giải quyết",
-   "explain": "Giải quyết một vấn đề hoặc sắp xếp lại cho ổn.",
-   "example": "Let's sort out the build errors before we add new features.",
-   "exampleVi": "Mình xử lý lỗi build trước rồi hãy thêm tính năng mới.",
+   "ipa": "/ˌsɔːrt ˈaʊt/",
+   "vi": "xử lý, giải quyết cho xong",
+   "explain": "Khẩu ngữ, nhất là Anh-Anh; 'sort something out' = giải quyết vấn đề.",
+   "example": "So yeah, we reckon we'll push the mobile release and sort out the login thing first.",
+   "exampleVi": "Vậy đó, tụi anh nghĩ sẽ push bản release mobile và xử lý vụ đăng nhập trước.",
    "collocations": [
     "sort out a problem",
-    "get it sorted",
-    "sort things out"
+    "sort it out",
+    "get it sorted"
+   ]
+  },
+  {
+   "w": "I didn't catch that",
+   "pos": "response",
+   "ipa": "/aɪ ˌdɪdənt ˈkætʃ ðæt/",
+   "vi": "mình nghe không kịp",
+   "explain": "'catch' ở đây là nghe kịp/nghe rõ; câu lịch sự để xin người khác nói lại.",
+   "example": "Sorry, I didn't catch that.",
+   "exampleVi": "Xin lỗi, em nghe không kịp.",
+   "collocations": [
+    "Could you say that again?",
+    "Sorry, could you repeat that?",
+    "I missed that"
+   ]
+  },
+  {
+   "w": "slow down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌsloʊ ˈdaʊn/",
+   "vi": "nói chậm lại, chậm lại",
+   "explain": "'Could you slow down a little?' là cách lịch sự nhờ người nói chậm hơn.",
+   "example": "And Jack, could you slow down a little?",
+   "exampleVi": "Còn anh Jack, anh nói chậm lại chút được không?",
+   "collocations": [
+    "slow down a little",
+    "speed up",
+    "slow down the process"
+   ]
+  },
+  {
+   "w": "cut out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌkʌt ˈaʊt/",
+   "vi": "(tiếng/kết nối) bị mất, bị ngắt",
+   "explain": "Trong cuộc gọi online: tiếng bị mất trong chốc lát; nghĩa khác 'cut out sugar' = bỏ hẳn.",
+   "example": "You cut out for a second.",
+   "exampleVi": "Lúc nãy tiếng của anh bị mất một chút.",
+   "collocations": [
+    "you cut out",
+    "the sound cut out",
+    "you're breaking up"
+   ]
+  },
+  {
+   "w": "What do you mean by",
+   "pos": "sentence pattern",
+   "ipa": "/ˌwʌt duː juː ˈmiːn baɪ/",
+   "vi": "ý bạn là gì khi nói…",
+   "explain": "Mẫu câu xin làm rõ một từ/cụm từ cụ thể người khác vừa dùng.",
+   "example": "What do you mean by pushing it?",
+   "exampleVi": "Anh nói push là sao ạ?",
+   "collocations": [
+    "What do you mean by that?",
+    "What does that mean?",
+    "Could you clarify?"
+   ]
+  },
+  {
+   "w": "So what you're saying is",
+   "pos": "sentence pattern",
+   "ipa": "/soʊ ˌwʌt jʊr ˈseɪɪŋ ɪz/",
+   "vi": "vậy ý bạn là…",
+   "explain": "Dùng để nhắc lại ý người khác bằng lời của mình và kiểm tra xem hiểu đúng chưa.",
+   "example": "So what you're saying is the release waits until the login fix is stable?",
+   "exampleVi": "Vậy ý anh là bản release sẽ chờ tới khi bản sửa đăng nhập ổn định?",
+   "collocations": [
+    "So you mean…",
+    "If I understand correctly…",
+    "In other words…"
+   ]
+  },
+  {
+   "w": "Spot on",
+   "pos": "response",
+   "ipa": "/ˌspɑːt ˈɑːn/",
+   "vi": "chính xác",
+   "explain": "Khẩu ngữ Anh-Anh, nghĩa là hoàn toàn đúng; giống 'Exactly'.",
+   "example": "Spot on.",
+   "exampleVi": "Chính xác.",
+   "collocations": [
+    "Exactly",
+    "That's right",
+    "spot-on analysis"
+   ]
+  },
+  {
+   "w": "Just to make sure I understood",
+   "pos": "sentence pattern",
+   "ipa": "/ˌdʒʌst tə ˌmeɪk ˈʃʊr aɪ ˌʌndərˈstʊd/",
+   "vi": "để chắc là mình hiểu đúng",
+   "explain": "Mở đầu khi tóm tắt lại nhiệm vụ để xác nhận với mọi người, tránh hiểu sai.",
+   "example": "Just to make sure I understood: I ship the hotfix Thursday and check the Android crashes.",
+   "exampleVi": "Để em chắc là mình hiểu đúng: em ra hotfix vào thứ Năm và kiểm tra các lỗi crash Android.",
+   "collocations": [
+    "just to confirm",
+    "make sure",
+    "to double-check"
    ]
   }
  ],

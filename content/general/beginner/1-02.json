@@ -92,129 +92,192 @@
  ],
  "vocab": [
   {
-   "w": "nice to meet you",
-   "pos": "phrase",
-   "ipa": "/naɪs tə ˈmiːt juː/",
+   "w": "live",
+   "pos": "verb",
+   "ipa": "/lɪv/",
+   "vi": "sống, ở",
+   "explain": "Động từ \"live\" đọc /lɪv/; tính từ \"live\" (trực tiếp, như live music) lại đọc /laɪv/.",
+   "example": "I live in Hanoi.",
+   "exampleVi": "Mình sống ở Hà Nội.",
+   "collocations": [
+    "live in a city",
+    "live with my family",
+    "live near here"
+   ]
+  },
+  {
+   "w": "beautiful",
+   "pos": "adjective",
+   "ipa": "/ˈbjuːtɪfl/",
+   "vi": "đẹp",
+   "explain": "Dùng khen người, cảnh, thành phố; mạnh hơn \"nice\" hay \"pretty\".",
+   "example": "Oh, Hanoi is a beautiful city.",
+   "exampleVi": "Ồ, Hà Nội là một thành phố đẹp.",
+   "collocations": [
+    "a beautiful city",
+    "a beautiful day",
+    "really beautiful"
+   ]
+  },
+  {
+   "w": "teach",
+   "pos": "verb",
+   "ipa": "/tiːtʃ/",
+   "vi": "dạy",
+   "explain": "Cấu trúc \"teach + người + môn/điều gì\"; quá khứ là \"taught\".",
+   "example": "I teach English.",
+   "exampleVi": "Mình dạy tiếng Anh.",
+   "collocations": [
+    "teach English",
+    "teach someone something",
+    "teach at a school"
+   ]
+  },
+  {
+   "w": "study",
+   "pos": "verb",
+   "ipa": "/ˈstʌdi/",
+   "vi": "học (một môn, ngành)",
+   "explain": "\"Study\" là học có hệ thống, như học ở trường; \"learn\" nhấn vào việc tiếp thu được kiến thức.",
+   "example": "I study music.",
+   "exampleVi": "Mình học âm nhạc.",
+   "collocations": [
+    "study music",
+    "study at university",
+    "study for an exam"
+   ]
+  },
+  {
+   "w": "interesting",
+   "pos": "adjective",
+   "ipa": "/ˈɪntrəstɪŋ/",
+   "vi": "thú vị",
+   "explain": "Thường đọc 3 âm tiết /ˈɪntrəstɪŋ/; đừng nhầm với \"interested\" (cảm thấy hứng thú).",
+   "example": "That's interesting!",
+   "exampleVi": "Thú vị quá!",
+   "collocations": [
+    "very interesting",
+    "an interesting job",
+    "that's interesting"
+   ]
+  },
+  {
+   "w": "song",
+   "pos": "noun",
+   "ipa": "/sɔːŋ/",
+   "vi": "bài hát",
+   "explain": "Danh từ đếm được; \"the words\" của một bài hát nghĩa là lời bài hát.",
+   "example": "Really? What songs do you listen to?",
+   "exampleVi": "Thật à? Bạn hay nghe những bài hát nào?",
+   "collocations": [
+    "sing a song",
+    "an old song",
+    "my favorite song"
+   ]
+  },
+  {
+   "w": "Nice to meet you",
+   "pos": "expression",
+   "ipa": "/ˈnaɪs tə ˈmiːt juː/",
    "vi": "rất vui được làm quen",
-   "explain": "Câu nói khi gặp ai đó lần đầu; người kia đáp 'Nice to meet you too'.",
-   "example": "This is my friend Tom. — Hi, Tom. Nice to meet you.",
-   "exampleVi": "Đây là bạn mình, Tom. — Chào Tom. Rất vui được làm quen.",
+   "explain": "Dùng khi gặp ai lần đầu; người kia thường đáp \"Nice to meet you too\".",
+   "example": "Nice to meet you.",
+   "exampleVi": "Rất vui được làm quen.",
    "collocations": [
-    "nice to meet you",
     "nice to meet you too",
-    "It's nice to meet you"
+    "pleased to meet you"
    ]
   },
   {
-   "w": "Where are you from?",
-   "pos": "phrase",
-   "ipa": "/ˈwer ɑːr juː ˌfrʌm/",
+   "w": "Where are you from",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwer ɑːr juː frʌm/",
    "vi": "Bạn đến từ đâu?",
-   "explain": "Câu hỏi quê quán, đất nước khi mới làm quen.",
-   "example": "Your English is great. Where are you from?",
-   "exampleVi": "Tiếng Anh của bạn hay quá. Bạn đến từ đâu?",
+   "explain": "Hỏi quê quán, quốc tịch; trả lời bằng \"I'm from + nơi chốn\".",
+   "example": "Where are you from, David?",
+   "exampleVi": "Bạn đến từ đâu, David?",
    "collocations": [
-    "Where are you from?",
-    "I'm from…",
-    "Where do you live?"
-   ]
-  },
-  {
-   "w": "And you?",
-   "pos": "phrase",
-   "ipa": "/ənd ˈjuː/",
-   "vi": "Còn bạn?",
-   "explain": "Câu ngắn để hỏi lại người kia cùng câu hỏi họ vừa hỏi mình.",
-   "example": "I'm a nurse. And you?",
-   "exampleVi": "Mình là y tá. Còn bạn?",
-   "collocations": [
-    "And you?",
-    "How about you?",
-    "What about you?"
+    "I'm from Vietnam",
+    "Where do you come from?"
    ]
   },
   {
    "w": "What do you do?",
-   "pos": "phrase",
-   "ipa": "/ˌwʌt də juː ˈduː/",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt də juː ˈduː/",
    "vi": "Bạn làm nghề gì?",
-   "explain": "Câu hỏi về nghề nghiệp, rất hay dùng khi mới quen.",
-   "example": "So, what do you do? — I work in a bank.",
-   "exampleVi": "Vậy bạn làm nghề gì? — Mình làm ở ngân hàng.",
+   "explain": "Câu hỏi về nghề nghiệp, không phải \"bạn đang làm gì\" (câu đó là \"What are you doing?\").",
+   "example": "What do you do?",
+   "exampleVi": "Bạn làm nghề gì?",
    "collocations": [
-    "What do you do?",
-    "What do you do for work?",
-    "I work as…"
+    "What do you do for a living?",
+    "I'm a teacher"
    ]
   },
   {
    "w": "What about you?",
-   "pos": "phrase",
-   "ipa": "/ˌwʌt əˈbaʊt juː/",
+   "pos": "response",
+   "ipa": "/wʌt əˈbaʊt juː/",
    "vi": "Còn bạn thì sao?",
-   "explain": "Câu hỏi lại người kia sau khi mình đã kể về bản thân.",
-   "example": "I love tea. What about you?",
-   "exampleVi": "Mình thích trà. Còn bạn thì sao?",
+   "explain": "Hỏi lại người kia cùng câu hỏi vừa được hỏi; giống \"And you?\" nhưng tự nhiên hơn.",
+   "example": "What about you?",
+   "exampleVi": "Còn bạn thì sao?",
    "collocations": [
-    "What about you?",
-    "How about you?",
-    "What about tomorrow?"
+    "And you?",
+    "How about you?"
    ]
   },
   {
-   "w": "That's interesting",
-   "pos": "phrase",
-   "ipa": "/ðæts ˈɪntrəstɪŋ/",
-   "vi": "Thú vị đấy",
-   "explain": "Câu phản ứng tỏ ra quan tâm đến điều người kia vừa kể.",
-   "example": "You speak three languages? That's interesting!",
-   "exampleVi": "Bạn nói được ba thứ tiếng à? Thú vị đấy!",
+   "w": "listen to",
+   "pos": "phrasal verb",
+   "ipa": "/ˈlɪsn tuː/",
+   "vi": "nghe, lắng nghe",
+   "explain": "Luôn có \"to\" trước tân ngữ (listen to music); chữ \"t\" trong \"listen\" câm.",
+   "example": "Really? What songs do you listen to?",
+   "exampleVi": "Thật à? Bạn hay nghe những bài hát nào?",
    "collocations": [
-    "That's interesting!",
-    "How interesting!",
-    "really interesting"
+    "listen to music",
+    "listen to the radio",
+    "listen to me"
    ]
   },
   {
-   "w": "Maybe you can teach me",
-   "pos": "phrase",
-   "ipa": "/ˈmeɪbi juː kən ˈtiːtʃ miː/",
-   "vi": "Hay bạn dạy mình nhé",
-   "explain": "Cách nhờ ai đó chỉ cho mình một cách nhẹ nhàng, thân thiện.",
-   "example": "You cook so well. Maybe you can teach me sometime.",
-   "exampleVi": "Bạn nấu ngon quá. Hôm nào bạn dạy mình nhé.",
+   "w": "play the guitar",
+   "pos": "collocation",
+   "ipa": "/ˈpleɪ ðə ɡɪˈtɑːr/",
+   "vi": "chơi đàn ghi-ta",
+   "explain": "Với nhạc cụ dùng \"play the + nhạc cụ\"; với môn thể thao thì không có \"the\" (play football).",
+   "example": "I play the guitar.",
+   "exampleVi": "Mình chơi ghi-ta.",
    "collocations": [
-    "maybe you can teach me",
-    "Can you teach me?",
-    "teach me how to…"
+    "play the piano",
+    "play the violin"
    ]
   },
   {
    "w": "Good idea",
-   "pos": "phrase",
+   "pos": "response",
    "ipa": "/ˌɡʊd aɪˈdiːə/",
-   "vi": "Ý hay đó",
-   "explain": "Câu đồng ý nhanh với đề nghị của người khác.",
-   "example": "Let's walk to the park. — Good idea!",
-   "exampleVi": "Mình đi bộ ra công viên đi. — Ý hay đó!",
+   "vi": "ý hay đó",
+   "explain": "Đáp lại khi đồng ý với một đề nghị; có thể nói \"That's a good idea\".",
+   "example": "Good idea!",
+   "exampleVi": "Ý hay đó!",
    "collocations": [
-    "Good idea!",
-    "That's a good idea",
+    "that's a good idea",
     "great idea"
    ]
   },
   {
    "w": "It was nice talking to you",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ɪt wəz ˈnaɪs ˈtɔːkɪŋ tə juː/",
-   "vi": "Nói chuyện với bạn vui lắm",
+   "vi": "nói chuyện với bạn vui lắm",
    "explain": "Câu lịch sự để kết thúc cuộc trò chuyện với người mới quen.",
-   "example": "I have to go now. It was nice talking to you!",
-   "exampleVi": "Mình phải đi rồi. Nói chuyện với bạn vui lắm!",
+   "example": "It was nice talking to you.",
+   "exampleVi": "Nói chuyện với bạn vui lắm.",
    "collocations": [
-    "It was nice talking to you",
-    "nice talking to you too",
-    "Let's talk again soon"
+    "nice talking to you",
+    "it was nice meeting you"
    ]
   }
  ],

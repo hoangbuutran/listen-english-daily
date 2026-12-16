@@ -133,125 +133,227 @@
  ],
  "vocab": [
   {
-   "w": "Nice find",
-   "pos": "expression",
-   "ipa": "/naɪs faɪnd/",
-   "vi": "phát hiện hay đó",
-   "explain": "Khen đồng nghiệp đã tìm ra nguyên nhân hay một chi tiết quan trọng.",
-   "example": "Nice find. I would never have looked at the time zone setting.",
-   "exampleVi": "Phát hiện hay đó. Mình chẳng bao giờ nghĩ tới việc xem cấu hình múi giờ.",
-   "collocations": [
-    "nice catch",
-    "good find"
-   ]
-  },
-  {
    "w": "stale",
    "pos": "adjective",
    "ipa": "/steɪl/",
-   "vi": "cũ, lỗi thời (dữ liệu)",
-   "explain": "Dữ liệu trong cache không còn khớp với dữ liệu mới nhất trong database.",
-   "example": "The mobile app kept showing a stale balance after the transfer.",
-   "exampleVi": "Ứng dụng mobile cứ hiển thị số dư cũ sau khi chuyển khoản.",
+   "vi": "cũ, đã lỗi thời (dữ liệu cache)",
+   "explain": "Dữ liệu không còn khớp với nguồn; nghĩa gốc là bánh mì ôi, không còn tươi.",
+   "example": "Thirty minutes is our cache TTL, so the stale value is coming from Redis.",
+   "exampleVi": "Ba mươi phút đúng bằng TTL của cache, vậy giá trị cũ đang đến từ Redis.",
    "collocations": [
     "stale value",
-    "stale data",
-    "serve stale reads"
+    "stale cache",
+    "stale read"
    ]
   },
   {
-   "w": "out of date",
-   "pos": "adjective phrase",
-   "ipa": "/ˌaʊt əv ˈdeɪt/",
-   "vi": "lỗi thời, không còn đúng",
-   "explain": "Đã cũ so với thông tin hiện tại.",
-   "example": "The architecture diagram on the wiki is two years out of date.",
-   "exampleVi": "Sơ đồ kiến trúc trên wiki đã lỗi thời hai năm rồi.",
+   "w": "evict",
+   "pos": "verb",
+   "ipa": "/ɪˈvɪkt/",
+   "vi": "evict, xóa (key) khỏi cache",
+   "explain": "Nghĩa gốc là đuổi người thuê nhà ra; trong cache là loại bỏ một entry. Danh từ 'eviction'.",
+   "example": "But we evict the key on every update, don't we?",
+   "exampleVi": "Nhưng mình có evict key mỗi lần cập nhật mà, đúng không?",
    "collocations": [
-    "already out of date",
-    "out-of-date documentation",
-    "quickly go out of date"
+    "evict the key",
+    "cache eviction",
+    "eviction policy"
    ]
   },
   {
-   "w": "closes the big window",
-   "pos": "verb phrase",
-   "ipa": "/ˈkloʊzɪz ðə bɪɡ ˈwɪndoʊ/",
-   "vi": "đóng được khoảng hở lớn",
-   "explain": "Nói một cách sửa đã loại bỏ phần lớn khoảng thời gian có thể xảy ra lỗi, dù chưa hết hẳn.",
-   "example": "Retrying inside the lock closes the big window, but a tiny race is still possible.",
-   "exampleVi": "Retry bên trong lock đóng được khoảng hở lớn, nhưng vẫn có thể còn một race rất nhỏ.",
+   "w": "concurrent",
+   "pos": "adjective",
+   "ipa": "/kənˈkɜːrənt/",
+   "vi": "đồng thời, chạy cùng lúc",
+   "explain": "Hai thao tác chồng lấn thời gian; gốc của nhiều race condition.",
+   "example": "So the eviction ran, but a concurrent read filled the cache again with data that was already out of date.",
+   "exampleVi": "Vậy là evict có chạy, nhưng một lượt đọc đồng thời đã nạp lại cache bằng dữ liệu vốn đã lỗi thời.",
    "collocations": [
-    "close the window",
-    "a small window remains"
+    "concurrent read",
+    "concurrent requests",
+    "concurrent updates"
    ]
   },
   {
-   "w": "very unlucky timing",
-   "pos": "noun phrase",
-   "ipa": "/ˈveri ʌnˈlʌki ˈtaɪmɪŋ/",
-   "vi": "thời điểm cực kỳ xui",
-   "explain": "Mô tả lỗi chỉ xảy ra khi nhiều việc trùng nhau đúng lúc, nên rất hiếm.",
-   "example": "The two jobs only clash with very unlucky timing, maybe once a year.",
-   "exampleVi": "Hai job chỉ đụng nhau khi trùng thời điểm cực kỳ xui, chắc một năm một lần.",
+   "w": "latch",
+   "pos": "noun",
+   "ipa": "/lætʃ/",
+   "vi": "latch, chốt đồng bộ (dừng thread chờ tín hiệu)",
+   "explain": "Nghĩa gốc là cái then cửa; trong Java CountDownLatch giữ thread chờ cho tới khi được mở.",
+   "example": "A latch pauses the update right after the evict, a second thread reads the address, then I let the commit go.",
+   "exampleVi": "Một cái latch dừng việc update ngay sau evict, một thread thứ hai đọc địa chỉ, rồi em cho commit chạy tiếp.",
    "collocations": [
-    "bad timing",
-    "just unlucky timing"
+    "CountDownLatch",
+    "release the latch",
+    "wait on a latch"
    ]
   },
   {
    "w": "backstop",
    "pos": "noun",
    "ipa": "/ˈbækstɑːp/",
-   "vi": "phương án chặn cuối",
-   "explain": "Biện pháp cuối cùng giới hạn thiệt hại khi các cơ chế chính bị lọt.",
-   "example": "The nightly reconciliation job is a backstop for missed events.",
-   "exampleVi": "Job đối soát hằng đêm là phương án chặn cuối cho các event bị sót.",
+   "vi": "phương án chặn cuối, lưới an toàn",
+   "explain": "Biện pháp dự phòng cuối cùng nếu cơ chế chính không bắt được; gốc từ bóng chày.",
+   "example": "I'd lower the TTL from thirty minutes to five as a backstop instead of chasing that last case.",
+   "exampleVi": "Em muốn giảm TTL từ ba mươi phút xuống năm phút làm phương án chặn cuối, thay vì đuổi theo trường hợp đó.",
    "collocations": [
-    "act as a backstop",
-    "a backstop for",
-    "safety backstop"
+    "as a backstop",
+    "safety net",
+    "last line of defense"
    ]
   },
   {
-   "w": "narrows the window",
-   "pos": "phrase",
-   "ipa": "/ˈnæroʊz ðə ˈwɪndoʊ/",
-   "vi": "thu hẹp khoảng thời gian xảy ra lỗi",
-   "explain": "Làm cho khoảng thời gian mà lỗi có thể xảy ra ngắn lại, nhưng chưa loại bỏ hoàn toàn.",
-   "example": "Retrying quickly narrows the window, but it doesn't remove the race.",
-   "exampleVi": "Retry nhanh giúp thu hẹp khoảng hở, nhưng không loại bỏ được race.",
+   "w": "parcel",
+   "pos": "noun",
+   "ipa": "/ˈpɑːrsəl/",
+   "vi": "kiện hàng, bưu kiện",
+   "explain": "Người Mỹ cũng hay nói 'package'; 'parcel' phổ biến trong giao vận.",
+   "example": "Five minutes of a wrong address can still send a parcel to the wrong place.",
+   "exampleVi": "Năm phút sai địa chỉ vẫn có thể làm một kiện hàng bị giao nhầm chỗ.",
    "collocations": [
-    "narrows the window for",
-    "greatly narrows the window",
-    "narrow the window further"
+    "send a parcel",
+    "parcel delivery",
+    "package"
+   ]
+  },
+  {
+   "w": "narrows",
+   "pos": "verb",
+   "ipa": "/ˈnæroʊz/",
+   "vi": "thu hẹp",
+   "explain": "'Narrow the window' là làm khoảng thời gian xảy ra lỗi ngắn lại, chưa loại bỏ hẳn.",
+   "example": "It narrows the window further, but it's extra scheduling for a rare edge case.",
+   "exampleVi": "Nó thu hẹp khoảng hở thêm, nhưng phải lên lịch thêm cho một edge case hiếm gặp.",
+   "collocations": [
+    "narrow the window",
+    "narrow it down",
+    "narrow the scope"
+   ]
+  },
+  {
+   "w": "mismatch",
+   "pos": "noun",
+   "ipa": "/ˈmɪsmætʃ/",
+   "vi": "sự lệch, không khớp (dữ liệu)",
+   "explain": "Hai giá trị lẽ ra giống nhau nhưng khác nhau; động từ 'mismatch' cũng dùng.",
+   "example": "Evict after commit this sprint, add the mismatch metric, lower the TTL to five minutes, and I'll talk to support about using our API.",
+   "exampleVi": "Sprint này evict sau commit, thêm metric phát hiện lệch dữ liệu, giảm TTL xuống năm phút, và chị sẽ nói chuyện với team support về việc dùng API của mình.",
+   "collocations": [
+    "data mismatch",
+    "type mismatch",
+    "mismatch metric"
+   ]
+  },
+  {
+   "w": "out of date",
+   "pos": "phrase",
+   "ipa": "/ˌaʊt əv ˈdeɪt/",
+   "vi": "lỗi thời, không còn mới",
+   "explain": "Đồng nghĩa 'outdated'; ngược lại 'up to date'. Khi đứng trước danh từ viết 'out-of-date'.",
+   "example": "So the eviction ran, but a concurrent read filled the cache again with data that was already out of date.",
+   "exampleVi": "Vậy là evict có chạy, nhưng một lượt đọc đồng thời đã nạp lại cache bằng dữ liệu vốn đã lỗi thời.",
+   "collocations": [
+    "up to date",
+    "out-of-date data",
+    "outdated"
+   ]
+  },
+  {
+   "w": "Nice find",
+   "pos": "response",
+   "ipa": "/ˌnaɪs ˈfaɪnd/",
+   "vi": "Phát hiện hay đó",
+   "explain": "Khen ai tìm ra nguyên nhân lỗi; tương tự 'nice catch', 'good find'.",
+   "example": "Nice find.",
+   "exampleVi": "Phát hiện hay đó.",
+   "collocations": [
+    "nice catch",
+    "good find",
+    "well spotted"
+   ]
+  },
+  {
+   "w": "closes the big window",
+   "pos": "phrase",
+   "ipa": "/ˌkloʊzɪz ðə ˌbɪɡ ˈwɪndoʊ/",
+   "vi": "đóng được khoảng hở lớn",
+   "explain": "'Window' ở đây là khoảng thời gian lỗi có thể xảy ra; 'close the window' là loại bỏ khoảng đó.",
+   "example": "That closes the big window.",
+   "exampleVi": "Cách đó đóng được khoảng hở lớn.",
+   "collocations": [
+    "close the window",
+    "race window",
+    "narrow the window"
+   ]
+  },
+  {
+   "w": "unlucky timing",
+   "pos": "collocation",
+   "ipa": "/ʌnˌlʌki ˈtaɪmɪŋ/",
+   "vi": "thời điểm xui xẻo",
+   "explain": "Race condition chỉ xảy ra khi các thao tác trùng thời điểm một cách không may.",
+   "example": "True, but that needs a slow reader and very unlucky timing.",
+   "exampleVi": "Đúng ạ, nhưng trường hợp đó cần một request đọc chậm và thời điểm cực kỳ xui.",
+   "collocations": [
+    "bad timing",
+    "perfect timing",
+    "just unlucky"
    ]
   },
   {
    "w": "edge case",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈedʒ keɪs/",
-   "vi": "trường hợp biên, hiếm gặp",
-   "explain": "Tình huống bất thường hoặc hiếm, nằm ở rìa của các trường hợp bình thường.",
-   "example": "Leap years are a classic edge case in date calculations.",
-   "exampleVi": "Năm nhuận là một trường hợp biên kinh điển khi tính toán ngày tháng.",
+   "vi": "edge case, trường hợp biên hiếm gặp",
+   "explain": "Tình huống ít xảy ra, ở rìa điều kiện bình thường; cần cân nhắc chi phí khi xử lý.",
+   "example": "It narrows the window further, but it's extra scheduling for a rare edge case.",
+   "exampleVi": "Nó thu hẹp khoảng hở thêm, nhưng phải lên lịch thêm cho một edge case hiếm gặp.",
    "collocations": [
-    "handle an edge case",
     "rare edge case",
-    "edge case in production"
+    "handle edge cases",
+    "corner case"
+   ]
+  },
+  {
+   "w": "long-term answer",
+   "pos": "collocation",
+   "ipa": "/ˌlɔːŋ ˈtɜːrm ˈænsər/",
+   "vi": "giải pháp lâu dài",
+   "explain": "Đối lập với 'quick fix' hay 'for now'; 'long-term' khi đứng trước danh từ có gạch nối.",
+   "example": "That's the long-term answer, and it covers every writer.",
+   "exampleVi": "Đó là giải pháp lâu dài, và nó bao được mọi nguồn ghi.",
+   "collocations": [
+    "long-term fix",
+    "short-term workaround",
+    "in the long term"
+   ]
+  },
+  {
+   "w": "on their side",
+   "pos": "phrase",
+   "ipa": "/ɑːn ðer ˈsaɪd/",
+   "vi": "ở phía họ",
+   "explain": "Chỉ phần việc thuộc team/hệ thống khác.",
+   "example": "That's a small change on their side.",
+   "exampleVi": "Phía họ chỉ cần sửa một chút.",
+   "collocations": [
+    "on our side",
+    "on the client side",
+    "on their end"
    ]
   },
   {
    "w": "goes on the roadmap",
-   "pos": "verb phrase",
-   "ipa": "/ɡoʊz ɑːn ðə ˈroʊdmæp/",
-   "vi": "đưa vào lộ trình (làm sau)",
-   "explain": "Chốt rằng một việc lớn sẽ được lên kế hoạch làm sau, không làm ngay.",
-   "example": "The full migration goes on the roadmap; this sprint we only fix the bug.",
-   "exampleVi": "Việc migrate toàn bộ đưa vào roadmap; sprint này mình chỉ sửa bug thôi.",
+   "pos": "phrase",
+   "ipa": "/ˌɡoʊz ɑːn ðə ˈroʊdmæp/",
+   "vi": "đưa vào roadmap (kế hoạch dài hạn)",
+   "explain": "Ghi nhận việc sẽ làm sau theo lộ trình sản phẩm, chưa làm ngay.",
+   "example": "Debezium goes on the roadmap.",
+   "exampleVi": "Debezium đưa vào roadmap.",
    "collocations": [
     "put it on the roadmap",
-    "off the roadmap"
+    "product roadmap",
+    "on the backlog"
    ]
   }
  ],

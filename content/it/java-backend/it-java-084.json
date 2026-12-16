@@ -138,129 +138,199 @@
  ],
  "vocab": [
   {
-   "w": "hide the problem",
-   "pos": "phrase",
-   "ipa": "/haɪd ðə ˈprɑːbləm/",
-   "vi": "che giấu vấn đề",
-   "explain": "Làm cho triệu chứng bớt lộ ra nhưng nguyên nhân thật vẫn còn nguyên.",
-   "example": "Raising the timeout would only hide the problem; the query itself is slow.",
-   "exampleVi": "Tăng timeout chỉ che giấu vấn đề thôi; bản thân câu query mới là thứ chậm.",
+   "w": "combination",
+   "pos": "noun",
+   "ipa": "/ˌkɑːmbɪˈneɪʃn/",
+   "vi": "tổ hợp",
+   "explain": "Một bộ kết hợp các thành phần; mỗi tổ hợp mock khác nhau tạo ra cache key khác.",
+   "example": "The mocked beans are part of the cache key, so every new combination of mocks means a brand-new context.",
+   "exampleVi": "Các bean bị mock là một phần của cache key, nên mỗi tổ hợp mock mới là một context mới tinh.",
    "collocations": [
-    "just hide the problem",
-    "hide the problem instead of fixing it",
-    "mask the problem"
+    "a new combination",
+    "every combination",
+    "combine"
    ]
   },
   {
-   "w": "cache key",
-   "pos": "noun phrase",
-   "ipa": "/kæʃ kiː/",
-   "vi": "khóa của cache",
-   "explain": "Giá trị dùng để xác định một mục trong cache; khác key thì không dùng lại được mục cũ.",
-   "example": "Adding the locale to the cache key fixed the wrong-language responses.",
-   "exampleVi": "Thêm locale vào cache key đã sửa được lỗi trả về sai ngôn ngữ.",
+   "w": "brand-new",
+   "pos": "adjective",
+   "ipa": "/ˌbrænd ˈnuː/",
+   "vi": "mới tinh, hoàn toàn mới",
+   "explain": "Nhấn mạnh hơn 'new'.",
+   "example": "The mocked beans are part of the cache key, so every new combination of mocks means a brand-new context.",
+   "exampleVi": "Các bean bị mock là một phần của cache key, nên mỗi tổ hợp mock mới là một context mới tinh.",
    "collocations": [
-    "part of the cache key",
-    "build the cache key",
-    "same cache key"
+    "brand-new context",
+    "brand-new laptop",
+    "fresh"
    ]
   },
   {
-   "w": "quick fix",
-   "pos": "noun phrase",
-   "ipa": "/kwɪk fɪks/",
-   "vi": "cách sửa tạm cho nhanh",
-   "explain": "Giải pháp làm nhanh để hết lỗi trước mắt, thường không xử lý nguyên nhân gốc.",
-   "example": "Restarting the pod every night was a quick fix that hid a memory leak.",
-   "exampleVi": "Khởi động lại pod mỗi đêm là cách sửa tạm che giấu một memory leak.",
+   "w": "undo",
+   "pos": "verb",
+   "ipa": "/ʌnˈduː/",
+   "vi": "hoàn tác",
+   "explain": "Đưa về trạng thái trước khi thay đổi.",
+   "example": "Throwing away the whole context to undo one value is very expensive.",
+   "exampleVi": "Vứt bỏ cả context chỉ để hoàn tác một giá trị thì tốn kém quá.",
    "collocations": [
-    "a quick fix",
-    "just a quick fix",
-    "quick fix for now"
-   ]
-  },
-  {
-   "w": "leaked into",
-   "pos": "verb phrase",
-   "ipa": "/liːkt ˈɪntuː/",
-   "vi": "rò rỉ sang, ảnh hưởng sang",
-   "explain": "Trạng thái của một chỗ vô tình ảnh hưởng tới chỗ khác, ví dụ dữ liệu của test này ảnh hưởng test khác.",
-   "example": "A static variable leaked into the next request and showed another user's name.",
-   "exampleVi": "Một biến static rò sang request tiếp theo và hiện tên của người dùng khác.",
-   "collocations": [
-    "leaked into other tests",
-    "leak into production",
-    "state leaking between tests"
-   ]
-  },
-  {
-   "w": "push back",
-   "pos": "phrasal verb",
-   "ipa": "/pʊʃ bæk/",
-   "vi": "phản đối, không đồng ý",
-   "explain": "Lịch sự bày tỏ ý kiến trái chiều với một đề xuất.",
-   "example": "Don't be afraid to push back on the deadline if the migration is still untested.",
-   "exampleVi": "Đừng ngại phản đối deadline nếu migration vẫn chưa được test.",
-   "collocations": [
-    "push back on",
-    "push back a bit",
-    "get push-back"
+    "undo a change",
+    "undo one value",
+    "revert"
    ]
   },
   {
    "w": "wiring",
    "pos": "noun",
    "ipa": "/ˈwaɪərɪŋ/",
-   "vi": "việc nối các bean với nhau",
-   "explain": "Cách các thành phần, như bean trong Spring, được kết nối và inject vào nhau.",
-   "example": "The startup failure came from wiring, not business logic: two beans had the same type.",
-   "exampleVi": "Lỗi khởi động đến từ wiring chứ không phải logic nghiệp vụ: hai bean cùng kiểu.",
+   "vi": "wiring, việc nối các bean với nhau",
+   "explain": "Cách các thành phần được tiêm và kết nối khi ứng dụng khởi động.",
+   "example": "They're the only thing that proves the whole wiring actually works.",
+   "exampleVi": "Đó là thứ duy nhất chứng minh toàn bộ phần wiring thực sự chạy được.",
    "collocations": [
-    "the wiring works",
-    "test the wiring",
-    "Spring wiring"
+    "the whole wiring",
+    "dependency injection",
+    "wire up"
    ]
   },
   {
-   "w": "web layer",
-   "pos": "noun phrase",
-   "ipa": "/web ˈleɪər/",
-   "vi": "tầng web",
-   "explain": "Phần của ứng dụng xử lý HTTP: controller, filter, chuyển đổi JSON và validation đầu vào.",
-   "example": "We test the web layer separately, with the services replaced by mocks.",
-   "exampleVi": "Tụi mình test tầng web riêng, với các service được thay bằng mock.",
+   "w": "plain",
+   "pos": "adjective",
+   "ipa": "/pleɪn/",
+   "vi": "thuần, bình thường (không thêm gì)",
+   "explain": "'plain JUnit test' là test không cần Spring; 'plain text' là văn bản thuần.",
+   "example": "Call the constructor yourself in a plain JUnit test, and it runs in milliseconds.",
+   "exampleVi": "Em tự gọi constructor trong một JUnit test bình thường, chạy mất vài mili giây thôi.",
    "collocations": [
-    "test the web layer",
-    "only the web layer",
-    "web layer tests"
+    "a plain JUnit test",
+    "plain text",
+    "plain old Java object"
    ]
   },
   {
-   "w": "throwing away",
-   "pos": "verb phrase",
-   "ipa": "/ˈθroʊɪŋ əˈweɪ/",
-   "vi": "vứt bỏ",
-   "explain": "Bỏ đi một thứ vẫn còn dùng được, thường để chỉ sự lãng phí.",
-   "example": "Throwing away the connection after every query made the job ten times slower.",
-   "exampleVi": "Vứt bỏ connection sau mỗi query khiến job chậm hơn gấp mười lần.",
+   "w": "target",
+   "pos": "noun",
+   "ipa": "/ˈtɑːrɡɪt/",
+   "vi": "mục tiêu (con số)",
+   "explain": "Con số cần đạt; cũng là động từ 'target' (nhắm tới).",
+   "example": "What's the target, then?",
+   "exampleVi": "Vậy mục tiêu là bao nhiêu chị?",
    "collocations": [
-    "throwing away work",
-    "throw away the cache",
-    "throwaway code"
+    "hit the target",
+    "a target of",
+    "set a target"
+   ]
+  },
+  {
+   "w": "hide the problem",
+   "pos": "collocation",
+   "ipa": "/haɪd ðə ˈprɑːbləm/",
+   "vi": "che giấu vấn đề",
+   "explain": "Giải pháp chỉ làm vấn đề bớt lộ ra chứ không sửa gốc.",
+   "example": "Maybe, but bigger runners might just hide the problem.",
+   "exampleVi": "Có thể, nhưng runner to hơn có khi chỉ che giấu vấn đề thôi.",
+   "collocations": [
+    "hide the problem",
+    "mask the issue",
+    "fix the root cause"
+   ]
+  },
+  {
+   "w": "From what I can see",
+   "pos": "sentence pattern",
+   "ipa": "/frʌm wʌt aɪ kən siː/",
+   "vi": "Theo em thấy thì",
+   "explain": "Mở đầu nhận định dựa trên thông tin mình có, nghe khiêm tốn.",
+   "example": "From what I can see, almost every class uses @SpringBootTest, and each one mocks a different set of beans with @MockitoBean.",
+   "exampleVi": "Theo em thấy thì gần như class nào cũng dùng @SpringBootTest, mà mỗi class lại dùng @MockitoBean để mock một nhóm bean khác nhau.",
+   "collocations": [
+    "from what I can see",
+    "as far as I can tell",
+    "it looks like"
+   ]
+  },
+  {
+   "w": "That explains it.",
+   "pos": "expression",
+   "ipa": "/ðæt ɪkˈspleɪnz ɪt/",
+   "vi": "Vậy là rõ rồi.",
+   "explain": "Nói khi vừa hiểu ra nguyên nhân của vấn đề.",
+   "example": "That explains it.",
+   "exampleVi": "Vậy là rõ rồi.",
+   "collocations": [
+    "that explains it",
+    "that makes sense",
+    "there it is"
+   ]
+  },
+  {
+   "w": "quick fix",
+   "pos": "collocation",
+   "ipa": "/kwɪk ˈfɪks/",
+   "vi": "cách sửa nhanh, sửa tạm",
+   "explain": "Thường mang ý tạm bợ, không giải quyết tận gốc.",
+   "example": "Dirties context was the quick fix.",
+   "exampleVi": "Dirties context là cách sửa nhanh lúc đó.",
+   "collocations": [
+    "a quick fix",
+    "a proper fix",
+    "workaround"
+   ]
+  },
+  {
+   "w": "leaked into",
+   "pos": "phrasal verb",
+   "ipa": "/liːkt ˈɪntuː/",
+   "vi": "rò sang, ảnh hưởng sang",
+   "explain": "Trạng thái của test này ảnh hưởng test khác — nguyên nhân test chập chờn.",
+   "example": "Someone changed a feature flag bean in one test, and the new value leaked into other tests.",
+   "exampleVi": "Có người đổi một feature flag bean trong một test, và giá trị mới bị rò sang các test khác.",
+   "collocations": [
+    "leak into other tests",
+    "shared state",
+    "test pollution"
+   ]
+  },
+  {
+   "w": "push back a bit on",
+   "pos": "phrasal verb",
+   "ipa": "/pʊʃ ˈbæk ə bɪt ɑːn/",
+   "vi": "hơi không đồng ý với",
+   "explain": "Thêm 'a bit' làm lời phản đối nhẹ nhàng, lịch sự hơn khi nói với cấp trên.",
+   "example": "But I'd push back a bit on removing Spring Boot tests.",
+   "exampleVi": "Nhưng em hơi không đồng ý chuyện bỏ Spring Boot test.",
+   "collocations": [
+    "push back on",
+    "push back a bit",
+    "get pushback"
+   ]
+  },
+  {
+   "w": "Makes sense.",
+   "pos": "response",
+   "ipa": "/meɪks ˈsens/",
+   "vi": "Hợp lý ạ.",
+   "explain": "Đồng ý vì thấy lập luận có lý.",
+   "example": "Makes sense.",
+   "exampleVi": "Hợp lý ạ.",
+   "collocations": [
+    "makes sense",
+    "that makes sense",
+    "fair"
    ]
   },
   {
    "w": "creeps up",
    "pos": "phrasal verb",
-   "ipa": "/kriːps ʌp/",
-   "vi": "tăng dần, tăng từ từ",
-   "explain": "Tăng lên chậm rãi, ít ai để ý cho tới khi thành vấn đề.",
-   "example": "Memory usage creeps up during the day and drops after each deploy.",
-   "exampleVi": "Lượng memory tăng dần trong ngày và giảm xuống sau mỗi lần deploy.",
+   "ipa": "/kriːps ˈʌp/",
+   "vi": "tăng dần, tăng từ từ (khó nhận ra)",
+   "explain": "Con số tăng chậm, lặng lẽ; nghĩa gốc 'creep' là bò, rón rén.",
+   "example": "And keep the debug logging in the CI job, so we notice if the context count creeps up again.",
+   "exampleVi": "Và giữ debug log trong job CI, để mình biết nếu số context lại tăng dần lên.",
    "collocations": [
-    "creeps up again",
-    "build time creeps up",
-    "latency creeping up"
+    "creep up",
+    "scope creep",
+    "latency creeps up"
    ]
   }
  ],

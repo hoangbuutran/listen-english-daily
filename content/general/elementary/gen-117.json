@@ -123,142 +123,198 @@
  ],
  "vocab": [
   {
+   "w": "museum",
+   "pos": "noun",
+   "ipa": "/mjuːˈziːəm/",
+   "vi": "bảo tàng",
+   "explain": "Trọng âm âm thứ hai: mu-SE-um.",
+   "example": "I'm at the museum.",
+   "exampleVi": "Mình tới bảo tàng rồi.",
+   "collocations": [
+    "an art museum",
+    "visit a museum",
+    "museum ticket"
+   ]
+  },
+  {
+   "w": "accident",
+   "pos": "noun",
+   "ipa": "/ˈæksɪdənt/",
+   "vi": "tai nạn",
+   "explain": "\"A car accident\" là tai nạn xe; \"by accident\" là vô tình.",
+   "example": "There's an accident near the bridge.",
+   "exampleVi": "Gần cầu có tai nạn.",
+   "collocations": [
+    "a car accident",
+    "have an accident",
+    "by accident"
+   ]
+  },
+  {
+   "w": "bridge",
+   "pos": "noun",
+   "ipa": "/brɪdʒ/",
+   "vi": "cây cầu",
+   "explain": "Cầu bắc qua sông, đường.",
+   "example": "There's an accident near the bridge.",
+   "exampleVi": "Gần cầu có tai nạn.",
+   "collocations": [
+    "cross the bridge",
+    "near the bridge",
+    "a long bridge"
+   ]
+  },
+  {
+   "w": "tour",
+   "pos": "noun",
+   "ipa": "/tʊr/",
+   "vi": "chuyến tham quan có hướng dẫn",
+   "explain": "\"Tour\" trong bảo tàng là đi xem theo nhóm có hướng dẫn viên.",
+   "example": "But the tour starts at ten, right?",
+   "exampleVi": "Nhưng tour bắt đầu lúc mười giờ phải không?",
+   "collocations": [
+    "a guided tour",
+    "tour guide",
+    "join a tour"
+   ]
+  },
+  {
+   "w": "ticket",
+   "pos": "noun",
+   "ipa": "/ˈtɪkɪt/",
+   "vi": "vé",
+   "explain": "Vé vào cửa, vé xe; \"buy a ticket\" là mua vé.",
+   "example": "I already bought your ticket.",
+   "exampleVi": "Mình mua vé cho bạn rồi đấy.",
+   "collocations": [
+    "buy a ticket",
+    "a museum ticket",
+    "ticket office"
+   ]
+  },
+  {
+   "w": "inside",
+   "pos": "adverb",
+   "ipa": "/ˌɪnˈsaɪd/",
+   "vi": "bên trong",
+   "explain": "Trái nghĩa \"outside\"; \"meet inside\" là gặp bên trong.",
+   "example": "I'll meet you inside.",
+   "exampleVi": "Mình sẽ gặp bạn bên trong.",
+   "collocations": [
+    "wait inside",
+    "go inside",
+    "inside the building"
+   ]
+  },
+  {
    "w": "I'm running late",
-   "pos": "phrase",
-   "ipa": "/aɪm ˈrʌnɪŋ ˈleɪt/",
-   "vi": "tôi sẽ đến muộn",
-   "explain": "Báo trước là mình đang trễ giờ so với kế hoạch.",
-   "example": "I'm running late. Can we start at nine thirty?",
-   "exampleVi": "Mình đang bị muộn. Mình bắt đầu lúc chín rưỡi được không?",
+   "pos": "expression",
+   "ipa": "/aɪm ˈrʌnɪŋ leɪt/",
+   "vi": "Mình đến muộn mất rồi",
+   "explain": "Báo trước là mình sẽ trễ; tự nhiên hơn \"I will be late\".",
+   "example": "I'm running late.",
+   "exampleVi": "Mình đến muộn mất rồi.",
    "collocations": [
-    "run late",
-    "running a bit late",
-    "be late for"
+    "running late",
+    "running ten minutes late",
+    "I'll be late"
    ]
   },
   {
-   "w": "I'm stuck in traffic",
-   "pos": "phrase",
-   "ipa": "/aɪm ˈstʌk ɪn ˈtræfɪk/",
-   "vi": "tôi bị kẹt xe",
-   "explain": "'Stuck' là bị mắc kẹt, không đi tiếp được.",
-   "example": "Sorry, I'm stuck in traffic on the main road.",
-   "exampleVi": "Xin lỗi, mình đang kẹt xe trên đường lớn.",
+   "w": "What's going on?",
+   "pos": "expression",
+   "ipa": "/wʌts ˈɡoʊɪŋ ɑːn/",
+   "vi": "Có chuyện gì vậy?",
+   "explain": "Hỏi chuyện gì đang xảy ra; thân mật.",
+   "example": "What's going on?",
+   "exampleVi": "Có chuyện gì vậy?",
    "collocations": [
-    "heavy traffic",
-    "a traffic jam",
-    "get stuck"
+    "what's going on",
+    "what happened",
+    "what's up"
    ]
   },
   {
-   "w": "How long will you be",
-   "pos": "phrase",
-   "ipa": "/ˌhaʊ ˈlɔːŋ wɪl juː ˈbiː/",
-   "vi": "bạn còn bao lâu nữa?",
-   "explain": "Hỏi người kia còn mất bao nhiêu thời gian nữa mới đến hoặc mới xong.",
-   "example": "I'm hungry. How long will you be in the shower?",
-   "exampleVi": "Mình đói rồi. Bạn tắm còn bao lâu nữa?",
+   "w": "stuck in traffic",
+   "pos": "collocation",
+   "ipa": "/stʌk ɪn ˈtræfɪk/",
+   "vi": "bị kẹt xe",
+   "explain": "\"Be stuck\" là bị kẹt, không đi được.",
+   "example": "I'm stuck in traffic.",
+   "exampleVi": "Mình bị kẹt xe.",
    "collocations": [
-    "How long will it take?",
-    "How long are you staying?",
-    "won't be long"
+    "stuck in traffic",
+    "get stuck",
+    "a traffic jam"
+   ]
+  },
+  {
+   "w": "How long will you be?",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ lɔːŋ wɪl juː biː/",
+   "vi": "Bạn còn bao lâu nữa?",
+   "explain": "Hỏi người kia còn bao lâu mới tới hoặc xong việc.",
+   "example": "How long will you be?",
+   "exampleVi": "Bạn còn bao lâu nữa?",
+   "collocations": [
+    "how long will it take",
+    "how long are you",
+    "how much longer"
    ]
   },
   {
    "w": "No rush",
-   "pos": "phrase",
-   "ipa": "/ˌnoʊ ˈrʌʃ/",
-   "vi": "cứ từ từ, không vội",
-   "explain": "Nói ngắn gọn rằng người kia không cần vội.",
-   "example": "Send me the photos tonight or tomorrow. No rush.",
-   "exampleVi": "Tối nay hay mai gửi ảnh cho mình cũng được. Không vội.",
+   "pos": "response",
+   "ipa": "/noʊ rʌʃ/",
+   "vi": "Cứ từ từ",
+   "explain": "Nói để người kia không phải vội.",
+   "example": "No rush.",
+   "exampleVi": "Cứ từ từ.",
    "collocations": [
     "no rush",
-    "no hurry",
-    "in a rush"
+    "take your time",
+    "no hurry"
    ]
   },
   {
-   "w": "go ahead and start without me",
-   "pos": "phrase",
-   "ipa": "/ˌɡoʊ əˈhed ən ˈstɑːrt wɪˈðaʊt miː/",
-   "vi": "cứ bắt đầu trước, đừng đợi tôi",
-   "explain": "'Go ahead and + động từ' để bảo người khác cứ làm việc đó, không cần chờ mình.",
-   "example": "Dinner is ready? Go ahead and start without me.",
-   "exampleVi": "Cơm xong rồi à? Mọi người cứ ăn trước, đừng đợi mình.",
+   "w": "go ahead",
+   "pos": "phrasal verb",
+   "ipa": "/ˌɡoʊ əˈhed/",
+   "vi": "cứ làm trước đi",
+   "explain": "\"Go ahead and + V\" là cứ làm đi, đừng chờ; cũng dùng để cho phép.",
+   "example": "No, go ahead and start without me.",
+   "exampleVi": "Không, bạn cứ vào trước đi, đừng đợi mình.",
    "collocations": [
     "go ahead and eat",
-    "start without me",
-    "don't wait for me"
+    "go ahead without me",
+    "go ahead, ask"
    ]
   },
   {
    "w": "front desk",
-   "pos": "noun",
-   "ipa": "/ˌfrʌnt ˈdesk/",
+   "pos": "collocation",
+   "ipa": "/frʌnt desk/",
    "vi": "quầy lễ tân",
-   "explain": "Quầy ở lối vào khách sạn, bảo tàng, văn phòng để đón khách.",
-   "example": "Please leave your key at the front desk.",
-   "exampleVi": "Vui lòng để chìa khóa ở quầy lễ tân.",
+   "explain": "Quầy tiếp khách ở khách sạn, bảo tàng, văn phòng.",
+   "example": "Leave it at the front desk.",
+   "exampleVi": "Để vé ở quầy lễ tân nhé.",
    "collocations": [
     "at the front desk",
-    "ask at the front desk",
+    "call the front desk",
     "reception"
    ]
   },
   {
-   "w": "I'll meet you inside",
-   "pos": "phrase",
-   "ipa": "/aɪl ˈmiːt juː ɪnˈsaɪd/",
-   "vi": "mình gặp nhau bên trong nhé",
-   "explain": "Hẹn gặp người kia bên trong tòa nhà thay vì đợi ở ngoài.",
-   "example": "It's cold. Go in and I'll meet you inside.",
-   "exampleVi": "Lạnh lắm. Bạn vào trước đi, mình gặp bên trong.",
-   "collocations": [
-    "meet you there",
-    "meet you outside",
-    "meet at the entrance"
-   ]
-  },
-  {
-   "w": "I'm on my way",
-   "pos": "phrase",
-   "ipa": "/aɪm ɑːn maɪ ˈweɪ/",
-   "vi": "tôi đang đến",
-   "explain": "Báo là mình đang trên đường tới.",
-   "example": "I'm on my way. I'll be there in ten minutes.",
-   "exampleVi": "Mình đang tới. Mười phút nữa mình đến.",
-   "collocations": [
-    "on my way",
-    "on the way",
-    "on my way home"
-   ]
-  },
-  {
-   "w": "Sorry to keep you waiting",
-   "pos": "phrase",
-   "ipa": "/ˈsɑːri tə ˈkiːp juː ˈweɪtɪŋ/",
-   "vi": "xin lỗi đã để bạn chờ",
-   "explain": "Câu xin lỗi khi mình làm người khác phải đợi.",
-   "example": "Sorry to keep you waiting. I couldn't find a parking space.",
-   "exampleVi": "Xin lỗi để bạn chờ. Mình không tìm được chỗ đỗ xe.",
-   "collocations": [
-    "keep someone waiting",
-    "sorry for the wait",
-    "thanks for waiting"
-   ]
-  },
-  {
-   "w": "on me",
-   "pos": "phrase",
-   "ipa": "/ˈɑːn miː/",
-   "vi": "tôi trả, tôi mời",
-   "explain": "'Something is on me' nghĩa là mình sẽ trả tiền món đó.",
-   "example": "Put your wallet away. Lunch is on me today.",
-   "exampleVi": "Cất ví đi. Hôm nay bữa trưa mình mời.",
+   "w": "is on me",
+   "pos": "expression",
+   "ipa": "/ɪz ɑːn miː/",
+   "vi": "mình mời, mình trả",
+   "explain": "\"It's on me\" là mình bao, mình trả tiền.",
+   "example": "Coffee after is on me!",
+   "exampleVi": "Lát xem xong mình mời cà phê nhé!",
    "collocations": [
     "it's on me",
-    "drinks are on me",
+    "lunch is on me",
     "my treat"
    ]
   }

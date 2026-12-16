@@ -133,59 +133,154 @@
  ],
  "vocab": [
   {
-   "w": "That's fair.",
-   "pos": "response",
-   "ipa": "/ðæts ˈfer/",
-   "vi": "anh/chị nói đúng, vậy là hợp lý",
-   "explain": "Chấp nhận một lời phê bình hay nhận xét mà không phòng thủ.",
-   "example": "You think my presentation was too long? That's fair.",
-   "exampleVi": "Anh thấy bài thuyết trình của em dài quá à? Anh nói đúng.",
+   "w": "thorough",
+   "pos": "adjective",
+   "ipa": "/ˈθɜːroʊ/",
+   "vi": "kỹ lưỡng, chu đáo",
+   "explain": "Làm việc cẩn thận, đầy đủ từng chi tiết; hay dùng khi nhận xét, khen công việc. Đừng nhầm với 'through' /θruː/.",
+   "example": "Your reports are always on time and very thorough.",
+   "exampleVi": "Báo cáo của em lúc nào cũng đúng hạn và rất kỹ lưỡng.",
    "collocations": [
-    "fair comment",
-    "fair point",
-    "that seems fair"
+    "very thorough",
+    "a thorough check",
+    "thoroughly prepared"
    ]
   },
   {
-   "w": "Could you give me an example?",
-   "pos": "question",
-   "ipa": "/kʊd ju ˈɡɪv mi ən ɪɡˈzæmpəl/",
-   "vi": "anh/chị cho tôi một ví dụ được không?",
-   "explain": "Đề nghị người góp ý nói cụ thể hơn để mình hiểu và sửa được.",
-   "example": "You said my emails are unclear. Could you give me an example?",
-   "exampleVi": "Anh nói email của em chưa rõ ràng. Anh cho em một ví dụ được không?",
+   "w": "spotted",
+   "pos": "verb",
+   "ipa": "/ˈspɑːtɪd/",
+   "vi": "phát hiện ra, nhận ra",
+   "explain": "Quá khứ của 'spot': nhìn thấy, phát hiện điều khó thấy như lỗi, vấn đề; thân mật hơn 'notice', 'identify'.",
+   "example": "In the budget meeting last month, you'd already spotted the problem with the forecast, but Tom ended up presenting it.",
+   "exampleVi": "Trong cuộc họp ngân sách tháng trước, em đã phát hiện ra vấn đề trong bản dự báo rồi, vậy mà cuối cùng Tom lại là người trình bày.",
    "collocations": [
-    "a specific example",
-    "for example",
-    "give an example of"
+    "spot a problem",
+    "spot a mistake",
+    "well spotted"
+   ]
+  },
+  {
+   "w": "forecast",
+   "pos": "noun",
+   "ipa": "/ˈfɔːrkæst/",
+   "vi": "bản dự báo (số liệu)",
+   "explain": "Dự đoán về doanh thu, chi phí trong công việc; cũng dùng cho thời tiết (weather forecast).",
+   "example": "In the budget meeting last month, you'd already spotted the problem with the forecast, but Tom ended up presenting it.",
+   "exampleVi": "Trong cuộc họp ngân sách tháng trước, em đã phát hiện ra vấn đề trong bản dự báo rồi, vậy mà cuối cùng Tom lại là người trình bày.",
+   "collocations": [
+    "a sales forecast",
+    "a budget forecast",
+    "the weather forecast"
+   ]
+  },
+  {
+   "w": "assumed",
+   "pos": "verb",
+   "ipa": "/əˈsuːmd/",
+   "vi": "đã cho rằng, mặc định nghĩ là",
+   "explain": "Tin một điều là đúng mà không kiểm tra; thường hàm ý suy nghĩ đó hóa ra sai.",
+   "example": "I guess I assumed it didn't matter who said it.",
+   "exampleVi": "Chắc em nghĩ là ai nói cũng như nhau thôi.",
+   "collocations": [
+    "assume that",
+    "I assumed so",
+    "don't assume"
+   ]
+  },
+  {
+   "w": "responsibility",
+   "pos": "noun",
+   "ipa": "/rɪˌspɑːnsəˈbɪləti/",
+   "vi": "trách nhiệm",
+   "explain": "Nghĩa vụ và quyền quyết định trong công việc; 'more responsibility' thường ngầm ý muốn được thăng tiến.",
+   "example": "I've been in this role for three years now, and I'd like more responsibility.",
+   "exampleVi": "Em làm vị trí này được ba năm rồi, và em muốn nhận thêm trách nhiệm.",
+   "collocations": [
+    "take on more responsibility",
+    "take responsibility for",
+    "my responsibility"
+   ]
+  },
+  {
+   "w": "direct",
+   "pos": "adjective",
+   "ipa": "/dəˈrekt/",
+   "vi": "thẳng thắn",
+   "explain": "Nói thẳng điều mình nghĩ, không vòng vo; tùy văn hóa có thể là lời khen hoặc ngầm chê là hơi thô.",
+   "example": "I appreciate you being so direct with me.",
+   "exampleVi": "Em rất quý việc anh nói thẳng với em như vậy.",
+   "collocations": [
+    "be direct with someone",
+    "a direct answer",
+    "direct feedback"
+   ]
+  },
+  {
+   "w": "work on",
+   "pos": "phrasal verb",
+   "ipa": "/ˈwɜːrk ɑːn/",
+   "vi": "cải thiện, rèn luyện thêm",
+   "explain": "Trong đánh giá nhân viên, 'an area to work on' là điểm cần cải thiện, cách nói nhẹ nhàng thay cho 'điểm yếu'.",
+   "example": "The one area I'd like you to work on is meetings.",
+   "exampleVi": "Có một điểm anh muốn em cải thiện là trong các cuộc họp.",
+   "collocations": [
+    "an area to work on",
+    "work on your skills",
+    "work on it"
+   ]
+  },
+  {
+   "w": "jump in",
+   "pos": "phrasal verb",
+   "ipa": "/ˌdʒʌmp ˈɪn/",
+   "vi": "chen vào (cuộc nói chuyện)",
+   "explain": "Xen vào để phát biểu khi người khác đang nói; 'Can I jump in here?' là cách xin chen lời lịch sự.",
+   "example": "I do find it hard to jump in when everyone's talking.",
+   "exampleVi": "Em thấy khó chen vào khi mọi người đang nói.",
+   "collocations": [
+    "jump in with an idea",
+    "can I jump in here?"
+   ]
+  },
+  {
+   "w": "ended up",
+   "pos": "phrasal verb",
+   "ipa": "/ˈendɪd ʌp/",
+   "vi": "rốt cuộc, cuối cùng lại",
+   "explain": "Diễn tả kết quả cuối cùng, thường không như dự định; theo sau là V-ing hoặc một địa điểm.",
+   "example": "In the budget meeting last month, you'd already spotted the problem with the forecast, but Tom ended up presenting it.",
+   "exampleVi": "Trong cuộc họp ngân sách tháng trước, em đã phát hiện ra vấn đề trong bản dự báo rồi, vậy mà cuối cùng Tom lại là người trình bày.",
+   "collocations": [
+    "end up doing",
+    "end up in",
+    "end up paying"
    ]
   },
   {
    "w": "I take your point",
    "pos": "expression",
    "ipa": "/aɪ ˈteɪk jʊr ˈpɔɪnt/",
-   "vi": "tôi hiểu ý anh/chị",
-   "explain": "Thừa nhận lý lẽ của người kia là đúng, thường dùng trong môi trường trang trọng.",
-   "example": "I take your point about the cost, but the cheaper option won't last.",
-   "exampleVi": "Tôi hiểu ý anh về chi phí, nhưng phương án rẻ hơn sẽ không bền.",
+   "vi": "tôi hiểu ý anh/chị, anh/chị nói có lý",
+   "explain": "Thừa nhận lý lẽ của người khác một cách lịch sự, hay dùng nơi công sở; có thể nối 'but...' để nêu ý riêng.",
+   "example": "I take your point.",
+   "exampleVi": "Em hiểu ý anh.",
    "collocations": [
     "point taken",
-    "a valid point",
-    "see your point"
+    "I see your point"
    ]
   },
   {
-   "w": "I'd like more responsibility",
-   "pos": "sentence pattern",
-   "ipa": "/aɪd ˈlaɪk mɔːr rɪˌspɑːnsəˈbɪləti/",
-   "vi": "tôi muốn nhận thêm trách nhiệm",
-   "explain": "Cách nói rõ ràng, chủ động về mong muốn phát triển trong công việc.",
-   "example": "I enjoy my job, but I'd like more responsibility next year.",
-   "exampleVi": "Tôi thích công việc của mình, nhưng năm tới tôi muốn nhận thêm trách nhiệm.",
+   "w": "bring something up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌbrɪŋ ˈsʌmθɪŋ ˈʌp/",
+   "vi": "nêu ra, đề cập (một chuyện)",
+   "explain": "Đưa một chủ đề vào cuộc trò chuyện; 'Can I bring something up?' là cách mở lời lịch sự.",
+   "example": "Actually, while we're talking about my career, can I bring something up?",
+   "exampleVi": "À, nhân tiện đang nói về sự nghiệp, em xin nêu một chuyện được không ạ?",
    "collocations": [
-    "take on responsibility",
-    "be responsible for",
-    "a position of responsibility"
+    "bring up an issue",
+    "bring it up in the meeting"
    ]
   },
   {
@@ -193,41 +288,26 @@
    "pos": "sentence pattern",
    "ipa": "/ˌwʌt wʊd ɪt ˈteɪk tə/",
    "vi": "cần những gì để...",
-   "explain": "Hỏi về điều kiện cụ thể để đạt được một mục tiêu, như thăng chức hay tăng lương.",
-   "example": "What would it take to get a raise this year?",
-   "exampleVi": "Cần những gì để được tăng lương trong năm nay ạ?",
+   "explain": "Hỏi điều kiện cần có để đạt một mục tiêu; cách hỏi khéo khi bàn thăng tiến, tăng lương.",
+   "example": "What would it take to move up to team lead?",
+   "exampleVi": "Em cần làm gì để lên được trưởng nhóm ạ?",
    "collocations": [
-    "what does it take",
-    "it takes time",
-    "whatever it takes"
-   ]
-  },
-  {
-   "w": "Can we set a timeline",
-   "pos": "question",
-   "ipa": "/kən wi ˌset ə ˈtaɪmlaɪn/",
-   "vi": "mình đặt ra mốc thời gian được không",
-   "explain": "Đề nghị có thời hạn rõ ràng để mục tiêu không bị trì hoãn mãi.",
-   "example": "The plan sounds good. Can we set a timeline for each step?",
-   "exampleVi": "Kế hoạch nghe ổn đấy. Mình đặt mốc thời gian cho từng bước được không?",
-   "collocations": [
-    "a tight timeline",
-    "agree on a timeline",
-    "stick to the timeline"
+    "what would it take to get promoted",
+    "move up to"
    ]
   },
   {
    "w": "put your name forward",
-   "pos": "phrasal expression",
+   "pos": "idiom",
    "ipa": "/ˈpʊt jʊr ˈneɪm ˈfɔːrwərd/",
    "vi": "đề cử bạn",
-   "explain": "Đưa tên ai đó vào danh sách được xem xét cho một vị trí hay cơ hội.",
-   "example": "There's a training course in Singapore. Should I put your name forward?",
-   "exampleVi": "Có khóa đào tạo ở Singapore. Tôi đề cử em nhé?",
+   "explain": "Giới thiệu ai đó làm ứng viên cho một vị trí hay cơ hội; 'put yourself forward' là tự ứng cử.",
+   "example": "If it goes well, I'll put your name forward when the next lead position opens up.",
+   "exampleVi": "Nếu suôn sẻ, anh sẽ đề cử em khi có vị trí trưởng nhóm tiếp theo.",
    "collocations": [
     "put someone forward",
-    "nominate someone",
-    "recommend someone for"
+    "put yourself forward",
+    "a position opens up"
    ]
   },
   {
@@ -235,13 +315,12 @@
    "pos": "idiom",
    "ipa": "/ˌtʌtʃ ˈbeɪs/",
    "vi": "trao đổi lại, cập nhật với nhau",
-   "explain": "Liên lạc lại ngắn gọn để kiểm tra tình hình, hay dùng ở nơi làm việc.",
-   "example": "I'll touch base with the client on Monday.",
-   "exampleVi": "Thứ Hai tôi sẽ trao đổi lại với khách hàng.",
+   "explain": "Cách nói công sở: liên lạc lại ngắn gọn để cập nhật tình hình.",
+   "example": "Let's touch base in three months and see how it's going.",
+   "exampleVi": "Ba tháng nữa mình trao đổi lại xem tình hình thế nào nhé.",
    "collocations": [
-    "touch base with someone",
-    "check in with",
-    "follow up on"
+    "touch base next week",
+    "touch base with someone"
    ]
   }
  ],

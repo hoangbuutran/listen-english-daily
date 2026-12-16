@@ -142,101 +142,73 @@
  ],
  "vocab": [
   {
-   "w": "where the time goes",
-   "pos": "phrase",
-   "ipa": "/wer ðə taɪm ɡoʊz/",
-   "vi": "thời gian bị tiêu tốn vào đâu",
-   "explain": "Cách nói khi phân tích một request chậm để xem từng phần chiếm bao nhiêu thời gian.",
-   "example": "Before tuning anything, add tracing so you can see where the time goes.",
-   "exampleVi": "Trước khi tối ưu gì đó, hãy thêm tracing để thấy thời gian bị tiêu vào đâu.",
+   "w": "propose",
+   "pos": "verb",
+   "ipa": "/prəˈpoʊz/",
+   "vi": "đề xuất",
+   "explain": "'Propose + V-ing' là đề xuất làm gì; danh từ 'proposal'. Nghĩa khác: cầu hôn.",
+   "example": "I was going to propose caching the whole response in Redis.",
+   "exampleVi": "Em định đề xuất cache nguyên response vào Redis.",
    "collocations": [
-    "find out where the time goes",
-    "see where the time goes",
-    "show where the time goes"
+    "propose a solution",
+    "propose caching",
+    "write a proposal"
    ]
   },
   {
-   "w": "one after another",
-   "pos": "phrase",
-   "ipa": "/wʌn ˈæftər əˈnʌðər/",
-   "vi": "lần lượt từng cái một",
-   "explain": "Thực hiện tuần tự, cái sau chỉ bắt đầu khi cái trước đã xong.",
-   "example": "The migration scripts run one after another, so a slow one delays the rest.",
-   "exampleVi": "Các script migration chạy lần lượt, nên một script chậm sẽ làm chậm các script còn lại.",
+   "w": "trace",
+   "pos": "noun",
+   "ipa": "/treɪs/",
+   "vi": "trace, bản ghi đường đi của một request",
+   "explain": "Trong distributed tracing, một trace cho thấy request tốn bao nhiêu thời gian ở từng service (span).",
+   "example": "Have you opened a trace for one of the slow requests?",
+   "exampleVi": "Em đã mở trace của một request chậm nào chưa?",
    "collocations": [
-    "run one after another",
-    "fail one after another",
-    "called one after another"
-   ]
-  },
-  {
-   "w": "in parallel",
-   "pos": "phrase",
-   "ipa": "/ɪn ˈpærəlel/",
-   "vi": "song song, cùng lúc",
-   "explain": "Nhiều việc được thực hiện đồng thời thay vì chờ nhau.",
-   "example": "The test suite runs in parallel on four machines.",
-   "exampleVi": "Bộ test chạy song song trên bốn máy.",
-   "collocations": [
-    "run in parallel",
-    "work in parallel",
-    "process in parallel"
+    "open a trace",
+    "distributed tracing",
+    "trace ID"
    ]
   },
   {
    "w": "starve",
    "pos": "verb",
    "ipa": "/stɑːrv/",
-   "vi": "làm thiếu tài nguyên, bỏ đói",
-   "explain": "Khiến một phần khác của hệ thống không có đủ thread, CPU hay connection để chạy.",
-   "example": "A few slow batch jobs can starve the web requests of database connections.",
-   "exampleVi": "Vài job batch chậm có thể làm các web request thiếu connection database.",
+   "vi": "làm đói (thread, tài nguyên)",
+   "explain": "Nghĩa gốc là chết đói; trong lập trình là làm task khác không lấy được thread/CPU để chạy.",
+   "example": "Blocking HTTP calls in there can starve everything else that shares it.",
+   "exampleVi": "Nhét các lời gọi HTTP blocking vào đó có thể làm mọi thứ khác dùng chung pool bị đói thread.",
    "collocations": [
-    "starve other tasks",
+    "thread starvation",
     "starve the pool",
-    "be starved of resources"
+    "starved of resources"
    ]
   },
   {
    "w": "floor",
    "pos": "noun",
    "ipa": "/flɔːr/",
-   "vi": "mức sàn, giới hạn dưới",
-   "explain": "Mức thấp nhất mà một giá trị (như latency) không thể giảm xuống dưới được.",
-   "example": "The network round trip sets a floor on how fast this call can ever be.",
-   "exampleVi": "Thời gian đi về qua network đặt ra mức sàn cho tốc độ của lời gọi này.",
+   "vi": "mức sàn, mức thấp nhất có thể",
+   "explain": "Nghĩa gốc là sàn nhà; ở đây là thời gian tối thiểu không thể thấp hơn. Ngược lại là 'ceiling'.",
+   "example": "But then recommendations at two fifty becomes our floor, and sometimes it spikes to a full second.",
+   "exampleVi": "Nhưng khi đó recommendations với hai trăm năm mươi sẽ thành mức sàn của mình, mà có lúc nó vọt lên tới cả một giây.",
    "collocations": [
-    "set a floor",
     "latency floor",
-    "become the floor"
+    "price floor",
+    "ceiling"
    ]
   },
   {
-   "w": "nice to have",
-   "pos": "adjective phrase",
-   "ipa": "/naɪs tə hæv/",
-   "vi": "có thì tốt, không bắt buộc",
-   "explain": "Tính năng hữu ích nhưng nếu thiếu thì sản phẩm vẫn hoạt động được.",
-   "example": "Dark mode is nice to have, but the payment fix comes first.",
-   "exampleVi": "Dark mode thì có cũng tốt, nhưng sửa lỗi thanh toán phải làm trước.",
+   "w": "spikes",
+   "pos": "verb",
+   "ipa": "/spaɪks/",
+   "vi": "vọt lên đột ngột",
+   "explain": "Số liệu tăng nhanh trong thời gian ngắn rồi hạ; danh từ 'a spike' là một đỉnh nhọn.",
+   "example": "But then recommendations at two fifty becomes our floor, and sometimes it spikes to a full second.",
+   "exampleVi": "Nhưng khi đó recommendations với hai trăm năm mươi sẽ thành mức sàn của mình, mà có lúc nó vọt lên tới cả một giây.",
    "collocations": [
-    "a nice-to-have feature",
-    "just nice to have",
-    "nice to have, not essential"
-   ]
-  },
-  {
-   "w": "fall back to",
-   "pos": "phrasal verb",
-   "ipa": "/fɔːl bæk tuː/",
-   "vi": "chuyển sang phương án dự phòng",
-   "explain": "Khi cách chính thất bại hoặc quá chậm, dùng một giá trị hay cách xử lý thay thế.",
-   "example": "If the config server is down, the app will fall back to its local settings.",
-   "exampleVi": "Nếu config server bị sập, ứng dụng sẽ chuyển sang dùng cấu hình local.",
-   "collocations": [
-    "fall back to a default",
-    "fall back to the cache",
-    "fall back to an empty list"
+    "latency spikes",
+    "traffic spike",
+    "spike to a second"
    ]
   },
   {
@@ -244,27 +216,153 @@
    "pos": "adjective",
    "ipa": "/ˈmændətɔːri/",
    "vi": "bắt buộc",
-   "explain": "Phải có, không thể bỏ qua hay thay thế.",
-   "example": "Code review is mandatory for every change that touches payments.",
-   "exampleVi": "Code review là bắt buộc với mọi thay đổi liên quan tới thanh toán.",
+   "explain": "Phải có, không thể bỏ qua; ngược với 'optional' hoặc 'nice to have'.",
+   "example": "Pricing and inventory stay mandatory.",
+   "exampleVi": "Pricing và inventory thì vẫn bắt buộc.",
    "collocations": [
     "mandatory field",
-    "mandatory check",
-    "make it mandatory"
+    "mandatory review",
+    "optional"
+   ]
+  },
+  {
+   "w": "queuing",
+   "pos": "verb",
+   "ipa": "/ˈkjuːɪŋ/",
+   "vi": "xếp hàng chờ",
+   "explain": "Request phải chờ vì tài nguyên (connection, thread) đã dùng hết; cũng viết 'queueing'.",
+   "example": "With parallel calls, won't requests start queuing there?",
+   "exampleVi": "Khi gọi song song, request có bắt đầu phải xếp hàng ở đó không anh?",
+   "collocations": [
+    "requests start queuing",
+    "queuing delay",
+    "queue up"
    ]
   },
   {
    "w": "park",
    "pos": "verb",
    "ipa": "/pɑːrk/",
-   "vi": "tạm gác lại",
-   "explain": "Tạm thời để một ý tưởng hay chủ đề sang một bên, sẽ quay lại sau.",
-   "example": "Let's park the naming discussion and focus on the bug.",
-   "exampleVi": "Mình tạm gác chuyện đặt tên lại và tập trung vào con bug đã.",
+   "vi": "tạm gác lại (ý tưởng)",
+   "explain": "'Park an idea' là để sang một bên, chưa bỏ hẳn, sẽ xem lại sau.",
+   "example": "I'll park the Redis idea until we see the new numbers.",
+   "exampleVi": "Em sẽ tạm gác ý tưởng Redis lại cho tới khi có số liệu mới.",
    "collocations": [
-    "park an idea",
+    "park the idea",
     "park that for now",
-    "park the discussion"
+    "parking lot"
+   ]
+  },
+  {
+   "w": "so far",
+   "pos": "phrase",
+   "ipa": "/ˌsoʊ ˈfɑːr/",
+   "vi": "cho tới giờ",
+   "explain": "Hay đi với thì hiện tại hoàn thành: 'What have you tried so far?'.",
+   "example": "What have you tried so far?",
+   "exampleVi": "Em đã thử những gì rồi?",
+   "collocations": [
+    "so far, so good",
+    "tried so far",
+    "up to now"
+   ]
+  },
+  {
+   "w": "where the time goes",
+   "pos": "phrase",
+   "ipa": "/ˌwer ðə ˈtaɪm ɡoʊz/",
+   "vi": "thời gian bị tiêu vào đâu",
+   "explain": "Cách nói tự nhiên khi muốn đo xem phần nào làm chậm trước khi tối ưu.",
+   "example": "Maybe, but let's find out where the time goes first.",
+   "exampleVi": "Có thể, nhưng trước hết mình phải biết thời gian bị tiêu vào đâu đã.",
+   "collocations": [
+    "find out where the time goes",
+    "measure first",
+    "profile before optimizing"
+   ]
+  },
+  {
+   "w": "one after another",
+   "pos": "phrase",
+   "ipa": "/ˌwʌn ˌæftər əˈnʌðər/",
+   "vi": "lần lượt từng cái một",
+   "explain": "Chạy tuần tự, cái này xong mới tới cái kia; ngược với 'in parallel'.",
+   "example": "Then we call pricing, inventory, reviews and recommendations, one after another.",
+   "exampleVi": "Sau đó mình gọi pricing, inventory, reviews rồi recommendations, lần lượt từng cái một.",
+   "collocations": [
+    "one by one",
+    "sequentially",
+    "in sequence"
+   ]
+  },
+  {
+   "w": "depend on each other",
+   "pos": "phrase",
+   "ipa": "/dɪˌpend ɑːn iːtʃ ˈʌðər/",
+   "vi": "phụ thuộc vào nhau",
+   "explain": "Khi các lời gọi không phụ thuộc nhau thì có thể chạy song song.",
+   "example": "None of those calls depend on each other.",
+   "exampleVi": "Mấy lời gọi đó không phụ thuộc gì vào nhau.",
+   "collocations": [
+    "depend on the result",
+    "independent calls",
+    "dependency"
+   ]
+  },
+  {
+   "w": "in parallel",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈpærəlel/",
+   "vi": "song song, chạy cùng một lúc",
+   "explain": "Chạy cùng lúc nên tổng thời gian bằng cái chậm nhất chứ không phải tổng cộng.",
+   "example": "If we run them in parallel, we pay for the slowest one, not the sum.",
+   "exampleVi": "Nếu chạy song song, mình chỉ tốn thời gian bằng cái chậm nhất, chứ không phải tổng cộng.",
+   "collocations": [
+    "run in parallel",
+    "parallel calls",
+    "in parallel with"
+   ]
+  },
+  {
+   "w": "Careful there",
+   "pos": "expression",
+   "ipa": "/ˈkerfəl ðer/",
+   "vi": "Cẩn thận chỗ đó",
+   "explain": "Lời nhắc nhanh khi người kia sắp đi vào một cái bẫy kỹ thuật.",
+   "example": "Careful there.",
+   "exampleVi": "Cẩn thận chỗ đó.",
+   "collocations": [
+    "be careful with",
+    "watch out",
+    "careful with that"
+   ]
+  },
+  {
+   "w": "nice to have",
+   "pos": "expression",
+   "ipa": "/ˈnaɪs tə ˌhæv/",
+   "vi": "có thì tốt (không bắt buộc)",
+   "explain": "Tính năng không thiết yếu; ngược với 'must-have'. Dùng khi ưu tiên phạm vi.",
+   "example": "Recommendations are nice to have, so give that call a two-hundred-millisecond timeout and fall back to an empty list.",
+   "exampleVi": "Recommendations chỉ là phần có thì tốt, nên em đặt timeout hai trăm mili giây cho lời gọi đó và fallback về danh sách rỗng.",
+   "collocations": [
+    "a nice-to-have",
+    "must-have",
+    "nice to have, not critical"
+   ]
+  },
+  {
+   "w": "fall back to",
+   "pos": "phrasal verb",
+   "ipa": "/ˌfɔːl ˈbæk tə/",
+   "vi": "fallback về, dùng phương án dự phòng",
+   "explain": "Khi cách chính thất bại thì dùng giá trị/cách dự phòng; danh từ là 'fallback'.",
+   "example": "Recommendations are nice to have, so give that call a two-hundred-millisecond timeout and fall back to an empty list.",
+   "exampleVi": "Recommendations chỉ là phần có thì tốt, nên em đặt timeout hai trăm mili giây cho lời gọi đó và fallback về danh sách rỗng.",
+   "collocations": [
+    "fall back to a default",
+    "fallback value",
+    "fall back to the cache"
    ]
   }
  ],

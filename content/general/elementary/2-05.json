@@ -97,129 +97,199 @@
  ],
  "vocab": [
   {
+   "w": "jacket",
+   "pos": "noun",
+   "ipa": "/ˈdʒækɪt/",
+   "vi": "áo khoác",
+   "explain": "Áo khoác ngắn hoặc vừa; áo khoác dày dài thường gọi là 'coat'.",
+   "example": "Yes, I'm looking for a blue jacket.",
+   "exampleVi": "Có, tôi đang tìm một chiếc áo khoác màu xanh dương.",
+   "collocations": [
+    "a blue jacket",
+    "a leather jacket",
+    "put on a jacket"
+   ]
+  },
+  {
+   "w": "size",
+   "pos": "noun",
+   "ipa": "/saɪz/",
+   "vi": "cỡ, kích cỡ",
+   "explain": "Hỏi cỡ quần áo: 'What size are you?'; các cỡ: small, medium, large.",
+   "example": "What size are you?",
+   "exampleVi": "Anh mặc cỡ nào?",
+   "collocations": [
+    "a larger size",
+    "size medium",
+    "the wrong size"
+   ]
+  },
+  {
+   "w": "medium",
+   "pos": "noun",
+   "ipa": "/ˈmiːdiəm/",
+   "vi": "cỡ vừa (cỡ M)",
+   "explain": "'I'm a medium' là tôi mặc cỡ M; 'a large' là cỡ L.",
+   "example": "I'm a medium, but sometimes I wear a large.",
+   "exampleVi": "Tôi mặc cỡ vừa, nhưng đôi khi mặc cỡ lớn.",
+   "collocations": [
+    "a medium",
+    "a large",
+    "a small"
+   ]
+  },
+  {
+   "w": "tight",
+   "pos": "adjective",
+   "ipa": "/taɪt/",
+   "vi": "chật, bó",
+   "explain": "Quần áo quá nhỏ thì 'tight', quá rộng thì 'loose'.",
+   "example": "It's a little tight.",
+   "exampleVi": "Hơi chật một chút.",
+   "collocations": [
+    "a little tight",
+    "too tight",
+    "tight jeans"
+   ]
+  },
+  {
+   "w": "fit",
+   "pos": "verb",
+   "ipa": "/fɪt/",
+   "vi": "vừa (kích cỡ)",
+   "explain": "'Fit' nói về kích cỡ vừa người; 'suit' là hợp, trông đẹp.",
+   "example": "How does it fit?",
+   "exampleVi": "Anh mặc có vừa không?",
+   "collocations": [
+    "fit well",
+    "doesn't fit",
+    "fit perfectly"
+   ]
+  },
+  {
+   "w": "price tag",
+   "pos": "noun",
+   "ipa": "/ˈpraɪs tæɡ/",
+   "vi": "nhãn giá",
+   "explain": "Nhãn ghi giá gắn trên hàng hóa.",
+   "example": "Let me cut off the price tag for you.",
+   "exampleVi": "Để tôi cắt nhãn giá cho anh.",
+   "collocations": [
+    "cut off the price tag",
+    "check the price tag",
+    "a high price tag"
+   ]
+  },
+  {
    "w": "I'm looking for",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/aɪm ˈlʊkɪŋ fɔːr/",
    "vi": "tôi đang tìm",
-   "explain": "Nói với nhân viên cửa hàng mình cần mua gì.",
-   "example": "Excuse me, I'm looking for running shoes.",
-   "exampleVi": "Xin lỗi, tôi đang tìm giày chạy bộ.",
+   "explain": "Câu mở đầu tự nhiên khi vào cửa hàng: I'm looking for + món đồ.",
+   "example": "Yes, I'm looking for a blue jacket.",
+   "exampleVi": "Có, tôi đang tìm một chiếc áo khoác màu xanh dương.",
    "collocations": [
-    "I'm looking for...",
-    "I'm just looking.",
-    "look for"
+    "I'm looking for a gift",
+    "looking for a size",
+    "Can I help you find something?"
    ]
   },
   {
-   "w": "What size are you",
-   "pos": "question phrase",
-   "ipa": "/wʌt ˈsaɪz ɑːr juː/",
-   "vi": "anh/chị mặc cỡ nào",
-   "explain": "Hỏi cỡ quần áo hoặc giày của khách.",
-   "example": "These shirts are quite small. What size are you?",
-   "exampleVi": "Áo này may hơi nhỏ. Anh mặc cỡ nào?",
-   "collocations": [
-    "What size are you?",
-    "a medium",
-    "in my size"
-   ]
-  },
-  {
-   "w": "How about this one",
-   "pos": "question phrase",
+   "w": "How about this one?",
+   "pos": "sentence pattern",
    "ipa": "/haʊ əˈbaʊt ˈðɪs wʌn/",
-   "vi": "cái này thì sao",
-   "explain": "Gợi ý một món khác cho người kia xem.",
-   "example": "You don't like the red bag? How about this one?",
-   "exampleVi": "Bạn không thích cái túi đỏ à? Cái này thì sao?",
+   "vi": "anh thấy cái này thế nào?",
+   "explain": "Dùng để gợi ý một món khác; 'How about + danh từ/V-ing'.",
+   "example": "How about this one?",
+   "exampleVi": "Anh thấy chiếc này thế nào?",
    "collocations": [
-    "How about this one?",
-    "What about...?",
-    "this one or that one"
+    "How about that one?",
+    "How about a coffee?",
+    "What about this one?"
    ]
   },
   {
    "w": "try it on",
    "pos": "phrasal verb",
-   "ipa": "/ˈtraɪ ɪt ˌɑːn/",
+   "ipa": "/ˌtraɪ ɪt ˈɑːn/",
    "vi": "mặc thử",
-   "explain": "\"try on\" = mặc thử; khi dùng \"it/them\" thì đặt ở giữa: \"try it on\".",
-   "example": "I love this dress. Do you mind if I try it on?",
-   "exampleVi": "Mình thích chiếc váy này. Mình mặc thử nhé?",
+   "explain": "Đại từ (it/them) phải đứng giữa: try it on, không nói 'try on it'.",
+   "example": "Can I try it on?",
+   "exampleVi": "Tôi mặc thử được không?",
    "collocations": [
-    "try it on",
-    "try on shoes",
-    "try them on"
+    "try on a jacket",
+    "try them on",
+    "fitting room"
    ]
   },
   {
-   "w": "a little tight",
-   "pos": "adjective phrase",
-   "ipa": "/ə ˌlɪtəl ˈtaɪt/",
-   "vi": "hơi chật",
-   "explain": "Nói quần áo, giày hơi nhỏ so với người.",
-   "example": "These jeans are a little tight. I need a bigger pair.",
-   "exampleVi": "Quần jean này hơi chật. Mình cần cỡ lớn hơn.",
+   "w": "fitting rooms",
+   "pos": "collocation",
+   "ipa": "/ˈfɪtɪŋ ruːmz/",
+   "vi": "phòng thử đồ",
+   "explain": "Phòng thử quần áo trong cửa hàng; tiếng Mỹ cũng nói 'dressing room'.",
+   "example": "The fitting rooms are over there, next to the shoes.",
+   "exampleVi": "Phòng thử đồ ở đằng kia, cạnh khu giày.",
    "collocations": [
-    "a little tight",
-    "too loose",
-    "a bit big"
+    "fitting room",
+    "dressing room",
+    "over there"
    ]
   },
   {
-   "w": "a larger size",
-   "pos": "noun phrase",
-   "ipa": "/ə ˌlɑːrdʒər ˈsaɪz/",
-   "vi": "cỡ lớn hơn",
-   "explain": "Dùng khi hỏi đổi cỡ: \"Do you have a larger size?\"",
-   "example": "This shirt is too small. Do you have it in a larger size?",
-   "exampleVi": "Áo này nhỏ quá. Chị có cỡ lớn hơn không?",
+   "w": "How much is it?",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ ˈmʌtʃ ɪz ɪt/",
+   "vi": "cái này giá bao nhiêu?",
+   "explain": "Câu hỏi giá cơ bản; số nhiều: 'How much are they?'.",
+   "example": "How much is it?",
+   "exampleVi": "Cái này giá bao nhiêu?",
    "collocations": [
-    "a larger size",
-    "a smaller size",
-    "in my size"
+    "How much are they?",
+    "How much does it cost?",
+    "What's the price?"
    ]
   },
   {
-   "w": "How does it fit",
-   "pos": "question phrase",
-   "ipa": "/haʊ dʌz ɪt ˈfɪt/",
-   "vi": "mặc có vừa không",
-   "explain": "Hỏi người đang thử đồ thấy có vừa người không.",
-   "example": "Nice jacket! How does it fit around the shoulders?",
-   "exampleVi": "Áo khoác đẹp đấy! Phần vai mặc có vừa không?",
-   "collocations": [
-    "How does it fit?",
-    "fit well",
-    "It fits perfectly."
-   ]
-  },
-  {
-   "w": "ten percent off",
-   "pos": "adjective phrase",
-   "ipa": "/ˌten pərˈsent ˈɔːf/",
-   "vi": "giảm mười phần trăm",
-   "explain": "Dùng \"... percent off\" để nói mức giảm giá.",
-   "example": "All the shoes are ten percent off this weekend.",
-   "exampleVi": "Cuối tuần này tất cả giày đều giảm mười phần trăm.",
+   "w": "percent off",
+   "pos": "collocation",
+   "ipa": "/pərˈsent ˈɔːf/",
+   "vi": "giảm ... phần trăm",
+   "explain": "Cách nói giảm giá: ten percent off, half off.",
+   "example": "It's sixty dollars, but today it's ten percent off.",
+   "exampleVi": "Giá sáu mươi đô la, nhưng hôm nay được giảm mười phần trăm.",
    "collocations": [
     "ten percent off",
-    "half price",
+    "half off",
     "on sale"
    ]
   },
   {
    "w": "I'll take it",
-   "pos": "expression",
+   "pos": "response",
    "ipa": "/aɪl ˈteɪk ɪt/",
    "vi": "tôi lấy cái này",
-   "explain": "Câu quyết định mua món hàng.",
-   "example": "It's perfect, and the price is good. I'll take it.",
-   "exampleVi": "Nó hoàn hảo, giá lại tốt. Tôi lấy cái này.",
+   "explain": "Câu quyết định mua hàng; số nhiều: 'I'll take them'.",
+   "example": "Great, I'll take it.",
+   "exampleVi": "Tuyệt, tôi lấy cái này.",
    "collocations": [
-    "I'll take it.",
-    "I'll take two.",
-    "I'll think about it."
+    "I'll take them",
+    "I'll take two",
+    "I'll think about it"
+   ]
+  },
+  {
+   "w": "Good idea",
+   "pos": "response",
+   "ipa": "/ˌɡʊd aɪˈdiːə/",
+   "vi": "ý hay đấy",
+   "explain": "Câu đáp ngắn khi đồng ý với đề xuất của người khác.",
+   "example": "Good idea.",
+   "exampleVi": "Ý hay đấy.",
+   "collocations": [
+    "That's a good idea",
+    "Great idea",
+    "Not a bad idea"
    ]
   }
  ],

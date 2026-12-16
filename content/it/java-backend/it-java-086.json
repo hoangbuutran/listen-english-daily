@@ -132,126 +132,210 @@
    "w": "bother",
    "pos": "verb",
    "ipa": "/ˈbɑːðər/",
-   "vi": "làm khó chịu, làm băn khoăn",
-   "explain": "Khiến ai đó lo lắng hoặc thấy không ổn.",
-   "example": "What bothers me is that the error only appears on Mondays.",
-   "exampleVi": "Điều làm mình băn khoăn là lỗi chỉ xuất hiện vào thứ Hai.",
+   "vi": "làm băn khoăn, làm thấy không ổn",
+   "explain": "'X bothers me' là X khiến tôi khó chịu, lấn cấn; 'Don't bother' là khỏi phải làm.",
+   "example": "It works, but two things bother me.",
+   "exampleVi": "Nó chạy được, nhưng có hai chuyện làm em thấy không ổn.",
    "collocations": [
-    "it bothers me that",
-    "what bothers me",
-    "don't let it bother you"
+    "two things bother me",
+    "sorry to bother you",
+    "don't bother"
    ]
   },
   {
-   "w": "fat jar",
-   "pos": "noun phrase",
-   "ipa": "/fæt dʒɑːr/",
-   "vi": "fat jar, file jar chứa cả dependency",
-   "explain": "File jar chạy được, đóng gói cả code của mình lẫn toàn bộ thư viện phụ thuộc.",
-   "example": "The fat jar is easy to run anywhere, but it is not ideal for image layers.",
-   "exampleVi": "Fat jar dễ chạy ở bất cứ đâu, nhưng không lý tưởng cho các layer của image.",
+   "w": "upload",
+   "pos": "verb",
+   "ipa": "/ˌʌpˈloʊd/",
+   "vi": "tải lên",
+   "explain": "Đẩy dữ liệu từ máy lên server hay registry; trái nghĩa 'download'.",
+   "example": "Every push uploads about ninety megabytes, even when I change one line.",
+   "exampleVi": "Mỗi lần push là upload khoảng chín mươi megabyte, kể cả khi em chỉ sửa một dòng.",
    "collocations": [
-    "build a fat jar",
-    "copy the fat jar",
-    "fat jar deployment"
+    "upload a file",
+    "upload an image",
+    "download"
    ]
   },
   {
-   "w": "brand-new",
-   "pos": "adjective",
-   "ipa": "/ˌbrænd ˈnuː/",
-   "vi": "mới tinh",
-   "explain": "Hoàn toàn mới, chưa từng có trước đó.",
-   "example": "Each deploy spins up a brand-new set of pods.",
-   "exampleVi": "Mỗi lần deploy lại tạo ra một loạt pod mới tinh.",
+   "w": "layer",
+   "pos": "noun",
+   "ipa": "/ˈleɪər/",
+   "vi": "layer, lớp (của Docker image)",
+   "explain": "Mỗi bước trong Dockerfile tạo một layer; layer không đổi thì được cache, không phải push lại.",
+   "example": "Spring Boot can split it into layers.",
+   "exampleVi": "Spring Boot tách nó thành các layer được.",
    "collocations": [
-    "a brand-new layer",
-    "brand-new cluster",
-    "brand-new project"
+    "image layer",
+    "layered jar",
+    "layer caching"
+   ]
+  },
+  {
+   "w": "rarely",
+   "pos": "adverb",
+   "ipa": "/ˈrerli/",
+   "vi": "hiếm khi",
+   "explain": "Trạng từ tần suất, đứng trước động từ thường; trái nghĩa 'often'.",
+   "example": "Dependencies rarely change, your classes change daily, so each gets its own copy step.",
+   "exampleVi": "Dependency hiếm khi đổi, class của em thì đổi hằng ngày, nên mỗi phần có một bước copy riêng.",
+   "collocations": [
+    "rarely change",
+    "rarely used",
+    "hardly ever"
+   ]
+  },
+  {
+   "w": "extract",
+   "pos": "verb",
+   "ipa": "/ɪkˈstrækt/",
+   "vi": "extract, tách/giải nén ra",
+   "explain": "Lấy một phần ra từ khối lớn (file nén, dữ liệu, phương thức khi refactor).",
+   "example": "In a separate build stage, you run the jar in tools mode to extract the layers.",
+   "exampleVi": "Ở một build stage riêng, em chạy jar ở tools mode để extract các layer.",
+   "collocations": [
+    "extract the layers",
+    "extract a method",
+    "extract data"
+   ]
+  },
+  {
+   "w": "hang",
+   "pos": "verb",
+   "ipa": "/hæŋ/",
+   "vi": "treo, đứng im không phản hồi",
+   "explain": "Tiến trình không làm gì cũng không thoát; khác 'crash' là chết hẳn.",
+   "example": "When I stop the container, it hangs for ten seconds, then exits with code one thirty-seven.",
+   "exampleVi": "Khi em stop container, nó treo mười giây rồi thoát với code một trăm ba mươi bảy.",
+   "collocations": [
+    "the app hangs",
+    "hang for ten seconds",
+    "freeze"
+   ]
+  },
+  {
+   "w": "ship",
+   "pos": "verb",
+   "ipa": "/ʃɪp/",
+   "vi": "mang theo, đưa ra (lên production)",
+   "explain": "Nghĩa gốc là vận chuyển; trong phần mềm là phát hành hay kèm theo trong sản phẩm.",
+   "example": "It's bigger than you need, and it ships a compiler to production.",
+   "exampleVi": "Nó to hơn mức cần, mà còn mang cả compiler lên production.",
+   "collocations": [
+    "ship a compiler",
+    "ship a feature",
+    "ship it"
+   ]
+  },
+  {
+   "w": "isn't going to like that",
+   "pos": "expression",
+   "ipa": "/ˈɪznt ˈɡoʊɪŋ tə laɪk ðæt/",
+   "vi": "chắc không vui đâu",
+   "explain": "Cách nói hài hước rằng ai đó (hay hóa đơn) sẽ không hài lòng.",
+   "example": "Our registry bill isn't going to like that.",
+   "exampleVi": "Hóa đơn registry chắc không vui đâu.",
+   "collocations": [
+    "won't like that",
+    "isn't going to like that",
+    "won't be happy"
+   ]
+  },
+  {
+   "w": "I see why.",
+   "pos": "expression",
+   "ipa": "/aɪ siː ˈwaɪ/",
+   "vi": "Chị hiểu vì sao rồi.",
+   "explain": "Nói khi đã nhận ra nguyên nhân của vấn đề người kia nêu.",
+   "example": "I see why.",
+   "exampleVi": "Chị hiểu vì sao rồi.",
+   "collocations": [
+    "I see why",
+    "I see what you mean",
+    "that explains it"
+   ]
+  },
+  {
+   "w": "How else would I",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ els wʊd aɪ/",
+   "vi": "Không… vậy thì… sao?",
+   "explain": "Hỏi lại khi không nghĩ ra cách nào khác, thường kèm chút thắc mắc.",
+   "example": "How else would I copy it?",
+   "exampleVi": "Không copy vậy thì copy sao?",
+   "collocations": [
+    "how else would I",
+    "what else could I do?",
+    "is there another way?"
    ]
   },
   {
    "w": "cut off",
    "pos": "phrasal verb",
-   "ipa": "/kʌt ɔːf/",
+   "ipa": "/kʌt ˈɔːf/",
    "vi": "bị cắt ngang",
-   "explain": "Bị dừng đột ngột khi đang diễn ra.",
-   "example": "Long uploads were cut off when the load balancer timed out.",
-   "exampleVi": "Những lần upload lâu bị cắt ngang khi load balancer hết thời gian chờ.",
+   "explain": "Bị ngắt giữa chừng (request, cuộc gọi, nguồn cung).",
+   "example": "Open requests just get cut off.",
+   "exampleVi": "Các request đang chạy bị cắt ngang luôn.",
    "collocations": [
     "get cut off",
-    "cut off mid-request",
-    "cut off the connection"
-   ]
-  },
-  {
-   "w": "entry point",
-   "pos": "noun phrase",
-   "ipa": "/ˈentri pɔɪnt/",
-   "vi": "lệnh khởi chạy của container",
-   "explain": "Lệnh mà container chạy khi khởi động; cách viết quyết định process nào là process số một.",
-   "example": "The entry point runs a small script that waits for the database first.",
-   "exampleVi": "Entry point chạy một script nhỏ chờ database sẵn sàng trước.",
-   "collocations": [
-    "set the entry point",
-    "exec form entry point",
-    "override the entry point"
+    "cut off a request",
+    "cut short"
    ]
   },
   {
    "w": "pass it on",
    "pos": "phrasal verb",
-   "ipa": "/pæs ɪt ɑːn/",
+   "ipa": "/pæs ɪt ˈɑːn/",
    "vi": "chuyển tiếp đi",
-   "explain": "Nhận được một thứ rồi đưa tiếp cho người hoặc thành phần khác.",
-   "example": "The gateway gets the trace header, and its job is to pass it on to every service.",
-   "exampleVi": "Gateway nhận trace header, và nhiệm vụ của nó là chuyển tiếp header đó cho mọi service.",
+   "explain": "Nhận rồi chuyển cho người hoặc thành phần khác.",
+   "example": "It gets the signal and doesn't pass it on.",
+   "exampleVi": "Shell nhận tín hiệu nhưng không chuyển tiếp đi.",
    "collocations": [
-    "pass it on to",
-    "pass the signal on",
-    "pass the message on"
+    "pass it on",
+    "forward the signal",
+    "pass along"
    ]
   },
   {
-   "w": "gracefully",
-   "pos": "adverb",
-   "ipa": "/ˈɡreɪsfəli/",
-   "vi": "một cách nhẹ nhàng, có trật tự",
-   "explain": "Dừng ứng dụng sau khi xử lý xong các việc đang dở thay vì tắt đột ngột.",
-   "example": "The consumer shuts down gracefully and commits its offsets before exiting.",
-   "exampleVi": "Consumer shutdown nhẹ nhàng và commit offset trước khi thoát.",
+   "w": "on purpose",
+   "pos": "phrase",
+   "ipa": "/ɑːn ˈpɜːrpəs/",
+   "vi": "cố ý",
+   "explain": "Làm có chủ đích, có lý do; trái nghĩa 'by accident'.",
+   "example": "I used the shell form on purpose, though.",
+   "exampleVi": "Nhưng em cố ý dùng shell form mà chị.",
    "collocations": [
-    "shut down gracefully",
-    "fail gracefully",
-    "handle it gracefully"
-   ]
-  },
-  {
-   "w": "exec form",
-   "pos": "noun phrase",
-   "ipa": "/ɪɡˈzek fɔːrm/",
-   "vi": "dạng exec (mảng JSON) của lệnh trong Dockerfile",
-   "explain": "Cách viết ENTRYPOINT hoặc CMD dạng mảng JSON, chạy thẳng tiến trình mà không qua shell.",
-   "example": "With the exec form, the JVM receives the stop signal directly.",
-   "exampleVi": "Với exec form, JVM nhận tín hiệu stop trực tiếp.",
-   "collocations": [
-    "use the exec form",
-    "exec form entry point",
-    "switch to the exec form"
+    "on purpose",
+    "by accident",
+    "deliberately"
    ]
   },
   {
    "w": "on its own",
    "pos": "phrase",
-   "ipa": "/ɑːn ɪts oʊn/",
-   "vi": "tự nó, một mình nó",
-   "explain": "Tự xảy ra hoặc tự làm được, không cần thêm sự trợ giúp nào.",
-   "example": "The pool recovers on its own once the database is back.",
-   "exampleVi": "Pool tự phục hồi khi database hoạt động trở lại.",
+   "ipa": "/ɑːn ɪts ˈoʊn/",
+   "vi": "tự nó (không cần gì hỗ trợ)",
+   "explain": "Không cần thành phần khác can thiệp.",
+   "example": "The JVM reads JAVA_TOOL_OPTIONS on its own.",
+   "exampleVi": "JVM tự đọc JAVA_TOOL_OPTIONS.",
    "collocations": [
-    "recover on its own",
-    "work on its own",
-    "not enough on its own"
+    "on its own",
+    "by itself",
+    "automatically"
+   ]
+  },
+  {
+   "w": "That's it.",
+   "pos": "response",
+   "ipa": "/ðæts ˈɪt/",
+   "vi": "Đúng vậy / Thế đấy.",
+   "explain": "Xác nhận người kia đã tóm tắt đúng; cũng có nghĩa 'xong rồi, hết rồi'.",
+   "example": "That's it.",
+   "exampleVi": "Đúng vậy.",
+   "collocations": [
+    "that's it",
+    "exactly",
+    "that's all"
    ]
   }
  ],

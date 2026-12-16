@@ -132,129 +132,213 @@
  ],
  "vocab": [
   {
-   "w": "I'd like to change",
-   "pos": "sentence pattern",
-   "ipa": "/aɪd laɪk tə tʃeɪndʒ/",
-   "vi": "tôi muốn đổi (tiền)",
-   "explain": "Change money nghĩa là đổi tiền từ loại này sang loại khác.",
-   "example": "I'd like to change some euros into dollars.",
-   "exampleVi": "Tôi muốn đổi một ít euro sang đô la.",
+   "w": "change",
+   "pos": "verb",
+   "ipa": "/tʃeɪndʒ/",
+   "vi": "đổi (tiền)",
+   "explain": "Ở quầy đổi tiền, \"change money\" = đổi sang tiền nước khác; danh từ \"change\" còn là tiền thối lại.",
+   "example": "I'd like to change two hundred dollars, please.",
+   "exampleVi": "Tôi muốn đổi hai trăm đô.",
    "collocations": [
     "change money",
     "change dollars into won",
+    "a currency exchange"
+   ]
+  },
+  {
+   "w": "rate",
+   "pos": "noun",
+   "ipa": "/reɪt/",
+   "vi": "tỷ giá",
+   "explain": "Viết đầy đủ là \"exchange rate\"; \"rate\" còn là mức giá/tỷ lệ nói chung (interest rate).",
+   "example": "What's the rate today?",
+   "exampleVi": "Hôm nay tỷ giá bao nhiêu vậy anh?",
+   "collocations": [
+    "exchange rate",
+    "a good rate",
+    "today's rate"
+   ]
+  },
+  {
+   "w": "fee",
+   "pos": "noun",
+   "ipa": "/fiː/",
+   "vi": "phí, lệ phí",
+   "explain": "Khoản tiền trả cho một dịch vụ (ngân hàng, đổi tiền, đăng ký); khác \"fare\" (tiền vé xe).",
+   "example": "Is there a fee?",
+   "exampleVi": "Có mất phí không anh?",
+   "collocations": [
+    "a small fee",
+    "bank fees",
+    "charge a fee"
+   ]
+  },
+  {
+   "w": "exchange",
+   "pos": "noun",
+   "ipa": "/ɪksˈtʃeɪndʒ/",
+   "vi": "lần đổi tiền, sự trao đổi",
+   "explain": "Dùng như danh từ (every exchange) hoặc động từ (exchange money).",
+   "example": "Yes, five dollars for every exchange.",
+   "exampleVi": "Có ạ, mỗi lần đổi mất năm đô.",
+   "collocations": [
+    "currency exchange",
+    "exchange rate",
     "exchange money"
    ]
   },
   {
-   "w": "What's the rate today?",
-   "pos": "question",
-   "ipa": "/wʌts ðə reɪt təˈdeɪ/",
-   "vi": "hôm nay tỷ giá bao nhiêu?",
-   "explain": "Rate ở đây là exchange rate, tức tỷ giá hối đoái.",
-   "example": "I want to buy euros. What's the rate today?",
-   "exampleVi": "Tôi muốn mua euro. Hôm nay tỷ giá bao nhiêu?",
+   "w": "cheaper",
+   "pos": "adjective",
+   "ipa": "/ˈtʃiːpər/",
+   "vi": "rẻ hơn",
+   "explain": "So sánh hơn của \"cheap\"; trái nghĩa \"more expensive\".",
+   "example": "To be honest, an ATM might be cheaper.",
+   "exampleVi": "Nói thật, rút ở cây ATM có khi còn rẻ hơn.",
    "collocations": [
-    "exchange rate",
-    "a good rate",
-    "the rate for dollars"
+    "much cheaper",
+    "cheaper than",
+    "a bit cheaper"
    ]
   },
   {
-   "w": "Is there a fee?",
-   "pos": "question",
-   "ipa": "/ɪz ðer ə fiː/",
-   "vi": "có mất phí không?",
-   "explain": "Hỏi xem có phải trả thêm tiền phí dịch vụ không.",
-   "example": "I want to pay by card. Is there a fee?",
-   "exampleVi": "Tôi muốn trả bằng thẻ. Có mất phí không?",
+   "w": "cash",
+   "pos": "noun",
+   "ipa": "/kæʃ/",
+   "vi": "tiền mặt",
+   "explain": "Danh từ không đếm được (không nói \"a cash\"); \"pay in cash\" = trả tiền mặt.",
+   "example": "I need cash right now anyway.",
+   "exampleVi": "Dù sao tôi cũng cần tiền mặt ngay.",
    "collocations": [
-    "a small fee",
-    "pay a fee",
-    "no extra fee"
+    "pay in cash",
+    "cash only",
+    "get some cash"
    ]
   },
   {
-   "w": "That's a bit expensive",
-   "pos": "phrase",
-   "ipa": "/ðæts ə bɪt ɪkˈspensɪv/",
-   "vi": "hơi đắt nhỉ",
-   "explain": "A bit làm lời chê nhẹ đi, nghe lịch sự hơn so với very expensive.",
-   "example": "Forty dollars for a T-shirt? That's a bit expensive.",
-   "exampleVi": "Bốn mươi đô một cái áo phông à? Hơi đắt nhỉ.",
+   "w": "notes",
+   "pos": "noun",
+   "ipa": "/noʊts/",
+   "vi": "tờ tiền giấy",
+   "explain": "Cách nói kiểu Anh; người Mỹ hay nói \"bills\". \"Note\" còn có nghĩa là ghi chú.",
+   "example": "And do you have smaller notes?",
+   "exampleVi": "Với lại anh có tờ nhỏ hơn không?",
+   "collocations": [
+    "smaller notes",
+    "ten-thousand-won notes",
+    "bank notes"
+   ]
+  },
+  {
+   "w": "What can I do for you",
+   "pos": "expression",
+   "ipa": "/wʌt kən aɪ duː fər juː/",
+   "vi": "tôi giúp gì được cho anh/chị",
+   "explain": "Câu nhân viên mở đầu khi tiếp khách ở quầy, lịch sự và thân thiện.",
+   "example": "What can I do for you today?",
+   "exampleVi": "Hôm nay tôi giúp gì được cho chị?",
+   "collocations": [
+    "how can I help you?",
+    "what can I do for you?",
+    "can I help you?"
+   ]
+  },
+  {
+   "w": "I'd like to",
+   "pos": "sentence pattern",
+   "ipa": "/aɪd ˈlaɪk tuː/",
+   "vi": "tôi muốn",
+   "explain": "Cách lịch sự để nói điều mình muốn; I'd like to + động từ.",
+   "example": "I'd like to change two hundred dollars, please.",
+   "exampleVi": "Tôi muốn đổi hai trăm đô.",
+   "collocations": [
+    "I'd like to order",
+    "I'd like to book",
+    "I'd like to check in"
+   ]
+  },
+  {
+   "w": "a bit expensive",
+   "pos": "collocation",
+   "ipa": "/ə bɪt ɪkˈspensɪv/",
+   "vi": "hơi đắt",
+   "explain": "\"A bit\" làm câu nhẹ nhàng hơn khi phàn nàn về giá.",
+   "example": "That's a bit expensive.",
+   "exampleVi": "Hơi đắt nhỉ.",
    "collocations": [
     "a bit pricey",
-    "too expensive",
-    "quite cheap"
+    "a bit too much",
+    "a bit cheaper"
    ]
   },
   {
-   "w": "Is there an ATM near here?",
-   "pos": "question",
-   "ipa": "/ɪz ðer ən ˌeɪtiːˈem nɪr hɪr/",
-   "vi": "gần đây có cây ATM không?",
-   "explain": "Mẫu Is there ... near here? dùng để hỏi một địa điểm gần mình.",
-   "example": "My wallet is empty. Is there an ATM near here?",
-   "exampleVi": "Ví mình hết tiền rồi. Gần đây có cây ATM nào không?",
+   "w": "To be honest",
+   "pos": "expression",
+   "ipa": "/tə biː ˈɑːnɪst/",
+   "vi": "nói thật",
+   "explain": "Mở đầu khi nói thật lòng, đôi khi là điều người nghe không ngờ; \"h\" trong honest câm.",
+   "example": "To be honest, an ATM might be cheaper.",
+   "exampleVi": "Nói thật, rút ở cây ATM có khi còn rẻ hơn.",
    "collocations": [
-    "near here",
-    "around here",
-    "close by"
+    "to be honest with you",
+    "honestly",
+    "to tell the truth"
    ]
   },
   {
-   "w": "Let me double-check",
-   "pos": "phrase",
-   "ipa": "/let miː ˌdʌbəl ˈtʃek/",
-   "vi": "để tôi kiểm tra lại",
-   "explain": "Nói khi muốn kiểm tra lần nữa cho chắc chắn.",
-   "example": "The train leaves at nine, but let me double-check.",
-   "exampleVi": "Tàu chạy lúc chín giờ, nhưng để mình kiểm tra lại.",
+   "w": "Good point",
+   "pos": "response",
+   "ipa": "/ɡʊd ˈpɔɪnt/",
+   "vi": "đúng ha, ý hay",
+   "explain": "Đồng ý rằng điều người kia vừa nói là hợp lý, đáng cân nhắc.",
+   "example": "Good point.",
+   "exampleVi": "Đúng ha.",
    "collocations": [
-    "double-check the time",
-    "check again",
-    "make sure"
+    "that's a good point",
+    "fair point",
+    "you have a point"
    ]
   },
   {
-   "w": "Is that right?",
-   "pos": "question",
-   "ipa": "/ɪz ðæt raɪt/",
-   "vi": "đúng không?",
-   "explain": "Hỏi lại để xác nhận một con số hay thông tin mình vừa nghe.",
-   "example": "So the meeting is on Thursday now. Is that right?",
-   "exampleVi": "Vậy cuộc họp giờ là thứ Năm. Đúng không?",
+   "w": "double-check",
+   "pos": "phrasal verb",
+   "ipa": "/ˌdʌbəl ˈtʃek/",
+   "vi": "kiểm tra lại",
+   "explain": "Kiểm tra thêm lần nữa cho chắc chắn; \"Let me double-check\" rất phổ biến.",
+   "example": "Let me double-check on my app.",
+   "exampleVi": "Để tôi kiểm tra lại trên ứng dụng.",
    "collocations": [
-    "is that correct",
-    "am I right",
-    "that's right"
+    "double-check the price",
+    "let me double-check",
+    "double-check the time"
    ]
   },
   {
-   "w": "Do you have smaller notes?",
-   "pos": "question",
-   "ipa": "/duː juː hæv ˈsmɔːlər noʊts/",
-   "vi": "bạn có tờ tiền nhỏ hơn không?",
-   "explain": "Notes là tiền giấy; hỏi tờ mệnh giá nhỏ để dễ tiêu.",
-   "example": "I only have big notes. Do you have smaller notes?",
-   "exampleVi": "Tôi chỉ có tờ lớn. Anh có tờ nhỏ hơn không?",
+   "w": "It's up to you",
+   "pos": "expression",
+   "ipa": "/ɪts ʌp tə juː/",
+   "vi": "tùy bạn",
+   "explain": "Để người kia tự quyết định; \"up to\" + người = do người đó quyết.",
+   "example": "It's up to you.",
+   "exampleVi": "Tùy chị thôi.",
    "collocations": [
-    "small notes",
-    "change a big note",
-    "coins"
+    "it's up to you",
+    "it's your call",
+    "up to them"
    ]
   },
   {
-   "w": "Could you count it again?",
-   "pos": "question",
-   "ipa": "/kʊd juː kaʊnt ɪt əˈɡen/",
-   "vi": "bạn đếm lại giúp được không?",
-   "explain": "Lời nhờ lịch sự khi muốn người khác đếm tiền lại một lần nữa.",
-   "example": "Sorry, could you count it again? I think one is missing.",
-   "exampleVi": "Xin lỗi, bạn đếm lại giúp được không? Hình như thiếu một tờ.",
+   "w": "count it again",
+   "pos": "collocation",
+   "ipa": "/kaʊnt ɪt əˈɡen/",
+   "vi": "đếm lại",
+   "explain": "Nhờ đếm lại tiền cho chắc chắn; lịch sự với \"Could you...?\".",
+   "example": "Could you count it again?",
+   "exampleVi": "Anh đếm lại giúp tôi được không?",
    "collocations": [
     "count the money",
-    "count again",
-    "lose count"
+    "count it again",
+    "count carefully"
    ]
   }
  ],

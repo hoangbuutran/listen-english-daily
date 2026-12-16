@@ -127,45 +127,45 @@
  ],
  "vocab": [
   {
-   "w": "shaken up",
-   "pos": "adjective phrase",
-   "ipa": "/ˌʃeɪkən ˈʌp/",
-   "vi": "bị hoảng, bị sốc",
-   "explain": "Cảm thấy run và sợ sau một chuyện bất ngờ hoặc nguy hiểm.",
-   "example": "She wasn't hurt in the fall, but she was pretty shaken up.",
-   "exampleVi": "Cô ấy bị ngã không sao, nhưng khá là hoảng.",
-   "collocations": [
-    "a bit shaken up",
-    "feel shaken up",
-    "still shaken up"
-   ]
-  },
-  {
-   "w": "braked",
-   "pos": "verb (past)",
-   "ipa": "/breɪkt/",
+   "w": "brake",
+   "pos": "verb",
+   "ipa": "/breɪk/",
    "vi": "đạp phanh, thắng xe",
-   "explain": "Dùng phanh để làm xe chậm lại hoặc dừng.",
-   "example": "A cat ran onto the road, and the bus driver braked hard.",
-   "exampleVi": "Một con mèo chạy ra đường, và tài xế xe buýt phanh gấp.",
+   "explain": "Phát âm giống 'break'; cũng là danh từ 'the brakes' (phanh xe).",
+   "example": "The light turned red and I braked, but the road was wet and my car just slid.",
+   "exampleVi": "Đèn chuyển đỏ, tôi đạp phanh, nhưng đường ướt nên xe cứ thế trượt tới.",
    "collocations": [
     "brake hard",
-    "brake suddenly",
-    "brake in time"
+    "hit the brakes",
+    "brake suddenly"
    ]
   },
   {
-   "w": "pull over",
-   "pos": "phrasal verb",
-   "ipa": "/pʊl ˈoʊvər/",
-   "vi": "tấp xe vào lề",
-   "explain": "Lái xe vào sát lề đường và dừng lại.",
-   "example": "The police officer asked me to pull over.",
-   "exampleVi": "Anh cảnh sát yêu cầu tôi tấp xe vào lề.",
+   "w": "slid",
+   "pos": "verb",
+   "ipa": "/slɪd/",
+   "vi": "trượt (đi), quá khứ của slide",
+   "explain": "Quá khứ bất quy tắc: slide – slid – slid.",
+   "example": "The light turned red and I braked, but the road was wet and my car just slid.",
+   "exampleVi": "Đèn chuyển đỏ, tôi đạp phanh, nhưng đường ướt nên xe cứ thế trượt tới.",
    "collocations": [
-    "pull over to the side",
-    "pull over for a minute",
-    "get pulled over"
+    "slide off the road",
+    "slide on ice",
+    "slid into"
+   ]
+  },
+  {
+   "w": "damage",
+   "pos": "noun",
+   "ipa": "/ˈdæmɪdʒ/",
+   "vi": "sự hư hại, thiệt hại",
+   "explain": "Danh từ không đếm được khi chỉ hư hỏng; 'damages' số nhiều là tiền bồi thường.",
+   "example": "Okay, let's have a look at the damage.",
+   "exampleVi": "Rồi, giờ mình xem xe hư hại thế nào.",
+   "collocations": [
+    "cause damage",
+    "serious damage",
+    "check the damage"
    ]
   },
   {
@@ -173,83 +173,167 @@
    "pos": "noun",
    "ipa": "/dent/",
    "vi": "vết móp",
-   "explain": "Chỗ bị lõm vào trên bề mặt kim loại sau khi va đập.",
-   "example": "Someone left a small dent in my car door at the supermarket.",
-   "exampleVi": "Ai đó để lại một vết móp nhỏ trên cửa xe tôi ở siêu thị.",
+   "explain": "Chỗ lõm trên bề mặt kim loại; động từ 'dent' là làm móp.",
+   "example": "There's a big dent in my bumper, and one of the taillights is broken.",
+   "exampleVi": "Cản sau xe tôi bị móp một chỗ to, và một đèn hậu bị vỡ.",
    "collocations": [
-    "a big dent",
     "a dent in the door",
+    "a small dent",
     "fix a dent"
+   ]
+  },
+  {
+   "w": "scratched",
+   "pos": "adjective",
+   "ipa": "/skrætʃt/",
+   "vi": "bị trầy, xước",
+   "explain": "Nhẹ hơn 'dented'; danh từ 'scratch' là vết xước.",
+   "example": "Mine's just scratched.",
+   "exampleVi": "Xe tôi chỉ bị trầy thôi.",
+   "collocations": [
+    "badly scratched",
+    "a scratch on the car",
+    "without a scratch"
    ]
   },
   {
    "w": "fault",
    "pos": "noun",
-   "ipa": "/fɑːlt/",
-   "vi": "lỗi (trách nhiệm)",
-   "explain": "Trách nhiệm của một người khi có chuyện xấu xảy ra.",
-   "example": "It's not your fault that the train was late.",
-   "exampleVi": "Tàu trễ đâu phải lỗi của bạn.",
+   "ipa": "/fɔːlt/",
+   "vi": "lỗi (trách nhiệm thuộc về ai)",
+   "explain": "Hay dùng 'It's my fault'; khác 'mistake' (sai sót cụ thể).",
+   "example": "Look, this was clearly my fault.",
+   "exampleVi": "Mà nói thật, lỗi rõ ràng là của tôi.",
    "collocations": [
     "my fault",
-    "whose fault",
-    "not your fault"
+    "not your fault",
+    "whose fault"
+   ]
+  },
+  {
+   "w": "injured",
+   "pos": "adjective",
+   "ipa": "/ˈɪndʒərd/",
+   "vi": "bị thương",
+   "explain": "Hay dùng cho tai nạn; tương đương 'hurt' nhưng trang trọng hơn.",
+   "example": "Since no one's injured, I don't think we have to.",
+   "exampleVi": "Vì không ai bị thương nên tôi nghĩ không cần đâu.",
+   "collocations": [
+    "badly injured",
+    "seriously injured",
+    "injured in an accident"
+   ]
+  },
+  {
+   "w": "shaken up",
+   "pos": "phrase",
+   "ipa": "/ˌʃeɪkən ˈʌp/",
+   "vi": "bị hoảng, run (sau sự cố)",
+   "explain": "Diễn tả cảm giác sốc nhẹ sau tai nạn hoặc chuyện bất ngờ.",
+   "example": "Just a little shaken up.",
+   "exampleVi": "Chỉ hơi hoảng thôi.",
+   "collocations": [
+    "a bit shaken up",
+    "feel shaken up",
+    "badly shaken"
+   ]
+  },
+  {
+   "w": "pull over",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpʊl ˈoʊvər/",
+   "vi": "tấp xe vào lề",
+   "explain": "Dùng khi dừng xe bên đường; cảnh sát cũng 'pull someone over'.",
+   "example": "Let's pull over so we're not blocking traffic.",
+   "exampleVi": "Mình tấp vào lề đi, kẻo chắn đường người ta.",
+   "collocations": [
+    "pull over to the side",
+    "get pulled over",
+    "pull over here"
    ]
   },
   {
    "w": "take full responsibility",
-   "pos": "verb phrase",
-   "ipa": "/teɪk fʊl rɪˌspɑːnsəˈbɪləti/",
+   "pos": "collocation",
+   "ipa": "/ˌteɪk ˌfʊl rɪˌspɑːnsəˈbɪləti/",
    "vi": "chịu hoàn toàn trách nhiệm",
-   "explain": "Nhận rằng mình phải chịu trách nhiệm cho một việc, không đổ cho ai.",
-   "example": "The manager said he would take full responsibility for the mistake.",
-   "exampleVi": "Người quản lý nói anh ấy sẽ chịu hoàn toàn trách nhiệm về sai sót đó.",
+   "explain": "Cách nói trang trọng khi nhận lỗi; 'take responsibility for' + việc.",
+   "example": "I'll take full responsibility.",
+   "exampleVi": "Tôi sẽ chịu hoàn toàn trách nhiệm.",
    "collocations": [
     "take responsibility for",
-    "accept full responsibility",
-    "full responsibility for the damage"
+    "accept responsibility",
+    "full responsibility"
    ]
   },
   {
    "w": "exchange details",
-   "pos": "verb phrase",
-   "ipa": "/ɪksˈtʃeɪndʒ ˈdiːteɪlz/",
+   "pos": "collocation",
+   "ipa": "/ɪksˌtʃeɪndʒ ˈdiːteɪlz/",
    "vi": "trao đổi thông tin (liên lạc, bảo hiểm)",
-   "explain": "Đưa cho nhau tên, số điện thoại, thông tin bảo hiểm sau một sự việc.",
-   "example": "Did you exchange details with the other driver?",
-   "exampleVi": "Anh đã trao đổi thông tin với tài xế kia chưa?",
+   "explain": "Việc thường làm sau va chạm giao thông: tên, số điện thoại, bảo hiểm.",
+   "example": "But we should exchange details.",
+   "exampleVi": "Nhưng mình nên trao đổi thông tin với nhau.",
    "collocations": [
     "exchange contact details",
-    "exchange insurance details",
-    "exchange numbers"
-   ]
-  },
-  {
-   "w": "just in case",
-   "pos": "phrase",
-   "ipa": "/dʒʌst ɪn keɪs/",
-   "vi": "để phòng khi cần",
-   "explain": "Làm một việc để chuẩn bị cho tình huống có thể xảy ra.",
-   "example": "Take an umbrella, just in case it rains.",
-   "exampleVi": "Mang theo ô đi, phòng khi trời mưa.",
-   "collocations": [
-    "just in case it rains",
-    "bring it just in case",
-    "just in case you need it"
+    "exchange numbers",
+    "insurance details"
    ]
   },
   {
    "w": "file a claim",
-   "pos": "verb phrase",
-   "ipa": "/faɪl ə kleɪm/",
+   "pos": "collocation",
+   "ipa": "/ˌfaɪl ə ˈkleɪm/",
    "vi": "nộp hồ sơ yêu cầu bồi thường",
-   "explain": "Chính thức yêu cầu công ty bảo hiểm trả tiền cho thiệt hại.",
-   "example": "You have thirty days to file a claim after the accident.",
-   "exampleVi": "Bạn có ba mươi ngày để nộp hồ sơ bồi thường sau vụ tai nạn.",
+   "explain": "Dùng với bảo hiểm; 'claim' cũng có nghĩa là khẳng định.",
+   "example": "My insurance company will probably ask for them when I file a claim.",
+   "exampleVi": "Chắc công ty bảo hiểm sẽ yêu cầu mấy tấm ảnh đó khi tôi nộp hồ sơ bồi thường.",
    "collocations": [
     "file an insurance claim",
     "make a claim",
-    "the claim was approved"
+    "claim form"
+   ]
+  },
+  {
+   "w": "I appreciate that",
+   "pos": "response",
+   "ipa": "/aɪ əˈpriːʃieɪt ðæt/",
+   "vi": "cảm ơn anh/chị (tôi rất trân trọng)",
+   "explain": "Câu đáp lịch sự, chân thành hơn 'thanks' khi ai đó giúp hoặc tỏ ra tử tế.",
+   "example": "I appreciate that.",
+   "exampleVi": "Cảm ơn anh.",
+   "collocations": [
+    "I really appreciate it",
+    "I appreciate your help",
+    "much appreciated"
+   ]
+  },
+  {
+   "w": "Thank goodness",
+   "pos": "expression",
+   "ipa": "/ˈθæŋk ˌɡʊdnəs/",
+   "vi": "may quá, ơn trời",
+   "explain": "Diễn tả nhẹ nhõm vì điều xấu đã không xảy ra.",
+   "example": "Thank goodness he wasn't with me today.",
+   "exampleVi": "May quá hôm nay cháu không đi cùng.",
+   "collocations": [
+    "thank goodness for that",
+    "thank God",
+    "what a relief"
+   ]
+  },
+  {
+   "w": "slow down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌsloʊ ˈdaʊn/",
+   "vi": "chạy chậm lại",
+   "explain": "Dùng cho xe hoặc nhịp sống; ngược lại 'speed up'.",
+   "example": "And maybe slow down when it rains, okay?",
+   "exampleVi": "Mà lần sau trời mưa thì chạy chậm lại chút nhé?",
+   "collocations": [
+    "slow down a bit",
+    "slow down when it rains",
+    "speed up"
    ]
   }
  ],

@@ -92,15 +92,112 @@
  ],
  "vocab": [
   {
-   "w": "What time is it?",
-   "pos": "phrase",
-   "ipa": "/ˌwʌt ˈtaɪm ɪz ɪt/",
-   "vi": "Mấy giờ rồi?",
-   "explain": "Câu hỏi giờ cơ bản nhất; lịch sự hơn thì thêm 'Excuse me'.",
-   "example": "Excuse me, what time is it? My phone is dead.",
-   "exampleVi": "Xin lỗi, mấy giờ rồi ạ? Điện thoại tôi hết pin.",
+   "w": "start",
+   "pos": "verb",
+   "ipa": "/stɑːrt/",
+   "vi": "bắt đầu",
+   "explain": "Dùng với giờ giấc: \"starts at nine\"; chủ ngữ số ít ở hiện tại thêm -s.",
+   "example": "My class starts at nine.",
+   "exampleVi": "Lớp của mình bắt đầu lúc chín giờ.",
    "collocations": [
-    "What time is it?",
+    "start at nine",
+    "start work",
+    "start a class"
+   ]
+  },
+  {
+   "w": "minute",
+   "pos": "noun",
+   "ipa": "/ˈmɪnɪt/",
+   "vi": "phút",
+   "explain": "Đơn vị thời gian; \"Wait a minute\" lại có nghĩa là \"đợi một chút\".",
+   "example": "You still have thirty minutes.",
+   "exampleVi": "Bạn vẫn còn ba mươi phút.",
+   "collocations": [
+    "thirty minutes",
+    "in five minutes",
+    "wait a minute"
+   ]
+  },
+  {
+   "w": "key",
+   "pos": "noun",
+   "ipa": "/kiː/",
+   "vi": "chìa khóa",
+   "explain": "Danh từ đếm được, thường dùng số nhiều \"keys\" cho chùm chìa khóa.",
+   "example": "Now where are my keys?",
+   "exampleVi": "Chìa khóa của mình đâu rồi nhỉ?",
+   "collocations": [
+    "car keys",
+    "lose my keys",
+    "a key to the door"
+   ]
+  },
+  {
+   "w": "next to",
+   "pos": "preposition",
+   "ipa": "/ˈnekst tə/",
+   "vi": "bên cạnh",
+   "explain": "Giới từ chỉ vị trí sát cạnh; gần nghĩa với \"beside\".",
+   "example": "On the table, next to your bag.",
+   "exampleVi": "Trên bàn đó, cạnh cái túi của bạn.",
+   "collocations": [
+    "next to the door",
+    "next to your bag",
+    "sit next to me"
+   ]
+  },
+  {
+   "w": "late",
+   "pos": "adjective",
+   "ipa": "/leɪt/",
+   "vi": "trễ, muộn",
+   "explain": "\"Be late for + sự việc\" là trễ giờ; \"lately\" lại nghĩa là \"gần đây\".",
+   "example": "Aren't you late too?",
+   "exampleVi": "Bạn không trễ à?",
+   "collocations": [
+    "be late for class",
+    "too late",
+    "late again"
+   ]
+  },
+  {
+   "w": "lucky",
+   "pos": "adjective",
+   "ipa": "/ˈlʌki/",
+   "vi": "may mắn",
+   "explain": "\"You're lucky!\" thường dùng khi thấy người khác gặp điều thuận lợi hơn mình.",
+   "example": "You're lucky!",
+   "exampleVi": "Bạn may thật!",
+   "collocations": [
+    "You're lucky",
+    "a lucky day",
+    "lucky you"
+   ]
+  },
+  {
+   "w": "umbrella",
+   "pos": "noun",
+   "ipa": "/ʌmˈbrelə/",
+   "vi": "cái ô, cái dù",
+   "explain": "Danh từ bắt đầu bằng nguyên âm nên dùng \"an umbrella\"; trọng âm ở âm tiết thứ hai.",
+   "example": "Take your umbrella.",
+   "exampleVi": "Cầm ô theo đi.",
+   "collocations": [
+    "take an umbrella",
+    "open an umbrella",
+    "forget my umbrella"
+   ]
+  },
+  {
+   "w": "What time is it?",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt ˈtaɪm ɪz ɪt/",
+   "vi": "Mấy giờ rồi?",
+   "explain": "Hỏi giờ hiện tại; thêm \"Excuse me\" khi hỏi người lạ cho lịch sự.",
+   "example": "What time is it?",
+   "exampleVi": "Mấy giờ rồi?",
+   "collocations": [
     "Do you have the time?",
     "What time does it start?"
    ]
@@ -108,15 +205,14 @@
   {
    "w": "half past",
    "pos": "phrase",
-   "ipa": "/ˈhæf ˌpæst/",
+   "ipa": "/ˈhæf pæst/",
    "vi": "rưỡi (… giờ rưỡi)",
-   "explain": "'half past + giờ' nghĩa là giờ đó và ba mươi phút.",
-   "example": "The shop opens at half past nine.",
-   "exampleVi": "Cửa hàng mở cửa lúc chín giờ rưỡi.",
+   "explain": "\"Half past eight\" = 8:30; người Mỹ cũng hay nói đơn giản \"eight thirty\".",
+   "example": "It's half past eight.",
+   "exampleVi": "Tám giờ rưỡi rồi.",
    "collocations": [
     "half past eight",
-    "half past nine",
-    "at half past"
+    "half past ten"
    ]
   },
   {
@@ -124,97 +220,65 @@
    "pos": "phrase",
    "ipa": "/ə ˈkwɔːrtər tə/",
    "vi": "kém mười lăm",
-   "explain": "'a quarter to + giờ' nghĩa là còn mười lăm phút nữa đến giờ đó.",
-   "example": "We have to leave at a quarter to six.",
-   "exampleVi": "Chúng ta phải đi lúc sáu giờ kém mười lăm.",
+   "explain": "\"A quarter to nine\" là 8 giờ 45 (chín giờ kém mười lăm); \"a quarter past nine\" là 9 giờ 15.",
+   "example": "But the bus comes at a quarter to nine.",
+   "exampleVi": "Nhưng xe buýt đến lúc chín giờ kém mười lăm.",
    "collocations": [
     "a quarter to nine",
-    "a quarter past",
-    "at a quarter to"
+    "a quarter past nine"
    ]
   },
   {
    "w": "Don't worry",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˌdoʊnt ˈwɜːri/",
-   "vi": "Đừng lo",
-   "explain": "Câu trấn an khi ai đó đang lo lắng.",
-   "example": "Don't worry, I can drive you to the station.",
-   "exampleVi": "Đừng lo, mình chở bạn ra ga được.",
+   "vi": "đừng lo",
+   "explain": "Câu trấn an thường dùng; có thể nói \"Don't worry about it\".",
+   "example": "Don't worry, Emma.",
+   "exampleVi": "Đừng lo, Emma.",
    "collocations": [
-    "Don't worry!",
-    "Don't worry about it",
+    "don't worry about it",
     "no need to worry"
-   ]
-  },
-  {
-   "w": "You still have",
-   "pos": "phrase",
-   "ipa": "/juː ˈstɪl hæv/",
-   "vi": "Bạn vẫn còn",
-   "explain": "Dùng để trấn an rằng vẫn còn thời gian hoặc còn thứ gì đó.",
-   "example": "Relax. You still have two days to finish it.",
-   "exampleVi": "Bình tĩnh. Bạn vẫn còn hai ngày để làm xong.",
-   "collocations": [
-    "You still have time",
-    "still have ten minutes",
-    "still have a chance"
    ]
   },
   {
    "w": "Hurry up",
    "pos": "phrasal verb",
    "ipa": "/ˌhɜːri ˈʌp/",
-   "vi": "Nhanh lên",
-   "explain": "Giục ai đó làm nhanh hơn vì sắp muộn.",
-   "example": "Hurry up! The train is leaving.",
-   "exampleVi": "Nhanh lên! Tàu sắp chạy rồi.",
+   "vi": "nhanh lên",
+   "explain": "Giục ai làm nhanh hơn; nói với người thân, bạn bè, khá thân mật.",
+   "example": "Hurry up!",
+   "exampleVi": "Nhanh lên!",
    "collocations": [
-    "Hurry up!",
-    "hurry up and eat",
-    "We need to hurry"
+    "hurry up, we're late",
+    "in a hurry"
    ]
   },
   {
    "w": "lots of time",
-   "pos": "phrase",
+   "pos": "collocation",
    "ipa": "/ˈlɑːts əv ˈtaɪm/",
    "vi": "nhiều thời gian",
-   "explain": "Nói rằng mình còn dư dả thời gian, không cần vội.",
-   "example": "Relax, the bus doesn't come for an hour. We have lots of time.",
-   "exampleVi": "Thong thả, một tiếng nữa xe buýt mới đến. Mình còn nhiều thời gian.",
+   "explain": "\"Lots of\" là cách nói thân mật của \"a lot of\", dùng được với danh từ không đếm được.",
+   "example": "I have lots of time.",
+   "exampleVi": "Mình còn nhiều thời gian.",
    "collocations": [
-    "have lots of time",
     "plenty of time",
-    "no time"
-   ]
-  },
-  {
-   "w": "I'm running",
-   "pos": "phrase",
-   "ipa": "/aɪm ˈrʌnɪŋ/",
-   "vi": "mình chạy đây / mình đi đây",
-   "explain": "Câu thân mật khi phải đi gấp, sắp trễ.",
-   "example": "Sorry, I'm running. See you tonight!",
-   "exampleVi": "Xin lỗi, mình chạy đây. Tối gặp nhé!",
-   "collocations": [
-    "I'm running late",
-    "I have to run",
-    "I'm off"
+    "no time",
+    "lots of work"
    ]
   },
   {
    "w": "It's going to rain",
-   "pos": "phrase",
-   "ipa": "/ɪts ˌɡoʊɪŋ tə ˈreɪn/",
-   "vi": "Trời sắp mưa",
-   "explain": "Dùng 'be going to' để dự đoán điều sắp xảy ra dựa vào dấu hiệu.",
-   "example": "Look at those dark clouds. It's going to rain.",
-   "exampleVi": "Nhìn mây đen kìa. Trời sắp mưa đấy.",
+   "pos": "sentence pattern",
+   "ipa": "/ɪts ˈɡoʊɪŋ tə ˈreɪn/",
+   "vi": "trời sắp mưa",
+   "explain": "\"Be going to\" dùng để dự đoán dựa vào dấu hiệu đang thấy, như mây đen.",
+   "example": "It's going to rain.",
+   "exampleVi": "Trời sắp mưa đấy.",
    "collocations": [
-    "It's going to rain",
     "It's going to be hot",
-    "take an umbrella"
+    "It looks like rain"
    ]
   }
  ],

@@ -135,129 +135,213 @@
  ],
  "vocab": [
   {
-   "w": "wiped out",
-   "pos": "phrasal verb",
-   "ipa": "/waɪpt aʊt/",
-   "vi": "xóa sạch",
-   "explain": "Làm mất hoàn toàn dữ liệu hoặc kết quả trước đó.",
-   "example": "A bad deploy script wiped out the cache on every node at once.",
-   "exampleVi": "Một script deploy lỗi đã xóa sạch cache trên mọi node cùng lúc.",
+   "w": "rarely",
+   "pos": "adverb",
+   "ipa": "/ˈrerli/",
+   "vi": "hiếm khi",
+   "explain": "Trạng từ tần suất mang nghĩa gần phủ định; đứng trước động từ thường: 'it rarely happens'.",
+   "example": "Rarely, a few times a month.",
+   "exampleVi": "Hiếm thôi, vài lần một tháng.",
    "collocations": [
-    "wipe out data",
-    "wiped out the change",
-    "completely wiped out"
+    "rarely happens",
+    "very rarely",
+    "rarely used"
    ]
   },
   {
-   "w": "lost update",
-   "pos": "noun phrase",
-   "ipa": "/lɑːst ˈʌpdeɪt/",
-   "vi": "mất cập nhật",
-   "explain": "Hai người cùng sửa một bản ghi và thay đổi của người này ghi đè lên của người kia.",
-   "example": "Without a version check, a lost update can go unnoticed for weeks.",
-   "exampleVi": "Không có kiểm tra version thì việc mất cập nhật có thể không ai phát hiện trong nhiều tuần.",
+   "w": "decrementing",
+   "pos": "verb",
+   "ipa": "/ˈdekrəmentɪŋ/",
+   "vi": "giảm (giá trị) đi một đơn vị",
+   "explain": "Thuật ngữ lập trình, ngược với 'increment'; danh từ 'decrement'.",
+   "example": "Last Friday, twelve thousand buyers hit the same event within two minutes, all decrementing one stock row.",
+   "exampleVi": "Thứ Sáu tuần trước, mười hai nghìn người mua cùng vào một sự kiện trong vòng hai phút, tất cả đều giảm số lượng trên cùng một dòng tồn kho.",
    "collocations": [
-    "prevent a lost update",
-    "the lost update problem",
-    "cause a lost update"
+    "decrement the stock",
+    "increment a counter",
+    "decrement by one"
    ]
   },
   {
-   "w": "lose the race",
-   "pos": "idiom",
-   "ipa": "/luːz ðə reɪs/",
-   "vi": "thua trong cuộc đua",
-   "explain": "Khi nhiều tiến trình cùng tranh một tài nguyên và tiến trình này đến sau.",
-   "example": "If two workers grab the same job, one of them will lose the race and skip it.",
-   "exampleVi": "Nếu hai worker cùng lấy một job, một trong hai sẽ đến sau và bỏ qua nó.",
+   "w": "collide",
+   "pos": "verb",
+   "ipa": "/kəˈlaɪd/",
+   "vi": "va nhau, xung đột",
+   "explain": "Nghĩa gốc là đâm va; trong kỹ thuật chỉ các giao dịch hay giá trị đụng nhau (hash collision).",
+   "example": "Almost every transaction would lose the race and retry, and the retries would collide all over again.",
+   "exampleVi": "Gần như mọi transaction sẽ thua cuộc đua và phải retry, rồi các lần retry lại va nhau thêm lần nữa.",
    "collocations": [
-    "lose the race",
-    "win the race",
-    "race condition"
+    "collide with",
+    "a hash collision",
+    "requests collide"
    ]
   },
   {
    "w": "contention",
    "pos": "noun",
    "ipa": "/kənˈtenʃən/",
-   "vi": "sự tranh chấp tài nguyên",
-   "explain": "Tình trạng nhiều transaction hoặc thread cùng muốn dùng một tài nguyên.",
-   "example": "Lock contention on the counter row limited us to a few hundred orders per second.",
-   "exampleVi": "Tranh chấp lock trên dòng counter giới hạn tụi mình ở vài trăm đơn mỗi giây.",
+   "vi": "contention, sự tranh chấp tài nguyên",
+   "explain": "Nhiều tiến trình cùng tranh một tài nguyên (dòng, lock, CPU); nghĩa khác là luận điểm, sự bất đồng.",
+   "example": "Agreed, the contention is far too high.",
+   "exampleVi": "Đồng ý, mức tranh chấp quá cao.",
    "collocations": [
-    "high contention",
     "lock contention",
-    "reduce contention"
+    "high contention",
+    "a point of contention"
    ]
   },
   {
    "w": "starve",
    "pos": "verb",
    "ipa": "/stɑːrv/",
-   "vi": "bị bỏ đói tài nguyên",
-   "explain": "Một phần hệ thống không nhận được tài nguyên vì phần khác chiếm hết.",
-   "example": "Long reports can starve the checkout service of database connections.",
-   "exampleVi": "Các báo cáo chạy lâu có thể khiến service checkout bị đói connection database.",
+   "vi": "bị đói (tài nguyên), không được phục vụ",
+   "explain": "Nghĩa gốc là chết đói; trong hệ thống là một phần không có tài nguyên vì phần khác chiếm hết. Danh từ 'starvation'.",
+   "example": "With a pool of thirty connections, that queue would fill up in seconds, and the rest of the site would starve.",
+   "exampleVi": "Với pool ba mươi connection thì hàng đợi đó đầy trong vài giây, và phần còn lại của hệ thống sẽ bị đói connection.",
    "collocations": [
-    "starve other requests",
-    "starve of resources",
-    "thread starvation"
+    "starve for connections",
+    "thread starvation",
+    "starve other requests"
    ]
   },
   {
    "w": "atomic",
    "pos": "adjective",
    "ipa": "/əˈtɑːmɪk/",
-   "vi": "nguyên tử, không thể chia nhỏ",
-   "explain": "Thao tác diễn ra trọn vẹn trong một bước, không ai chen vào giữa được.",
-   "example": "Incrementing the counter in SQL is atomic, so two requests can't overwrite each other.",
-   "exampleVi": "Tăng counter bằng SQL là thao tác nguyên tử, nên hai request không thể ghi đè lên nhau.",
+   "vi": "atomic, thực hiện trọn vẹn trong một bước",
+   "explain": "Thao tác không thể bị chen giữa: hoặc xong hết hoặc không làm gì; nghĩa gốc là thuộc về nguyên tử.",
+   "example": "One atomic update that decrements the stock only where it's greater than zero, then check the affected row count.",
+   "exampleVi": "Một câu update atomic chỉ giảm tồn kho khi nó lớn hơn không, rồi kiểm tra số dòng bị ảnh hưởng.",
    "collocations": [
-    "atomic update",
-    "atomic operation",
-    "make it atomic"
+    "an atomic update",
+    "atomic operations",
+    "AtomicInteger"
+   ]
+  },
+  {
+   "w": "reservation",
+   "pos": "noun",
+   "ipa": "/ˌrezərˈveɪʃən/",
+   "vi": "lượt giữ chỗ",
+   "explain": "Giữ hàng hay chỗ trong một thời gian chờ thanh toán; đời thường là đặt bàn, đặt phòng. Nghĩa khác: sự e ngại.",
+   "example": "And payment happens afterwards, against a reservation that expires after ten minutes if the payment fails.",
+   "exampleVi": "Còn thanh toán diễn ra sau đó, dựa trên một lượt giữ chỗ sẽ hết hạn sau mười phút nếu thanh toán thất bại.",
+   "collocations": [
+    "make a reservation",
+    "a reservation expires",
+    "have reservations about"
+   ]
+  },
+  {
+   "w": "came up",
+   "pos": "phrasal verb",
+   "ipa": "/keɪm ʌp/",
+   "vi": "được nêu ra, xuất hiện",
+   "explain": "'come up' là một vấn đề được nhắc tới trong cuộc họp hay xảy ra bất ngờ.",
+   "example": "Let's take both locking problems together, since they came up in the same retro.",
+   "exampleVi": "Mình gộp cả hai vấn đề locking lại bàn luôn nhé, vì chúng cùng được nêu ra trong buổi retro.",
+   "collocations": [
+    "come up in a meeting",
+    "something came up",
+    "come up with an idea"
+   ]
+  },
+  {
+   "w": "wiped out",
+   "pos": "phrasal verb",
+   "ipa": "/waɪpt aʊt/",
+   "vi": "xóa sạch",
+   "explain": "'wipe out' là xóa hoàn toàn, làm mất hết; khẩu ngữ còn nghĩa là kiệt sức.",
+   "example": "One fixed the venue, the other fixed the start time, and the second save silently wiped out the first change.",
+   "exampleVi": "Một người sửa địa điểm, người kia sửa giờ bắt đầu, và lần lưu thứ hai đã lặng lẽ xóa sạch thay đổi đầu tiên.",
+   "collocations": [
+    "wipe out data",
+    "wipe out the changes",
+    "I'm wiped out"
+   ]
+  },
+  {
+   "w": "as long as",
+   "pos": "conjunction",
+   "ipa": "/æz lɔːŋ æz/",
+   "vi": "miễn là",
+   "explain": "Đặt điều kiện để đồng ý: 'Fine, as long as…'; cũng nghĩa là lâu bằng (ở câu 14 'last as long as').",
+   "example": "Fine, as long as the UI says more than something went wrong.",
+   "exampleVi": "Ổn, miễn là giao diện nói rõ hơn câu có lỗi xảy ra.",
+   "collocations": [
+    "as long as it works",
+    "as long as you test it",
+    "for as long as"
+   ]
+  },
+  {
+   "w": "lose the race",
+   "pos": "idiom",
+   "ipa": "/luːz ðə reɪs/",
+   "vi": "thua cuộc đua (tới sau nên bị loại)",
+   "explain": "Trong xử lý đồng thời, giao dịch tới sau bị xung đột và phải làm lại; liên quan 'race condition'.",
+   "example": "Almost every transaction would lose the race and retry, and the retries would collide all over again.",
+   "exampleVi": "Gần như mọi transaction sẽ thua cuộc đua và phải retry, rồi các lần retry lại va nhau thêm lần nữa.",
+   "collocations": [
+    "lose the race",
+    "win the race",
+    "a race condition"
+   ]
+  },
+  {
+   "w": "fill up",
+   "pos": "phrasal verb",
+   "ipa": "/fɪl ʌp/",
+   "vi": "đầy lên",
+   "explain": "Chỉ hàng đợi, ổ đĩa, bình chứa bị lấp đầy; 'fill up the tank' là đổ đầy bình xăng.",
+   "example": "With a pool of thirty connections, that queue would fill up in seconds, and the rest of the site would starve.",
+   "exampleVi": "Với pool ba mươi connection thì hàng đợi đó đầy trong vài giây, và phần còn lại của hệ thống sẽ bị đói connection.",
+   "collocations": [
+    "the queue fills up",
+    "the disk filled up",
+    "fill up the tank"
    ]
   },
   {
    "w": "sold out",
-   "pos": "adjective phrase",
+   "pos": "collocation",
    "ipa": "/soʊld aʊt/",
-   "vi": "bán hết, hết hàng",
-   "explain": "Không còn hàng hoặc vé để bán.",
-   "example": "The API returns a clear error code when the event is sold out.",
-   "exampleVi": "API trả về mã lỗi rõ ràng khi sự kiện đã hết vé.",
+   "vi": "hết vé, bán hết",
+   "explain": "Tính từ chỉ hàng hay vé đã bán hết; 'sell out' còn nghĩa bóng là bán rẻ nguyên tắc.",
+   "example": "If the count is zero, we're sold out.",
+   "exampleVi": "Nếu số dòng bằng không là hết vé.",
    "collocations": [
-    "be sold out",
     "sold out in minutes",
-    "completely sold out"
+    "a sold-out show",
+    "sell out fast"
    ]
   },
   {
    "w": "conditional update",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/kənˈdɪʃənəl ˈʌpdeɪt/",
-   "vi": "update có điều kiện",
-   "explain": "Câu update chỉ thay đổi dòng khi một điều kiện còn đúng, ví dụ tồn kho lớn hơn không.",
-   "example": "A conditional update on the balance stops the account from going negative.",
-   "exampleVi": "Một câu update có điều kiện trên số dư ngăn tài khoản bị âm.",
+   "vi": "câu update có điều kiện",
+   "explain": "UPDATE kèm điều kiện WHERE kiểm tra trạng thái, để kiểm tra và ghi trong cùng một câu lệnh.",
+   "example": "So the decision: a version column for editorial content, a conditional update for seats, and no explicit row locks anywhere in the purchase path.",
+   "exampleVi": "Vậy chốt: cột version cho nội dung biên tập, một câu update có điều kiện cho chỗ ngồi, và không dùng lock dòng tường minh ở bất kỳ đâu trong luồng mua.",
    "collocations": [
-    "use a conditional update",
-    "conditional update on",
-    "check the conditional update result"
+    "a conditional update",
+    "compare-and-set",
+    "affected row count"
    ]
   },
   {
-   "w": "design record",
-   "pos": "noun phrase",
-   "ipa": "/dɪˈzaɪn ˈrekərd/",
-   "vi": "biên bản quyết định thiết kế",
-   "explain": "Tài liệu ngắn ghi lại một quyết định kỹ thuật, lý do và các phương án đã cân nhắc.",
-   "example": "The design record explains why we chose Postgres over a document store.",
-   "exampleVi": "Biên bản quyết định thiết kế giải thích vì sao tụi mình chọn Postgres thay vì document store.",
+   "w": "write it up",
+   "pos": "phrasal verb",
+   "ipa": "/raɪt ɪt ʌp/",
+   "vi": "viết lại thành văn bản",
+   "explain": "Soạn thành tài liệu chính thức sau khi đã thống nhất; danh từ 'a write-up'.",
+   "example": "I'll write it up as a design record today, and add a load test with twelve thousand concurrent buyers before the next sale.",
+   "exampleVi": "Hôm nay mình sẽ viết lại thành một design record, và thêm load test với mười hai nghìn người mua đồng thời trước đợt sale tới.",
    "collocations": [
-    "write a design record",
-    "architecture decision record",
-    "update the design record"
+    "write it up",
+    "a quick write-up",
+    "write up the decision"
    ]
   }
  ],

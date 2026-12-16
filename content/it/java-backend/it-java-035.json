@@ -138,45 +138,143 @@
  ],
  "vocab": [
   {
-   "w": "getting out of hand",
-   "pos": "idiom",
-   "ipa": "/ˈɡetɪŋ aʊt əv hænd/",
-   "vi": "vượt tầm kiểm soát",
-   "explain": "Một vấn đề lớn dần tới mức khó xử lý.",
-   "example": "The number of feature flags in our code is getting out of hand.",
-   "exampleVi": "Số lượng feature flag trong code của mình đang vượt tầm kiểm soát rồi.",
-   "collocations": [
-    "get out of hand",
-    "before it gets out of hand",
-    "quickly get out of hand"
-   ]
-  },
-  {
    "w": "profiled",
    "pos": "verb",
    "ipa": "/ˈproʊfaɪld/",
-   "vi": "đã đo và phân tích hiệu năng",
-   "explain": "Dùng công cụ để đo xem chương trình tốn thời gian và tài nguyên ở đâu.",
-   "example": "We profiled the service under load and found most of the time in JSON parsing.",
-   "exampleVi": "Tụi mình đã profile service khi chịu tải và thấy phần lớn thời gian nằm ở việc parse JSON.",
+   "vi": "profile, đo và phân tích hiệu năng",
+   "explain": "Chạy công cụ đo xem code tốn thời gian, bộ nhớ ở đâu; danh từ 'profiler'.",
+   "example": "Have you profiled it?",
+   "exampleVi": "Em đã profile nó chưa?",
    "collocations": [
-    "profile the code",
-    "profile under load",
-    "profiling session"
+    "profile the job",
+    "a CPU profiler",
+    "profile memory usage"
    ]
   },
   {
-   "w": "round trip",
-   "pos": "noun phrase",
-   "ipa": "/ˈraʊnd ˌtrɪp/",
-   "vi": "một lượt gửi và nhận",
-   "explain": "Một lần ứng dụng gửi yêu cầu tới database và chờ kết quả trả về.",
-   "example": "Each round trip to the database in another region adds about forty milliseconds.",
-   "exampleVi": "Mỗi lượt gửi nhận tới database ở region khác tốn thêm khoảng bốn mươi mili giây.",
+   "w": "silently",
+   "pos": "adverb",
+   "ipa": "/ˈsaɪləntli/",
+   "vi": "lặng lẽ, không báo gì",
+   "explain": "Chỉ việc phần mềm âm thầm đổi hành vi mà không log hay báo lỗi; rất nguy hiểm khi debug.",
+   "example": "With IDENTITY, Hibernate has to execute each insert immediately to learn the new ID, so it silently gives up on batching those inserts.",
+   "exampleVi": "Với IDENTITY, Hibernate phải chạy từng câu insert ngay lập tức để biết ID mới, nên nó lặng lẽ bỏ luôn việc gom batch cho các câu insert đó.",
    "collocations": [
-    "a database round trip",
-    "save a round trip",
-    "per round trip"
+    "fail silently",
+    "silently ignore",
+    "silently drop"
+   ]
+  },
+  {
+   "w": "reserves",
+   "pos": "verb",
+   "ipa": "/rɪˈzɜːrvz/",
+   "vi": "giữ trước, đặt trước",
+   "explain": "Giữ sẵn tài nguyên để dùng sau; nghĩa đời thường là đặt chỗ (reserve a table).",
+   "example": "Hibernate reserves fifty IDs per round trip, and the inserts can finally be grouped into batches.",
+   "exampleVi": "Hibernate giữ trước năm mươi ID cho mỗi lượt round trip, và cuối cùng các câu insert mới được gom thành batch.",
+   "collocations": [
+    "reserve IDs",
+    "reserve a table",
+    "reserved memory"
+   ]
+  },
+  {
+   "w": "gaps",
+   "pos": "noun",
+   "ipa": "/ɡæps/",
+   "vi": "khoảng trống, chỗ nhảy cóc (trong dãy ID)",
+   "explain": "Nghĩa chung là khoảng hở; 'a skills gap' là thiếu hụt kỹ năng.",
+   "example": "It just sees gaps.",
+   "exampleVi": "Chỉ là nó sẽ thấy ID bị nhảy cóc.",
+   "collocations": [
+    "gaps in the sequence",
+    "fill the gap",
+    "a knowledge gap"
+   ]
+  },
+  {
+   "w": "consecutive",
+   "pos": "adjective",
+   "ipa": "/kənˈsekjətɪv/",
+   "vi": "liên tiếp, liền nhau",
+   "explain": "Chỉ các giá trị hay sự kiện nối tiếp không bị đứt: three consecutive days.",
+   "example": "Gaps are fine, nobody should rely on IDs being consecutive.",
+   "exampleVi": "Nhảy cóc thì không sao, đâu ai nên dựa vào việc ID liên tục.",
+   "collocations": [
+    "consecutive IDs",
+    "three consecutive days",
+    "consecutive failures"
+   ]
+  },
+  {
+   "w": "climbs",
+   "pos": "verb",
+   "ipa": "/klaɪmz/",
+   "vi": "leo lên, tăng dần",
+   "explain": "Dùng cho số liệu tăng dần (memory, latency, giá); chữ b câm.",
+   "example": "That explains why the heap climbs to three gigabytes and the job keeps getting slower towards the end.",
+   "exampleVi": "Thảo nào heap leo lên tới ba gigabyte và job càng về cuối càng chậm.",
+   "collocations": [
+    "memory climbs",
+    "latency climbs",
+    "climb steadily"
+   ]
+  },
+  {
+   "w": "overhead",
+   "pos": "noun",
+   "ipa": "/ˈoʊvərhed/",
+   "vi": "overhead, chi phí phụ",
+   "explain": "Phần tốn thêm (CPU, bộ nhớ, thời gian) do công cụ hay lớp trừu tượng gây ra; trong kinh doanh là chi phí chung.",
+   "example": "JdbcTemplate with batchUpdate would skip all that overhead.",
+   "exampleVi": "JdbcTemplate với batchUpdate sẽ bỏ qua hết mấy chi phí phụ đó.",
+   "collocations": [
+    "performance overhead",
+    "reduce overhead",
+    "low overhead"
+   ]
+  },
+  {
+   "w": "getting out of hand",
+   "pos": "idiom",
+   "ipa": "/ˈɡetɪŋ aʊt əv hænd/",
+   "vi": "đang vượt tầm kiểm soát",
+   "explain": "Chỉ tình hình tệ dần tới mức khó kiểm soát; dùng cho chi phí, thời gian, tranh luận.",
+   "example": "Sophie, the catalog import is getting out of hand.",
+   "exampleVi": "Chị Sophie, job import catalog đang vượt tầm kiểm soát rồi.",
+   "collocations": [
+    "get out of hand",
+    "things got out of hand",
+    "keep it under control"
+   ]
+  },
+  {
+   "w": "gives up on",
+   "pos": "phrasal verb",
+   "ipa": "/ɡɪvz ʌp ɑːn/",
+   "vi": "từ bỏ, bỏ luôn (việc gì)",
+   "explain": "'give up on something' là ngừng cố làm hay ngừng tin vào nó.",
+   "example": "With IDENTITY, Hibernate has to execute each insert immediately to learn the new ID, so it silently gives up on batching those inserts.",
+   "exampleVi": "Với IDENTITY, Hibernate phải chạy từng câu insert ngay lập tức để biết ID mới, nên nó lặng lẽ bỏ luôn việc gom batch cho các câu insert đó.",
+   "collocations": [
+    "give up on",
+    "don't give up",
+    "give up easily"
+   ]
+  },
+  {
+   "w": "Fair question",
+   "pos": "response",
+   "ipa": "/fer ˈkwestʃən/",
+   "vi": "hỏi hay đó, câu hỏi hợp lý",
+   "explain": "Đáp lại khi người khác đặt câu hỏi đúng chỗ trước khi giải thích.",
+   "example": "Fair question.",
+   "exampleVi": "Hỏi hay đó.",
+   "collocations": [
+    "fair question",
+    "good question",
+    "fair point"
    ]
   },
   {
@@ -184,68 +282,55 @@
    "pos": "idiom",
    "ipa": "/bɪˈhaɪnd ðə siːnz/",
    "vi": "ở phía sau, ngầm bên dưới",
-   "explain": "Việc diễn ra bên trong mà người dùng hoặc code bên ngoài không trực tiếp thấy.",
-   "example": "Spring creates a proxy behind the scenes to start the transaction.",
-   "exampleVi": "Spring tạo một proxy ngầm bên dưới để bắt đầu transaction.",
+   "explain": "Chỉ những gì xảy ra mà người dùng không nhìn thấy trực tiếp; gốc từ hậu trường sân khấu.",
+   "example": "The bigserial already uses a sequence behind the scenes.",
+   "exampleVi": "Cột bigserial vốn đã dùng một sequence ở phía sau rồi.",
    "collocations": [
-    "work behind the scenes",
-    "what happens behind the scenes"
+    "behind the scenes",
+    "under the hood",
+    "work behind the scenes"
    ]
   },
   {
    "w": "persistence context",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/pərˈsɪstəns ˈkɑːntekst/",
-   "vi": "ngữ cảnh lưu trữ (persistence context)",
-   "explain": "Vùng nhớ nơi Hibernate theo dõi các entity đang được quản lý trong một session.",
-   "example": "Clearing the persistence context after each chunk kept the batch job under one gigabyte.",
-   "exampleVi": "Xóa persistence context sau mỗi đoạn dữ liệu giúp batch job giữ dưới một gigabyte.",
+   "vi": "persistence context, vùng Hibernate quản lý các entity",
+   "explain": "Tập các entity đang được theo dõi trong một transaction; giữ quá nhiều sẽ tốn bộ nhớ và chậm.",
+   "example": "The persistence context.",
+   "exampleVi": "Là persistence context.",
    "collocations": [
-    "clear the persistence context",
-    "managed by the persistence context",
-    "a large persistence context"
+    "the persistence context",
+    "clear the entity manager",
+    "a managed entity"
    ]
   },
   {
-   "w": "dirty-checks",
-   "pos": "verb",
-   "ipa": "/ˈdɝːti tʃeks/",
-   "vi": "kiểm tra thay đổi của entity",
-   "explain": "Hibernate so sánh trạng thái hiện tại của từng entity với bản chụp ban đầu để biết cần update gì.",
-   "example": "Hibernate dirty-checks every managed entity before it commits the transaction.",
-   "exampleVi": "Hibernate kiểm tra thay đổi của mọi entity đang được quản lý trước khi commit transaction.",
+   "w": "That explains why",
+   "pos": "sentence pattern",
+   "ipa": "/ðæt ɪkˈspleɪnz waɪ/",
+   "vi": "thảo nào, vậy ra đó là lý do",
+   "explain": "Phản ứng khi chợt hiểu nguyên nhân của hiện tượng đã thấy: That explains why + mệnh đề.",
+   "example": "That explains why the heap climbs to three gigabytes and the job keeps getting slower towards the end.",
+   "exampleVi": "Thảo nào heap leo lên tới ba gigabyte và job càng về cuối càng chậm.",
    "collocations": [
-    "dirty checking",
-    "dirty-check the entities",
-    "skip dirty checking"
+    "that explains why",
+    "that explains it",
+    "that would explain"
    ]
   },
   {
-   "w": "flush",
-   "pos": "verb",
-   "ipa": "/flʌʃ/",
-   "vi": "đẩy thay đổi xuống database",
-   "explain": "Gửi các thay đổi đang chờ trong bộ nhớ xuống database dưới dạng câu SQL.",
-   "example": "Call flush before the native query so it sees the rows you just saved.",
-   "exampleVi": "Gọi flush trước native query để nó thấy được những dòng bạn vừa lưu.",
+   "w": "stays flat",
+   "pos": "collocation",
+   "ipa": "/steɪz flæt/",
+   "vi": "giữ ổn định, không tăng",
+   "explain": "'flat' dùng cho biểu đồ đi ngang, số liệu không tăng không giảm.",
+   "example": "Flush and clear the entity manager after every batch of fifty, so memory stays flat and each flush only checks fifty entities.",
+   "exampleVi": "Flush và clear entity manager sau mỗi batch năm mươi, để bộ nhớ không tăng và mỗi lần flush chỉ phải kiểm tra năm mươi entity.",
    "collocations": [
-    "flush and clear",
-    "flush the session",
-    "on each flush"
-   ]
-  },
-  {
-   "w": "overhead",
-   "pos": "noun",
-   "ipa": "/ˈoʊvərhed/",
-   "vi": "chi phí phụ",
-   "explain": "Tài nguyên hoặc thời gian tốn thêm ngoài phần việc chính.",
-   "example": "The logging overhead was small compared to the time spent waiting on the network.",
-   "exampleVi": "Chi phí phụ của logging rất nhỏ so với thời gian chờ mạng.",
-   "collocations": [
-    "add overhead",
-    "reduce the overhead",
-    "performance overhead"
+    "stay flat",
+    "flat memory usage",
+    "a flat line"
    ]
   },
   {
@@ -253,13 +338,13 @@
    "pos": "phrasal verb",
    "ipa": "/drɑːp daʊn tuː/",
    "vi": "chuyển xuống dùng tầng thấp hơn",
-   "explain": "Bỏ lớp trừu tượng để dùng trực tiếp công cụ cấp thấp hơn khi cần.",
-   "example": "For the bulk delete, we had to drop down to native SQL.",
-   "exampleVi": "Với thao tác xóa hàng loạt, tụi mình phải chuyển xuống dùng SQL thuần.",
+   "explain": "Bỏ lớp trừu tượng cao (như JPA) để dùng công cụ cấp thấp hơn (như JDBC) cho nhanh.",
+   "example": "If it's still too slow, we drop down to plain JDBC.",
+   "exampleVi": "Nếu vẫn quá chậm thì mình chuyển xuống JDBC thuần.",
    "collocations": [
     "drop down to SQL",
-    "drop down to JDBC",
-    "drop down a level"
+    "go low-level",
+    "plain JDBC"
    ]
   }
  ],

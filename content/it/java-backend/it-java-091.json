@@ -140,135 +140,227 @@
  ],
  "vocab": [
   {
-   "w": "here's where we are",
-   "pos": "expression",
-   "ipa": "/hɪrz wer wi ɑːr/",
-   "vi": "tình hình hiện tại là thế này",
-   "explain": "Mở đầu cuộc họp bằng cách tóm tắt bối cảnh trước khi bàn.",
-   "example": "Okay, here's where we are: the API is done, but the mobile app needs two more weeks.",
-   "exampleVi": "Rồi, tình hình là thế này: API xong rồi, nhưng app mobile cần thêm hai tuần.",
+   "w": "launch",
+   "pos": "verb",
+   "ipa": "/lɔːntʃ/",
+   "vi": "ra mắt",
+   "explain": "Dùng cho sản phẩm, dịch vụ, website bắt đầu hoạt động chính thức; danh từ cũng là \"launch\".",
+   "example": "The marketplace launches in March with about forty thousand products, and marketing has already booked a mega sale for mid-May.",
+   "exampleVi": "Marketplace ra mắt vào tháng Ba với khoảng bốn mươi nghìn sản phẩm, và marketing đã chốt một đợt mega sale vào giữa tháng Năm rồi.",
    "collocations": [
-    "this is where we are",
-    "here's the situation"
+    "launch a product",
+    "launch date",
+    "a soft launch"
    ]
   },
   {
-   "w": "modular monolith",
-   "pos": "noun phrase",
-   "ipa": "/ˈmɑːdʒələr ˈmɑːnəlɪθ/",
-   "vi": "modular monolith, một khối nhưng chia module rõ ràng",
-   "explain": "Ứng dụng chỉ deploy một lần nhưng bên trong chia thành các module có ranh giới và dữ liệu riêng.",
-   "example": "We chose a modular monolith because the team was too small to run ten services.",
-   "exampleVi": "Tụi mình chọn modular monolith vì team quá nhỏ để vận hành mười service.",
+   "w": "peak",
+   "pos": "verb",
+   "ipa": "/piːk/",
+   "vi": "đạt đỉnh",
+   "explain": "Lên tới mức cao nhất; danh từ \"peak\" là đỉnh, \"peak hours\" là giờ cao điểm.",
+   "example": "And last year's mega sale peaked at roughly three thousand requests per second, mostly product pages and search.",
+   "exampleVi": "Đợt mega sale năm ngoái đạt đỉnh khoảng ba nghìn request mỗi giây, chủ yếu là trang sản phẩm và tìm kiếm.",
    "collocations": [
-    "start with a modular monolith",
-    "a well-structured modular monolith"
+    "peak at",
+    "peak traffic",
+    "peak hours"
    ]
   },
   {
-   "w": "cost us more than they buy",
-   "pos": "expression",
-   "ipa": "/kɔːst ʌs mɔːr ðæn ðeɪ baɪ/",
-   "vi": "tốn nhiều hơn những gì nó mang lại",
-   "explain": "Nói một giải pháp có chi phí lớn hơn lợi ích thật sự.",
-   "example": "Three extra environments would cost us more than they buy right now.",
-   "exampleVi": "Thêm ba môi trường nữa lúc này sẽ tốn nhiều hơn những gì nó mang lại.",
+   "w": "honour",
+   "pos": "verb",
+   "ipa": "/ˈɑːnər/",
+   "vi": "giữ đúng, tôn trọng (giá, cam kết)",
+   "explain": "\"Honour a price/promise\" là giữ đúng điều đã hứa; tiếng Mỹ viết \"honor\", tiếng Anh viết \"honour\".",
+   "example": "Can't we just honour whatever the cart showed?",
+   "exampleVi": "Mình không thể cứ giữ đúng giá mà giỏ hàng đã hiện sao?",
    "collocations": [
-    "what does that buy us",
-    "not worth the cost"
+    "honour a price",
+    "honour a commitment",
+    "honour a deal"
    ]
   },
   {
-   "w": "park carts",
-   "pos": "verb phrase",
-   "ipa": "/pɑːrk kɑːrts/",
-   "vi": "để giỏ hàng nằm đó (không thanh toán)",
-   "explain": "Khách thêm hàng vào giỏ rồi để đó rất lâu, chờ dịp lợi hơn.",
-   "example": "Some shoppers park carts for days and wait for a discount code.",
-   "exampleVi": "Có khách để giỏ hàng nằm đó mấy ngày để chờ mã giảm giá.",
+   "w": "evict",
+   "pos": "verb",
+   "ipa": "/ɪˈvɪkt/",
+   "vi": "xóa khỏi cache (evict)",
+   "explain": "Nghĩa gốc là đuổi người thuê nhà ra; trong cache là xóa mục cũ để lần sau đọc dữ liệu mới.",
+   "example": "Product pages rarely change, so we cache them in Redis and evict on every update.",
+   "exampleVi": "Trang sản phẩm ít khi thay đổi, nên mình cache chúng trong Redis và evict mỗi khi có cập nhật.",
    "collocations": [
-    "abandoned carts",
-    "park an order"
-   ]
-  },
-  {
-   "w": "lock a price quote",
-   "pos": "verb phrase",
-   "ipa": "/lɑːk ə praɪs kwoʊt/",
-   "vi": "chốt một báo giá",
-   "explain": "Cố định giá trong một khoảng thời gian để khách trả đúng số tiền đã thấy.",
-   "example": "We lock a price quote for ten minutes, so currency changes don't surprise the customer.",
-   "exampleVi": "Mình chốt báo giá trong mười phút để biến động tỷ giá không làm khách bất ngờ.",
-   "collocations": [
-    "a locked price",
-    "the quote expires"
+    "evict a key",
+    "cache eviction",
+    "evict on update"
    ]
   },
   {
    "w": "oversold",
    "pos": "verb",
    "ipa": "/ˌoʊvərˈsoʊld/",
-   "vi": "bán lố, bán quá số lượng tồn kho",
-   "explain": "Bán nhiều hơn số hàng thực sự có, thường do kiểm tra tồn kho không chính xác khi có nhiều request cùng lúc.",
-   "example": "The airline oversold the flight, so three passengers had to take the next one.",
-   "exampleVi": "Hãng bay bán lố vé, nên ba hành khách phải đi chuyến sau.",
+   "vi": "bán lố, bán vượt số hàng có",
+   "explain": "Quá khứ của \"oversell\": bán nhiều hơn tồn kho thật; nghĩa bóng là quảng cáo quá lời.",
+   "example": "That's where the old shop oversold.",
+   "exampleVi": "Đó chính là chỗ shop cũ bán lố.",
    "collocations": [
-    "get oversold",
-    "oversold stock",
-    "avoid overselling"
+    "oversell tickets",
+    "prevent overselling",
+    "be oversold"
+   ]
+  },
+  {
+   "w": "decrement",
+   "pos": "verb",
+   "ipa": "/ˈdekrəment/",
+   "vi": "giảm đi, trừ bớt (một đơn vị)",
+   "explain": "Thuật ngữ lập trình, ngược với \"increment\"; dùng khi trừ bộ đếm, tồn kho.",
+   "example": "Stock is decremented in Postgres with a conditional update, only while the quantity is still above zero, inside the checkout transaction.",
+   "exampleVi": "Tồn kho được trừ trong Postgres bằng một câu update có điều kiện, chỉ trừ khi số lượng vẫn còn lớn hơn không, và nằm trong transaction của checkout.",
+   "collocations": [
+    "decrement the counter",
+    "decrement stock",
+    "increment and decrement"
    ]
   },
   {
    "w": "hotspot",
    "pos": "noun",
    "ipa": "/ˈhɑːtspɑːt/",
-   "vi": "điểm nóng, chỗ bị tranh chấp nhiều",
-   "explain": "Một dòng dữ liệu, key hay node nhận lượng truy cập dồn vào quá nhiều so với phần còn lại.",
-   "example": "The global counter table became a hotspot once traffic doubled.",
-   "exampleVi": "Bảng counter dùng chung thành điểm nóng khi traffic tăng gấp đôi.",
+   "vi": "điểm nóng (chỗ bị tranh chấp nhiều)",
+   "explain": "Trong database là một dòng hay vùng dữ liệu bị quá nhiều request dồn vào; cũng là điểm phát Wi-Fi.",
+   "example": "Wouldn't that row become a hotspot?",
+   "exampleVi": "Như vậy dòng đó không thành điểm nóng à?",
    "collocations": [
+    "a write hotspot",
     "become a hotspot",
-    "write hotspot",
-    "avoid hotspots"
+    "mobile hotspot"
    ]
   },
   {
-   "w": "Fair point",
+   "w": "expiry",
+   "pos": "noun",
+   "ipa": "/ɪkˈspaɪəri/",
+   "vi": "thời hạn hết hiệu lực",
+   "explain": "Thời điểm dữ liệu, token hay giấy tờ hết hạn; người Mỹ hay nói \"expiration\".",
+   "example": "I'd keep carts in Redis with persistence on, keyed by user, with a thirty-day expiry.",
+   "exampleVi": "Mình sẽ để giỏ hàng trong Redis có bật persistence, key theo user, hết hạn sau ba mươi ngày.",
+   "collocations": [
+    "expiry date",
+    "a thirty-day expiry",
+    "token expiry"
+   ]
+  },
+  {
+   "w": "here's where we are",
    "pos": "expression",
+   "ipa": "/hɪrz wer wi ɑːr/",
+   "vi": "tình hình là thế này",
+   "explain": "Câu mở đầu để tóm tắt tình hình hiện tại trước khi bàn tiếp trong cuộc họp.",
+   "example": "Okay, here's where we are.",
+   "exampleVi": "Được rồi, tình hình là thế này.",
+   "collocations": [
+    "here's where things stand",
+    "let's recap",
+    "where are we on this?"
+   ]
+  },
+  {
+   "w": "modular monolith",
+   "pos": "collocation",
+   "ipa": "/ˈmɑːdʒələr ˈmɑːnəlɪθ/",
+   "vi": "modular monolith (một ứng dụng chia module rõ ràng)",
+   "explain": "Kiến trúc deploy một app duy nhất nhưng tách module chặt chẽ; nằm giữa monolith truyền thống và microservices.",
+   "example": "Are we still agreed on a modular monolith, one app to deploy with a schema per module?",
+   "exampleVi": "Mình vẫn thống nhất làm modular monolith, một app để deploy và mỗi module một schema chứ?",
+   "collocations": [
+    "break up a monolith",
+    "modular design",
+    "monolith versus microservices"
+   ]
+  },
+  {
+   "w": "cost us more than they buy",
+   "pos": "expression",
+   "ipa": "/kɔːst ʌs mɔːr ðən ðeɪ baɪ/",
+   "vi": "tốn nhiều hơn những gì nó mang lại",
+   "explain": "\"Buy\" ở đây là đem lại lợi ích; câu dùng để nói giải pháp không đáng chi phí.",
+   "example": "We're eight backend developers, so microservices would cost us more than they buy.",
+   "exampleVi": "Team mình có tám dev backend, nên microservices sẽ tốn nhiều hơn những gì nó mang lại.",
+   "collocations": [
+    "not worth the cost",
+    "what does it buy us?",
+    "the cost outweighs the benefit"
+   ]
+  },
+  {
+   "w": "that works for me",
+   "pos": "response",
+   "ipa": "/ðæt wɜːrks fər mi/",
+   "vi": "vậy được đó, tôi đồng ý",
+   "explain": "Câu đồng ý tự nhiên với một đề xuất, lịch hẹn hay giải pháp.",
+   "example": "That works for me.",
+   "exampleVi": "Vậy được đó.",
+   "collocations": [
+    "does that work for you?",
+    "works for me",
+    "that should work"
+   ]
+  },
+  {
+   "w": "lock a price quote",
+   "pos": "collocation",
+   "ipa": "/lɑːk ə praɪs kwoʊt/",
+   "vi": "chốt một báo giá",
+   "explain": "Giữ cố định giá trong một khoảng thời gian để khách trả đúng số đó; \"lock in\" cũng dùng với lãi suất, giá.",
+   "example": "We lock a price quote when checkout starts, valid for fifteen minutes, and charge exactly that.",
+   "exampleVi": "Mình chốt một báo giá khi bắt đầu checkout, có hiệu lực mười lăm phút, và trừ đúng số tiền đó.",
+   "collocations": [
+    "lock in a price",
+    "get a quote",
+    "price lock"
+   ]
+  },
+  {
+   "w": "fair point",
+   "pos": "response",
    "ipa": "/fer pɔɪnt/",
-   "vi": "ý đúng đấy",
-   "explain": "Công nhận ý kiến phản biện của người khác là hợp lý.",
-   "example": "Fair point. Let's add a limit before we ship it.",
-   "exampleVi": "Ý đúng đấy. Mình thêm giới hạn trước khi release nhé.",
+   "vi": "cũng đúng, ý hay đấy",
+   "explain": "Thừa nhận ý kiến của người khác là hợp lý, thường trước khi đưa ra cách giải quyết.",
+   "example": "Fair point.",
+   "exampleVi": "Cũng đúng.",
    "collocations": [
     "that's a fair point",
-    "good point"
+    "good point",
+    "you have a point"
    ]
   },
   {
-   "w": "let's measure before we build that",
+   "w": "measure before we build",
    "pos": "sentence pattern",
-   "ipa": "/lets ˈmeʒər bɪˈfɔːr wi bɪld ðæt/",
-   "vi": "đo đạc trước rồi hẵng làm",
-   "explain": "Từ chối khéo việc làm giải pháp phức tạp khi chưa có số liệu chứng minh cần.",
-   "example": "A custom cache layer? Let's measure before we build that.",
-   "exampleVi": "Một tầng cache riêng à? Đo đạc trước rồi hẵng làm.",
+   "ipa": "/ˈmeʒər bɪˈfɔːr wi bɪld/",
+   "vi": "đo đạc trước rồi mới làm",
+   "explain": "Nguyên tắc tránh tối ưu sớm: có số liệu thật rồi mới làm giải pháp phức tạp.",
+   "example": "But let's measure before we build that.",
+   "exampleVi": "Nhưng đo đạc trước đã rồi hẵng làm.",
    "collocations": [
     "measure first",
+    "let's get some numbers",
     "premature optimization"
    ]
   },
   {
    "w": "decision record",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/dɪˈsɪʒən ˈrekərd/",
-   "vi": "bản ghi quyết định kiến trúc",
-   "explain": "Một tài liệu ngắn ghi lại một quyết định kỹ thuật, bối cảnh và hệ quả của nó.",
-   "example": "New joiners read the decision record to understand why we picked Kafka.",
-   "exampleVi": "Người mới đọc decision record để hiểu vì sao tụi mình chọn Kafka.",
+   "vi": "bản ghi quyết định (kiến trúc)",
+   "explain": "Tài liệu ngắn ghi lại một quyết định kỹ thuật, bối cảnh và lý do; thường gọi là ADR.",
+   "example": "I'll write it up as a decision record and add an architecture test that fails the build if one module touches another module's tables or internal packages.",
+   "exampleVi": "Mình sẽ viết lại thành một decision record và thêm một architecture test để build fail nếu module này đụng vào bảng hoặc package nội bộ của module khác.",
    "collocations": [
-    "write a decision record",
-    "architecture decision record"
+    "architecture decision record",
+    "write an ADR",
+    "record a decision"
    ]
   }
  ],

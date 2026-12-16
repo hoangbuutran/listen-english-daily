@@ -129,59 +129,45 @@
  ],
  "vocab": [
   {
-   "w": "hand over to",
-   "pos": "phrasal verb",
-   "ipa": "/ˌhænd ˈoʊvər tuː/",
-   "vi": "nhường lời cho, chuyển cho",
-   "explain": "Để người khác tiếp tục nói hoặc tiếp quản công việc.",
-   "example": "I'll hand over to Sam, who will explain the new design.",
-   "exampleVi": "Tôi xin nhường lời cho Sam, bạn ấy sẽ giải thích thiết kế mới.",
+   "w": "slots",
+   "pos": "noun",
+   "ipa": "/slɑːts/",
+   "vi": "khung giờ (trống)",
+   "explain": "Khoảng thời gian có thể đặt lịch; nghĩa khác là khe, chỗ trống.",
+   "example": "I pick a branch, choose a dentist, and the calendar only shows slots that are actually free.",
+   "exampleVi": "Tôi chọn chi nhánh, chọn nha sĩ, và lịch chỉ hiện những khung giờ còn trống thật sự.",
    "collocations": [
-    "hand over to someone",
-    "hand over the project",
-    "a smooth handover"
+    "time slot",
+    "a free slot",
+    "book a slot"
    ]
   },
   {
-   "w": "real-time",
-   "pos": "adjective",
-   "ipa": "/ˌriːəl ˈtaɪm/",
-   "vi": "theo thời gian thực",
-   "explain": "Được cập nhật ngay lập tức khi có thay đổi.",
-   "example": "The dashboard shows real-time sales during the campaign.",
-   "exampleVi": "Dashboard hiển thị doanh số theo thời gian thực trong suốt chiến dịch.",
+   "w": "receptionists",
+   "pos": "noun",
+   "ipa": "/rɪˈsepʃənɪsts/",
+   "vi": "nhân viên lễ tân",
+   "explain": "Người tiếp khách và nhận lịch hẹn ở phòng khám, khách sạn, văn phòng.",
+   "example": "Our receptionists also take bookings by phone.",
+   "exampleVi": "Lễ tân bên tôi cũng nhận đặt lịch qua điện thoại.",
    "collocations": [
-    "real-time data",
-    "real-time updates",
-    "in real time"
-   ]
-  },
-  {
-   "w": "double bookings",
-   "pos": "noun phrase",
-   "ipa": "/ˌdʌbəl ˈbʊkɪŋz/",
-   "vi": "việc đặt trùng lịch",
-   "explain": "Khi hai người đặt cùng một khung giờ hoặc một chỗ.",
-   "example": "The new system prevents double bookings of meeting rooms.",
-   "exampleVi": "Hệ thống mới ngăn việc đặt trùng phòng họp.",
-   "collocations": [
-    "avoid double bookings",
-    "a double booking",
-    "prevent double bookings"
+    "front desk receptionist",
+    "ask the receptionist",
+    "reception"
    ]
   },
   {
    "w": "increment",
    "pos": "noun",
    "ipa": "/ˈɪŋkrəmənt/",
-   "vi": "phần sản phẩm hoàn thành (increment)",
-   "explain": "Trong Scrum, phần sản phẩm dùng được, hoàn thành trong một sprint.",
-   "example": "Each increment should be ready to release, even if we don't release it.",
-   "exampleVi": "Mỗi increment phải sẵn sàng để release, kể cả khi mình chưa release.",
+   "vi": "increment, phần sản phẩm hoàn thành sau mỗi sprint",
+   "explain": "Thuật ngữ Scrum: phần sản phẩm dùng được làm thêm trong sprint; nghĩa chung là phần tăng thêm.",
+   "example": "Cancellation isn't in this increment yet.",
+   "exampleVi": "Chức năng hủy chưa có trong increment này.",
    "collocations": [
-    "deliver an increment",
-    "the latest increment",
-    "a working increment"
+    "product increment",
+    "in small increments",
+    "incremental delivery"
    ]
   },
   {
@@ -189,27 +175,55 @@
    "pos": "noun",
    "ipa": "/ˈɪnpʊt/",
    "vi": "ý kiến đóng góp",
-   "explain": "Ý kiến, thông tin bạn đưa ra để giúp người khác quyết định.",
-   "example": "We need input from the support team before we change the form.",
-   "exampleVi": "Mình cần ý kiến từ team hỗ trợ trước khi đổi form.",
+   "explain": "Trong công việc, input là ý kiến hay thông tin người khác góp vào; nghĩa kỹ thuật là dữ liệu đầu vào.",
+   "example": "It's next in the backlog, and we'd like your input on the rules, for example how late someone can cancel.",
+   "exampleVi": "Nó là mục tiếp theo trong backlog, và chúng tôi muốn chị góp ý về quy định, ví dụ hủy muộn nhất là lúc nào.",
    "collocations": [
-    "your input on something",
+    "your input on",
     "valuable input",
-    "give input"
+    "user input"
    ]
   },
   {
    "w": "blunt",
    "pos": "adjective",
    "ipa": "/blʌnt/",
-   "vi": "thẳng thắn, nói thẳng",
-   "explain": "Nói thật một cách trực tiếp, không vòng vo, đôi khi hơi phũ.",
-   "example": "To be blunt, nobody uses that feature.",
-   "exampleVi": "Nói thẳng ra thì chẳng ai dùng tính năng đó.",
+   "vi": "thẳng thắn, bộc trực",
+   "explain": "Nói thẳng không vòng vo, đôi khi hơi phũ; Can I be blunt? là xin phép nói thẳng.",
+   "example": "Can I be blunt about one thing, though?",
+   "exampleVi": "Nhưng tôi nói thẳng một điều được không?",
    "collocations": [
-    "be blunt",
     "to be blunt",
-    "blunt feedback"
+    "blunt feedback",
+    "brutally honest"
+   ]
+  },
+  {
+   "w": "contrast",
+   "pos": "noun",
+   "ipa": "/ˈkɑːntræst/",
+   "vi": "độ tương phản",
+   "explain": "Trong giao diện, contrast là độ chênh giữa màu chữ và nền, quan trọng cho người lớn tuổi và người khiếm thị.",
+   "example": "We'll increase the font size and contrast, and check them against the accessibility guidelines before the next review.",
+   "exampleVi": "Chúng tôi sẽ tăng cỡ chữ và độ tương phản, rồi kiểm tra theo chuẩn accessibility trước buổi review tới.",
+   "collocations": [
+    "color contrast",
+    "high contrast",
+    "in contrast"
+   ]
+  },
+  {
+   "w": "deposit",
+   "pos": "noun",
+   "ipa": "/dɪˈpɑːzɪt/",
+   "vi": "tiền đặt cọc",
+   "explain": "Khoản trả trước để giữ chỗ; trong ngân hàng còn là tiền gửi.",
+   "example": "And where's the deposit payment?",
+   "exampleVi": "Còn phần thanh toán đặt cọc đâu?",
+   "collocations": [
+    "pay a deposit",
+    "deposit payment",
+    "refundable deposit"
    ]
   },
   {
@@ -217,27 +231,97 @@
    "pos": "adjective",
    "ipa": "/trænsˈperənt/",
    "vi": "minh bạch",
-   "explain": "Công khai, rõ ràng, không che giấu thông tin.",
-   "example": "We try to be transparent with clients about delays.",
-   "exampleVi": "Tụi mình cố gắng minh bạch với khách hàng về việc chậm tiến độ.",
+   "explain": "To be transparent là nói rõ tình hình thật, kể cả điều chưa tốt; nghĩa gốc là trong suốt.",
+   "example": "To be transparent, it works, but it hasn't passed security testing yet, so it doesn't meet our definition of done.",
+   "exampleVi": "Nói rõ để chị nắm: nó chạy được rồi, nhưng chưa qua kiểm thử bảo mật, nên chưa đạt definition of done của team.",
    "collocations": [
-    "be transparent",
     "to be transparent",
-    "a transparent process"
+    "transparent pricing",
+    "transparency"
+   ]
+  },
+  {
+   "w": "hand over to",
+   "pos": "phrasal verb",
+   "ipa": "/ˌhænd ˈoʊvər tuː/",
+   "vi": "nhường lời cho",
+   "explain": "Trong họp hoặc thuyết trình, hand over to someone là chuyển phần nói cho người khác; cũng có nghĩa bàn giao.",
+   "example": "This sprint, we focused on online booking, so I'll hand over to Linh for the demo, and then we'd love your honest feedback.",
+   "exampleVi": "Sprint này team tập trung vào đặt lịch online, nên tôi sẽ nhường Linh demo, sau đó rất mong nhận được góp ý thẳng thắn của chị.",
+   "collocations": [
+    "hand over to someone",
+    "handover",
+    "pass it over to"
+   ]
+  },
+  {
+   "w": "double bookings",
+   "pos": "collocation",
+   "ipa": "/ˌdʌbəl ˈbʊkɪŋz/",
+   "vi": "đặt trùng lịch",
+   "explain": "Hai người đặt cùng một khung giờ hoặc chỗ; động từ là double-book.",
+   "example": "Yes, it reads from the same schedule your receptionists use, and a slot is held for five minutes during booking, so you won't get double bookings.",
+   "exampleVi": "Có, nó đọc từ cùng lịch mà lễ tân bên chị đang dùng, và khung giờ được giữ năm phút trong lúc có người đang đặt, nên sẽ không bị đặt trùng.",
+   "collocations": [
+    "avoid double bookings",
+    "double-booked",
+    "booking conflict"
+   ]
+  },
+  {
+   "w": "That's exactly what I was worried about",
+   "pos": "expression",
+   "ipa": "/ðæts ɪɡˈzæktli wʌt aɪ wəz ˈwɜːrid əˈbaʊt/",
+   "vi": "đúng cái tôi đang lo",
+   "explain": "Xác nhận câu trả lời đã giải quyết đúng mối lo của mình.",
+   "example": "That's exactly what I was worried about.",
+   "exampleVi": "Đúng cái tôi đang lo.",
+   "collocations": [
+    "worried about",
+    "That's my concern.",
+    "That's a relief."
+   ]
+  },
+  {
+   "w": "That's what this session is for",
+   "pos": "expression",
+   "ipa": "/ðæts wʌt ðɪs ˈseʃən ɪz fɔːr/",
+   "vi": "buổi này là để làm việc đó mà",
+   "explain": "Khuyến khích người khác góp ý thẳng thắn; mẫu That's what X is for.",
+   "example": "That's what this session is for.",
+   "exampleVi": "Buổi này là để làm việc đó mà.",
+   "collocations": [
+    "That's what we're here for.",
+    "Please do.",
+    "feedback session"
    ]
   },
   {
    "w": "definition of done",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˌdefəˈnɪʃən əv ˈdʌn/",
-   "vi": "tiêu chuẩn hoàn thành (definition of done)",
-   "explain": "Danh sách điều kiện team thống nhất mà một việc phải đạt mới được coi là xong.",
-   "example": "Our definition of done includes code review and updated documentation.",
-   "exampleVi": "Definition of done của team gồm code review và tài liệu đã cập nhật.",
+   "vi": "definition of done, tiêu chuẩn để coi là xong",
+   "explain": "Thuật ngữ Scrum: danh sách điều kiện chung (test, review, bảo mật…) mà mọi hạng mục phải đạt.",
+   "example": "To be transparent, it works, but it hasn't passed security testing yet, so it doesn't meet our definition of done.",
+   "exampleVi": "Nói rõ để chị nắm: nó chạy được rồi, nhưng chưa qua kiểm thử bảo mật, nên chưa đạt definition of done của team.",
    "collocations": [
     "meet the definition of done",
-    "our definition of done",
-    "update the definition of done"
+    "DoD",
+    "acceptance criteria"
+   ]
+  },
+  {
+   "w": "top priority",
+   "pos": "collocation",
+   "ipa": "/ˌtɑːp praɪˈɔːrəti/",
+   "vi": "ưu tiên hàng đầu",
+   "explain": "Việc quan trọng nhất cần làm trước; cũng nói high priority.",
+   "example": "It'll be our top priority next sprint.",
+   "exampleVi": "Nó sẽ là ưu tiên hàng đầu sprint sau.",
+   "collocations": [
+    "make it a top priority",
+    "high priority",
+    "set priorities"
    ]
   },
   {
@@ -245,27 +329,27 @@
    "pos": "phrase",
    "ipa": "/tə ˈriːkæp/",
    "vi": "tóm lại",
-   "explain": "Dùng để tóm tắt nhanh những ý chính vừa bàn.",
-   "example": "To recap, we'll fix the login bug first and then update the docs.",
-   "exampleVi": "Tóm lại, mình sẽ sửa bug đăng nhập trước rồi cập nhật tài liệu.",
+   "explain": "Dùng cuối buổi họp để tóm tắt các điểm đã thống nhất.",
+   "example": "So, to recap: bigger text and better contrast, cancellation with a twenty-four-hour limit, and the deposit payment first thing next sprint.",
+   "exampleVi": "Vậy tóm lại: chữ to hơn và tương phản tốt hơn, chức năng hủy với giới hạn hai mươi bốn tiếng, và thanh toán đặt cọc làm đầu tiên ở sprint sau.",
    "collocations": [
-    "to recap",
     "a quick recap",
-    "recap the meeting"
+    "to sum up",
+    "Did I miss anything?"
    ]
   },
   {
    "w": "further along",
    "pos": "phrase",
-   "ipa": "/ˈfɜːrðər əˈlɑːŋ/",
-   "vi": "tiến triển xa hơn, đi được xa hơn",
-   "explain": "Đã làm được nhiều hơn so với dự kiến.",
-   "example": "The mobile app is further along than the web version.",
-   "exampleVi": "App mobile đã tiến triển xa hơn bản web.",
+   "ipa": "/ˈfɜːrðər əˈlɔːŋ/",
+   "vi": "tiến xa hơn, tiến độ tốt hơn",
+   "explain": "Dùng khi nói dự án đã tiến triển nhiều hơn mong đợi.",
+   "example": "Honestly, it's further along than I expected.",
+   "exampleVi": "Thật lòng mà nói, tiến độ tốt hơn tôi nghĩ.",
    "collocations": [
     "further along than expected",
-    "much further along",
-    "be further along"
+    "how far along",
+    "make progress"
    ]
   }
  ],

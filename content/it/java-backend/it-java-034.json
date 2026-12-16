@@ -137,84 +137,143 @@
  ],
  "vocab": [
   {
+   "w": "merge",
+   "pos": "verb",
+   "ipa": "/mɜːrdʒ/",
+   "vi": "merge (PR), gộp code vào nhánh chính",
+   "explain": "Dev Việt thường nói thẳng 'merge PR'; nghĩa chung là hợp nhất hai thứ làm một.",
+   "example": "Before you merge it, can we talk through the query count?",
+   "exampleVi": "Trước khi merge, mình nói qua về số lượng query được không?",
+   "collocations": [
+    "merge a PR",
+    "merge into main",
+    "a merge conflict"
+   ]
+  },
+  {
+   "w": "lazy",
+   "pos": "adjective",
+   "ipa": "/ˈleɪzi/",
+   "vi": "lazy, chỉ load khi được dùng tới",
+   "explain": "Trong JPA, quan hệ lazy chưa truy vấn database cho tới khi code chạm vào; nghĩa thường là lười.",
+   "example": "I missed it because the line items are lazy, and the loop looks completely innocent.",
+   "exampleVi": "Mình không để ý vì line items là lazy, mà vòng lặp trông hoàn toàn vô hại.",
+   "collocations": [
+    "lazy loading",
+    "a lazy collection",
+    "eager fetching"
+   ]
+  },
+  {
+   "w": "innocent",
+   "pos": "adjective",
+   "ipa": "/ˈɪnəsənt/",
+   "vi": "vô hại, trông chẳng có gì",
+   "explain": "Nghĩa gốc là vô tội; ở đây là trông bình thường nhưng thật ra gây vấn đề.",
+   "example": "I missed it because the line items are lazy, and the loop looks completely innocent.",
+   "exampleVi": "Mình không để ý vì line items là lazy, mà vòng lặp trông hoàn toàn vô hại.",
+   "collocations": [
+    "look innocent",
+    "an innocent-looking change",
+    "innocent until proven guilty"
+   ]
+  },
+  {
+   "w": "sneaky",
+   "pos": "adjective",
+   "ipa": "/ˈsniːki/",
+   "vi": "khó thấy, lén lút",
+   "explain": "Khẩu ngữ, chỉ lỗi hay hành vi ẩn, khó phát hiện; nói về người thì là lén lút, gian.",
+   "example": "That's what makes it so sneaky.",
+   "exampleVi": "Đó chính là chỗ nó khó thấy.",
+   "collocations": [
+    "a sneaky bug",
+    "sneaky behavior",
+    "sneak in"
+   ]
+  },
+  {
+   "w": "spans",
+   "pos": "verb",
+   "ipa": "/spænz/",
+   "vi": "trải ra, kéo dài qua (nhiều dòng)",
+   "explain": "'span' là trải dài qua một phạm vi: span several rows, span two years.",
+   "example": "Hibernate can't put the limit into the SQL, because one invoice now spans several rows.",
+   "exampleVi": "Hibernate không đưa limit vào SQL được, vì giờ một hóa đơn trải ra nhiều dòng.",
+   "collocations": [
+    "span several rows",
+    "span multiple services",
+    "a time span"
+   ]
+  },
+  {
+   "w": "quietly",
+   "pos": "adverb",
+   "ipa": "/ˈkwaɪətli/",
+   "vi": "lặng lẽ, không ai để ý",
+   "explain": "Chỉ thay đổi xảy ra mà không có thông báo hay review; nghĩa gốc là một cách yên lặng.",
+   "example": "Batch fetching feels like a global setting someone could quietly change.",
+   "exampleVi": "Batch fetching giống một setting toàn cục mà ai đó có thể lặng lẽ thay đổi.",
+   "collocations": [
+    "quietly change",
+    "fail quietly",
+    "speak quietly"
+   ]
+  },
+  {
+   "w": "assertion",
+   "pos": "noun",
+   "ipa": "/əˈsɜːrʃən/",
+   "vi": "assertion, câu kiểm tra trong test",
+   "explain": "Câu lệnh test khẳng định một giá trị phải đúng, sai thì test fail; nghĩa chung là lời khẳng định.",
+   "example": "And please keep my statistics test in the PR, with an assertion on the query count.",
+   "exampleVi": "Và bạn giữ lại cái test statistics của mình trong PR nhé, kèm assertion cho số lượng query.",
+   "collocations": [
+    "add an assertion",
+    "an assertion fails",
+    "assert that"
+   ]
+  },
+  {
    "w": "talk through",
    "pos": "phrasal verb",
-   "ipa": "/tɑːk θruː/",
-   "vi": "nói qua, giải thích từng bước",
-   "explain": "Cùng nhau đi qua một vấn đề hoặc kế hoạch một cách chi tiết.",
-   "example": "Can you talk through the rollback steps before we start the release?",
-   "exampleVi": "Bạn nói qua các bước rollback trước khi mình bắt đầu release được không?",
+   "ipa": "/tɔːk θruː/",
+   "vi": "nói qua, bàn kỹ từng bước",
+   "explain": "Cùng nhau trao đổi chi tiết một vấn đề hay kế hoạch; 'talk someone through' là hướng dẫn ai từng bước.",
+   "example": "Before you merge it, can we talk through the query count?",
+   "exampleVi": "Trước khi merge, mình nói qua về số lượng query được không?",
    "collocations": [
     "talk through the plan",
-    "talk someone through",
-    "talk it through"
+    "talk me through it",
+    "walk through"
+   ]
+  },
+  {
+   "w": "looked fine",
+   "pos": "collocation",
+   "ipa": "/lʊkt faɪn/",
+   "vi": "trông ổn",
+   "explain": "Hay dùng khi tự bào chữa rằng lúc kiểm tra không thấy lỗi; thường theo sau là 'though', 'but'.",
+   "example": "It looked fine locally, though.",
+   "exampleVi": "Nhưng ở local thì trông ổn mà.",
+   "collocations": [
+    "looks fine to me",
+    "worked fine locally",
+    "it works on my machine"
    ]
   },
   {
    "w": "query count",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈkwɪri kaʊnt/",
    "vi": "số lượng query",
-   "explain": "Số câu SQL mà một request hoặc một job gửi xuống database.",
-   "example": "Our integration test fails if the query count for the endpoint goes above three.",
-   "exampleVi": "Integration test của tụi mình sẽ fail nếu số lượng query của endpoint vượt quá ba.",
+   "explain": "Số câu SQL một thao tác sinh ra; tăng bất thường là dấu hiệu N+1.",
+   "example": "And please keep my statistics test in the PR, with an assertion on the query count.",
+   "exampleVi": "Và bạn giữ lại cái test statistics của mình trong PR nhé, kèm assertion cho số lượng query.",
    "collocations": [
-    "assert the query count",
-    "high query count",
-    "reduce the query count"
-   ]
-  },
-  {
-   "w": "looked fine locally",
-   "pos": "verb phrase",
-   "ipa": "/lʊkt faɪn ˈloʊkəli/",
-   "vi": "ở local thì trông ổn",
-   "explain": "Câu hay nói khi code chạy tốt trên máy mình nhưng có thể lỗi ở môi trường thật.",
-   "example": "It looked fine locally, but staging has fifty times more data.",
-   "exampleVi": "Ở local thì trông ổn, nhưng staging có dữ liệu gấp năm mươi lần.",
-   "collocations": [
-    "works fine locally",
-    "looked fine on my machine"
-   ]
-  },
-  {
-   "w": "looks completely innocent",
-   "pos": "verb phrase",
-   "ipa": "/lʊks kəmˈpliːtli ˈɪnəsənt/",
-   "vi": "trông hoàn toàn vô hại",
-   "explain": "Mô tả đoạn code nhìn bình thường nhưng thực ra gây ra vấn đề.",
-   "example": "The getter looks completely innocent, but it triggers a remote call.",
-   "exampleVi": "Cái getter trông hoàn toàn vô hại, nhưng nó lại gọi ra một service bên ngoài.",
-   "collocations": [
-    "looks innocent enough",
-    "an innocent-looking change"
-   ]
-  },
-  {
-   "w": "That's what makes it so sneaky",
-   "pos": "expression",
-   "ipa": "/ðæts wʌt meɪks ɪt soʊ ˈsniːki/",
-   "vi": "chính vì vậy mà nó khó phát hiện",
-   "explain": "Nhấn mạnh lý do một lỗi khó thấy.",
-   "example": "It only fails on the last day of the month. That's what makes it so sneaky.",
-   "exampleVi": "Nó chỉ lỗi vào ngày cuối tháng. Chính vì vậy mà nó khó phát hiện.",
-   "collocations": [
-    "a sneaky bug",
-    "sneaky little problem"
-   ]
-  },
-  {
-   "w": "join fetch",
-   "pos": "noun phrase",
-   "ipa": "/dʒɔɪn fetʃ/",
-   "vi": "load kèm bằng câu join (join fetch)",
-   "explain": "Cú pháp trong JPQL để load luôn association bằng một câu join, thay vì query riêng.",
-   "example": "A join fetch on the author removed hundreds of extra queries from the feed.",
-   "exampleVi": "Một join fetch trên author đã loại bỏ hàng trăm query thừa khỏi feed.",
-   "collocations": [
-    "use a join fetch",
-    "left join fetch",
-    "join fetch the collection"
+    "check the query count",
+    "reduce the query count",
+    "count the statements"
    ]
   },
   {
@@ -222,39 +281,69 @@
    "pos": "sentence pattern",
    "ipa": "/wʌt dʌz ðæt miːn ɪn ˈpræktɪs/",
    "vi": "thực tế điều đó nghĩa là sao",
-   "explain": "Hỏi hệ quả thực tế của một thông báo, quy định hay khái niệm.",
-   "example": "The vendor says the API is eventually consistent. What does that mean in practice?",
-   "exampleVi": "Bên vendor nói API có tính nhất quán cuối cùng. Thực tế điều đó nghĩa là sao?",
+   "explain": "Câu hỏi để nhờ giải thích hậu quả cụ thể của một điều nghe trừu tượng.",
+   "example": "What does that mean in practice?",
+   "exampleVi": "Thực tế điều đó nghĩa là sao?",
    "collocations": [
     "in practice",
-    "mean in real terms"
+    "in theory",
+    "what does that mean for us"
    ]
   },
   {
    "w": "takes the whole pod down",
-   "pos": "verb phrase",
+   "pos": "expression",
    "ipa": "/teɪks ðə hoʊl pɑːd daʊn/",
    "vi": "kéo sập cả pod",
-   "explain": "Diễn tả một lỗi không chỉ làm chậm mà làm sập toàn bộ pod/service.",
-   "example": "A single huge upload that fills the heap takes the whole pod down.",
-   "exampleVi": "Một lần upload quá lớn làm đầy heap là kéo sập cả pod.",
+   "explain": "'take something down' là làm sập; câu này nhấn mạnh hậu quả nặng hơn chạy chậm.",
+   "example": "Five hundred and one queries make the job slow, but a full heap takes the whole pod down.",
+   "exampleVi": "Năm trăm lẻ một query làm job chạy chậm, còn heap đầy thì kéo sập cả pod.",
    "collocations": [
     "take the service down",
-    "take down production"
+    "bring down the server",
+    "a full heap"
    ]
   },
   {
    "w": "batch fetching",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/bætʃ ˈfetʃɪŋ/",
    "vi": "batch fetching, load theo lô",
-   "explain": "Hibernate gom nhiều ID lại và load association của chúng trong một query với điều kiện IN.",
-   "example": "Batch fetching cut the number of queries on the dashboard from two hundred to five.",
-   "exampleVi": "Batch fetching giảm số query trên dashboard từ hai trăm xuống còn năm.",
+   "explain": "Hibernate load quan hệ của nhiều entity cùng lúc bằng một câu IN, giảm số query.",
+   "example": "Batch fetching feels like a global setting someone could quietly change.",
+   "exampleVi": "Batch fetching giống một setting toàn cục mà ai đó có thể lặng lẽ thay đổi.",
    "collocations": [
-    "enable batch fetching",
-    "set a batch size",
-    "rely on batch fetching"
+    "batch fetching",
+    "batch size",
+    "fetch in batches"
+   ]
+  },
+  {
+   "w": "join fetch",
+   "pos": "collocation",
+   "ipa": "/dʒɔɪn fetʃ/",
+   "vi": "join fetch, load kèm quan hệ bằng câu join",
+   "explain": "Lấy entity cha và collection con trong cùng một query; dùng cùng phân trang sẽ có vấn đề.",
+   "example": "Then load those invoices with a join fetch by that ID list.",
+   "exampleVi": "Sau đó load các hóa đơn đó bằng join fetch theo danh sách ID vừa lấy.",
+   "collocations": [
+    "a join fetch",
+    "fetch join",
+    "an entity graph"
+   ]
+  },
+  {
+   "w": "Not bad",
+   "pos": "response",
+   "ipa": "/nɑːt bæd/",
+   "vi": "không tệ, khá ổn",
+   "explain": "Câu đáp khen nhẹ, thường mang nghĩa khá tốt hơn mong đợi.",
+   "example": "Not bad.",
+   "exampleVi": "Không tệ.",
+   "collocations": [
+    "not bad at all",
+    "not too bad",
+    "pretty good"
    ]
   }
  ],

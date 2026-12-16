@@ -110,41 +110,55 @@
    "w": "recipe",
    "pos": "noun",
    "ipa": "/ˈresəpi/",
-   "vi": "công thức nấu ăn",
-   "explain": "Hướng dẫn nấu một món: cần nguyên liệu gì và làm thế nào.",
-   "example": "Can you send me the recipe for this soup?",
-   "exampleVi": "Bạn gửi mình công thức món súp này được không?",
+   "vi": "công thức (nấu ăn)",
+   "explain": "Chú ý phát âm 3 âm tiết /ˈresəpi/; không nhầm với receipt (hóa đơn).",
+   "example": "Yes, it's my mom's recipe. Try one.",
+   "exampleVi": "Ừ, công thức của mẹ mình đấy. Ăn thử một cuốn đi.",
    "collocations": [
-    "a family recipe",
+    "my mom's recipe",
     "follow a recipe",
-    "an easy recipe"
+    "a family recipe"
    ]
   },
   {
    "w": "dip",
    "pos": "verb",
    "ipa": "/dɪp/",
-   "vi": "chấm, nhúng",
-   "explain": "Nhúng nhanh thức ăn vào nước chấm hoặc chất lỏng.",
-   "example": "I like to dip my fries in mayonnaise.",
-   "exampleVi": "Mình thích chấm khoai tây chiên với sốt mayonnaise.",
+   "vi": "chấm (vào nước chấm)",
+   "explain": "Nhúng nhanh đồ ăn vào nước sốt; dip in/into + sauce.",
+   "example": "Okay. Do I dip it in this sauce?",
+   "exampleVi": "Ừ. Chấm vào nước chấm này hả?",
    "collocations": [
     "dip it in the sauce",
     "dipping sauce",
-    "dip bread in soup"
+    "dip into"
+   ]
+  },
+  {
+   "w": "sauce",
+   "pos": "noun",
+   "ipa": "/sɔːs/",
+   "vi": "nước chấm, nước sốt",
+   "explain": "Dùng chung cho nước chấm và sốt; nước mắm là fish sauce.",
+   "example": "Okay. Do I dip it in this sauce?",
+   "exampleVi": "Ừ. Chấm vào nước chấm này hả?",
+   "collocations": [
+    "fish sauce",
+    "dipping sauce",
+    "soy sauce"
    ]
   },
   {
    "w": "spicy",
    "pos": "adjective",
    "ipa": "/ˈspaɪsi/",
-   "vi": "cay",
-   "explain": "Có vị cay nóng của ớt hoặc tiêu.",
-   "example": "This curry is too spicy for my little brother.",
-   "exampleVi": "Món cà ri này cay quá với em trai mình.",
+   "vi": "cay (vị ớt, tiêu)",
+   "explain": "Chỉ vị cay của ớt, tiêu; hot cũng có nghĩa cay nhưng dễ nhầm với 'nóng'.",
+   "example": "Yes. But be careful, it's a little spicy.",
+   "exampleVi": "Ừ. Nhưng cẩn thận nhé, hơi cay đấy.",
    "collocations": [
     "a little spicy",
-    "very spicy",
+    "too spicy",
     "spicy food"
    ]
   },
@@ -152,70 +166,154 @@
    "w": "delicious",
    "pos": "adjective",
    "ipa": "/dɪˈlɪʃəs/",
-   "vi": "rất ngon",
-   "explain": "Ngon, có vị rất hấp dẫn.",
-   "example": "Your grandma's cake is always delicious.",
-   "exampleVi": "Bánh bà bạn làm lúc nào cũng ngon tuyệt.",
+   "vi": "ngon tuyệt",
+   "explain": "Mạnh hơn good/tasty; không dùng very delicious, nên nói really delicious hoặc so delicious.",
+   "example": "Oh, wow. This is delicious!",
+   "exampleVi": "Ôi chà. Ngon tuyệt!",
    "collocations": [
-    "absolutely delicious",
-    "smell delicious",
+    "This is delicious",
+    "really delicious",
     "a delicious meal"
    ]
   },
   {
-   "w": "being nice",
-   "pos": "phrase",
-   "ipa": "/ˈbiːɪŋ naɪs/",
-   "vi": "nói cho vui lòng, tỏ ra tử tế",
-   "explain": "You're just being nice nghĩa là bạn khen vì lịch sự chứ chưa chắc thật lòng.",
-   "example": "Do you really like my drawing, or are you just being nice?",
-   "exampleVi": "Bạn thích tranh mình thật à, hay chỉ nói cho mình vui?",
+   "w": "fresh",
+   "pos": "adjective",
+   "ipa": "/freʃ/",
+   "vi": "tươi, tươi ngon",
+   "explain": "Dùng cho rau, thịt, đồ ăn mới làm; fresh air = không khí trong lành.",
+   "example": "No, really. It's so fresh. I love the mint.",
+   "exampleVi": "Không, thật mà. Tươi lắm. Mình thích vị rau húng.",
    "collocations": [
-    "just being nice",
-    "be nice to",
-    "that's nice of you"
+    "fresh herbs",
+    "fresh vegetables",
+    "fresh air"
    ]
   },
   {
-   "w": "help yourself",
-   "pos": "expression",
-   "ipa": "/help jərˈself/",
-   "vi": "cứ tự nhiên lấy",
-   "explain": "Lời mời khách tự lấy đồ ăn, đồ uống thoải mái.",
-   "example": "There's cake in the kitchen. Help yourself.",
-   "exampleVi": "Trong bếp có bánh đấy. Cứ tự nhiên lấy nhé.",
+   "w": "mint",
+   "pos": "noun",
+   "ipa": "/mɪnt/",
+   "vi": "rau húng, bạc hà",
+   "explain": "Mint là họ bạc hà, gồm cả rau húng ăn kèm món Việt.",
+   "example": "No, really. It's so fresh. I love the mint.",
+   "exampleVi": "Không, thật mà. Tươi lắm. Mình thích vị rau húng.",
    "collocations": [
-    "help yourself",
-    "help yourself to some cake",
-    "please help yourselves"
+    "fresh mint",
+    "mint leaves",
+    "mint tea"
+   ]
+  },
+  {
+   "w": "Dinner's ready",
+   "pos": "expression",
+   "ipa": "/ˈdɪnərz ˈredi/",
+   "vi": "Ăn tối thôi / Cơm xong rồi",
+   "explain": "Câu gọi mọi người vào ăn; tương tự Lunch is ready, Breakfast is ready.",
+   "example": "Dinner's ready, Mark. I made spring rolls.",
+   "exampleVi": "Mark ơi, ăn tối thôi. Mình làm gỏi cuốn đấy.",
+   "collocations": [
+    "Lunch is ready",
+    "Food's ready",
+    "Come and eat"
+   ]
+  },
+  {
+   "w": "spring rolls",
+   "pos": "collocation",
+   "ipa": "/ˌsprɪŋ ˈroʊlz/",
+   "vi": "gỏi cuốn, nem cuốn",
+   "explain": "Tên tiếng Anh cho cả gỏi cuốn (fresh spring rolls) lẫn chả giò (fried spring rolls).",
+   "example": "Dinner's ready, Mark. I made spring rolls.",
+   "exampleVi": "Mark ơi, ăn tối thôi. Mình làm gỏi cuốn đấy.",
+   "collocations": [
+    "fresh spring rolls",
+    "fried spring rolls",
+    "make spring rolls"
+   ]
+  },
+  {
+   "w": "be careful",
+   "pos": "expression",
+   "ipa": "/bi ˈkerfəl/",
+   "vi": "cẩn thận nhé",
+   "explain": "Lời nhắc nhẹ trước khi người khác làm gì; sau đó thường nêu lý do.",
+   "example": "But be careful, it's a little spicy.",
+   "exampleVi": "Nhưng cẩn thận nhé, hơi cay đấy.",
+   "collocations": [
+    "be careful with",
+    "careful, it's hot",
+    "watch out"
+   ]
+  },
+  {
+   "w": "being nice",
+   "pos": "expression",
+   "ipa": "/ˈbiːɪŋ naɪs/",
+   "vi": "khen cho vui, nói cho lịch sự",
+   "explain": "You're just being nice = bạn chỉ khen để mình vui thôi, khi không chắc lời khen là thật.",
+   "example": "You're not just being nice?",
+   "exampleVi": "Bạn không phải khen cho mình vui đấy chứ?",
+   "collocations": [
+    "just being nice",
+    "being polite",
+    "being honest"
+   ]
+  },
+  {
+   "w": "Help yourself",
+   "pos": "expression",
+   "ipa": "/ˌhelp jərˈself/",
+   "vi": "Cứ tự nhiên (lấy ăn)",
+   "explain": "Chủ nhà nói khi mời khách tự lấy đồ ăn, thức uống.",
+   "example": "There's more, so help yourself.",
+   "exampleVi": "Còn nhiều lắm, bạn cứ tự nhiên nhé.",
+   "collocations": [
+    "help yourself to more",
+    "please help yourself",
+    "dig in"
+   ]
+  },
+  {
+   "w": "Can I have another one?",
+   "pos": "sentence pattern",
+   "ipa": "/kən aɪ ˈhæv əˈnʌðər wʌn/",
+   "vi": "Cho mình thêm một cái nữa được không?",
+   "explain": "Can I have …? là cách xin đồ lịch sự; another one = thêm một cái cùng loại.",
+   "example": "Can I have another one?",
+   "exampleVi": "Cho mình thêm một cuốn nữa được không?",
+   "collocations": [
+    "Can I have some more?",
+    "another cup",
+    "one more"
    ]
   },
   {
    "w": "as many as you want",
    "pos": "phrase",
-   "ipa": "/əz ˈmeni əz juː wɑːnt/",
+   "ipa": "/əz ˈmeni əz juː ˈwɑːnt/",
    "vi": "bao nhiêu tùy thích",
-   "explain": "Lấy hoặc dùng số lượng tùy ý bạn.",
-   "example": "There are lots of cookies, so take as many as you want.",
-   "exampleVi": "Còn nhiều bánh quy lắm, lấy bao nhiêu tùy thích nhé.",
+   "explain": "Dùng với danh từ đếm được; với không đếm được nói as much as you want.",
+   "example": "Of course. Have as many as you want.",
+   "exampleVi": "Dĩ nhiên rồi. Bạn ăn bao nhiêu tùy thích.",
    "collocations": [
-    "as many as you want",
     "as much as you want",
-    "as many as you like"
+    "as many as you like",
+    "as long as you want"
    ]
   },
   {
-   "w": "compliment",
-   "pos": "noun",
-   "ipa": "/ˈkɑːmplɪmənt/",
-   "vi": "lời khen",
-   "explain": "Lời nói thể hiện bạn thích hoặc ngưỡng mộ điều gì đó.",
-   "example": "Thanks for the compliment. You made my day.",
-   "exampleVi": "Cảm ơn lời khen nhé. Bạn làm mình vui cả ngày.",
+   "w": "take that as a compliment",
+   "pos": "idiom",
+   "ipa": "/ˈteɪk ðæt əz ə ˈkɑːmpləmənt/",
+   "vi": "coi đó là lời khen",
+   "explain": "Nói vui khi một hành động hay lời nói có thể hiểu là khen mình; compliment khác complement.",
+   "example": "Ha! I'll take that as a compliment.",
+   "exampleVi": "Ha! Mình coi đó là lời khen nhé.",
    "collocations": [
-    "take it as a compliment",
     "pay someone a compliment",
-    "a nice compliment"
+    "thanks for the compliment",
+    "take it personally"
    ]
   }
  ],

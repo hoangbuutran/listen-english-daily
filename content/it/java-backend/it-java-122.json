@@ -129,129 +129,227 @@
  ],
  "vocab": [
   {
+   "w": "complaints",
+   "pos": "noun (plural)",
+   "ipa": "/kəmˈpleɪnts/",
+   "vi": "lời phàn nàn, khiếu nại",
+   "explain": "Danh từ của \"complain\"; \"partner/customer complaints\" hay gặp trong báo cáo vận hành.",
+   "example": "Nick, we've had two partner complaints this week about order webhooks.",
+   "exampleVi": "Nick, tuần này mình nhận hai lời phàn nàn từ đối tác về webhook đơn hàng.",
+   "collocations": [
+    "customer complaints",
+    "file a complaint",
+    "handle complaints"
+   ]
+  },
+  {
+   "w": "fake",
+   "pos": "adjective",
+   "ipa": "/feɪk/",
+   "vi": "giả",
+   "explain": "Dữ liệu, tin nhắn, request giả mạo; cũng là danh từ \"a fake\" và động từ \"fake it\".",
+   "example": "One says they're missing events, and the other got fake ones.",
+   "exampleVi": "Một bên nói bị thiếu event, bên kia thì nhận được event giả.",
+   "collocations": [
+    "fake events",
+    "fake account",
+    "fake news"
+   ]
+  },
+  {
+   "w": "sign",
+   "pos": "verb",
+   "ipa": "/saɪn/",
+   "vi": "ký (bằng chữ ký số)",
+   "explain": "Trong bảo mật là tạo chữ ký để bên nhận xác minh nguồn gửi; danh từ \"signature\".",
+   "example": "We sign every webhook with a secret per partner, an HMAC of the event ID, the timestamp and the body.",
+   "exampleVi": "Mình ký mọi webhook bằng một secret riêng cho từng đối tác, là HMAC của event ID, timestamp và body.",
+   "collocations": [
+    "sign a request",
+    "signed payload",
+    "verify the signature"
+   ]
+  },
+  {
+   "w": "captured",
+   "pos": "verb (past)",
+   "ipa": "/ˈkæptʃərd/",
+   "vi": "bắt được, chặn bắt được",
+   "explain": "Ở đây là kẻ xấu ghi lại request trên đường truyền; nghĩa chung là \"bắt giữ, ghi lại\".",
+   "example": "What stops someone from resending a real request they've captured?",
+   "exampleVi": "Thế cái gì ngăn người khác gửi lại một request thật mà họ bắt được?",
+   "collocations": [
+    "capture traffic",
+    "capture a screenshot",
+    "captured request"
+   ]
+  },
+  {
+   "w": "reject",
+   "pos": "verb",
+   "ipa": "/rɪˈdʒekt/",
+   "vi": "từ chối",
+   "explain": "Không chấp nhận request, dữ liệu, đề xuất; danh từ là \"rejection\".",
+   "example": "Partners reject anything older than five minutes.",
+   "exampleVi": "Đối tác sẽ từ chối mọi request cũ hơn năm phút.",
+   "collocations": [
+    "reject a request",
+    "reject the change",
+    "get rejected"
+   ]
+  },
+  {
+   "w": "duplicates",
+   "pos": "noun (plural)",
+   "ipa": "/ˈduːplɪkəts/",
+   "vi": "bản trùng",
+   "explain": "Danh từ nhấn âm đầu, âm cuối /-kət/; động từ \"duplicate\" đọc /ˈduːplɪkeɪt/.",
+   "example": "Every attempt keeps the same event ID, so they can drop duplicates.",
+   "exampleVi": "Mỗi lần gửi đều giữ nguyên event ID, để họ bỏ qua bản trùng.",
+   "collocations": [
+    "drop duplicates",
+    "duplicate events",
+    "avoid duplicates"
+   ]
+  },
+  {
+   "w": "pending",
+   "pos": "adjective",
+   "ipa": "/ˈpendɪŋ/",
+   "vi": "đang chờ xử lý",
+   "explain": "Trạng thái chưa hoàn tất: pending orders, pending review.",
+   "example": "And where do the pending deliveries live?",
+   "exampleVi": "Thế các lượt gửi đang chờ được lưu ở đâu?",
+   "collocations": [
+    "pending deliveries",
+    "pending approval",
+    "still pending"
+   ]
+  },
+  {
+   "w": "warn",
+   "pos": "verb",
+   "ipa": "/wɔːrn/",
+   "vi": "báo trước, cảnh báo",
+   "explain": "\"Warn someone before...\" là báo cho họ biết trước để chuẩn bị.",
+   "example": "Write a short guide for partners on checking signatures, and I'll warn them before we switch it on.",
+   "exampleVi": "Bạn viết một hướng dẫn ngắn cho đối tác về cách kiểm tra chữ ký, còn mình sẽ báo trước cho họ trước khi bật.",
+   "collocations": [
+    "warn them in advance",
+    "warn about",
+    "a fair warning"
+   ]
+  },
+  {
    "w": "pretending to be",
-   "pos": "verb phrase",
+   "pos": "phrasal verb",
    "ipa": "/prɪˈtendɪŋ tə bi/",
-   "vi": "giả làm, mạo danh",
-   "explain": "Giả vờ là một người hoặc hệ thống khác.",
-   "example": "The email was pretending to be from our bank.",
-   "exampleVi": "Cái email đó giả làm thư từ ngân hàng của mình.",
+   "vi": "giả làm",
+   "explain": "\"Pretend to be\" là giả vờ là ai đó; trong bảo mật là mạo danh (spoof, impersonate).",
+   "example": "Someone's posting to their endpoint and pretending to be us?",
+   "exampleVi": "Có người gửi vào endpoint của họ rồi giả làm mình à?",
    "collocations": [
-    "pretend to be someone",
-    "pretend to be busy",
-    "pretending to be a customer"
+    "pretend to be",
+    "impersonate",
+    "spoof a sender"
    ]
   },
   {
-   "w": "how do they know it's really us",
-   "pos": "question",
-   "ipa": "/haʊ du ðeɪ ˈnoʊ ɪts ˈriːəli ʌs/",
-   "vi": "làm sao họ biết đúng là mình?",
-   "explain": "Câu hỏi về xác thực: bên nhận dựa vào đâu để tin người gửi.",
-   "example": "If we send the reset link by SMS, how do they know it's really us?",
-   "exampleVi": "Nếu mình gửi link đặt lại mật khẩu qua SMS, làm sao họ biết đúng là mình?",
+   "w": "what stops someone from",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt stɑːps ˈsʌmwʌn frəm/",
+   "vi": "cái gì ngăn ai đó",
+   "explain": "Câu hỏi để tìm lỗ hổng: theo sau là V-ing.",
+   "example": "What stops someone from resending a real request they've captured?",
+   "exampleVi": "Thế cái gì ngăn người khác gửi lại một request thật mà họ bắt được?",
    "collocations": [
-    "prove it's really you",
-    "verify the sender",
-    "really us"
-   ]
-  },
-  {
-   "w": "What if their server is down?",
-   "pos": "question",
-   "ipa": "/wʌt ɪf ðer ˈsɜːrvər ɪz ˈdaʊn/",
-   "vi": "nếu server của họ sập thì sao?",
-   "explain": "Câu hỏi để tính tới trường hợp bên kia không phản hồi.",
-   "example": "We call their API at checkout. What if their server is down?",
-   "exampleVi": "Mình gọi API của họ lúc thanh toán. Nếu server của họ sập thì sao?",
-   "collocations": [
-    "the server is down",
-    "go down",
-    "be back up"
+    "what stops someone from",
+    "prevent someone from",
+    "stop them from"
    ]
   },
   {
    "w": "exponential backoff",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˌekspəˈnenʃəl ˈbækɔːf/",
-   "vi": "exponential backoff, giãn dần thời gian retry",
-   "explain": "Mỗi lần thử lại thì chờ lâu hơn lần trước, để không dồn tải lên bên đang lỗi.",
-   "example": "The client uses exponential backoff, so it doesn't hammer the API.",
-   "exampleVi": "Client dùng exponential backoff, nên nó không dồn dập gọi API.",
+   "vi": "exponential backoff, thời gian chờ giữa các lần retry tăng dần theo cấp số",
+   "explain": "Kỹ thuật retry chuẩn: chờ 1s, 2s, 4s, 8s... để không dồn tải lên hệ thống đang lỗi.",
+   "example": "Then we retry with exponential backoff, for up to three days.",
+   "exampleVi": "Thì mình retry với exponential backoff, tối đa ba ngày.",
    "collocations": [
-    "retry with exponential backoff",
-    "backoff with jitter",
-    "a backoff strategy"
+    "exponential backoff",
+    "retry with backoff",
+    "add jitter"
+   ]
+  },
+  {
+   "w": "picks up",
+   "pos": "phrasal verb",
+   "ipa": "/pɪks ʌp/",
+   "vi": "lấy ra để xử lý",
+   "explain": "Worker \"pick up\" việc/dòng từ hàng đợi; còn nghĩa \"đón ai\", \"nhấc máy\", \"học được\".",
+   "example": "A worker picks up rows from there.",
+   "exampleVi": "Một worker sẽ lấy các dòng từ đó ra gửi.",
+   "collocations": [
+    "pick up a task",
+    "pick up the phone",
+    "pick up a skill"
    ]
   },
   {
    "w": "queued up",
    "pos": "phrasal verb",
-   "ipa": "/kjuːd ˈʌp/",
-   "vi": "bị xếp hàng chờ, dồn lại",
-   "explain": "Bị dồn lại thành hàng chờ vì chưa được xử lý.",
-   "example": "Hundreds of emails queued up while the mail server was down.",
-   "exampleVi": "Hàng trăm email bị dồn lại trong lúc mail server sập.",
+   "ipa": "/kjuːd ʌp/",
+   "vi": "bị xếp hàng chờ",
+   "explain": "\"Queue up\" là xếp hàng đợi; dùng cho request, job hoặc người.",
+   "example": "Last month one partner took thirty seconds to answer every call, and everyone else's webhooks queued up behind theirs.",
+   "exampleVi": "Tháng trước có một đối tác mất ba mươi giây mới trả lời mỗi lượt gọi, và webhook của mọi bên khác bị xếp hàng phía sau.",
    "collocations": [
     "queue up behind",
-    "jobs queued up",
-    "requests queue up"
+    "requests queue up",
+    "queued up"
    ]
   },
   {
-   "w": "Let's not let one partner slow everyone down",
-   "pos": "sentence pattern",
-   "ipa": "/lets ˈnɑːt let wʌn ˈpɑːrtnər ˌsloʊ ˈevriwʌn ˈdaʊn/",
-   "vi": "đừng để một đối tác làm chậm tất cả",
-   "explain": "Đề nghị cô lập một bên chậm để không ảnh hưởng tới những bên khác.",
-   "example": "Let's not let one partner slow everyone down; give the big ones their own pool.",
-   "exampleVi": "Đừng để một đối tác làm chậm tất cả; cho mấy bên lớn dùng pool riêng.",
+   "w": "slow everyone down",
+   "pos": "phrasal verb",
+   "ipa": "/sloʊ ˈevriwʌn daʊn/",
+   "vi": "làm chậm tất cả",
+   "explain": "\"Slow down\" có thể tách: slow someone/something down.",
+   "example": "Let's not let one partner slow everyone down, then.",
+   "exampleVi": "Vậy đừng để một đối tác làm chậm tất cả.",
    "collocations": [
     "slow everyone down",
-    "isolate a slow partner",
-    "one bad apple"
+    "slow things down",
+    "hold everyone up"
    ]
   },
   {
-   "w": "It might be worth",
-   "pos": "sentence pattern",
-   "ipa": "/ɪt maɪt bi ˈwɜːrθ/",
-   "vi": "có lẽ nên...",
-   "explain": "Mẫu câu đề xuất nhẹ nhàng một việc đáng làm.",
-   "example": "It might be worth asking the vendor before we build our own.",
-   "exampleVi": "Có lẽ nên hỏi nhà cung cấp trước khi mình tự làm.",
-   "collocations": [
-    "it might be worth a try",
-    "worth considering",
-    "worth a shot"
-   ]
-  },
-  {
-   "w": "Works for me",
+   "w": "works for me",
    "pos": "response",
-   "ipa": "/ˈwɜːrks fər mi/",
-   "vi": "mình đồng ý, vậy được",
-   "explain": "Câu đáp ngắn để đồng ý.",
-   "example": "Lunch at twelve thirty? Works for me.",
-   "exampleVi": "Ăn trưa lúc mười hai rưỡi à? Được đấy.",
+   "ipa": "/wɜːrks fɔːr miː/",
+   "vi": "mình đồng ý",
+   "explain": "Đồng ý ngắn gọn, thân mật với đề xuất hoặc lịch hẹn.",
+   "example": "Works for me.",
+   "exampleVi": "Mình đồng ý.",
    "collocations": [
-    "that works for me",
-    "works for everyone",
-    "if that works"
+    "works for me",
+    "fine by me",
+    "sounds good"
    ]
   },
   {
    "w": "switch it on",
    "pos": "phrasal verb",
-   "ipa": "/ˌswɪtʃ ɪt ˈɑːn/",
-   "vi": "bật lên",
-   "explain": "Bật một tính năng hoặc cấu hình để nó bắt đầu chạy.",
-   "example": "The feature is ready, but we'll switch it on after the holiday.",
-   "exampleVi": "Tính năng đã xong, nhưng sau kỳ nghỉ mình mới bật lên.",
+   "ipa": "/swɪtʃ ɪt ɑːn/",
+   "vi": "bật nó lên",
+   "explain": "Bật một tính năng hay cấu hình; ngược lại là \"switch it off\".",
+   "example": "Write a short guide for partners on checking signatures, and I'll warn them before we switch it on.",
+   "exampleVi": "Bạn viết một hướng dẫn ngắn cho đối tác về cách kiểm tra chữ ký, còn mình sẽ báo trước cho họ trước khi bật.",
    "collocations": [
-    "switch it off",
-    "switch on a feature",
-    "switch it on gradually"
+    "switch it on",
+    "switch off",
+    "turn on a feature"
    ]
   }
  ],

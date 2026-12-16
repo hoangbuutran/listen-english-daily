@@ -134,45 +134,31 @@
  ],
  "vocab": [
   {
-   "w": "sprint goal",
-   "pos": "noun phrase",
-   "ipa": "/ˈsprɪnt ɡoʊl/",
-   "vi": "mục tiêu sprint",
-   "explain": "Một mục tiêu duy nhất cho cả sprint, giải thích vì sao sprint này có giá trị.",
-   "example": "Every task we pick should help us reach the sprint goal.",
-   "exampleVi": "Mọi task mình chọn đều phải giúp đạt được mục tiêu sprint.",
-   "collocations": [
-    "set a sprint goal",
-    "agree on the sprint goal",
-    "meet the sprint goal"
-   ]
-  },
-  {
    "w": "capacity",
    "pos": "noun",
    "ipa": "/kəˈpæsəti/",
-   "vi": "năng lực, khả năng làm việc (trong một khoảng thời gian)",
-   "explain": "Lượng công việc team có thể làm trong sprint, sau khi trừ ngày nghỉ và việc khác.",
-   "example": "Two people are on holiday, so our capacity is lower this sprint.",
-   "exampleVi": "Hai người đi nghỉ, nên capacity của team sprint này thấp hơn.",
+   "vi": "capacity, khả năng nhận việc của team (trong một sprint)",
+   "explain": "Trong Scrum là lượng công việc team làm được, tính theo số người và số ngày làm việc; nghĩa chung là sức chứa.",
+   "example": "But before we pull anything in, can we check our capacity?",
+   "exampleVi": "Nhưng trước khi kéo việc vào, mình kiểm tra capacity được không?",
    "collocations": [
+    "team capacity",
     "check our capacity",
-    "full capacity",
-    "plan for capacity"
+    "at full capacity"
    ]
   },
   {
    "w": "velocity",
    "pos": "noun",
    "ipa": "/vəˈlɑːsəti/",
-   "vi": "tốc độ (số điểm team làm được mỗi sprint)",
-   "explain": "Số story point trung bình mà team hoàn thành trong một sprint.",
-   "example": "Our velocity dropped after two senior developers left.",
-   "exampleVi": "Velocity của team giảm sau khi hai lập trình viên senior nghỉ việc.",
+   "vi": "velocity, số điểm trung bình team làm được mỗi sprint",
+   "explain": "Chỉ số dùng để ước lượng sprint tới; nghĩa vật lý là vận tốc.",
+   "example": "Our velocity has been around thirty points, so what feels realistic this time?",
+   "exampleVi": "Velocity của mình khoảng ba mươi điểm, vậy lần này bao nhiêu là thực tế?",
    "collocations": [
+    "team velocity",
     "average velocity",
-    "track velocity",
-    "velocity drops"
+    "track velocity"
    ]
   },
   {
@@ -180,55 +166,69 @@
    "pos": "verb",
    "ipa": "/ˌoʊvərkəˈmɪt/",
    "vi": "nhận quá nhiều việc, hứa quá sức",
-   "explain": "Nhận làm nhiều hơn khả năng thực tế của mình hoặc của team.",
-   "example": "If we overcommit again, half the stories will roll over to the next sprint.",
-   "exampleVi": "Nếu lại nhận quá sức, một nửa số story sẽ bị dời sang sprint sau.",
+   "explain": "Nhận nhiều việc hơn khả năng làm xong; danh từ 'overcommitment'.",
+   "example": "We always overcommit when we forget about time off.",
+   "exampleVi": "Lần nào quên tính ngày nghỉ là mình lại nhận quá sức.",
    "collocations": [
-    "tend to overcommit",
+    "overcommit the team",
     "avoid overcommitting",
-    "overcommit and underdeliver"
+    "commit to a goal"
    ]
   },
   {
    "w": "backlog",
    "pos": "noun",
    "ipa": "/ˈbæklɑːɡ/",
-   "vi": "danh sách công việc tồn đọng (backlog)",
-   "explain": "Danh sách tất cả việc cần làm cho sản phẩm, xếp theo độ ưu tiên.",
-   "example": "Please add that idea to the backlog so we don't lose it.",
-   "exampleVi": "Bạn thêm ý tưởng đó vào backlog để mình khỏi quên nhé.",
+   "vi": "backlog, danh sách việc chờ làm",
+   "explain": "Danh sách story/task đã sắp ưu tiên; 'the top of the backlog' là những việc ưu tiên nhất.",
+   "example": "Let's start from the top of the backlog, then.",
+   "exampleVi": "Vậy bắt đầu từ đầu backlog nhé.",
    "collocations": [
     "product backlog",
     "top of the backlog",
-    "refine the backlog"
+    "groom the backlog"
    ]
   },
   {
-   "w": "push us over",
-   "pos": "phrase",
-   "ipa": "/ˈpʊʃ ʌs ˈoʊvər/",
-   "vi": "làm vượt quá (giới hạn)",
-   "explain": "Làm tổng số vượt mức cho phép, ví dụ vượt quá capacity hay ngân sách.",
-   "example": "One more feature would push us over our budget.",
-   "exampleVi": "Thêm một tính năng nữa là vượt ngân sách.",
+   "w": "fit",
+   "pos": "verb",
+   "ipa": "/fɪt/",
+   "vi": "vừa, nhét vừa (trong giới hạn)",
+   "explain": "Ở đây là việc còn đủ chỗ trong capacity của sprint; nghĩa thường là vừa vặn (quần áo).",
+   "example": "What else fits?",
+   "exampleVi": "Còn gì vừa nữa không?",
    "collocations": [
-    "push us over the limit",
-    "push us over budget",
-    "push it over"
+    "fit in the sprint",
+    "fit into the schedule",
+    "doesn't fit"
    ]
   },
   {
-   "w": "sandbox",
+   "w": "credentials",
    "pos": "noun",
-   "ipa": "/ˈsændbɑːks/",
-   "vi": "môi trường sandbox (môi trường thử nghiệm)",
-   "explain": "Môi trường thử do nhà cung cấp tạo ra để test mà không dùng tiền hay dữ liệu thật.",
-   "example": "We tested the payments in the sandbox before going live.",
-   "exampleVi": "Tụi mình test thanh toán trên sandbox trước khi chạy thật.",
+   "ipa": "/krəˈdenʃəlz/",
+   "vi": "thông tin đăng nhập (key, tài khoản)",
+   "explain": "Luôn ở số nhiều khi nói về tài khoản/mật khẩu/API key để truy cập hệ thống; nghĩa khác là bằng cấp, chứng chỉ.",
+   "example": "Do we have the bank's sandbox credentials yet?",
+   "exampleVi": "Mình đã có thông tin đăng nhập sandbox của ngân hàng chưa?",
    "collocations": [
-    "sandbox account",
     "sandbox credentials",
-    "test in the sandbox"
+    "login credentials",
+    "rotate credentials"
+   ]
+  },
+  {
+   "w": "integration",
+   "pos": "noun",
+   "ipa": "/ˌɪntəˈɡreɪʃən/",
+   "vi": "phần tích hợp, integration",
+   "explain": "Phần kết nối hệ thống mình với hệ thống khác (ở đây là ngân hàng); 'integration test' là test phần kết nối đó.",
+   "example": "If they don't arrive by Wednesday, we can't test the integration.",
+   "exampleVi": "Nếu tới thứ Tư mà chưa có thì mình không test phần tích hợp được.",
+   "collocations": [
+    "test the integration",
+    "integration test",
+    "payment integration"
    ]
   },
   {
@@ -236,27 +236,125 @@
    "pos": "verb",
    "ipa": "/tʃeɪs/",
    "vi": "hối thúc, nhắc (ai đó trả lời)",
-   "explain": "Liên tục nhắc ai đó để họ làm việc đã hứa hoặc trả lời bạn.",
-   "example": "Can you chase the design team for the new icons?",
-   "exampleVi": "Bạn hối bên design gửi bộ icon mới giúp mình nhé?",
+   "explain": "Khẩu ngữ Anh: liên tục nhắc ai đó làm việc họ hứa; nghĩa gốc là đuổi theo.",
+   "example": "I'll chase the bank today and let you know by tomorrow morning.",
+   "exampleVi": "Hôm nay mình sẽ hối bên ngân hàng và báo các bạn trước sáng mai.",
    "collocations": [
     "chase someone up",
     "chase a reply",
-    "chase the client"
+    "chase the vendor"
+   ]
+  },
+  {
+   "w": "pull anything in",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpʊl ˈeniθɪŋ ˈɪn/",
+   "vi": "kéo việc vào (sprint)",
+   "explain": "'pull something in(to the sprint)' = đưa story từ backlog vào sprint; 'pull out' là bỏ ra.",
+   "example": "But before we pull anything in, can we check our capacity?",
+   "exampleVi": "Nhưng trước khi kéo việc vào, mình kiểm tra capacity được không?",
+   "collocations": [
+    "pull a story in",
+    "pull it into the sprint",
+    "pull it out"
+   ]
+  },
+  {
+   "w": "time off",
+   "pos": "collocation",
+   "ipa": "/ˌtaɪm ˈɔːf/",
+   "vi": "thời gian nghỉ, ngày nghỉ phép",
+   "explain": "'take time off' = xin nghỉ; 'I'm off' = mình nghỉ (không đi làm).",
+   "example": "We always overcommit when we forget about time off.",
+   "exampleVi": "Lần nào quên tính ngày nghỉ là mình lại nhận quá sức.",
+   "collocations": [
+    "take time off",
+    "day off",
+    "I'm off next week"
+   ]
+  },
+  {
+   "w": "aim for",
+   "pos": "phrasal verb",
+   "ipa": "/ˈeɪm fɔːr/",
+   "vi": "nhắm tới, đặt mục tiêu",
+   "explain": "'aim for + con số/mục tiêu'; 'I'd aim for…' là cách đề xuất mềm mỏng.",
+   "example": "I'd aim for about twenty-two.",
+   "exampleVi": "Mình nghĩ nên nhắm khoảng hai mươi hai.",
+   "collocations": [
+    "aim for twenty points",
+    "aim high",
+    "aim to finish"
+   ]
+  },
+  {
+   "w": "push us over",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpʊʃ ʌs ˈoʊvər/",
+   "vi": "làm mình vượt quá (giới hạn)",
+   "explain": "'push someone over (the limit)' = đẩy ai vượt ngưỡng; ở đây là vượt capacity của sprint.",
+   "example": "The refund flow is eight, which would push us over.",
+   "exampleVi": "Luồng hoàn tiền là tám điểm, thêm vào là vượt mức.",
+   "collocations": [
+    "push us over the limit",
+    "go over budget",
+    "over capacity"
+   ]
+  },
+  {
+   "w": "went through",
+   "pos": "phrasal verb",
+   "ipa": "/ˌwent ˈθruː/",
+   "vi": "(thanh toán) thành công, được chấp nhận",
+   "explain": "'a payment goes through' = giao dịch thành công; nghĩa khác 'go through docs' = đọc kỹ tài liệu (cũng có trong bài).",
+   "example": "Without it, users won't know if their payment went through.",
+   "exampleVi": "Không có nó thì người dùng không biết thanh toán đã thành công chưa.",
+   "collocations": [
+    "the payment went through",
+    "the call didn't go through",
+    "go through the docs"
+   ]
+  },
+  {
+   "w": "room for surprises",
+   "pos": "collocation",
+   "ipa": "/ˌruːm fər sərˈpraɪzɪz/",
+   "vi": "chỗ trống dự phòng cho chuyện bất ngờ",
+   "explain": "'room for + danh từ' = khoảng trống/dư địa cho cái gì; 'leave room for' = chừa chỗ cho.",
+   "example": "I'm comfortable with that, and it leaves a bit of room for surprises.",
+   "exampleVi": "Mình thấy ổn, mà vẫn chừa chút chỗ cho mấy chuyện bất ngờ.",
+   "collocations": [
+    "leave room for",
+    "room for improvement",
+    "no room for error"
+   ]
+  },
+  {
+   "w": "break the QR story into",
+   "pos": "phrasal verb",
+   "ipa": "/ˌbreɪk ðə ˌkjuː ˈɑːr ˌstɔːri ˈɪntuː/",
+   "vi": "chia story QR thành (các task nhỏ)",
+   "explain": "'break something into + phần nhỏ' = chia nhỏ việc lớn; đồng nghĩa 'break down'.",
+   "example": "Shall we break the QR story into tasks now, so we can see who picks up what?",
+   "exampleVi": "Giờ mình chia story QR thành các task luôn nhé, để biết ai nhận phần nào?",
+   "collocations": [
+    "break it into tasks",
+    "break down a story",
+    "split a story"
    ]
   },
   {
    "w": "picks up",
    "pos": "phrasal verb",
-   "ipa": "/pɪks ˈʌp/",
+   "ipa": "/ˌpɪks ˈʌp/",
    "vi": "nhận (việc), đảm nhận",
-   "explain": "Chủ động nhận một task để làm. Dạng gốc: pick up.",
-   "example": "Whoever finishes first picks up the next ticket on the board.",
-   "exampleVi": "Ai xong trước thì nhận ticket tiếp theo trên board.",
+   "explain": "'pick up a task/ticket' = nhận làm một việc; nghĩa khác: đón ai, nhặt lên, học lỏm.",
+   "example": "Shall we break the QR story into tasks now, so we can see who picks up what?",
+   "exampleVi": "Giờ mình chia story QR thành các task luôn nhé, để biết ai nhận phần nào?",
    "collocations": [
     "pick up a ticket",
     "pick up a task",
-    "pick up where you left off"
+    "who picks up what"
    ]
   }
  ],

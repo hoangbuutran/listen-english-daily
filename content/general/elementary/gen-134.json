@@ -123,115 +123,199 @@
  ],
  "vocab": [
   {
-   "w": "Sorry to bother you",
-   "pos": "phrase",
-   "ipa": "/ˈsɑːri tə ˈbɑːðər juː/",
-   "vi": "xin lỗi đã làm phiền",
-   "explain": "Câu mở đầu lịch sự khi gõ cửa, gọi điện hay hỏi người lạ.",
-   "example": "Sorry to bother you, but is this seat free?",
-   "exampleVi": "Xin lỗi làm phiền, ghế này có ai ngồi chưa ạ?",
-   "collocations": [
-    "sorry to bother you",
-    "I hate to bother you",
-    "don't want to bother you"
-   ]
-  },
-  {
    "w": "package",
    "pos": "noun",
    "ipa": "/ˈpækɪdʒ/",
    "vi": "bưu kiện, gói hàng",
-   "explain": "Hộp hoặc gói hàng được gửi qua bưu điện hay dịch vụ giao hàng.",
-   "example": "My package is late. It should have come yesterday.",
-   "exampleVi": "Gói hàng của mình bị trễ. Đáng lẽ hôm qua phải tới rồi.",
+   "explain": "Hàng gửi qua bưu điện/giao hàng; người Anh hay nói \"parcel\".",
+   "example": "I think you have my package.",
+   "exampleVi": "Hình như anh đang giữ bưu kiện của tôi.",
    "collocations": [
-    "pick up a package",
     "a package for you",
+    "deliver a package",
     "track a package"
    ]
   },
   {
-   "w": "it was delivered",
-   "pos": "phrase",
-   "ipa": "/ɪt wəz dɪˈlɪvərd/",
-   "vi": "nó đã được giao",
-   "explain": "Câu bị động dùng để nói hàng đã được giao tới nơi.",
-   "example": "The tracking page says it was delivered at noon.",
-   "exampleVi": "Trang theo dõi đơn ghi là đã giao lúc trưa.",
+   "w": "delivered",
+   "pos": "verb",
+   "ipa": "/dɪˈlɪvərd/",
+   "vi": "đã giao",
+   "explain": "Dạng quá khứ phân từ của \"deliver\"; \"was delivered\" = đã được giao.",
+   "example": "Look, it says it was delivered here.",
+   "exampleVi": "Anh xem này, nó ghi là đã giao tới đây.",
    "collocations": [
-    "it was delivered",
-    "delivered to the wrong address",
-    "free delivery"
+    "deliver a package",
+    "delivered to",
+    "delivery"
+   ]
+  },
+  {
+   "w": "even",
+   "pos": "adverb",
+   "ipa": "/ˈiːvən/",
+   "vi": "thậm chí, còn",
+   "explain": "Nhấn mạnh điều gây ngạc nhiên; \"not even\" = thậm chí không.",
+   "example": "There's even a photo of my door.",
+   "exampleVi": "Còn có cả ảnh cửa nhà tôi nữa.",
+   "collocations": [
+    "even better",
+    "not even",
+    "I didn't even see it"
+   ]
+  },
+  {
+   "w": "brown",
+   "pos": "adjective",
+   "ipa": "/braʊn/",
+   "vi": "(màu) nâu",
+   "explain": "Màu của hộp giấy carton thường thấy.",
+   "example": "It's a small brown box.",
+   "exampleVi": "Đó là một hộp giấy nâu nhỏ.",
+   "collocations": [
+    "brown box",
+    "brown paper",
+    "light brown"
+   ]
+  },
+  {
+   "w": "ordered",
+   "pos": "verb",
+   "ipa": "/ˈɔːrdərd/",
+   "vi": "đã đặt mua",
+   "explain": "\"Order\" = đặt mua online hoặc gọi món; danh từ là \"order\" (đơn hàng).",
+   "example": "No, I ordered a new desk.",
+   "exampleVi": "Không, tôi đặt một cái bàn mới.",
+   "collocations": [
+    "order online",
+    "order food",
+    "place an order"
+   ]
+  },
+  {
+   "w": "under",
+   "pos": "preposition",
+   "ipa": "/ˈʌndər/",
+   "vi": "ở dưới",
+   "explain": "Chỉ vị trí bên dưới một vật khác; trái nghĩa \"on top of\".",
+   "example": "It was under the big one.",
+   "exampleVi": "Nó nằm dưới cái thùng to.",
+   "collocations": [
+    "under the table",
+    "under the bed",
+    "under the box"
+   ]
+  },
+  {
+   "w": "Sorry to bother you",
+   "pos": "expression",
+   "ipa": "/ˈsɑːri tə ˈbɑːðər juː/",
+   "vi": "xin lỗi đã làm phiền",
+   "explain": "Mở lời lịch sự khi gõ cửa hoặc làm phiền hàng xóm, người lạ.",
+   "example": "Sorry to bother you.",
+   "exampleVi": "Xin lỗi đã làm phiền.",
+   "collocations": [
+    "sorry to bother you, but",
+    "sorry to disturb you",
+    "excuse me"
+   ]
+  },
+  {
+   "w": "I don't think so",
+   "pos": "response",
+   "ipa": "/aɪ doʊnt ˈθɪŋk soʊ/",
+   "vi": "tôi không nghĩ vậy",
+   "explain": "Phủ nhận nhẹ nhàng, lịch sự hơn \"No\".",
+   "example": "I don't think so.",
+   "exampleVi": "Tôi không nghĩ vậy đâu.",
+   "collocations": [
+    "I think so",
+    "I don't think so",
+    "I hope so"
+   ]
+  },
+  {
+   "w": "About this big",
+   "pos": "expression",
+   "ipa": "/əˈbaʊt ðɪs bɪɡ/",
+   "vi": "cỡ chừng này",
+   "explain": "Vừa nói vừa dùng tay ước lượng kích thước.",
+   "example": "About this big.",
+   "exampleVi": "Cỡ chừng này.",
+   "collocations": [
+    "about this size",
+    "this big",
+    "this tall"
    ]
   },
   {
    "w": "Let me have a look",
-   "pos": "phrase",
-   "ipa": "/let miː ˌhæv ə ˈlʊk/",
+   "pos": "expression",
+   "ipa": "/let miː hæv ə ˈlʊk/",
    "vi": "để tôi xem thử",
-   "explain": "Câu đề nghị kiểm tra hoặc tìm giúp ai đó.",
-   "example": "Your bike makes a strange noise? Let me have a look.",
-   "exampleVi": "Xe đạp của bạn kêu lạ à? Để mình xem thử.",
+   "explain": "\"Have a look\" = xem qua; thân mật, rất tự nhiên.",
+   "example": "Let me have a look.",
+   "exampleVi": "Để tôi xem thử.",
    "collocations": [
-    "let me have a look",
+    "have a look at",
     "take a look",
-    "have a quick look"
-   ]
-  },
-  {
-   "w": "Here it is",
-   "pos": "phrase",
-   "ipa": "/ˈhɪr ɪt ɪz/",
-   "vi": "đây rồi",
-   "explain": "Câu nói khi vừa tìm thấy thứ đang tìm.",
-   "example": "I can't find my ticket. Oh, here it is, in my pocket.",
-   "exampleVi": "Mình không thấy vé đâu. À, đây rồi, trong túi áo.",
-   "collocations": [
-    "here it is",
-    "here they are",
-    "found it"
+    "let me see"
    ]
   },
   {
    "w": "Thanks for checking",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/θæŋks fər ˈtʃekɪŋ/",
-   "vi": "cảm ơn đã kiểm tra giúp",
-   "explain": "Câu cảm ơn khi ai đó bỏ công xem hoặc tìm giúp mình.",
-   "example": "The shop doesn't have my size, but thanks for checking.",
-   "exampleVi": "Cửa hàng không có cỡ của tôi, nhưng cảm ơn đã kiểm tra giúp.",
+   "vi": "cảm ơn đã tìm giúp",
+   "explain": "\"Thanks for + V-ing\" để cảm ơn một việc cụ thể ai đó đã làm.",
+   "example": "Thanks for checking.",
+   "exampleVi": "Cảm ơn anh đã tìm giúp.",
    "collocations": [
-    "thanks for checking",
-    "thanks for looking",
-    "thanks for asking"
+    "thanks for helping",
+    "thanks for asking",
+    "thanks for looking"
    ]
   },
   {
    "w": "Need a hand",
-   "pos": "phrase",
+   "pos": "idiom",
    "ipa": "/niːd ə ˈhænd/",
    "vi": "cần phụ một tay không",
-   "explain": "Cách hỏi ngắn gọn, thân thiện để đề nghị giúp ai đó.",
-   "example": "You look busy. Need a hand with the dishes?",
-   "exampleVi": "Trông bạn bận quá. Cần phụ rửa bát không?",
+   "explain": "Đề nghị giúp đỡ, thân mật; \"give someone a hand\" = giúp ai.",
+   "example": "Need a hand with those?",
+   "exampleVi": "Anh có cần tôi phụ một tay với mấy thùng đó không?",
    "collocations": [
-    "need a hand",
-    "give someone a hand",
-    "lend a hand"
+    "give me a hand",
+    "lend a hand",
+    "need a hand with"
    ]
   },
   {
-   "w": "Have a good evening",
-   "pos": "phrase",
-   "ipa": "/hæv ə ɡʊd ˈiːvnɪŋ/",
-   "vi": "buổi tối vui vẻ",
-   "explain": "Lời chào khi chia tay vào buổi chiều tối.",
-   "example": "Thanks for your help. Have a good evening!",
-   "exampleVi": "Cảm ơn anh đã giúp. Buổi tối vui vẻ nhé!",
+   "w": "That's kind of you",
+   "pos": "response",
+   "ipa": "/ðæts ˈkaɪnd əv juː/",
+   "vi": "anh/chị tốt quá",
+   "explain": "Cảm ơn lời đề nghị giúp, thường dùng trước khi từ chối lịch sự.",
+   "example": "That's kind of you, but I'm fine.",
+   "exampleVi": "Chị tốt quá, nhưng tôi tự làm được.",
    "collocations": [
-    "have a good evening",
-    "have a good one",
-    "have a nice day"
+    "that's very kind",
+    "how kind of you",
+    "kind of you to offer"
+   ]
+  },
+  {
+   "w": "Good luck with",
+   "pos": "expression",
+   "ipa": "/ɡʊd ˈlʌk wɪð/",
+   "vi": "chúc ... suôn sẻ",
+   "explain": "Chúc ai làm việc gì đó thành công: Good luck with + danh từ.",
+   "example": "Good luck with the desk.",
+   "exampleVi": "Chúc anh lắp bàn suôn sẻ.",
+   "collocations": [
+    "good luck with the exam",
+    "good luck with your new job",
+    "best of luck"
    ]
   }
  ],

@@ -144,129 +144,227 @@
  ],
  "vocab": [
   {
-   "w": "stands out",
-   "pos": "phrasal verb",
-   "ipa": "/stændz aʊt/",
-   "vi": "nổi bật, đập vào mắt",
-   "explain": "Dễ nhận thấy hơn hẳn những thứ xung quanh, thường là dấu hiệu bất thường.",
-   "example": "One endpoint stands out in the latency chart because it's ten times slower.",
-   "exampleVi": "Một endpoint nổi bật trên biểu đồ latency vì nó chậm gấp mười lần.",
+   "w": "confuses",
+   "pos": "verb",
+   "ipa": "/kənˈfjuːzɪz/",
+   "vi": "làm khó hiểu, làm bối rối",
+   "explain": "'That's what confuses me' là chỉ ra đúng điểm mình chưa hiểu; tính từ 'confusing', 'confused'.",
+   "example": "That's what confuses me.",
+   "exampleVi": "Đó chính là chỗ mình thấy khó hiểu.",
    "collocations": [
-    "nothing stands out",
-    "one thing stands out",
-    "stands out in the data"
+    "what confuses me is",
+    "confusing error",
+    "I'm confused"
    ]
   },
   {
    "w": "footprint",
    "pos": "noun",
    "ipa": "/ˈfʊtprɪnt/",
-   "vi": "tổng lượng tài nguyên chiếm dụng",
-   "explain": "Toàn bộ bộ nhớ (hoặc tài nguyên) mà một tiến trình thực sự sử dụng, không chỉ riêng heap.",
-   "example": "Switching to a smaller base image reduced the memory footprint of each container.",
-   "exampleVi": "Chuyển sang base image nhỏ hơn đã giảm lượng bộ nhớ mà mỗi container chiếm dụng.",
+   "vi": "tổng lượng tài nguyên chiếm dụng (bộ nhớ)",
+   "explain": "Nghĩa gốc là dấu chân; 'memory footprint' là tổng bộ nhớ một tiến trình dùng.",
+   "example": "But the heap is only one slice of the footprint.",
+   "exampleVi": "Nhưng heap chỉ là một phần trong tổng bộ nhớ thôi.",
    "collocations": [
     "memory footprint",
-    "reduce the footprint",
-    "total footprint"
+    "small footprint",
+    "reduce the footprint"
    ]
   },
   {
    "w": "off-heap",
-   "pos": "adjective / adverb",
-   "ipa": "/ˌɑːf ˈhiːp/",
-   "vi": "nằm ngoài heap",
-   "explain": "Bộ nhớ được cấp phát bên ngoài Java heap, nên Garbage Collector và heap dump không quản lý hay thấy được trực tiếp.",
-   "example": "The library keeps its buffers off-heap to avoid copying data twice.",
-   "exampleVi": "Thư viện đó giữ buffer ở ngoài heap để tránh phải copy dữ liệu hai lần.",
+   "pos": "adjective",
+   "ipa": "/ˌɔːf ˈhiːp/",
+   "vi": "off-heap, nằm ngoài heap của JVM",
+   "explain": "Bộ nhớ cấp phát ngoài heap (direct buffer, native library), không hiện trong heap dump.",
+   "example": "There's metaspace, the code cache, thread stacks, GC bookkeeping, and anything allocated off-heap.",
+   "exampleVi": "Còn metaspace, code cache, stack của các thread, dữ liệu quản lý của GC, và mọi thứ được cấp phát off-heap nữa.",
    "collocations": [
     "off-heap memory",
-    "allocate off-heap",
-    "off-heap buffers"
+    "allocated off-heap",
+    "on-heap"
    ]
   },
   {
    "w": "canary",
    "pos": "noun",
    "ipa": "/kəˈneri/",
-   "vi": "bản canary, instance thử nghiệm trên production",
-   "explain": "Một hoặc vài instance trên production được dùng để thử thay đổi hay cấu hình trước khi áp dụng cho tất cả.",
-   "example": "We'll enable the new flag on one canary first and compare its error rate.",
-   "exampleVi": "Tụi mình sẽ bật flag mới trên một instance canary trước rồi so sánh tỉ lệ lỗi.",
+   "vi": "canary, pod/bản thử nghiệm nhỏ trên production",
+   "explain": "Từ chim hoàng yến thợ mỏ mang xuống hầm để phát hiện khí độc; trong deploy là thử trên một phần nhỏ trước.",
+   "example": "Which is why I enabled Native Memory Tracking in summary mode on one canary pod.",
+   "exampleVi": "Vì vậy mình đã bật Native Memory Tracking ở chế độ summary trên một pod canary.",
    "collocations": [
     "canary pod",
     "canary release",
-    "watch the canary"
+    "canary deployment"
    ]
   },
   {
    "w": "baseline",
    "pos": "noun",
    "ipa": "/ˈbeɪslaɪn/",
-   "vi": "mốc so sánh ban đầu",
-   "explain": "Số liệu ghi lại tại một thời điểm để sau đó so sánh xem cái gì đã thay đổi.",
-   "example": "Record a baseline before the load test so you can see how much memory it adds.",
-   "exampleVi": "Hãy ghi lại một mốc ban đầu trước load test để thấy nó làm tăng bao nhiêu bộ nhớ.",
+   "vi": "mốc ban đầu để so sánh",
+   "explain": "Số liệu đo lúc đầu để sau đó so với diff; 'establish a baseline' là lấy mốc chuẩn.",
+   "example": "I took a baseline at nine, and a diff three hours later.",
+   "exampleVi": "Mình lấy baseline lúc chín giờ, và lấy diff ba tiếng sau đó.",
    "collocations": [
     "take a baseline",
-    "compare against the baseline",
-    "baseline measurement"
+    "performance baseline",
+    "compare to baseline"
    ]
   },
   {
-   "w": "lines up with",
-   "pos": "phrasal verb",
-   "ipa": "/laɪnz ʌp wɪð/",
-   "vi": "khớp với, trùng với",
-   "explain": "Hai hiện tượng xảy ra cùng lúc hoặc cùng xu hướng, gợi ý rằng chúng có liên quan.",
-   "example": "The spike in errors lines up with the moment the cache was flushed.",
-   "exampleVi": "Đợt tăng lỗi khớp đúng với thời điểm cache bị xóa.",
+   "w": "leak",
+   "pos": "noun",
+   "ipa": "/liːk/",
+   "vi": "rò rỉ (memory leak)",
+   "explain": "Bộ nhớ bị giữ mãi không giải phóng; cũng là rò rỉ dữ liệu (data leak).",
+   "example": "It isn't a leak at all.",
+   "exampleVi": "Hoàn toàn không phải memory leak.",
    "collocations": [
-    "lines up with the deploy",
-    "line up nicely with",
-    "doesn't line up with"
-   ]
-  },
-  {
-   "w": "in flight",
-   "pos": "phrase",
-   "ipa": "/ɪn flaɪt/",
-   "vi": "đang được xử lý dở",
-   "explain": "Các request hoặc tác vụ đã bắt đầu nhưng chưa xong tại một thời điểm.",
-   "example": "During shutdown, the service waits for requests in flight to finish.",
-   "exampleVi": "Khi tắt, service đợi các request đang xử lý dở hoàn thành.",
-   "collocations": [
-    "requests in flight",
-    "messages in flight",
-    "uploads in flight"
+    "memory leak",
+    "find the leak",
+    "data leak"
    ]
   },
   {
    "w": "guardrail",
    "pos": "noun",
    "ipa": "/ˈɡɑːrdreɪl/",
-   "vi": "rào chắn an toàn",
-   "explain": "Một giới hạn được đặt ra để ngăn lỗi lan rộng, dù bản thân nó không sửa nguyên nhân gốc.",
-   "example": "The query timeout is a guardrail, not a replacement for a proper index.",
-   "exampleVi": "Timeout của query là rào chắn an toàn, không thay thế được một index đúng nghĩa.",
+   "vi": "rào chắn an toàn, giới hạn bảo vệ",
+   "explain": "Nghĩa gốc là lan can, dải phân cách; trong kỹ thuật là giới hạn chặn hệ thống đi quá xa.",
+   "example": "Cap it at five hundred twelve megs as a guardrail, and change the client to stream uploads in eight-megabyte parts instead of buffering whole files.",
+   "exampleVi": "Giới hạn nó ở năm trăm mười hai mega để làm rào chắn, và sửa client để stream upload theo từng phần tám megabyte thay vì buffer nguyên file.",
    "collocations": [
-    "set a guardrail",
-    "act as a guardrail",
-    "guardrails in production"
+    "as a guardrail",
+    "add guardrails",
+    "safety guardrail"
+   ]
+  },
+  {
+   "w": "afford",
+   "pos": "verb",
+   "ipa": "/əˈfɔːrd/",
+   "vi": "chịu được, có đủ (tài nguyên) để",
+   "explain": "Nghĩa gốc là có đủ tiền mua; dùng cho tài nguyên, rủi ro: 'we can't afford downtime'.",
+   "example": "Only if that limit is below what the pod can afford.",
+   "exampleVi": "Chỉ khi giới hạn đó thấp hơn mức pod chịu được.",
+   "collocations": [
+    "can't afford downtime",
+    "afford the risk",
+    "afford to wait"
+   ]
+  },
+  {
+   "w": "stands out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌstændz ˈaʊt/",
+   "vi": "nổi bật, đáng chú ý",
+   "explain": "Khác biệt rõ so với phần còn lại; 'nothing stands out' là không thấy gì bất thường.",
+   "example": "This morning's heap dump shows nothing that stands out.",
+   "exampleVi": "Heap dump sáng nay cũng chẳng có gì nổi bật cả.",
+   "collocations": [
+    "nothing stands out",
+    "stand out from",
+    "what stands out is"
+   ]
+  },
+  {
+   "w": "worth it",
+   "pos": "phrase",
+   "ipa": "/ˈwɜːrθ ɪt/",
+   "vi": "đáng công",
+   "explain": "Kết quả xứng với chi phí, rủi ro đã bỏ ra.",
+   "example": "The diff was worth it, though.",
+   "exampleVi": "Nhưng bản diff đáng công lắm.",
+   "collocations": [
+    "totally worth it",
+    "worth the effort",
+    "not worth it"
+   ]
+  },
+  {
+   "w": "lines up with",
+   "pos": "phrasal verb",
+   "ipa": "/ˌlaɪnz ˈʌp wɪð/",
+   "vi": "khớp với, trùng với",
+   "explain": "Hai dữ liệu tăng giảm cùng lúc, gợi ý có liên quan; đồng nghĩa 'correlates with'.",
+   "example": "Thread stacks grew a little too, but the real jump is direct memory, and it lines up with the upload traffic.",
+   "exampleVi": "Stack của thread cũng tăng chút ít, nhưng cú nhảy thật sự là direct memory, và nó khớp với lưu lượng upload.",
+   "collocations": [
+    "line up with the deploy",
+    "correlate with",
+    "match up with"
+   ]
+  },
+  {
+   "w": "in flight",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈflaɪt/",
+   "vi": "đang chạy dở, đang xử lý cùng lúc",
+   "explain": "Request/upload đã bắt đầu nhưng chưa xong; 'in-flight requests' là số request đang xử lý.",
+   "example": "And with twenty uploads in flight, that's a gigabyte of native memory that no heap dump will ever show you.",
+   "exampleVi": "Và với hai mươi lượt upload đang chạy cùng lúc, đó là một gigabyte native memory mà heap dump sẽ không bao giờ cho bạn thấy.",
+   "collocations": [
+    "in-flight requests",
+    "requests in flight",
+    "in-flight messages"
+   ]
+  },
+  {
+   "w": "wrote down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌroʊt ˈdaʊn/",
+   "vi": "ghi ra, viết ra",
+   "explain": "Quá khứ của 'write down'; 'nobody wrote down' là chưa ai ghi thành tài liệu.",
+   "example": "It's a memory budget nobody wrote down.",
+   "exampleVi": "Đó là một ngân sách bộ nhớ mà chưa ai ghi ra.",
+   "collocations": [
+    "write it down",
+    "write down the numbers",
+    "note down"
+   ]
+  },
+  {
+   "w": "move the cliff further away",
+   "pos": "idiom",
+   "ipa": "/ˌmuːv ðə ˈklɪf ˌfɜːrðər əˈweɪ/",
+   "vi": "chỉ đẩy vực xa ra thêm (hoãn vấn đề, không giải quyết)",
+   "explain": "Hình ảnh ẩn dụ: tăng giới hạn chỉ làm sự cố đến muộn hơn chứ không chữa được gốc.",
+   "example": "Which also means raising the container limit to six gigs would only move the cliff further away.",
+   "exampleVi": "Điều đó cũng có nghĩa là tăng limit của container lên sáu gig chỉ đẩy vực xa ra thêm một chút thôi.",
+   "collocations": [
+    "kick the can down the road",
+    "a band-aid fix",
+    "buy some time"
    ]
   },
   {
    "w": "add up",
    "pos": "phrasal verb",
-   "ipa": "/æd ʌp/",
-   "vi": "khớp, hợp lý (về số liệu)",
-   "explain": "Các con số cộng lại ra đúng kết quả quan sát được, nên lời giải thích là hợp lý.",
-   "example": "The CPU numbers don't add up unless something else runs on that node.",
-   "exampleVi": "Số liệu CPU không khớp trừ khi có thứ gì khác đang chạy trên node đó.",
+   "ipa": "/ˌæd ˈʌp/",
+   "vi": "khớp, hợp lý (số liệu)",
+   "explain": "'The numbers add up' là các con số giải thích được nhau; 'it doesn't add up' là có gì đó không ổn.",
+   "example": "For now, the numbers add up, so I wouldn't go down that road yet.",
+   "exampleVi": "Còn hiện tại số liệu đã khớp, nên mình chưa cần đi theo hướng đó.",
    "collocations": [
     "the numbers add up",
     "doesn't add up",
-    "it all adds up"
+    "add up to"
+   ]
+  },
+  {
+   "w": "go down that road",
+   "pos": "idiom",
+   "ipa": "/ˌɡoʊ daʊn ðæt ˈroʊd/",
+   "vi": "đi theo hướng đó",
+   "explain": "Bắt đầu một cách tiếp cận tốn công; thường dùng phủ định để khuyên chưa nên làm.",
+   "example": "For now, the numbers add up, so I wouldn't go down that road yet.",
+   "exampleVi": "Còn hiện tại số liệu đã khớp, nên mình chưa cần đi theo hướng đó.",
+   "collocations": [
+    "go down that path",
+    "down the road",
+    "rabbit hole"
    ]
   }
  ],

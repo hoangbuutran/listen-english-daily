@@ -133,129 +133,213 @@
  ],
  "vocab": [
   {
+   "w": "migration",
+   "pos": "noun",
+   "ipa": "/maɪˈɡreɪʃən/",
+   "vi": "việc chuyển đổi, migration (chuyển hệ thống/dữ liệu sang nền tảng mới)",
+   "explain": "Trong IT là chuyển code, dữ liệu hoặc hệ thống từ cái cũ sang cái mới; nghĩa thường là sự di cư.",
+   "example": "It's about your plan for the reporting migration.",
+   "exampleVi": "Anh muốn hỏi về kế hoạch chuyển đổi phần báo cáo của em.",
+   "collocations": [
+    "data migration",
+    "database migration",
+    "plan a migration"
+   ]
+  },
+  {
+   "w": "imagine",
+   "pos": "verb",
+   "ipa": "/ɪˈmædʒɪn/",
+   "vi": "tưởng tượng, hình dung",
+   "explain": "Dùng khi nói cách người khác nghĩ về một việc, thường khác với thực tế; 'not the way people imagine' = không như mọi người nghĩ.",
+   "example": "Just not the way people imagine.",
+   "exampleVi": "Chỉ là không theo kiểu mọi người tưởng tượng.",
+   "collocations": [
+    "I can't imagine",
+    "imagine how hard",
+    "the way people imagine"
+   ]
+  },
+  {
+   "w": "confidently",
+   "pos": "adverb",
+   "ipa": "/ˈkɑːnfɪdəntli/",
+   "vi": "một cách tự tin",
+   "explain": "Nói về AI, 'very confidently' nhấn mạnh rằng nó trả lời sai mà vẫn rất chắc chắn, nên càng khó phát hiện.",
+   "example": "It can guess, very confidently.",
+   "exampleVi": "Nó đoán được, mà đoán rất tự tin.",
+   "collocations": [
+    "speak confidently",
+    "answer confidently",
+    "confidently wrong"
+   ]
+  },
+  {
+   "w": "useless",
+   "pos": "adjective",
+   "ipa": "/ˈjuːsləs/",
+   "vi": "vô dụng, chẳng được tích sự gì",
+   "explain": "Nghĩa mạnh; trong công việc thường được dùng ở dạng phủ định để giảm nhẹ: 'I'm not saying it's useless'.",
+   "example": "I'm not saying it's useless.",
+   "exampleVi": "Em không nói là nó vô dụng.",
+   "collocations": [
+    "completely useless",
+    "useless information",
+    "not useless at all"
+   ]
+  },
+  {
+   "w": "realistically",
+   "pos": "adverb",
+   "ipa": "/ˌriːəˈlɪstɪkli/",
+   "vi": "nói thực tế thì",
+   "explain": "Thường đứng đầu câu để đưa ra đánh giá thực tế, kéo kỳ vọng về mức hợp lý khi ước lượng thời gian.",
+   "example": "Realistically, what's the best case?",
+   "exampleVi": "Nói thực tế thì trường hợp tốt nhất là bao lâu?",
+   "collocations": [
+    "realistically speaking",
+    "realistically, two weeks",
+    "think realistically"
+   ]
+  },
+  {
+   "w": "estimate",
+   "pos": "noun",
+   "ipa": "/ˈestɪmət/",
+   "vi": "ước tính, con số ước lượng",
+   "explain": "Danh từ đọc /ˈestɪmət/, động từ đọc /ˈestɪmeɪt/; trong dự án là ước lượng thời gian/công sức.",
+   "example": "The invoice reports are small, and I'll track the real hours against my estimate.",
+   "exampleVi": "Mấy báo cáo hóa đơn thì nhỏ, em sẽ ghi lại số giờ thực tế để so với ước tính của em.",
+   "collocations": [
+    "a rough estimate",
+    "give an estimate",
+    "against the estimate"
+   ]
+  },
+  {
+   "w": "reasonable",
+   "pos": "adjective",
+   "ipa": "/ˈriːzənəbəl/",
+   "vi": "hợp lý, chấp nhận được",
+   "explain": "Dùng khi đề xuất một phương án và muốn hỏi ý người khác một cách mềm mỏng: 'Does that sound reasonable?'.",
+   "example": "Does that sound reasonable?",
+   "exampleVi": "Anh thấy vậy có hợp lý không?",
+   "collocations": [
+    "a reasonable plan",
+    "reasonable price",
+    "sound reasonable"
+   ]
+  },
+  {
+   "w": "got a minute?",
+   "pos": "expression",
+   "ipa": "/ˈɡɑːt ə ˈmɪnɪt/",
+   "vi": "rảnh một phút không?",
+   "explain": "Câu mở lời thân mật để xin nói chuyện ngắn với đồng nghiệp; đầy đủ là 'Have you got a minute?'.",
+   "example": "Trang, got a minute?",
+   "exampleVi": "Trang, em rảnh một phút không?",
+   "collocations": [
+    "Have you got a minute?",
+    "Do you have a sec?",
+    "Can I grab you for a minute?"
+   ]
+  },
+  {
    "w": "I wish it were that simple",
    "pos": "sentence pattern",
    "ipa": "/aɪ ˈwɪʃ ɪt wɜːr ðæt ˈsɪmpəl/",
-   "vi": "giá mà nó đơn giản vậy",
-   "explain": "Câu lịch sự để nói một việc khó hơn người khác nghĩ, không làm họ mất mặt.",
-   "example": "Just restart the server? I wish it were that simple.",
-   "exampleVi": "Cứ khởi động lại server là xong à? Giá mà đơn giản vậy.",
+   "vi": "giá mà nó đơn giản như vậy",
+   "explain": "'I wish + quá khứ giả định (were)' diễn tả mong muốn trái thực tế; câu lịch sự để báo rằng việc khó hơn người khác nghĩ.",
+   "example": "I wish it were that simple.",
+   "exampleVi": "Em cũng mong đơn giản như vậy.",
    "collocations": [
-    "I wish it were that easy",
-    "if only it were that simple",
-    "it's not that simple"
+    "I wish I knew",
+    "I wish we had more time",
+    "if only it were that easy"
    ]
   },
   {
    "w": "speeds up",
    "pos": "phrasal verb",
-   "ipa": "/spiːdz ˈʌp/",
+   "ipa": "/ˌspiːdz ˈʌp/",
    "vi": "làm nhanh hơn, đẩy nhanh",
-   "explain": "Làm cho một việc diễn ra hoặc hoàn thành nhanh hơn.",
-   "example": "A shared test database speeds up onboarding for new developers.",
-   "exampleVi": "Một database test dùng chung giúp developer mới bắt nhịp nhanh hơn.",
+   "explain": "'speed up something' = làm cho việc gì nhanh hơn; trái nghĩa 'slow down'.",
+   "example": "It speeds up the boring parts.",
+   "exampleVi": "Nó làm nhanh mấy phần nhàm chán.",
    "collocations": [
-    "speed up the process",
+    "speed up the build",
     "speed things up",
     "speed up delivery"
-   ]
-  },
-  {
-   "w": "the boring parts",
-   "pos": "noun phrase",
-   "ipa": "/ðə ˈbɔːrɪŋ pɑːrts/",
-   "vi": "những phần nhàm chán",
-   "explain": "Những phần việc lặp đi lặp lại, ít cần suy nghĩ.",
-   "example": "I let the script handle the boring parts, like renaming files.",
-   "exampleVi": "Mình để script lo mấy phần nhàm chán, như đổi tên file.",
-   "collocations": [
-    "skip the boring parts",
-    "automate the boring parts",
-    "get through the boring parts"
    ]
   },
   {
    "w": "The hard part is",
    "pos": "sentence pattern",
    "ipa": "/ðə ˈhɑːrd pɑːrt ɪz/",
-   "vi": "cái khó là...",
-   "explain": "Mẫu câu để chỉ ra phần thật sự khó hoặc tốn công nhất của một việc.",
-   "example": "Writing the feature is quick. The hard part is agreeing on what it should do.",
-   "exampleVi": "Viết tính năng thì nhanh. Cái khó là thống nhất nó nên làm gì.",
+   "vi": "cái khó là…",
+   "explain": "Mẫu câu để chỉ ra phần thật sự tốn công trong một việc; tương tự 'The tricky part is…'.",
+   "example": "The hard part is finding out what the old system really does.",
+   "exampleVi": "Cái khó là tìm hiểu hệ thống cũ thật ra đang làm những gì.",
    "collocations": [
-    "the hard part is over",
-    "the hard part is getting started",
-    "the hard part was"
+    "The tricky part is",
+    "The easy part is",
+    "the hardest part"
    ]
   },
   {
-   "w": "Realistically",
-   "pos": "adverb",
-   "ipa": "/ˌriːəˈlɪstɪkli/",
-   "vi": "nói thực tế thì",
-   "explain": "Dùng để đưa ra một đánh giá sát với thực tế, không quá lạc quan.",
-   "example": "Realistically, we can't finish the redesign before the holidays.",
-   "exampleVi": "Nói thực tế thì mình không thể xong bản thiết kế lại trước kỳ nghỉ.",
+   "w": "by hand",
+   "pos": "collocation",
+   "ipa": "/baɪ ˈhænd/",
+   "vi": "bằng tay, thủ công",
+   "explain": "Làm việc gì không dùng máy/công cụ tự động; đồng nghĩa 'manually'.",
+   "example": "But finance checks some of these reports by hand every month.",
+   "exampleVi": "Bên tài chính tháng nào cũng kiểm tay mấy báo cáo này.",
    "collocations": [
-    "realistically speaking",
-    "realistically possible",
-    "think realistically"
+    "check by hand",
+    "written by hand",
+    "do it manually"
    ]
   },
   {
-   "w": "I'm not saying it's useless",
-   "pos": "sentence pattern",
-   "ipa": "/aɪm nɑːt ˈseɪɪŋ ɪts ˈjuːsləs/",
-   "vi": "tôi không nói là nó vô dụng",
-   "explain": "Câu để làm dịu lời phê bình, cho thấy mình vẫn công nhận giá trị của thứ đó.",
-   "example": "I'm not saying it's useless, but the old dashboard is hard to read.",
-   "exampleVi": "Mình không nói là nó vô dụng, nhưng cái dashboard cũ khó đọc thật.",
+   "w": "work that out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌwɜːrk ðæt ˈaʊt/",
+   "vi": "tự tìm ra, hiểu ra điều đó",
+   "explain": "'work something out' = suy luận để tìm ra câu trả lời hoặc giải pháp; cũng có nghĩa 'tập thể dục' khi không có tân ngữ.",
+   "example": "And the AI can't work that out?",
+   "exampleVi": "Mà AI không tự tìm ra được à?",
    "collocations": [
-    "I'm not saying it's bad",
-    "I'm not saying we shouldn't",
-    "all I'm saying is"
-   ]
-  },
-  {
-   "w": "Does that sound reasonable?",
-   "pos": "question",
-   "ipa": "/dʌz ðæt saʊnd ˈriːzənəbəl/",
-   "vi": "nghe vậy có hợp lý không?",
-   "explain": "Câu hỏi để xin người nghe đồng ý với một đề xuất một cách nhẹ nhàng.",
-   "example": "I'll send the draft on Monday and we review it on Wednesday. Does that sound reasonable?",
-   "exampleVi": "Thứ Hai mình gửi bản nháp và thứ Tư mình cùng review. Nghe vậy có hợp lý không?",
-   "collocations": [
-    "sounds reasonable",
-    "a reasonable plan",
-    "a reasonable estimate"
+    "work out the answer",
+    "work it out",
+    "figure that out"
    ]
   },
   {
    "w": "Ballpark",
-   "pos": "adverb / noun",
+   "pos": "expression",
    "ipa": "/ˈbɔːlpɑːrk/",
-   "vi": "ước chừng, con số áng chừng",
-   "explain": "Dùng để đưa ra một con số ước lượng sơ bộ, không chính xác tuyệt đối.",
-   "example": "Ballpark, the new laptops will cost about ten thousand dollars.",
-   "exampleVi": "Ước chừng thì số laptop mới sẽ tốn khoảng mười nghìn đô.",
+   "vi": "ước chừng, áng chừng",
+   "explain": "Cách nói khẩu ngữ khi đưa ra con số gần đúng; hay gặp trong 'a ballpark figure' hoặc 'in the ballpark'.",
+   "example": "Ballpark, one more week for two developers.",
+   "exampleVi": "Ước chừng thì thêm một tuần cho hai developer.",
    "collocations": [
     "a ballpark figure",
-    "in the right ballpark",
-    "give me a ballpark"
+    "a ballpark estimate",
+    "in the right ballpark"
    ]
   },
   {
    "w": "on top of",
-   "pos": "preposition",
+   "pos": "collocation",
    "ipa": "/ɑːn ˈtɑːp əv/",
-   "vi": "cộng thêm vào, ngoài ra còn",
-   "explain": "Thêm vào một thứ đã có, thường là thêm gánh nặng hoặc chi phí.",
-   "example": "On top of the license fee, there's a yearly support contract.",
-   "exampleVi": "Ngoài phí bản quyền, còn có hợp đồng hỗ trợ hằng năm.",
+   "vi": "cộng thêm vào, ngoài … ra còn",
+   "explain": "Nghĩa bóng: thêm vào ngoài cái đã có; còn có 'stay on top of' = nắm chắc, theo kịp công việc.",
+   "example": "So the AI is already inside the three weeks, not on top of them.",
+   "exampleVi": "Tức là phần AI đã nằm sẵn trong ba tuần đó rồi, chứ không phải cộng thêm vào.",
    "collocations": [
     "on top of that",
-    "on top of everything",
-    "on top of the cost"
+    "on top of the estimate",
+    "stay on top of things"
    ]
   }
  ],

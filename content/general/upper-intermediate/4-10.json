@@ -107,87 +107,171 @@
  ],
  "vocab": [
   {
-   "w": "Did you catch the news",
-   "pos": "sentence pattern",
-   "ipa": "/dɪd juː ˌkætʃ ðə ˈnuːz/",
-   "vi": "Bạn có xem tin chưa?",
-   "explain": "Catch ở đây nghĩa là kịp xem hoặc kịp nghe một chương trình, bản tin.",
-   "example": "Did you catch the news about the storm? Schools are closed tomorrow.",
-   "exampleVi": "Bạn xem tin về cơn bão chưa? Mai trường học đóng cửa đấy.",
+   "w": "pollution",
+   "pos": "noun",
+   "ipa": "/pəˈluːʃən/",
+   "vi": "ô nhiễm",
+   "explain": "Danh từ không đếm được; 'air/noise pollution' là ô nhiễm không khí/tiếng ồn.",
+   "example": "Pollution would drop, but shops might lose customers.",
+   "exampleVi": "Ô nhiễm sẽ giảm, nhưng các cửa hàng có thể mất khách.",
    "collocations": [
-    "catch the news",
-    "catch a show",
-    "catch the end of something"
+    "air pollution",
+    "reduce pollution",
+    "noise pollution"
+   ]
+  },
+  {
+   "w": "critics",
+   "pos": "noun",
+   "ipa": "/ˈkrɪtɪks/",
+   "vi": "những người phản đối, chỉ trích",
+   "explain": "Người lên tiếng chống một chính sách hay kế hoạch; nghĩa khác là 'nhà phê bình' (phim, ẩm thực).",
+   "example": "That's what the critics say, yet in some other cities, foot traffic actually went up after similar bans.",
+   "exampleVi": "Đó là điều những người phản đối nói, nhưng ở một số thành phố khác, lượng người qua lại thực tế còn tăng sau những lệnh cấm tương tự.",
+   "collocations": [
+    "critics argue that",
+    "a fierce critic",
+    "film critics"
+   ]
+  },
+  {
+   "w": "convinced",
+   "pos": "adjective",
+   "ipa": "/kənˈvɪnst/",
+   "vi": "bị thuyết phục, tin chắc",
+   "explain": "'Be convinced (that/of)' là tin chắc; 'not convinced' là còn nghi ngờ.",
+   "example": "So you're not completely convinced either?",
+   "exampleVi": "Vậy anh cũng chưa hoàn toàn bị thuyết phục à?",
+   "collocations": [
+    "not fully convinced",
+    "be convinced that",
+    "convince someone"
+   ]
+  },
+  {
+   "w": "apparently",
+   "pos": "adverb",
+   "ipa": "/əˈperəntli/",
+   "vi": "nghe nói là, dường như",
+   "explain": "Dùng khi kể lại điều mình nghe/đọc được, chưa tự kiểm chứng; không mang nghĩa 'rõ ràng'.",
+   "example": "The plan apparently allows exceptions for them, plus free electric shuttles.",
+   "exampleVi": "Kế hoạch dường như cho phép ngoại lệ với họ, cộng thêm xe buýt điện miễn phí.",
+   "collocations": [
+    "apparently not",
+    "apparently so",
+    "apparently, he quit"
+   ]
+  },
+  {
+   "w": "exceptions",
+   "pos": "noun",
+   "ipa": "/ɪkˈsepʃənz/",
+   "vi": "trường hợp ngoại lệ",
+   "explain": "'Make an exception for someone' là cho ai đặc cách so với quy định chung.",
+   "example": "The plan apparently allows exceptions for them, plus free electric shuttles.",
+   "exampleVi": "Kế hoạch dường như cho phép ngoại lệ với họ, cộng thêm xe buýt điện miễn phí.",
+   "collocations": [
+    "make an exception",
+    "with the exception of",
+    "no exceptions"
+   ]
+  },
+  {
+   "w": "misleading",
+   "pos": "adjective",
+   "ipa": "/ˌmɪsˈliːdɪŋ/",
+   "vi": "gây hiểu lầm",
+   "explain": "Thông tin không hẳn sai nhưng khiến người đọc hiểu sai; động từ 'mislead'.",
+   "example": "The headline was a bit misleading, if you ask me.",
+   "exampleVi": "Nếu hỏi tôi thì tiêu đề hơi gây hiểu lầm.",
+   "collocations": [
+    "misleading information",
+    "a misleading headline",
+    "deliberately misleading"
+   ]
+  },
+  {
+   "w": "headlines",
+   "pos": "noun",
+   "ipa": "/ˈhedlaɪnz/",
+   "vi": "tiêu đề (bài báo)",
+   "explain": "Dòng tít lớn đầu bài báo; 'make headlines' là trở thành tin nóng.",
+   "example": "Headlines often are.",
+   "exampleVi": "Tiêu đề thường vậy.",
+   "collocations": [
+    "make headlines",
+    "hit the headlines",
+    "news headlines"
+   ]
+  },
+  {
+   "w": "catch the news",
+   "pos": "collocation",
+   "ipa": "/ˌkætʃ ðə ˈnuːz/",
+   "vi": "xem/nghe tin tức",
+   "explain": "'Catch' ở đây là kịp xem, kịp nghe (news, a show, a film); thân mật.",
+   "example": "Did you catch the news this morning, Adam?",
+   "exampleVi": "Sáng nay anh có xem tin tức không, Adam?",
+   "collocations": [
+    "catch a movie",
+    "catch the game",
+    "did you catch that?"
    ]
   },
   {
    "w": "long overdue",
-   "pos": "adjective phrase",
+   "pos": "collocation",
    "ipa": "/ˌlɔːŋ ˌoʊvərˈduː/",
    "vi": "đáng lẽ phải làm từ lâu",
-   "explain": "Một việc cần thiết mà lẽ ra phải xảy ra từ lâu rồi.",
-   "example": "This kitchen renovation is long overdue.",
-   "exampleVi": "Căn bếp này lẽ ra phải sửa từ lâu rồi.",
+   "explain": "Dùng khi một thay đổi tốt đến quá muộn; 'overdue' còn nghĩa 'quá hạn' (hóa đơn, sách thư viện).",
+   "example": "Honestly, I think it's long overdue.",
+   "exampleVi": "Thật lòng tôi nghĩ việc đó đáng lẽ phải làm từ lâu.",
    "collocations": [
-    "a long-overdue change",
-    "long overdue for a break",
-    "be overdue"
+    "long overdue reform",
+    "an overdue bill",
+    "overdue for a change"
    ]
   },
   {
    "w": "I'm torn",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/aɪm ˈtɔːrn/",
    "vi": "tôi đang phân vân",
-   "explain": "Không quyết được vì cả hai lựa chọn đều có lý.",
-   "example": "I'm torn between the blue dress and the black one.",
-   "exampleVi": "Tôi phân vân giữa chiếc váy xanh và chiếc đen.",
+   "explain": "'Be torn (between A and B)' là bị giằng xé giữa hai lựa chọn hay hai quan điểm.",
+   "example": "I'm torn, to be honest.",
+   "exampleVi": "Thú thật tôi phân vân.",
    "collocations": [
     "torn between two options",
-    "feel torn",
-    "torn about something"
-   ]
-  },
-  {
-   "w": "Is that so?",
-   "pos": "phrase",
-   "ipa": "/ˈɪz ðæt ˌsoʊ/",
-   "vi": "Vậy à?",
-   "explain": "Phản hồi khi nghe thông tin mới, thể hiện ngạc nhiên hoặc hơi nghi ngờ.",
-   "example": "He says he's never late. Is that so? I remember last Monday.",
-   "exampleVi": "Anh ta bảo chưa bao giờ đi trễ. Vậy à? Tôi nhớ thứ Hai tuần trước mà.",
-   "collocations": [
-    "Is that right?",
-    "Really?",
-    "You don't say."
+    "I'm in two minds",
+    "I can't decide"
    ]
   },
   {
    "w": "That said",
-   "pos": "discourse marker",
+   "pos": "expression",
    "ipa": "/ˈðæt ˌsed/",
    "vi": "dù vậy, nói vậy chứ",
-   "explain": "Dùng để đưa ra ý trái lại sau khi vừa nói một điều.",
-   "example": "The hotel was a bit old. That said, the staff were lovely.",
-   "exampleVi": "Khách sạn hơi cũ. Dù vậy, nhân viên rất dễ thương.",
+   "explain": "Từ nối đứng đầu câu để thêm ý ngược lại hoặc hạn chế điều vừa nói; tương đương 'having said that'.",
+   "example": "That said, I'd take any single study with a grain of salt.",
+   "exampleVi": "Dù vậy, tôi sẽ không tin tuyệt đối vào bất kỳ nghiên cứu đơn lẻ nào.",
    "collocations": [
     "having said that",
     "even so",
-    "on the other hand"
+    "that being said"
    ]
   },
   {
    "w": "with a grain of salt",
    "pos": "idiom",
    "ipa": "/wɪð ə ˌɡreɪn əv ˈsɔːlt/",
-   "vi": "không tin hoàn toàn",
-   "explain": "Nghe nhưng giữ chút nghi ngờ, vì thông tin có thể không chính xác.",
-   "example": "Online reviews are useful, but take them with a grain of salt.",
-   "exampleVi": "Đánh giá trên mạng có ích, nhưng đừng tin hoàn toàn.",
+   "vi": "không tin hoàn toàn, nghe có chọn lọc",
+   "explain": "'Take something with a grain of salt' là tiếp nhận thông tin một cách dè dặt; Anh-Anh nói 'a pinch of salt'.",
+   "example": "That said, I'd take any single study with a grain of salt.",
+   "exampleVi": "Dù vậy, tôi sẽ không tin tuyệt đối vào bất kỳ nghiên cứu đơn lẻ nào.",
    "collocations": [
-    "take something with a grain of salt",
-    "take it at face value",
-    "with a healthy dose of doubt"
+    "take it with a grain of salt",
+    "with a pinch of salt",
+    "be skeptical of"
    ]
   },
   {
@@ -195,27 +279,13 @@
    "pos": "idiom",
    "ipa": "/ˌleft ˌaʊt ɪn ðə ˈkoʊld/",
    "vi": "bị bỏ rơi, bị gạt ra ngoài",
-   "explain": "Bị bỏ qua, không được tính đến hay hưởng lợi như người khác.",
-   "example": "When the teams were formed, the new guy was left out in the cold.",
-   "exampleVi": "Khi chia nhóm, anh chàng mới đến bị gạt ra ngoài.",
+   "explain": "Bị loại khỏi một nhóm, kế hoạch hay quyền lợi mà người khác được hưởng.",
+   "example": "I was worried they'd been left out in the cold.",
+   "exampleVi": "Tôi đã lo họ bị bỏ rơi.",
    "collocations": [
     "leave someone out in the cold",
     "feel left out",
-    "be left behind"
-   ]
-  },
-  {
-   "w": "if you ask me",
-   "pos": "phrase",
-   "ipa": "/ɪf juː ˈæsk ˌmiː/",
-   "vi": "theo tôi thì",
-   "explain": "Mở đầu hoặc kết thúc khi nêu ý kiến riêng của mình.",
-   "example": "If you ask me, the movie was way too long.",
-   "exampleVi": "Theo tôi thì bộ phim dài quá.",
-   "collocations": [
-    "in my opinion",
-    "if you want my opinion",
-    "personally"
+    "be excluded"
    ]
   },
   {
@@ -223,23 +293,23 @@
    "pos": "idiom",
    "ipa": "/ˌhæv maɪ ˈseɪ/",
    "vi": "nói lên ý kiến của mình",
-   "explain": "Có cơ hội phát biểu ý kiến về một việc.",
-   "example": "I don't mind the final decision, as long as I have my say first.",
-   "exampleVi": "Quyết định cuối cùng thế nào cũng được, miễn là tôi được nói ý kiến trước.",
+   "explain": "Có cơ hội phát biểu quan điểm, nhất là về việc ảnh hưởng tới mình; 'say' là danh từ.",
+   "example": "I might go and have my say.",
+   "exampleVi": "Có thể tôi sẽ đi và phát biểu ý kiến.",
    "collocations": [
     "have your say",
-    "get a say in",
+    "have a say in",
     "have the final say"
    ]
   },
   {
    "w": "Count me in",
-   "pos": "phrase",
+   "pos": "response",
    "ipa": "/ˌkaʊnt miː ˈɪn/",
-   "vi": "tính cả tôi",
-   "explain": "Nói mình muốn tham gia vào một hoạt động.",
-   "example": "A hike on Saturday? Count me in!",
-   "exampleVi": "Thứ Bảy đi leo núi à? Tính cả tôi với!",
+   "vi": "tính cả tôi nữa",
+   "explain": "Nhận lời tham gia một hoạt động; ngược lại là 'Count me out'.",
+   "example": "Count me in.",
+   "exampleVi": "Tính cả tôi nữa.",
    "collocations": [
     "count me out",
     "I'm in",

@@ -107,27 +107,111 @@
  ],
  "vocab": [
   {
-   "w": "Do you have a minute?",
-   "pos": "sentence pattern",
-   "ipa": "/duː juː ˌhæv ə ˈmɪnɪt/",
-   "vi": "Anh/chị rảnh một chút không?",
-   "explain": "Cách lịch sự để mở đầu khi muốn nói chuyện riêng với ai đó.",
-   "example": "Sorry to bother you. Do you have a minute to look at this email?",
-   "exampleVi": "Xin lỗi làm phiền. Anh có chút thời gian xem giúp email này không?",
+   "w": "feedback",
+   "pos": "noun",
+   "ipa": "/ˈfiːdbæk/",
+   "vi": "góp ý, nhận xét",
+   "explain": "Danh từ không đếm được: nói 'some feedback', 'a piece of feedback', không nói 'a feedback'.",
+   "example": "I'd like to give you some feedback on yesterday's presentation.",
+   "exampleVi": "Tôi muốn góp ý về bài thuyết trình hôm qua.",
    "collocations": [
-    "Got a minute?",
-    "have a quick word",
-    "Is now a good time?"
+    "give feedback on",
+    "get feedback from",
+    "positive feedback"
+   ]
+  },
+  {
+   "w": "solid",
+   "pos": "adjective",
+   "ipa": "/ˈsɑːlɪd/",
+   "vi": "vững chắc, đáng tin",
+   "explain": "Khen dữ liệu, lập luận, công việc chắc chắn, không có lỗ hổng; nghĩa gốc là 'rắn, đặc'.",
+   "example": "Your data was solid and the slides looked really professional.",
+   "exampleVi": "Dữ liệu của anh vững chắc và các slide trông rất chuyên nghiệp.",
+   "collocations": [
+    "solid evidence",
+    "a solid plan",
+    "solid work"
+   ]
+  },
+  {
+   "w": "essential",
+   "pos": "adjective",
+   "ipa": "/ɪˈsenʃəl/",
+   "vi": "thiết yếu, không thể thiếu",
+   "explain": "Mạnh hơn 'important': không có thì không được.",
+   "example": "Every slide felt essential when I was putting it together.",
+   "exampleVi": "Lúc làm thì slide nào tôi cũng thấy quan trọng.",
+   "collocations": [
+    "absolutely essential",
+    "essential information",
+    "it's essential to"
+   ]
+  },
+  {
+   "w": "appendix",
+   "pos": "noun",
+   "ipa": "/əˈpendɪks/",
+   "vi": "phụ lục",
+   "explain": "Phần cuối tài liệu chứa thông tin bổ sung, chi tiết; trong y học là 'ruột thừa'.",
+   "example": "Anything else can go in an appendix.",
+   "exampleVi": "Những thứ còn lại có thể đưa vào phụ lục.",
+   "collocations": [
+    "in the appendix",
+    "add an appendix",
+    "see appendix A"
+   ]
+  },
+  {
+   "w": "cram",
+   "pos": "verb",
+   "ipa": "/kræm/",
+   "vi": "nhồi nhét",
+   "explain": "'Cram too much in' là nhồi quá nhiều nội dung; 'cram for an exam' là học nhồi trước kỳ thi.",
+   "example": "I tend to cram too much in.",
+   "exampleVi": "Tôi hay nhồi nhét quá nhiều.",
+   "collocations": [
+    "cram too much in",
+    "cram for an exam",
+    "crammed with"
+   ]
+  },
+  {
+   "w": "rehearse",
+   "pos": "verb",
+   "ipa": "/rɪˈhɜːrs/",
+   "vi": "tập dượt",
+   "explain": "Tập trước một bài nói, vở diễn; danh từ là 'rehearsal'.",
+   "example": "If you like, we can rehearse together before the next one.",
+   "exampleVi": "Nếu anh muốn, ta có thể tập cùng nhau trước buổi tới.",
+   "collocations": [
+    "rehearse a speech",
+    "rehearse together",
+    "a dress rehearsal"
+   ]
+  },
+  {
+   "w": "constructive",
+   "pos": "adjective",
+   "ipa": "/kənˈstrʌktɪv/",
+   "vi": "mang tính xây dựng",
+   "explain": "Góp ý nhằm giúp người khác tiến bộ, không chỉ chê; hay đi với criticism, feedback.",
+   "example": "Constructive criticism like this helps me grow.",
+   "exampleVi": "Những góp ý mang tính xây dựng như vậy giúp tôi tiến bộ.",
+   "collocations": [
+    "constructive criticism",
+    "constructive feedback",
+    "a constructive discussion"
    ]
   },
   {
    "w": "I'm all ears",
    "pos": "idiom",
    "ipa": "/aɪm ˌɔːl ˈɪrz/",
-   "vi": "Tôi đang nghe đây",
-   "explain": "Nói rằng mình sẵn sàng và rất muốn nghe.",
-   "example": "You have a better plan? Go ahead, I'm all ears.",
-   "exampleVi": "Bạn có kế hoạch hay hơn à? Nói đi, tôi nghe đây.",
+   "vi": "tôi đang lắng nghe đây",
+   "explain": "Cho thấy sẵn sàng và háo hức nghe người khác nói; thân mật.",
+   "example": "I'm all ears.",
+   "exampleVi": "Tôi đang lắng nghe đây.",
    "collocations": [
     "I'm listening",
     "go ahead",
@@ -135,87 +219,73 @@
    ]
   },
   {
-   "w": "How did you think it went?",
-   "pos": "sentence pattern",
-   "ipa": "/haʊ dɪd juː ˈθɪŋk ɪt ˌwent/",
-   "vi": "Anh/chị thấy mọi chuyện diễn ra thế nào?",
-   "explain": "Hỏi người kia tự đánh giá một việc vừa xong, như buổi họp hay bài thi.",
-   "example": "You had your interview today. How did you think it went?",
-   "exampleVi": "Hôm nay bạn đi phỏng vấn. Bạn thấy thế nào?",
-   "collocations": [
-    "How did it go?",
-    "It went well.",
-    "It went badly."
-   ]
-  },
-  {
-   "w": "One thing, though",
-   "pos": "phrase",
-   "ipa": "/ˈwʌn θɪŋ ˌðoʊ/",
-   "vi": "Chỉ có một điều thôi",
-   "explain": "Dùng để chuyển sang một góp ý nhỏ sau khi đã khen.",
-   "example": "I love the design. One thing, though: the font is a bit small.",
-   "exampleVi": "Tôi thích thiết kế này. Chỉ có điều cỡ chữ hơi nhỏ.",
-   "collocations": [
-    "just one thing",
-    "one more thing",
-    "the only thing is"
-   ]
-  },
-  {
    "w": "rushed through",
-   "pos": "phrasal verb (past)",
-   "ipa": "/ˈrʌʃt θruː/",
-   "vi": "làm vội, nói vội",
-   "explain": "Làm hoặc nói một phần quá nhanh, không đủ kỹ.",
-   "example": "She rushed through her homework so she could watch TV.",
-   "exampleVi": "Cô bé làm bài tập vội vàng để còn xem TV.",
+   "pos": "phrasal verb",
+   "ipa": "/ˌrʌʃt ˈθruː/",
+   "vi": "làm vội, nói vội qua",
+   "explain": "'Rush through something' là làm quá nhanh nên thiếu cẩn thận hoặc khó theo dõi.",
+   "example": "I felt you rushed through the final section, and the client seemed a little lost.",
+   "exampleVi": "Tôi thấy anh nói vội ở phần cuối, và khách hàng có vẻ hơi bị rối.",
    "collocations": [
-    "rush through a meal",
-    "rush through the details",
+    "rush through the meal",
+    "rush through a task",
     "don't rush through it"
    ]
   },
   {
-   "w": "Good call",
-   "pos": "phrase",
-   "ipa": "/ˌɡʊd ˈkɔːl/",
-   "vi": "Ý hay đấy, quyết định đúng",
-   "explain": "Khen ai đó đã đưa ra một ý kiến hay lựa chọn sáng suốt.",
-   "example": "You brought an umbrella? Good call. It's pouring outside.",
-   "exampleVi": "Bạn mang ô à? Khôn đấy. Ngoài trời đang mưa to.",
+   "w": "watching the clock",
+   "pos": "idiom",
+   "ipa": "/ˈwɑːtʃɪŋ ðə ˈklɑːk/",
+   "vi": "cứ canh đồng hồ",
+   "explain": "Lo lắng về thời gian; cũng có nghĩa chê là 'chờ hết giờ để về'.",
+   "example": "Hmm, I was watching the clock.",
+   "exampleVi": "Hmm, tôi cứ nhìn đồng hồ.",
    "collocations": [
-    "that was a good call",
-    "a bad call",
-    "a tough call"
+    "watch the clock",
+    "a clock-watcher",
+    "keep an eye on the time"
+   ]
+  },
+  {
+   "w": "running over time",
+   "pos": "collocation",
+   "ipa": "/ˈrʌnɪŋ ˌoʊvər ˈtaɪm/",
+   "vi": "sắp quá giờ, lố giờ",
+   "explain": "'Run over (time)' là kéo dài quá thời gian dự kiến của buổi họp, bài nói.",
+   "example": "I thought we were running over time.",
+   "exampleVi": "Tôi tưởng ta sắp quá giờ.",
+   "collocations": [
+    "run over time",
+    "run late",
+    "the meeting ran over"
+   ]
+  },
+  {
+   "w": "Good call",
+   "pos": "response",
+   "ipa": "/ˌɡʊd ˈkɔːl/",
+   "vi": "ý hay đấy, quyết định đúng",
+   "explain": "Khen một gợi ý hay quyết định sáng suốt; 'call' ở đây là 'quyết định'.",
+   "example": "Good call.",
+   "exampleVi": "Ý hay đấy.",
+   "collocations": [
+    "good call",
+    "bad call",
+    "it's your call"
    ]
   },
   {
    "w": "glued to",
-   "pos": "adjective phrase",
+   "pos": "collocation",
    "ipa": "/ˈɡluːd tuː/",
    "vi": "dán mắt vào",
-   "explain": "Nhìn chằm chằm vào thứ gì đó suốt, không rời mắt.",
-   "example": "The kids were glued to the TV all afternoon.",
-   "exampleVi": "Bọn trẻ dán mắt vào TV cả buổi chiều.",
+   "explain": "'Be glued to' màn hình, điện thoại, ghi chú: không rời mắt khỏi thứ gì.",
+   "example": "You were glued to your notes for the first five minutes.",
+   "exampleVi": "Anh dán mắt vào ghi chú suốt năm phút đầu.",
    "collocations": [
     "glued to the screen",
     "glued to your phone",
-    "glued to your seat"
-   ]
-  },
-  {
-   "w": "Ouch, but fair",
-   "pos": "phrase",
-   "ipa": "/ˈaʊtʃ bət ˈfer/",
-   "vi": "Hơi đau, nhưng nói đúng",
-   "explain": "Thừa nhận một lời góp ý thẳng thắn là đúng, dù nghe hơi phũ.",
-   "example": "You say my cooking is too salty? Ouch, but fair.",
-   "exampleVi": "Bạn bảo tôi nấu mặn quá à? Hơi đau, nhưng công nhận đúng.",
-   "collocations": [
-    "fair enough",
-    "that's fair",
-    "point taken"
+    "glued to the TV"
    ]
   },
   {
@@ -223,13 +293,13 @@
    "pos": "phrase",
    "ipa": "/wɪð ə ˌfjuː ˈtwiːks/",
    "vi": "chỉ cần chỉnh sửa chút ít",
-   "explain": "Chỉ cần vài thay đổi nhỏ là sẽ tốt hơn.",
-   "example": "Your resume is good. With a few tweaks, it'll be great.",
-   "exampleVi": "CV của bạn ổn rồi. Chỉnh thêm chút ít là sẽ rất tốt.",
+   "explain": "'Tweak' là chỉnh nhỏ để hoàn thiện; dùng cả danh từ và động từ.",
+   "example": "You're a great speaker, and with a few tweaks you'll be even better.",
+   "exampleVi": "Anh nói rất hay, và chỉ cần vài chỉnh sửa nhỏ là sẽ còn tốt hơn.",
    "collocations": [
-    "make a few tweaks",
-    "a small tweak",
-    "tweak the design"
+    "a few tweaks",
+    "tweak the design",
+    "minor tweaks"
    ]
   },
   {
@@ -237,13 +307,13 @@
    "pos": "phrasal verb",
    "ipa": "/ˌpensəl ˈɪn/",
    "vi": "tạm xếp lịch",
-   "explain": "Xếp lịch tạm thời, có thể đổi sau.",
-   "example": "Let's pencil in lunch for next Tuesday and confirm on Monday.",
-   "exampleVi": "Mình tạm hẹn ăn trưa thứ Ba tới, rồi thứ Hai xác nhận lại nhé.",
+   "explain": "Hẹn tạm, có thể đổi sau (như viết bằng bút chì); 'pencil someone in for' một giờ nào đó.",
+   "example": "Shall we pencil in a rehearsal for Thursday morning?",
+   "exampleVi": "Ta tạm hẹn buổi tập vào sáng thứ Năm nhé?",
    "collocations": [
     "pencil in a meeting",
-    "pencil someone in",
-    "pencil it in for Friday"
+    "pencil you in for Monday",
+    "pencil it in"
    ]
   }
  ],

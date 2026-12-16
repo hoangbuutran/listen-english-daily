@@ -144,42 +144,157 @@
  ],
  "vocab": [
   {
+   "w": "scale",
+   "pos": "verb",
+   "ipa": "/skeɪl/",
+   "vi": "scale, tăng (hoặc giảm) số lượng instance của service",
+   "explain": "Trong DevOps, \"scale from X to Y\" nghĩa là đổi số pod/instance; nghĩa thường ngày là \"quy mô\" hoặc \"cái cân\".",
+   "example": "On Friday I scaled the notification service from one pod to six, for the push traffic.",
+   "exampleVi": "Hôm thứ Sáu em scale notification service từ một pod lên sáu để chịu traffic push.",
+   "collocations": [
+    "scale up",
+    "scale out",
+    "scale down"
+   ]
+  },
+  {
+   "w": "replica",
+   "pos": "noun",
+   "ipa": "/ˈreplɪkə/",
+   "vi": "replica, một bản chạy giống hệt của service",
+   "explain": "Dân dev giữ nguyên từ \"replica\" khi nói về số bản sao của pod hay database; nghĩa thường là \"bản sao, bản phục chế\".",
+   "example": "Staging only runs one replica, and the review was about pod resources, not the code inside.",
+   "exampleVi": "Staging chỉ chạy một replica, còn buổi review chỉ xem resource của pod chứ không xem code bên trong.",
+   "collocations": [
+    "read replica",
+    "run three replicas",
+    "replica count"
+   ]
+  },
+  {
+   "w": "expiry",
+   "pos": "noun",
+   "ipa": "/ɪkˈspaɪəri/",
+   "vi": "sự hết hạn (của lock, token, cache)",
+   "explain": "Dùng cho thứ có thời hạn như lock, token, thẻ; người Mỹ cũng hay nói \"expiration\".",
+   "example": "My first thought was a Redis lock around the job, but then we'd handle expiry and renewal ourselves.",
+   "exampleVi": "Ý đầu tiên của em là bọc job bằng một Redis lock, nhưng vậy thì mình phải tự lo chuyện hết hạn và gia hạn lock.",
+   "collocations": [
+    "expiry time",
+    "expiry date",
+    "handle expiry"
+   ]
+  },
+  {
+   "w": "renewal",
+   "pos": "noun",
+   "ipa": "/rɪˈnuːəl/",
+   "vi": "việc gia hạn",
+   "explain": "Dùng khi kéo dài thời hạn của lock, chứng chỉ, hợp đồng, hộ chiếu; động từ là \"renew\".",
+   "example": "My first thought was a Redis lock around the job, but then we'd handle expiry and renewal ourselves.",
+   "exampleVi": "Ý đầu tiên của em là bọc job bằng một Redis lock, nhưng vậy thì mình phải tự lo chuyện hết hạn và gia hạn lock.",
+   "collocations": [
+    "lock renewal",
+    "certificate renewal",
+    "contract renewal"
+   ]
+  },
+  {
+   "w": "workload",
+   "pos": "noun",
+   "ipa": "/ˈwɜːrkloʊd/",
+   "vi": "workload, một ứng dụng/tác vụ chạy trên Kubernetes",
+   "explain": "Trong Kubernetes, workload là Deployment, Job, CronJob...; nghĩa thường ngày là \"khối lượng công việc\".",
+   "example": "It's simpler, but it's one more workload to build and monitor.",
+   "exampleVi": "Cách đó đơn giản hơn, nhưng lại thêm một workload nữa phải build và theo dõi.",
+   "collocations": [
+    "heavy workload",
+    "deploy a workload",
+    "manage the workload"
+   ]
+  },
+  {
+   "w": "occasionally",
+   "pos": "adverb",
+   "ipa": "/əˈkeɪʒənəli/",
+   "vi": "thỉnh thoảng, đôi khi",
+   "explain": "Chỉ tần suất thấp, ít hơn \"sometimes\"; hay đứng trước động từ chính.",
+   "example": "And a CronJob can occasionally start twice as well.",
+   "exampleVi": "Mà CronJob thỉnh thoảng cũng có thể chạy hai lần.",
+   "collocations": [
+    "only occasionally",
+    "fail occasionally",
+    "occasionally happen"
+   ]
+  },
+  {
+   "w": "idempotent",
+   "pos": "adjective",
+   "ipa": "/ˌaɪdəmˈpoʊtənt/",
+   "vi": "idempotent, chạy nhiều lần vẫn cho cùng một kết quả",
+   "explain": "Thuật ngữ quan trọng khi làm job, API, message consumer: chạy lại không gây tác dụng phụ (không gửi trùng, không trừ tiền hai lần).",
+   "example": "The docs say jobs should be idempotent.",
+   "exampleVi": "Tài liệu bảo job nên idempotent.",
+   "collocations": [
+    "idempotent operation",
+    "idempotent consumer",
+    "make it idempotent"
+   ]
+  },
+  {
+   "w": "overlap",
+   "pos": "noun",
+   "ipa": "/ˈoʊvərlæp/",
+   "vi": "việc chạy chồng lên nhau",
+   "explain": "Danh từ chỉ hai thứ trùng nhau về thời gian hoặc phạm vi; cũng là động từ /ˌoʊvərˈlæp/.",
+   "example": "The lock prevents overlap, the flag prevents duplicates.",
+   "exampleVi": "Lock chống chạy chồng, còn cờ chống gửi trùng.",
+   "collocations": [
+    "prevent overlap",
+    "some overlap",
+    "overlap with"
+   ]
+  },
+  {
    "w": "that's on me",
    "pos": "expression",
    "ipa": "/ðæts ɑːn miː/",
    "vi": "đó là lỗi của tôi",
-   "explain": "Nhận trách nhiệm về một sai sót một cách thẳng thắn.",
-   "example": "The config change broke staging, and that's on me.",
-   "exampleVi": "Thay đổi config làm hỏng staging, đó là lỗi của mình.",
+   "explain": "Cách nhận lỗi thẳng thắn, thân mật nơi công sở; nghe chuyên nghiệp hơn là đổ lỗi vòng vo.",
+   "example": "Yes, that's on me.",
+   "exampleVi": "Dạ, lỗi của em.",
    "collocations": [
     "that's on me",
-    "that one's on me"
+    "that one's on me",
+    "it's on us"
    ]
   },
   {
    "w": "sorry about the mess",
    "pos": "expression",
    "ipa": "/ˈsɑːri əˈbaʊt ðə mes/",
-   "vi": "xin lỗi vì sự lộn xộn",
-   "explain": "Xin lỗi vì một sự cố gây rắc rối cho người khác.",
-   "example": "Sorry about the mess with the test data, I'll clean it up now.",
-   "exampleVi": "Xin lỗi vụ dữ liệu test lộn xộn, mình dọn ngay đây.",
+   "vi": "xin lỗi vì vụ lộn xộn này",
+   "explain": "Dùng để xin lỗi khi mình gây ra rắc rối; \"mess\" ở đây là tình huống rối ren chứ không phải bừa bộn.",
+   "example": "Sorry about the mess.",
+   "exampleVi": "Em xin lỗi vì vụ lộn xộn này.",
    "collocations": [
-    "sorry about the mess",
-    "clean up the mess"
+    "sorry about that",
+    "clean up the mess",
+    "make a mess"
    ]
   },
   {
-   "w": "how did nobody notice",
-   "pos": "sentence pattern",
-   "ipa": "/haʊ dɪd ˈnoʊbɑːdi ˈnoʊtɪs/",
-   "vi": "sao không ai để ý",
-   "explain": "Câu hỏi khi một lỗi rõ ràng tồn tại lâu mà không ai phát hiện, dùng để tìm lỗ hổng trong quy trình.",
-   "example": "The dashboard was empty for a week; how did nobody notice?",
-   "exampleVi": "Dashboard trống cả tuần; sao không ai để ý vậy?",
+   "w": "it happens",
+   "pos": "response",
+   "ipa": "/ɪt ˈhæpənz/",
+   "vi": "chuyện này vẫn xảy ra mà",
+   "explain": "Câu đáp an ủi khi ai đó xin lỗi về sự cố, ý là không sao, ai cũng có lúc mắc lỗi.",
+   "example": "It happens.",
+   "exampleVi": "Chuyện này vẫn xảy ra mà.",
    "collocations": [
-    "how did nobody notice",
-    "nobody noticed"
+    "it happens to everyone",
+    "these things happen",
+    "no big deal"
    ]
   },
   {
@@ -187,77 +302,55 @@
    "pos": "sentence pattern",
    "ipa": "/maɪ fɜːrst θɔːt wəz/",
    "vi": "ý đầu tiên của tôi là",
-   "explain": "Mở đầu một ý tưởng ban đầu, thường kèm ngụ ý rằng nó có thể chưa phải cách tốt nhất.",
-   "example": "My first thought was a bigger instance, but the profile showed a lock problem.",
-   "exampleVi": "Ý đầu tiên của mình là tăng instance, nhưng profile cho thấy vấn đề nằm ở lock.",
+   "explain": "Mở đầu khi trình bày phương án mình nghĩ tới trước, thường kèm \"but\" để nói nhược điểm.",
+   "example": "My first thought was a Redis lock around the job, but then we'd handle expiry and renewal ourselves.",
+   "exampleVi": "Ý đầu tiên của em là bọc job bằng một Redis lock, nhưng vậy thì mình phải tự lo chuyện hết hạn và gia hạn lock.",
    "collocations": [
-    "my first thought was",
-    "on second thought"
-   ]
-  },
-  {
-   "w": "idempotent",
-   "pos": "adjective",
-   "ipa": "/ˌaɪdəmˈpoʊtənt/",
-   "vi": "chạy nhiều lần vẫn cho cùng kết quả",
-   "explain": "Một thao tác lặp lại bao nhiêu lần cũng không gây thêm tác dụng so với chạy một lần.",
-   "example": "Make the payment callback idempotent, because the provider may retry it.",
-   "exampleVi": "Hãy làm callback thanh toán idempotent, vì bên cung cấp có thể gọi lại.",
-   "collocations": [
-    "an idempotent job",
-    "make it idempotent"
+    "my first thought was to",
+    "my first instinct was",
+    "at first I thought"
    ]
   },
   {
    "w": "leader election",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈliːdər ɪˈlekʃən/",
-   "vi": "bầu chọn leader",
-   "explain": "Cơ chế để một node trong cụm được chọn làm việc mà chỉ một nơi được phép làm.",
-   "example": "Leader election lets one instance run the cleanup while the others stay on standby.",
-   "exampleVi": "Bầu chọn leader cho phép một instance chạy việc dọn dẹp trong khi các instance khác chờ sẵn.",
+   "vi": "leader election, cơ chế chọn một node làm \"leader\"",
+   "explain": "Thuật ngữ hệ phân tán: các instance tự bầu ra một node duy nhất được làm một việc; giữ nguyên tiếng Anh.",
+   "example": "We could also use leader election, so one pod owns every schedule.",
+   "exampleVi": "Mình cũng có thể dùng leader election, để một pod nắm hết mọi lịch chạy.",
    "collocations": [
     "use leader election",
-    "lose leadership"
+    "win the election",
+    "elect a leader"
    ]
   },
   {
    "w": "a lot of machinery",
-   "pos": "noun phrase",
+   "pos": "idiom",
    "ipa": "/ə lɑːt əv məˈʃiːnəri/",
-   "vi": "quá nhiều thứ phức tạp",
-   "explain": "Một giải pháp có quá nhiều thành phần so với vấn đề nhỏ cần giải quyết.",
-   "example": "A service mesh is a lot of machinery for two small services.",
-   "exampleVi": "Service mesh là quá cồng kềnh cho hai service nhỏ.",
+   "vi": "quá nhiều thứ phức tạp, cồng kềnh",
+   "explain": "\"Machinery\" nghĩa đen là máy móc; ở đây chỉ một hệ thống phức tạp quá mức so với nhu cầu.",
+   "example": "That feels like a lot of machinery for one email job, though.",
+   "exampleVi": "Nhưng cho một job gửi email thì cách đó có vẻ cồng kềnh quá.",
    "collocations": [
     "a lot of machinery for",
-    "heavy machinery"
+    "overkill",
+    "too much overhead"
    ]
   },
   {
-   "w": "let's go with",
-   "pos": "sentence pattern",
-   "ipa": "/lets ɡoʊ wɪð/",
-   "vi": "mình chọn ... nhé",
-   "explain": "Chốt một lựa chọn sau khi đã cân nhắc các phương án.",
-   "example": "Let's go with the simpler design and measure it first.",
-   "exampleVi": "Mình chọn thiết kế đơn giản hơn rồi đo trước đã.",
+   "w": "good catch",
+   "pos": "response",
+   "ipa": "/ɡʊd kætʃ/",
+   "vi": "phát hiện hay đó",
+   "explain": "Khen ai đó vừa chỉ ra một lỗi hoặc trường hợp mình chưa nghĩ tới; rất hay dùng trong code review.",
+   "example": "Good catch.",
+   "exampleVi": "Phát hiện hay đó.",
    "collocations": [
-    "let's go with option two",
-    "go with the simpler one"
-   ]
-  },
-  {
-   "w": "I'll write a test for that",
-   "pos": "sentence pattern",
-   "ipa": "/aɪl raɪt ə test fɔːr ðæt/",
-   "vi": "tôi sẽ viết test cho việc đó",
-   "explain": "Cam kết biến một trường hợp lỗi thành test để nó không quay lại.",
-   "example": "The parser broke on empty lines, so I'll write a test for that.",
-   "exampleVi": "Parser lỗi với dòng trống, nên mình sẽ viết test cho trường hợp đó.",
-   "collocations": [
-    "write a test for",
-    "a regression test"
+    "good catch",
+    "nice catch",
+    "well spotted"
    ]
   }
  ],

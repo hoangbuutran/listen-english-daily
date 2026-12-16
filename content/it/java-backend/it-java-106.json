@@ -133,43 +133,31 @@
  ],
  "vocab": [
   {
-   "w": "what does good look like",
-   "pos": "sentence pattern",
-   "ipa": "/wʌt dʌz ɡʊd lʊk laɪk/",
-   "vi": "thế nào thì được coi là tốt",
-   "explain": "Câu hỏi để thống nhất tiêu chí thành công cụ thể trước khi đặt mục tiêu.",
-   "example": "Before we redesign the onboarding, what does good look like for a new user?",
-   "exampleVi": "Trước khi thiết kế lại phần onboarding, với người dùng mới thì thế nào là tốt?",
+   "w": "page",
+   "pos": "verb",
+   "ipa": "/peɪdʒ/",
+   "vi": "gọi người trực (page)",
+   "explain": "Hệ thống cảnh báo gọi điện, nhắn tin khẩn cho người trực on-call; danh từ \"page\" là một lần bị gọi như vậy.",
+   "example": "On-call got paged forty-one times last month for the booking API.",
+   "exampleVi": "Tháng trước người trực bị gọi dậy bốn mươi mốt lần chỉ vì booking API.",
    "collocations": [
-    "agree on what good looks like",
-    "define what good looks like"
+    "get paged",
+    "page the on-call",
+    "a false page"
    ]
   },
   {
-   "w": "not realistic",
-   "pos": "adjective phrase",
-   "ipa": "/nɑːt ˌriːəˈlɪstɪk/",
-   "vi": "không thực tế",
-   "explain": "Nói một mục tiêu hoặc kế hoạch khó đạt được trong điều kiện hiện tại.",
-   "example": "A two-week deadline for the migration is not realistic.",
-   "exampleVi": "Deadline hai tuần cho việc migration là không thực tế.",
+   "w": "realistic",
+   "pos": "adjective",
+   "ipa": "/ˌriːəˈlɪstɪk/",
+   "vi": "thực tế, khả thi",
+   "explain": "Phù hợp với khả năng và điều kiện thật; ngược lại là \"unrealistic\".",
+   "example": "That's not realistic for us right now.",
+   "exampleVi": "Con số đó không thực tế với mình lúc này.",
    "collocations": [
-    "that's not realistic",
     "a realistic target",
-    "not realistic right now"
-   ]
-  },
-  {
-   "w": "I take your point",
-   "pos": "expression",
-   "ipa": "/aɪ teɪk jʊr pɔɪnt/",
-   "vi": "tôi hiểu ý anh/chị",
-   "explain": "Thừa nhận ý kiến của người kia có lý trước khi đưa ra quan điểm khác, thường đi với 'but'.",
-   "example": "I take your point about cost, but we still need a second region.",
-   "exampleVi": "Tôi hiểu ý anh về chi phí, nhưng mình vẫn cần thêm một region.",
-   "collocations": [
-    "I take your point, but",
-    "point taken"
+    "realistic expectations",
+    "be realistic"
    ]
   },
   {
@@ -177,39 +165,180 @@
    "pos": "noun",
    "ipa": "/ˈtreɪd ɔːf/",
    "vi": "sự đánh đổi",
-   "explain": "Khi có lợi ở mặt này thì phải chịu thiệt ở mặt khác.",
-   "example": "Caching gives us speed, but the trade-off is slightly stale data.",
-   "exampleVi": "Cache cho mình tốc độ, nhưng đánh đổi lại là dữ liệu có thể hơi cũ.",
+   "explain": "Được cái này thì mất cái kia; rất hay dùng khi bàn quyết định kỹ thuật.",
+   "example": "It's a trade-off, though.",
+   "exampleVi": "Nhưng đây là chuyện được cái này mất cái kia.",
    "collocations": [
-    "it's a trade-off",
     "make a trade-off",
-    "the trade-off between"
+    "the trade-off between",
+    "a reasonable trade-off"
    ]
   },
   {
-   "w": "release freeze",
-   "pos": "noun phrase",
-   "ipa": "/rɪˈliːs friːz/",
-   "vi": "đóng băng release",
-   "explain": "Khoảng thời gian tạm dừng đưa thay đổi mới lên production, thường do hết ngân sách lỗi hoặc vào dịp cao điểm.",
-   "example": "We have a release freeze during the last week of December.",
-   "exampleVi": "Tụi mình đóng băng release trong tuần cuối tháng Mười Hai.",
+   "w": "strict",
+   "pos": "adjective",
+   "ipa": "/strɪkt/",
+   "vi": "chặt, khắt khe",
+   "explain": "Đòi hỏi cao, ít chấp nhận sai lệch; so sánh hơn là \"stricter\".",
+   "example": "A stricter target means more release freezes and slower features on your roadmap.",
+   "exampleVi": "Mục tiêu càng chặt thì càng phải đóng băng release nhiều hơn, và tính năng trong roadmap của chị sẽ ra chậm hơn.",
    "collocations": [
-    "a release freeze",
-    "freeze releases",
-    "lift the freeze"
+    "a stricter target",
+    "strict rules",
+    "strict deadline"
+   ]
+  },
+  {
+   "w": "roadmap",
+   "pos": "noun",
+   "ipa": "/ˈroʊdmæp/",
+   "vi": "lộ trình sản phẩm (roadmap)",
+   "explain": "Kế hoạch các tính năng, mốc thời gian sắp tới; nghĩa gốc là bản đồ đường đi.",
+   "example": "A stricter target means more release freezes and slower features on your roadmap.",
+   "exampleVi": "Mục tiêu càng chặt thì càng phải đóng băng release nhiều hơn, và tính năng trong roadmap của chị sẽ ra chậm hơn.",
+   "collocations": [
+    "product roadmap",
+    "on the roadmap",
+    "roadmap planning"
+   ]
+  },
+  {
+   "w": "achieve",
+   "pos": "verb",
+   "ipa": "/əˈtʃiːv/",
+   "vi": "đạt được",
+   "explain": "Đạt tới một mục tiêu hay kết quả nhờ nỗ lực; danh từ là \"achievement\".",
+   "example": "Can we start with ninety-nine point nine and see what we really achieve?",
+   "exampleVi": "Mình bắt đầu với chín mươi chín phẩy chín rồi xem thực tế đạt được bao nhiêu nhé?",
+   "collocations": [
+    "achieve a goal",
+    "achieve the target",
+    "hard to achieve"
+   ]
+  },
+  {
+   "w": "invalid",
+   "pos": "adjective",
+   "ipa": "/ɪnˈvælɪd/",
+   "vi": "không hợp lệ",
+   "explain": "Dữ liệu sai định dạng hoặc không đúng quy tắc; lỗi do người dùng nhập sai thường trả về mã 4xx.",
+   "example": "If a customer types an invalid date, that's not our failure.",
+   "exampleVi": "Nếu khách nhập ngày không hợp lệ thì đâu phải lỗi của mình.",
+   "collocations": [
+    "invalid input",
+    "an invalid date",
+    "invalid request"
+   ]
+  },
+  {
+   "w": "revisit",
+   "pos": "verb",
+   "ipa": "/riˈvɪzɪt/",
+   "vi": "xem lại (quyết định)",
+   "explain": "Quay lại xem xét một vấn đề sau khi có thêm thông tin; nghĩa đen là thăm lại.",
+   "example": "Let's revisit it in a month, once we have real data.",
+   "exampleVi": "Một tháng nữa mình xem lại, khi đã có số liệu thật.",
+   "collocations": [
+    "revisit the decision",
+    "revisit it later",
+    "worth revisiting"
+   ]
+  },
+  {
+   "w": "thanks for making time",
+   "pos": "expression",
+   "ipa": "/θæŋks fər ˈmeɪkɪŋ taɪm/",
+   "vi": "cảm ơn đã dành thời gian",
+   "explain": "Câu mở đầu lịch sự khi họp với người bận, đặc biệt là người ở bộ phận khác.",
+   "example": "Thanks for making time, Laura.",
+   "exampleVi": "Cảm ơn chị đã dành thời gian, Laura.",
+   "collocations": [
+    "make time for",
+    "thanks for your time",
+    "find time"
+   ]
+  },
+  {
+   "w": "by themselves",
+   "pos": "phrase",
+   "ipa": "/baɪ ðəmˈselvz/",
+   "vi": "tự (hết, tự xảy ra)",
+   "explain": "Tự diễn ra mà không cần ai can thiệp; cũng có nghĩa là một mình.",
+   "example": "Most were CPU alerts that cleared by themselves.",
+   "exampleVi": "Phần lớn là cảnh báo CPU tự hết.",
+   "collocations": [
+    "by itself",
+    "resolve by itself",
+    "on their own"
+   ]
+  },
+  {
+   "w": "for nothing",
+   "pos": "phrase",
+   "ipa": "/fər ˈnʌθɪŋ/",
+   "vi": "vô ích, chẳng vì gì",
+   "explain": "Làm hay chịu việc gì mà không có lý do chính đáng; nghĩa khác là miễn phí.",
+   "example": "So people were woken up for nothing.",
+   "exampleVi": "Vậy là mọi người bị đánh thức vô ích.",
+   "collocations": [
+    "all for nothing",
+    "worry for nothing",
+    "get it for nothing"
+   ]
+  },
+  {
+   "w": "what does good look like",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt dʌz ɡʊd lʊk laɪk/",
+   "vi": "thế nào thì được coi là tốt",
+   "explain": "Câu hỏi để thống nhất tiêu chí thành công trước khi đặt mục tiêu.",
+   "example": "What does good look like?",
+   "exampleVi": "Thế nào thì được coi là tốt?",
+   "collocations": [
+    "what does success look like?",
+    "define done",
+    "success criteria"
+   ]
+  },
+  {
+   "w": "I take your point",
+   "pos": "response",
+   "ipa": "/aɪ teɪk jʊr pɔɪnt/",
+   "vi": "tôi hiểu ý anh",
+   "explain": "Công nhận ý của người khác nhưng thường kèm ý kiến khác ngay sau (\"but...\").",
+   "example": "I take your point, but our hotel partners compare us with other platforms, and they keep talking about four nines.",
+   "exampleVi": "Tôi hiểu ý anh, nhưng các đối tác khách sạn so sánh mình với các nền tảng khác, và họ cứ nhắc mãi chuyện bốn số chín.",
+   "collocations": [
+    "point taken",
+    "I see your point",
+    "fair point"
+   ]
+  },
+  {
+   "w": "every other week",
+   "pos": "phrase",
+   "ipa": "/ˈevri ˈʌðər wiːk/",
+   "vi": "cách tuần một lần",
+   "explain": "\"Every other\" là cách một: every other day là cách ngày.",
+   "example": "I don't want to freeze releases every other week.",
+   "exampleVi": "Tôi không muốn cứ hai tuần lại đóng băng release một lần.",
+   "collocations": [
+    "every other day",
+    "every other sprint",
+    "every two weeks"
    ]
   },
   {
    "w": "error budget",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈerər ˈbʌdʒɪt/",
-   "vi": "ngân sách lỗi",
-   "explain": "Lượng lỗi được phép trong một khoảng thời gian, bằng phần còn lại sau mục tiêu SLO.",
-   "example": "We spent half of this month's error budget in one bad deploy.",
-   "exampleVi": "Một lần deploy hỏng đã tiêu mất nửa ngân sách lỗi của tháng này.",
+   "vi": "error budget (ngân sách lỗi)",
+   "explain": "Lượng lỗi được phép trong kỳ theo SLO; tiêu hết thì ưu tiên ổn định thay vì ra tính năng mới.",
+   "example": "A real outage burns through the error budget fast, so it still pages within minutes.",
+   "exampleVi": "Còn sập thật thì error budget bị đốt rất nhanh, nên vẫn gọi người trực trong vòng vài phút.",
    "collocations": [
-    "burn through the error budget",
+    "burn the error budget",
+    "burn rate",
     "error budget policy"
    ]
   },
@@ -217,27 +346,14 @@
    "w": "on the same page",
    "pos": "idiom",
    "ipa": "/ɑːn ðə seɪm peɪdʒ/",
-   "vi": "cùng hiểu một ý, thống nhất",
-   "explain": "Mọi người hiểu và đồng ý giống nhau về một vấn đề.",
-   "example": "Let's write it down so everyone is on the same page about the scope.",
-   "exampleVi": "Mình ghi lại để mọi người hiểu giống nhau về phạm vi công việc.",
+   "vi": "thống nhất, cùng hiểu như nhau",
+   "explain": "Mọi người có cùng cách hiểu về một vấn đề; hay dùng để chốt cuối cuộc họp.",
+   "example": "Are we on the same page?",
+   "exampleVi": "Mình thống nhất vậy nhé?",
    "collocations": [
-    "are we on the same page",
-    "get everyone on the same page"
-   ]
-  },
-  {
-   "w": "revisit",
-   "pos": "verb",
-   "ipa": "/ˌriːˈvɪzɪt/",
-   "vi": "xem xét lại",
-   "explain": "Quay lại bàn một quyết định sau một thời gian, khi có thêm thông tin.",
-   "example": "We'll revisit the pricing after the first three months.",
-   "exampleVi": "Sau ba tháng đầu mình sẽ xem lại giá.",
-   "collocations": [
-    "revisit a decision",
-    "revisit it later",
-    "revisit the target"
+    "get on the same page",
+    "make sure we're on the same page",
+    "aligned"
    ]
   }
  ],

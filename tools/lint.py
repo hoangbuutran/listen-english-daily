@@ -8,7 +8,7 @@
 ERROR = must fix before build (exit code 1). WARN = review by a human.
 Writes build_cache/reports/lint-latest.json and lint-latest.md.
 
-The strict editorial rules (12-20 lines, 7-10 vocab with explain/example/collocations, sources)
+The strict editorial rules (12-20 lines, 8-16 vocab with explain/example/collocations, sources)
 apply to the IT area. The 60 legacy general lessons only get the generic checks.
 """
 import argparse
@@ -24,6 +24,8 @@ import build  # noqa: E402
 VI_DIACRITICS = re.compile(r"[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]", re.I)
 TTS_HOSTILE = re.compile(r"[<>{}\\|~^`*_#@$]|https?://|\.\w{2,4}/|\s-\s|\(|\)")
 IPA_OK = re.compile(r"^/[^/\s][^/]*/$")
+WORD_POS = {"noun", "verb", "adjective", "adverb", "preposition", "conjunction", "pronoun",
+            "determiner", "interjection", "noun (plural)", "verb (past)", "modal verb"}
 FEMALE_PREFIX, MALE_PREFIX = ("af_", "bf_"), ("am_", "bm_")
 # Rough upper bound for words per line, by level (learners listen while exercising).
 MAX_WORDS = {"beginner": 12, "elementary": 16, "intermediate": 22, "upper-intermediate": 28, "advanced": 34}
@@ -115,8 +117,13 @@ def lint(lessons, g2p=True, corpus=None, phonemes=False):
                 err(lid, f"speaker {k}: IT lessons must use Kokoro voices, got {v['voice']}")
 
         # vocab
-        if strict and not 7 <= len(vocab) <= 10:
-            err(lid, f"{len(vocab)} vocab items (new lessons need 7-10)")
+        # Vocabulary rules (rebuilt 2026-12): 8-16 items mixing single words and phrases,
+        # every example is a sentence quoted from this lesson's own dialogue.
+        if not 8 <= len(vocab) <= 16:
+            err(lid, f"{len(vocab)} vocab items (need 8-16)")
+        n_words = sum(v.get("pos", "").strip().lower() in WORD_POS for v in vocab)
+        if vocab and (n_words < 4 or len(vocab) - n_words < 4):
+            warn(lid, f"vocab balance: {n_words} single words, {len(vocab) - n_words} phrases (aim 5-8 each)")
         vw = [v["w"].lower() for v in vocab]
         if len(set(vw)) != len(vw):
             err(lid, "duplicate vocab entries")
@@ -134,14 +141,13 @@ def lint(lessons, g2p=True, corpus=None, phonemes=False):
                     warn(lid, f"vocab '{w}' does not appear in the dialogue (legacy lesson)")
             if "ipa" in v and not IPA_OK.match(v["ipa"]):
                 err(lid, f"vocab '{w}': IPA must look like /.../, got {v['ipa']!r}")
-            if strict:
-                for f in ("pos", "ipa", "explain", "example", "exampleVi", "collocations"):
-                    if not v.get(f):
-                        err(lid, f"vocab '{w}': missing {f}")
-                if v.get("example") and w.lower() not in v["example"].lower() and stem not in v["example"].lower():
-                    warn(lid, f"vocab '{w}': example does not contain the word")
-                if v.get("example") and norm(v["example"]) in {norm(l["en"]) for l in lines}:
-                    warn(lid, f"vocab '{w}': example copies a dialogue line (use a new sentence)")
+            for f in ("pos", "ipa", "explain", "example", "exampleVi", "collocations"):
+                if not v.get(f):
+                    err(lid, f"vocab '{w}': missing {f}")
+            if v.get("example") and w.lower() not in v["example"].lower() and stem not in v["example"].lower():
+                warn(lid, f"vocab '{w}': example does not contain the word")
+            if v.get("example") and not any(norm(v["example"]) in norm(l["en"]) for l in lines):
+                err(lid, f"vocab '{w}': example must be quoted from this lesson's dialogue")
             if v.get("vi") and not VI_DIACRITICS.search(v["vi"]) and len(v["vi"].split()) > 1:
                 warn(lid, f"vocab '{w}': Vietnamese has no diacritics")
 

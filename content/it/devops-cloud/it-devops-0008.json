@@ -130,129 +130,213 @@
  ],
  "vocab": [
   {
-   "w": "woken up",
-   "pos": "phrasal verb (past participle)",
-   "ipa": "/ˌwoʊkən ˈʌp/",
-   "vi": "bị đánh thức",
-   "explain": "Bị làm cho thức dậy khi đang ngủ.",
-   "example": "Nobody should be woken up for a warning that can wait until morning.",
-   "exampleVi": "Không ai nên bị đánh thức vì một cảnh báo có thể chờ tới sáng.",
+   "w": "rough",
+   "pos": "adjective",
+   "ipa": "/rʌf/",
+   "vi": "vất vả, khó khăn",
+   "explain": "\"A rough week/day\" là giai đoạn mệt mỏi; \"rough\" còn nghĩa là sơ bộ (rough estimate) hoặc thô ráp.",
+   "example": "Anna, my first on-call week was rough.",
+   "exampleVi": "Anna ơi, tuần trực on-call đầu tiên của mình vất vả quá.",
    "collocations": [
-    "be woken up by",
-    "get woken up",
-    "wake someone up"
+    "a rough week",
+    "rough night",
+    "rough estimate"
    ]
   },
   {
-   "w": "went back down by itself",
-   "pos": "verb phrase",
-   "ipa": "/ˌwent ˌbæk ˈdaʊn baɪ ɪtˈself/",
-   "vi": "tự giảm xuống lại",
-   "explain": "\"by itself\" = tự nó, không ai can thiệp; hay dùng khi mô tả chỉ số hệ thống.",
-   "example": "Memory jumped to ninety percent, then went back down by itself.",
-   "exampleVi": "Bộ nhớ vọt lên chín mươi phần trăm rồi tự giảm xuống lại.",
+   "w": "page",
+   "pos": "verb",
+   "ipa": "/peɪdʒ/",
+   "vi": "page, gửi cảnh báo khẩn cho người trực",
+   "explain": "Động từ chỉ việc gọi/đánh thức người on-call; danh từ \"a page\" là một lần báo động như vậy.",
+   "example": "So what should we page on instead?",
+   "exampleVi": "Vậy thay vào đó mình nên page dựa trên cái gì?",
    "collocations": [
-    "fixed itself",
+    "page on symptoms",
+    "get paged",
+    "page the on-call"
+   ]
+  },
+  {
+   "w": "symptoms",
+   "pos": "noun",
+   "ipa": "/ˈsɪmptəmz/",
+   "vi": "triệu chứng (điều người dùng cảm nhận được)",
+   "explain": "Trong monitoring, cảnh báo theo triệu chứng (lỗi, chậm) thay vì theo nguyên nhân (CPU cao).",
+   "example": "Symptoms that users actually feel.",
+   "exampleVi": "Dựa trên những triệu chứng mà người dùng thực sự cảm nhận.",
+   "collocations": [
+    "alert on symptoms",
+    "symptoms and causes",
+    "early symptoms"
+   ]
+  },
+  {
+   "w": "ignore",
+   "pos": "verb",
+   "ipa": "/ɪɡˈnɔːr/",
+   "vi": "bỏ qua, phớt lờ",
+   "explain": "Không để ý tới; với cảnh báo, bỏ qua quá nhiều sẽ thành \"alert fatigue\".",
+   "example": "Do we just ignore it?",
+   "exampleVi": "Mình bỏ qua luôn à?",
+   "collocations": [
+    "ignore an alert",
+    "ignore the warning",
+    "safely ignore"
+   ]
+  },
+  {
+   "w": "painful",
+   "pos": "adjective",
+   "ipa": "/ˈpeɪnfəl/",
+   "vi": "rất cực, khổ sở",
+   "explain": "Nghĩa gốc là đau; trong công việc chỉ việc gì đó rất mất công, khó chịu.",
+   "example": "Each service writes its own format, so searching them is painful.",
+   "exampleVi": "Mỗi service ghi một định dạng riêng, nên tìm kiếm rất cực.",
+   "collocations": [
+    "painful process",
+    "a painful lesson",
+    "painfully slow"
+   ]
+  },
+  {
+   "w": "structured",
+   "pos": "adjective",
+   "ipa": "/ˈstrʌktʃərd/",
+   "vi": "có cấu trúc",
+   "explain": "\"Structured logging\": log theo định dạng cố định như JSON để dễ tìm kiếm và lọc.",
+   "example": "We've talked about structured logging for months.",
+   "exampleVi": "Tụi mình nói về structured logging cả mấy tháng rồi.",
+   "collocations": [
+    "structured logging",
+    "structured data",
+    "well structured"
+   ]
+  },
+  {
+   "w": "details",
+   "pos": "noun",
+   "ipa": "/ˈdiːteɪlz/",
+   "vi": "thông tin (cá nhân)",
+   "explain": "\"User's details\" là thông tin cá nhân như email, số điện thoại; không nên ghi vào log.",
+   "example": "Should we log the user's details too?",
+   "exampleVi": "Mình có nên ghi cả thông tin người dùng vào log không?",
+   "collocations": [
+    "personal details",
+    "contact details",
+    "user details"
+   ]
+  },
+  {
+   "w": "woken up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌwoʊkən ˈʌp/",
+   "vi": "bị đánh thức",
+   "explain": "Dạng bị động của \"wake someone up\"; quá khứ \"woke up\", phân từ \"woken up\".",
+   "example": "I was woken up four times last night, always by the CPU alert.",
+   "exampleVi": "Tối qua mình bị đánh thức bốn lần, lần nào cũng do alert CPU.",
+   "collocations": [
+    "be woken up",
+    "wake someone up",
+    "wake up early"
+   ]
+  },
+  {
+   "w": "Not really",
+   "pos": "response",
+   "ipa": "/ˌnɑːt ˈrɪli/",
+   "vi": "Không hẳn",
+   "explain": "Trả lời phủ định nhẹ nhàng, ít dứt khoát hơn \"No\".",
+   "example": "Not really.",
+   "exampleVi": "Không hẳn.",
+   "collocations": [
+    "not really",
+    "not exactly",
+    "kind of"
+   ]
+  },
+  {
+   "w": "went back down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌwent bæk ˈdaʊn/",
+   "vi": "giảm trở lại",
+   "explain": "\"Go back down\" dùng cho chỉ số tăng rồi tự hạ; \"by itself\" là tự nó, không ai can thiệp.",
+   "example": "CPU went over eighty percent during the nightly batch job, and then it went back down by itself.",
+   "exampleVi": "CPU vượt tám mươi phần trăm trong lúc batch job ban đêm chạy, rồi tự giảm xuống.",
+   "collocations": [
+    "go back down",
     "go back up",
     "by itself"
    ]
   },
   {
-   "w": "page on",
-   "pos": "phrasal verb",
-   "ipa": "/ˈpeɪdʒ ɑːn/",
-   "vi": "gọi (người trực) dựa trên…",
-   "explain": "Trong vận hành hệ thống, \"page\" là gửi cảnh báo gọi người trực dậy; \"page on X\" = cảnh báo khi X xảy ra.",
-   "example": "We only page on errors that customers can see.",
-   "exampleVi": "Tụi mình chỉ gọi người trực với những lỗi mà khách hàng thấy được.",
+   "w": "worth",
+   "pos": "sentence pattern",
+   "ipa": "/wɜːrθ/",
+   "vi": "đáng (để làm gì)",
+   "explain": "\"Be (not) worth + V-ing / danh từ\": đáng hay không đáng công làm.",
+   "example": "It just isn't worth waking someone up for.",
+   "exampleVi": "Chỉ là nó không đáng để đánh thức ai dậy thôi.",
    "collocations": [
-    "page someone",
-    "get paged",
-    "page the on-call engineer"
+    "worth it",
+    "worth trying",
+    "not worth the effort"
    ]
   },
   {
-   "w": "symptoms",
-   "pos": "noun (plural)",
-   "ipa": "/ˈsɪmptəmz/",
-   "vi": "triệu chứng, biểu hiện",
-   "explain": "Những dấu hiệu người dùng thấy được khi hệ thống có vấn đề, như lỗi hay chậm.",
-   "example": "Slow pages and failed payments are symptoms, not causes.",
-   "exampleVi": "Trang chậm và thanh toán thất bại là triệu chứng, không phải nguyên nhân.",
-   "collocations": [
-    "alert on symptoms",
-    "user-facing symptoms",
-    "symptoms and causes"
-   ]
-  },
-  {
-   "w": "isn't worth waking someone up for",
+   "w": "couldn't tell",
    "pos": "phrase",
-   "ipa": "/ˌɪzənt ˈwɜːrθ ˈweɪkɪŋ ˌsʌmwʌn ˈʌp fɔːr/",
-   "vi": "không đáng để đánh thức ai dậy",
-   "explain": "\"worth + V-ing\" = đáng để làm; câu này dùng để đánh giá cảnh báo nào nên gọi người trực ban đêm.",
-   "example": "A full disk on a test server isn't worth waking someone up for.",
-   "exampleVi": "Ổ đĩa đầy trên server test thì không đáng để đánh thức ai dậy.",
+   "ipa": "/ˈkʊdənt ˌtel/",
+   "vi": "không biết được, không phân biệt được",
+   "explain": "\"Can't tell\" ở đây là không xác định được, không phải \"không thể nói\".",
+   "example": "When I found an error, I couldn't tell which request it belonged to.",
+   "exampleVi": "Lúc tìm được một lỗi, mình không biết nó thuộc về request nào.",
    "collocations": [
-    "worth checking",
-    "not worth the risk",
-    "worth it"
-   ]
-  },
-  {
-   "w": "couldn't tell which",
-   "pos": "sentence pattern",
-   "ipa": "/ˌkʊdənt ˈtel wɪtʃ/",
-   "vi": "không phân biệt được cái nào",
-   "explain": "\"tell\" ở đây nghĩa là nhận ra, phân biệt; dùng khi thiếu thông tin để biết cái nào là cái nào.",
-   "example": "The two error messages were the same, so I couldn't tell which server failed.",
-   "exampleVi": "Hai thông báo lỗi giống hệt nhau nên mình không biết server nào bị lỗi.",
-   "collocations": [
-    "can't tell the difference",
+    "I can't tell",
     "hard to tell",
-    "I can't tell which is which"
+    "tell the difference"
    ]
   },
   {
-   "w": "We've talked about",
-   "pos": "sentence pattern",
-   "ipa": "/wiːv ˈtɔːkt əˌbaʊt/",
-   "vi": "Tụi mình đã nói về… (mà chưa làm)",
-   "explain": "Thường đi với \"for months/for ages\" để nhấn mạnh đã bàn lâu mà vẫn chưa làm.",
-   "example": "We've talked about moving to Kubernetes for a year. Let's finally do it.",
-   "exampleVi": "Tụi mình nói chuyện chuyển sang Kubernetes cả năm rồi. Lần này làm thật đi.",
+   "w": "belonged to",
+   "pos": "phrasal verb",
+   "ipa": "/bɪˈlɔːŋd tuː/",
+   "vi": "thuộc về",
+   "explain": "\"Belong to\" chỉ quan hệ sở hữu hoặc thuộc một nhóm; không dùng ở thể tiếp diễn.",
+   "example": "When I found an error, I couldn't tell which request it belonged to.",
+   "exampleVi": "Lúc tìm được một lỗi, mình không biết nó thuộc về request nào.",
    "collocations": [
-    "talk about something for months",
-    "We keep talking about it",
-    "talk it through"
-   ]
-  },
-  {
-   "w": "structured logging",
-   "pos": "noun phrase",
-   "ipa": "/ˈstrʌktʃərd ˈlɑːɡɪŋ/",
-   "vi": "ghi log có cấu trúc",
-   "explain": "Ghi log theo một định dạng cố định như JSON, để máy có thể tìm và lọc dễ dàng.",
-   "example": "With structured logging, we can filter all errors from one customer in seconds.",
-   "exampleVi": "Với structured logging, tụi mình lọc được mọi lỗi của một khách hàng trong vài giây.",
-   "collocations": [
-    "switch to structured logging",
-    "structured logs",
-    "a logging library"
+    "belong to a team",
+    "belong to a request",
+    "belong together"
    ]
   },
   {
    "w": "request ID",
-   "pos": "noun phrase",
-   "ipa": "/rɪˈkwest ˌaɪˈdiː/",
-   "vi": "mã định danh của request",
-   "explain": "Một mã duy nhất gắn với mỗi request để theo dõi nó qua nhiều service.",
-   "example": "Every error message shows a request ID, so support can find the logs quickly.",
-   "exampleVi": "Mọi thông báo lỗi đều hiện request ID, để bộ phận hỗ trợ tìm log nhanh hơn.",
+   "pos": "collocation",
+   "ipa": "/rɪˈkwest ˌaɪ ˈdiː/",
+   "vi": "request ID, mã định danh của một request",
+   "explain": "Mã được truyền qua các service để lần theo một request trong log (còn gọi correlation ID).",
+   "example": "And the request ID is passed from service to service, so I can follow one request through the whole system?",
+   "exampleVi": "Và request ID được truyền từ service này sang service khác, nên mình có thể theo dõi một request qua toàn bộ hệ thống?",
    "collocations": [
-    "pass the request ID",
-    "search by request ID",
-    "log the request ID"
+    "request ID",
+    "correlation ID",
+    "trace ID"
+   ]
+  },
+  {
+   "w": "from service to service",
+   "pos": "phrase",
+   "ipa": "/frəm ˈsɜːrvɪs tə ˈsɜːrvɪs/",
+   "vi": "từ service này sang service khác",
+   "explain": "Mẫu \"from X to X\" diễn tả sự lặp lại qua nhiều nơi: from team to team, from day to day.",
+   "example": "And the request ID is passed from service to service, so I can follow one request through the whole system?",
+   "exampleVi": "Và request ID được truyền từ service này sang service khác, nên mình có thể theo dõi một request qua toàn bộ hệ thống?",
+   "collocations": [
+    "from service to service",
+    "from team to team",
+    "from day to day"
    ]
   }
  ],

@@ -133,115 +133,227 @@
  ],
  "vocab": [
   {
+   "w": "ticket",
+   "pos": "noun",
+   "ipa": "/ˈtɪkɪt/",
+   "vi": "ticket (phiếu công việc trên Jira…)",
+   "explain": "Mục công việc hoặc báo lỗi trong công cụ quản lý; nghĩa thường là vé.",
+   "example": "I just picked up your ticket about search.",
+   "exampleVi": "Mình vừa nhận ticket của bạn về tìm kiếm.",
+   "collocations": [
+    "pick up a ticket",
+    "close a ticket",
+    "create a ticket"
+   ]
+  },
+  {
+   "w": "screenshot",
+   "pos": "noun",
+   "ipa": "/ˈskriːnʃɑːt/",
+   "vi": "ảnh chụp màn hình",
+   "explain": "Rất hữu ích khi báo lỗi; take a screenshot là chụp màn hình.",
+   "example": "She sent us a screenshot.",
+   "exampleVi": "Chị ấy có gửi ảnh chụp màn hình.",
+   "collocations": [
+    "take a screenshot",
+    "attach a screenshot",
+    "screen recording"
+   ]
+  },
+  {
+   "w": "affected",
+   "pos": "adjective",
+   "ipa": "/əˈfektɪd/",
+   "vi": "bị ảnh hưởng",
+   "explain": "Dùng khi xác định phạm vi lỗi: affected users, affected services.",
+   "example": "Who's affected?",
+   "exampleVi": "Ai bị ảnh hưởng?",
+   "collocations": [
+    "affected users",
+    "be affected by",
+    "badly affected"
+   ]
+  },
+  {
+   "w": "complaints",
+   "pos": "noun",
+   "ipa": "/kəmˈpleɪnts/",
+   "vi": "lời phàn nàn",
+   "explain": "Danh từ của complain; customer complaints là khiếu nại của khách.",
+   "example": "Nearly all the complaints come from phones, not laptops.",
+   "exampleVi": "Gần như mọi lời phàn nàn đều từ điện thoại, không phải laptop.",
+   "collocations": [
+    "customer complaints",
+    "make a complaint",
+    "handle complaints"
+   ]
+  },
+  {
+   "w": "target",
+   "pos": "noun",
+   "ipa": "/ˈtɑːrɡɪt/",
+   "vi": "mục tiêu (cụ thể, đo được)",
+   "explain": "Con số cụ thể cần đạt; aim for a target là nhắm tới mục tiêu đó.",
+   "example": "But I need a target to aim for.",
+   "exampleVi": "Nhưng mình cần một mục tiêu cụ thể.",
+   "collocations": [
+    "a performance target",
+    "hit a target",
+    "aim for"
+   ]
+  },
+  {
+   "w": "measure",
+   "pos": "verb",
+   "ipa": "/ˈmeʒər/",
+   "vi": "đo lường",
+   "explain": "Yêu cầu tốt phải đo được; danh từ measurement.",
+   "example": "Is that something you can actually measure?",
+   "exampleVi": "Cái đó bạn đo được thật à?",
+   "collocations": [
+    "measure performance",
+    "measure response time",
+    "hard to measure"
+   ]
+  },
+  {
+   "w": "track",
+   "pos": "verb",
+   "ipa": "/træk/",
+   "vi": "theo dõi",
+   "explain": "Liên tục ghi nhận số liệu theo thời gian, như response time hay lỗi.",
+   "example": "Yes, we already track it.",
+   "exampleVi": "Có, tụi mình đang theo dõi rồi.",
+   "collocations": [
+    "track progress",
+    "track metrics",
+    "keep track of"
+   ]
+  },
+  {
+   "w": "do you have a minute",
+   "pos": "expression",
+   "ipa": "/duː juː hæv ə ˈmɪnɪt/",
+   "vi": "bạn rảnh một phút không?",
+   "explain": "Câu mở đầu lịch sự khi muốn nói chuyện nhanh với đồng nghiệp.",
+   "example": "Hi Rachel, do you have a minute?",
+   "exampleVi": "Chào Rachel, bạn rảnh một phút không?",
+   "collocations": [
+    "Got a sec?",
+    "Have you got a minute?",
+    "a quick question"
+   ]
+  },
+  {
    "w": "What do you mean by",
    "pos": "sentence pattern",
-   "ipa": "/ˈwʌt də juː ˈmiːn baɪ/",
-   "vi": "ý bạn ... là sao",
-   "explain": "Hỏi lại nghĩa của một từ mơ hồ để tránh hiểu sai.",
-   "example": "What do you mean by soon? This week or this month?",
-   "exampleVi": "Ý bạn sớm là sao? Tuần này hay tháng này?",
+   "ipa": "/wʌt də juː ˈmiːn baɪ/",
+   "vi": "ý bạn… là sao?",
+   "explain": "Hỏi lại để làm rõ một từ hoặc yêu cầu mơ hồ, rất cần khi nhận yêu cầu.",
+   "example": "What do you mean by faster?",
+   "exampleVi": "Ý bạn nhanh hơn là sao?",
    "collocations": [
-    "what do you mean by...?",
-    "what exactly do you mean?",
-    "mean by something"
+    "What do you mean exactly?",
+    "What do you mean by that?",
+    "Could you clarify"
    ]
   },
   {
-   "w": "Could you give me an example",
-   "pos": "sentence pattern",
-   "ipa": "/kʊd juː ˈɡɪv miː ən ɪɡˈzæmpəl/",
-   "vi": "bạn cho tôi một ví dụ được không",
-   "explain": "Xin ví dụ cụ thể để hiểu rõ một vấn đề chung chung.",
-   "example": "You said the form is confusing. Could you give me an example?",
-   "exampleVi": "Bạn nói cái form khó hiểu. Bạn cho mình một ví dụ được không?",
+   "w": "Fair point",
+   "pos": "response",
+   "ipa": "/ˌfer ˈpɔɪnt/",
+   "vi": "bạn nói phải",
+   "explain": "Thừa nhận ý kiến của người khác là đúng.",
+   "example": "Fair point.",
+   "exampleVi": "Bạn nói phải.",
    "collocations": [
-    "give an example",
+    "Good point.",
+    "Fair enough.",
+    "You're right."
+   ]
+  },
+  {
+   "w": "Could you give me an example?",
+   "pos": "expression",
+   "ipa": "/kʊd juː ˈɡɪv mi ən ɪɡˈzæmpəl/",
+   "vi": "bạn cho mình một ví dụ được không?",
+   "explain": "Xin ví dụ cụ thể để hiểu yêu cầu; ví dụ thật giúp tái hiện vấn đề.",
+   "example": "Could you give me an example?",
+   "exampleVi": "Bạn cho mình một ví dụ được không?",
+   "collocations": [
+    "for example",
     "a concrete example",
-    "for example"
+    "such as"
    ]
   },
   {
-   "w": "Who's affected",
-   "pos": "sentence pattern",
-   "ipa": "/ˈhuːz əˈfektɪd/",
-   "vi": "ai bị ảnh hưởng",
-   "explain": "Hỏi nhóm người dùng nào gặp vấn đề, để biết phạm vi và mức độ.",
-   "example": "Before we change the price, who's affected?",
-   "exampleVi": "Trước khi đổi giá, ai sẽ bị ảnh hưởng?",
+   "w": "I get it",
+   "pos": "response",
+   "ipa": "/aɪ ˈɡet ɪt/",
+   "vi": "mình hiểu",
+   "explain": "Câu thân mật thể hiện đồng cảm, thường đi kèm but để đưa ra yêu cầu.",
+   "example": "I get it.",
+   "exampleVi": "Mình hiểu.",
    "collocations": [
-    "who's affected?",
-    "affected users",
-    "be affected by something"
+    "I understand.",
+    "I see what you mean.",
+    "Got it."
    ]
   },
   {
    "w": "What does 'done' look like",
    "pos": "sentence pattern",
-   "ipa": "/ˈwʌt dʌz ˈdʌn ˈlʊk laɪk/",
-   "vi": "thế nào mới gọi là xong",
-   "explain": "Hỏi về kết quả mong đợi, để có mục tiêu rõ ràng và đo được.",
-   "example": "Before I start the redesign, what does 'done' look like?",
-   "exampleVi": "Trước khi mình bắt đầu thiết kế lại, thế nào mới gọi là xong?",
+   "ipa": "/wʌt dʌz ˈdʌn lʊk laɪk/",
+   "vi": "thế nào mới gọi là xong?",
+   "explain": "Câu hỏi quan trọng để làm rõ tiêu chí hoàn thành của một yêu cầu.",
+   "example": "What does 'done' look like for you?",
+   "exampleVi": "Với bạn thì thế nào mới gọi là xong?",
    "collocations": [
-    "what does done look like?",
     "definition of done",
-    "done means..."
+    "What does success look like?",
+    "acceptance criteria"
    ]
   },
   {
    "w": "So what you're saying is",
    "pos": "sentence pattern",
-   "ipa": "/ˌsoʊ ˈwʌt jʊr ˈseɪɪŋ ɪz/",
+   "ipa": "/soʊ wʌt jʊr ˈseɪɪŋ ɪz/",
    "vi": "vậy ý bạn là",
-   "explain": "Tóm tắt lại lời người kia bằng lời của mình để kiểm tra mình hiểu đúng.",
-   "example": "So what you're saying is, the old users can keep the free plan?",
-   "exampleVi": "Vậy ý bạn là người dùng cũ được giữ gói miễn phí?",
+   "explain": "Diễn đạt lại lời người khác để xác nhận mình hiểu đúng.",
+   "example": "So what you're saying is, most mobile searches should finish in under a second.",
+   "exampleVi": "Vậy ý bạn là đa số lần tìm kiếm trên điện thoại phải xong trong dưới một giây.",
    "collocations": [
-    "so what you're saying is",
-    "if I understand correctly",
-    "to sum up"
+    "If I understand correctly",
+    "In other words",
+    "Let me check I've got this right"
    ]
   },
   {
-   "w": "Are we on the same page",
-   "pos": "sentence pattern",
-   "ipa": "/ɑːr wiː ɑːn ðə ˈseɪm ˈpeɪdʒ/",
-   "vi": "mình thống nhất chưa",
-   "explain": "Kiểm tra xem hai bên đã hiểu và đồng ý giống nhau chưa.",
-   "example": "We launch on the fifth, not the first. Are we on the same page?",
-   "exampleVi": "Mình ra mắt vào ngày năm, không phải ngày một. Mình thống nhất chưa?",
+   "w": "on the same page",
+   "pos": "idiom",
+   "ipa": "/ɑːn ðə ˈseɪm ˈpeɪdʒ/",
+   "vi": "thống nhất, hiểu giống nhau",
+   "explain": "Kiểm tra mọi người có cùng cách hiểu trước khi làm.",
+   "example": "And are we on the same page about desktop?",
+   "exampleVi": "Còn bản desktop thì mình thống nhất chưa?",
    "collocations": [
-    "on the same page",
     "get on the same page",
-    "be aligned"
+    "be on the same page about",
+    "aligned"
    ]
   },
   {
-   "w": "Let me write that up",
-   "pos": "phrase",
-   "ipa": "/let miː ˈraɪt ðæt ˈʌp/",
-   "vi": "để tôi ghi lại",
-   "explain": "Write up là ghi lại thành văn bản gọn gàng sau khi trao đổi.",
-   "example": "Good discussion. Let me write that up and share it with the team.",
-   "exampleVi": "Thảo luận hay. Để mình ghi lại rồi gửi cho cả team.",
+   "w": "write that up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌraɪt ðæt ˈʌp/",
+   "vi": "ghi lại thành văn bản",
+   "explain": "Viết lại nội dung đã thống nhất vào tài liệu hoặc ticket.",
+   "example": "Let me write that up as acceptance criteria in the ticket, and you can check I got it right.",
+   "exampleVi": "Để mình ghi lại thành tiêu chí nghiệm thu trong ticket, rồi bạn xem mình ghi đúng chưa.",
    "collocations": [
-    "write something up",
-    "a short write-up",
-    "write up the notes"
-   ]
-  },
-  {
-   "w": "acceptance criteria",
-   "pos": "noun phrase",
-   "ipa": "/əkˈseptəns kraɪˌtɪriə/",
-   "vi": "tiêu chí nghiệm thu",
-   "explain": "Các điều kiện cụ thể mà một ticket phải đạt thì mới được coi là xong.",
-   "example": "The story can't start until it has clear acceptance criteria.",
-   "exampleVi": "Story đó chưa thể bắt đầu cho tới khi có tiêu chí nghiệm thu rõ ràng.",
-   "collocations": [
-    "acceptance criteria",
-    "meet the criteria",
-    "write acceptance criteria"
+    "write it up",
+    "write up notes",
+    "a write-up"
    ]
   }
  ],

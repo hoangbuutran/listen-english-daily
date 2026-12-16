@@ -144,128 +144,213 @@
  ],
  "vocab": [
   {
-   "w": "sign off on",
-   "pos": "phrasal verb",
-   "ipa": "/saɪn ɔːf ɑːn/",
-   "vi": "phê duyệt, chốt",
-   "explain": "Chính thức đồng ý với một kế hoạch hay thay đổi để nó được tiến hành.",
-   "example": "The security team has to sign off on any change to the login flow.",
-   "exampleVi": "Team bảo mật phải duyệt mọi thay đổi trong luồng đăng nhập.",
+   "w": "issue",
+   "pos": "verb",
+   "ipa": "/ˈɪʃuː/",
+   "vi": "cấp, phát hành (token)",
+   "explain": "Dùng cho việc cấp token, chứng chỉ, hoá đơn; danh từ 'issuer' là bên cấp.",
+   "example": "I took an access token issued to the marketing dashboard and called the orders API with it.",
+   "exampleVi": "Mình lấy một access token được cấp cho dashboard của team marketing rồi gọi API orders.",
    "collocations": [
-    "sign off on a design",
-    "sign off on the release",
-    "get someone to sign off on"
+    "issue a token",
+    "issued to",
+    "token issuer"
    ]
   },
   {
-   "w": "walk us through",
-   "pos": "phrasal verb",
-   "ipa": "/wɔːk ʌs θruː/",
-   "vi": "trình bày từng bước cho mọi người",
-   "explain": "Giải thích lần lượt từng bước để người nghe hiểu rõ chuyện gì đã xảy ra.",
-   "example": "Could you walk us through the steps you used to reproduce the bug?",
-   "exampleVi": "Bạn trình bày giúp mọi người các bước bạn dùng để tái hiện bug được không?",
+   "w": "unexpired",
+   "pos": "adjective",
+   "ipa": "/ˌʌnɪkˈspaɪərd/",
+   "vi": "còn hạn",
+   "explain": "Tiền tố 'un-' phủ định 'expired'; token còn hạn vẫn có thể bị lạm dụng nếu không kiểm audience.",
+   "example": "So any unexpired token signed by our identity provider passes, no matter which client it was issued to.",
+   "exampleVi": "Nên bất kỳ token nào còn hạn và được identity provider của mình ký đều qua được, bất kể nó được cấp cho client nào.",
    "collocations": [
-    "walk someone through",
-    "walk us through the timeline",
-    "walk me through the code"
+    "unexpired token",
+    "expired token",
+    "token expiry"
    ]
   },
   {
-   "w": "minted",
-   "pos": "verb (past)",
-   "ipa": "/ˈmɪntɪd/",
+   "w": "mint",
+   "pos": "verb",
+   "ipa": "/mɪnt/",
    "vi": "phát hành, tạo ra (token)",
-   "explain": "Trong bảo mật, 'mint a token' nghĩa là tạo và ký một token mới.",
-   "example": "The gateway minted a short-lived token for each internal call.",
-   "exampleVi": "Gateway phát hành một token ngắn hạn cho mỗi lần gọi nội bộ.",
+   "explain": "Nghĩa gốc là đúc tiền; trong bảo mật là tạo và ký token mới.",
+   "example": "The issuer and the signature tell you who minted the token, not who it was meant for.",
+   "exampleVi": "Issuer và chữ ký chỉ cho biết ai đã phát hành token, chứ không cho biết token đó dành cho ai.",
    "collocations": [
     "mint a token",
     "freshly minted",
-    "minted by the authorization server"
-   ]
-  },
-  {
-   "w": "audience claim",
-   "pos": "noun phrase",
-   "ipa": "/ˈɔːdiəns kleɪm/",
-   "vi": "trường audience (aud) trong token",
-   "explain": "Trường trong JWT cho biết token được cấp để dùng cho service hoặc API nào.",
-   "example": "Our API rejects any token whose audience claim doesn't include its own name.",
-   "exampleVi": "API của tụi mình từ chối mọi token có audience claim không chứa tên của nó.",
-   "collocations": [
-    "check the audience claim",
-    "missing audience claim",
-    "add to the audience claim"
-   ]
-  },
-  {
-   "w": "push back on",
-   "pos": "phrasal verb",
-   "ipa": "/pʊʃ bæk ɑːn/",
-   "vi": "phản đối, không đồng ý",
-   "explain": "Lịch sự bày tỏ sự không đồng ý với một đề xuất và đưa ra lý do.",
-   "example": "It's fine to push back on a deadline if the tests aren't ready.",
-   "exampleVi": "Phản đối deadline khi test chưa sẵn sàng là chuyện bình thường.",
-   "collocations": [
-    "push back on a request",
-    "push back hard",
-    "push back on the scope"
+    "mint new credentials"
    ]
   },
   {
    "w": "opaque",
    "pos": "adjective",
    "ipa": "/oʊˈpeɪk/",
-   "vi": "không trong suốt, không đọc được bên trong",
-   "explain": "Ở đây là một giá trị mà client chỉ lưu và gửi đi, không cần và không nên hiểu cấu trúc bên trong.",
-   "example": "The pagination cursor is opaque, so clients must not try to decode it.",
-   "exampleVi": "Cursor phân trang là chuỗi không cần hiểu, nên client không được tự decode nó.",
+   "vi": "opaque, không cần (và không nên) đọc bên trong",
+   "explain": "Nghĩa gốc là mờ đục; 'opaque token' là chuỗi mà client chỉ chuyển tiếp, không phân tích.",
+   "example": "And the access token is just an opaque string from the app's point of view?",
+   "exampleVi": "Còn access token thì từ góc nhìn của app chỉ là một chuỗi không cần hiểu bên trong, đúng không?",
    "collocations": [
     "opaque token",
     "opaque string",
-    "treat it as opaque"
+    "opaque to the client"
+   ]
+  },
+  {
+   "w": "parse",
+   "pos": "verb",
+   "ipa": "/pɑːrs/",
+   "vi": "parse, phân tích cú pháp",
+   "explain": "Đọc và tách cấu trúc dữ liệu (JSON, JWT, ngày tháng); dev Việt giữ nguyên 'parse'.",
+   "example": "Even if it happens to be a JWT, the app shouldn't parse it or build logic around its claims.",
+   "exampleVi": "Kể cả khi nó là JWT, app cũng không nên parse nó hay viết logic dựa trên các claim bên trong.",
+   "collocations": [
+    "parse a token",
+    "parse JSON",
+    "parsing error"
    ]
   },
   {
    "w": "deprecated",
    "pos": "adjective",
    "ipa": "/ˈdeprəkeɪtɪd/",
-   "vi": "đã bị khuyến cáo không dùng nữa",
-   "explain": "Vẫn còn tồn tại nhưng không còn được khuyến nghị và có thể bị gỡ bỏ trong tương lai.",
-   "example": "That method is deprecated and will be removed in the next major version.",
-   "exampleVi": "Method đó đã bị deprecated và sẽ bị gỡ ở bản major tiếp theo.",
+   "vi": "deprecated, không còn được khuyến khích dùng",
+   "explain": "Vẫn còn tồn tại nhưng sẽ bị bỏ, không nên dùng cho code mới.",
+   "example": "The password grant is deprecated, and it trains users to type passwords into random apps.",
+   "exampleVi": "Password grant đã bị deprecated, và nó tập cho người dùng thói quen gõ mật khẩu vào bất kỳ app nào.",
    "collocations": [
     "deprecated API",
-    "mark as deprecated",
-    "officially deprecated"
+    "deprecation warning",
+    "be deprecated in favor of"
    ]
   },
   {
-   "w": "authorization code flow",
-   "pos": "noun phrase",
-   "ipa": "/ˌɔːθərəˈzeɪʃən koʊd floʊ/",
-   "vi": "luồng authorization code",
-   "explain": "Luồng OAuth2 trong đó app nhận một mã tạm thời qua trình duyệt rồi đổi lấy token; với app mobile thì đi kèm PKCE.",
-   "example": "Our single-page app now uses the authorization code flow through a backend.",
-   "exampleVi": "App single-page của tụi mình giờ dùng luồng authorization code thông qua một backend.",
+   "w": "credentials",
+   "pos": "noun",
+   "ipa": "/krəˈdenʃlz/",
+   "vi": "thông tin đăng nhập",
+   "explain": "Thường ở số nhiều: tên đăng nhập, mật khẩu, khoá API…",
+   "example": "Users type their credentials straight into our own screen.",
+   "exampleVi": "Người dùng gõ thông tin đăng nhập thẳng vào màn hình của app mình.",
    "collocations": [
-    "use the authorization code flow",
-    "authorization code flow with PKCE"
+    "enter your credentials",
+    "leaked credentials",
+    "store credentials"
    ]
   },
   {
-   "w": "good catch",
-   "pos": "phrase",
+   "w": "sign off on",
+   "pos": "phrasal verb",
+   "ipa": "/saɪn ˈɔːf ɑːn/",
+   "vi": "phê duyệt, chốt",
+   "explain": "Chính thức đồng ý cho một kế hoạch hay thay đổi đi tiếp.",
+   "example": "Before we sign off on the login migration, I want to go over something Khoa found in staging yesterday.",
+   "exampleVi": "Trước khi chốt việc migrate phần login, mình muốn xem lại một chuyện Khoa phát hiện trên staging hôm qua.",
+   "collocations": [
+    "sign off on the plan",
+    "get sign-off",
+    "final sign-off"
+   ]
+  },
+  {
+   "w": "get through",
+   "pos": "phrasal verb",
+   "ipa": "/ɡet θruː/",
+   "vi": "lọt qua, vượt qua (lớp kiểm tra)",
+   "explain": "Ở đây là vượt qua lớp bảo vệ; còn nghĩa gọi điện được cho ai hay hoàn thành việc.",
+   "example": "How did that get through?",
+   "exampleVi": "Sao nó lọt qua được?",
+   "collocations": [
+    "get through security",
+    "slip through",
+    "get through the checks"
+   ]
+  },
+  {
+   "w": "no matter which",
+   "pos": "sentence pattern",
+   "ipa": "/noʊ ˈmætər wɪtʃ/",
+   "vi": "bất kể là … nào",
+   "explain": "Mẫu 'no matter which/what/who + mệnh đề' nhấn mạnh điều kiện không ảnh hưởng kết quả.",
+   "example": "So any unexpired token signed by our identity provider passes, no matter which client it was issued to.",
+   "exampleVi": "Nên bất kỳ token nào còn hạn và được identity provider của mình ký đều qua được, bất kể nó được cấp cho client nào.",
+   "collocations": [
+    "no matter which",
+    "no matter what",
+    "no matter who"
+   ]
+  },
+  {
+   "w": "push back on",
+   "pos": "phrasal verb",
+   "ipa": "/pʊʃ ˈbæk ɑːn/",
+   "vi": "phản đối, không đồng ý (một đề xuất)",
+   "explain": "Cách nói lịch sự trong công việc khi phản biện ý kiến người khác.",
+   "example": "I'd push back on that.",
+   "exampleVi": "Mình phản đối chỗ này.",
+   "collocations": [
+    "push back on a deadline",
+    "get pushback",
+    "push back on scope"
+   ]
+  },
+  {
+   "w": "Fair enough.",
+   "pos": "response",
+   "ipa": "/ˌfer ɪˈnʌf/",
+   "vi": "Cũng hợp lý.",
+   "explain": "Chấp nhận lập luận của người khác, đôi khi hơi miễn cưỡng.",
+   "example": "Fair enough.",
+   "exampleVi": "Cũng hợp lý.",
+   "collocations": [
+    "fair enough",
+    "fair point",
+    "that's fair"
+   ]
+  },
+  {
+   "w": "there's a catch",
+   "pos": "idiom",
+   "ipa": "/ðerz ə kætʃ/",
+   "vi": "có một điểm cần lưu ý (vướng mắc)",
+   "explain": "'catch' là cái bẫy, điều kiện ẩn khiến việc không đơn giản như tưởng.",
+   "example": "That works, but there's a catch.",
+   "exampleVi": "Được, nhưng có một điểm cần lưu ý.",
+   "collocations": [
+    "there's a catch",
+    "what's the catch?",
+    "the only catch is"
+   ]
+  },
+  {
+   "w": "Good catch.",
+   "pos": "response",
    "ipa": "/ɡʊd kætʃ/",
-   "vi": "phát hiện hay đấy",
-   "explain": "Câu khen khi ai đó phát hiện ra một lỗi hay rủi ro mà người khác bỏ sót.",
-   "example": "Good catch on the missing null check, that would have crashed in production.",
-   "exampleVi": "Bắt lỗi hay đấy, thiếu kiểm tra null như vậy là sẽ crash trên production.",
+   "vi": "Bắt lỗi hay đấy.",
+   "explain": "Khen người phát hiện ra vấn đề mà người khác bỏ sót.",
+   "example": "Good catch.",
+   "exampleVi": "Bắt lỗi hay đấy.",
    "collocations": [
-    "good catch on",
-    "that's a good catch",
-    "nice catch"
+    "good catch",
+    "nice catch",
+    "well spotted"
+   ]
+  },
+  {
+   "w": "write up",
+   "pos": "phrasal verb",
+   "ipa": "/raɪt ˈʌp/",
+   "vi": "viết thành tài liệu",
+   "explain": "Ghi lại một kế hoạch, kết luận hay báo cáo; danh từ 'write-up'.",
+   "example": "Khoa, can you write up that rollout plan?",
+   "exampleVi": "Khoa, bạn viết giúp kế hoạch rollout đó nhé?",
+   "collocations": [
+    "write up a plan",
+    "a quick write-up",
+    "write up the notes"
    ]
   }
  ],

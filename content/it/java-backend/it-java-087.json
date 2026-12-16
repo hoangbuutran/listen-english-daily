@@ -138,115 +138,101 @@
  ],
  "vocab": [
   {
-   "w": "walk through",
-   "pos": "phrasal verb",
-   "ipa": "/wɔːk θruː/",
-   "vi": "cùng xem qua từng bước",
-   "explain": "Giải thích hoặc cùng nhau xem lần lượt từng phần của một thứ.",
-   "example": "Can you walk through the rollback steps with me before the release?",
-   "exampleVi": "Bạn cùng mình xem qua từng bước rollback trước khi release được không?",
+   "w": "manifest",
+   "pos": "noun",
+   "ipa": "/ˈmænɪfest/",
+   "vi": "manifest, file khai báo cấu hình triển khai",
+   "explain": "File YAML mô tả deployment, service… trong Kubernetes.",
+   "example": "Phuong, before the loyalty service goes live, I'd like to walk through the deployment manifest with you.",
+   "exampleVi": "Phương, trước khi loyalty service lên production, mình muốn cùng bạn xem qua deployment manifest.",
    "collocations": [
-    "walk through the manifest",
-    "walk me through",
-    "a quick walk-through"
+    "deployment manifest",
+    "update the manifest",
+    "YAML file"
    ]
   },
   {
    "w": "battle-tested",
    "pos": "adjective",
-   "ipa": "/ˈbætəl ˌtestɪd/",
+   "ipa": "/ˈbætl ˌtestɪd/",
    "vi": "đã được kiểm chứng thực tế",
-   "explain": "Đã chạy ổn định lâu ngày trong môi trường thật nên được tin tưởng.",
-   "example": "We picked a battle-tested library instead of writing our own parser.",
-   "exampleVi": "Tụi mình chọn một thư viện đã được kiểm chứng thay vì tự viết parser.",
+   "explain": "Đã chạy ổn trong điều kiện thật nên đáng tin; nghĩa gốc là đã qua trận mạc.",
+   "example": "I took them from the account service, so they should be battle-tested.",
+   "exampleVi": "Mình copy từ account service sang, nên chắc là đã được kiểm chứng thực tế rồi.",
    "collocations": [
     "battle-tested code",
-    "battle-tested in production",
-    "a battle-tested setup"
+    "proven in production",
+    "tried and tested"
    ]
   },
   {
-   "w": "failed over",
-   "pos": "verb phrase",
-   "ipa": "/feɪld ˈoʊvər/",
-   "vi": "đã chuyển sang node dự phòng",
-   "explain": "Hệ thống tự chuyển từ node chính bị lỗi sang node dự phòng.",
-   "example": "The cluster failed over to the replica in under a minute.",
-   "exampleVi": "Cluster đã chuyển sang replica trong chưa tới một phút.",
+   "w": "vaguely",
+   "pos": "adverb",
+   "ipa": "/ˈveɪɡli/",
+   "vi": "mang máng, lờ mờ",
+   "explain": "Nhớ hay hiểu không rõ ràng; 'I vaguely remember' là tôi nhớ mang máng.",
+   "example": "Vaguely.",
+   "exampleVi": "Mang máng.",
    "collocations": [
-    "failed over to the replica",
-    "fail over automatically",
-    "a failover test"
+    "vaguely remember",
+    "vaguely familiar",
+    "clearly"
    ]
   },
   {
-   "w": "cold starts",
-   "pos": "noun phrase",
-   "ipa": "/koʊld stɑːrts/",
-   "vi": "khởi động lạnh",
-   "explain": "Lần khởi động khi ứng dụng chưa có gì trong cache, JIT chưa tối ưu, nên chậm và tốn tài nguyên.",
-   "example": "Cold starts make the first requests after a deploy noticeably slower.",
-   "exampleVi": "Khởi động lạnh làm các request đầu tiên sau deploy chậm hẳn.",
+   "w": "instinct",
+   "pos": "noun",
+   "ipa": "/ˈɪnstɪŋkt/",
+   "vi": "trực giác, cảm tính",
+   "explain": "Cảm nhận ban đầu chưa qua phân tích; 'gut feeling' là cách nói khẩu ngữ.",
+   "example": "My instinct says yes.",
+   "exampleVi": "Theo cảm tính thì mình muốn.",
    "collocations": [
-    "avoid cold starts",
-    "slow cold starts",
-    "cold start time"
-   ]
-  },
-  {
-   "w": "my instinct says",
-   "pos": "phrase",
-   "ipa": "/maɪ ˈɪnstɪŋkt sez/",
-   "vi": "theo cảm tính của mình thì",
-   "explain": "Cách nói trước khi đưa ra ý kiến dựa trên cảm giác chứ chưa phân tích kỹ.",
-   "example": "My instinct says it's the new driver, but let's check the logs first.",
-   "exampleVi": "Cảm tính của mình là do driver mới, nhưng xem log trước đã.",
-   "collocations": [
-    "my instinct says yes",
-    "go with your instinct",
-    "first instinct"
+    "my instinct says",
+    "trust your instinct",
+    "gut feeling"
    ]
   },
   {
    "w": "unready",
    "pos": "adjective",
    "ipa": "/ʌnˈredi/",
-   "vi": "chưa sẵn sàng (không qua readiness)",
-   "explain": "Trạng thái pod không qua readiness probe nên bị rút khỏi danh sách nhận traffic của Service.",
-   "example": "The pod stays unready until its reference data is loaded.",
-   "exampleVi": "Pod vẫn ở trạng thái unready cho tới khi dữ liệu tham chiếu được load xong.",
+   "vi": "unready, chưa sẵn sàng (không qua readiness)",
+   "explain": "Pod unready bị gỡ khỏi service nên không nhận traffic.",
+   "example": "If it goes down, every pod turns unready at once, and clients get errors from the ingress, not us.",
+   "exampleVi": "Nếu nó sập thì mọi pod cùng lúc thành unready, và client nhận lỗi từ ingress chứ không phải từ mình.",
    "collocations": [
     "turn unready",
-    "mark a pod unready",
-    "unready endpoints"
+    "not ready",
+    "readiness probe"
    ]
   },
   {
-   "w": "scheduler",
-   "pos": "noun",
-   "ipa": "/ˈskedʒuːlər/",
-   "vi": "bộ xếp lịch của Kubernetes",
-   "explain": "Thành phần quyết định pod sẽ chạy trên node nào, dựa vào resource request.",
-   "example": "The scheduler couldn't place the new pods because every node was full.",
-   "exampleVi": "Scheduler không xếp được pod mới vì node nào cũng đầy.",
+   "w": "guarantee",
+   "pos": "verb",
+   "ipa": "/ˌɡærənˈtiː/",
+   "vi": "đảm bảo",
+   "explain": "Cam kết chắc chắn có; CPU request đảm bảo một phần tài nguyên cho pod.",
+   "example": "The request still guarantees each pod its share, and a limit would cause throttling while the JVM starts up.",
+   "exampleVi": "Request vẫn đảm bảo phần của mỗi pod, còn limit sẽ gây throttling lúc JVM khởi động.",
    "collocations": [
-    "the scheduler places pods",
-    "Kubernetes scheduler",
-    "scheduler decisions"
+    "guarantee its share",
+    "guaranteed resources",
+    "no guarantee"
    ]
   },
   {
    "w": "throttling",
    "pos": "noun",
    "ipa": "/ˈθrɑːtlɪŋ/",
-   "vi": "bị bóp CPU, bị giới hạn",
-   "explain": "Khi container dùng tới CPU limit, nó bị tạm dừng trong một khoảng thời gian, làm ứng dụng chậm đi.",
-   "example": "CPU throttling explained the random latency spikes on the API pods.",
-   "exampleVi": "Việc bị bóp CPU giải thích các lần latency tăng vọt ngẫu nhiên trên pod API.",
+   "vi": "throttling, bị bóp/giới hạn tốc độ",
+   "explain": "Hệ thống chủ động giới hạn CPU hay số request; động từ 'throttle'.",
+   "example": "The request still guarantees each pod its share, and a limit would cause throttling while the JVM starts up.",
+   "exampleVi": "Request vẫn đảm bảo phần của mỗi pod, còn limit sẽ gây throttling lúc JVM khởi động.",
    "collocations": [
     "CPU throttling",
-    "cause throttling",
-    "throttling metrics"
+    "throttle requests",
+    "rate limiting"
    ]
   },
   {
@@ -254,13 +240,125 @@
    "pos": "verb",
    "ipa": "/ˌriːˈvɪzɪt/",
    "vi": "xem xét lại",
-   "explain": "Quay lại đánh giá một quyết định sau khi có thêm dữ liệu.",
-   "example": "Let's revisit the pool size after Black Friday.",
-   "exampleVi": "Mình xem xét lại kích thước pool sau đợt Black Friday nhé.",
+   "explain": "Quay lại đánh giá quyết định sau khi có thêm dữ liệu.",
+   "example": "We'll watch it for two weeks and revisit.",
+   "exampleVi": "Mình theo dõi hai tuần rồi xem lại.",
    "collocations": [
     "revisit the decision",
-    "revisit it later",
-    "worth revisiting"
+    "revisit later",
+    "review"
+   ]
+  },
+  {
+   "w": "goes live",
+   "pos": "collocation",
+   "ipa": "/ɡoʊz ˈlaɪv/",
+   "vi": "lên production, chính thức chạy",
+   "explain": "'go live' là hệ thống bắt đầu phục vụ người dùng thật; danh từ 'go-live'.",
+   "example": "Phuong, before the loyalty service goes live, I'd like to walk through the deployment manifest with you.",
+   "exampleVi": "Phương, trước khi loyalty service lên production, mình muốn cùng bạn xem qua deployment manifest.",
+   "collocations": [
+    "go live",
+    "go-live date",
+    "launch"
+   ]
+  },
+  {
+   "w": "walk through",
+   "pos": "phrasal verb",
+   "ipa": "/wɔːk ˈθruː/",
+   "vi": "cùng xem qua từng bước",
+   "explain": "Trình bày hay rà soát lần lượt từng phần với người khác.",
+   "example": "Phuong, before the loyalty service goes live, I'd like to walk through the deployment manifest with you.",
+   "exampleVi": "Phương, trước khi loyalty service lên production, mình muốn cùng bạn xem qua deployment manifest.",
+   "collocations": [
+    "walk through the code",
+    "walk me through",
+    "a walkthrough"
+   ]
+  },
+  {
+   "w": "That's exactly what worries me.",
+   "pos": "expression",
+   "ipa": "/ðæts ɪɡˈzæktli wʌt ˈwɜːriz miː/",
+   "vi": "Chính chỗ đó làm mình lo.",
+   "explain": "Đáp lại lý do của người kia bằng cách chỉ ra đó chính là điểm rủi ro.",
+   "example": "That's exactly what worries me.",
+   "exampleVi": "Chính chỗ đó làm mình lo.",
+   "collocations": [
+    "that's what worries me",
+    "my worry is",
+    "that's my concern"
+   ]
+  },
+  {
+   "w": "failed over",
+   "pos": "phrasal verb",
+   "ipa": "/feɪld ˈoʊvər/",
+   "vi": "đã chuyển sang máy dự phòng (failover)",
+   "explain": "Động từ 'fail over': database chuyển vai trò primary sang node khác.",
+   "example": "Remember last month, when Postgres failed over and every account service pod restarted at once?",
+   "exampleVi": "Nhớ tháng trước không, lúc Postgres failover và mọi pod của account service khởi động lại cùng lúc?",
+   "collocations": [
+    "fail over",
+    "failover",
+    "switch over"
+   ]
+  },
+  {
+   "w": "cold starts",
+   "pos": "collocation",
+   "ipa": "/koʊld ˈstɑːrts/",
+   "vi": "khởi động lạnh",
+   "explain": "Khởi động từ đầu khi cache trống, JIT chưa chạy nên chậm hơn bình thường.",
+   "example": "Plus all those cold starts at once.",
+   "exampleVi": "Chưa kể bao nhiêu lần khởi động lạnh cùng một lúc.",
+   "collocations": [
+    "cold start",
+    "warm start",
+    "warm up"
+   ]
+  },
+  {
+   "w": "I'm not so sure.",
+   "pos": "response",
+   "ipa": "/aɪm nɑːt soʊ ˈʃʊr/",
+   "vi": "Mình không chắc lắm.",
+   "explain": "Phản đối nhẹ nhàng, mở đầu cho một quan điểm khác.",
+   "example": "I'm not so sure.",
+   "exampleVi": "Mình không chắc lắm.",
+   "collocations": [
+    "I'm not so sure",
+    "I'm not convinced",
+    "I have doubts"
+   ]
+  },
+  {
+   "w": "stays out of",
+   "pos": "phrasal verb",
+   "ipa": "/steɪz ˈaʊt əv/",
+   "vi": "không nằm trong, đứng ngoài",
+   "explain": "'stay out of' là không tham gia, không được đưa vào.",
+   "example": "Okay, the database stays out of readiness.",
+   "exampleVi": "Ok, database không nằm trong readiness.",
+   "collocations": [
+    "stay out of",
+    "keep out of",
+    "leave it out"
+   ]
+  },
+  {
+   "w": "Fair enough.",
+   "pos": "response",
+   "ipa": "/ˌfer ɪˈnʌf/",
+   "vi": "Hợp lý.",
+   "explain": "Chấp nhận lập luận của người khác.",
+   "example": "Fair enough.",
+   "exampleVi": "Hợp lý.",
+   "collocations": [
+    "fair enough",
+    "fair point",
+    "makes sense"
    ]
   }
  ],

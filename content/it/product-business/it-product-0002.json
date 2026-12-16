@@ -134,129 +134,227 @@
  ],
  "vocab": [
   {
-   "w": "Any questions before we",
-   "pos": "sentence pattern",
-   "ipa": "/ˌeni ˈkwestʃənz bɪˌfɔːr wiː/",
-   "vi": "Có ai hỏi gì trước khi mình…",
-   "explain": "Câu người điều phối họp hay dùng để kiểm tra mọi người đã hiểu chưa trước khi sang bước tiếp.",
-   "example": "Any questions before we start the demo?",
-   "exampleVi": "Có ai hỏi gì trước khi mình bắt đầu demo không?",
+   "w": "export",
+   "pos": "verb",
+   "ipa": "/ɪkˈspɔːrt/",
+   "vi": "xuất (dữ liệu ra file)",
+   "explain": "Trong phần mềm, export là xuất dữ liệu ra định dạng khác; danh từ đọc /ˈekspɔːrt/.",
+   "example": "Next story: users can export their order history as a spreadsheet.",
+   "exampleVi": "Story tiếp theo: người dùng có thể xuất lịch sử đơn hàng ra file bảng tính.",
    "collocations": [
-    "Any questions so far?",
-    "before we move on",
-    "Any other questions?"
+    "export as CSV",
+    "export data",
+    "import and export"
+   ]
+  },
+  {
+   "w": "spreadsheet",
+   "pos": "noun",
+   "ipa": "/ˈspredʃiːt/",
+   "vi": "bảng tính",
+   "explain": "File dạng bảng như Excel hoặc Google Sheets.",
+   "example": "Next story: users can export their order history as a spreadsheet.",
+   "exampleVi": "Story tiếp theo: người dùng có thể xuất lịch sử đơn hàng ra file bảng tính.",
+   "collocations": [
+    "a spreadsheet file",
+    "in a spreadsheet",
+    "spreadsheet software"
+   ]
+  },
+  {
+   "w": "vote",
+   "pos": "verb",
+   "ipa": "/voʊt/",
+   "vi": "bỏ phiếu",
+   "explain": "Trong planning poker, mọi người cùng chọn điểm một lúc, gọi là vote.",
+   "example": "Any questions before we vote?",
+   "exampleVi": "Có ai hỏi gì trước khi bỏ phiếu không?",
+   "collocations": [
+    "vote again",
+    "vote on something",
+    "a quick vote"
+   ]
+  },
+  {
+   "w": "gap",
+   "pos": "noun",
+   "ipa": "/ɡæp/",
+   "vi": "khoảng chênh lệch",
+   "explain": "Khoảng cách giữa hai giá trị hoặc thiếu hụt; skill gap là thiếu kỹ năng.",
+   "example": "That's a big gap.",
+   "exampleVi": "Chênh lệch lớn đấy.",
+   "collocations": [
+    "a big gap",
+    "close the gap",
+    "knowledge gap"
+   ]
+  },
+  {
+   "w": "reuse",
+   "pos": "verb",
+   "ipa": "/ˌriːˈjuːz/",
+   "vi": "dùng lại",
+   "explain": "Tận dụng code hoặc mẫu có sẵn thay vì viết mới; danh từ reuse đọc /ˌriːˈjuːs/.",
+   "example": "We already have a background job pattern in the reports service, so we can reuse it.",
+   "exampleVi": "Bên reports service đã có sẵn mẫu background job, nên mình dùng lại được.",
+   "collocations": [
+    "reuse code",
+    "reusable components",
+    "reuse an existing pattern"
+   ]
+  },
+  {
+   "w": "complexity",
+   "pos": "noun",
+   "ipa": "/kəmˈpleksəti/",
+   "vi": "độ phức tạp",
+   "explain": "Story point ước lượng cả độ phức tạp, không chỉ thời gian.",
+   "example": "They compare effort, complexity and risk with other stories.",
+   "exampleVi": "Nó so sánh công sức, độ phức tạp và rủi ro với các story khác.",
+   "collocations": [
+    "add complexity",
+    "reduce complexity",
+    "effort and complexity"
+   ]
+  },
+  {
+   "w": "velocity",
+   "pos": "noun",
+   "ipa": "/vəˈlɑːsəti/",
+   "vi": "velocity, tốc độ hoàn thành của team mỗi sprint",
+   "explain": "Thuật ngữ Scrum: tổng story point team làm xong trong một sprint, dùng để lên kế hoạch.",
+   "example": "Velocity tells us what fits in a sprint.",
+   "exampleVi": "Velocity mới cho biết sprint chứa được bao nhiêu.",
+   "collocations": [
+    "team velocity",
+    "sprint velocity",
+    "track velocity"
    ]
   },
   {
    "w": "date range",
-   "pos": "noun phrase",
-   "ipa": "/ˈdeɪt reɪndʒ/",
+   "pos": "collocation",
+   "ipa": "/ˈdeɪt ˌreɪndʒ/",
    "vi": "khoảng thời gian (từ ngày… đến ngày…)",
-   "explain": "Khoảng thời gian giữa ngày bắt đầu và ngày kết thúc.",
-   "example": "Choose a date range to see your sales for that period.",
-   "exampleVi": "Chọn một khoảng thời gian để xem doanh số trong giai đoạn đó.",
+   "explain": "Khoảng ngày người dùng chọn để lọc dữ liệu, rất hay gặp trong UI báo cáo.",
+   "example": "Is it every order ever, or only a selected date range?",
+   "exampleVi": "Là toàn bộ đơn hàng từ trước tới giờ, hay chỉ trong một khoảng thời gian được chọn?",
    "collocations": [
     "select a date range",
     "a custom date range",
-    "within the date range"
+    "filter by date range"
    ]
   },
   {
-   "w": "That's a big gap",
-   "pos": "sentence",
-   "ipa": "/ðæts ə ˌbɪɡ ˈɡæp/",
-   "vi": "Chênh lệch lớn đấy",
-   "explain": "Dùng khi hai con số hay hai ý kiến cách xa nhau, cần bàn thêm.",
-   "example": "One team says two days, the other says two weeks. That's a big gap.",
-   "exampleVi": "Một team bảo hai ngày, team kia bảo hai tuần. Chênh lệch lớn đấy.",
+   "w": "I went with",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˈwent wɪð/",
+   "vi": "tôi chọn…",
+   "explain": "Go with nghĩa là chọn một phương án; thân mật, dùng nhiều trong họp.",
+   "example": "I went with thirteen.",
+   "exampleVi": "Mình chọn mười ba.",
    "collocations": [
-    "close the gap",
-    "a gap between…",
-    "a huge difference"
+    "go with option A",
+    "Let's go with that.",
+    "I'd go with"
    ]
   },
   {
    "w": "you go first",
-   "pos": "phrase",
-   "ipa": "/juː ˌɡoʊ ˈfɜːrst/",
-   "vi": "bạn nói trước nhé",
-   "explain": "Câu mời ai đó bắt đầu trước trong cuộc họp hoặc trò chơi.",
-   "example": "We both have updates. Anna, you go first.",
-   "exampleVi": "Cả hai mình đều có cập nhật. Anna, bạn nói trước nhé.",
+   "pos": "expression",
+   "ipa": "/juː ɡoʊ ˈfɜːrst/",
+   "vi": "bạn nói trước",
+   "explain": "Mời ai đó bắt đầu trước; trong planning poker, người chọn cao nhất và thấp nhất giải thích trước.",
+   "example": "Linh, you're the highest, so you go first.",
+   "exampleVi": "Linh, bạn cao nhất nên nói trước nhé.",
    "collocations": [
-    "After you",
+    "After you.",
     "Who wants to go first?",
-    "I'll go next"
+    "go next"
+   ]
+  },
+  {
+   "w": "time out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌtaɪm ˈaʊt/",
+   "vi": "bị time out, quá thời gian chờ",
+   "explain": "Request bị ngắt vì chạy quá lâu; danh từ viết liền timeout.",
+   "example": "Building that file during the request would time out.",
+   "exampleVi": "Tạo file đó ngay trong request thì sẽ bị time out.",
+   "collocations": [
+    "the request timed out",
+    "set a timeout",
+    "connection timeout"
+   ]
+  },
+  {
+   "w": "good point",
+   "pos": "response",
+   "ipa": "/ˌɡʊd ˈpɔɪnt/",
+   "vi": "đúng thật, ý hay",
+   "explain": "Câu đáp khi đồng ý với lập luận của người khác, nhất là khi họ chỉ ra điều mình chưa nghĩ tới.",
+   "example": "Hmm, good point.",
+   "exampleVi": "Hmm, đúng thật.",
+   "collocations": [
+    "That's a good point.",
+    "Fair point.",
+    "You've got a point."
    ]
   },
   {
    "w": "background job",
-   "pos": "noun phrase",
-   "ipa": "/ˈbækɡraʊnd dʒɑːb/",
-   "vi": "tác vụ chạy nền",
-   "explain": "Công việc được xử lý riêng ở phía sau, để người dùng không phải chờ.",
-   "example": "Sending thousands of emails should happen in a background job.",
-   "exampleVi": "Việc gửi hàng nghìn email nên chạy trong một background job.",
+   "pos": "collocation",
+   "ipa": "/ˈbækɡraʊnd ˌdʒɑːb/",
+   "vi": "background job, tác vụ chạy nền",
+   "explain": "Việc chạy ngoài luồng request để không bắt người dùng chờ; dev Việt giữ nguyên tiếng Anh.",
+   "example": "So we'd need a background job, and then email them a download link?",
+   "exampleVi": "Vậy mình cần một background job, rồi gửi email link tải về cho họ?",
    "collocations": [
     "run a background job",
-    "queue a background job",
-    "the background job failed"
+    "job queue",
+    "async processing"
    ]
   },
   {
    "w": "go low",
    "pos": "phrase",
    "ipa": "/ˌɡoʊ ˈloʊ/",
-   "vi": "chọn (con số) thấp",
-   "explain": "Đưa ra một con số thấp khi ước lượng hoặc trả giá.",
-   "example": "I'd rather not go low on this estimate, because the API is new to us.",
-   "exampleVi": "Mình không muốn ước lượng thấp cái này, vì API này còn mới với tụi mình.",
+   "vi": "chọn thấp",
+   "explain": "Go low hay go high là chọn con số thấp hay cao khi ước lượng hoặc trả giá.",
+   "example": "Khoa, now that you've heard that, why did you go low?",
+   "exampleVi": "Khoa, giờ nghe vậy rồi, sao lúc nãy bạn chọn thấp?",
    "collocations": [
-    "go too low",
     "go high",
-    "go low on an estimate"
+    "aim low",
+    "a low estimate"
    ]
   },
   {
-   "w": "now that you've heard that",
-   "pos": "phrase",
-   "ipa": "/ˌnaʊ ðæt juːv ˈhɜːrd ðæt/",
-   "vi": "giờ nghe vậy rồi",
-   "explain": "\"now that\" = bây giờ khi điều gì đã xảy ra; dùng để mời người kia suy nghĩ lại với thông tin mới.",
-   "example": "Now that you've heard that, do you still want to change the design?",
-   "exampleVi": "Giờ nghe vậy rồi, bạn vẫn muốn đổi thiết kế chứ?",
+   "w": "Makes sense",
+   "pos": "response",
+   "ipa": "/ˌmeɪks ˈsens/",
+   "vi": "hợp lý",
+   "explain": "Câu đáp ngắn khi thấy lời giải thích hợp lý; đầy đủ là That makes sense.",
+   "example": "Makes sense.",
+   "exampleVi": "Hợp lý.",
    "collocations": [
-    "now that you know",
-    "now that it's done",
-    "now that we've seen the data"
+    "That makes sense.",
+    "make sense of",
+    "Does that make sense?"
    ]
   },
   {
    "w": "Eight it is",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˈeɪt ɪt ˈɪz/",
-   "vi": "vậy chốt là tám",
-   "explain": "Cách nói 'X it is' để chốt lại một lựa chọn sau khi mọi người đã đồng ý.",
-   "example": "Everyone voted for eight? Eight it is, then.",
-   "exampleVi": "Mọi người đều chọn tám hả? Vậy chốt là tám.",
+   "vi": "vậy chốt tám",
+   "explain": "Mẫu \"X it is\" để chốt lựa chọn cuối cùng, ví dụ Friday it is.",
+   "example": "Eight it is.",
+   "exampleVi": "Vậy chốt tám.",
    "collocations": [
-    "Five it is.",
     "Friday it is.",
-    "Then Monday it is."
-   ]
-  },
-  {
-   "w": "I'll use that line",
-   "pos": "sentence",
-   "ipa": "/aɪl ˈjuːz ðæt ˌlaɪn/",
-   "vi": "Mình sẽ dùng đúng câu đó",
-   "explain": "\"line\" ở đây là một câu nói hay; dùng khi bạn thích câu người khác vừa nói và muốn nói lại.",
-   "example": "Good answers get good questions? I love it. I'll use that line in my talk.",
-   "exampleVi": "Câu trả lời hay đến từ câu hỏi hay à? Hay quá. Mình sẽ dùng câu đó trong bài nói.",
-   "collocations": [
-    "a good line",
-    "steal that line",
-    "use that phrase"
+    "Pizza it is.",
+    "Let's lock it in."
    ]
   }
  ],

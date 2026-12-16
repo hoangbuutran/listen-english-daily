@@ -135,123 +135,227 @@
  ],
  "vocab": [
   {
+   "w": "survive",
+   "pos": "verb",
+   "ipa": "/sərˈvaɪv/",
+   "vi": "trụ nổi, chịu được",
+   "explain": "Nghĩa gốc là sống sót; với hệ thống là vẫn chạy ổn khi tải hay quy mô tăng.",
+   "example": "Our current setup won't survive that.",
+   "exampleVi": "Kiến trúc hiện tại của mình sẽ không trụ nổi đâu.",
+   "collocations": [
+    "survive the load",
+    "survive a restart",
+    "survive the peak"
+   ]
+  },
+  {
    "w": "tenant",
    "pos": "noun",
    "ipa": "/ˈtenənt/",
-   "vi": "tenant, khách hàng thuê hệ thống",
-   "explain": "Một khách hàng (thường là một công ty) dùng chung hệ thống SaaS nhưng dữ liệu phải tách biệt với khách khác.",
-   "example": "Each tenant can configure its own branding and login page.",
-   "exampleVi": "Mỗi tenant có thể tự cấu hình thương hiệu và trang đăng nhập riêng.",
+   "vi": "tenant (khách hàng thuê dùng hệ thống)",
+   "explain": "Nghĩa gốc là người thuê nhà; trong SaaS là một công ty khách hàng dùng chung hệ thống, dữ liệu phải tách riêng.",
+   "example": "Forty tenants today, forty databases.",
+   "exampleVi": "Hiện có bốn mươi tenant, tức là bốn mươi database.",
    "collocations": [
-    "per tenant",
-    "tenant isolation",
-    "onboard a new tenant"
-   ]
-  },
-  {
-   "w": "shared schema",
-   "pos": "noun phrase",
-   "ipa": "/ʃerd ˈskiːmə/",
-   "vi": "schema dùng chung",
-   "explain": "Mô hình multi-tenant mà mọi tenant dùng chung bảng, phân biệt bằng một cột tenant ID.",
-   "example": "A shared schema is cheap to run, but every query must filter by tenant.",
-   "exampleVi": "Schema dùng chung thì vận hành rẻ, nhưng query nào cũng phải lọc theo tenant.",
-   "collocations": [
-    "move to a shared schema",
-    "shared schema model"
-   ]
-  },
-  {
-   "w": "row-level security",
-   "pos": "noun phrase",
-   "ipa": "/ˌroʊ ˈlevəl sɪˈkjʊrəti/",
-   "vi": "row-level security, bảo mật theo dòng",
-   "explain": "Tính năng của database chỉ cho mỗi người dùng thấy hoặc sửa những dòng mà policy cho phép.",
-   "example": "Row-level security lets the database enforce access rules even for ad-hoc queries.",
-   "exampleVi": "Row-level security giúp database tự áp quy tắc truy cập, kể cả với các query viết tay.",
-   "collocations": [
-    "enable row-level security",
-    "row-level security policy"
-   ]
-  },
-  {
-   "w": "line of defense",
-   "pos": "noun phrase",
-   "ipa": "/laɪn əv dɪˈfens/",
-   "vi": "lớp phòng thủ",
-   "explain": "Một biện pháp bảo vệ; thường nói lớp thứ hai để đề phòng lớp đầu tiên thất bại.",
-   "example": "Input validation is the first line of defense, not the only one.",
-   "exampleVi": "Kiểm tra đầu vào là lớp phòng thủ đầu tiên, chứ không phải duy nhất.",
-   "collocations": [
-    "first line of defense",
-    "a second line of defense"
+    "multi-tenant",
+    "tenant ID",
+    "per-tenant limits"
    ]
   },
   {
    "w": "bypass",
    "pos": "verb",
    "ipa": "/ˈbaɪpæs/",
-   "vi": "bỏ qua, vượt qua (quy tắc)",
-   "explain": "Không đi qua một bước kiểm tra hoặc quy tắc mà lẽ ra phải áp dụng.",
-   "example": "Admin tokens bypass the rate limiter, so keep them out of client code.",
-   "exampleVi": "Token admin được bỏ qua rate limiter, nên đừng để chúng trong code phía client.",
+   "vi": "bỏ qua, đi vòng qua",
+   "explain": "Không phải chịu một kiểm tra hay quy tắc; cũng là danh từ chỉ đường tránh.",
+   "example": "One catch: the application connects as the table owner, and owners bypass those policies by default.",
+   "exampleVi": "Có một vấn đề: ứng dụng đang kết nối bằng user là chủ của bảng, mà chủ bảng thì mặc định bỏ qua các policy đó.",
    "collocations": [
-    "bypass the check",
     "bypass security",
-    "bypass the cache"
+    "bypass the cache",
+    "bypass a check"
+   ]
+  },
+  {
+   "w": "dedicated",
+   "pos": "adjective",
+   "ipa": "/ˈdedɪkeɪtɪd/",
+   "vi": "riêng, chuyên dụng",
+   "explain": "Dành riêng cho một khách hay một mục đích; với người thì nghĩa là tận tụy.",
+   "example": "They keep their dedicated databases.",
+   "exampleVi": "Họ vẫn giữ database riêng.",
+   "collocations": [
+    "a dedicated database",
+    "dedicated server",
+    "a dedicated team"
+   ]
+  },
+  {
+   "w": "hybrid",
+   "pos": "noun",
+   "ipa": "/ˈhaɪbrɪd/",
+   "vi": "mô hình lai",
+   "explain": "Kết hợp hai cách làm khác nhau; cũng dùng như tính từ: \"hybrid work\", \"hybrid cloud\".",
+   "example": "So it's a hybrid: a shared schema for the long tail, and a silo for anyone who pays for isolation.",
+   "exampleVi": "Vậy đây là mô hình lai: shared schema cho số đông khách nhỏ, và mô hình silo cho ai trả tiền để được tách biệt.",
+   "collocations": [
+    "a hybrid model",
+    "hybrid cloud",
+    "hybrid work"
+   ]
+  },
+  {
+   "w": "isolation",
+   "pos": "noun",
+   "ipa": "/ˌaɪsəˈleɪʃən/",
+   "vi": "sự tách biệt (dữ liệu, tài nguyên)",
+   "explain": "Dữ liệu hay tài nguyên của một khách không ảnh hưởng hoặc lộ sang khách khác; \"isolation level\" lại là khái niệm của transaction.",
+   "example": "So it's a hybrid: a shared schema for the long tail, and a silo for anyone who pays for isolation.",
+   "exampleVi": "Vậy đây là mô hình lai: shared schema cho số đông khách nhỏ, và mô hình silo cho ai trả tiền để được tách biệt.",
+   "collocations": [
+    "tenant isolation",
+    "data isolation",
+    "isolation level"
+   ]
+  },
+  {
+   "w": "retrofit",
+   "pos": "verb",
+   "ipa": "/ˈretroʊfɪt/",
+   "vi": "thêm vào sau (vào hệ thống đã có)",
+   "explain": "Gắn thêm tính năng vào thứ đã xây xong, thường tốn công hơn làm từ đầu.",
+   "example": "Retrofitting that later is miserable.",
+   "exampleVi": "Để sau này mới thêm vào thì cực lắm.",
+   "collocations": [
+    "retrofit security",
+    "hard to retrofit",
+    "retrofit an old system"
+   ]
+  },
+  {
+   "w": "miserable",
+   "pos": "adjective",
+   "ipa": "/ˈmɪzərəbəl/",
+   "vi": "cực khổ, rất khó chịu",
+   "explain": "Mức độ mạnh hơn \"painful\"; dùng cho công việc vất vả hay cảm giác rất buồn.",
+   "example": "Retrofitting that later is miserable.",
+   "exampleVi": "Để sau này mới thêm vào thì cực lắm.",
+   "collocations": [
+    "a miserable job",
+    "feel miserable",
+    "make life miserable"
+   ]
+  },
+  {
+   "w": "bring in",
+   "pos": "phrasal verb",
+   "ipa": "/brɪŋ ˈɪn/",
+   "vi": "mang về (khách hàng, doanh thu)",
+   "explain": "Thu hút thêm khách hay tiền; nghĩa khác là mời ai đó tham gia.",
+   "example": "David, sales just told us the self-serve plan could bring in two thousand small companies by the end of the year.",
+   "exampleVi": "David, bên sales vừa báo gói self-serve có thể mang về hai nghìn công ty nhỏ trước cuối năm.",
+   "collocations": [
+    "bring in customers",
+    "bring in revenue",
+    "bring in an expert"
+   ]
+  },
+  {
+   "w": "do the math",
+   "pos": "expression",
+   "ipa": "/duː ðə mæθ/",
+   "vi": "tính thử xem",
+   "explain": "Bảo người nghe tự tính để thấy con số lớn thế nào; tiếng Anh-Anh nói \"do the maths\".",
+   "example": "Do the math for two thousand.",
+   "exampleVi": "Tính thử với hai nghìn tenant xem.",
+   "collocations": [
+    "you do the math",
+    "do the maths",
+    "the math doesn't work"
+   ]
+  },
+  {
+   "w": "give up",
+   "pos": "phrasal verb",
+   "ipa": "/ɡɪv ˈʌp/",
+   "vi": "chịu thua, bỏ cuộc",
+   "explain": "Với người là bỏ cuộc; với hệ thống là không chịu nổi nữa, ngừng phục vụ.",
+   "example": "Postgres would give up long before that.",
+   "exampleVi": "Postgres sẽ chịu thua từ lâu trước con số đó.",
+   "collocations": [
+    "give up on",
+    "don't give up",
+    "give up too early"
+   ]
+  },
+  {
+   "w": "line of defense",
+   "pos": "collocation",
+   "ipa": "/laɪn əv dɪˈfens/",
+   "vi": "lớp phòng thủ",
+   "explain": "Một tầng bảo vệ trong chiến lược nhiều lớp (defense in depth); tiếng Anh-Anh viết \"defence\".",
+   "example": "Could we add row-level security in Postgres as a second line of defense?",
+   "exampleVi": "Mình thêm row-level security trong Postgres làm lớp phòng thủ thứ hai được không?",
+   "collocations": [
+    "first line of defense",
+    "a second line of defense",
+    "defense in depth"
+   ]
+  },
+  {
+   "w": "one catch",
+   "pos": "expression",
+   "ipa": "/wʌn kætʃ/",
+   "vi": "có một vấn đề, có một cái bẫy",
+   "explain": "\"Catch\" là điểm khó, điều kiện ẩn khiến việc không đơn giản như tưởng; \"what's the catch?\" là hỏi có gì khuất tất.",
+   "example": "One catch: the application connects as the table owner, and owners bypass those policies by default.",
+   "exampleVi": "Có một vấn đề: ứng dụng đang kết nối bằng user là chủ của bảng, mà chủ bảng thì mặc định bỏ qua các policy đó.",
+   "collocations": [
+    "what's the catch?",
+    "there's a catch",
+    "the only catch is"
    ]
   },
   {
    "w": "long tail",
-   "pos": "noun phrase",
-   "ipa": "/lɑːŋ teɪl/",
-   "vi": "số đông khách hàng nhỏ",
-   "explain": "Rất nhiều khách hàng nhỏ, mỗi khách đóng góp ít nhưng cộng lại thì đáng kể.",
-   "example": "The long tail of small shops generates more revenue than our top ten clients.",
-   "exampleVi": "Số đông cửa hàng nhỏ mang lại doanh thu nhiều hơn mười khách lớn nhất của tụi mình.",
+   "pos": "idiom",
+   "ipa": "/lɔːŋ teɪl/",
+   "vi": "số đông khách nhỏ lẻ",
+   "explain": "Phần đuôi dài của phân bố: rất nhiều khách hay mục nhỏ, mỗi cái ít nhưng cộng lại lớn.",
+   "example": "So it's a hybrid: a shared schema for the long tail, and a silo for anyone who pays for isolation.",
+   "exampleVi": "Vậy đây là mô hình lai: shared schema cho số đông khách nhỏ, và mô hình silo cho ai trả tiền để được tách biệt.",
    "collocations": [
     "the long tail of customers",
-    "serve the long tail"
+    "long-tail keywords",
+    "a long tail of bugs"
    ]
   },
   {
    "w": "noisy neighbors",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈnɔɪzi ˈneɪbərz/",
    "vi": "hàng xóm ồn ào (tenant chiếm tài nguyên)",
-   "explain": "Các tenant dùng quá nhiều tài nguyên chung, làm chậm các tenant khác.",
-   "example": "We moved heavy reports to a replica to protect users from noisy neighbors.",
-   "exampleVi": "Tụi mình chuyển báo cáo nặng sang replica để bảo vệ người dùng khỏi các tenant chiếm tài nguyên.",
+   "explain": "Một khách dùng quá nhiều tài nguyên chung làm chậm các khách khác; tiếng Anh-Anh viết \"neighbours\".",
+   "example": "And noisy neighbors?",
+   "exampleVi": "Còn chuyện hàng xóm ồn ào?",
    "collocations": [
     "noisy neighbor problem",
-    "isolate noisy neighbors"
+    "isolate noisy tenants",
+    "resource contention"
    ]
   },
   {
-   "w": "spike",
-   "pos": "noun",
-   "ipa": "/spaɪk/",
-   "vi": "spike, một đợt làm thử ngắn để khám phá",
-   "explain": "Một công việc ngắn, có giới hạn thời gian, để thử nghiệm và trả lời một câu hỏi kỹ thuật trước khi làm thật.",
-   "example": "Let's do a two-day spike on virtual threads before we commit to them.",
-   "exampleVi": "Mình làm một spike hai ngày với virtual thread trước khi quyết định dùng nhé.",
+   "w": "from day one",
+   "pos": "phrase",
+   "ipa": "/frəm deɪ wʌn/",
+   "vi": "ngay từ đầu",
+   "explain": "Làm việc gì đó ngay từ lúc bắt đầu, tránh phải sửa lại về sau.",
+   "example": "And put the tenant ID into cache keys and Kafka message keys from day one.",
+   "exampleVi": "Và đưa tenant ID vào cache key với key của message Kafka ngay từ đầu nhé.",
    "collocations": [
-    "do a spike",
-    "a time-boxed spike",
-    "spike on"
-   ]
-  },
-  {
-   "w": "retrofitting",
-   "pos": "noun",
-   "ipa": "/ˈretroʊˌfɪtɪŋ/",
-   "vi": "việc bổ sung về sau vào hệ thống có sẵn",
-   "explain": "Thêm một tính năng hay thành phần vào hệ thống đã xây xong, thường tốn công hơn làm từ đầu.",
-   "example": "Retrofitting audit logs into an old service took us a whole quarter.",
-   "exampleVi": "Việc thêm audit log vào một service cũ tốn của tụi mình cả một quý.",
-   "collocations": [
-    "retrofitting security",
-    "retrofit something later"
+    "from the start",
+    "since day one",
+    "right from day one"
    ]
   }
  ],

@@ -144,16 +144,101 @@
  ],
  "vocab": [
   {
-   "w": "That's the part that confused me",
-   "pos": "expression",
-   "ipa": "/ðæts ðə pɑːrt ðæt kənˈfjuːzd mi/",
-   "vi": "đó là chỗ làm mình bối rối",
-   "explain": "Chỉ ra phần mình chưa hiểu để người khác giải thích thêm.",
-   "example": "It passed on Monday and failed on Tuesday with the same data. That's the part that confused me.",
-   "exampleVi": "Thứ Hai thì pass, thứ Ba lại fail với cùng dữ liệu. Đó là chỗ làm mình bối rối.",
+   "w": "attached",
+   "pos": "adjective",
+   "ipa": "/əˈtætʃt/",
+   "vi": "được đính kèm",
+   "explain": "Dùng cho file, log, ảnh gửi kèm email hay ticket: 'is attached to', 'please see attached'.",
+   "example": "The stack trace is attached to the ticket.",
+   "exampleVi": "Stack trace mình đã đính kèm trong ticket rồi.",
    "collocations": [
-    "the part I don't get",
-    "what confused me was"
+    "attached to the ticket",
+    "please see attached",
+    "attach a screenshot"
+   ]
+  },
+  {
+   "w": "renders",
+   "pos": "verb",
+   "ipa": "/ˈrendərz/",
+   "vi": "render, hiển thị (giao diện)",
+   "explain": "Dựng và vẽ nội dung trang lên màn hình; dev Việt hay giữ nguyên 'render'.",
+   "example": "It fails when the page renders the shipment history.",
+   "exampleVi": "Nó lỗi khi trang hiển thị lịch sử giao hàng.",
+   "collocations": [
+    "render a page",
+    "server-side rendering",
+    "slow renders"
+   ]
+  },
+  {
+   "w": "global",
+   "pos": "adjective",
+   "ipa": "/ˈɡloʊbəl/",
+   "vi": "toàn cục, áp dụng mọi nơi",
+   "explain": "Trong code chỉ cấu hình hay biến ảnh hưởng toàn bộ ứng dụng; nghĩa thường là toàn cầu.",
+   "example": "Eager is global.",
+   "exampleVi": "Eager là áp dụng toàn cục.",
+   "collocations": [
+    "a global setting",
+    "a global variable",
+    "global scope"
+   ]
+  },
+  {
+   "w": "wholesale",
+   "pos": "adjective",
+   "ipa": "/ˈhoʊlseɪl/",
+   "vi": "bán sỉ",
+   "explain": "Ngược với 'retail' (bán lẻ); làm trạng từ còn nghĩa là hàng loạt, toàn bộ.",
+   "example": "Some of the wholesale ones have fifteen or more.",
+   "exampleVi": "Mấy đơn bán sỉ có khi tới mười lăm lần hoặc hơn.",
+   "collocations": [
+    "wholesale orders",
+    "wholesale price",
+    "wholesale and retail"
+   ]
+  },
+  {
+   "w": "explicitly",
+   "pos": "adverb",
+   "ipa": "/ɪkˈsplɪsətli/",
+   "vi": "một cách tường minh",
+   "explain": "Ghi rõ trong code thay vì dựa vào giá trị mặc định; ngược lại 'implicitly'.",
+   "example": "We should make them lazy explicitly, but in a separate ticket, with performance tests.",
+   "exampleVi": "Mình nên đặt chúng thành lazy một cách tường minh, nhưng làm ở ticket riêng, kèm performance test.",
+   "collocations": [
+    "set it explicitly",
+    "explicitly lazy",
+    "explicit is better than implicit"
+   ]
+  },
+  {
+   "w": "revert",
+   "pos": "verb",
+   "ipa": "/rɪˈvɜːrt/",
+   "vi": "revert, hoàn tác (một thay đổi)",
+   "explain": "Đưa code về như trước khi thay đổi, thường bằng 'git revert'; không dùng 'revert back' trong văn viết.",
+   "example": "I'll revert the eager change, add the entity graph, and ping you when it's on staging.",
+   "exampleVi": "Mình sẽ revert thay đổi eager, thêm entity graph, rồi báo bạn khi nó lên staging nhé.",
+   "collocations": [
+    "revert a commit",
+    "revert the change",
+    "revert to the old version"
+   ]
+  },
+  {
+   "w": "ping",
+   "pos": "verb",
+   "ipa": "/pɪŋ/",
+   "vi": "ping, nhắn báo (cho ai đó)",
+   "explain": "Khẩu ngữ công sở: nhắn tin ngắn để báo hay nhắc; nghĩa kỹ thuật là lệnh kiểm tra kết nối mạng.",
+   "example": "I'll revert the eager change, add the entity graph, and ping you when it's on staging.",
+   "exampleVi": "Mình sẽ revert thay đổi eager, thêm entity graph, rồi báo bạn khi nó lên staging nhé.",
+   "collocations": [
+    "ping me",
+    "ping the team",
+    "ping the server"
    ]
   },
   {
@@ -161,121 +246,111 @@
    "pos": "phrasal verb",
    "ipa": "/ˈrʌnɪŋ aʊt əv/",
    "vi": "cạn, hết dần",
-   "explain": "Tài nguyên như connection, bộ nhớ hay dung lượng sắp hoặc đã dùng hết.",
-   "example": "The worker nodes keep running out of disk space because of old logs.",
-   "exampleVi": "Các worker node cứ bị cạn dung lượng đĩa vì log cũ.",
+   "explain": "'run out of something' là dùng hết thứ gì; 'keep running out' là bị hết liên tục.",
+   "example": "We turned off open-in-view, because the pool kept running out of connections during slow page renders.",
+   "exampleVi": "Team mình tắt open-in-view, vì Connection Pool cứ bị cạn connection mỗi khi trang render chậm.",
    "collocations": [
     "run out of connections",
-    "running out of memory",
+    "run out of memory",
     "run out of time"
+   ]
+  },
+  {
+   "w": "That's the part that confused me",
+   "pos": "expression",
+   "ipa": "/ðæts ðə pɑːrt ðæt kənˈfjuːzd miː/",
+   "vi": "đó là chỗ làm mình bối rối",
+   "explain": "Câu chỉ ra điểm mình chưa hiểu để người khác giải thích thêm.",
+   "example": "That's the part that confused me.",
+   "exampleVi": "Đó là chỗ làm mình bối rối.",
+   "collocations": [
+    "the part I don't get",
+    "that's what confused me",
+    "I'm confused about"
    ]
   },
   {
    "w": "the quick fix is to",
    "pos": "sentence pattern",
-   "ipa": "/ðə kwɪk fɪks ɪz tə/",
+   "ipa": "/ðə kwɪk fɪks ɪz tuː/",
    "vi": "cách sửa nhanh là…",
-   "explain": "Đề xuất cách sửa tạm, nhanh gọn, thường kèm ngụ ý chưa phải cách tốt nhất.",
-   "example": "The quick fix is to raise the timeout, but the real problem is the slow query.",
-   "exampleVi": "Cách sửa nhanh là tăng timeout, nhưng vấn đề thật là câu query chậm.",
+   "explain": "'quick fix' là cách sửa nhanh, đôi khi hàm ý tạm bợ, không giải quyết gốc rễ.",
+   "example": "So the quick fix is to change the shipments mapping to FetchType.EAGER.",
+   "exampleVi": "Vậy cách sửa nhanh là đổi mapping của shipments sang FetchType.EAGER.",
    "collocations": [
     "a quick fix",
-    "quick and dirty fix"
+    "a proper fix",
+    "a temporary workaround"
+   ]
+  },
+  {
+   "w": "I'd rather not",
+   "pos": "response",
+   "ipa": "/aɪd ˈræðər nɑːt/",
+   "vi": "mình nghĩ không nên",
+   "explain": "Từ chối hay phản đối nhẹ nhàng, lịch sự hơn 'No'.",
+   "example": "I'd rather not.",
+   "exampleVi": "Anh nghĩ không nên.",
+   "collocations": [
+    "I'd rather not",
+    "I'd rather wait",
+    "I'd prefer not to"
    ]
   },
   {
    "w": "drag along",
    "pos": "phrasal verb",
-   "ipa": "/dræɡ əˈlɑːŋ/",
-   "vi": "kéo theo",
-   "explain": "Mang theo thêm thứ không cần thiết, làm việc nặng nề hơn.",
-   "example": "Loading the user shouldn't drag along their entire order history.",
-   "exampleVi": "Load user thì không nên kéo theo toàn bộ lịch sử đơn hàng của họ.",
+   "ipa": "/dræɡ əˈlɔːŋ/",
+   "vi": "kéo theo (dữ liệu không cần)",
+   "explain": "Chỉ việc load hay mang theo thứ thừa làm nặng thêm; nghĩa gốc là lôi kéo theo.",
+   "example": "Every query that loads an order would drag along the shipments, including the order list that shows two hundred rows.",
+   "exampleVi": "Mọi query load order đều sẽ kéo theo shipments, kể cả trang danh sách order hiển thị hai trăm dòng.",
    "collocations": [
     "drag along extra data",
-    "drag along the whole graph"
-   ]
-  },
-  {
-   "w": "hard to undo",
-   "pos": "adjective phrase",
-   "ipa": "/hɑːrd tə ʌnˈduː/",
-   "vi": "khó hoàn tác, khó gỡ lại",
-   "explain": "Nói về một quyết định hay thay đổi mà sau này rất khó quay lại.",
-   "example": "Changing the primary key type is hard to undo once other services depend on it.",
-   "exampleVi": "Đổi kiểu primary key thì rất khó gỡ lại một khi các service khác đã phụ thuộc vào nó.",
-   "collocations": [
-    "easy to undo",
-    "hard to reverse"
-   ]
-  },
-  {
-   "w": "entity graph",
-   "pos": "noun phrase",
-   "ipa": "/ˈentəti ɡræf/",
-   "vi": "đồ thị entity cần load (entity graph)",
-   "explain": "Khai báo những association nào cần load cùng entity cho một query cụ thể.",
-   "example": "We added an entity graph so the report loads the author and tags in one query.",
-   "exampleVi": "Tụi mình thêm một entity graph để báo cáo load author và tags trong một query.",
-   "collocations": [
-    "define an entity graph",
-    "use an entity graph",
-    "named entity graph"
+    "drag in dependencies",
+    "drag on"
    ]
   },
   {
    "w": "While we're here",
    "pos": "expression",
    "ipa": "/waɪl wɪr hɪr/",
-   "vi": "nhân tiện đang ở đây",
-   "explain": "Mở ra một vấn đề liên quan khi đang xem một chỗ trong code hay trong cuộc họp.",
-   "example": "While we're here, can we also rename this method? Nobody understands it.",
-   "exampleVi": "Nhân tiện, mình đổi tên luôn method này được không? Chẳng ai hiểu nó cả.",
+   "vi": "nhân tiện, tiện đây",
+   "explain": "Dùng để nêu thêm một vấn đề liên quan trong lúc đang làm việc khác.",
+   "example": "While we're here, I noticed the customer relation on order is eager too, and nobody set that on purpose.",
+   "exampleVi": "Nhân tiện, em thấy quan hệ customer trên order cũng đang là eager, mà đâu có ai cố ý đặt vậy.",
    "collocations": [
     "while we're at it",
-    "while I'm here"
+    "while you're here",
+    "by the way"
    ]
   },
   {
    "w": "on purpose",
-   "pos": "adverb phrase",
+   "pos": "collocation",
    "ipa": "/ɑːn ˈpɜːrpəs/",
    "vi": "cố ý",
-   "explain": "Làm một việc có chủ đích, không phải do tình cờ.",
-   "example": "We kept the old endpoint on purpose, so mobile clients have time to upgrade.",
-   "exampleVi": "Tụi mình cố ý giữ endpoint cũ để client mobile có thời gian nâng cấp.",
+   "explain": "Làm có chủ đích chứ không phải tình cờ; ngược lại 'by accident'.",
+   "example": "While we're here, I noticed the customer relation on order is eager too, and nobody set that on purpose.",
+   "exampleVi": "Nhân tiện, em thấy quan hệ customer trên order cũng đang là eager, mà đâu có ai cố ý đặt vậy.",
    "collocations": [
-    "do it on purpose",
-    "not on purpose",
-    "left it on purpose"
+    "on purpose",
+    "by accident",
+    "deliberately"
    ]
   },
   {
-   "w": "good catch",
-   "pos": "expression",
+   "w": "Good catch",
+   "pos": "response",
    "ipa": "/ɡʊd kætʃ/",
    "vi": "phát hiện tốt đó",
-   "explain": "Lời khen khi ai đó tìm ra một lỗi hoặc chi tiết dễ bị bỏ sót.",
-   "example": "Good catch on the time zone, the report would have been off by a day.",
-   "exampleVi": "Phát hiện tốt vụ múi giờ đó, không thì báo cáo đã lệch một ngày.",
+   "explain": "Khen ai đó vừa phát hiện ra lỗi hay chi tiết đáng chú ý; rất hay dùng trong code review.",
+   "example": "Good catch.",
+   "exampleVi": "Phát hiện tốt đó.",
    "collocations": [
-    "good catch on",
-    "that's a good catch",
-    "nice catch"
-   ]
-  },
-  {
-   "w": "regression suite",
-   "pos": "noun phrase",
-   "ipa": "/rɪˈɡreʃən swiːt/",
-   "vi": "bộ test hồi quy",
-   "explain": "Tập hợp test chạy lại thường xuyên để đảm bảo lỗi cũ không quay lại.",
-   "example": "The regression suite runs every night against a fresh copy of staging data.",
-   "exampleVi": "Bộ test hồi quy chạy mỗi đêm trên một bản sao mới của dữ liệu staging.",
-   "collocations": [
-    "add to the regression suite",
-    "run the regression suite",
-    "full regression suite"
+    "good catch",
+    "nice catch",
+    "well spotted"
    ]
   }
  ],

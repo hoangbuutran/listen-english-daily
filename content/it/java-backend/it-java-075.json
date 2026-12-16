@@ -139,141 +139,213 @@
  ],
  "vocab": [
   {
-   "w": "at short notice",
-   "pos": "phrase",
-   "ipa": "/æt ʃɔːrt ˈnoʊtɪs/",
-   "vi": "gấp, báo trước rất ít thời gian",
-   "explain": "Được yêu cầu làm gì đó mà gần như không có thời gian chuẩn bị.",
-   "example": "Thanks for covering the on-call shift at short notice.",
-   "exampleVi": "Cảm ơn bạn đã trực on-call thay mình dù báo gấp.",
+   "w": "breach",
+   "pos": "noun",
+   "ipa": "/briːtʃ/",
+   "vi": "sự cố rò rỉ / vi phạm dữ liệu",
+   "explain": "'data breach' là dữ liệu bị lộ hoặc truy cập trái phép; 'breach of contract' là vi phạm hợp đồng.",
+   "example": "Then this goes into our breach register, and I'll assess today whether we need to notify the regulator.",
+   "exampleVi": "Vậy chuyện này phải ghi vào sổ đăng ký sự cố rò rỉ dữ liệu, và hôm nay tôi sẽ đánh giá xem có cần báo cho cơ quan quản lý không.",
    "collocations": [
-    "at short notice",
-    "join at short notice",
-    "cancel at short notice"
+    "data breach",
+    "breach register",
+    "security breach"
    ]
   },
   {
-   "w": "breach register",
-   "pos": "noun phrase",
-   "ipa": "/briːtʃ ˈredʒɪstər/",
-   "vi": "sổ ghi nhận sự cố rò rỉ dữ liệu",
-   "explain": "Danh sách nội bộ ghi lại mọi sự cố liên quan tới dữ liệu cá nhân, kể cả khi không phải báo cho cơ quan quản lý.",
-   "example": "Even small incidents go into the breach register with a short summary.",
-   "exampleVi": "Kể cả sự cố nhỏ cũng được ghi vào sổ ghi nhận rò rỉ kèm một bản tóm tắt.",
+   "w": "assess",
+   "pos": "verb",
+   "ipa": "/əˈses/",
+   "vi": "đánh giá",
+   "explain": "Xem xét kỹ để đưa ra kết luận về mức độ, rủi ro; danh từ 'assessment'.",
+   "example": "Then this goes into our breach register, and I'll assess today whether we need to notify the regulator.",
+   "exampleVi": "Vậy chuyện này phải ghi vào sổ đăng ký sự cố rò rỉ dữ liệu, và hôm nay tôi sẽ đánh giá xem có cần báo cho cơ quan quản lý không.",
    "collocations": [
-    "log it in the breach register",
-    "breach register entry"
+    "assess the risk",
+    "assess whether",
+    "risk assessment"
    ]
   },
   {
-   "w": "notify the regulator",
-   "pos": "verb phrase",
-   "ipa": "/ˈnoʊtɪfaɪ ðə ˈreɡjəleɪtər/",
-   "vi": "báo cáo cho cơ quan quản lý",
-   "explain": "Chính thức thông báo sự cố cho cơ quan nhà nước phụ trách bảo vệ dữ liệu.",
-   "example": "Under some laws, you must notify the regulator within seventy-two hours.",
-   "exampleVi": "Theo một số luật, bạn phải báo cho cơ quan quản lý trong vòng bảy mươi hai giờ.",
+   "w": "notify",
+   "pos": "verb",
+   "ipa": "/ˈnoʊtɪfaɪ/",
+   "vi": "thông báo chính thức",
+   "explain": "Trang trọng hơn 'tell'; hay đi với cơ quan, khách hàng: notify the regulator, notify users.",
+   "example": "Then this goes into our breach register, and I'll assess today whether we need to notify the regulator.",
+   "exampleVi": "Vậy chuyện này phải ghi vào sổ đăng ký sự cố rò rỉ dữ liệu, và hôm nay tôi sẽ đánh giá xem có cần báo cho cơ quan quản lý không.",
    "collocations": [
     "notify the regulator",
-    "notify affected users",
-    "obligation to notify"
+    "notify customers",
+    "notification"
    ]
   },
   {
-   "w": "turned down",
-   "pos": "phrasal verb (past)",
-   "ipa": "/tɝːnd daʊn/",
-   "vi": "hạ xuống (mức log)",
-   "explain": "Ở đây là giảm mức chi tiết của log, ví dụ từ info xuống warn.",
-   "example": "We turned down the noisy logger to error level during the sale.",
-   "exampleVi": "Tụi mình hạ logger ồn ào xuống mức error trong đợt sale.",
-   "collocations": [
-    "turn down the log level",
-    "turn something down",
-    "turn up the logging"
-   ]
-  },
-  {
-   "w": "a leak waiting to happen",
-   "pos": "phrase",
-   "ipa": "/ə liːk ˈweɪtɪŋ tə ˈhæpən/",
-   "vi": "một vụ rò rỉ chực chờ xảy ra",
-   "explain": "Một thiết kế hay đoạn code chưa gây lỗi nhưng sớm muộn cũng làm lộ dữ liệu.",
-   "example": "Sharing one admin password across the team is a leak waiting to happen.",
-   "exampleVi": "Dùng chung một mật khẩu admin cho cả team là một vụ rò rỉ chực chờ xảy ra.",
-   "collocations": [
-    "an accident waiting to happen",
-    "a leak waiting to happen"
-   ]
-  },
-  {
-   "w": "masked",
+   "w": "sensitive",
    "pos": "adjective",
-   "ipa": "/mæskt/",
-   "vi": "đã được che (dữ liệu)",
-   "explain": "Dữ liệu bị thay một phần hoặc toàn bộ bằng ký tự như dấu sao để không đọc được.",
-   "example": "Card numbers are masked in the UI, except for the last four digits.",
-   "exampleVi": "Số thẻ được che trên giao diện, trừ bốn số cuối.",
+   "ipa": "/ˈsensətɪv/",
+   "vi": "nhạy cảm (dữ liệu cần bảo vệ)",
+   "explain": "'sensitive data' là dữ liệu cá nhân, tài chính… không được lộ; với người là dễ tự ái.",
+   "example": "I'd wrap sensitive values in a small type whose to-string always returns stars.",
+   "exampleVi": "Chị sẽ bọc các giá trị nhạy cảm trong một kiểu nhỏ mà toString luôn trả về dấu sao.",
    "collocations": [
-    "masked value",
-    "mask sensitive data",
-    "partially masked"
+    "sensitive data",
+    "sensitive values",
+    "personal data"
    ]
   },
   {
-   "w": "safety net",
-   "pos": "noun phrase",
-   "ipa": "/ˈseɪfti net/",
-   "vi": "lưới an toàn",
-   "explain": "Một lớp bảo vệ dự phòng, bắt lỗi khi cách chính thất bại.",
-   "example": "The nightly backup is our safety net if a migration goes wrong.",
-   "exampleVi": "Bản backup hằng đêm là lưới an toàn nếu migration bị lỗi.",
+   "w": "mask",
+   "pos": "verb",
+   "ipa": "/mæsk/",
+   "vi": "che (dữ liệu, ví dụ thay bằng dấu sao)",
+   "explain": "Ẩn một phần hoặc toàn bộ giá trị khi hiển thị hay ghi log; tính từ 'masked'.",
+   "example": "Couldn't we just mask them in the logging config with a pattern?",
+   "exampleVi": "Mình che chúng trong config logging bằng một pattern không được sao chị?",
    "collocations": [
-    "act as a safety net",
-    "a safety net for",
-    "without a safety net"
+    "mask the values",
+    "masked data",
+    "data masking"
    ]
   },
   {
    "w": "retention",
    "pos": "noun",
-   "ipa": "/rɪˈtenʃən/",
-   "vi": "thời gian lưu giữ",
-   "explain": "Khoảng thời gian dữ liệu hay log được giữ lại trước khi tự động bị xóa.",
-   "example": "We cut log retention to fourteen days to save storage.",
-   "exampleVi": "Tụi mình giảm thời gian lưu log xuống mười bốn ngày để tiết kiệm dung lượng.",
+   "ipa": "/rɪˈtenʃn/",
+   "vi": "retention, thời gian lưu giữ (dữ liệu, log)",
+   "explain": "Dữ liệu được giữ bao lâu trước khi tự xoá; 'retention policy' là chính sách lưu giữ.",
+   "example": "Our retention is thirty days, so they won't disappear on their own soon.",
+   "exampleVi": "Thời gian lưu log của mình là ba mươi ngày, nên chúng sẽ không tự mất sớm đâu.",
    "collocations": [
-    "log retention",
     "retention period",
-    "retention policy"
+    "retention policy",
+    "data retention"
    ]
   },
   {
-   "w": "on their own",
+   "w": "encrypt",
+   "pos": "verb",
+   "ipa": "/ɪnˈkrɪpt/",
+   "vi": "mã hóa",
+   "explain": "Biến dữ liệu thành dạng chỉ đọc được khi có khoá; khác với hash (không giải ngược được).",
+   "example": "Then let's encrypt that column in the application and show only the last four digits in the back office.",
+   "exampleVi": "Vậy mình mã hóa cột đó ở tầng application, và trong back office chỉ hiển thị bốn số cuối.",
+   "collocations": [
+    "encrypt a column",
+    "encryption at rest",
+    "decrypt"
+   ]
+  },
+  {
+   "w": "at short notice",
    "pos": "phrase",
-   "ipa": "/ɑːn ðer oʊn/",
-   "vi": "tự nó, tự động",
-   "explain": "Tự xảy ra mà không cần ai can thiệp.",
-   "example": "Stuck jobs won't recover on their own; someone has to restart them.",
-   "exampleVi": "Các job bị treo sẽ không tự hồi phục; phải có người restart chúng.",
+   "ipa": "/æt ʃɔːrt ˈnoʊtɪs/",
+   "vi": "gấp, được báo trước rất ít",
+   "explain": "Dùng khi cảm ơn hay xin lỗi vì việc gì phát sinh đột ngột; Anh-Mỹ hay nói 'on short notice'.",
+   "example": "Thanks for joining at short notice, Sarah.",
+   "exampleVi": "Cảm ơn chị Sarah đã vào họp gấp.",
    "collocations": [
-    "go away on their own",
-    "recover on its own",
-    "on their own"
+    "at short notice",
+    "on short notice",
+    "thanks for joining"
    ]
   },
   {
-   "w": "back office",
-   "pos": "noun phrase",
-   "ipa": "/ˌbæk ˈɔːfɪs/",
-   "vi": "hệ thống quản trị nội bộ",
-   "explain": "Các công cụ và màn hình nội bộ mà nhân viên dùng, không phải khách hàng.",
-   "example": "Support agents can issue refunds from the back office.",
-   "exampleVi": "Nhân viên support có thể hoàn tiền từ hệ thống quản trị nội bộ.",
+   "w": "give us the facts first",
+   "pos": "sentence pattern",
+   "ipa": "/ɡɪv ʌs ðə fækts fɜːrst/",
+   "vi": "nói các dữ kiện trước",
+   "explain": "Câu điều phối khi xử lý sự cố: nắm sự thật trước rồi mới bàn nguyên nhân, giải pháp.",
+   "example": "David, give us the facts first.",
+   "exampleVi": "David, em nói các dữ kiện trước nhé.",
    "collocations": [
-    "back office tool",
-    "in the back office",
-    "back office staff"
+    "give us the facts",
+    "stick to the facts",
+    "what do we know so far?"
+   ]
+  },
+  {
+   "w": "are we talking about",
+   "pos": "sentence pattern",
+   "ipa": "/ɑːr wiː ˈtɔːkɪŋ əˈbaʊt/",
+   "vi": "đang nói tới (quy mô bao nhiêu)",
+   "explain": "Hỏi quy mô, mức độ của vấn đề; hay dùng trong họp sự cố.",
+   "example": "How many customers are we talking about, and who can read those logs?",
+   "exampleVi": "Chúng ta đang nói tới bao nhiêu khách hàng, và những ai đọc được log đó?",
+   "collocations": [
+    "how many are we talking about",
+    "how much are we talking about",
+    "what's the impact?"
+   ]
+  },
+  {
+   "w": "turned down",
+   "pos": "phrasal verb",
+   "ipa": "/tɜːrnd daʊn/",
+   "vi": "hạ xuống (mức log)",
+   "explain": "'turn down' là vặn nhỏ (âm lượng, mức log); còn nghĩa là từ chối lời mời, đề nghị.",
+   "example": "David turned down the level of that logger to warn at runtime, so there have been no new entries since ten fifteen.",
+   "exampleVi": "David đã hạ mức của logger đó xuống warn ngay khi đang chạy, nên từ mười giờ mười lăm không còn dòng log mới nào.",
+   "collocations": [
+    "turn down the log level",
+    "turn up the volume",
+    "turn down an offer"
+   ]
+  },
+  {
+   "w": "a leak waiting to happen",
+   "pos": "idiom",
+   "ipa": "/ə liːk ˈweɪtɪŋ tə ˈhæpən/",
+   "vi": "một vụ rò rỉ chực chờ xảy ra",
+   "explain": "Biến thể của 'an accident waiting to happen': thứ chắc chắn sẽ gây sự cố.",
+   "example": "So any record with personal fields is a leak waiting to happen.",
+   "exampleVi": "Vậy record nào có field thông tin cá nhân cũng là một vụ rò rỉ chực chờ xảy ra.",
+   "collocations": [
+    "an accident waiting to happen",
+    "a leak waiting to happen",
+    "a ticking time bomb"
+   ]
+  },
+  {
+   "w": "Pretty much.",
+   "pos": "response",
+   "ipa": "/ˈprɪti mʌtʃ/",
+   "vi": "Gần như vậy.",
+   "explain": "Câu đáp thân mật, đồng ý phần lớn với điều người kia nói.",
+   "example": "Pretty much.",
+   "exampleVi": "Gần như vậy.",
+   "collocations": [
+    "pretty much",
+    "more or less",
+    "exactly"
+   ]
+  },
+  {
+   "w": "safety net",
+   "pos": "collocation",
+   "ipa": "/ˈseɪfti net/",
+   "vi": "lưới an toàn, lớp bảo vệ dự phòng",
+   "explain": "Biện pháp phụ để bắt lỗi khi cách chính thất bại.",
+   "example": "As a safety net, yes.",
+   "exampleVi": "Làm lưới an toàn thì được.",
+   "collocations": [
+    "a safety net",
+    "second layer",
+    "defense in depth"
+   ]
+  },
+  {
+   "w": "keep a record of",
+   "pos": "collocation",
+   "ipa": "/kiːp ə ˈrekərd əv/",
+   "vi": "ghi lại, lưu vết",
+   "explain": "Lưu thông tin để sau này đối chiếu hay giải trình; quan trọng với compliance.",
+   "example": "Please do, and keep a record of what was deleted and when.",
+   "exampleVi": "Làm giúp nhé, và ghi lại đã xóa những gì, vào lúc nào.",
+   "collocations": [
+    "keep a record of",
+    "audit trail",
+    "keep track of"
    ]
   }
  ],

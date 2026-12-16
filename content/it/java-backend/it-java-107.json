@@ -144,16 +144,17 @@
  ],
  "vocab": [
   {
-   "w": "statistically meaningful",
-   "pos": "adjective phrase",
-   "ipa": "/stəˈtɪstɪkli ˈmiːnɪŋfəl/",
-   "vi": "có ý nghĩa thống kê",
-   "explain": "Khác biệt đủ lớn so với lượng dữ liệu để khó có thể chỉ là ngẫu nhiên.",
-   "example": "With only two hundred users, the drop in conversion isn't statistically meaningful yet.",
-   "exampleVi": "Mới có hai trăm người dùng thì mức giảm chuyển đổi chưa có ý nghĩa thống kê.",
+   "w": "baseline",
+   "pos": "noun",
+   "ipa": "/ˈbeɪslaɪn/",
+   "vi": "baseline, mốc so sánh",
+   "explain": "Phiên bản hay số liệu chuẩn dùng để so sánh; trong canary là bản ổn định đang chạy.",
+   "example": "The error rate is the odd part: zero point four percent on the canary, zero point two five on the baseline.",
+   "exampleVi": "Lạ là ở tỉ lệ lỗi: canary không phẩy bốn phần trăm, còn baseline là không phẩy hai lăm.",
    "collocations": [
-    "statistically meaningful difference",
-    "statistically significant"
+    "compare against the baseline",
+    "a performance baseline",
+    "baseline metrics"
    ]
   },
   {
@@ -161,39 +162,153 @@
    "pos": "noun",
    "ipa": "/nɔɪz/",
    "vi": "nhiễu (dao động ngẫu nhiên)",
-   "explain": "Biến động ngẫu nhiên trong số liệu, không phản ánh một vấn đề thật.",
-   "example": "One slow request in a thousand is probably just noise.",
-   "exampleVi": "Một request chậm trong một nghìn chắc chỉ là nhiễu.",
+   "explain": "Trong số liệu là biến động ngẫu nhiên không có ý nghĩa; nghĩa gốc là tiếng ồn.",
+   "example": "So is it statistically meaningful, or could it just be noise?",
+   "exampleVi": "Vậy nó có ý nghĩa thống kê không, hay chỉ là nhiễu thôi?",
    "collocations": [
-    "just noise",
     "signal and noise",
-    "noisy metric"
+    "just noise",
+    "noisy alerts"
    ]
   },
   {
    "w": "borderline",
    "pos": "adjective",
    "ipa": "/ˈbɔːrdərlaɪn/",
-   "vi": "ở ranh giới, chưa rõ ràng",
-   "explain": "Nằm sát ngưỡng, khó kết luận theo hướng nào.",
-   "example": "The memory usage is borderline, so let's watch it for another day.",
-   "exampleVi": "Mức dùng bộ nhớ đang ở ranh giới, nên mình theo dõi thêm một ngày.",
+   "vi": "nằm ở ranh giới",
+   "explain": "Khó xếp vào bên nào, sát ngưỡng; có thể đứng một mình như câu trả lời.",
+   "example": "Borderline.",
+   "exampleVi": "Nằm ở ranh giới.",
    "collocations": [
     "a borderline case",
-    "borderline results"
+    "borderline acceptable",
+    "on the borderline"
+   ]
+  },
+  {
+   "w": "cluster",
+   "pos": "verb",
+   "ipa": "/ˈklʌstər/",
+   "vi": "dồn lại, tập trung một chỗ",
+   "explain": "Các điểm dữ liệu tụ thành nhóm; danh từ \"cluster\" là cụm (máy chủ, dữ liệu).",
+   "example": "Meanwhile I'll break down the errors by endpoint and see if they cluster anywhere.",
+   "exampleVi": "Trong lúc đó em tách lỗi theo từng endpoint xem có dồn vào chỗ nào không.",
+   "collocations": [
+    "cluster around",
+    "a Kafka cluster",
+    "errors cluster"
+   ]
+  },
+  {
+   "w": "impact",
+   "pos": "noun",
+   "ipa": "/ˈɪmpækt/",
+   "vi": "tác động, ảnh hưởng",
+   "explain": "Mức ảnh hưởng tới người dùng hay kinh doanh; cũng là động từ \"impact something\".",
+   "example": "Then one percent is hiding the real impact.",
+   "exampleVi": "Vậy là mức một phần trăm đang che mất tác động thật.",
+   "collocations": [
+    "customer impact",
+    "the real impact",
+    "high impact"
+   ]
+  },
+  {
+   "w": "promote",
+   "pos": "verb",
+   "ipa": "/prəˈmoʊt/",
+   "vi": "promote, đẩy bản canary lên toàn bộ",
+   "explain": "Trong triển khai là nâng bản thử lên chạy cho toàn bộ traffic; nghĩa thường là thăng chức, quảng bá.",
+   "example": "Can't we promote it and hotfix it tonight?",
+   "exampleVi": "Mình không promote rồi hotfix tối nay được à?",
+   "collocations": [
+    "promote the canary",
+    "promote to production",
+    "get promoted"
+   ]
+  },
+  {
+   "w": "reproduce",
+   "pos": "verb",
+   "ipa": "/ˌriːprəˈduːs/",
+   "vi": "tái hiện (lỗi)",
+   "explain": "Làm cho lỗi xảy ra lại có chủ đích để điều tra; dev hay viết tắt \"repro\".",
+   "example": "I'll reproduce it in staging with large promo carts and batch the discount calls.",
+   "exampleVi": "Em sẽ tái hiện trên staging với giỏ lớn có mã khuyến mãi và gom các lời gọi discount lại.",
+   "collocations": [
+    "reproduce a bug",
+    "steps to reproduce",
+    "can't reproduce"
+   ]
+  },
+  {
+   "w": "slip",
+   "pos": "verb",
+   "ipa": "/slɪp/",
+   "vi": "bị lùi (lịch)",
+   "explain": "Kế hoạch bị trễ so với dự kiến: \"the date might slip\"; nghĩa gốc là trượt chân.",
+   "example": "And I'll warn marketing that the new rules might slip a day.",
+   "exampleVi": "Còn tôi sẽ báo marketing là rule mới có thể lùi một ngày.",
+   "collocations": [
+    "the deadline slipped",
+    "slip a day",
+    "schedule slip"
+   ]
+  },
+  {
+   "w": "in relative terms",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈrelətɪv tɜːrmz/",
+   "vi": "tính tương đối",
+   "explain": "So sánh theo tỉ lệ thay vì con số tuyệt đối; ngược lại là \"in absolute terms\".",
+   "example": "In relative terms it's sixty percent higher.",
+   "exampleVi": "Tính tương đối thì cao hơn sáu mươi phần trăm.",
+   "collocations": [
+    "in absolute terms",
+    "relatively small",
+    "in real terms"
+   ]
+  },
+  {
+   "w": "statistically meaningful",
+   "pos": "collocation",
+   "ipa": "/stəˈtɪstɪkli ˈmiːnɪŋfəl/",
+   "vi": "có ý nghĩa thống kê",
+   "explain": "Khác biệt đủ lớn để không phải do ngẫu nhiên; trang trọng hơn là \"statistically significant\".",
+   "example": "So is it statistically meaningful, or could it just be noise?",
+   "exampleVi": "Vậy nó có ý nghĩa thống kê không, hay chỉ là nhiễu thôi?",
+   "collocations": [
+    "statistically significant",
+    "sample size",
+    "meaningful difference"
+   ]
+  },
+  {
+   "w": "the thing is",
+   "pos": "sentence pattern",
+   "ipa": "/ðə θɪŋ ɪz/",
+   "vi": "vấn đề là",
+   "explain": "Dẫn vào điểm mấu chốt hay mối lo, thường để giải thích vì sao tình huống khó.",
+   "example": "The thing is, marketing starts the spring campaign tomorrow morning, and it depends on the new discount rules.",
+   "exampleVi": "Vấn đề là sáng mai marketing bắt đầu chiến dịch mùa xuân, mà nó dựa vào các rule giảm giá mới.",
+   "collocations": [
+    "the thing is,",
+    "here's the thing",
+    "the problem is"
    ]
   },
   {
    "w": "break down",
    "pos": "phrasal verb",
-   "ipa": "/breɪk daʊn/",
-   "vi": "tách ra theo, phân tích theo",
-   "explain": "Chia một số liệu tổng thành các phần nhỏ theo một tiêu chí để thấy rõ hơn.",
-   "example": "Can you break down the latency by region?",
-   "exampleVi": "Bạn tách latency theo từng region được không?",
+   "ipa": "/breɪk ˈdaʊn/",
+   "vi": "tách nhỏ, phân tích theo từng nhóm",
+   "explain": "Chia số liệu theo tiêu chí để phân tích; nghĩa khác là hỏng (máy) hoặc suy sụp.",
+   "example": "Meanwhile I'll break down the errors by endpoint and see if they cluster anywhere.",
+   "exampleVi": "Trong lúc đó em tách lỗi theo từng endpoint xem có dồn vào chỗ nào không.",
    "collocations": [
     "break down by endpoint",
-    "a breakdown by region"
+    "a breakdown of costs",
+    "the car broke down"
    ]
   },
   {
@@ -201,39 +316,27 @@
    "pos": "expression",
    "ipa": "/aɪd ˈræðər bi seɪf/",
    "vi": "tôi muốn chắc ăn hơn",
-   "explain": "Chọn phương án ít rủi ro hơn dù có thể chậm hơn hoặc tốn hơn.",
-   "example": "I'd rather be safe and take a backup before the upgrade.",
-   "exampleVi": "Mình muốn chắc ăn nên sẽ backup trước khi nâng cấp.",
+   "explain": "Rút gọn từ \"I'd rather be safe than sorry\": chọn phương án an toàn dù tốn công hơn.",
+   "example": "I'd rather be safe.",
+   "exampleVi": "Tôi muốn chắc ăn hơn.",
    "collocations": [
-    "I'd rather be safe than sorry",
-    "better safe than sorry"
+    "better safe than sorry",
+    "play it safe",
+    "err on the side of caution"
    ]
   },
   {
    "w": "it's your call",
    "pos": "expression",
    "ipa": "/ɪts jʊr kɔːl/",
-   "vi": "anh/chị quyết định",
-   "explain": "Trao quyền quyết định cho người có trách nhiệm.",
-   "example": "I've shared both options, but it's your call as the release owner.",
-   "exampleVi": "Tôi đã đưa ra cả hai phương án, nhưng anh là người phụ trách release nên anh quyết.",
+   "vi": "bạn quyết",
+   "explain": "\"Call\" ở đây là quyết định; nhường quyền quyết định cho người có trách nhiệm.",
+   "example": "You're on call, so it's your call.",
+   "exampleVi": "Chị đang trực, nên chị quyết.",
    "collocations": [
     "your call",
-    "make the call"
-   ]
-  },
-  {
-   "w": "rolling back",
-   "pos": "phrasal verb",
-   "ipa": "/ˈroʊlɪŋ bæk/",
-   "vi": "quay về phiên bản trước",
-   "explain": "Đưa hệ thống trở lại phiên bản ổn định trước đó khi bản mới có vấn đề.",
-   "example": "We are rolling back the migration because the row counts do not match.",
-   "exampleVi": "Tụi mình đang rollback migration vì số dòng không khớp.",
-   "collocations": [
-    "roll back a deploy",
-    "we're rolling back",
-    "a quick rollback"
+    "make the call",
+    "a judgment call"
    ]
   },
   {
@@ -241,26 +344,27 @@
    "pos": "expression",
    "ipa": "/noʊ hɑːrm dʌn/",
    "vi": "không thiệt hại gì",
-   "explain": "Nói rằng một sự cố không gây hậu quả đáng kể.",
-   "example": "The job sent the report twice, but only to our team, so no harm done.",
-   "exampleVi": "Job gửi báo cáo hai lần, nhưng chỉ cho team mình, nên không sao cả.",
+   "explain": "Nói rằng sự việc không gây hậu quả đáng kể; cũng dùng để trấn an ai đó khi họ lỡ làm sai.",
+   "example": "So no harm done, really.",
+   "exampleVi": "Nên thật ra cũng không thiệt hại gì.",
    "collocations": [
     "no harm done",
-    "no real harm"
+    "no damage",
+    "it's fine"
    ]
   },
   {
-   "w": "slip",
-   "pos": "verb",
-   "ipa": "/slɪp/",
-   "vi": "bị lùi lại, trễ hạn",
-   "explain": "Một mốc thời gian bị dời muộn hơn kế hoạch.",
-   "example": "The release might slip to next week if testing takes longer.",
-   "exampleVi": "Bản release có thể lùi sang tuần sau nếu test lâu hơn.",
+   "w": "figure out",
+   "pos": "phrasal verb",
+   "ipa": "/ˈfɪɡjər aʊt/",
+   "vi": "tìm ra, hiểu ra",
+   "explain": "Suy nghĩ, điều tra để hiểu nguyên nhân hay cách làm; rất hay dùng khi debug.",
+   "example": "Let's figure out why before we try again.",
+   "exampleVi": "Mình tìm ra nguyên nhân rồi hẵng thử lại.",
    "collocations": [
-    "slip a day",
-    "the date slipped",
-    "let it slip"
+    "figure out why",
+    "figure it out",
+    "figure out a way"
    ]
   }
  ],

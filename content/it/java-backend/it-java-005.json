@@ -144,16 +144,129 @@
  ],
  "vocab": [
   {
-   "w": "right on the edge",
-   "pos": "phrase",
-   "ipa": "/raɪt ɑːn ði edʒ/",
-   "vi": "sát nút, ngay sát giới hạn",
-   "explain": "Chỉ vừa đủ đạt yêu cầu, chỉ cần xấu đi một chút là vượt ngưỡng.",
-   "example": "Our build time is right on the edge of the fifteen-minute limit.",
-   "exampleVi": "Thời gian build của mình đang sát nút giới hạn mười lăm phút.",
+   "w": "tempting",
+   "pos": "adjective",
+   "ipa": "/ˈtemptɪŋ/",
+   "vi": "hấp dẫn, dễ khiến người ta muốn làm",
+   "explain": "Dùng khi một lựa chọn trông rất ngon nhưng có thể có cái giá; mẫu \"It's tempting, but...\" rất tự nhiên.",
+   "example": "It's tempting, but it isn't free.",
+   "exampleVi": "Nghe hấp dẫn, nhưng đâu có miễn phí.",
    "collocations": [
-    "right on the edge of",
-    "living on the edge"
+    "it's tempting to",
+    "a tempting offer",
+    "very tempting"
+   ]
+  },
+  {
+   "w": "compete",
+   "pos": "verb",
+   "ipa": "/kəmˈpiːt/",
+   "vi": "tranh giành, cạnh tranh (tài nguyên)",
+   "explain": "Hay đi với \"with … for …\": compete with X for CPU; ngoài IT là cạnh tranh trên thị trường, trong cuộc thi.",
+   "example": "ZGC does most of its work concurrently, so it competes with our request threads for CPU.",
+   "exampleVi": "ZGC làm phần lớn việc song song với ứng dụng, nên nó tranh CPU với các request thread của mình.",
+   "collocations": [
+    "compete for CPU",
+    "compete with others",
+    "competing threads"
+   ]
+  },
+  {
+   "w": "tight",
+   "pos": "adjective",
+   "ipa": "/taɪt/",
+   "vi": "sát, eo hẹp (giới hạn tài nguyên, thời gian)",
+   "explain": "Giới hạn gần mức tối thiểu, ít dư; \"a tight deadline\" là hạn chót gấp.",
+   "example": "Four cores each, and the CPU limit is pretty tight.",
+   "exampleVi": "Mỗi pod bốn core, và CPU limit khá sát.",
+   "collocations": [
+    "tight limit",
+    "tight deadline",
+    "tight budget"
+   ]
+  },
+  {
+   "w": "burst",
+   "pos": "noun",
+   "ipa": "/bɜːrst/",
+   "vi": "đợt tải dồn dập, đợt tăng vọt ngắn",
+   "explain": "Khoảng thời gian ngắn lượng request tăng mạnh; cũng là động từ \"nổ, vỡ\".",
+   "example": "If the collector falls behind during a burst, threads hit allocation stalls.",
+   "exampleVi": "Nếu collector bị tụt lại khi tải dồn dập, các thread sẽ dính allocation stall.",
+   "collocations": [
+    "traffic burst",
+    "burst of requests",
+    "in bursts"
+   ]
+  },
+  {
+   "w": "overhead",
+   "pos": "noun",
+   "ipa": "/ˈoʊvərhed/",
+   "vi": "overhead, chi phí phụ (CPU, bộ nhớ)",
+   "explain": "Phần tài nguyên tốn thêm để vận hành một cơ chế, ngoài công việc chính; trong kinh doanh là chi phí chung.",
+   "example": "Collecting young objects separately should cut that overhead a lot compared with the old single-generation ZGC.",
+   "exampleVi": "Thu gom object trẻ riêng sẽ giảm overhead đó đáng kể so với ZGC một thế hệ kiểu cũ.",
+   "collocations": [
+    "cut the overhead",
+    "CPU overhead",
+    "low overhead"
+   ]
+  },
+  {
+   "w": "headroom",
+   "pos": "noun",
+   "ipa": "/ˈhedruːm/",
+   "vi": "khoảng trống dự phòng (tài nguyên)",
+   "explain": "Phần dư ra so với mức đang dùng để chịu tải tăng; nghĩa gốc là khoảng trống trên đầu (trần xe, cầu).",
+   "example": "And ZGC usually wants more memory headroom than G1, so a twelve gig heap might mean a bigger pod.",
+   "exampleVi": "Mà ZGC thường cần nhiều khoảng trống bộ nhớ hơn G1, nên heap mười hai gig có khi phải tăng kích thước pod.",
+   "collocations": [
+    "memory headroom",
+    "leave some headroom",
+    "CPU headroom"
+   ]
+  },
+  {
+   "w": "throughput",
+   "pos": "noun",
+   "ipa": "/ˈθruːpʊt/",
+   "vi": "throughput, lượng công việc xử lý được trên đơn vị thời gian",
+   "explain": "Đối lập với latency: throughput đo \"làm được bao nhiêu\", latency đo \"mỗi việc chờ bao lâu\".",
+   "example": "No, that one cares about throughput, not pauses.",
+   "exampleVi": "Không, job đó quan tâm tới throughput chứ không phải pause.",
+   "collocations": [
+    "high throughput",
+    "throughput vs latency",
+    "maximize throughput"
+   ]
+  },
+  {
+   "w": "on the edge",
+   "pos": "idiom",
+   "ipa": "/ɑːn ði ˈedʒ/",
+   "vi": "sát nút, ngay ranh giới",
+   "explain": "Chỉ trạng thái vừa đủ đạt, chỉ cần xấu hơn một chút là vượt ngưỡng.",
+   "example": "So we're right on the edge, and that's before any real load.",
+   "exampleVi": "Tức là mình đang sát nút, mà đó là còn chưa có tải thật.",
+   "collocations": [
+    "right on the edge",
+    "on the edge of failing",
+    "push to the edge"
+   ]
+  },
+  {
+   "w": "no matter how",
+   "pos": "sentence pattern",
+   "ipa": "/noʊ ˈmætər haʊ/",
+   "vi": "dù … cỡ nào đi nữa",
+   "explain": "Mẫu \"no matter how + tính từ + mệnh đề\" nhấn mạnh kết quả không đổi trong mọi trường hợp.",
+   "example": "Its pauses stay under a millisecond, no matter how big the heap gets.",
+   "exampleVi": "Pause của nó luôn dưới một mili giây, heap to cỡ nào cũng vậy.",
+   "collocations": [
+    "no matter how big",
+    "no matter what",
+    "no matter how hard I try"
    ]
   },
   {
@@ -161,106 +274,83 @@
    "pos": "phrasal verb",
    "ipa": "/fɔːlz bɪˈhaɪnd/",
    "vi": "bị tụt lại, không theo kịp",
-   "explain": "Không xử lý kịp khối lượng công việc, nên việc tồn lại ngày càng nhiều.",
-   "example": "If the replica falls behind, users may read stale data.",
-   "exampleVi": "Nếu replica bị tụt lại, người dùng có thể đọc phải dữ liệu cũ.",
+   "explain": "Dạng gốc \"fall behind\"; dùng cho tiến độ công việc, việc học hoặc tiến trình chạy chậm hơn mức cần.",
+   "example": "If the collector falls behind during a burst, threads hit allocation stalls.",
+   "exampleVi": "Nếu collector bị tụt lại khi tải dồn dập, các thread sẽ dính allocation stall.",
    "collocations": [
-    "fall behind on",
-    "fall further behind"
-   ]
-  },
-  {
-   "w": "allocation stalls",
-   "pos": "noun phrase",
-   "ipa": "/ˌæləˈkeɪʃən stɔːlz/",
-   "vi": "allocation stall (thread bị chặn khi cấp phát)",
-   "explain": "Khi GC song song không dọn kịp, thread phải chờ mới được cấp phát bộ nhớ mới.",
-   "example": "The GC log showed allocation stalls every time the import job started.",
-   "exampleVi": "GC log ghi nhận allocation stall mỗi lần job import bắt đầu chạy.",
-   "collocations": [
-    "avoid allocation stalls",
-    "allocation stall events"
-   ]
-  },
-  {
-   "w": "headroom",
-   "pos": "noun",
-   "ipa": "/ˈhedruːm/",
-   "vi": "khoảng trống dự phòng",
-   "explain": "Phần tài nguyên còn dư so với mức đang dùng, để chịu được lúc tải tăng.",
-   "example": "Keep some CPU headroom so the service survives a traffic spike.",
-   "exampleVi": "Giữ lại ít CPU dự phòng để service chịu được lúc traffic tăng vọt.",
-   "collocations": [
-    "memory headroom",
-    "leave enough headroom",
-    "run out of headroom"
-   ]
-  },
-  {
-   "w": "throughput",
-   "pos": "noun",
-   "ipa": "/ˈθruːpʊt/",
-   "vi": "throughput, lượng việc xử lý được",
-   "explain": "Khối lượng công việc hoàn thành trong một đơn vị thời gian.",
-   "example": "The new batch size doubled our throughput without extra hardware.",
-   "exampleVi": "Batch size mới làm throughput tăng gấp đôi mà không cần thêm phần cứng.",
-   "collocations": [
-    "high throughput",
-    "throughput versus latency",
-    "maximize throughput"
+    "fall behind schedule",
+    "fall behind on work",
+    "fall behind the others"
    ]
   },
   {
    "w": "gut feeling",
-   "pos": "noun phrase",
-   "ipa": "/ɡʌt ˈfiːlɪŋ/",
+   "pos": "collocation",
+   "ipa": "/ˈɡʌt ˌfiːlɪŋ/",
    "vi": "cảm tính, linh cảm",
-   "explain": "Quyết định dựa trên cảm giác chứ không dựa trên số liệu.",
-   "example": "My gut feeling says it's the cache, but let's check the metrics first.",
-   "exampleVi": "Linh cảm của mình là do cache, nhưng cứ xem metric trước đã.",
+   "explain": "Quyết định dựa trên trực giác thay vì số liệu; \"on gut feeling\" là theo cảm tính.",
+   "example": "But let's not pick a collector for the quote service on gut feeling.",
+   "exampleVi": "Nhưng đừng chọn collector cho quote service theo cảm tính.",
    "collocations": [
-    "go with your gut feeling",
-    "based on gut feeling"
+    "go with your gut",
+    "gut feeling says",
+    "trust your gut"
    ]
   },
   {
    "w": "load test",
-   "pos": "verb",
-   "ipa": "/loʊd test/",
-   "vi": "chạy load test, kiểm thử tải",
-   "explain": "Giả lập lượng người dùng hoặc request lớn để xem hệ thống chịu được tới đâu.",
-   "example": "We load test every release candidate at twice the normal traffic.",
-   "exampleVi": "Bọn mình load test mọi release candidate ở mức gấp đôi traffic bình thường.",
+   "pos": "collocation",
+   "ipa": "/ˈloʊd test/",
+   "vi": "load test, kiểm thử tải",
+   "explain": "Chạy hệ thống dưới tải giả lập lớn để đo hiệu năng; dùng được cả như động từ lẫn danh từ.",
+   "example": "Can we load test both at twice the expected peak?",
+   "exampleVi": "Mình load test cả hai ở mức gấp đôi peak dự kiến được không?",
    "collocations": [
-    "load test the service",
     "run a load test",
-    "load test results"
+    "load test results",
+    "stress test"
    ]
   },
   {
-   "w": "revisit",
-   "pos": "verb",
-   "ipa": "/ˌriːˈvɪzɪt/",
-   "vi": "xem xét lại",
-   "explain": "Quay lại đánh giá một quyết định hay vấn đề khi có thông tin mới.",
-   "example": "Let's revisit the timeout values after the new database is live.",
-   "exampleVi": "Mình xem lại giá trị timeout sau khi database mới chạy chính thức nhé.",
+   "w": "a fair chance",
+   "pos": "collocation",
+   "ipa": "/ə ˌfer ˈtʃæns/",
+   "vi": "một cơ hội công bằng",
+   "explain": "Đối xử công bằng với một lựa chọn trước khi kết luận; \"give somebody a fair chance\".",
+   "example": "And let's give G1 a fair chance.",
+   "exampleVi": "Và cho G1 một cơ hội công bằng nữa.",
    "collocations": [
-    "revisit the decision",
-    "revisit it later"
+    "give it a fair chance",
+    "a fair comparison",
+    "stand a fair chance"
    ]
   },
   {
-   "w": "decision record",
-   "pos": "noun phrase",
-   "ipa": "/dɪˈsɪʒən ˈrekərd/",
-   "vi": "biên bản quyết định kiến trúc",
-   "explain": "Tài liệu ngắn ghi lại quyết định kỹ thuật, bối cảnh và lý do chọn.",
-   "example": "The decision record explains why we chose Kafka over a simple queue.",
-   "exampleVi": "Decision record giải thích vì sao bọn mình chọn Kafka thay vì một queue đơn giản.",
+   "w": "side by side",
+   "pos": "idiom",
+   "ipa": "/ˌsaɪd baɪ ˈsaɪd/",
+   "vi": "đặt cạnh nhau",
+   "explain": "Đặt hai hay nhiều thứ cạnh nhau để dễ so sánh; nghĩa khác là \"sát cánh cùng nhau\".",
+   "example": "I'll book the performance environment for Thursday and share a dashboard with all three runs side by side.",
+   "exampleVi": "Mình sẽ đặt môi trường performance cho thứ Năm và chia sẻ dashboard để ba lượt chạy cạnh nhau.",
    "collocations": [
-    "architecture decision record",
-    "write up a decision record"
+    "compare side by side",
+    "side-by-side view",
+    "work side by side"
+   ]
+  },
+  {
+   "w": "write up",
+   "pos": "phrasal verb",
+   "ipa": "/raɪt ˈʌp/",
+   "vi": "viết lại thành tài liệu",
+   "explain": "Soạn một tài liệu hoàn chỉnh từ ghi chú hay kết quả; danh từ \"a write-up\" là bản tổng kết.",
+   "example": "Phuong, could you write up the decision record once the numbers are in?",
+   "exampleVi": "Phương, khi có số liệu bạn viết decision record giúp nhé?",
+   "collocations": [
+    "write up the notes",
+    "write up a report",
+    "a quick write-up"
    ]
   }
  ],

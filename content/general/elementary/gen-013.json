@@ -122,45 +122,17 @@
  ],
  "vocab": [
   {
-   "w": "long time no see",
-   "pos": "phrase",
-   "ipa": "/ˌlɔːŋ taɪm noʊ ˈsiː/",
-   "vi": "lâu quá không gặp",
-   "explain": "Câu chào thân mật khi gặp lại người quen sau một thời gian dài.",
-   "example": "Hey, Tom! Long time no see. Where have you been?",
-   "exampleVi": "Ê, Tom! Lâu quá không gặp. Dạo này bạn đi đâu vậy?",
-   "collocations": [
-    "long time no see",
-    "it's been a long time",
-    "it's been ages"
-   ]
-  },
-  {
-   "w": "How have you been",
-   "pos": "phrase",
-   "ipa": "/haʊ həv juː ˈbɪn/",
-   "vi": "dạo này bạn thế nào",
-   "explain": "Câu hỏi thăm về cuộc sống của ai đó trong khoảng thời gian không gặp.",
-   "example": "It's good to hear your voice. How have you been?",
-   "exampleVi": "Nghe lại giọng bạn vui quá. Dạo này bạn thế nào?",
-   "collocations": [
-    "How have you been?",
-    "How's it going?",
-    "What have you been up to?"
-   ]
-  },
-  {
    "w": "hardly",
    "pos": "adverb",
    "ipa": "/ˈhɑːrdli/",
    "vi": "hầu như không, suýt không",
-   "explain": "Có nghĩa là gần như không, chỉ một chút xíu.",
-   "example": "It was so noisy that I could hardly hear her.",
-   "exampleVi": "Ồn quá nên mình gần như không nghe được cô ấy nói gì.",
+   "explain": "Mang nghĩa phủ định dù không có 'not'; đừng nhầm với 'hard' (chăm chỉ, khó).",
+   "example": "I hardly recognized you with short hair!",
+   "exampleVi": "Bạn để tóc ngắn làm mình suýt không nhận ra!",
    "collocations": [
-    "hardly recognize",
     "hardly ever",
-    "can hardly believe"
+    "hardly know",
+    "can hardly wait"
    ]
   },
   {
@@ -168,13 +140,13 @@
    "pos": "verb",
    "ipa": "/ˈrekəɡnaɪz/",
    "vi": "nhận ra",
-   "explain": "Nhìn hoặc nghe thấy mà biết đó là ai hay là cái gì.",
-   "example": "I didn't recognize your voice on the phone.",
-   "exampleVi": "Mình không nhận ra giọng bạn qua điện thoại.",
+   "explain": "Nhận ra người hoặc vật mình từng biết; tiếng Anh-Anh viết 'recognise'.",
+   "example": "I hardly recognized you with short hair!",
+   "exampleVi": "Bạn để tóc ngắn làm mình suýt không nhận ra!",
    "collocations": [
     "recognize someone",
-    "hardly recognize",
-    "recognize a voice"
+    "recognize a voice",
+    "barely recognize"
    ]
   },
   {
@@ -182,9 +154,9 @@
    "pos": "verb",
    "ipa": "/kwɪt/",
    "vi": "nghỉ (việc), bỏ",
-   "explain": "Tự mình thôi làm một công việc hoặc bỏ một thói quen.",
-   "example": "She quit her job to travel around Asia.",
-   "exampleVi": "Cô ấy nghỉ việc để đi du lịch vòng quanh châu Á.",
+   "explain": "Quá khứ vẫn là 'quit'; 'quit a job' là nghỉ việc, 'quit smoking' là bỏ thuốc.",
+   "example": "No, I quit last year.",
+   "exampleVi": "Không, năm ngoái mình nghỉ rồi.",
    "collocations": [
     "quit a job",
     "quit smoking",
@@ -192,59 +164,171 @@
    ]
   },
   {
-   "w": "fell in love with",
-   "pos": "phrase",
-   "ipa": "/fel ɪn ˈlʌv wɪð/",
-   "vi": "mê, yêu thích (quá khứ của fall in love with)",
-   "explain": "Bắt đầu rất yêu thích một người, một nơi hay một việc gì đó.",
-   "example": "We visited Da Lat once and fell in love with the city.",
-   "exampleVi": "Tụi mình đi Đà Lạt một lần là mê thành phố đó luôn.",
+   "w": "seriously",
+   "pos": "adverb",
+   "ipa": "/ˈsɪriəsli/",
+   "vi": "thật á?, nghiêm túc đấy à?",
+   "explain": "Đứng một mình như câu hỏi để tỏ ý ngạc nhiên, không tin.",
+   "example": "Seriously?",
+   "exampleVi": "Thật á?",
    "collocations": [
-    "fall in love with a place",
-    "fell in love with music",
-    "fall in love at first sight"
+    "Seriously?",
+    "take it seriously",
+    "seriously ill"
    ]
   },
   {
-   "w": "Good for you",
-   "pos": "phrase",
-   "ipa": "/ˈɡʊd fər juː/",
-   "vi": "hay quá, mừng cho bạn",
-   "explain": "Câu khen và chúc mừng khi ai đó làm được điều tốt cho bản thân.",
-   "example": "You go running every morning now? Good for you!",
-   "exampleVi": "Giờ sáng nào bạn cũng chạy bộ à? Hay quá!",
+   "w": "boil",
+   "pos": "verb",
+   "ipa": "/bɔɪl/",
+   "vi": "luộc, đun sôi",
+   "explain": "Dùng cho trứng, nước, rau; 'boiled egg' là trứng luộc.",
+   "example": "You couldn't even boil an egg at university!",
+   "exampleVi": "Hồi đại học bạn còn không biết luộc trứng mà!",
    "collocations": [
-    "Good for you!",
-    "good for her",
-    "good for him"
+    "boil an egg",
+    "boil water",
+    "boiled eggs"
+   ]
+  },
+  {
+   "w": "pay",
+   "pos": "noun",
+   "ipa": "/peɪ/",
+   "vi": "tiền lương",
+   "explain": "Danh từ 'pay' là tiền lương nói chung; 'salary' là lương tháng cố định.",
+   "example": "The pay isn't great, but I'm much happier.",
+   "exampleVi": "Lương không cao, nhưng mình vui hơn nhiều.",
+   "collocations": [
+    "good pay",
+    "the pay is low",
+    "pay rise"
+   ]
+  },
+  {
+   "w": "properly",
+   "pos": "adverb",
+   "ipa": "/ˈprɑːpərli/",
+   "vi": "đàng hoàng, cho đã",
+   "explain": "Làm việc gì đúng cách, đầy đủ, không qua loa.",
+   "example": "We should catch up properly.",
+   "exampleVi": "Tụi mình phải ngồi nói chuyện cho đã mới được.",
+   "collocations": [
+    "do it properly",
+    "eat properly",
+    "work properly"
+   ]
+  },
+  {
+   "w": "long time no see",
+   "pos": "expression",
+   "ipa": "/ˌlɔːŋ taɪm noʊ ˈsiː/",
+   "vi": "lâu quá không gặp",
+   "explain": "Câu chào thân mật khi gặp lại người quen sau thời gian dài.",
+   "example": "Jenny! Wow, long time no see!",
+   "exampleVi": "Jenny! Trời, lâu quá không gặp!",
+   "collocations": [
+    "It's been a while",
+    "It's been ages",
+    "Nice to see you again"
+   ]
+  },
+  {
+   "w": "How have you been?",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ həv juː ˈbɪn/",
+   "vi": "dạo này bạn thế nào?",
+   "explain": "Hỏi thăm khoảng thời gian không gặp, khác 'How are you?' chỉ hỏi hiện tại.",
+   "example": "How have you been?",
+   "exampleVi": "Dạo này bạn thế nào?",
+   "collocations": [
+    "How are things?",
+    "How's it going?",
+    "What have you been up to?"
+   ]
+  },
+  {
+   "w": "took a course",
+   "pos": "collocation",
+   "ipa": "/ˈtʊk ə ˈkɔːrs/",
+   "vi": "đi học một khóa",
+   "explain": "'Take a course/class' là tham gia khóa học; không dùng 'learn a course'.",
+   "example": "I took a course, and I fell in love with it.",
+   "exampleVi": "Mình đi học một khóa, rồi mê luôn.",
+   "collocations": [
+    "take a course",
+    "take a cooking class",
+    "sign up for a course"
+   ]
+  },
+  {
+   "w": "fell in love with",
+   "pos": "idiom",
+   "ipa": "/ˈfel ɪn ˈlʌv wɪð/",
+   "vi": "mê, yêu thích (một việc)",
+   "explain": "Không chỉ dùng cho người, còn cho sở thích, nơi chốn; quá khứ của 'fall in love with'.",
+   "example": "I took a course, and I fell in love with it.",
+   "exampleVi": "Mình đi học một khóa, rồi mê luôn.",
+   "collocations": [
+    "fall in love with cooking",
+    "fall in love with a city",
+    "love at first sight"
+   ]
+  },
+  {
+   "w": "Good for you!",
+   "pos": "response",
+   "ipa": "/ˈɡʊd fər juː/",
+   "vi": "hay quá!, mừng cho bạn!",
+   "explain": "Câu khen, chúc mừng khi ai đó làm được điều tốt cho bản thân.",
+   "example": "Good for you!",
+   "exampleVi": "Hay quá!",
+   "collocations": [
+    "Well done!",
+    "Good for him",
+    "That's great!"
    ]
   },
   {
    "w": "got married",
-   "pos": "phrase",
-   "ipa": "/ɡɑːt ˈmerid/",
+   "pos": "collocation",
+   "ipa": "/ˌɡɑːt ˈmerid/",
    "vi": "đã cưới, kết hôn",
-   "explain": "Cách nói thông dụng của việc kết hôn trong quá khứ.",
-   "example": "My brother got married last month in the countryside.",
-   "exampleVi": "Anh trai mình cưới vợ tháng trước ở quê.",
+   "explain": "'Get married' chỉ hành động cưới; 'be married' là tình trạng đã kết hôn.",
+   "example": "But I got married in March!",
+   "exampleVi": "Nhưng mình cưới hồi tháng Ba rồi!",
    "collocations": [
     "get married",
-    "got married last year",
-    "just got married"
+    "be married to",
+    "get engaged"
    ]
   },
   {
    "w": "catch up",
    "pos": "phrasal verb",
    "ipa": "/ˌkætʃ ˈʌp/",
-   "vi": "gặp nói chuyện, cập nhật tin tức",
-   "explain": "Gặp lại ai đó để kể cho nhau nghe chuyện đã xảy ra từ lần trước.",
-   "example": "Let's meet for lunch and catch up next week.",
-   "exampleVi": "Tuần sau tụi mình đi ăn trưa rồi kể chuyện nhau nghe nhé.",
+   "vi": "gặp nói chuyện, cập nhật tình hình",
+   "explain": "Với bạn bè là gặp để kể cho nhau chuyện dạo này; 'catch up with work' là làm bù việc.",
+   "example": "We should catch up properly.",
+   "exampleVi": "Tụi mình phải ngồi nói chuyện cho đã mới được.",
    "collocations": [
-    "catch up with a friend",
+    "catch up with friends",
     "catch up over coffee",
-    "catch up properly"
+    "catch up on work"
+   ]
+  },
+  {
+   "w": "Deal",
+   "pos": "response",
+   "ipa": "/diːl/",
+   "vi": "chốt!, nhất trí!",
+   "explain": "Câu đồng ý ngắn gọn, thân mật với đề nghị của người kia.",
+   "example": "Deal.",
+   "exampleVi": "Chốt.",
+   "collocations": [
+    "It's a deal",
+    "Deal!",
+    "Okay, you're on"
    ]
   }
  ],

@@ -144,85 +144,73 @@
  ],
  "vocab": [
   {
-   "w": "cap",
+   "w": "redemptions",
    "pos": "noun",
-   "ipa": "/kæp/",
-   "vi": "mức trần, giới hạn tối đa",
-   "explain": "Con số tối đa không được vượt quá, ví dụ số lượt dùng mã giảm giá.",
-   "example": "We put a cap of five hundred requests per minute on each API key.",
-   "exampleVi": "Tụi mình đặt mức trần năm trăm request mỗi phút cho mỗi API key.",
+   "ipa": "/rɪˈdempʃənz/",
+   "vi": "lượt dùng (mã khuyến mãi), lượt đổi mã",
+   "explain": "'redeem a code/voucher' là dùng mã để nhận ưu đãi; nghĩa khác của 'redemption' là sự chuộc lỗi.",
+   "example": "Grace, marketing just told me the welcome-back promo was limited to a thousand redemptions, and we've recorded one thousand and thirteen.",
+   "exampleVi": "Grace, bên marketing vừa báo là chương trình khuyến mãi welcome-back bị giới hạn một nghìn lượt dùng, mà mình đã ghi nhận một nghìn không trăm mười ba lượt.",
    "collocations": [
-    "a hard cap",
-    "put a cap on",
-    "raise the cap"
+    "redeem a voucher",
+    "redeem points",
+    "a redemption limit"
    ]
   },
   {
-   "w": "walk me through",
-   "pos": "phrasal verb",
-   "ipa": "/wɑːk miː θruː/",
-   "vi": "giải thích cho tôi từng bước",
-   "explain": "Nhờ ai đó trình bày chi tiết một quy trình hoặc đoạn code.",
-   "example": "Can you walk me through how the token refresh works?",
-   "exampleVi": "Bạn giải thích cho mình từng bước cách refresh token hoạt động được không?",
+   "w": "assumed",
+   "pos": "verb",
+   "ipa": "/əˈsuːmd/",
+   "vi": "cứ tưởng, đã giả định",
+   "explain": "Tin điều gì là đúng mà không kiểm tra; 'I assumed…' hay dùng khi thừa nhận mình hiểu sai.",
+   "example": "I assumed the transaction would protect us.",
+   "exampleVi": "Mình cứ tưởng transaction sẽ bảo vệ mình.",
    "collocations": [
-    "walk me through it",
-    "walk someone through the code"
-   ]
-  },
-  {
-   "w": "isolation level",
-   "pos": "noun phrase",
-   "ipa": "/ˌaɪsəˈleɪʃən ˈlevəl/",
-   "vi": "mức cô lập transaction",
-   "explain": "Quy định một transaction thấy được bao nhiêu thay đổi của các transaction chạy song song.",
-   "example": "We raised the isolation level only for the reporting job that needs a consistent view.",
-   "exampleVi": "Tụi mình chỉ tăng mức cô lập cho job báo cáo cần một góc nhìn nhất quán.",
-   "collocations": [
-    "set the isolation level",
-    "default isolation level",
-    "higher isolation level"
+    "I assumed that",
+    "assume the worst",
+    "don't assume"
    ]
   },
   {
    "w": "snapshot",
    "pos": "noun",
    "ipa": "/ˈsnæpʃɑːt/",
-   "vi": "ảnh chụp dữ liệu",
-   "explain": "Trạng thái dữ liệu tại một thời điểm mà transaction nhìn thấy.",
-   "example": "The export reads from a single snapshot, so totals always match the details.",
-   "exampleVi": "Bản export đọc từ một snapshot duy nhất, nên tổng số luôn khớp với chi tiết.",
+   "vi": "snapshot, ảnh chụp dữ liệu tại một thời điểm",
+   "explain": "Bản nhìn dữ liệu cố định mà transaction thấy suốt quá trình chạy; nghĩa đời thường là ảnh chụp nhanh.",
+   "example": "In Postgres, Repeatable Read gives each transaction a stable snapshot, but the two transactions insert different rows, so nothing conflicts.",
+   "exampleVi": "Trong Postgres, Repeatable Read cho mỗi transaction một snapshot ổn định, nhưng hai transaction insert hai dòng khác nhau, nên không có gì xung đột cả.",
    "collocations": [
-    "a consistent snapshot",
-    "take a snapshot",
-    "snapshot isolation"
+    "a stable snapshot",
+    "a database snapshot",
+    "take a snapshot"
    ]
   },
   {
-   "w": "write skew",
-   "pos": "noun phrase",
-   "ipa": "/raɪt skjuː/",
-   "vi": "write skew, lệch do ghi song song",
-   "explain": "Hai transaction đọc cùng dữ liệu, mỗi bên ghi vào dòng khác nhau, và kết quả chung vi phạm một quy tắc.",
-   "example": "Write skew let two doctors go off call at the same time, leaving nobody on duty.",
-   "exampleVi": "Write skew khiến hai bác sĩ cùng nghỉ trực một lúc, không còn ai trực.",
+   "w": "express",
+   "pos": "verb",
+   "ipa": "/ɪkˈspres/",
+   "vi": "diễn tả, thể hiện",
+   "explain": "Ở đây là một quy tắc có thể viết thành ràng buộc hay không; thường gặp: express an opinion, express concern.",
+   "example": "But no constraint can express a limit of a thousand rows.",
+   "exampleVi": "Nhưng không constraint nào diễn tả được giới hạn một nghìn dòng.",
    "collocations": [
-    "a write skew anomaly",
-    "prevent write skew",
-    "classic write skew"
+    "express a rule",
+    "express concern",
+    "express an opinion"
    ]
   },
   {
-   "w": "serialization failure",
-   "pos": "noun phrase",
-   "ipa": "/ˌsɪriələˈzeɪʃən ˈfeɪljər/",
-   "vi": "lỗi tuần tự hóa transaction",
-   "explain": "Lỗi database trả về khi không thể đảm bảo kết quả như chạy tuần tự; ứng dụng cần chạy lại transaction.",
-   "example": "The dashboard shows a small spike in serialization failures during the morning rush.",
-   "exampleVi": "Dashboard cho thấy lỗi tuần tự hóa tăng nhẹ vào giờ cao điểm buổi sáng.",
+   "w": "aborts",
+   "pos": "verb",
+   "ipa": "/əˈbɔːrts/",
+   "vi": "hủy giữa chừng (transaction)",
+   "explain": "Dừng và hủy một thao tác đang chạy, mọi thay đổi bị bỏ; trang trọng và kỹ thuật hơn 'cancel'.",
+   "example": "It tracks read and write dependencies, and if the result might not match any serial order, it aborts one transaction with a serialization failure.",
+   "exampleVi": "Nó theo dõi các phụ thuộc đọc ghi, và nếu kết quả có thể không khớp với bất kỳ thứ tự tuần tự nào, nó sẽ hủy một transaction với lỗi serialization failure.",
    "collocations": [
-    "handle a serialization failure",
-    "retry on serialization failure"
+    "abort a transaction",
+    "abort the mission",
+    "abort on error"
    ]
   },
   {
@@ -230,11 +218,12 @@
    "pos": "adjective",
    "ipa": "/duːmd/",
    "vi": "chắc chắn thất bại",
-   "explain": "Không còn cách nào thành công nữa.",
-   "example": "Once the connection dropped, the upload was doomed, so we restart it from the last chunk.",
-   "exampleVi": "Khi mất kết nối là lần upload đó chắc chắn thất bại, nên tụi mình chạy lại từ đoạn cuối.",
+   "explain": "Nhấn mạnh việc kết cục xấu là không tránh được; 'doomed to fail' là định sẵn thất bại.",
+   "example": "Inside it, we'd be retrying in a transaction that's already doomed.",
+   "exampleVi": "Nếu ở bên trong thì mình đang retry trong một transaction đã chắc chắn thất bại rồi.",
    "collocations": [
     "doomed to fail",
+    "a doomed project",
     "already doomed"
    ]
   },
@@ -242,27 +231,126 @@
    "w": "jitter",
    "pos": "noun",
    "ipa": "/ˈdʒɪtər/",
-   "vi": "độ trễ ngẫu nhiên",
-   "explain": "Một khoảng chờ ngẫu nhiên thêm vào giữa các lần retry để các client không thử lại cùng lúc.",
-   "example": "Add jitter to the backoff, or every client will retry at exactly the same second.",
-   "exampleVi": "Thêm độ trễ ngẫu nhiên vào backoff, không thì mọi client sẽ retry đúng cùng một giây.",
+   "vi": "jitter, độ trễ ngẫu nhiên thêm vào",
+   "explain": "Thêm thời gian chờ ngẫu nhiên khi retry để các request không cùng thử lại một lúc; trong mạng là độ dao động độ trễ.",
+   "example": "Wrap the call from outside, three attempts with a bit of jitter.",
+   "exampleVi": "Bọc lời gọi từ bên ngoài, ba lần thử kèm một chút jitter.",
    "collocations": [
     "add jitter",
     "backoff with jitter",
-    "random jitter"
+    "network jitter"
+   ]
+  },
+  {
+   "w": "cap",
+   "pos": "noun",
+   "ipa": "/kæp/",
+   "vi": "mức trần, giới hạn tối đa",
+   "explain": "Giới hạn trên của số lượng hay chi phí; động từ 'cap at'. Nghĩa đời thường là mũ lưỡi trai, nắp.",
+   "example": "And a concurrency test that fires two hundred parallel redemptions at a cap of fifty.",
+   "exampleVi": "Thêm một concurrency test bắn hai trăm lượt đổi mã song song vào giới hạn năm mươi.",
+   "collocations": [
+    "a cap of fifty",
+    "a price cap",
+    "capped at"
+   ]
+  },
+  {
+   "w": "Walk me through",
+   "pos": "phrasal verb",
+   "ipa": "/wɔːk miː θruː/",
+   "vi": "giải thích cho mình từng bước",
+   "explain": "Lời đề nghị ai đó trình bày chi tiết, lần lượt từng bước một quy trình hay đoạn code.",
+   "example": "Walk me through the redemption code.",
+   "exampleVi": "Bạn nói mình nghe từng bước code xử lý đổi mã đi.",
+   "collocations": [
+    "walk me through it",
+    "walk through the code",
+    "talk me through"
+   ]
+  },
+  {
+   "w": "isolation level",
+   "pos": "collocation",
+   "ipa": "/ˌaɪsəˈleɪʃən ˈlevəl/",
+   "vi": "isolation level, mức cô lập transaction",
+   "explain": "Quy định một transaction thấy thay đổi của transaction khác tới đâu: Read Committed, Repeatable Read, Serializable.",
+   "example": "And the isolation level?",
+   "exampleVi": "Còn isolation level thì sao?",
+   "collocations": [
+    "set the isolation level",
+    "Read Committed",
+    "Serializable isolation"
+   ]
+  },
+  {
+   "w": "room left",
+   "pos": "collocation",
+   "ipa": "/ruːm left/",
+   "vi": "còn chỗ, còn suất",
+   "explain": "'room' ở đây là không gian, khả năng chứa (không đếm được); 'no room left' là hết chỗ.",
+   "example": "Near the end, several requests counted at the same moment, all saw room left, and all inserted.",
+   "exampleVi": "Gần cuối đợt, nhiều request cùng đếm một lúc, đều thấy còn chỗ, và đều insert.",
+   "collocations": [
+    "room left",
+    "no room for error",
+    "make room for"
+   ]
+  },
+  {
+   "w": "write skew",
+   "pos": "collocation",
+   "ipa": "/raɪt skjuː/",
+   "vi": "write skew, lỗi do hai transaction cùng đọc rồi ghi dòng khác nhau",
+   "explain": "Mỗi transaction đều hợp lệ khi xét riêng, nhưng gộp lại vi phạm một quy tắc chung (như vượt giới hạn).",
+   "example": "It's a write skew.",
+   "exampleVi": "Đây là write skew.",
+   "collocations": [
+    "a write skew",
+    "a lost update",
+    "a race condition"
+   ]
+  },
+  {
+   "w": "serialization failure",
+   "pos": "collocation",
+   "ipa": "/ˌsɪriələˈzeɪʃən ˈfeɪljər/",
+   "vi": "serialization failure, lỗi không thể tuần tự hóa transaction",
+   "explain": "Lỗi Postgres trả về ở mức Serializable (SQL state 40001); cách xử lý đúng là chạy lại transaction.",
+   "example": "It tracks read and write dependencies, and if the result might not match any serial order, it aborts one transaction with a serialization failure.",
+   "exampleVi": "Nó theo dõi các phụ thuộc đọc ghi, và nếu kết quả có thể không khớp với bất kỳ thứ tự tuần tự nào, nó sẽ hủy một transaction với lỗi serialization failure.",
+   "collocations": [
+    "a serialization failure",
+    "retry on failure",
+    "SQL state 40001"
    ]
   },
   {
    "w": "to be safe",
    "pos": "expression",
-   "ipa": "/tə biː seɪf/",
+   "ipa": "/tuː biː seɪf/",
    "vi": "cho chắc ăn",
-   "explain": "Làm thêm một việc để phòng rủi ro, dù có thể không cần.",
-   "example": "Let's take a backup before the upgrade, just to be safe.",
-   "exampleVi": "Mình backup trước khi nâng cấp nhé, cho chắc ăn.",
+   "explain": "Làm thêm điều gì để phòng rủi ro, đôi khi là thừa; 'just to be safe' rất phổ biến.",
+   "example": "Shouldn't we just make the whole service Serializable, to be safe?",
+   "exampleVi": "Hay mình cho cả service chạy Serializable luôn cho chắc?",
    "collocations": [
     "just to be safe",
-    "to be on the safe side"
+    "better safe than sorry",
+    "play it safe"
+   ]
+  },
+  {
+   "w": "pair with",
+   "pos": "phrasal verb",
+   "ipa": "/per wɪð/",
+   "vi": "ngồi làm cùng (pair programming)",
+   "explain": "'pair with someone' là hai người cùng làm một việc trên một máy; danh từ 'pair programming'.",
+   "example": "I'll pair with QA on that test today.",
+   "exampleVi": "Hôm nay mình sẽ ngồi cùng QA viết test đó.",
+   "collocations": [
+    "pair with a colleague",
+    "pair programming",
+    "pair on a bug"
    ]
   }
  ],

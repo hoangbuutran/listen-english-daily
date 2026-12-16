@@ -145,101 +145,185 @@
  ],
  "vocab": [
   {
-   "w": "walk me through",
-   "pos": "phrasal verb",
-   "ipa": "/wɔːk miː θruː/",
-   "vi": "giải thích từng bước cho tôi",
-   "explain": "Đề nghị ai đó trình bày lần lượt từng bước suy nghĩ hoặc thao tác.",
-   "example": "Can you walk me through how the retry logic works?",
-   "exampleVi": "Bạn giải thích từng bước cho mình cách logic retry hoạt động được không?",
-   "collocations": [
-    "walk me through the code",
-    "walk me through your reasoning",
-    "walk someone through"
-   ]
-  },
-  {
    "w": "symptom",
    "pos": "noun",
    "ipa": "/ˈsɪmptəm/",
-   "vi": "triệu chứng",
-   "explain": "Dấu hiệu nhìn thấy được của một vấn đề, chưa phải là nguyên nhân gốc.",
-   "example": "Slow pages are only a symptom; the real problem is lock contention.",
-   "exampleVi": "Trang chậm chỉ là triệu chứng; vấn đề thật là tranh chấp lock.",
+   "vi": "triệu chứng, biểu hiện bên ngoài của lỗi",
+   "explain": "Dùng khi phân biệt hiện tượng quan sát được với nguyên nhân gốc (root cause); ngoài IT là triệu chứng bệnh.",
+   "example": "That's the symptom, sure.",
+   "exampleVi": "Đó là triệu chứng thôi.",
    "collocations": [
-    "treat the symptom",
     "a symptom of",
-    "symptom, not the cause"
+    "treat the symptom",
+    "the root cause, not the symptom"
    ]
   },
   {
-   "w": "idle in transaction",
-   "pos": "phrase",
-   "ipa": "/ˈaɪdəl ɪn trænˈzækʃən/",
-   "vi": "trạng thái idle in transaction",
-   "explain": "Trạng thái của session Postgres đang mở transaction nhưng không chạy query nào.",
-   "example": "Sessions that stay idle in transaction can also block vacuum.",
-   "exampleVi": "Những session nằm ở trạng thái idle in transaction lâu cũng có thể cản trở vacuum.",
+   "w": "refuse",
+   "pos": "verb",
+   "ipa": "/rɪˈfjuːz/",
+   "vi": "từ chối (không nhận thêm connection)",
+   "explain": "Hay dùng cho server/database không chấp nhận kết nối: 'connection refused'.",
+   "example": "So the database would start refusing connections long before the pools were full.",
+   "exampleVi": "Vậy là database sẽ từ chối connection từ rất lâu trước khi các pool đầy.",
    "collocations": [
-    "sessions idle in transaction",
-    "stuck idle in transaction",
-    "idle in transaction timeout"
+    "refuse connections",
+    "connection refused",
+    "refuse to start"
    ]
   },
   {
-   "w": "checked out",
-   "pos": "phrasal verb (passive)",
-   "ipa": "/tʃekt aʊt/",
-   "vi": "được lấy ra khỏi pool",
-   "explain": "Connection đã được một thread mượn từ pool và chưa trả lại.",
-   "example": "Every connection checked out of the pool must be closed in a finally block.",
-   "exampleVi": "Mỗi connection được lấy ra khỏi pool đều phải được đóng trong khối finally.",
+   "w": "pending",
+   "pos": "adjective",
+   "ipa": "/ˈpendɪŋ/",
+   "vi": "đang chờ xử lý (pending)",
+   "explain": "Chỉ request, order hay việc chưa xong, còn đang đợi; dev Việt thường giữ nguyên 'pending'.",
+   "example": "Active connections are stuck at ten, and pending requests go up to about sixty.",
+   "exampleVi": "Số connection active kẹt ở mười, còn số request pending lên tới khoảng sáu mươi.",
    "collocations": [
-    "checked out of the pool",
-    "connections checked out",
-    "check out a connection"
+    "pending requests",
+    "pending approval",
+    "save as pending"
    ]
   },
   {
-   "w": "leak detection",
-   "pos": "noun phrase",
-   "ipa": "/liːk dɪˈtekʃən/",
-   "vi": "phát hiện rò rỉ connection",
-   "explain": "Tính năng của Hikari log stack trace khi một connection bị giữ lâu hơn ngưỡng cho phép.",
-   "example": "Leak detection is noisy in production, so we only enable it on staging.",
-   "exampleVi": "Leak detection gây nhiều log trên production, nên tụi mình chỉ bật trên staging.",
+   "w": "idle",
+   "pos": "adjective",
+   "ipa": "/ˈaɪdl/",
+   "vi": "nằm không, không làm gì (idle)",
+   "explain": "Mô tả tài nguyên đang được giữ nhưng không hoạt động; 'idle in transaction' là trạng thái session của Postgres.",
+   "example": "That call takes up to four seconds at peak, and the connection sits idle meanwhile.",
+   "exampleVi": "Lời gọi đó mất tới bốn giây lúc cao điểm, và connection cứ nằm không suốt thời gian đó.",
    "collocations": [
-    "turn on leak detection",
-    "leak detection threshold",
-    "leak detection warning"
+    "sit idle",
+    "idle in transaction",
+    "idle connections"
+   ]
+  },
+  {
+   "w": "threshold",
+   "pos": "noun",
+   "ipa": "/ˈθreʃhoʊld/",
+   "vi": "ngưỡng",
+   "explain": "Giá trị mốc để bật cảnh báo hay ghi log; hay đi với alert, timeout, leak detection.",
+   "example": "I actually turned on leak detection on staging yesterday, with a two-second threshold.",
+   "exampleVi": "Thật ra hôm qua em đã bật leak detection trên staging với ngưỡng hai giây.",
+   "collocations": [
+    "a two-second threshold",
+    "alert threshold",
+    "exceed the threshold"
    ]
   },
   {
    "w": "idempotency key",
-   "pos": "noun phrase",
-   "ipa": "/ˌaɪdəmˈpoʊtənsi kiː/",
-   "vi": "khóa idempotency",
-   "explain": "Một giá trị duy nhất gửi kèm request để phía nhận biết đó là request lặp lại và không xử lý hai lần.",
-   "example": "The payment API returns the original result when it sees the same idempotency key.",
-   "exampleVi": "API thanh toán trả lại kết quả ban đầu khi nhận được cùng một idempotency key.",
+   "pos": "noun",
+   "ipa": "/ˌaɪdemˈpoʊtənsi kiː/",
+   "vi": "idempotency key, khoá chống xử lý trùng",
+   "explain": "Mã gửi kèm request để bên nhận biết đó là lần gửi lại, nhờ vậy retry không tạo giao dịch thứ hai.",
+   "example": "Send the order ID as the idempotency key, so a retry never charges anyone twice.",
+   "exampleVi": "Gửi order ID làm idempotency key, để retry không bao giờ trừ tiền ai hai lần.",
    "collocations": [
     "send an idempotency key",
-    "use the order ID as an idempotency key",
-    "idempotency key header"
+    "idempotent request",
+    "idempotency check"
+   ]
+  },
+  {
+   "w": "rework",
+   "pos": "verb",
+   "ipa": "/ˌriːˈwɜːrk/",
+   "vi": "làm lại, sửa lại (PR, thiết kế)",
+   "explain": "Dùng khi phải sửa đáng kể một việc đã làm, thường sau review; danh từ 'rework' là phần việc phải làm lại.",
+   "example": "I'll rework the PR and rerun the morning load test before we merge.",
+   "exampleVi": "Em sẽ làm lại PR và chạy lại load test buổi sáng trước khi merge.",
+   "collocations": [
+    "rework the PR",
+    "rework the design",
+    "a lot of rework"
+   ]
+  },
+  {
+   "w": "walk me through",
+   "pos": "phrasal verb",
+   "ipa": "/wɔːk miː θruː/",
+   "vi": "giải thích cho tôi từng bước",
+   "explain": "Lịch sự, hay dùng trong review hay họp khi muốn người kia trình bày lý do hoặc quy trình.",
+   "example": "Can you walk me through the reasoning?",
+   "exampleVi": "Em giải thích cho chị lý do được không?",
+   "collocations": [
+    "walk me through the code",
+    "walk someone through a process",
+    "walk through the steps"
+   ]
+  },
+  {
+   "w": "checked out",
+   "pos": "collocation",
+   "ipa": "/tʃekt aʊt/",
+   "vi": "đã được lấy ra (khỏi pool)",
+   "explain": "Thuật ngữ pool: connection 'checked out' là đang bị một thread mượn; ngoài đời 'check out' là trả phòng hoặc xem thử.",
+   "example": "The connections are checked out, but nobody's running queries on them.",
+   "exampleVi": "Connection đã được lấy ra khỏi pool, nhưng chẳng ai chạy query trên đó.",
+   "collocations": [
+    "check out a connection",
+    "return to the pool",
+    "checked-out connections"
+   ]
+  },
+  {
+   "w": "leak detection",
+   "pos": "collocation",
+   "ipa": "/liːk dɪˈtekʃn/",
+   "vi": "leak detection, phát hiện rò rỉ connection",
+   "explain": "Tính năng của Hikari: log stack trace khi một connection bị giữ lâu hơn ngưỡng cho phép.",
+   "example": "I actually turned on leak detection on staging yesterday, with a two-second threshold.",
+   "exampleVi": "Thật ra hôm qua em đã bật leak detection trên staging với ngưỡng hai giây.",
+   "collocations": [
+    "turn on leak detection",
+    "connection leak",
+    "memory leak"
+   ]
+  },
+  {
+   "w": "There it is.",
+   "pos": "expression",
+   "ipa": "/ðer ɪt ɪz/",
+   "vi": "Thủ phạm đây rồi / Đây rồi.",
+   "explain": "Nói khi vừa tìm ra nguyên nhân hay thứ đang tìm; giọng thân mật, hay gặp khi debug chung.",
+   "example": "There it is.",
+   "exampleVi": "Thủ phạm đây rồi.",
+   "collocations": [
+    "there it is",
+    "found it",
+    "that's the culprit"
+   ]
+  },
+  {
+   "w": "move the payment call out of",
+   "pos": "sentence pattern",
+   "ipa": "/muːv ðə ˈpeɪmənt kɔːl aʊt əv/",
+   "vi": "chuyển lời gọi thanh toán ra khỏi (transaction)",
+   "explain": "Mẫu 'move X out of Y' dùng khi tái cấu trúc code: đưa một đoạn xử lý ra ngoài phạm vi khác.",
+   "example": "So I move the payment call out of the transaction?",
+   "exampleVi": "Vậy em chuyển lời gọi payment ra ngoài transaction ạ?",
+   "collocations": [
+    "move X out of the transaction",
+    "move the logic into a service",
+    "pull it out of the loop"
    ]
   },
   {
    "w": "failing fast",
-   "pos": "phrase",
+   "pos": "idiom",
    "ipa": "/ˈfeɪlɪŋ fæst/",
-   "vi": "báo lỗi sớm",
-   "explain": "Trả lỗi ngay khi biết không thể xử lý, thay vì để request chờ lâu rồi mới thất bại.",
-   "example": "Failing fast lets the client retry another instance right away.",
-   "exampleVi": "Báo lỗi sớm giúp client retry sang instance khác ngay lập tức.",
+   "vi": "báo lỗi sớm thay vì chờ lâu",
+   "explain": "Nguyên tắc thiết kế: thà trả lỗi ngay còn hơn để request treo và dồn lại.",
+   "example": "Failing fast beats requests piling up.",
+   "exampleVi": "Báo lỗi nhanh còn hơn để request dồn ứ.",
    "collocations": [
-    "failing fast is better",
-    "prefer failing fast",
-    "fail fast on timeout"
+    "fail fast",
+    "fail-fast behavior",
+    "fail early"
    ]
   },
   {
@@ -247,27 +331,27 @@
    "pos": "phrasal verb",
    "ipa": "/ˈpaɪlɪŋ ʌp/",
    "vi": "dồn ứ, chất đống",
-   "explain": "Ngày càng nhiều việc tích tụ lại mà không được xử lý kịp.",
-   "example": "Messages were piling up in the queue because the consumer had crashed.",
-   "exampleVi": "Message dồn ứ trong queue vì consumer đã bị crash.",
+   "explain": "Dùng cho request, việc, tin nhắn… cứ tích tụ lại mà không xử lý kịp.",
+   "example": "Failing fast beats requests piling up.",
+   "exampleVi": "Báo lỗi nhanh còn hơn để request dồn ứ.",
    "collocations": [
-    "requests piling up",
-    "work piling up",
-    "keep piling up"
+    "requests pile up",
+    "work is piling up",
+    "pile-up of messages"
    ]
   },
   {
-   "w": "rework",
-   "pos": "verb",
-   "ipa": "/ˌriːˈwɝːk/",
-   "vi": "làm lại, sửa lại",
-   "explain": "Thay đổi đáng kể một phần việc đã làm sau khi nhận góp ý.",
-   "example": "I had to rework the migration after the review comments.",
-   "exampleVi": "Mình phải làm lại migration sau các góp ý review.",
+   "w": "Got it.",
+   "pos": "response",
+   "ipa": "/ˈɡɑːt ɪt/",
+   "vi": "Em hiểu rồi.",
+   "explain": "Câu đáp ngắn, thân mật khi đã nắm được yêu cầu; trang trọng hơn thì nói 'Understood'.",
+   "example": "Got it.",
+   "exampleVi": "Em hiểu rồi.",
    "collocations": [
-    "rework the PR",
-    "rework the design",
-    "needs some rework"
+    "got it",
+    "understood",
+    "makes sense"
    ]
   }
  ],

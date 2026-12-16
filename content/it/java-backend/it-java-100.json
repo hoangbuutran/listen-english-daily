@@ -143,122 +143,213 @@
  ],
  "vocab": [
   {
-   "w": "stalled",
+   "w": "stall",
    "pos": "verb",
-   "ipa": "/stɑːld/",
-   "vi": "bị đình trệ, đứng yên",
-   "explain": "Một dự án hay công việc dừng lại, không tiến triển được nữa.",
-   "example": "The data migration stalled because nobody owned the legacy tables.",
-   "exampleVi": "Việc migrate dữ liệu bị đình trệ vì không ai phụ trách các bảng cũ.",
+   "ipa": "/stɔːl/",
+   "vi": "bị đình trệ, chững lại",
+   "explain": "Dự án hay tiến trình dừng lại không tiến triển; nghĩa gốc là xe chết máy.",
+   "example": "Trang, you raised it after the Spring Boot three migration stalled.",
+   "exampleVi": "Trang, bạn là người nêu vấn đề này sau khi việc migrate lên Spring Boot ba bị đình trệ.",
    "collocations": [
     "the project stalled",
-    "stalled progress",
-    "get stalled"
+    "stalled migration",
+    "the engine stalled"
    ]
   },
   {
-   "w": "coordinated releases",
-   "pos": "noun phrase",
-   "ipa": "/koʊˈɔːrdəneɪtɪd rɪˈliːsɪz/",
-   "vi": "các lần release phải phối hợp cùng lúc",
-   "explain": "Nhiều service phải được release cùng nhau theo đúng thứ tự, dấu hiệu của sự phụ thuộc chặt.",
-   "example": "Coordinated releases across four teams meant every deploy needed a meeting.",
-   "exampleVi": "Release phối hợp giữa bốn team nghĩa là lần deploy nào cũng cần một cuộc họp.",
+   "w": "tweak",
+   "pos": "noun",
+   "ipa": "/twiːk/",
+   "vi": "chỉnh sửa nhỏ",
+   "explain": "Một thay đổi nhỏ để điều chỉnh; cũng là động từ \"tweak the config\".",
+   "example": "Last month, a small pricing tweak took two weeks to roll out.",
+   "exampleVi": "Tháng trước, một chỉnh sửa nhỏ về giá mà mất hai tuần mới đưa lên hết.",
    "collocations": [
-    "avoid coordinated releases",
-    "require coordinated releases"
+    "a small tweak",
+    "tweak the settings",
+    "minor tweaks"
    ]
   },
   {
-   "w": "dug out",
-   "pos": "phrasal verb",
-   "ipa": "/dʌɡ aʊt/",
-   "vi": "lục lại, tìm lại",
-   "explain": "Tìm lại một tài liệu hay thứ gì đó cũ, đã bị quên.",
-   "example": "She dug out the old load test results to compare them with the new ones.",
-   "exampleVi": "Cô ấy lục lại kết quả load test cũ để so với kết quả mới.",
+   "w": "duplication",
+   "pos": "noun",
+   "ipa": "/ˌduːplɪˈkeɪʃən/",
+   "vi": "sự trùng lặp",
+   "explain": "Code hay dữ liệu bị lặp ở nhiều nơi; nguyên tắc DRY khuyên tránh, nhưng không phải lúc nào cũng tệ.",
+   "example": "It says to share domain logic in one library to avoid duplication.",
+   "exampleVi": "Nó ghi là gom logic nghiệp vụ vào một thư viện để tránh trùng lặp.",
    "collocations": [
-    "dig out an old document",
-    "dug out the logs"
+    "avoid duplication",
+    "code duplication",
+    "duplicated code"
    ]
   },
   {
    "w": "supersede",
    "pos": "verb",
    "ipa": "/ˌsuːpərˈsiːd/",
-   "vi": "thay thế (một quyết định, tài liệu cũ)",
-   "explain": "Thay thế chính thức một thứ cũ bằng một thứ mới, thường vẫn giữ lại bản cũ để tham khảo.",
-   "example": "Version two of the API guidelines will supersede the current document in January.",
-   "exampleVi": "Phiên bản hai của hướng dẫn API sẽ thay thế tài liệu hiện tại vào tháng Một.",
+   "vi": "thay thế (quyết định, phiên bản cũ)",
+   "explain": "Một thứ mới chính thức thay thế thứ cũ; trong ADR, quyết định cũ được đánh dấu \"superseded\".",
+   "example": "The question now is whether to supersede it, not who to blame.",
+   "exampleVi": "Câu hỏi bây giờ là có nên thay thế quyết định đó không, chứ không phải đổ lỗi cho ai.",
    "collocations": [
+    "superseded by",
     "supersede a decision",
-    "superseded by"
+    "mark as superseded"
+   ]
+  },
+  {
+   "w": "mismatch",
+   "pos": "noun",
+   "ipa": "/ˈmɪsmætʃ/",
+   "vi": "sự lệch, không khớp",
+   "explain": "Hai giá trị lẽ ra phải giống nhau nhưng lại khác; cũng dùng cho \"version mismatch\", \"type mismatch\".",
+   "example": "We had a price mismatch in production last quarter.",
+   "exampleVi": "Quý trước mình đã bị lệch giá trên production.",
+   "collocations": [
+    "price mismatch",
+    "version mismatch",
+    "type mismatch"
+   ]
+  },
+  {
+   "w": "strip",
+   "pos": "verb",
+   "ipa": "/strɪp/",
+   "vi": "gỡ bỏ, tách ra khỏi",
+   "explain": "\"Strip something out of\" là lấy bỏ một phần ra; nghĩa khác là lột, cởi bỏ.",
+   "example": "Strip the persistence classes out of common-core first.",
+   "exampleVi": "Gỡ các class persistence ra khỏi common-core trước.",
+   "collocations": [
+    "strip out",
+    "strip whitespace",
+    "strip it down"
+   ]
+  },
+  {
+   "w": "unblock",
+   "pos": "verb",
+   "ipa": "/ʌnˈblɑːk/",
+   "vi": "gỡ nút thắt, giúp tiếp tục được",
+   "explain": "Gỡ trở ngại để việc hay người khác làm tiếp được; rất hay dùng trong stand-up: \"I'm blocked on...\".",
+   "example": "That unblocks the Spring Boot upgrade within one sprint.",
+   "exampleVi": "Việc đó gỡ nút thắt cho việc nâng cấp Spring Boot chỉ trong một sprint.",
+   "collocations": [
+    "unblock the team",
+    "be blocked on",
+    "a blocker"
+   ]
+  },
+  {
+   "w": "incremental",
+   "pos": "adjective",
+   "ipa": "/ˌɪŋkrəˈmentəl/",
+   "vi": "làm từng bước, tăng dần",
+   "explain": "Thay đổi từng phần nhỏ thay vì một lần lớn; giảm rủi ro khi refactor hay migrate.",
+   "example": "It's incremental, and the Spring Boot upgrade lands quickly.",
+   "exampleVi": "Nó làm từng bước, và việc nâng cấp Spring Boot xong sớm.",
+   "collocations": [
+    "incremental migration",
+    "incremental changes",
+    "incremental delivery"
+   ]
+  },
+  {
+   "w": "depend on",
+   "pos": "phrasal verb",
+   "ipa": "/dɪˈpend ɑːn/",
+   "vi": "phụ thuộc vào",
+   "explain": "Trong code là dùng một thư viện hay service khác; danh từ \"dependency\" là thành phần phụ thuộc.",
+   "example": "Nine services depend on common-core, and it still pulls in the old javax persistence classes.",
+   "exampleVi": "Có chín service phụ thuộc vào common-core, mà nó vẫn kéo theo các class javax persistence cũ.",
+   "collocations": [
+    "depend on a library",
+    "it depends on",
+    "a dependency"
+   ]
+  },
+  {
+   "w": "roll out",
+   "pos": "phrasal verb",
+   "ipa": "/roʊl ˈaʊt/",
+   "vi": "triển khai, đưa lên dần",
+   "explain": "Đưa thay đổi hay tính năng tới các môi trường, người dùng; danh từ là \"rollout\". Khác với \"roll back\".",
+   "example": "Last month, a small pricing tweak took two weeks to roll out.",
+   "exampleVi": "Tháng trước, một chỉnh sửa nhỏ về giá mà mất hai tuần mới đưa lên hết.",
+   "collocations": [
+    "roll out a feature",
+    "a gradual rollout",
+    "roll out to production"
+   ]
+  },
+  {
+   "w": "dug out",
+   "pos": "phrasal verb",
+   "ipa": "/dʌɡ ˈaʊt/",
+   "vi": "lục lại, tìm ra (tài liệu cũ)",
+   "explain": "Quá khứ của \"dig out\": tìm lại thứ bị cất lâu ngày, phải mất công tìm.",
+   "example": "I dug out the original decision record from twenty nineteen.",
+   "exampleVi": "Mình đã lục lại decision record gốc từ năm hai nghìn mười chín.",
+   "collocations": [
+    "dig out an old email",
+    "dig up",
+    "dig out the logs"
+   ]
+  },
+  {
+   "w": "back then",
+   "pos": "phrase",
+   "ipa": "/bæk ðen/",
+   "vi": "hồi đó",
+   "explain": "Chỉ một thời điểm trong quá khứ, thường để so sánh với hiện tại.",
+   "example": "Back then we had two services and one team.",
+   "exampleVi": "Hồi đó mình chỉ có hai service và một team.",
+   "collocations": [
+    "back in the day",
+    "at that time",
+    "back then, we..."
    ]
   },
   {
    "w": "break up",
    "pos": "phrasal verb",
-   "ipa": "/breɪk ʌp/",
+   "ipa": "/breɪk ˈʌp/",
    "vi": "tách nhỏ ra",
-   "explain": "Chia một thứ lớn thành nhiều phần nhỏ hơn, độc lập hơn.",
-   "example": "We plan to break up the reporting module into three smaller services.",
-   "exampleVi": "Tụi mình dự định tách module báo cáo thành ba service nhỏ hơn.",
+   "explain": "Chia một khối lớn thành nhiều phần; nghĩa thường gặp khác là chia tay (tình cảm).",
+   "example": "My proposal: break up the library.",
+   "exampleVi": "Đề xuất của mình: tách nhỏ thư viện ra.",
    "collocations": [
     "break up the monolith",
-    "break up a large class"
-   ]
-  },
-  {
-   "w": "drifts",
-   "pos": "verb",
-   "ipa": "/drɪfts/",
-   "vi": "lệch dần",
-   "explain": "Thay đổi dần dần theo thời gian mà không ai để ý, khiến hai thứ vốn giống nhau trở nên khác nhau.",
-   "example": "Configuration that is copied by hand drifts between environments.",
-   "exampleVi": "Cấu hình bị sao chép thủ công sẽ lệch dần giữa các môi trường.",
-   "collocations": [
-    "config drifts",
-    "drift apart",
-    "schema drift"
+    "break up a big task",
+    "break it up"
    ]
   },
   {
    "w": "signing up for",
    "pos": "phrasal verb",
    "ipa": "/ˈsaɪnɪŋ ʌp fɔːr/",
-   "vi": "nhận làm, cam kết tham gia",
-   "explain": "Đồng ý nhận một việc hay một cam kết, thường là việc lớn.",
-   "example": "Before signing up for the on-call rotation, read the runbook.",
-   "exampleVi": "Trước khi nhận lịch trực on-call, hãy đọc runbook.",
+   "vi": "nhận làm, cam kết làm",
+   "explain": "\"Sign up for\" nghĩa gốc là đăng ký; trong công việc là đồng ý gánh một việc, thường dùng ở thể phủ định.",
+   "example": "Okay, but I'm not signing up for a six-month rewrite.",
+   "exampleVi": "Được, nhưng mình không nhận một cuộc viết lại kéo dài sáu tháng đâu.",
    "collocations": [
-    "sign up for a rewrite",
-    "not signing up for that"
+    "sign up for a course",
+    "not what I signed up for",
+    "sign up for the task"
    ]
   },
   {
-   "w": "unblocks",
-   "pos": "verb",
-   "ipa": "/ʌnˈblɑːks/",
-   "vi": "gỡ nút thắt, giúp tiếp tục được",
-   "explain": "Loại bỏ trở ngại để một việc hoặc một team có thể làm tiếp.",
-   "example": "Merging this small fix unblocks the mobile team for the release.",
-   "exampleVi": "Merge bản sửa nhỏ này giúp team mobile tiếp tục được cho đợt release.",
+   "w": "sell that to",
+   "pos": "expression",
+   "ipa": "/sel ðæt tuː/",
+   "vi": "thuyết phục được (ai) chấp nhận",
+   "explain": "\"Sell an idea to someone\" là thuyết phục người khác đồng ý với ý tưởng, không phải bán hàng.",
+   "example": "Fine, I can sell that to the product side.",
+   "exampleVi": "Được, cách này mình thuyết phục được bên product.",
    "collocations": [
-    "unblock the team",
-    "unblocks the upgrade"
-   ]
-  },
-  {
-   "w": "growing back",
-   "pos": "phrasal verb",
-   "ipa": "/ˈɡroʊɪŋ bæk/",
-   "vi": "phình lại, mọc lại",
-   "explain": "Một vấn đề đã được dọn dẹp nhưng lại dần quay trở lại.",
-   "example": "Without a lint rule, the dead code kept growing back after every cleanup.",
-   "exampleVi": "Không có lint rule, code chết cứ mọc lại sau mỗi lần dọn dẹp.",
-   "collocations": [
-    "stop it from growing back",
-    "keeps growing back"
+    "sell the idea",
+    "a hard sell",
+    "sell it to management"
    ]
   },
   {
@@ -266,12 +357,13 @@
    "pos": "idiom",
    "ipa": "/tʃeɪndʒd ˈaʊər maɪndz/",
    "vi": "đổi ý",
-   "explain": "Thay đổi quyết định hay quan điểm trước đó.",
-   "example": "We changed our minds about GraphQL after the first prototype.",
-   "exampleVi": "Tụi mình đổi ý về GraphQL sau bản prototype đầu tiên.",
+   "explain": "\"Change one's mind\" là thay đổi quyết định hay quan điểm; chia theo chủ ngữ: my mind, our minds.",
+   "example": "I'll write the new record, mark the twenty nineteen one as superseded, and link them, so whoever reads this in three years knows why we changed our minds.",
+   "exampleVi": "Mình sẽ viết record mới, đánh dấu cái năm hai nghìn mười chín là đã bị thay thế, và liên kết hai cái với nhau, để ba năm nữa ai đọc cũng hiểu vì sao mình đổi ý.",
    "collocations": [
     "change your mind",
-    "changed our minds about"
+    "make up your mind",
+    "I've changed my mind"
    ]
   }
  ],

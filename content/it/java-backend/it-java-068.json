@@ -138,30 +138,30 @@
  ],
  "vocab": [
   {
-   "w": "timing out",
-   "pos": "phrasal verb",
-   "ipa": "/ˈtaɪmɪŋ aʊt/",
-   "vi": "bị timeout, quá thời gian chờ",
-   "explain": "Request bị hủy vì không nhận được phản hồi trong thời gian cho phép.",
-   "example": "The export page keeps timing out for large customers.",
-   "exampleVi": "Trang export cứ bị timeout với những khách hàng lớn.",
+   "w": "generate",
+   "pos": "verb",
+   "ipa": "/ˈdʒenəreɪt/",
+   "vi": "tạo ra (hóa đơn, báo cáo)",
+   "explain": "Dùng khi hệ thống tự sinh ra dữ liệu, file, báo cáo; trang trọng hơn 'make'.",
+   "example": "Last month, the reporting service took forty minutes to generate invoices, and users kept timing out.",
+   "exampleVi": "Tháng trước reporting service mất bốn mươi phút để tạo hóa đơn, và người dùng cứ bị timeout.",
    "collocations": [
-    "keep timing out",
-    "requests timing out",
-    "timing out after thirty seconds"
+    "generate invoices",
+    "generate a report",
+    "auto-generated"
    ]
   },
   {
    "w": "downside",
    "pos": "noun",
    "ipa": "/ˈdaʊnsaɪd/",
-   "vi": "nhược điểm",
-   "explain": "Mặt bất lợi của một lựa chọn.",
-   "example": "The downside of this library is that nobody maintains it anymore.",
-   "exampleVi": "Nhược điểm của thư viện này là không còn ai bảo trì nữa.",
+   "vi": "nhược điểm, mặt trái",
+   "explain": "Hay dùng trong câu hỏi 'What's the downside?' khi cân nhắc phương án; trái nghĩa là 'upside'.",
+   "example": "What's the downside?",
+   "exampleVi": "Vậy nhược điểm là gì?",
    "collocations": [
-    "the main downside",
-    "a big downside",
+    "the downside of",
+    "the only downside",
     "upside and downside"
    ]
   },
@@ -170,97 +170,181 @@
    "pos": "noun",
    "ipa": "/ˈsiːlɪŋ/",
    "vi": "giới hạn trần",
-   "explain": "Mức tối đa không thể vượt qua.",
-   "example": "A single database server puts a ceiling on how many writes we can handle.",
-   "exampleVi": "Một database server duy nhất đặt ra giới hạn trần cho số lượt ghi mình xử lý được.",
+   "explain": "Nghĩa gốc là trần nhà; trong kỹ thuật chỉ mức tối đa không vượt qua được.",
+   "example": "There's a ceiling.",
+   "exampleVi": "Có giới hạn trần.",
    "collocations": [
     "hit the ceiling",
     "a hard ceiling",
-    "raise the ceiling"
+    "price ceiling"
    ]
   },
   {
    "w": "downtime",
    "pos": "noun",
    "ipa": "/ˈdaʊntaɪm/",
-   "vi": "thời gian hệ thống ngừng hoạt động",
-   "explain": "Khoảng thời gian service không phục vụ được người dùng.",
-   "example": "The upgrade caused ten minutes of downtime on Saturday night.",
-   "exampleVi": "Đợt nâng cấp gây ra mười phút downtime vào tối thứ Bảy.",
+   "vi": "downtime, thời gian hệ thống ngừng hoạt động",
+   "explain": "Dev Việt hay giữ nguyên từ này; 'zero downtime' là triển khai không gián đoạn.",
+   "example": "Also, resizing needs a restart, so we'd have a few minutes of downtime each time.",
+   "exampleVi": "Thêm nữa, đổi cấu hình máy cần restart, nên mỗi lần sẽ có vài phút downtime.",
    "collocations": [
-    "planned downtime",
+    "a few minutes of downtime",
     "zero downtime",
-    "minimize downtime"
-   ]
-  },
-  {
-   "w": "sticky sessions",
-   "pos": "noun phrase",
-   "ipa": "/ˈstɪki ˈseʃənz/",
-   "vi": "sticky session, gắn người dùng với một instance",
-   "explain": "Load balancer luôn gửi request của cùng một người dùng tới cùng một instance.",
-   "example": "We turned off sticky sessions after moving the session data to Redis.",
-   "exampleVi": "Tụi mình tắt sticky session sau khi chuyển dữ liệu session sang Redis.",
-   "collocations": [
-    "enable sticky sessions",
-    "rely on sticky sessions",
-    "without sticky sessions"
+    "planned downtime"
    ]
   },
   {
    "w": "uneven",
    "pos": "adjective",
-   "ipa": "/ʌnˈiːvən/",
+   "ipa": "/ʌnˈiːvn/",
    "vi": "không đều, bị lệch",
-   "explain": "Một số instance nhận nhiều tải hơn hẳn các instance khác.",
-   "example": "The traffic is uneven because one partner sends most of the requests.",
-   "exampleVi": "Traffic bị lệch vì một đối tác gửi phần lớn request.",
+   "explain": "Dùng cho tải, phân bố, chất lượng không đồng đều giữa các phần.",
+   "example": "Sticky sessions would work, but the load gets uneven, and users still lose their session when an instance restarts.",
+   "exampleVi": "Sticky session thì được, nhưng tải sẽ bị lệch, và người dùng vẫn mất session khi một instance restart.",
    "collocations": [
     "uneven load",
     "uneven distribution",
-    "get uneven"
+    "uneven quality"
    ]
   },
   {
    "w": "stateless",
    "pos": "adjective",
    "ipa": "/ˈsteɪtləs/",
-   "vi": "không lưu trạng thái",
-   "explain": "Service không giữ dữ liệu người dùng trong bộ nhớ của nó, nên request nào đi vào instance nào cũng được.",
-   "example": "Stateless services are much easier to scale and restart.",
-   "exampleVi": "Service không lưu trạng thái dễ scale và restart hơn nhiều.",
+   "vi": "stateless, không lưu trạng thái trong service",
+   "explain": "Service stateless không giữ session hay dữ liệu người dùng trong bộ nhớ, nên chạy nhiều instance được.",
+   "example": "Scale up to the bigger machine for this month-end, and make the service stateless in the meantime.",
+   "exampleVi": "Scale lên máy mạnh hơn cho đợt cuối tháng này, và trong thời gian đó làm cho service thành stateless.",
    "collocations": [
-    "make it stateless",
     "stateless service",
-    "keep the API stateless"
+    "make it stateless",
+    "stateful vs stateless"
+   ]
+  },
+  {
+   "w": "book",
+   "pos": "verb",
+   "ipa": "/bʊk/",
+   "vi": "đặt lịch, lên lịch (một việc)",
+   "explain": "Ngoài đặt phòng, đặt vé, 'book' còn dùng cho đặt lịch họp, lịch bảo trì.",
+   "example": "I'll book the resize for Sunday night, when nobody's running reports.",
+   "exampleVi": "Mình sẽ đặt lịch đổi cấu hình máy vào tối Chủ nhật, lúc không ai chạy báo cáo.",
+   "collocations": [
+    "book a meeting",
+    "book a slot",
+    "book a room"
+   ]
+  },
+  {
+   "w": "timing out",
+   "pos": "phrasal verb",
+   "ipa": "/ˈtaɪmɪŋ aʊt/",
+   "vi": "bị timeout, quá thời gian chờ",
+   "explain": "Động từ 'time out' chỉ request chờ quá lâu nên bị huỷ; danh từ là 'a timeout'.",
+   "example": "Last month, the reporting service took forty minutes to generate invoices, and users kept timing out.",
+   "exampleVi": "Tháng trước reporting service mất bốn mươi phút để tạo hóa đơn, và người dùng cứ bị timeout.",
+   "collocations": [
+    "keep timing out",
+    "the request timed out",
+    "connection timeout"
+   ]
+  },
+  {
+   "w": "scale vertically",
+   "pos": "collocation",
+   "ipa": "/skeɪl ˈvɜːrtɪkli/",
+   "vi": "scale dọc (nâng cấp một máy mạnh hơn)",
+   "explain": "Đối lập với 'scale horizontally' (thêm nhiều máy); còn gọi là 'scale up' và 'scale out'.",
+   "example": "We can scale vertically with a bigger machine, or horizontally with several smaller instances.",
+   "exampleVi": "Mình có thể scale dọc bằng một máy mạnh hơn, hoặc scale ngang bằng nhiều instance nhỏ hơn.",
+   "collocations": [
+    "scale vertically",
+    "scale horizontally",
+    "scale out"
+   ]
+  },
+  {
+   "w": "no code changes at all",
+   "pos": "phrase",
+   "ipa": "/noʊ koʊd ˈtʃeɪndʒɪz æt ɔːl/",
+   "vi": "không phải sửa dòng code nào",
+   "explain": "'at all' nhấn mạnh phủ định tuyệt đối; hay nói khi khen một phương án dễ làm.",
+   "example": "Sixteen cores, more memory, and no code changes at all.",
+   "exampleVi": "Mười sáu core, nhiều bộ nhớ hơn, và không phải sửa dòng code nào.",
+   "collocations": [
+    "no code changes",
+    "not at all",
+    "no changes at all"
+   ]
+  },
+  {
+   "w": "behind the load balancer",
+   "pos": "collocation",
+   "ipa": "/bɪˈhaɪnd ðə loʊd ˈbælənsər/",
+   "vi": "đứng sau load balancer",
+   "explain": "Cách nói các instance nhận request do load balancer chia tới.",
+   "example": "With several instances behind the load balancer, we could add or remove them at any time.",
+   "exampleVi": "Còn với nhiều instance đứng sau load balancer, mình có thể thêm hoặc bớt bất cứ lúc nào.",
+   "collocations": [
+    "behind a proxy",
+    "behind the load balancer",
+    "behind a firewall"
+   ]
+  },
+  {
+   "w": "sticky sessions",
+   "pos": "collocation",
+   "ipa": "/ˈstɪki ˈseʃnz/",
+   "vi": "sticky session, gắn mỗi người dùng với một instance",
+   "explain": "Load balancer luôn gửi cùng người dùng tới cùng instance; tiện nhưng làm tải lệch.",
+   "example": "Sticky sessions would work, but the load gets uneven, and users still lose their session when an instance restarts.",
+   "exampleVi": "Sticky session thì được, nhưng tải sẽ bị lệch, và người dùng vẫn mất session khi một instance restart.",
+   "collocations": [
+    "enable sticky sessions",
+    "session affinity",
+    "session store"
+   ]
+  },
+  {
+   "w": "Finance would love that.",
+   "pos": "expression",
+   "ipa": "/ˈfaɪnæns wʊd lʌv ðæt/",
+   "vi": "Bên tài chính chắc vui lắm (nói mỉa).",
+   "explain": "Câu mỉa mai: 'X would love that' nghĩa là X chắc chắn sẽ rất không vui.",
+   "example": "Finance would love that.",
+   "exampleVi": "Bên tài chính chắc vui lắm.",
+   "collocations": [
+    "they'd love that",
+    "the boss would love that",
+    "that'll go down well"
    ]
   },
   {
    "w": "in the meantime",
    "pos": "phrase",
    "ipa": "/ɪn ðə ˈmiːntaɪm/",
-   "vi": "trong lúc đó",
-   "explain": "Trong khoảng thời gian chờ một việc khác hoàn thành.",
-   "example": "The fix ships on Monday; in the meantime, we restart the job by hand.",
-   "exampleVi": "Bản fix sẽ lên vào thứ Hai; trong lúc đó, tụi mình restart job bằng tay.",
+   "vi": "trong lúc đó, trong thời gian chờ",
+   "explain": "Dùng khi làm một việc tạm thời song song trước khi việc chính xong.",
+   "example": "Scale up to the bigger machine for this month-end, and make the service stateless in the meantime.",
+   "exampleVi": "Scale lên máy mạnh hơn cho đợt cuối tháng này, và trong thời gian đó làm cho service thành stateless.",
    "collocations": [
-    "in the meantime, we",
-    "do something in the meantime",
-    "for now and in the meantime"
+    "in the meantime",
+    "meanwhile",
+    "for the time being"
    ]
   },
   {
-   "w": "scale up",
-   "pos": "phrasal verb",
-   "ipa": "/skeɪl ʌp/",
-   "vi": "scale dọc, nâng cấp máy",
-   "explain": "Tăng năng lực bằng cách dùng máy có nhiều CPU và bộ nhớ hơn.",
-   "example": "We scale up the database before Black Friday and scale it down in December.",
-   "exampleVi": "Tụi mình nâng cấp database trước Black Friday và hạ cấp lại vào tháng Mười Hai.",
+   "w": "Sounds good.",
+   "pos": "response",
+   "ipa": "/saʊndz ɡʊd/",
+   "vi": "Nghe hợp lý / Được đấy.",
+   "explain": "Câu đồng ý ngắn, thân thiện, rất hay dùng trong họp và chat công việc.",
+   "example": "Sounds good.",
+   "exampleVi": "Nghe hợp lý.",
    "collocations": [
-    "scale up the instance",
-    "scale up temporarily",
-    "scale up or scale out"
+    "sounds good",
+    "sounds like a plan",
+    "works for me"
    ]
   }
  ],

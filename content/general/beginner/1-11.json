@@ -107,31 +107,128 @@
  ],
  "vocab": [
   {
+   "w": "tired",
+   "pos": "adjective",
+   "ipa": "/ˈtaɪərd/",
+   "vi": "mệt",
+   "explain": "Cảm giác mệt, thiếu sức; \"tired of\" lại nghĩa là chán, ngán điều gì.",
+   "example": "Sorry, I'm so tired today.",
+   "exampleVi": "Xin lỗi nhé, hôm nay mình mệt quá.",
+   "collocations": [
+    "so tired",
+    "feel tired",
+    "tired of"
+   ]
+  },
+  {
+   "w": "usually",
+   "pos": "adverb",
+   "ipa": "/ˈjuːʒuəli/",
+   "vi": "thường thường",
+   "explain": "Trạng từ tần suất, đứng trước động từ thường để nói thói quen.",
+   "example": "I usually go to bed at midnight.",
+   "exampleVi": "Mình thường đi ngủ lúc nửa đêm.",
+   "collocations": [
+    "usually get up",
+    "I usually",
+    "not usually"
+   ]
+  },
+  {
+   "w": "midnight",
+   "pos": "noun",
+   "ipa": "/ˈmɪdnaɪt/",
+   "vi": "nửa đêm (12 giờ đêm)",
+   "explain": "Dùng \"at midnight\"; 12 giờ trưa là \"noon\" hoặc \"midday\".",
+   "example": "I usually go to bed at midnight.",
+   "exampleVi": "Mình thường đi ngủ lúc nửa đêm.",
+   "collocations": [
+    "at midnight",
+    "after midnight",
+    "until midnight"
+   ]
+  },
+  {
+   "w": "never",
+   "pos": "adverb",
+   "ipa": "/ˈnevər/",
+   "vi": "không bao giờ",
+   "explain": "Trạng từ tần suất mang nghĩa phủ định, không dùng thêm \"not\".",
+   "example": "Never.",
+   "exampleVi": "Không bao giờ.",
+   "collocations": [
+    "never use",
+    "almost never",
+    "never late"
+   ]
+  },
+  {
+   "w": "secret",
+   "pos": "noun",
+   "ipa": "/ˈsiːkrət/",
+   "vi": "bí quyết, bí mật",
+   "explain": "\"That's the secret\" nghĩa là đó là bí quyết để làm được việc gì đó.",
+   "example": "That's the secret.",
+   "exampleVi": "Bí quyết là vậy đó.",
+   "collocations": [
+    "the secret to success",
+    "keep a secret",
+    "that's the secret"
+   ]
+  },
+  {
+   "w": "shower",
+   "pos": "noun",
+   "ipa": "/ˈʃaʊər/",
+   "vi": "việc tắm vòi sen",
+   "explain": "\"Take a shower\" là tắm (đứng dưới vòi sen); \"shower\" còn là cơn mưa rào.",
+   "example": "Take a shower first.",
+   "exampleVi": "Tắm trước đi.",
+   "collocations": [
+    "take a shower",
+    "a hot shower",
+    "a quick shower"
+   ]
+  },
+  {
+   "w": "ride",
+   "pos": "verb",
+   "ipa": "/raɪd/",
+   "vi": "đi, đạp (xe)",
+   "explain": "Dùng cho xe đạp, xe máy, ngựa: ride a bike; với ô tô thì dùng \"drive\".",
+   "example": "I ride my bike.",
+   "exampleVi": "Mình đạp xe.",
+   "collocations": [
+    "ride a bike",
+    "ride a motorbike",
+    "ride to work"
+   ]
+  },
+  {
    "w": "go to bed",
-   "pos": "phrase",
+   "pos": "collocation",
    "ipa": "/ˌɡoʊ tə ˈbed/",
    "vi": "đi ngủ",
-   "explain": "Cụm từ chỉ việc lên giường đi ngủ; rất hay dùng khi nói giờ giấc sinh hoạt hằng ngày.",
-   "example": "My kids go to bed at nine every night.",
-   "exampleVi": "Các con mình đi ngủ lúc chín giờ mỗi tối.",
+   "explain": "Không có \"the\" trước \"bed\"; \"go to sleep\" là bắt đầu ngủ.",
+   "example": "What time did you go to bed?",
+   "exampleVi": "Tối qua bạn đi ngủ lúc mấy giờ?",
    "collocations": [
     "go to bed early",
     "go to bed late",
-    "What time do you go to bed?"
+    "go to sleep"
    ]
   },
   {
    "w": "No wonder",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˌnoʊ ˈwʌndər/",
-   "vi": "Thảo nào, chẳng trách",
-   "explain": "Câu phản ứng khi hiểu ra lý do của một chuyện.",
-   "example": "You didn't eat lunch? No wonder you're hungry!",
-   "exampleVi": "Bạn chưa ăn trưa à? Thảo nào bạn đói!",
+   "vi": "thảo nào, chẳng trách",
+   "explain": "Dùng khi vừa hiểu ra lý do của một chuyện, nghe tự nhiên trong hội thoại.",
+   "example": "No wonder you're tired!",
+   "exampleVi": "Thảo nào bạn mệt!",
    "collocations": [
-    "No wonder you're tired",
-    "No wonder!",
-    "It's no wonder"
+    "no wonder you're late",
+    "it's no wonder"
    ]
   },
   {
@@ -139,111 +236,79 @@
    "pos": "phrasal verb",
    "ipa": "/ˌɡet ˈʌp/",
    "vi": "thức dậy, ra khỏi giường",
-   "explain": "Ra khỏi giường vào buổi sáng.",
-   "example": "I have to get up early tomorrow for my flight.",
-   "exampleVi": "Mai mình phải dậy sớm để đi máy bay.",
+   "explain": "\"Wake up\" là tỉnh giấc, còn \"get up\" là rời giường.",
+   "example": "And what time do you get up?",
+   "exampleVi": "Còn bạn thức dậy lúc mấy giờ?",
    "collocations": [
     "get up early",
     "get up at six",
-    "What time do you get up?"
-   ]
-  },
-  {
-   "w": "Seriously?",
-   "pos": "phrase",
-   "ipa": "/ˈsɪriəsli/",
-   "vi": "Thật hả? Nghiêm túc à?",
-   "explain": "Câu phản ứng ngạc nhiên khi nghe điều khó tin.",
-   "example": "You run ten kilometers every day? Seriously?",
-   "exampleVi": "Ngày nào bạn cũng chạy mười cây số à? Thật hả?",
-   "collocations": [
-    "Seriously?",
-    "Are you serious?",
-    "No way!"
-   ]
-  },
-  {
-   "w": "That's the secret",
-   "pos": "phrase",
-   "ipa": "/ˌðæts ðə ˈsiːkrət/",
-   "vi": "Bí quyết là vậy đó",
-   "explain": "Nói rằng đây chính là mẹo giúp thành công.",
-   "example": "I drink water before every meal. That's the secret.",
-   "exampleVi": "Mình uống nước trước mỗi bữa. Bí quyết là vậy đó.",
-   "collocations": [
-    "That's the secret",
-    "the secret to…",
-    "What's your secret?"
+    "wake up"
    ]
   },
   {
    "w": "for hours",
    "pos": "phrase",
-   "ipa": "/fɔːr ˈaʊərz/",
+   "ipa": "/fər ˈaʊərz/",
    "vi": "hàng giờ liền",
-   "explain": "Chỉ việc gì đó kéo dài rất lâu.",
-   "example": "We talked on the phone for hours last night.",
-   "exampleVi": "Tối qua tụi mình nói chuyện điện thoại hàng giờ liền.",
+   "explain": "Nhấn mạnh việc kéo dài rất lâu; chữ \"h\" trong \"hours\" câm.",
+   "example": "Yes, I watch videos for hours.",
+   "exampleVi": "Có, mình xem video hàng giờ liền.",
    "collocations": [
-    "for hours",
-    "wait for hours",
-    "for a few hours"
+    "for hours and hours",
+    "wait for hours"
    ]
   },
   {
-   "w": "It wakes you up",
-   "pos": "phrase",
-   "ipa": "/ɪt ˈweɪks juː ˈʌp/",
-   "vi": "Nó giúp bạn tỉnh ngủ",
-   "explain": "'wake someone up' nghĩa là làm ai đó tỉnh dậy, tỉnh táo.",
-   "example": "Try a cup of black coffee. It wakes you up fast.",
-   "exampleVi": "Thử một ly cà phê đen đi. Nó giúp bạn tỉnh ngủ nhanh lắm.",
+   "w": "wakes you up",
+   "pos": "phrasal verb",
+   "ipa": "/ˈweɪks juː ˈʌp/",
+   "vi": "làm bạn tỉnh ngủ",
+   "explain": "\"Wake someone up\" là đánh thức, làm ai tỉnh táo; tân ngữ đứng giữa \"wake\" và \"up\".",
+   "example": "It wakes you up.",
+   "exampleVi": "Nó giúp bạn tỉnh ngủ.",
    "collocations": [
-    "wake you up",
-    "wake up early",
-    "wake me up at seven"
+    "wake me up",
+    "wake up early"
    ]
   },
   {
-   "w": "How do you get to work",
-   "pos": "phrase",
-   "ipa": "/haʊ də juː ˈɡet tə ˈwɜːrk/",
-   "vi": "Bạn đi làm bằng gì",
-   "explain": "Hỏi phương tiện ai đó dùng để đi làm.",
-   "example": "How do you get to work? By bus or by car?",
-   "exampleVi": "Bạn đi làm bằng gì? Xe buýt hay ô tô?",
+   "w": "get to work",
+   "pos": "collocation",
+   "ipa": "/ˌɡet tə ˈwɜːrk/",
+   "vi": "đi làm, đến chỗ làm",
+   "explain": "\"How do you get to work?\" hỏi phương tiện đi làm; không có \"the\" trước \"work\".",
+   "example": "How do you get to work, by the way?",
+   "exampleVi": "À mà bạn đi làm bằng gì?",
    "collocations": [
-    "How do you get to work?",
     "get to school",
-    "go to work by bike"
+    "get home",
+    "go to work"
    ]
   },
   {
    "w": "It takes",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/ɪt ˈteɪks/",
-   "vi": "Mất (bao lâu)",
-   "explain": "'It takes + thời gian' để nói việc gì mất bao lâu.",
-   "example": "It takes an hour to drive to the airport.",
-   "exampleVi": "Lái xe ra sân bay mất một tiếng.",
+   "vi": "mất (bao lâu)",
+   "explain": "Mẫu \"It takes + thời gian\" để nói một việc tốn bao lâu.",
+   "example": "It takes twenty minutes.",
+   "exampleVi": "Mất hai mươi phút.",
    "collocations": [
-    "It takes twenty minutes",
-    "How long does it take?",
-    "it takes time"
+    "it takes an hour",
+    "How long does it take?"
    ]
   },
   {
    "w": "Wish me luck",
-   "pos": "phrase",
-   "ipa": "/ˈwɪʃ miː ˈlʌk/",
-   "vi": "Chúc mình may mắn nhé",
-   "explain": "Câu nói trước khi làm việc gì khó hoặc mới.",
-   "example": "My job interview is at ten. Wish me luck!",
-   "exampleVi": "Mười giờ mình phỏng vấn. Chúc mình may mắn nhé!",
+   "pos": "expression",
+   "ipa": "/ˈwɪʃ mi ˈlʌk/",
+   "vi": "chúc mình may mắn nhé",
+   "explain": "Nói trước khi thử làm việc gì khó; người nghe đáp \"Good luck!\".",
+   "example": "Wish me luck!",
+   "exampleVi": "Chúc mình may mắn nhé!",
    "collocations": [
-    "Wish me luck!",
-    "Good luck!",
-    "Fingers crossed"
+    "good luck",
+    "best of luck"
    ]
   }
  ],

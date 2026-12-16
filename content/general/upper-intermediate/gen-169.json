@@ -133,30 +133,30 @@
  ],
  "vocab": [
   {
-   "w": "I'm just following up on",
-   "pos": "sentence pattern",
-   "ipa": "/aɪm dʒəst ˈfɑːloʊɪŋ ˈʌp ɑːn/",
-   "vi": "tôi gọi/viết để hỏi lại về",
-   "explain": "Cách mở đầu lịch sự khi nhắc lại một việc chưa được giải quyết.",
-   "example": "Hi, I'm just following up on my job application from last week.",
-   "exampleVi": "Chào anh, tôi viết để hỏi lại về hồ sơ ứng tuyển tuần trước.",
+   "w": "pending",
+   "pos": "adjective",
+   "ipa": "/ˈpendɪŋ/",
+   "vi": "đang chờ xử lý",
+   "explain": "Chưa được giải quyết xong; hay gặp ở trạng thái thanh toán, đơn hàng, yêu cầu trên hệ thống.",
+   "example": "It's marked as pending.",
+   "exampleVi": "Đang ở trạng thái chờ xử lý.",
    "collocations": [
-    "follow up on an email",
-    "a follow-up call",
-    "follow up with someone"
+    "payment pending",
+    "pending approval",
+    "marked as pending"
    ]
   },
   {
-   "w": "I'm sure it's an oversight",
-   "pos": "sentence pattern",
-   "ipa": "/aɪm ˈʃʊr ɪts ən ˈoʊvərsaɪt/",
-   "vi": "tôi tin là do sơ suất thôi",
-   "explain": "Nhắc lỗi của người khác một cách lịch sự, cho họ đường lui.",
-   "example": "My name isn't on the guest list, but I'm sure it's an oversight.",
-   "exampleVi": "Tên tôi không có trong danh sách khách, nhưng tôi tin là do sơ suất thôi.",
+   "w": "oversight",
+   "pos": "noun",
+   "ipa": "/ˈoʊvərsaɪt/",
+   "vi": "sơ suất, sự bỏ sót",
+   "explain": "Lỗi do vô ý không để ý tới; 'I'm sure it's an oversight' là cách nhắc nợ lịch sự, không đổ lỗi. Nghĩa khác: sự giám sát.",
+   "example": "No problem, I'm sure it's an oversight.",
+   "exampleVi": "Không sao, tôi tin là do sơ suất thôi.",
    "collocations": [
+    "an oversight",
     "a simple oversight",
-    "an honest mistake",
     "due to an oversight"
    ]
   },
@@ -165,111 +165,181 @@
    "pos": "adjective",
    "ipa": "/ˌoʊvərˈduː/",
    "vi": "quá hạn",
-   "explain": "Đã quá ngày phải trả hoặc phải làm.",
-   "example": "My library books are two weeks overdue.",
-   "exampleVi": "Sách thư viện của mình quá hạn hai tuần rồi.",
+   "explain": "Đã qua ngày phải trả, phải nộp; 'six weeks overdue' là quá hạn sáu tuần.",
+   "example": "But it's now six weeks overdue.",
+   "exampleVi": "Nhưng giờ đã quá hạn sáu tuần rồi.",
    "collocations": [
-    "an overdue bill",
+    "an overdue invoice",
     "long overdue",
     "overdue payment"
    ]
   },
   {
-   "w": "we agreed on thirty days",
-   "pos": "sentence pattern",
-   "ipa": "/wiː əˈɡriːd ɑːn ˈθɜːrti ˈdeɪz/",
-   "vi": "chúng ta đã thống nhất là ba mươi ngày",
-   "explain": "Nhắc lại điều khoản thanh toán đã thỏa thuận.",
-   "example": "The invoice says sixty, but we agreed on thirty days.",
-   "exampleVi": "Hóa đơn ghi sáu mươi, nhưng mình đã thống nhất là ba mươi ngày.",
+   "w": "inbox",
+   "pos": "noun",
+   "ipa": "/ˈɪnbɑːks/",
+   "vi": "hộp thư đến",
+   "explain": "Nơi chứa email nhận được; 'the old inbox' là hộp thư cũ không ai kiểm tra nữa.",
+   "example": "They probably went to the old inbox.",
+   "exampleVi": "Chắc chúng vào hộp thư cũ rồi.",
    "collocations": [
-    "payment terms",
-    "net thirty",
-    "agree on terms"
+    "check your inbox",
+    "a full inbox",
+    "the old inbox"
    ]
   },
   {
-   "w": "hear back",
-   "pos": "phrasal verb",
-   "ipa": "/ˈhɪr ˈbæk/",
-   "vi": "nhận được phản hồi",
-   "explain": "Nhận được trả lời sau khi đã liên lạc hoặc gửi gì đó.",
-   "example": "I applied three weeks ago and I'm still waiting to hear back.",
-   "exampleVi": "Mình nộp đơn ba tuần rồi mà vẫn đang chờ phản hồi.",
+   "w": "affect",
+   "pos": "verb",
+   "ipa": "/əˈfekt/",
+   "vi": "ảnh hưởng tới",
+   "explain": "Động từ 'affect something' (không có 'to'); danh từ là 'effect'.",
+   "example": "I'd hate for this to affect our work together, especially with the new catalog coming up.",
+   "exampleVi": "Tôi không muốn chuyện này ảnh hưởng tới việc hợp tác, nhất là sắp làm cuốn catalogue mới.",
    "collocations": [
-    "hear back from someone",
-    "haven't heard back yet",
-    "hope to hear back soon"
+    "affect our work",
+    "badly affect",
+    "be affected by"
    ]
   },
   {
-   "w": "Could you give me a date",
-   "pos": "sentence pattern",
-   "ipa": "/kʊd juː ˈɡɪv miː ə ˈdeɪt/",
-   "vi": "anh/chị cho tôi một ngày cụ thể được không",
-   "explain": "Đề nghị người kia cam kết một ngày cụ thể.",
-   "example": "You said the parts are coming soon. Could you give me a date?",
-   "exampleVi": "Anh bảo phụ tùng sắp về. Anh cho tôi một ngày cụ thể được không?",
+   "w": "approve",
+   "pos": "verb",
+   "ipa": "/əˈpruːv/",
+   "vi": "duyệt, phê duyệt",
+   "explain": "Cho phép chính thức (thanh toán, kế hoạch); 'approve of someone' lại là tán thành ai.",
+   "example": "She's approved it, and the payment will go out this Friday.",
+   "exampleVi": "Chị ấy duyệt rồi, thứ Sáu này sẽ chuyển khoản.",
    "collocations": [
-    "set a date",
-    "a rough date",
-    "give me a time"
-   ]
-  },
-  {
-   "w": "I'd hate for this to",
-   "pos": "sentence pattern",
-   "ipa": "/aɪd ˈheɪt fər ðɪs tuː/",
-   "vi": "tôi không muốn chuyện này (dẫn đến)",
-   "explain": "Cảnh báo nhẹ nhàng về hậu quả mà mình không mong muốn.",
-   "example": "I'd hate for this to ruin our weekend, so let's talk now.",
-   "exampleVi": "Mình không muốn chuyện này làm hỏng cuối tuần, nên mình nói luôn đi.",
-   "collocations": [
-    "I'd hate to see that",
-    "I'd hate for you to miss it",
-    "affect our relationship"
-   ]
-  },
-  {
-   "w": "Thanks for sorting it out",
-   "pos": "sentence pattern",
-   "ipa": "/ˈθæŋks fər ˈsɔːrtɪŋ ɪt ˈaʊt/",
-   "vi": "cảm ơn đã giải quyết",
-   "explain": "Cảm ơn ai đó đã xử lý xong một vấn đề.",
-   "example": "The Wi-Fi works again. Thanks for sorting it out.",
-   "exampleVi": "Wi-Fi chạy lại rồi. Cảm ơn đã xử lý giúp.",
-   "collocations": [
-    "sort out a problem",
-    "get it sorted",
-    "sort things out"
-   ]
-  },
-  {
-   "w": "keep an eye out for it",
-   "pos": "idiom",
-   "ipa": "/ˈkiːp ən ˈaɪ ˈaʊt fɔːr ɪt/",
-   "vi": "để ý, canh chừng",
-   "explain": "Chú ý để nhận ra khi một thứ gì đó xuất hiện.",
-   "example": "The parcel should arrive today, so keep an eye out for it.",
-   "exampleVi": "Hôm nay bưu kiện sẽ tới, nhớ để ý nhé.",
-   "collocations": [
-    "keep an eye out for someone",
-    "keep an eye on",
-    "watch out for"
+    "approve a payment",
+    "get approved",
+    "approve a request"
    ]
   },
   {
    "w": "chase",
    "pos": "verb",
    "ipa": "/tʃeɪs/",
-   "vi": "hối thúc, đòi (thanh toán, phản hồi)",
-   "explain": "Liên tục nhắc ai để họ làm việc còn chậm.",
-   "example": "I had to chase the landlord for weeks to fix the heater.",
-   "exampleVi": "Mình phải hối chủ nhà mấy tuần liền mới chịu sửa máy sưởi.",
+   "vi": "hối thúc, đốc thúc",
+   "explain": "Trong công việc là liên tục nhắc ai làm việc còn nợ (trả tiền, trả lời); nghĩa gốc là 'đuổi theo'.",
+   "example": "I'll chase it myself.",
+   "exampleVi": "Tôi sẽ tự đi hối.",
    "collocations": [
     "chase a payment",
-    "chase someone up",
-    "chase an invoice"
+    "chase an invoice",
+    "chase someone up"
+   ]
+  },
+  {
+   "w": "following up on",
+   "pos": "phrasal verb",
+   "ipa": "/ˈfɑːloʊɪŋ ˈʌp ɑːn/",
+   "vi": "hỏi lại, theo dõi tiếp (việc trước đó)",
+   "explain": "Dạng gốc 'follow up on something': liên hệ lại về việc đã đề cập; câu mở đầu email/điện thoại rất phổ biến.",
+   "example": "I'm just following up on the invoice I sent in early February.",
+   "exampleVi": "Tôi gọi để hỏi lại về hóa đơn tôi gửi hồi đầu tháng Hai.",
+   "collocations": [
+    "follow up on an email",
+    "a follow-up call",
+    "just following up"
+   ]
+  },
+  {
+   "w": "pull it up",
+   "pos": "phrasal verb",
+   "ipa": "/ˈpʊl ɪt ˈʌp/",
+   "vi": "mở ra xem (trên máy)",
+   "explain": "'Pull something up' là mở tài liệu, hồ sơ trên màn hình; dùng nhiều trong văn phòng và dịch vụ khách hàng.",
+   "example": "Let me pull it up.",
+   "exampleVi": "Để tôi mở ra xem.",
+   "collocations": [
+    "pull up a file",
+    "pull up your account",
+    "bring it up on screen"
+   ]
+  },
+  {
+   "w": "pass it on",
+   "pos": "phrasal verb",
+   "ipa": "/ˈpæs ɪt ˈɑːn/",
+   "vi": "chuyển tiếp cho (người khác)",
+   "explain": "'Pass something on to someone' là chuyển thông tin, yêu cầu cho người phụ trách.",
+   "example": "I'll pass it on to our finance manager today.",
+   "exampleVi": "Hôm nay tôi sẽ chuyển cho trưởng phòng tài chính.",
+   "collocations": [
+    "pass on a message",
+    "pass it on to",
+    "forward it to"
+   ]
+  },
+  {
+   "w": "hear back",
+   "pos": "phrasal verb",
+   "ipa": "/ˌhɪr ˈbæk/",
+   "vi": "nhận được phản hồi",
+   "explain": "'Hear back (from someone)' là được người kia trả lời sau khi mình liên hệ.",
+   "example": "I've actually sent two reminders already, and I didn't hear back on either.",
+   "exampleVi": "Thật ra tôi đã gửi hai email nhắc rồi, mà không thấy trả lời cái nào.",
+   "collocations": [
+    "hear back from someone",
+    "haven't heard back",
+    "send a reminder"
+   ]
+  },
+  {
+   "w": "I'd hate for this to",
+   "pos": "sentence pattern",
+   "ipa": "/aɪd ˈheɪt fər ðɪs tə/",
+   "vi": "tôi không muốn chuyện này (dẫn tới)...",
+   "explain": "'I'd hate for something to + V' là cách nói khéo về hậu quả không mong muốn, gây áp lực nhẹ nhàng.",
+   "example": "I'd hate for this to affect our work together, especially with the new catalog coming up.",
+   "exampleVi": "Tôi không muốn chuyện này ảnh hưởng tới việc hợp tác, nhất là sắp làm cuốn catalogue mới.",
+   "collocations": [
+    "I'd hate for that to happen",
+    "I'd hate to lose",
+    "I'd prefer"
+   ]
+  },
+  {
+   "w": "I'll hold",
+   "pos": "response",
+   "ipa": "/aɪl ˈhoʊld/",
+   "vi": "tôi chờ máy",
+   "explain": "Dùng khi nói điện thoại, đồng ý đợi người kia; 'hold on' / 'please hold' cùng nhóm.",
+   "example": "Sure, I'll hold.",
+   "exampleVi": "Vâng, tôi chờ máy.",
+   "collocations": [
+    "hold on",
+    "please hold",
+    "put someone on hold"
+   ]
+  },
+  {
+   "w": "It's the least we can do",
+   "pos": "expression",
+   "ipa": "/ɪts ðə ˈliːst wi kən ˈduː/",
+   "vi": "đó là điều tối thiểu chúng tôi nên làm",
+   "explain": "Đáp lại lời cảm ơn khi mình thấy có lỗi hoặc thấy việc đó là đương nhiên.",
+   "example": "It's the least we can do.",
+   "exampleVi": "Đó là điều tối thiểu bên tôi nên làm.",
+   "collocations": [
+    "it's the least I can do",
+    "thanks for sorting it out",
+    "don't mention it"
+   ]
+  },
+  {
+   "w": "keep an eye out for",
+   "pos": "idiom",
+   "ipa": "/ˈkiːp ən ˈaɪ ˈaʊt fɔːr/",
+   "vi": "để ý, canh chừng",
+   "explain": "Chú ý xem thứ gì có xuất hiện hay không (tiền về, thư đến); gần nghĩa 'look out for'.",
+   "example": "I'll keep an eye out for it on Friday.",
+   "exampleVi": "Thứ Sáu tôi sẽ để ý xem tiền về chưa.",
+   "collocations": [
+    "keep an eye on",
+    "keep an eye out for an email",
+    "look out for"
    ]
   }
  ],

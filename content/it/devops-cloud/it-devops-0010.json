@@ -145,115 +145,213 @@
  ],
  "vocab": [
   {
-   "w": "Here's what we know so far",
-   "pos": "sentence pattern",
-   "ipa": "/ˈhɪrz ˈwʌt wiː ˈnoʊ ˌsoʊ ˈfɑːr/",
-   "vi": "đây là những gì chúng ta biết tới lúc này",
-   "explain": "Mở đầu một bản cập nhật sự cố, chỉ nói những gì đã chắc chắn.",
-   "example": "Here's what we know so far: only users in Europe are affected.",
-   "exampleVi": "Đây là những gì chúng ta biết tới lúc này: chỉ người dùng ở châu Âu bị ảnh hưởng.",
+   "w": "attempts",
+   "pos": "noun",
+   "ipa": "/əˈtempts/",
+   "vi": "lần thử",
+   "explain": "\"Login attempts\" là số lần đăng nhập; động từ \"attempt\" trang trọng hơn \"try\".",
+   "example": "Since eight forty-five, about half of all login attempts have failed.",
+   "exampleVi": "Từ tám giờ bốn mươi lăm, khoảng một nửa số lần đăng nhập bị lỗi.",
    "collocations": [
-    "so far",
-    "what we know",
-    "what we don't know yet"
+    "login attempts",
+    "failed attempts",
+    "first attempt"
    ]
   },
   {
-   "w": "What's the customer impact",
-   "pos": "sentence pattern",
-   "ipa": "/ˈwʌts ðə ˈkʌstəmər ˈɪmpækt/",
-   "vi": "khách hàng bị ảnh hưởng thế nào",
-   "explain": "Câu hỏi quan trọng nhất của quản lý trong một sự cố.",
-   "example": "Before we talk about the cause, what's the customer impact?",
-   "exampleVi": "Trước khi bàn nguyên nhân, khách hàng bị ảnh hưởng thế nào?",
+   "w": "impact",
+   "pos": "noun",
+   "ipa": "/ˈɪmpækt/",
+   "vi": "mức ảnh hưởng",
+   "explain": "\"Customer impact\" là khách bị ảnh hưởng thế nào; câu hỏi quan trọng nhất khi có sự cố.",
+   "example": "What's the customer impact?",
+   "exampleVi": "Khách hàng bị ảnh hưởng thế nào?",
    "collocations": [
     "customer impact",
-    "impact assessment",
-    "reduce the impact"
+    "business impact",
+    "have an impact on"
    ]
   },
   {
-   "w": "I don't want to guess an ETA",
-   "pos": "sentence pattern",
-   "ipa": "/aɪ ˈdoʊnt ˈwɑːnt tə ˈɡes ən ˌiː tiː ˈeɪ/",
-   "vi": "tôi không muốn đoán thời gian khắc phục",
-   "explain": "ETA là thời gian dự kiến hoàn thành; từ chối đoán để không hứa sai với khách.",
-   "example": "The vendor hasn't replied, so I don't want to guess an ETA.",
-   "exampleVi": "Bên cung cấp chưa trả lời, nên tôi không muốn đoán thời gian khắc phục.",
+   "w": "aware",
+   "pos": "adjective",
+   "ipa": "/əˈwer/",
+   "vi": "đã biết, nắm được",
+   "explain": "\"We're aware of the issue\" là câu chuẩn khi thông báo sự cố cho khách.",
+   "example": "Please just say we're aware and working on it.",
+   "exampleVi": "Chị chỉ cần nói là chúng ta đã biết và đang xử lý.",
    "collocations": [
-    "give an ETA",
-    "a rough ETA",
-    "no ETA yet"
+    "be aware of",
+    "we're aware of the issue",
+    "make someone aware"
    ]
   },
   {
-   "w": "We're still investigating",
-   "pos": "phrase",
-   "ipa": "/wɪr ˈstɪl ɪnˈvestɪɡeɪtɪŋ/",
-   "vi": "chúng tôi vẫn đang điều tra",
-   "explain": "Cho biết chưa có kết luận, tránh đưa ra nguyên nhân khi chưa chắc.",
-   "example": "We're still investigating, but we've ruled out the network.",
-   "exampleVi": "Chúng tôi vẫn đang điều tra, nhưng đã loại trừ nguyên nhân do mạng.",
+   "w": "suspect",
+   "pos": "noun",
+   "ipa": "/ˈsʌspekt/",
+   "vi": "nghi phạm, thứ bị nghi là nguyên nhân",
+   "explain": "Danh từ nhấn âm đầu /ˈsʌs-/, động từ \"suspect\" nhấn âm sau /səˈspekt/.",
+   "example": "This morning's release seems like the obvious suspect.",
+   "exampleVi": "Bản release sáng nay có vẻ là nghi phạm rõ nhất.",
    "collocations": [
-    "still investigating",
-    "investigate the cause",
-    "rule something out"
+    "the obvious suspect",
+    "main suspect",
+    "usual suspects"
    ]
   },
   {
-   "w": "Can we take that offline",
-   "pos": "sentence pattern",
-   "ipa": "/kən wiː ˈteɪk ðæt ˌɔːfˈlaɪn/",
-   "vi": "mình bàn chuyện đó sau được không",
-   "explain": "Lịch sự hoãn một chủ đề phụ để cuộc gọi tập trung vào việc chính.",
-   "example": "That's a good point about the budget. Can we take that offline?",
-   "exampleVi": "Ý về ngân sách hay đấy. Mình bàn chuyện đó sau được không?",
+   "w": "lead",
+   "pos": "noun",
+   "ipa": "/liːd/",
+   "vi": "hướng điều tra, manh mối",
+   "explain": "Ở đây là manh mối chính; \"lead\" còn là trưởng nhóm (tech lead) hoặc khách hàng tiềm năng.",
+   "example": "It's our main lead.",
+   "exampleVi": "Đó là hướng chính của chúng tôi.",
    "collocations": [
-    "take something offline",
-    "discuss it later",
-    "stay focused"
+    "main lead",
+    "follow a lead",
+    "tech lead"
    ]
   },
   {
-   "w": "We're rolling back now",
-   "pos": "phrase",
-   "ipa": "/wɪr ˈroʊlɪŋ ˈbæk ˈnaʊ/",
-   "vi": "chúng ta đang rollback",
-   "explain": "Roll back là quay về phiên bản trước để dừng sự cố nhanh nhất.",
-   "example": "The new version is failing health checks, so we're rolling back now.",
-   "exampleVi": "Phiên bản mới không qua health check, nên chúng ta đang rollback.",
+   "w": "stable",
+   "pos": "adjective",
+   "ipa": "/ˈsteɪbəl/",
+   "vi": "ổn định",
+   "explain": "Phiên bản chạy không lỗi trong thời gian dài; danh từ \"stability\".",
+   "example": "It takes about ten minutes, and the old version was stable all week.",
+   "exampleVi": "Mất khoảng mười phút, và phiên bản cũ chạy ổn định cả tuần.",
    "collocations": [
-    "roll back a release",
-    "a rollback",
-    "roll forward"
+    "stable version",
+    "stable release",
+    "remain stable"
    ]
   },
   {
-   "w": "The next update is in thirty minutes",
-   "pos": "sentence pattern",
-   "ipa": "/ðə ˈnekst ˈʌpdeɪt ɪz ɪn ˈθɜːrti ˈmɪnɪts/",
-   "vi": "cập nhật tiếp theo sau ba mươi phút",
-   "explain": "Hẹn giờ cập nhật cố định giúp mọi người bớt hỏi dồn trong lúc xử lý sự cố.",
-   "example": "We've found the cause, and the next update is in thirty minutes.",
-   "exampleVi": "Chúng tôi đã tìm ra nguyên nhân, và cập nhật tiếp theo sau ba mươi phút.",
+   "w": "applied",
+   "pos": "verb",
+   "ipa": "/əˈplaɪd/",
+   "vi": "được áp dụng (bản sửa)",
+   "explain": "\"Apply a fix/patch\" là đưa bản sửa vào hệ thống; nghĩa khác là nộp đơn (apply for a job).",
+   "example": "That a fix is being applied, and if login fails, they should wait a minute and try again.",
+   "exampleVi": "Rằng bản sửa đang được áp dụng, và nếu đăng nhập lỗi thì chờ một phút rồi thử lại.",
    "collocations": [
-    "the next update",
-    "regular updates",
-    "status update"
+    "apply a fix",
+    "apply a patch",
+    "apply for a job"
    ]
   },
   {
    "w": "incident commander",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈɪnsɪdənt kəˌmændər/",
-   "vi": "người chỉ huy xử lý sự cố",
-   "explain": "Người điều phối toàn bộ việc xử lý sự cố, giao việc và giữ mọi người tập trung.",
-   "example": "The incident commander decides who works on what during the outage.",
-   "exampleVi": "Người chỉ huy xử lý sự cố quyết định ai làm việc gì trong lúc hệ thống sập.",
+   "vi": "incident commander, người chỉ huy xử lý sự cố",
+   "explain": "Người điều phối, ra quyết định và lo liên lạc; không trực tiếp sửa lỗi.",
+   "example": "Okay, this is Minh, I'm the incident commander.",
+   "exampleVi": "Được rồi, tôi là Minh, chỉ huy xử lý sự cố.",
    "collocations": [
+    "incident commander",
     "act as incident commander",
-    "incident response",
-    "hand over command"
+    "incident lead"
+   ]
+  },
+  {
+   "w": "Here's what we know so far",
+   "pos": "expression",
+   "ipa": "/ˌhɪrz wʌt wi ˈnoʊ soʊ ˌfɑːr/",
+   "vi": "Đây là những gì chúng ta biết tới lúc này",
+   "explain": "Câu mở đầu bản cập nhật sự cố, cho thấy thông tin có thể còn thay đổi.",
+   "example": "Here's what we know so far.",
+   "exampleVi": "Đây là những gì chúng ta biết tới lúc này.",
+   "collocations": [
+    "here's what we know",
+    "so far",
+    "the latest update"
+   ]
+  },
+  {
+   "w": "locked out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌlɑːkt ˈaʊt/",
+   "vi": "bị khóa ngoài, không vào được",
+   "explain": "Không truy cập được tài khoản/hệ thống; đời thường là bị khóa cửa ở ngoài nhà.",
+   "example": "Are people locked out completely?",
+   "exampleVi": "Họ có bị khóa ngoài hoàn toàn không?",
+   "collocations": [
+    "get locked out",
+    "locked out of an account",
+    "lock someone out"
+   ]
+  },
+  {
+   "w": "I'd rather you didn't",
+   "pos": "response",
+   "ipa": "/aɪd ˈræðər juː ˈdɪdənt/",
+   "vi": "Tôi mong anh/chị đừng làm vậy",
+   "explain": "Từ chối lịch sự; sau \"I'd rather + chủ ngữ\" động từ chia quá khứ.",
+   "example": "I'd rather you didn't.",
+   "exampleVi": "Tôi mong chị đừng nói vậy.",
+   "collocations": [
+    "I'd rather you didn't",
+    "I'd rather not",
+    "I'd prefer if you didn't"
+   ]
+  },
+  {
+   "w": "guess an ETA",
+   "pos": "collocation",
+   "ipa": "/ˌɡes ən ˌiː tiː ˈeɪ/",
+   "vi": "đoán thời gian khắc phục",
+   "explain": "ETA (estimated time of arrival) dùng cho thời điểm dự kiến xong; hứa ETA sai làm mất niềm tin.",
+   "example": "I don't want to guess an ETA until we're sure of the cause.",
+   "exampleVi": "Tôi không muốn đoán thời gian khắc phục khi chưa chắc nguyên nhân.",
+   "collocations": [
+    "give an ETA",
+    "no ETA yet",
+    "what's the ETA?"
+   ]
+  },
+  {
+   "w": "times out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌtaɪmz ˈaʊt/",
+   "vi": "bị timeout, quá thời gian chờ",
+   "explain": "Lời gọi bị hủy vì chờ quá lâu không có phản hồi; danh từ \"timeout\".",
+   "example": "The new version of the login service times out when it calls the session database.",
+   "exampleVi": "Phiên bản mới của service đăng nhập bị timeout khi gọi database phiên đăng nhập.",
+   "collocations": [
+    "the request times out",
+    "time out after 30 seconds",
+    "connection timeout"
+   ]
+  },
+  {
+   "w": "take that offline",
+   "pos": "idiom",
+   "ipa": "/ˌteɪk ðæt ˌɔːfˈlaɪn/",
+   "vi": "bàn chuyện đó riêng/sau",
+   "explain": "Cách lịch sự để dừng một chủ đề lạc đề trong cuộc họp, hẹn bàn riêng sau.",
+   "example": "David, can we take that offline?",
+   "exampleVi": "Anh David, mình bàn chuyện đó sau được không?",
+   "collocations": [
+    "take it offline",
+    "discuss it separately",
+    "park that for now"
+   ]
+  },
+  {
+   "w": "rolling back",
+   "pos": "phrasal verb",
+   "ipa": "/ˌroʊlɪŋ ˈbæk/",
+   "vi": "đang rollback, quay về bản trước",
+   "explain": "\"Roll back\" là trở về phiên bản ổn định; danh từ viết liền \"rollback\".",
+   "example": "We're rolling back now.",
+   "exampleVi": "Chúng ta đang rollback.",
+   "collocations": [
+    "roll back the release",
+    "rollback plan",
+    "roll forward"
    ]
   }
  ],

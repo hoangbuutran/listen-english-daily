@@ -111,31 +111,17 @@
  ],
  "vocab": [
   {
-   "w": "Can I get",
-   "pos": "phrase",
-   "ipa": "/kən aɪ ˈɡet/",
-   "vi": "cho tôi xin, cho tôi lấy",
-   "explain": "Cách hỏi xin hoặc gọi món thân mật, rất hay dùng ở quán cà phê, nhà hàng.",
-   "example": "Can I get a glass of water, please?",
-   "exampleVi": "Cho tôi xin một ly nước nhé?",
+   "w": "cup",
+   "pos": "noun",
+   "ipa": "/kʌp/",
+   "vi": "ly, cốc (đựng đồ uống)",
+   "explain": "Ở quán cà phê, nhân viên hay ghi tên khách lên \"cup\" để gọi khi pha xong.",
+   "example": "And can I get a name for the cup?",
+   "exampleVi": "Chị cho tôi xin tên để ghi lên ly nhé?",
    "collocations": [
-    "Can I get a coffee?",
-    "Can I get the bill?",
-    "Can I get your number?"
-   ]
-  },
-  {
-   "w": "say that again",
-   "pos": "phrase",
-   "ipa": "/seɪ ðæt əˈɡen/",
-   "vi": "nói lại lần nữa",
-   "explain": "Lời nhờ người khác nhắc lại vì mình nghe chưa rõ.",
-   "example": "The music is loud. Can you say that again?",
-   "exampleVi": "Nhạc to quá. Bạn nói lại được không?",
-   "collocations": [
-    "could you say that again",
-    "say that again, please",
-    "sorry, say that again?"
+    "a paper cup",
+    "a cup of coffee",
+    "on the cup"
    ]
   },
   {
@@ -143,95 +129,172 @@
    "pos": "verb",
    "ipa": "/spel/",
    "vi": "đánh vần",
-   "explain": "Đọc từng chữ cái của một từ hoặc một cái tên.",
-   "example": "Can you spell your last name for me?",
-   "exampleVi": "Anh đánh vần họ của anh giúp tôi được không?",
+   "explain": "\"How do you spell it?\" là hỏi cách viết từng chữ cái; danh từ \"spelling\" là chính tả.",
+   "example": "How do you spell it?",
+   "exampleVi": "Tên đó đánh vần thế nào ạ?",
    "collocations": [
-    "How do you spell it?",
     "spell your name",
-    "spell it out"
+    "How do you spell it?",
+    "spelling"
+   ]
+  },
+  {
+   "w": "most",
+   "pos": "determiner",
+   "ipa": "/moʊst/",
+   "vi": "hầu hết",
+   "explain": "\"Most people\" là đa số người; không nói \"most of people\" mà phải là \"most of the people\".",
+   "example": "But most people here call me Amy.",
+   "exampleVi": "Nhưng ở đây hầu hết mọi người gọi tôi là Amy.",
+   "collocations": [
+    "most people",
+    "most of the time",
+    "most of them"
+   ]
+  },
+  {
+   "w": "call",
+   "pos": "verb",
+   "ipa": "/kɔːl/",
+   "vi": "gọi (bằng tên)",
+   "explain": "Mẫu \"call + người + tên\" nghĩa là gọi ai bằng tên gì; \"call\" còn là gọi điện thoại.",
+   "example": "But most people here call me Amy.",
+   "exampleVi": "Nhưng ở đây hầu hết mọi người gọi tôi là Amy.",
+   "collocations": [
+    "call me Amy",
+    "please call me",
+    "What do they call you?"
+   ]
+  },
+  {
+   "w": "easier",
+   "pos": "adjective",
+   "ipa": "/ˈiːziər/",
+   "vi": "dễ hơn",
+   "explain": "So sánh hơn của \"easy\": đổi y thành i rồi thêm -er.",
+   "example": "It's easier.",
+   "exampleVi": "Vì nó dễ hơn.",
+   "collocations": [
+    "much easier",
+    "easier to say",
+    "easier than"
+   ]
+  },
+  {
+   "w": "always",
+   "pos": "adverb",
+   "ipa": "/ˈɔːlweɪz/",
+   "vi": "luôn luôn, lúc nào cũng",
+   "explain": "Trạng từ tần suất cao nhất; ở đây mang ý hơi than phiền \"toàn là…\".",
+   "example": "People always get my name wrong.",
+   "exampleVi": "Mọi người toàn đọc sai tên tôi.",
+   "collocations": [
+    "always late",
+    "almost always",
+    "not always"
+   ]
+  },
+  {
+   "w": "What can I get you?",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt kən aɪ ˈɡet juː/",
+   "vi": "Anh/chị dùng gì ạ?",
+   "explain": "Câu nhân viên quán hỏi khách gọi món, thân thiện và phổ biến ở Mỹ.",
+   "example": "What can I get you?",
+   "exampleVi": "Chị dùng gì ạ?",
+   "collocations": [
+    "What would you like?",
+    "Can I get you anything?"
+   ]
+  },
+  {
+   "w": "Can I have",
+   "pos": "sentence pattern",
+   "ipa": "/kən aɪ ˈhæv/",
+   "vi": "cho tôi …",
+   "explain": "Cách gọi món lịch sự, tự nhiên; có thể thay bằng \"Can I get…?\".",
+   "example": "Can I have a small iced latte, please?",
+   "exampleVi": "Cho tôi một ly latte đá cỡ nhỏ nhé.",
+   "collocations": [
+    "Can I get…?",
+    "I'd like…"
+   ]
+  },
+  {
+   "w": "say that again",
+   "pos": "phrase",
+   "ipa": "/ˈseɪ ðæt əˈɡen/",
+   "vi": "nói lại lần nữa",
+   "explain": "Nhờ người khác nhắc lại; \"could\" lịch sự hơn \"can\".",
+   "example": "Sorry, could you say that again?",
+   "exampleVi": "Xin lỗi, chị nói lại được không?",
+   "collocations": [
+    "Could you repeat that?",
+    "Sorry?"
    ]
   },
   {
    "w": "first name",
-   "pos": "noun phrase",
-   "ipa": "/ˈfɝːst neɪm/",
+   "pos": "collocation",
+   "ipa": "/ˈfɜːrst neɪm/",
    "vi": "tên (không phải họ)",
-   "explain": "Tên riêng của một người; trong tiếng Anh thường đứng trước họ.",
-   "example": "Please write your first name and your last name here.",
-   "exampleVi": "Anh vui lòng ghi tên và họ của anh vào đây.",
+   "explain": "Tên gọi đứng trước; họ là \"last name\" hoặc \"family name\".",
+   "example": "Is that your first name?",
+   "exampleVi": "Đó là tên của chị phải không?",
    "collocations": [
-    "first name",
     "last name",
-    "full name"
-   ]
-  },
-  {
-   "w": "call me",
-   "pos": "phrase",
-   "ipa": "/kɔːl miː/",
-   "vi": "gọi tôi là",
-   "explain": "Dùng để nói tên mà người khác hay dùng khi gọi bạn.",
-   "example": "My name is Elizabeth, but you can call me Liz.",
-   "exampleVi": "Tên tôi là Elizabeth, nhưng bạn cứ gọi tôi là Liz.",
-   "collocations": [
-    "call me Liz",
-    "please call me",
-    "everyone calls me"
+    "full name",
+    "family name"
    ]
   },
   {
    "w": "get my name wrong",
    "pos": "phrase",
-   "ipa": "/ɡet maɪ neɪm rɔːŋ/",
-   "vi": "gọi sai, đọc sai tên tôi",
-   "explain": "Đọc, viết hoặc nhớ sai tên của mình.",
-   "example": "New teachers always get my name wrong on the first day.",
-   "exampleVi": "Thầy cô mới lúc nào cũng gọi sai tên mình vào ngày đầu.",
+   "ipa": "/ˈɡet maɪ ˈneɪm ˈrɔːŋ/",
+   "vi": "đọc sai, gọi sai tên tôi",
+   "explain": "Mẫu \"get something wrong\" là làm sai, hiểu sai; ngược lại là \"get it right\".",
+   "example": "People always get my name wrong.",
+   "exampleVi": "Mọi người toàn đọc sai tên tôi.",
    "collocations": [
-    "get my name wrong",
     "get it wrong",
-    "get the date wrong"
+    "get it right"
    ]
   },
   {
    "w": "Not bad at all",
-   "pos": "phrase",
-   "ipa": "/nɑːt bæd ət ˈɔːl/",
+   "pos": "response",
+   "ipa": "/ˌnɑːt ˈbæd ət ˈɔːl/",
    "vi": "không tệ chút nào, khá lắm",
-   "explain": "Lời khen nhẹ nhàng, nghĩa là khá tốt, tốt hơn mong đợi.",
-   "example": "Your first cake? Not bad at all!",
-   "exampleVi": "Cái bánh đầu tiên của bạn à? Không tệ chút nào!",
+   "explain": "Lời khen nhẹ nhàng, mạnh hơn \"Not bad\"; \"at all\" nhấn mạnh.",
+   "example": "Not bad at all!",
+   "exampleVi": "Không tệ chút nào!",
    "collocations": [
-    "not bad at all",
     "not bad",
-    "not too bad"
+    "pretty good"
    ]
   },
   {
    "w": "coming up",
-   "pos": "phrase",
-   "ipa": "/ˈkʌmɪŋ ʌp/",
+   "pos": "expression",
+   "ipa": "/ˈkʌmɪŋ ˈʌp/",
    "vi": "có ngay đây",
-   "explain": "Câu nhân viên quán hay nói khi món ăn, đồ uống sắp được mang ra.",
-   "example": "Two cheeseburgers, coming up!",
-   "exampleVi": "Hai bánh burger phô mai, có ngay đây!",
+   "explain": "Nhân viên quán nói khi món sắp được mang ra hoặc pha xong.",
+   "example": "One small iced latte for Phuong, coming up.",
+   "exampleVi": "Một latte đá nhỏ cho chị Phương, có ngay đây.",
    "collocations": [
-    "coming right up",
     "one coffee, coming up",
-    "your order, coming up"
+    "coming right up"
    ]
   },
   {
-   "w": "made my day",
-   "pos": "phrase",
-   "ipa": "/meɪd maɪ deɪ/",
-   "vi": "làm tôi vui cả ngày",
-   "explain": "Nói khi một việc nhỏ của ai đó làm bạn rất vui.",
-   "example": "Your little card really made my day.",
-   "exampleVi": "Tấm thiệp nhỏ của bạn làm mình vui cả ngày.",
+   "w": "You made my day",
+   "pos": "idiom",
+   "ipa": "/juː ˈmeɪd maɪ ˈdeɪ/",
+   "vi": "bạn làm tôi vui cả ngày",
+   "explain": "Nói khi một hành động nhỏ của ai đó khiến mình rất vui.",
+   "example": "You made my day.",
+   "exampleVi": "Anh làm tôi vui cả ngày luôn.",
    "collocations": [
-    "you made my day",
     "that made my day",
     "make someone's day"
    ]

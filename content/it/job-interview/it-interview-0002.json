@@ -134,115 +134,87 @@
  ],
  "vocab": [
   {
+   "w": "requirements",
+   "pos": "noun",
+   "ipa": "/rɪˈkwaɪərmənts/",
+   "vi": "yêu cầu (của hệ thống)",
+   "explain": "Trong phỏng vấn system design nên làm rõ requirements trước khi thiết kế.",
+   "example": "With requirements.",
+   "exampleVi": "Từ yêu cầu.",
+   "collocations": [
+    "clarify the requirements",
+    "functional requirements",
+    "meet requirements"
+   ]
+  },
+  {
    "w": "outnumber",
    "pos": "verb",
    "ipa": "/ˌaʊtˈnʌmbər/",
    "vi": "nhiều hơn về số lượng",
-   "explain": "Có số lượng lớn hơn một nhóm khác.",
-   "example": "On our news site, readers outnumber writers by a thousand to one.",
-   "exampleVi": "Trên trang tin của chúng tôi, người đọc nhiều gấp nghìn lần người viết.",
+   "explain": "\"A outnumbers B\" là A nhiều hơn B; hay dùng khi so tỉ lệ đọc/ghi.",
+   "example": "I'd also assume reads hugely outnumber writes, maybe a hundred redirects for every new link.",
+   "exampleVi": "Tôi cũng giả định lượt đọc nhiều hơn hẳn lượt ghi, có thể một trăm lần chuyển hướng cho mỗi link mới.",
    "collocations": [
     "reads outnumber writes",
-    "hugely outnumber",
-    "be outnumbered by"
+    "far outnumber",
+    "outnumber by ten to one"
    ]
   },
   {
-   "w": "collision",
+   "w": "assumption",
    "pos": "noun",
-   "ipa": "/kəˈlɪʒən/",
-   "vi": "va chạm, trùng (giá trị băm)",
-   "explain": "Khi hai dữ liệu khác nhau cho ra cùng một giá trị hash hoặc cùng một mã.",
-   "example": "With only four characters, a collision becomes very likely.",
-   "exampleVi": "Chỉ với bốn ký tự thì khả năng trùng mã là rất cao.",
+   "ipa": "/əˈsʌmpʃən/",
+   "vi": "giả định",
+   "explain": "Nêu rõ giả định là kỹ năng quan trọng khi phỏng vấn thiết kế; động từ \"assume\".",
+   "example": "Good assumption.",
+   "exampleVi": "Giả định tốt.",
+   "collocations": [
+    "make an assumption",
+    "a safe assumption",
+    "based on the assumption"
+   ]
+  },
+  {
+   "w": "collisions",
+   "pos": "noun",
+   "ipa": "/kəˈlɪʒənz/",
+   "vi": "collision, trùng mã (hai đầu vào cho cùng một hash)",
+   "explain": "Khi hash hai URL khác nhau ra cùng mã; nghĩa thường là va chạm.",
+   "example": "But then I'd have to detect collisions and retry, which gets messy at scale.",
+   "exampleVi": "Nhưng như vậy tôi phải phát hiện trùng lặp và thử lại, mà ở quy mô lớn thì khá rối.",
    "collocations": [
     "hash collision",
-    "detect a collision",
+    "detect collisions",
     "avoid collisions"
    ]
   },
   {
-   "w": "at scale",
-   "pos": "phrase",
-   "ipa": "/æt skeɪl/",
-   "vi": "ở quy mô lớn",
-   "explain": "Khi hệ thống phải xử lý lượng dữ liệu hoặc người dùng rất lớn.",
-   "example": "Simple solutions often break down at scale.",
-   "exampleVi": "Các giải pháp đơn giản thường đổ vỡ khi ở quy mô lớn.",
+   "w": "sequential",
+   "pos": "adjective",
+   "ipa": "/sɪˈkwenʃəl/",
+   "vi": "tăng dần theo thứ tự",
+   "explain": "ID tuần tự dễ bị đoán; vì vậy hay xáo trộn trước khi mã hóa.",
+   "example": "But if the IDs are sequential, can't people just walk through everyone's links?",
+   "exampleVi": "Nhưng nếu ID tăng dần thì người ta chẳng phải cứ thế dò qua link của mọi người sao?",
    "collocations": [
-    "work at scale",
-    "operate at scale",
-    "problems at scale"
+    "sequential IDs",
+    "sequential order",
+    "sequential scan"
    ]
   },
   {
-   "w": "walk through",
-   "pos": "phrasal verb",
-   "ipa": "/wɑːk ˈθruː/",
-   "vi": "duyệt lần lượt qua",
-   "explain": "Ở đây: đi lần lượt qua từng giá trị, ví dụ thử từng ID một.",
-   "example": "The script will walk through every folder and delete old logs.",
-   "exampleVi": "Script sẽ đi lần lượt qua từng thư mục và xóa log cũ.",
+   "w": "scramble",
+   "pos": "verb",
+   "ipa": "/ˈskræmbəl/",
+   "vi": "xáo trộn",
+   "explain": "Biến đổi dữ liệu để khó đoán; \"scrambled eggs\" là trứng bác.",
+   "example": "So I'd give each server its own ID range and scramble the number before encoding, so neighbouring codes look unrelated.",
+   "exampleVi": "Nên tôi sẽ chia cho mỗi server một dải ID riêng và xáo trộn con số trước khi mã hóa, để các mã kế nhau trông không liên quan.",
    "collocations": [
-    "walk through the list",
-    "walk through all the IDs",
-    "walk someone through something"
-   ]
-  },
-  {
-   "w": "key-value store",
-   "pos": "noun phrase",
-   "ipa": "/ˌkiː ˈvæljuː stɔːr/",
-   "vi": "kho lưu trữ dạng key-value",
-   "explain": "Loại cơ sở dữ liệu lưu mỗi giá trị theo một khóa, đọc ghi rất nhanh.",
-   "example": "We keep user sessions in a key-value store.",
-   "exampleVi": "Chúng tôi lưu session người dùng trong một kho key-value.",
-   "collocations": [
-    "use a key-value store",
-    "a distributed key-value store",
-    "an in-memory key-value store"
-   ]
-  },
-  {
-   "w": "horizontally",
-   "pos": "adverb",
-   "ipa": "/ˌhɔːrɪˈzɑːntəli/",
-   "vi": "theo chiều ngang",
-   "explain": "Scale theo chiều ngang nghĩa là thêm nhiều máy hơn thay vì nâng cấp một máy.",
-   "example": "Stateless web servers are easy to scale horizontally.",
-   "exampleVi": "Web server không lưu trạng thái rất dễ scale theo chiều ngang.",
-   "collocations": [
-    "scale horizontally",
-    "grow horizontally",
-    "horizontally scalable"
-   ]
-  },
-  {
-   "w": "hit rate",
-   "pos": "noun phrase",
-   "ipa": "/ˈhɪt reɪt/",
-   "vi": "tỷ lệ trúng cache",
-   "explain": "Phần trăm request được trả lời ngay từ cache mà không cần hỏi database.",
-   "example": "After we cached the product pages, the hit rate went up to ninety percent.",
-   "exampleVi": "Sau khi cache các trang sản phẩm, tỷ lệ trúng cache tăng lên chín mươi phần trăm.",
-   "collocations": [
-    "cache hit rate",
-    "a high hit rate",
-    "improve the hit rate"
-   ]
-  },
-  {
-   "w": "trade-off",
-   "pos": "noun",
-   "ipa": "/ˈtreɪd ɑːf/",
-   "vi": "sự đánh đổi",
-   "explain": "Được cái này thì phải chịu mất cái kia.",
-   "example": "Every design has a trade-off between speed and cost.",
-   "exampleVi": "Thiết kế nào cũng có sự đánh đổi giữa tốc độ và chi phí.",
-   "collocations": [
-    "a trade-off between",
-    "make a trade-off",
-    "an interesting trade-off"
+    "scramble the ID",
+    "scramble the data",
+    "scrambled eggs"
    ]
   },
   {
@@ -250,27 +222,125 @@
    "pos": "verb",
    "ipa": "/læɡ/",
    "vi": "bị trễ",
-   "explain": "Chậm hơn so với thời gian thực hoặc so với thứ khác.",
-   "example": "The replica can lag a few seconds behind the primary database.",
-   "exampleVi": "Bản sao có thể trễ vài giây so với database chính.",
+   "explain": "Dữ liệu chậm hơn thực tế vài giây; danh từ \"lag\" như \"replication lag\".",
+   "example": "A separate consumer aggregates the counts, so the statistics might lag a few seconds.",
+   "exampleVi": "Một consumer riêng sẽ cộng dồn số liệu, nên thống kê có thể trễ vài giây.",
    "collocations": [
     "lag behind",
-    "lag a few seconds",
-    "replication lag"
+    "replication lag",
+    "lag a few seconds"
    ]
   },
   {
-   "w": "blocklist",
+   "w": "trade-off",
    "pos": "noun",
-   "ipa": "/ˈblɑːklɪst/",
-   "vi": "danh sách chặn",
-   "explain": "Danh sách các địa chỉ, tên miền hoặc giá trị bị cấm.",
-   "example": "Add that domain to the blocklist so nobody can link to it.",
-   "exampleVi": "Thêm tên miền đó vào danh sách chặn để không ai link tới được.",
+   "ipa": "/ˈtreɪd ɔːf/",
+   "vi": "trade-off, sự đánh đổi",
+   "explain": "Được cái này thì mất cái kia; nhà tuyển dụng thích ứng viên nêu rõ trade-off.",
+   "example": "Interesting trade-off.",
+   "exampleVi": "Đánh đổi thú vị đấy.",
    "collocations": [
-    "add to the blocklist",
-    "a malware blocklist",
-    "check against a blocklist"
+    "make a trade-off",
+    "a trade-off between",
+    "weigh the trade-offs"
+   ]
+  },
+  {
+   "w": "nice to have",
+   "pos": "collocation",
+   "ipa": "/ˌnaɪs tə ˈhæv/",
+   "vi": "có thì tốt, không bắt buộc",
+   "explain": "Phân biệt với \"must-have\" khi ưu tiên tính năng.",
+   "example": "Expiry is nice to have.",
+   "exampleVi": "Hết hạn thì có cũng được.",
+   "collocations": [
+    "nice-to-have feature",
+    "must-have",
+    "nice to have"
+   ]
+  },
+  {
+   "w": "at scale",
+   "pos": "phrase",
+   "ipa": "/æt ˈskeɪl/",
+   "vi": "ở quy mô lớn",
+   "explain": "Khi hệ thống có rất nhiều người dùng, dữ liệu; vấn đề nhỏ có thể thành lớn.",
+   "example": "But then I'd have to detect collisions and retry, which gets messy at scale.",
+   "exampleVi": "Nhưng như vậy tôi phải phát hiện trùng lặp và thử lại, mà ở quy mô lớn thì khá rối.",
+   "collocations": [
+    "at scale",
+    "work at scale",
+    "operate at scale"
+   ]
+  },
+  {
+   "w": "walk through",
+   "pos": "phrasal verb",
+   "ipa": "/ˌwɔːk ˈθruː/",
+   "vi": "dò lần lượt qua",
+   "explain": "Ở đây là duyệt hết các link bằng cách tăng ID; \"walk someone through\" là giải thích từng bước.",
+   "example": "But if the IDs are sequential, can't people just walk through everyone's links?",
+   "exampleVi": "Nhưng nếu ID tăng dần thì người ta chẳng phải cứ thế dò qua link của mọi người sao?",
+   "collocations": [
+    "walk through the links",
+    "walk me through",
+    "walkthrough"
+   ]
+  },
+  {
+   "w": "key-value store",
+   "pos": "collocation",
+   "ipa": "/ˌkiː ˈvæljuː stɔːr/",
+   "vi": "key-value store, kho lưu trữ dạng khóa–giá trị",
+   "explain": "Lưu ánh xạ đơn giản từ key sang value, dễ scale ngang; ví dụ Redis, DynamoDB.",
+   "example": "The core is a simple mapping from code to long URL, so a key-value store fits well.",
+   "exampleVi": "Cốt lõi chỉ là ánh xạ từ mã sang URL dài, nên kho key-value rất hợp.",
+   "collocations": [
+    "key-value store",
+    "key-value pair",
+    "NoSQL database"
+   ]
+  },
+  {
+   "w": "scales horizontally",
+   "pos": "collocation",
+   "ipa": "/ˌskeɪlz ˌhɔːrəˈzɑːntəli/",
+   "vi": "scale theo chiều ngang (thêm máy)",
+   "explain": "Tăng năng lực bằng cách thêm server; khác \"scale vertically\" là nâng cấu hình một máy.",
+   "example": "It scales horizontally, and we never need joins on the hot path.",
+   "exampleVi": "Nó scale theo chiều ngang, và trên luồng chính mình không bao giờ cần join.",
+   "collocations": [
+    "scale horizontally",
+    "scale vertically",
+    "scale out"
+   ]
+  },
+  {
+   "w": "hit rate",
+   "pos": "collocation",
+   "ipa": "/ˈhɪt reɪt/",
+   "vi": "hit rate, tỷ lệ tìm thấy trong cache",
+   "explain": "Tỷ lệ request được cache phục vụ; hit rate cao thì database nhẹ tải.",
+   "example": "A small share of links gets most of the traffic, so the hit rate should be very high.",
+   "exampleVi": "Một phần nhỏ link chiếm phần lớn traffic, nên tỷ lệ hit sẽ rất cao.",
+   "collocations": [
+    "cache hit rate",
+    "cache miss",
+    "improve the hit rate"
+   ]
+  },
+  {
+   "w": "That depends on",
+   "pos": "sentence pattern",
+   "ipa": "/ˌðæt dɪˈpendz ɑːn/",
+   "vi": "Cái đó tùy vào…",
+   "explain": "Mở đầu câu trả lời cân nhắc nhiều phương án; rất tốt trong phỏng vấn thiết kế.",
+   "example": "That depends on the click statistics.",
+   "exampleVi": "Cái đó tùy vào thống kê click.",
+   "collocations": [
+    "it depends on",
+    "that depends on",
+    "depending on"
    ]
   }
  ],

@@ -144,129 +144,227 @@
  ],
  "vocab": [
   {
-   "w": "How long has it been there?",
-   "pos": "phrase",
-   "ipa": "/ˈhaʊ ˈlɔːŋ həz ɪt bɪn ˈðer/",
-   "vi": "nó nằm ở đó bao lâu rồi?",
-   "explain": "Hỏi một vấn đề đã tồn tại bao lâu, để ước lượng mức ảnh hưởng.",
-   "example": "There's a typo on the home page. How long has it been there?",
-   "exampleVi": "Trang chủ có lỗi chính tả. Nó nằm ở đó bao lâu rồi?",
+   "w": "contractor",
+   "pos": "noun",
+   "ipa": "/ˈkɑːntræktər/",
+   "vi": "nhân sự thuê ngoài, nhà thầu",
+   "explain": "Người hoặc công ty làm theo hợp đồng, không phải nhân viên chính thức.",
+   "example": "About forty, including two other contractor teams.",
+   "exampleVi": "Khoảng bốn mươi người, tính cả hai team contractor khác.",
    "collocations": [
-    "how long has it been",
-    "since when",
-    "for how long"
+    "contractor team",
+    "hire a contractor",
+    "external contractors"
    ]
   },
   {
-   "w": "First things first",
-   "pos": "phrase",
-   "ipa": "/ˈfɜːrst ˈθɪŋz ˈfɜːrst/",
-   "vi": "việc đầu tiên là",
-   "explain": "Dùng để nói việc quan trọng nhất cần làm ngay trước mọi việc khác.",
-   "example": "First things first, let's make sure nobody else can log in.",
-   "exampleVi": "Việc đầu tiên là đảm bảo không ai khác đăng nhập được.",
+   "w": "leaked",
+   "pos": "adjective",
+   "ipa": "/liːkt/",
+   "vi": "bị lộ, bị rò rỉ",
+   "explain": "Thông tin mật bị lọt ra ngoài; \"memory leak\" lại là rò rỉ bộ nhớ.",
+   "example": "Then we treat it as leaked.",
+   "exampleVi": "Vậy mình coi như nó đã bị lộ.",
    "collocations": [
-    "first things first,",
-    "the first step",
-    "start with"
+    "a leaked password",
+    "treat as leaked",
+    "data leak"
    ]
   },
   {
-   "w": "without any downtime",
-   "pos": "phrase",
-   "ipa": "/wɪˈðaʊt ˈeni ˈdaʊntaɪm/",
-   "vi": "không gây gián đoạn dịch vụ",
-   "explain": "Thực hiện thay đổi trong khi hệ thống vẫn chạy bình thường.",
-   "example": "We migrated the table without any downtime by copying it in batches.",
-   "exampleVi": "Tụi mình migrate bảng mà không gây gián đoạn nhờ copy theo từng đợt.",
+   "w": "rotate",
+   "pos": "verb",
+   "ipa": "/ˈroʊteɪt/",
+   "vi": "đổi định kỳ (mật khẩu, key)",
+   "explain": "Trong bảo mật là thay secret bằng cái mới; nghĩa gốc là xoay vòng, luân phiên.",
+   "example": "Six services use that account, so we have to rotate it without any downtime.",
+   "exampleVi": "Có sáu service dùng tài khoản đó, nên mình phải đổi mật khẩu mà không gây downtime.",
+   "collocations": [
+    "rotate credentials",
+    "key rotation",
+    "rotate the logs"
+   ]
+  },
+  {
+   "w": "downtime",
+   "pos": "noun",
+   "ipa": "/ˈdaʊntaɪm/",
+   "vi": "thời gian hệ thống ngừng hoạt động",
+   "explain": "Khoảng thời gian dịch vụ không dùng được; \"zero downtime\" là triển khai không làm gián đoạn.",
+   "example": "Six services use that account, so we have to rotate it without any downtime.",
+   "exampleVi": "Có sáu service dùng tài khoản đó, nên mình phải đổi mật khẩu mà không gây downtime.",
    "collocations": [
     "zero downtime",
     "planned downtime",
-    "minimize downtime"
+    "without any downtime"
    ]
   },
   {
-   "w": "Walk me through",
-   "pos": "phrasal verb",
-   "ipa": "/ˈwɔːk miː ˈθruː/",
-   "vi": "giải thích từng bước cho tôi",
-   "explain": "Nhờ người khác giải thích chi tiết từng bước của một quy trình.",
-   "example": "Walk me through how the release gets approved.",
-   "exampleVi": "Giải thích từng bước cho tôi xem bản release được duyệt thế nào.",
+   "w": "redeploy",
+   "pos": "verb",
+   "ipa": "/ˌriːdɪˈplɔɪ/",
+   "vi": "deploy lại",
+   "explain": "Triển khai lại ứng dụng, thường để nạp cấu hình hay secret mới.",
+   "example": "If we just change the password, every service fails to connect until it's redeployed.",
+   "exampleVi": "Nếu chỉ đổi mật khẩu thôi thì service nào cũng sẽ không kết nối được cho tới khi deploy lại.",
    "collocations": [
-    "walk someone through",
-    "walk through the steps",
+    "redeploy the service",
+    "trigger a redeploy",
+    "redeploy with new config"
+   ]
+  },
+  {
+   "w": "credentials",
+   "pos": "noun",
+   "ipa": "/krəˈdenʃəlz/",
+   "vi": "thông tin đăng nhập",
+   "explain": "Tên đăng nhập, mật khẩu, key dùng để xác thực; nghĩa khác là bằng cấp, chứng chỉ của một người.",
+   "example": "Right, so we use two credentials.",
+   "exampleVi": "Đúng, nên mình dùng hai bộ thông tin đăng nhập.",
+   "collocations": [
+    "database credentials",
+    "store credentials",
+    "leaked credentials"
+   ]
+  },
+  {
+   "w": "short-lived",
+   "pos": "adjective",
+   "ipa": "/ˌʃɔːrt ˈlɪvd/",
+   "vi": "tồn tại ngắn hạn",
+   "explain": "Chỉ có hiệu lực trong thời gian ngắn; secret ngắn hạn an toàn hơn vì bị lộ cũng mau hết hạn.",
+   "example": "Vault can also hand out short-lived users per service, can't it?",
+   "exampleVi": "Vault còn cấp được user tồn tại ngắn hạn cho từng service nữa đúng không?",
+   "collocations": [
+    "short-lived tokens",
+    "short-lived credentials",
+    "long-lived"
+   ]
+  },
+  {
+   "w": "renew",
+   "pos": "verb",
+   "ipa": "/rɪˈnuː/",
+   "vi": "gia hạn",
+   "explain": "Kéo dài hiệu lực của lease, chứng chỉ, hợp đồng, thẻ thành viên.",
+   "example": "It can, but every service would need to renew its lease.",
+   "exampleVi": "Được, nhưng khi đó service nào cũng phải tự gia hạn lease.",
+   "collocations": [
+    "renew a lease",
+    "renew a certificate",
+    "auto-renew"
+   ]
+  },
+  {
+   "w": "in plain text",
+   "pos": "phrase",
+   "ipa": "/ɪn pleɪn tekst/",
+   "vi": "dạng chữ thường, không mã hóa",
+   "explain": "Lưu ở dạng đọc được ngay, không mã hóa; là lỗi bảo mật nghiêm trọng với mật khẩu.",
+   "example": "In plain text?",
+   "exampleVi": "Để dạng chữ thường luôn à?",
+   "collocations": [
+    "stored in plain text",
+    "plaintext password",
+    "encrypted"
+   ]
+  },
+  {
+   "w": "first things first",
+   "pos": "expression",
+   "ipa": "/fɜːrst θɪŋz fɜːrst/",
+   "vi": "việc đầu tiên",
+   "explain": "Nhấn mạnh làm việc quan trọng nhất trước khi tính tới chuyện khác.",
+   "example": "First things first, is it still the current password?",
+   "exampleVi": "Việc đầu tiên, đó có còn là mật khẩu đang dùng không?",
+   "collocations": [
+    "first things first",
+    "to start with",
+    "before anything else"
+   ]
+  },
+  {
+   "w": "one by one",
+   "pos": "phrase",
+   "ipa": "/wʌn baɪ wʌn/",
+   "vi": "lần lượt từng cái",
+   "explain": "Làm tuần tự từng phần thay vì tất cả một lúc, để giảm rủi ro.",
+   "example": "We create a second database user with the same grants and move the services over one by one.",
+   "exampleVi": "Tạo một user database thứ hai với cùng quyền, rồi chuyển từng service sang.",
+   "collocations": [
+    "one at a time",
+    "step by step",
+    "one by one"
+   ]
+  },
+  {
+   "w": "walk me through",
+   "pos": "phrasal verb",
+   "ipa": "/wɔːk mi ˈθruː/",
+   "vi": "nói rõ từng bước cho tôi",
+   "explain": "Nhờ người khác giải thích lần lượt từng bước một quy trình.",
+   "example": "Walk me through the order.",
+   "exampleVi": "Chị nói rõ thứ tự giúp tôi.",
+   "collocations": [
+    "walk me through it",
+    "walk us through",
     "a walkthrough"
    ]
   },
   {
-   "w": "That's a fair point",
-   "pos": "phrase",
-   "ipa": "/ðæts ə ˈfer ˈpɔɪnt/",
-   "vi": "ý đó cũng có lý",
-   "explain": "Công nhận ý kiến của người khác là hợp lý, thường trước khi nêu ý của mình.",
-   "example": "That's a fair point, but the deadline is fixed.",
-   "exampleVi": "Ý đó cũng có lý, nhưng hạn chót thì cố định rồi.",
+   "w": "switch off",
+   "pos": "phrasal verb",
+   "ipa": "/swɪtʃ ˈɔːf/",
+   "vi": "tắt",
+   "explain": "Tắt thiết bị hay chức năng; trong đời thường còn nghĩa là ngừng tập trung, xả hơi.",
+   "example": "When is it safe to switch off the old user?",
+   "exampleVi": "Khi nào thì tắt user cũ là an toàn?",
    "collocations": [
-    "a fair point",
-    "you make a fair point",
-    "fair enough"
+    "switch off the old user",
+    "switch on",
+    "switch over"
+   ]
+  },
+  {
+   "w": "let's not block on that",
+   "pos": "expression",
+   "ipa": "/lets nɑːt blɑːk ɑːn ðæt/",
+   "vi": "đừng để chuyện đó làm chậm việc chính",
+   "explain": "\"Block on something\" là bị kẹt chờ việc đó; câu này đề nghị cứ làm tiếp, quyết định sau.",
+   "example": "Let's not block on that.",
+   "exampleVi": "Mình đừng để chuyện đó làm chậm việc chính.",
+   "collocations": [
+    "blocked on",
+    "don't block on it",
+    "a blocker"
    ]
   },
   {
    "w": "off the table",
    "pos": "idiom",
-   "ipa": "/ˈɔːf ðə ˈteɪbl/",
-   "vi": "bị loại khỏi các phương án",
-   "explain": "Một lựa chọn không còn được cân nhắc nữa.",
-   "example": "A full rewrite is off the table this year.",
-   "exampleVi": "Viết lại toàn bộ thì năm nay không được tính tới.",
+   "ipa": "/ɔːf ðə ˈteɪbəl/",
+   "vi": "bị gạt bỏ, không còn xem xét",
+   "explain": "\"Not off the table\" là vẫn còn là một lựa chọn; ngược lại \"on the table\" là đang được xem xét.",
+   "example": "It's not off the table, but we'll decide next week, after the rotation.",
+   "exampleVi": "Chưa phải bỏ hẳn, nhưng tuần sau, khi đổi xong, mình mới quyết định.",
    "collocations": [
     "take it off the table",
-    "still on the table",
-    "off the table for now"
+    "on the table",
+    "all options on the table"
    ]
   },
   {
-   "w": "Let's not block on that",
-   "pos": "phrase",
-   "ipa": "/lets ˈnɑːt ˈblɑːk ɑːn ðæt/",
-   "vi": "đừng để chuyện đó làm chậm việc chính",
-   "explain": "Đề nghị tiếp tục công việc chính mà không chờ một vấn đề phụ được giải quyết.",
-   "example": "We don't have the final logo, but let's not block on that.",
-   "exampleVi": "Mình chưa có logo chính thức, nhưng đừng để chuyện đó cản việc.",
+   "w": "fine by me",
+   "pos": "response",
+   "ipa": "/faɪn baɪ mi/",
+   "vi": "tôi thấy ổn",
+   "explain": "Cách đồng ý thân mật, tương tự \"works for me\".",
+   "example": "Fine by me.",
+   "exampleVi": "Tôi thấy ổn.",
    "collocations": [
-    "block on something",
-    "be blocked by",
-    "unblock the team"
-   ]
-  },
-  {
-   "w": "lease",
-   "pos": "noun",
-   "ipa": "/liːs/",
-   "vi": "lease, thời hạn sử dụng của thông tin đăng nhập",
-   "explain": "Khoảng thời gian một thông tin bí mật được cấp còn hiệu lực trước khi phải gia hạn.",
-   "example": "The token's lease expires after one hour unless the app renews it.",
-   "exampleVi": "Lease của token hết hạn sau một giờ nếu ứng dụng không gia hạn.",
-   "collocations": [
-    "renew a lease",
-    "the lease expires",
-    "a short lease"
-   ]
-  },
-  {
-   "w": "The root cause was",
-   "pos": "phrase",
-   "ipa": "/ðə ˈruːt ˈkɔːz wʌz/",
-   "vi": "nguyên nhân gốc là",
-   "explain": "Mở đầu câu nói về nguyên nhân sâu xa nhất của một sự cố.",
-   "example": "The root cause was a missing index on the orders table.",
-   "exampleVi": "Nguyên nhân gốc là bảng orders thiếu index.",
-   "collocations": [
-    "find the root cause",
-    "root cause analysis",
-    "address the root cause"
+    "fine with me",
+    "works for me",
+    "okay by me"
    ]
   }
  ],

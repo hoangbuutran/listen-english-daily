@@ -126,124 +126,213 @@
  ],
  "vocab": [
   {
-   "w": "keeps climbing",
-   "pos": "verb phrase",
-   "ipa": "/kiːps ˈklaɪmɪŋ/",
-   "vi": "cứ tăng mãi",
-   "explain": "Một chỉ số tăng đều liên tục, không quay về mức cũ.",
-   "example": "The queue length keeps climbing, so the consumers must be stuck.",
-   "exampleVi": "Độ dài queue cứ tăng mãi, chắc chắn consumer bị kẹt rồi.",
+   "w": "steady",
+   "pos": "adjective",
+   "ipa": "/ˈstedi/",
+   "vi": "ổn định, đều đặn",
+   "explain": "Dùng cho tải, tốc độ hay tiến độ không thay đổi nhiều; \"steady load\" là tải ổn định.",
+   "example": "Memory after a collection growing under steady load is the classic sign of a leak.",
+   "exampleVi": "Bộ nhớ sau mỗi lần GC cứ tăng trong khi tải ổn định, đó là dấu hiệu kinh điển của leak.",
    "collocations": [
-    "memory keeps climbing",
-    "latency keeps climbing"
+    "steady load",
+    "steady growth",
+    "slow and steady"
    ]
   },
   {
-   "w": "classic sign",
-   "pos": "noun phrase",
-   "ipa": "/ˈklæsɪk saɪn/",
-   "vi": "dấu hiệu kinh điển",
-   "explain": "Triệu chứng điển hình, ai trong nghề cũng nhận ra ngay.",
-   "example": "Timeouts that only happen at peak are a classic sign of pool exhaustion.",
-   "exampleVi": "Timeout chỉ xảy ra lúc cao điểm là dấu hiệu kinh điển của việc cạn pool.",
+   "w": "leak",
+   "pos": "noun",
+   "ipa": "/liːk/",
+   "vi": "leak, rò rỉ bộ nhớ",
+   "explain": "Memory leak là bộ nhớ bị giữ mãi không giải phóng; nghĩa thường ngày là \"chỗ rò\" (nước, gas) hoặc \"lộ\" thông tin.",
+   "example": "Memory after a collection growing under steady load is the classic sign of a leak.",
+   "exampleVi": "Bộ nhớ sau mỗi lần GC cứ tăng trong khi tải ổn định, đó là dấu hiệu kinh điển của leak.",
    "collocations": [
-    "the classic sign of",
-    "a classic symptom"
+    "memory leak",
+    "find the leak",
+    "data leak"
+   ]
+  },
+  {
+   "w": "retain",
+   "pos": "verb",
+   "ipa": "/rɪˈteɪn/",
+   "vi": "giữ lại, chiếm giữ (bộ nhớ)",
+   "explain": "Từ trang trọng hơn \"keep\"; trong phân tích heap, \"retained size\" là lượng bộ nhớ object đang giữ.",
+   "example": "A meter registry, retaining almost two gigabytes.",
+   "exampleVi": "Một meter registry, đang giữ gần hai gigabyte.",
+   "collocations": [
+    "retained size",
+    "retain data",
+    "retain customers"
+   ]
+  },
+  {
+   "w": "schedule",
+   "pos": "verb",
+   "ipa": "/ˈskedʒuːl/",
+   "vi": "đặt lịch, lên lịch",
+   "explain": "Dùng cho job, cuộc họp, việc bảo trì; cũng là danh từ \"lịch trình\".",
+   "example": "Should we schedule a nightly restart until it's fixed?",
+   "exampleVi": "Hay mình đặt lịch restart mỗi đêm cho tới khi sửa xong?",
+   "collocations": [
+    "schedule a restart",
+    "schedule a meeting",
+    "scheduled job"
+   ]
+  },
+  {
+   "w": "guard",
+   "pos": "noun",
+   "ipa": "/ɡɑːrd/",
+   "vi": "hàng rào bảo vệ, cơ chế chặn",
+   "explain": "Một kiểm tra để ngăn lỗi tái diễn; nghĩa thường ngày là \"người bảo vệ\".",
+   "example": "Then add a meter filter that caps how many tag values a metric can have, as a guard.",
+   "exampleVi": "Sau đó thêm một meter filter giới hạn số giá trị tag mà một metric được có, coi như hàng rào bảo vệ.",
+   "collocations": [
+    "as a guard",
+    "guard clause",
+    "guard against errors"
+   ]
+  },
+  {
+   "w": "flat",
+   "pos": "adjective",
+   "ipa": "/flæt/",
+   "vi": "đi ngang, không tăng không giảm (trên biểu đồ)",
+   "explain": "Dùng cho đường biểu đồ nằm ngang; nghĩa thường ngày là \"phẳng\", còn \"a flat\" là căn hộ (Anh-Anh).",
+   "example": "If old generation usage stays flat, we can close the incident.",
+   "exampleVi": "Nếu old generation vẫn đi ngang thì mình đóng incident.",
+   "collocations": [
+    "stay flat",
+    "flat line",
+    "flat traffic"
+   ]
+  },
+  {
+   "w": "incident",
+   "pos": "noun",
+   "ipa": "/ˈɪnsɪdənt/",
+   "vi": "incident, sự cố",
+   "explain": "Trong vận hành, incident là sự cố ảnh hưởng hệ thống, được mở, xử lý rồi đóng lại.",
+   "example": "If old generation usage stays flat, we can close the incident.",
+   "exampleVi": "Nếu old generation vẫn đi ngang thì mình đóng incident.",
+   "collocations": [
+    "close the incident",
+    "incident report",
+    "open an incident"
+   ]
+  },
+  {
+   "w": "traffic spike",
+   "pos": "collocation",
+   "ipa": "/ˈtræfɪk spaɪk/",
+   "vi": "traffic tăng đột biến",
+   "explain": "Lượng truy cập tăng vọt trong thời gian ngắn, thường do khuyến mãi hoặc sự kiện.",
+   "example": "Then it's probably not a traffic spike.",
+   "exampleVi": "Vậy chắc không phải do traffic tăng đột biến.",
+   "collocations": [
+    "handle a traffic spike",
+    "sudden spike",
+    "spike in traffic"
    ]
   },
   {
    "w": "heap dump",
-   "pos": "noun phrase",
-   "ipa": "/hiːp dʌmp/",
-   "vi": "heap dump (ảnh chụp bộ nhớ heap)",
-   "explain": "File chứa toàn bộ object trên heap tại một thời điểm, dùng để phân tích leak.",
-   "example": "Taking a heap dump pauses the JVM, so do it on one instance only.",
-   "exampleVi": "Lấy heap dump sẽ làm JVM dừng lại, nên chỉ làm trên một instance thôi.",
+   "pos": "collocation",
+   "ipa": "/ˈhiːp dʌmp/",
+   "vi": "heap dump (bản chụp toàn bộ heap)",
+   "explain": "File ghi lại mọi object trong heap tại một thời điểm, dùng để phân tích leak.",
+   "example": "Did we capture a heap dump?",
+   "exampleVi": "Mình có lấy được heap dump không?",
    "collocations": [
+    "capture a heap dump",
     "take a heap dump",
-    "analyze a heap dump",
-    "capture a heap dump"
+    "analyze the dump"
    ]
   },
   {
-   "w": "dominator tree",
-   "pos": "noun phrase",
-   "ipa": "/ˈdɑːmɪneɪtər triː/",
-   "vi": "dominator tree (cây object giữ bộ nhớ)",
-   "explain": "Góc nhìn trong công cụ phân tích heap, cho biết object nào đang giữ lượng bộ nhớ lớn nhất.",
-   "example": "The dominator tree showed one session map holding half the heap.",
-   "exampleVi": "Dominator tree cho thấy một map session đang giữ một nửa heap.",
+   "w": "got lost",
+   "pos": "phrase",
+   "ipa": "/ɡɑːt ˈlɔːst/",
+   "vi": "bị lạc, rối không biết bắt đầu từ đâu",
+   "explain": "Dạng gốc \"get lost\"; nghĩa đen là lạc đường, nghĩa bóng là bị rối trước quá nhiều thông tin. Lưu ý \"Get lost!\" là câu đuổi người, bất lịch sự.",
+   "example": "I opened the dump in Eclipse Memory Analyzer, but honestly, I got lost in all those numbers.",
+   "exampleVi": "Em đã mở dump bằng Eclipse Memory Analyzer, nhưng thật lòng là em bị lạc giữa đống số liệu.",
    "collocations": [
-    "open the dominator tree",
-    "top of the dominator tree"
+    "get lost in the details",
+    "get lost in the code",
+    "easy to get lost"
    ]
   },
   {
-   "w": "retaining",
-   "pos": "verb",
-   "ipa": "/rɪˈteɪnɪŋ/",
-   "vi": "đang giữ (bộ nhớ)",
-   "explain": "Object đang giữ cho một lượng bộ nhớ không bị thu hồi, vì nó trỏ tới các object khác.",
-   "example": "That single listener is retaining every event it has ever seen.",
-   "exampleVi": "Cái listener đó đang giữ mọi event nó từng nhận.",
+   "w": "there's our leak",
+   "pos": "expression",
+   "ipa": "/ðerz ˈaʊər liːk/",
+   "vi": "leak là đây rồi",
+   "explain": "Mẫu \"There's our + vấn đề\" dùng khi vừa tìm ra nguyên nhân, ví dụ \"There's our bug\".",
+   "example": "There's our leak.",
+   "exampleVi": "Leak là đây rồi.",
    "collocations": [
-    "retained size",
-    "retaining memory",
-    "retain a reference"
+    "there's our bug",
+    "there's the problem",
+    "that's our culprit"
    ]
   },
   {
    "w": "unbounded cardinality",
-   "pos": "noun phrase",
-   "ipa": "/ʌnˈbaʊndɪd ˌkɑːrdəˈnæləti/",
-   "vi": "cardinality không giới hạn",
-   "explain": "Tag hay label có số giá trị khác nhau không có giới hạn, như user ID hay URL thô.",
-   "example": "Raw URLs as labels give you unbounded cardinality and a slow dashboard.",
-   "exampleVi": "Dùng URL thô làm label sẽ gây cardinality không giới hạn và dashboard chậm rì.",
+   "pos": "collocation",
+   "ipa": "/ʌnˈbaʊndɪd ˌkɑːrdɪˈnæləti/",
+   "vi": "cardinality không giới hạn (số giá trị tag tăng mãi)",
+   "explain": "Lỗi kinh điển với metrics: gắn tag có quá nhiều giá trị như user ID làm số time series bùng nổ.",
+   "example": "That's unbounded cardinality.",
+   "exampleVi": "Đó là cardinality không giới hạn.",
    "collocations": [
     "high cardinality",
-    "avoid unbounded cardinality",
-    "cardinality explosion"
+    "unbounded growth",
+    "cardinality limit"
    ]
   },
   {
-   "w": "time series",
-   "pos": "noun phrase",
-   "ipa": "/taɪm ˈsɪriːz/",
-   "vi": "chuỗi thời gian",
-   "explain": "Một dãy giá trị của một metric theo thời gian, ứng với một tổ hợp tag cụ thể.",
-   "example": "Each status code label adds another time series to the metric.",
-   "exampleVi": "Mỗi label status code lại thêm một time series cho metric đó.",
+   "w": "I'd rather not",
+   "pos": "response",
+   "ipa": "/aɪd ˈræðər nɑːt/",
+   "vi": "chị không muốn vậy",
+   "explain": "Cách từ chối nhẹ nhàng một đề xuất; sau đó thường nói lý do hoặc phương án khác.",
+   "example": "I'd rather not.",
+   "exampleVi": "Chị không muốn vậy.",
    "collocations": [
-    "time series database",
-    "number of time series"
+    "I'd rather not say",
+    "I'd rather wait",
+    "I'd rather fix it properly"
    ]
   },
   {
-   "w": "as a guard",
-   "pos": "phrase",
-   "ipa": "/æz ə ɡɑːrd/",
-   "vi": "làm hàng rào bảo vệ",
-   "explain": "Thêm một lớp an toàn để chặn lỗi tương tự xảy ra lần nữa.",
-   "example": "We added a size limit to the upload endpoint as a guard against abuse.",
-   "exampleVi": "Bọn mình thêm giới hạn dung lượng cho endpoint upload làm hàng rào chống lạm dụng.",
+   "w": "makes sense",
+   "pos": "response",
+   "ipa": "/meɪks ˈsens/",
+   "vi": "hợp lý",
+   "explain": "Câu đáp ngắn cho biết mình hiểu và đồng ý với lời giải thích; đầy đủ là \"That makes sense\".",
+   "example": "Makes sense.",
+   "exampleVi": "Hợp lý ạ.",
    "collocations": [
-    "as a safeguard",
-    "guard against"
+    "that makes sense",
+    "it doesn't make sense",
+    "make sense of"
    ]
   },
   {
-   "w": "close the incident",
-   "pos": "verb phrase",
-   "ipa": "/kloʊz ðə ˈɪnsɪdənt/",
-   "vi": "đóng incident",
-   "explain": "Chính thức kết thúc sự cố sau khi đã xác nhận hệ thống ổn định.",
-   "example": "We waited a full day of clean metrics before we could close the incident.",
-   "exampleVi": "Bọn mình đợi trọn một ngày metric sạch rồi mới được đóng incident.",
+   "w": "take another look",
+   "pos": "collocation",
+   "ipa": "/teɪk əˈnʌðər ˈlʊk/",
+   "vi": "xem lại lần nữa",
+   "explain": "Kiểm tra lại sau một khoảng thời gian hoặc khi có thông tin mới.",
+   "example": "Take another look in two days.",
+   "exampleVi": "Hai ngày nữa em xem lại nhé.",
    "collocations": [
-    "open an incident",
-    "close the incident",
-    "incident review"
+    "take a look",
+    "take a closer look",
+    "have another look"
    ]
   }
  ],

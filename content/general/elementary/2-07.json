@@ -97,129 +97,213 @@
  ],
  "vocab": [
   {
-   "w": "open a bank account",
-   "pos": "verb phrase",
-   "ipa": "/ˌoʊpən ə ˈbæŋk əˌkaʊnt/",
-   "vi": "mở tài khoản ngân hàng",
-   "explain": "Làm thủ tục để có tài khoản mới ở ngân hàng.",
-   "example": "You need your passport to open a bank account here.",
-   "exampleVi": "Ở đây bạn cần hộ chiếu để mở tài khoản ngân hàng.",
+   "w": "account",
+   "pos": "noun",
+   "ipa": "/əˈkaʊnt/",
+   "vi": "tài khoản (ngân hàng)",
+   "explain": "Có savings account (tiết kiệm) và checking account (thanh toán); cũng dùng cho tài khoản online.",
+   "example": "Hello. I'd like to open a bank account, please.",
+   "exampleVi": "Xin chào. Tôi muốn mở một tài khoản ngân hàng.",
    "collocations": [
     "open an account",
-    "close an account",
-    "a savings account"
+    "savings account",
+    "checking account"
    ]
   },
   {
-   "w": "monthly fee",
-   "pos": "noun phrase",
-   "ipa": "/ˌmʌnθli ˈfiː/",
-   "vi": "phí hàng tháng",
-   "explain": "Khoản tiền phải trả mỗi tháng cho một dịch vụ.",
-   "example": "The gym has a monthly fee of thirty dollars.",
-   "exampleVi": "Phòng tập thu phí hàng tháng ba mươi đô.",
+   "w": "debit card",
+   "pos": "noun",
+   "ipa": "/ˈdebɪt kɑːrd/",
+   "vi": "thẻ ghi nợ",
+   "explain": "Thẻ trừ tiền trực tiếp từ tài khoản; khác 'credit card' là thẻ tín dụng.",
+   "example": "I need a debit card too.",
+   "exampleVi": "Tôi cũng cần một thẻ ghi nợ.",
    "collocations": [
-    "a monthly fee",
-    "pay a fee",
-    "no fee"
+    "a debit card",
+    "a credit card",
+    "card payment"
    ]
   },
   {
-   "w": "take out money",
-   "pos": "verb phrase",
-   "ipa": "/ˌteɪk aʊt ˈmʌni/",
-   "vi": "rút tiền",
-   "explain": "Rút tiền mặt từ cây ATM hoặc ngân hàng.",
-   "example": "I need to take out money before we go to the market.",
-   "exampleVi": "Mình cần rút tiền trước khi đi chợ.",
+   "w": "monthly",
+   "pos": "adjective",
+   "ipa": "/ˈmʌnθli/",
+   "vi": "hàng tháng",
+   "explain": "Đứng trước danh từ: monthly fee, monthly payment; tương tự daily, weekly.",
+   "example": "Is there a monthly fee?",
+   "exampleVi": "Có phí hàng tháng không?",
    "collocations": [
-    "take out money",
-    "withdraw cash",
-    "at an ATM"
+    "monthly fee",
+    "monthly payment",
+    "monthly salary"
    ]
   },
   {
-   "w": "charge a small fee",
-   "pos": "verb phrase",
-   "ipa": "/ˌtʃɑːrdʒ ə ˌsmɔːl ˈfiː/",
-   "vi": "thu một khoản phí nhỏ",
-   "explain": "\"charge\" = tính tiền, thu phí cho một dịch vụ.",
-   "example": "Some hotels charge a small fee for parking.",
-   "exampleVi": "Một số khách sạn thu một khoản phí nhỏ để đỗ xe.",
+   "w": "fee",
+   "pos": "noun",
+   "ipa": "/fiː/",
+   "vi": "phí, lệ phí",
+   "explain": "Khoản tiền trả cho dịch vụ (ngân hàng, học phí); khác 'price' là giá hàng.",
+   "example": "Is there a monthly fee?",
+   "exampleVi": "Có phí hàng tháng không?",
+   "collocations": [
+    "a small fee",
+    "bank fee",
+    "pay a fee"
+   ]
+  },
+  {
+   "w": "charge",
+   "pos": "verb",
+   "ipa": "/tʃɑːrdʒ/",
+   "vi": "thu (phí), tính tiền",
+   "explain": "Charge + (người) + số tiền/phí; cũng có nghĩa là sạc pin.",
+   "example": "Ours are free, but other banks may charge a small fee.",
+   "exampleVi": "Cây ATM của chúng tôi thì miễn phí, nhưng ngân hàng khác có thể thu một khoản phí nhỏ.",
    "collocations": [
     "charge a fee",
-    "free of charge",
-    "How much do you charge?"
+    "charge extra",
+    "free of charge"
    ]
   },
   {
    "w": "deposit",
    "pos": "verb",
    "ipa": "/dɪˈpɑːzɪt/",
-   "vi": "gửi tiền vào (tài khoản)",
-   "explain": "Đưa tiền vào tài khoản ngân hàng.",
-   "example": "I deposit part of my salary every month.",
-   "exampleVi": "Tháng nào mình cũng gửi một phần lương vào tài khoản.",
+   "vi": "gửi (tiền) vào tài khoản",
+   "explain": "Ngược lại là 'withdraw' (rút tiền); danh từ 'deposit' còn là tiền đặt cọc.",
+   "example": "That's fine. I'd also like to deposit two hundred dollars today.",
+   "exampleVi": "Được thôi. Hôm nay tôi cũng muốn gửi vào hai trăm đô la.",
    "collocations": [
     "deposit money",
     "make a deposit",
-    "deposit a check"
+    "withdraw money"
    ]
   },
   {
-   "w": "fill out",
-   "pos": "phrasal verb",
-   "ipa": "/ˌfɪl ˈaʊt/",
-   "vi": "điền (mẫu đơn)",
-   "explain": "Viết thông tin vào các ô trong mẫu đơn.",
-   "example": "Please fill out this card with your name and email.",
-   "exampleVi": "Vui lòng điền tên và email vào thẻ này.",
-   "collocations": [
-    "fill out a form",
-    "fill in",
-    "fill it out"
-   ]
-  },
-  {
-   "w": "sign at the bottom",
-   "pos": "verb phrase",
-   "ipa": "/ˈsaɪn ət ðə ˈbɑːtəm/",
-   "vi": "ký ở phía dưới",
-   "explain": "Ký tên ở cuối trang giấy tờ.",
-   "example": "Read the contract first, then sign at the bottom.",
-   "exampleVi": "Đọc hợp đồng trước, rồi ký ở phía dưới.",
+   "w": "sign",
+   "pos": "verb",
+   "ipa": "/saɪn/",
+   "vi": "ký (tên)",
+   "explain": "Ký tên vào giấy tờ; danh từ 'signature' là chữ ký.",
+   "example": "Please fill out this form and sign at the bottom.",
+   "exampleVi": "Anh vui lòng điền vào mẫu này và ký ở phía dưới.",
    "collocations": [
     "sign here",
-    "sign at the bottom",
-    "sign the form"
+    "sign a form",
+    "sign at the bottom"
+   ]
+  },
+  {
+   "w": "arrive",
+   "pos": "verb",
+   "ipa": "/əˈraɪv/",
+   "vi": "đến, được gửi tới",
+   "explain": "Dùng cho người hoặc đồ vật tới nơi; 'arrive by mail' là đến qua đường bưu điện.",
+   "example": "It'll arrive by mail in about a week.",
+   "exampleVi": "Thẻ sẽ được gửi qua bưu điện trong khoảng một tuần.",
+   "collocations": [
+    "arrive by mail",
+    "arrive on time",
+    "arrive soon"
+   ]
+  },
+  {
+   "w": "open a bank account",
+   "pos": "collocation",
+   "ipa": "/ˌoʊpən ə ˈbæŋk əˌkaʊnt/",
+   "vi": "mở tài khoản ngân hàng",
+   "explain": "Cụm cố định khi giao dịch ngân hàng; đóng tài khoản là 'close an account'.",
+   "example": "Hello. I'd like to open a bank account, please.",
+   "exampleVi": "Xin chào. Tôi muốn mở một tài khoản ngân hàng.",
+   "collocations": [
+    "close an account",
+    "open a savings account",
+    "have a bank account"
+   ]
+  },
+  {
+   "w": "take out money",
+   "pos": "phrasal verb",
+   "ipa": "/ˌteɪk aʊt ˈmʌni/",
+   "vi": "rút tiền",
+   "explain": "Văn nói thân mật của 'withdraw money'.",
+   "example": "Can I take out money at any ATM?",
+   "exampleVi": "Tôi rút tiền ở cây ATM nào cũng được chứ?",
+   "collocations": [
+    "take out cash",
+    "withdraw money",
+    "at any ATM"
+   ]
+  },
+  {
+   "w": "That's fine",
+   "pos": "response",
+   "ipa": "/ðæts ˈfaɪn/",
+   "vi": "được thôi, không sao",
+   "explain": "Câu đáp chấp nhận một điều kiện hay thông tin.",
+   "example": "That's fine.",
+   "exampleVi": "Được thôi.",
+   "collocations": [
+    "That's okay",
+    "No problem",
+    "That's fine with me"
+   ]
+  },
+  {
+   "w": "fill out this form",
+   "pos": "phrasal verb",
+   "ipa": "/ˌfɪl aʊt ðɪs ˈfɔːrm/",
+   "vi": "điền vào mẫu đơn này",
+   "explain": "Tiếng Mỹ dùng 'fill out', tiếng Anh-Anh hay dùng 'fill in'.",
+   "example": "Please fill out this form and sign at the bottom.",
+   "exampleVi": "Anh vui lòng điền vào mẫu này và ký ở phía dưới.",
+   "collocations": [
+    "fill out a form",
+    "fill in a form",
+    "fill out an application"
+   ]
+  },
+  {
+   "w": "A whole week?",
+   "pos": "response",
+   "ipa": "/ə ˌhoʊl ˈwiːk/",
+   "vi": "tận một tuần à?",
+   "explain": "Lặp lại thông tin với 'a whole' để tỏ ý ngạc nhiên là lâu.",
+   "example": "A whole week?",
+   "exampleVi": "Tận một tuần à?",
+   "collocations": [
+    "a whole day",
+    "the whole time",
+    "a whole month"
    ]
   },
   {
    "w": "online banking",
-   "pos": "noun",
+   "pos": "collocation",
    "ipa": "/ˌɑːnlaɪn ˈbæŋkɪŋ/",
    "vi": "ngân hàng trực tuyến",
-   "explain": "Dùng trang web hoặc ứng dụng để chuyển tiền, xem số dư.",
-   "example": "With online banking, I can pay my bills at home.",
-   "exampleVi": "Có ngân hàng trực tuyến, mình có thể trả hóa đơn ở nhà.",
+   "explain": "Dịch vụ giao dịch ngân hàng qua mạng hoặc ứng dụng.",
+   "example": "Can I use online banking before then?",
+   "exampleVi": "Trước đó tôi dùng ngân hàng trực tuyến được không?",
    "collocations": [
     "use online banking",
     "mobile banking",
-    "log in"
+    "banking app"
    ]
   },
   {
    "w": "set up the app",
-   "pos": "verb phrase",
+   "pos": "phrasal verb",
    "ipa": "/ˌset ʌp ði ˈæp/",
    "vi": "cài đặt ứng dụng",
-   "explain": "\"set up\" = cài đặt, thiết lập để dùng được.",
-   "example": "My son helped me set up the app on my new phone.",
-   "exampleVi": "Con trai giúp tôi cài ứng dụng trên điện thoại mới.",
+   "explain": "'Set up' là cài đặt, thiết lập; dùng cho app, tài khoản, thiết bị.",
+   "example": "I'll help you set up the app on your phone now.",
+   "exampleVi": "Tôi sẽ giúp anh cài ứng dụng trên điện thoại ngay bây giờ.",
    "collocations": [
     "set up an account",
-    "set up the app",
-    "download the app"
+    "set up a phone",
+    "install the app"
    ]
   }
  ],

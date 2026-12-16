@@ -135,136 +135,227 @@
  ],
  "vocab": [
   {
-   "w": "never moved on",
-   "pos": "verb phrase",
-   "ipa": "/ˈnevər muːvd ɑːn/",
-   "vi": "không chạy tiếp, đứng yên",
-   "explain": "Nói một tiến trình hay đơn hàng bị kẹt, không sang bước tiếp theo.",
-   "example": "The ticket was approved, but the deployment never moved on to production.",
-   "exampleVi": "Ticket đã được duyệt, nhưng bản deploy không bao giờ chạy tiếp lên production.",
+   "w": "reserve",
+   "pos": "verb",
+   "ipa": "/rɪˈzɜːrv/",
+   "vi": "giữ chỗ (tồn kho)",
+   "explain": "Giữ lại hàng hay chỗ cho một đơn cụ thể; cũng dùng cho đặt bàn, đặt phòng.",
+   "example": "Inventory was slow that night, so for those orders, payment-succeeded arrived before the stock was reserved.",
+   "exampleVi": "Tối hôm đó inventory chạy chậm, nên với những order đó, event payment succeeded tới trước khi tồn kho được giữ chỗ.",
    "collocations": [
-    "move on to the next step",
-    "stuck and never moved"
-   ]
-  },
-  {
-   "w": "thrown away",
-   "pos": "verb phrase (past participle)",
-   "ipa": "/θroʊn əˈweɪ/",
-   "vi": "bị vứt đi, bị bỏ qua",
-   "explain": "Dữ liệu hay message bị bỏ đi mà không xử lý.",
-   "example": "Invalid rows were thrown away without a single log line.",
-   "exampleVi": "Các dòng không hợp lệ bị vứt đi mà không có một dòng log nào.",
-   "collocations": [
-    "throw away the result",
-    "silently thrown away"
+    "reserve stock",
+    "reserve a table",
+    "release a reservation"
    ]
   },
   {
    "w": "idempotent",
    "pos": "adjective",
-   "ipa": "/ˌaɪdemˈpoʊtənt/",
-   "vi": "idempotent, xử lý nhiều lần vẫn cho cùng kết quả",
-   "explain": "Một thao tác idempotent có thể chạy lặp lại mà không gây thêm tác dụng phụ.",
-   "example": "Make the handler idempotent, because the broker may deliver a message more than once.",
-   "exampleVi": "Hãy làm handler idempotent, vì broker có thể giao một message nhiều hơn một lần.",
+   "ipa": "/ˌaɪdəmˈpoʊtənt/",
+   "vi": "idempotent (xử lý lặp lại vẫn cho cùng kết quả)",
+   "explain": "Một thao tác idempotent chạy một lần hay nhiều lần đều ra kết quả như nhau; rất quan trọng khi event có thể bị gửi lại.",
+   "example": "Every event already goes through the outbox, and our consumers are idempotent.",
+   "exampleVi": "Event nào cũng đã đi qua outbox, và các consumer của mình đều idempotent.",
    "collocations": [
     "idempotent consumer",
     "make it idempotent",
-    "idempotent operation"
+    "idempotency key"
    ]
   },
   {
    "w": "choreographed",
    "pos": "adjective",
    "ipa": "/ˈkɔːriəɡræft/",
-   "vi": "phối hợp theo kiểu choreography",
-   "explain": "Các service tự phản ứng với event của nhau mà không có bên trung tâm điều khiển.",
-   "example": "In a choreographed flow, it's hard to see where a single order is stuck.",
-   "exampleVi": "Trong một luồng choreography, rất khó thấy một order cụ thể đang kẹt ở đâu.",
+   "vi": "theo kiểu choreography (các service tự phản ứng với event)",
+   "explain": "Nghĩa gốc là được biên đạo múa; trong microservices là không có bộ điều phối trung tâm, ngược với \"orchestrated\".",
+   "example": "Today the flow is choreographed: order emits an event, then inventory, payment and shipping each react.",
+   "exampleVi": "Hiện tại luồng xử lý theo kiểu choreography: order phát event, rồi inventory, payment và shipping lần lượt phản ứng.",
    "collocations": [
-    "choreographed saga",
-    "a choreographed flow"
+    "choreography versus orchestration",
+    "a choreographed saga",
+    "event choreography"
    ]
   },
   {
-   "w": "Isn't that the point, though",
-   "pos": "sentence pattern",
+   "w": "decoupled",
+   "pos": "adjective",
+   "ipa": "/diːˈkʌpəld/",
+   "vi": "tách rời, ít phụ thuộc nhau",
+   "explain": "Các thành phần không gắn chặt vào nhau, sửa cái này ít ảnh hưởng cái kia; ngược với \"tightly coupled\".",
+   "example": "The services stay decoupled.",
+   "exampleVi": "Các service tách biệt nhau.",
+   "collocations": [
+    "loosely coupled",
+    "stay decoupled",
+    "decouple the services"
+   ]
+  },
+  {
+   "w": "compensation",
+   "pos": "noun",
+   "ipa": "/ˌkɑːmpenˈseɪʃən/",
+   "vi": "bước bù trừ (trong saga)",
+   "explain": "Trong saga là hành động đảo ngược bước đã làm, vì không rollback được qua nhiều service; nghĩa thường là tiền bồi thường, lương thưởng.",
+   "example": "But our flow has five steps and three compensations.",
+   "exampleVi": "Nhưng luồng của mình có năm bước và ba bước bù trừ.",
+   "collocations": [
+    "compensating action",
+    "run a compensation",
+    "compensation package"
+   ]
+  },
+  {
+   "w": "orchestrate",
+   "pos": "verb",
+   "ipa": "/ˈɔːrkɪstreɪt/",
+   "vi": "điều phối",
+   "explain": "Nghĩa gốc là phối khí cho dàn nhạc; trong IT là một thành phần trung tâm ra lệnh cho các bước khác.",
+   "example": "Okay, so the order service orchestrates the saga.",
+   "exampleVi": "Dạ, vậy order service sẽ điều phối saga.",
+   "collocations": [
+    "orchestrate a saga",
+    "an orchestrator",
+    "container orchestration"
+   ]
+  },
+  {
+   "w": "escalate",
+   "pos": "verb",
+   "ipa": "/ˈeskəleɪt/",
+   "vi": "báo lên cấp trên / người xử lý",
+   "explain": "Chuyển vấn đề lên người có thẩm quyền hơn khi không tự giải quyết được; nghĩa khác là leo thang (xung đột).",
+   "example": "And for stuck orders, a scheduled sweeper that finds orders past a deadline in each state, say fifteen minutes in payment pending, and retries or escalates them.",
+   "exampleVi": "Còn order bị kẹt thì có một job định kỳ quét các order quá hạn ở từng trạng thái, ví dụ mười lăm phút ở payment pending, rồi retry hoặc báo lên cho người xử lý.",
+   "collocations": [
+    "escalate an issue",
+    "escalate to the on-call",
+    "escalation path"
+   ]
+  },
+  {
+   "w": "awkward",
+   "pos": "adjective",
+   "ipa": "/ˈɔːkwərd/",
+   "vi": "khó xử lý, rắc rối",
+   "explain": "Ở đây là trường hợp khó, không theo luồng bình thường; nghĩa hay gặp khác là ngượng ngùng.",
+   "example": "And model the awkward cases too: a customer cancelling after payment, or an order that ships in two parts.",
+   "exampleVi": "Và mô hình hóa luôn mấy trường hợp khó: khách hủy sau khi đã thanh toán, hoặc order được giao làm hai phần.",
+   "collocations": [
+    "awkward cases",
+    "an awkward moment",
+    "awkward to handle"
+   ]
+  },
+  {
+   "w": "moved on",
+   "pos": "phrasal verb",
+   "ipa": "/muːvd ˈɑːn/",
+   "vi": "chạy tiếp, chuyển sang bước sau",
+   "explain": "\"Move on\" là tiếp tục sang bước kế; nghĩa khác là bỏ qua chuyện cũ.",
+   "example": "Customers were charged, but their orders never moved on.",
+   "exampleVi": "Khách đã bị trừ tiền, nhưng order của họ không chạy tiếp.",
+   "collocations": [
+    "move on to the next step",
+    "let's move on",
+    "move on from it"
+   ]
+  },
+  {
+   "w": "thrown away",
+   "pos": "phrasal verb",
+   "ipa": "/θroʊn əˈweɪ/",
+   "vi": "bị vứt đi",
+   "explain": "Dạng bị động của \"throw away\": bỏ đi, không dùng; trong code là dữ liệu bị bỏ qua âm thầm.",
+   "example": "The event was consumed, then simply thrown away.",
+   "exampleVi": "Event đã được consume, rồi bị vứt đi luôn.",
+   "collocations": [
+    "throw away the result",
+    "throwaway code",
+    "throw away an event"
+   ]
+  },
+  {
+   "w": "the whole picture",
+   "pos": "collocation",
+   "ipa": "/ðə hoʊl ˈpɪktʃər/",
+   "vi": "toàn bộ bức tranh",
+   "explain": "Cái nhìn tổng thể về một hệ thống hay tình huống; hay gặp trong \"see the whole picture\".",
+   "example": "Nobody owns the whole picture.",
+   "exampleVi": "Không ai nắm toàn bộ bức tranh cả.",
+   "collocations": [
+    "see the whole picture",
+    "the big picture",
+    "get the full picture"
+   ]
+  },
+  {
+   "w": "isn't that the point, though",
+   "pos": "expression",
    "ipa": "/ˈɪzənt ðæt ðə pɔɪnt ðoʊ/",
    "vi": "mục đích chẳng phải là vậy sao",
-   "explain": "Phản biện nhẹ, cho rằng điều người kia chê lại chính là mục tiêu.",
-   "example": "The tests are slow because they hit a real database. Isn't that the point, though?",
-   "exampleVi": "Test chậm vì chạy với database thật. Mục đích chẳng phải là vậy sao?",
+   "explain": "Câu phản biện nhẹ: điều bạn coi là vấn đề lại chính là mục đích thiết kế.",
+   "example": "Isn't that the point, though?",
+   "exampleVi": "Nhưng mục đích chẳng phải là vậy sao chị?",
    "collocations": [
     "that's the whole point",
-    "miss the point"
+    "what's the point?",
+    "beside the point"
    ]
   },
   {
-   "w": "god service",
-   "pos": "noun phrase",
-   "ipa": "/ɡɑːd ˈsɜːrvɪs/",
-   "vi": "god service, service ôm đồm mọi thứ",
-   "explain": "Một service biết và điều khiển quá nhiều thứ, khiến mọi thay đổi đều phải đi qua nó.",
-   "example": "We split the customer module because it was turning into a god service.",
-   "exampleVi": "Tụi mình tách module customer vì nó đang thành một service ôm đồm mọi thứ.",
+   "w": "a fair worry",
+   "pos": "response",
+   "ipa": "/ə fer ˈwɜːri/",
+   "vi": "lo vậy cũng có lý",
+   "explain": "Công nhận nỗi lo của người khác là hợp lý trước khi giải thích quan điểm mình.",
+   "example": "It's a fair worry.",
+   "exampleVi": "Lo vậy cũng có lý.",
    "collocations": [
-    "turn into a god service",
-    "avoid a god service"
+    "a fair concern",
+    "a fair question",
+    "that's fair"
    ]
   },
   {
-   "w": "fair worry",
-   "pos": "noun phrase",
-   "ipa": "/fer ˈwɜːri/",
-   "vi": "mối lo có cơ sở",
-   "explain": "Cách thừa nhận lịch sự rằng mối lo của người khác là hợp lý trước khi đưa ra quan điểm của mình.",
-   "example": "Vendor lock-in is a fair worry, but the migration path is well documented.",
-   "exampleVi": "Bị phụ thuộc vào nhà cung cấp là mối lo có cơ sở, nhưng cách migrate đã có tài liệu đầy đủ.",
+   "w": "state machine",
+   "pos": "collocation",
+   "ipa": "/steɪt məˈʃiːn/",
+   "vi": "state machine (máy trạng thái)",
+   "explain": "Mô hình gồm các trạng thái và các bước chuyển hợp lệ giữa chúng; dev Việt thường giữ nguyên tiếng Anh.",
+   "example": "Let's make it an explicit state machine: an enum of states, a table of allowed transitions, and anything else throws.",
+   "exampleVi": "Mình làm nó thành một state machine rõ ràng: một enum các trạng thái, một bảng các bước chuyển hợp lệ, còn lại thì ném exception.",
    "collocations": [
-    "that's a fair worry",
-    "a fair worry about"
+    "state transition",
+    "an explicit state machine",
+    "allowed transitions"
    ]
   },
   {
-   "w": "compensations",
-   "pos": "noun",
-   "ipa": "/ˌkɑːmpenˈseɪʃənz/",
-   "vi": "các bước bù trừ (trong saga)",
-   "explain": "Các hành động nghiệp vụ dùng để hoàn tác bước trước đó khi một saga thất bại, ví dụ hoàn tiền.",
-   "example": "Compensations must be safe to retry, because the saga may send them more than once.",
-   "exampleVi": "Các bước bù trừ phải retry được an toàn, vì saga có thể gửi chúng nhiều hơn một lần.",
+   "w": "at once",
+   "pos": "phrase",
+   "ipa": "/ət ˈwʌns/",
+   "vi": "cùng lúc",
+   "explain": "Ở đây nghĩa là đồng thời; \"at once\" cũng có nghĩa là ngay lập tức.",
+   "example": "Plus a version column, so two consumers can't move the same order at once.",
+   "exampleVi": "Thêm cột version nữa, để hai consumer không thể cùng lúc chuyển trạng thái một order.",
    "collocations": [
-    "run compensations",
-    "design compensations",
-    "compensating transaction"
+    "all at once",
+    "do two things at once",
+    "come at once"
    ]
   },
   {
-   "w": "anything else throws",
-   "pos": "sentence pattern",
-   "ipa": "/ˈeniθɪŋ els θroʊz/",
-   "vi": "còn lại thì ném exception",
-   "explain": "Mô tả quy tắc chặt: chỉ những trường hợp cho phép mới chạy, mọi trường hợp khác báo lỗi ngay.",
-   "example": "Only these three currencies are supported; anything else throws.",
-   "exampleVi": "Chỉ ba loại tiền này được hỗ trợ; còn lại thì ném exception.",
+   "w": "will do",
+   "pos": "response",
+   "ipa": "/wɪl ˈduː/",
+   "vi": "dạ được, sẽ làm",
+   "explain": "Câu nhận việc ngắn gọn, thân mật trong công việc, nghĩa là \"I will do it\".",
+   "example": "Will do.",
+   "exampleVi": "Dạ được.",
    "collocations": [
-    "throw an exception",
-    "fail fast"
-   ]
-  },
-  {
-   "w": "escalates",
-   "pos": "verb",
-   "ipa": "/ˈeskəleɪts/",
-   "vi": "báo lên cấp cao hơn để xử lý",
-   "explain": "Chuyển một vấn đề cho người hoặc team có thẩm quyền khi hệ thống không tự giải quyết được.",
-   "example": "If the job can't fix a record after three tries, it escalates it to the support team.",
-   "exampleVi": "Nếu job không sửa được bản ghi sau ba lần thử, nó chuyển lên team support.",
-   "collocations": [
-    "escalates to on-call",
-    "escalate an issue",
-    "escalates automatically"
+    "sure, will do",
+    "on it",
+    "consider it done"
    ]
   }
  ],

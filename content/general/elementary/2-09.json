@@ -97,59 +97,143 @@
  ],
  "vocab": [
   {
+   "w": "airport",
+   "pos": "noun",
+   "ipa": "/ˈerpɔːrt/",
+   "vi": "sân bay",
+   "explain": "Nói với tài xế: 'To the airport, please.'",
+   "example": "To the airport, please.",
+   "exampleVi": "Cho tôi ra sân bay.",
+   "collocations": [
+    "to the airport",
+    "airport taxi",
+    "at the airport"
+   ]
+  },
+  {
+   "w": "terminal",
+   "pos": "noun",
+   "ipa": "/ˈtɜːrmɪnəl/",
+   "vi": "nhà ga (sân bay)",
+   "explain": "Ở sân bay là nhà ga; trong IT 'terminal' là cửa sổ dòng lệnh.",
+   "example": "Which terminal do you need?",
+   "exampleVi": "Anh cần nhà ga nào?",
+   "collocations": [
+    "Terminal two",
+    "international terminal",
+    "which terminal"
+   ]
+  },
+  {
+   "w": "flight",
+   "pos": "noun",
+   "ipa": "/flaɪt/",
+   "vi": "chuyến bay",
+   "explain": "Động từ đi kèm: my flight leaves/departs/lands.",
+   "example": "My flight leaves at six thirty.",
+   "exampleVi": "Chuyến bay của tôi cất cánh lúc sáu giờ rưỡi.",
+   "collocations": [
+    "catch a flight",
+    "my flight leaves",
+    "a long flight"
+   ]
+  },
+  {
+   "w": "traffic",
+   "pos": "noun",
+   "ipa": "/ˈtræfɪk/",
+   "vi": "giao thông, xe cộ (tắc đường)",
+   "explain": "Danh từ không đếm được: 'a lot of traffic' là đông xe, tắc đường.",
+   "example": "Is there a lot of traffic at this time?",
+   "exampleVi": "Giờ này có tắc đường nhiều không?",
+   "collocations": [
+    "a lot of traffic",
+    "heavy traffic",
+    "stuck in traffic"
+   ]
+  },
+  {
+   "w": "departures",
+   "pos": "noun",
+   "ipa": "/dɪˈpɑːrtʃərz/",
+   "vi": "khu khởi hành (sân bay)",
+   "explain": "Ở sân bay, 'departures' là khu đi, 'arrivals' là khu đến.",
+   "example": "Can you stop at departures?",
+   "exampleVi": "Chị dừng ở khu khởi hành giúp tôi được không?",
+   "collocations": [
+    "departures hall",
+    "arrivals",
+    "stop at departures"
+   ]
+  },
+  {
+   "w": "suitcase",
+   "pos": "noun",
+   "ipa": "/ˈsuːtkeɪs/",
+   "vi": "va li đựng hành lý",
+   "explain": "Hành lý nói chung là 'luggage' hoặc 'baggage' (không đếm được).",
+   "example": "Oh, could you help me with my suitcase?",
+   "exampleVi": "À, chị giúp tôi lấy vali được không?",
+   "collocations": [
+    "pack a suitcase",
+    "a heavy suitcase",
+    "carry a suitcase"
+   ]
+  },
+  {
+   "w": "trunk",
+   "pos": "noun",
+   "ipa": "/trʌŋk/",
+   "vi": "cốp xe",
+   "explain": "Tiếng Mỹ là 'trunk', tiếng Anh-Anh là 'boot'.",
+   "example": "I'll take it out of the trunk for you.",
+   "exampleVi": "Để tôi lấy nó ra khỏi cốp xe cho anh.",
+   "collocations": [
+    "in the trunk",
+    "open the trunk",
+    "boot"
+   ]
+  },
+  {
    "w": "in a hurry",
-   "pos": "prepositional phrase",
+   "pos": "idiom",
    "ipa": "/ɪn ə ˈhɜːri/",
    "vi": "đang vội",
-   "explain": "Nói mình cần đi hoặc làm gì thật nhanh.",
-   "example": "Sorry, I can't talk now. I'm in a hurry.",
-   "exampleVi": "Xin lỗi, giờ mình không nói chuyện được. Mình đang vội.",
+   "explain": "Dùng với 'be': I'm in a hurry.",
+   "example": "I'm in a hurry.",
+   "exampleVi": "Tôi đang vội.",
    "collocations": [
-    "in a hurry",
-    "Hurry up!",
-    "No hurry."
+    "be in a hurry",
+    "no hurry",
+    "hurry up"
    ]
   },
   {
    "w": "plenty of time",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈplenti əv ˈtaɪm/",
    "vi": "còn nhiều thời gian",
-   "explain": "Có nhiều hơn số thời gian cần, không phải vội.",
-   "example": "Relax, the movie starts at eight. We have plenty of time.",
-   "exampleVi": "Bình tĩnh, tám giờ phim mới chiếu. Mình còn nhiều thời gian.",
+   "explain": "'Plenty of' = nhiều, đủ dùng; đi với cả danh từ đếm được và không đếm được.",
+   "example": "We have plenty of time.",
+   "exampleVi": "Chúng ta còn nhiều thời gian.",
    "collocations": [
-    "plenty of time",
     "plenty of room",
-    "run out of time"
-   ]
-  },
-  {
-   "w": "I know a faster way",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈnoʊ ə ˌfæstər ˈweɪ/",
-   "vi": "tôi biết đường nhanh hơn",
-   "explain": "Nói mình biết một con đường đi nhanh hơn.",
-   "example": "Don't take the highway. I know a faster way.",
-   "exampleVi": "Đừng đi đường cao tốc. Mình biết đường nhanh hơn.",
-   "collocations": [
-    "a faster way",
-    "a shortcut",
-    "the long way"
+    "plenty of food",
+    "have plenty of time"
    ]
   },
   {
    "w": "put on your seat belt",
-   "pos": "verb phrase",
+   "pos": "phrasal verb",
    "ipa": "/ˌpʊt ɑːn jər ˈsiːt belt/",
    "vi": "thắt dây an toàn",
-   "explain": "\"put on\" = mặc, đeo, thắt vào người.",
-   "example": "Put on your seat belt, Tim. We're leaving now.",
-   "exampleVi": "Thắt dây an toàn vào, Tim. Mình đi đây.",
+   "explain": "Cũng nói 'fasten your seat belt' (trang trọng hơn, hay dùng trên máy bay).",
+   "example": "Please put on your seat belt.",
+   "exampleVi": "Anh nhớ thắt dây an toàn nhé.",
    "collocations": [
-    "put on your seat belt",
     "fasten your seat belt",
-    "take off"
+    "wear a seat belt",
+    "put on a jacket"
    ]
   },
   {
@@ -157,27 +241,41 @@
    "pos": "phrasal verb",
    "ipa": "/ˌtɜːrn ˈɑːn/",
    "vi": "bật (máy, đèn)",
-   "explain": "Bật máy lạnh, đèn, tivi...",
-   "example": "It's dark in here. Can you turn on the light?",
-   "exampleVi": "Trong này tối quá. Bạn bật đèn lên được không?",
+   "explain": "Bật thiết bị; tắt là 'turn off'.",
+   "example": "Could you turn on the air conditioning?",
+   "exampleVi": "Chị bật máy lạnh giúp tôi được không?",
    "collocations": [
-    "turn on the air conditioning",
+    "turn on the light",
     "turn off",
-    "turn up"
+    "turn on the AC"
    ]
   },
   {
-   "w": "traveling for work",
-   "pos": "verb phrase",
-   "ipa": "/ˈtrævəlɪŋ fər ˈwɜːrk/",
-   "vi": "đi công tác",
-   "explain": "Đi xa vì công việc, không phải đi chơi.",
-   "example": "My dad is traveling for work this week.",
-   "exampleVi": "Tuần này bố mình đi công tác.",
+   "w": "that's better",
+   "pos": "expression",
+   "ipa": "/ðæts ˈbetər/",
+   "vi": "đỡ hơn rồi, ổn hơn rồi",
+   "explain": "Nói khi tình hình vừa được cải thiện.",
+   "example": "There, that's better.",
+   "exampleVi": "Đây, mát hơn rồi.",
    "collocations": [
-    "travel for work",
-    "a business trip",
-    "travel for fun"
+    "Much better",
+    "That's much better",
+    "Is that better?"
+   ]
+  },
+  {
+   "w": "Here we are",
+   "pos": "expression",
+   "ipa": "/ˌhɪr wiː ˈɑːr/",
+   "vi": "đến nơi rồi",
+   "explain": "Nói khi vừa tới đích; khác 'Here you are' là khi đưa đồ.",
+   "example": "Here we are, Terminal two.",
+   "exampleVi": "Đến nơi rồi, nhà ga số hai.",
+   "collocations": [
+    "Here we are",
+    "We're here",
+    "Here you are"
    ]
   },
   {
@@ -185,13 +283,13 @@
    "pos": "expression",
    "ipa": "/ˌkiːp ðə ˈtʃeɪndʒ/",
    "vi": "cứ giữ tiền thừa",
-   "explain": "Nói khi muốn cho tài xế hay phục vụ phần tiền thừa.",
-   "example": "It's eight dollars? Here's ten. Keep the change.",
-   "exampleVi": "Tám đô à? Gửi anh mười đô. Cứ giữ tiền thừa nhé.",
+   "explain": "Nói khi trả tiền dư và không lấy lại tiền thối, như tiền tip.",
+   "example": "Keep the change.",
+   "exampleVi": "Chị cứ giữ tiền thừa.",
    "collocations": [
-    "Keep the change.",
+    "Here's the change",
     "small change",
-    "leave a tip"
+    "give a tip"
    ]
   },
   {
@@ -199,27 +297,13 @@
    "pos": "expression",
    "ipa": "/hæv ə ˌseɪf ˈflaɪt/",
    "vi": "chúc bay an toàn",
-   "explain": "Câu chúc người sắp đi máy bay.",
-   "example": "Have a safe flight, and call me when you land.",
-   "exampleVi": "Bay an toàn nhé, hạ cánh thì gọi cho mình.",
+   "explain": "Lời chúc người sắp đi máy bay.",
+   "example": "Have a safe flight.",
+   "exampleVi": "Chúc anh bay an toàn.",
    "collocations": [
-    "Have a safe flight!",
-    "Have a safe trip!",
-    "a long flight"
-   ]
-  },
-  {
-   "w": "help me with",
-   "pos": "verb phrase",
-   "ipa": "/ˈhelp miː wɪð/",
-   "vi": "giúp tôi (việc gì)",
-   "explain": "Nhờ ai giúp một việc hoặc mang một món đồ.",
-   "example": "Could you help me with these boxes?",
-   "exampleVi": "Bạn giúp mình mấy cái thùng này được không?",
-   "collocations": [
-    "help me with my bag",
-    "help me with my homework",
-    "give me a hand"
+    "Have a nice trip",
+    "Safe travels",
+    "Have a good flight"
    ]
   }
  ],

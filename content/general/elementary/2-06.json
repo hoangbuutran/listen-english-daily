@@ -97,129 +97,199 @@
  ],
  "vocab": [
   {
-   "w": "Are you free this weekend",
-   "pos": "question phrase",
-   "ipa": "/ɑːr juː ˈfriː ðɪs ˈwiːkend/",
-   "vi": "cuối tuần này bạn rảnh không",
-   "explain": "Câu mở đầu khi muốn rủ ai đi đâu đó.",
-   "example": "Are you free this weekend? There's a new café near my office.",
-   "exampleVi": "Cuối tuần này bạn rảnh không? Gần công ty mình có quán cà phê mới.",
+   "w": "free",
+   "pos": "adjective",
+   "ipa": "/friː/",
+   "vi": "rảnh",
+   "explain": "Ở đây là rảnh rỗi, không bận; 'free' còn có nghĩa là miễn phí.",
+   "example": "Are you free this weekend?",
+   "exampleVi": "Cuối tuần này bạn rảnh không?",
    "collocations": [
-    "Are you free tonight?",
     "free this weekend",
-    "busy this weekend"
+    "free time",
+    "Are you free tonight?"
    ]
   },
   {
-   "w": "Do you have any ideas",
-   "pos": "question phrase",
-   "ipa": "/duː juː hæv ˈeni aɪˈdiːəz/",
-   "vi": "bạn có ý tưởng gì không",
-   "explain": "Hỏi gợi ý của người kia.",
-   "example": "We need a gift for Mom. Do you have any ideas?",
-   "exampleVi": "Mình cần mua quà cho mẹ. Bạn có ý tưởng gì không?",
+   "w": "sunny",
+   "pos": "adjective",
+   "ipa": "/ˈsʌni/",
+   "vi": "nắng, có nắng",
+   "explain": "Tính từ thời tiết; tương tự: rainy, cloudy, windy.",
+   "example": "The weather will be sunny.",
+   "exampleVi": "Trời sẽ nắng đấy.",
    "collocations": [
-    "Any ideas?",
-    "have an idea",
-    "Good idea!"
+    "a sunny day",
+    "sunny weather",
+    "sunny and warm"
+   ]
+  },
+  {
+   "w": "invite",
+   "pos": "verb",
+   "ipa": "/ɪnˈvaɪt/",
+   "vi": "mời",
+   "explain": "Invite + người (+ to + sự kiện); danh từ là 'invitation'.",
+   "example": "Should we invite Lisa and Mark?",
+   "exampleVi": "Chúng ta có nên mời Lisa và Mark không?",
+   "collocations": [
+    "invite friends",
+    "invite someone to a party",
+    "send an invitation"
+   ]
+  },
+  {
+   "w": "relax",
+   "pos": "verb",
+   "ipa": "/rɪˈlæks/",
+   "vi": "thư giãn, nghỉ ngơi",
+   "explain": "Thường dùng cho việc nghỉ ngơi sau khi làm việc; 'relaxing' là tính từ.",
+   "example": "Honestly, I just want to stay home and relax.",
+   "exampleVi": "Thật ra mình chỉ muốn ở nhà nghỉ ngơi thôi.",
+   "collocations": [
+    "relax at home",
+    "stay home and relax",
+    "a relaxing weekend"
+   ]
+  },
+  {
+   "w": "honestly",
+   "pos": "adverb",
+   "ipa": "/ˈɑːnɪstli/",
+   "vi": "thật ra, nói thật",
+   "explain": "Đứng đầu câu để nói thật lòng mình nghĩ gì.",
+   "example": "Honestly, I just want to stay home and relax.",
+   "exampleVi": "Thật ra mình chỉ muốn ở nhà nghỉ ngơi thôi.",
+   "collocations": [
+    "Honestly, I don't know",
+    "to be honest",
+    "honestly speaking"
+   ]
+  },
+  {
+   "w": "snacks",
+   "pos": "noun",
+   "ipa": "/snæks/",
+   "vi": "đồ ăn vặt",
+   "explain": "Đồ ăn nhẹ giữa các bữa; 'have a snack' là ăn nhẹ.",
+   "example": "I'll bring some snacks.",
+   "exampleVi": "Mình sẽ mang theo ít đồ ăn vặt.",
+   "collocations": [
+    "bring some snacks",
+    "have a snack",
+    "healthy snacks"
+   ]
+  },
+  {
+   "w": "confirm",
+   "pos": "verb",
+   "ipa": "/kənˈfɜːrm/",
+   "vi": "xác nhận",
+   "explain": "Dùng cho kế hoạch, lịch hẹn, đặt chỗ đã chắc chắn.",
+   "example": "I'll call you on Friday evening to confirm the plan.",
+   "exampleVi": "Tối thứ Sáu mình sẽ gọi cho bạn để xác nhận kế hoạch.",
+   "collocations": [
+    "confirm the plan",
+    "confirm a booking",
+    "confirm the time"
    ]
   },
   {
    "w": "Maybe we could",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/ˈmeɪbi wiː kʊd/",
    "vi": "hay là mình...",
-   "explain": "Đưa ra gợi ý một cách nhẹ nhàng, không ép.",
-   "example": "It's raining. Maybe we could stay in and cook.",
-   "exampleVi": "Trời mưa rồi. Hay là mình ở nhà nấu ăn.",
+   "explain": "Cách đề xuất nhẹ nhàng, không ép buộc: Maybe we could + động từ.",
+   "example": "Maybe we could go to the beach on Saturday.",
+   "exampleVi": "Hay thứ Bảy mình đi biển đi.",
    "collocations": [
-    "Maybe we could...",
-    "How about...?",
-    "Why don't we...?"
+    "Maybe we could meet later",
+    "We could go out",
+    "How about going to the beach?"
    ]
   },
   {
    "w": "That sounds great, but",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/ðæt saʊndz ˈɡreɪt bʌt/",
-   "vi": "nghe hay đấy, nhưng...",
-   "explain": "Khen ý tưởng trước rồi mới nói khó khăn; cách từ chối hoặc góp ý lịch sự.",
-   "example": "That sounds great, but I'm busy on Friday.",
-   "exampleVi": "Nghe hay đấy, nhưng thứ Sáu mình bận.",
+   "vi": "nghe tuyệt đấy, nhưng...",
+   "explain": "Cách lịch sự để đồng ý nhưng nêu khó khăn.",
+   "example": "That sounds great, but I have to work until noon.",
+   "exampleVi": "Nghe tuyệt đấy, nhưng mình phải làm việc đến trưa.",
    "collocations": [
-    "That sounds great!",
-    "sounds fun",
-    "I'd love to, but..."
+    "That sounds good, but",
+    "I'd love to, but",
+    "Sounds great"
    ]
   },
   {
-   "w": "Should we invite",
-   "pos": "phrase",
-   "ipa": "/ʃʊd wiː ɪnˈvaɪt/",
-   "vi": "mình có nên mời...",
-   "explain": "Hỏi ý kiến về việc rủ thêm người.",
-   "example": "Should we invite your cousin to the party?",
-   "exampleVi": "Mình có nên mời em họ bạn đến bữa tiệc không?",
+   "w": "Let's ask them",
+   "pos": "sentence pattern",
+   "ipa": "/ˌlets ˈæsk ðəm/",
+   "vi": "rủ họ đi",
+   "explain": "'Let's + động từ' để rủ rê; 'ask' ở đây là rủ, mời.",
+   "example": "Yes, let's ask them.",
+   "exampleVi": "Ừ, rủ họ đi.",
    "collocations": [
-    "invite someone to",
-    "Should we ask...?",
-    "invite friends over"
+    "Let's go",
+    "Let's meet at two",
+    "ask them to come"
    ]
   },
   {
    "w": "at my place",
-   "pos": "prepositional phrase",
+   "pos": "collocation",
    "ipa": "/æt maɪ ˈpleɪs/",
    "vi": "ở nhà mình",
-   "explain": "\"my place\" = nhà mình, cách nói thân mật.",
-   "example": "Let's have dinner at my place on Friday.",
-   "exampleVi": "Tối thứ Sáu ăn tối ở nhà mình nhé.",
+   "explain": "'Place' trong văn nói thường là nhà, chỗ ở của ai.",
+   "example": "Let's meet at my place at two.",
+   "exampleVi": "Hai giờ gặp nhau ở nhà mình nhé.",
    "collocations": [
-    "at my place",
+    "at your place",
     "come over to my place",
-    "your place or mine"
+    "at his place"
    ]
   },
   {
-   "w": "stay home and relax",
-   "pos": "verb phrase",
-   "ipa": "/ˌsteɪ ˈhoʊm ən rɪˈlæks/",
-   "vi": "ở nhà nghỉ ngơi",
-   "explain": "Nói kế hoạch ở nhà thư giãn, không đi đâu.",
-   "example": "On rainy days, we usually stay home and relax.",
-   "exampleVi": "Những ngày mưa, tụi mình thường ở nhà nghỉ ngơi.",
+   "w": "an hour away",
+   "pos": "collocation",
+   "ipa": "/ən ˈaʊər əˌweɪ/",
+   "vi": "cách một tiếng (đi đường)",
+   "explain": "Nói khoảng cách theo thời gian: ten minutes away, an hour away.",
+   "example": "The beach is an hour away.",
+   "exampleVi": "Ra biển mất một tiếng.",
    "collocations": [
-    "stay home",
-    "relax at home",
-    "take it easy"
+    "ten minutes away",
+    "two hours away",
+    "not far away"
+   ]
+  },
+  {
+   "w": "What about",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʌt əˌbaʊt/",
+   "vi": "còn ... thì sao?",
+   "explain": "Dùng để chuyển sang hỏi về việc khác: What about + danh từ?",
+   "example": "What about Sunday?",
+   "exampleVi": "Còn Chủ nhật thì sao?",
+   "collocations": [
+    "What about you?",
+    "What about tomorrow?",
+    "How about a movie?"
    ]
   },
   {
    "w": "Count me in",
-   "pos": "expression",
+   "pos": "idiom",
    "ipa": "/ˌkaʊnt miː ˈɪn/",
    "vi": "cho mình tham gia với",
-   "explain": "Nói khi muốn tham gia một kế hoạch hay hoạt động.",
-   "example": "A football game on Sunday? Count me in!",
-   "exampleVi": "Chủ nhật đá bóng à? Cho mình tham gia với!",
+   "explain": "Dùng khi muốn tham gia kế hoạch; ngược lại là 'Count me out'.",
+   "example": "Count me in.",
+   "exampleVi": "Cho mình tham gia với.",
    "collocations": [
-    "Count me in!",
-    "Count me out.",
-    "I'm in."
-   ]
-  },
-  {
-   "w": "confirm the plan",
-   "pos": "verb phrase",
-   "ipa": "/kənˈfɜːrm ðə ˈplæn/",
-   "vi": "xác nhận kế hoạch",
-   "explain": "Kiểm tra lại để chắc chắn kế hoạch không thay đổi.",
-   "example": "Let's text each other tomorrow to confirm the plan.",
-   "exampleVi": "Mai mình nhắn tin cho nhau để chốt kế hoạch nhé.",
-   "collocations": [
-    "confirm the plan",
-    "confirm the time",
-    "change the plan"
+    "Count me out",
+    "I'm in",
+    "Count us in"
    ]
   }
  ],

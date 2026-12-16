@@ -112,45 +112,45 @@
  ],
  "vocab": [
   {
-   "w": "how are you feeling",
-   "pos": "phrase",
-   "ipa": "/haʊ ɑːr juː ˈfiːlɪŋ/",
-   "vi": "bạn thấy trong người thế nào",
-   "explain": "Câu hỏi thăm sức khỏe khi ai đó đang bị ốm hoặc mệt.",
-   "example": "I heard you had a fever. How are you feeling today?",
-   "exampleVi": "Nghe nói bạn bị sốt. Hôm nay bạn thấy trong người thế nào?",
+   "w": "supermarket",
+   "pos": "noun",
+   "ipa": "/ˈsuːpərmɑːrkɪt/",
+   "vi": "siêu thị",
+   "explain": "Cửa hàng lớn bán thực phẩm và đồ dùng.",
+   "example": "Hey Trang, I'm at the supermarket.",
+   "exampleVi": "Trang ơi, mình đang ở siêu thị nè.",
    "collocations": [
-    "how are you feeling now",
-    "how are you feeling today",
-    "feeling better"
+    "at the supermarket",
+    "go to the supermarket",
+    "supermarket shelf"
    ]
   },
   {
-   "w": "in a can",
-   "pos": "phrase",
-   "ipa": "/ɪn ə kæn/",
-   "vi": "đóng lon, đóng hộp",
-   "explain": "Đồ ăn hoặc thức uống được đựng trong hộp kim loại.",
-   "example": "I always keep some beans in a can for busy days.",
-   "exampleVi": "Tôi luôn để sẵn ít đậu đóng hộp cho những ngày bận rộn.",
-   "collocations": [
-    "soup in a can",
-    "tuna in a can",
-    "comes in a can"
-   ]
-  },
-  {
-   "w": "sold out",
+   "w": "terrible",
    "pos": "adjective",
-   "ipa": "/ˌsoʊld ˈaʊt/",
-   "vi": "bán hết, hết hàng",
-   "explain": "Cửa hàng đã bán hết, không còn món đó nữa.",
-   "example": "Sorry, the concert tickets are sold out.",
-   "exampleVi": "Xin lỗi, vé buổi hòa nhạc đã bán hết rồi.",
+   "ipa": "/ˈterəbəl/",
+   "vi": "rất tệ",
+   "explain": "Dùng cho cảm giác sức khỏe, thời tiết, chất lượng... rất xấu.",
+   "example": "Still terrible.",
+   "exampleVi": "Vẫn tệ lắm.",
    "collocations": [
-    "completely sold out",
-    "sold out online",
-    "almost sold out"
+    "feel terrible",
+    "terrible weather",
+    "a terrible day"
+   ]
+  },
+  {
+   "w": "shelf",
+   "pos": "noun",
+   "ipa": "/ʃelf/",
+   "vi": "kệ, giá",
+   "explain": "Số nhiều là \"shelves\"; trong siêu thị là kệ hàng.",
+   "example": "The shelf is empty.",
+   "exampleVi": "Kệ trống trơn.",
+   "collocations": [
+    "on the shelf",
+    "empty shelves",
+    "top shelf"
    ]
   },
   {
@@ -158,41 +158,41 @@
    "pos": "adverb",
    "ipa": "/ɪnˈsted/",
    "vi": "thay vào đó",
-   "explain": "Chọn thứ này thay cho thứ khác.",
-   "example": "There's no tea, so I'll have coffee instead.",
-   "exampleVi": "Không có trà, vậy tôi uống cà phê thay vậy.",
+   "explain": "Đặt cuối câu khi đổi sang lựa chọn khác.",
+   "example": "Then can you get apple juice instead?",
+   "exampleVi": "Thế bạn lấy nước táo thay vào được không?",
    "collocations": [
-    "get this instead",
     "instead of",
-    "use it instead"
+    "get tea instead",
+    "go instead"
+   ]
+  },
+  {
+   "w": "thirsty",
+   "pos": "adjective",
+   "ipa": "/ˈθɜːrsti/",
+   "vi": "khát nước",
+   "explain": "Danh từ \"thirst\"; \"hungry\" là đói.",
+   "example": "I'm thirsty all the time.",
+   "exampleVi": "Mình khát nước suốt.",
+   "collocations": [
+    "feel thirsty",
+    "very thirsty",
+    "hungry and thirsty"
    ]
   },
   {
    "w": "pharmacy",
    "pos": "noun",
    "ipa": "/ˈfɑːrməsi/",
-   "vi": "nhà thuốc, hiệu thuốc",
-   "explain": "Cửa hàng bán thuốc, có dược sĩ tư vấn.",
-   "example": "Is there a pharmacy open near here at night?",
-   "exampleVi": "Gần đây có nhà thuốc nào mở cửa ban đêm không?",
+   "vi": "nhà thuốc",
+   "explain": "Người bán thuốc là \"pharmacist\" /ˈfɑːrməsɪst/.",
+   "example": "The pharmacy here is still open.",
+   "exampleVi": "Nhà thuốc ở đây vẫn còn mở cửa.",
    "collocations": [
     "go to the pharmacy",
-    "an all-night pharmacy",
-    "pick up from the pharmacy"
-   ]
-  },
-  {
-   "w": "sore throat",
-   "pos": "noun phrase",
-   "ipa": "/ˌsɔːr ˈθroʊt/",
-   "vi": "đau họng",
-   "explain": "Cảm giác đau, rát trong cổ họng, thường khi bị cảm.",
-   "example": "Warm water with honey is good for a sore throat.",
-   "exampleVi": "Nước ấm pha mật ong rất tốt khi bị đau họng.",
-   "collocations": [
-    "have a sore throat",
-    "something for a sore throat",
-    "a bad sore throat"
+    "a 24-hour pharmacy",
+    "ask the pharmacist"
    ]
   },
   {
@@ -200,41 +200,125 @@
    "pos": "noun",
    "ipa": "/ˈtɪʃuːz/",
    "vi": "khăn giấy",
-   "explain": "Giấy mềm dùng để lau mũi hoặc lau tay.",
-   "example": "Can you pass me the tissues? I'm going to sneeze.",
-   "exampleVi": "Đưa mình hộp khăn giấy với? Mình sắp hắt hơi.",
+   "explain": "Khăn giấy mềm để lau mũi; \"a box of tissues\" là một hộp khăn giấy.",
+   "example": "Oh yes, a box of tissues.",
+   "exampleVi": "À đúng rồi, một hộp khăn giấy.",
    "collocations": [
     "a box of tissues",
-    "a pack of tissues",
-    "paper tissues"
+    "paper tissues",
+    "a pack of tissues"
+   ]
+  },
+  {
+   "w": "How are you feeling?",
+   "pos": "expression",
+   "ipa": "/haʊ ɑːr juː ˈfiːlɪŋ/",
+   "vi": "Bạn thấy trong người sao rồi?",
+   "explain": "Hỏi thăm sức khỏe người đang ốm, quan tâm hơn \"How are you?\".",
+   "example": "How are you feeling?",
+   "exampleVi": "Bạn thấy trong người sao rồi?",
+   "collocations": [
+    "feeling better?",
+    "how do you feel?",
+    "get well soon"
+   ]
+  },
+  {
+   "w": "What else?",
+   "pos": "expression",
+   "ipa": "/wʌt els/",
+   "vi": "Còn gì nữa?",
+   "explain": "Hỏi thêm khi lên danh sách, mua đồ, gọi món.",
+   "example": "What else?",
+   "exampleVi": "Còn gì nữa?",
+   "collocations": [
+    "what else do you need?",
+    "anything else?",
+    "something else"
+   ]
+  },
+  {
+   "w": "sold out",
+   "pos": "collocation",
+   "ipa": "/soʊld aʊt/",
+   "vi": "hết hàng",
+   "explain": "\"Be sold out\" là bán hết; cũng dùng cho vé, sự kiện.",
+   "example": "Oh, your orange juice is sold out.",
+   "exampleVi": "Ơ, loại nước cam của bạn hết hàng rồi.",
+   "collocations": [
+    "sold out of",
+    "tickets are sold out",
+    "out of stock"
+   ]
+  },
+  {
+   "w": "sore throat",
+   "pos": "collocation",
+   "ipa": "/sɔːr θroʊt/",
+   "vi": "đau họng",
+   "explain": "\"Have a sore throat\" là bị đau họng; \"sore\" là đau, rát.",
+   "example": "I need something for a sore throat.",
+   "exampleVi": "Mình cần thuốc trị đau họng.",
+   "collocations": [
+    "have a sore throat",
+    "sore eyes",
+    "something for a cough"
+   ]
+  },
+  {
+   "w": "I almost forgot",
+   "pos": "expression",
+   "ipa": "/aɪ ˈɔːlmoʊst fərˈɡɑːt/",
+   "vi": "Suýt nữa thì quên",
+   "explain": "Dùng khi chợt nhớ ra điều quan trọng.",
+   "example": "I almost forgot.",
+   "exampleVi": "Suýt nữa thì quên.",
+   "collocations": [
+    "I almost forgot",
+    "I nearly forgot",
+    "don't forget"
    ]
   },
   {
    "w": "drop off",
    "pos": "phrasal verb",
-   "ipa": "/drɑːp ɔːf/",
-   "vi": "ghé đưa, mang tới để lại",
-   "explain": "Mang một thứ tới một nơi rồi để lại đó, thường là nhanh gọn.",
-   "example": "I'll drop off your book on my way to work.",
-   "exampleVi": "Trên đường đi làm mình sẽ ghé đưa sách cho bạn.",
+   "ipa": "/ˌdrɑːp ˈɔːf/",
+   "vi": "mang qua, đưa tới",
+   "explain": "\"Drop off something\" là mang đồ đến để lại cho ai.",
+   "example": "I'll drop off the bags in about thirty minutes.",
+   "exampleVi": "Khoảng ba mươi phút nữa mình mang đồ qua cho.",
    "collocations": [
     "drop off a package",
-    "drop off the kids",
-    "drop it off later"
+    "drop you off",
+    "drop by"
+   ]
+  },
+  {
+   "w": "Don't worry about it",
+   "pos": "response",
+   "ipa": "/doʊnt ˈwɜːri əˈbaʊt ɪt/",
+   "vi": "Đừng bận tâm chuyện đó",
+   "explain": "Đáp lại khi người khác muốn trả ơn, trả tiền hoặc xin lỗi.",
+   "example": "Don't worry about it.",
+   "exampleVi": "Đừng bận tâm chuyện đó.",
+   "collocations": [
+    "no worries",
+    "it's fine",
+    "forget about it"
    ]
   },
   {
    "w": "get sick",
-   "pos": "phrase",
+   "pos": "collocation",
    "ipa": "/ɡet sɪk/",
-   "vi": "bị ốm, bị bệnh",
-   "explain": "Bắt đầu bị bệnh, ví dụ bị cảm hay cúm.",
-   "example": "Wear a coat, or you'll get sick.",
-   "exampleVi": "Mặc áo khoác vào, không thì bị ốm đó.",
+   "vi": "bị ốm",
+   "explain": "\"Get + tính từ\" chỉ sự thay đổi trạng thái; \"get sick too\" ở đây là bị lây.",
+   "example": "I don't want you to get sick too.",
+   "exampleVi": "Mình không muốn bạn bị lây.",
    "collocations": [
     "get sick easily",
-    "don't get sick",
-    "get sick from"
+    "feel sick",
+    "get better"
    ]
   }
  ],

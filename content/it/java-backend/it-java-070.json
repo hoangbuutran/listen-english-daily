@@ -154,31 +154,45 @@
  ],
  "vocab": [
   {
-   "w": "ran dry",
-   "pos": "phrasal verb",
-   "ipa": "/ræn draɪ/",
-   "vi": "cạn sạch",
-   "explain": "Hết sạch tài nguyên, ví dụ không còn connection hay thread nào trống.",
-   "example": "The thread pool ran dry, and new requests just waited.",
-   "exampleVi": "Thread pool cạn sạch, và các request mới chỉ biết ngồi chờ.",
+   "w": "spike",
+   "pos": "noun",
+   "ipa": "/spaɪk/",
+   "vi": "spike, đợt tăng đột biến",
+   "explain": "Traffic hay tải tăng vọt trong thời gian ngắn; cũng dùng làm động từ: 'traffic spiked'.",
+   "example": "So autoscaling alone can't save us from a spike this sharp.",
+   "exampleVi": "Vậy chỉ autoscaling thì không cứu được mình trước một đợt tăng gắt như vậy.",
    "collocations": [
-    "the pool ran dry",
-    "ran dry within minutes",
-    "run dry under load"
+    "traffic spike",
+    "a sudden spike",
+    "spike scenario"
    ]
   },
   {
-   "w": "waits in line",
-   "pos": "phrase",
-   "ipa": "/weɪts ɪn laɪn/",
-   "vi": "xếp hàng chờ",
-   "explain": "Phải đợi tới lượt mình được xử lý.",
-   "example": "Each job waits in line until a worker is free.",
-   "exampleVi": "Mỗi job xếp hàng chờ cho tới khi có worker rảnh.",
+   "w": "react",
+   "pos": "verb",
+   "ipa": "/riˈækt/",
+   "vi": "phản ứng",
+   "explain": "Dùng cho người hoặc hệ thống phản hồi với một thay đổi; 'react to' + sự việc.",
+   "example": "The autoscaler did react.",
+   "exampleVi": "Autoscaler có phản ứng đấy.",
    "collocations": [
-    "waits in line for",
-    "wait in line forever",
-    "requests wait in line"
+    "react to",
+    "react quickly",
+    "slow to react"
+   ]
+  },
+  {
+   "w": "wave",
+   "pos": "noun",
+   "ipa": "/weɪv/",
+   "vi": "đợt sóng (lượng request ập tới)",
+   "explain": "Nghĩa bóng chỉ một lượng lớn ập đến cùng lúc: a wave of requests, a wave of layoffs.",
+   "example": "And while they were starting, the original six took the whole wave.",
+   "exampleVi": "Và trong lúc chúng đang khởi động, sáu pod ban đầu phải gánh cả đợt sóng.",
+   "collocations": [
+    "a wave of traffic",
+    "take the whole wave",
+    "the first wave"
    ]
   },
   {
@@ -186,83 +200,55 @@
    "pos": "noun",
    "ipa": "/ˈbʌlkhed/",
    "vi": "bulkhead, vách ngăn cô lập tài nguyên",
-   "explain": "Giới hạn số lời gọi đồng thời cho một phần hệ thống, để nó không kéo sập các phần khác.",
-   "example": "A bulkhead around the reporting client stopped it from using all our threads.",
-   "exampleVi": "Một bulkhead quanh client báo cáo đã ngăn nó chiếm hết thread của mình.",
+   "explain": "Pattern giới hạn tài nguyên riêng cho từng phần để một phần quá tải không kéo sập phần khác; gốc là vách ngăn tàu thủy.",
+   "example": "I'd add a bulkhead on the search and product endpoints.",
+   "exampleVi": "Mình sẽ thêm bulkhead cho các endpoint search và product.",
    "collocations": [
     "add a bulkhead",
     "bulkhead pattern",
-    "bulkhead limit"
+    "circuit breaker"
    ]
   },
   {
-   "w": "hard sell",
-   "pos": "noun phrase",
-   "ipa": "/ˌhɑːrd ˈsel/",
-   "vi": "điều khó thuyết phục",
-   "explain": "Một ý tưởng mà người khác khó chấp nhận.",
-   "example": "A two-week code freeze before launch is a hard sell to product.",
-   "exampleVi": "Đóng băng code hai tuần trước khi ra mắt là chuyện khó thuyết phục team product.",
+   "w": "concurrent",
+   "pos": "adjective",
+   "ipa": "/kənˈkɜːrənt/",
+   "vi": "đồng thời",
+   "explain": "Chỉ nhiều việc chạy cùng lúc; 'concurrent calls/users' là số lời gọi hay người dùng cùng thời điểm.",
+   "example": "Once concurrent calls hit the limit, extra requests get a fast five oh three with a Retry-After header.",
+   "exampleVi": "Khi số lời gọi đồng thời chạm giới hạn, các request dư sẽ nhận ngay lỗi năm trăm lẻ ba kèm header Retry-After.",
    "collocations": [
-    "a hard sell to",
-    "quite a hard sell",
-    "not an easy sell"
+    "concurrent calls",
+    "concurrent users",
+    "concurrency limit"
    ]
   },
   {
-   "w": "on purpose",
-   "pos": "phrase",
-   "ipa": "/ɑːn ˈpɝːpəs/",
-   "vi": "cố ý, có chủ đích",
-   "explain": "Làm một việc một cách có tính toán, không phải do tình cờ.",
-   "example": "We break the staging database on purpose to test our failover.",
-   "exampleVi": "Tụi mình cố ý làm hỏng database staging để test failover.",
+   "w": "essential",
+   "pos": "adjective",
+   "ipa": "/ɪˈsenʃl/",
+   "vi": "thiết yếu, không thể thiếu",
+   "explain": "Dùng phân loại tính năng chính và phụ; 'non-essential' là có thể tắt khi cần.",
+   "example": "What about the features that aren't essential?",
+   "exampleVi": "Còn những tính năng không thiết yếu thì sao?",
    "collocations": [
-    "do it on purpose",
-    "fail on purpose",
-    "designed on purpose"
+    "essential features",
+    "non-essential",
+    "absolutely essential"
    ]
   },
   {
-   "w": "kill switch",
-   "pos": "noun phrase",
-   "ipa": "/ˈkɪl swɪtʃ/",
-   "vi": "công tắc tắt khẩn cấp",
-   "explain": "Một cờ cấu hình cho phép tắt ngay một tính năng mà không cần deploy.",
-   "example": "The new checkout flow has a kill switch in case conversion drops.",
-   "exampleVi": "Luồng checkout mới có công tắc tắt khẩn cấp phòng khi tỉ lệ chuyển đổi giảm.",
-   "collocations": [
-    "add a kill switch",
-    "flip the kill switch",
-    "behind a kill switch"
-   ]
-  },
-  {
-   "w": "absorbs the burst",
-   "pos": "phrase",
-   "ipa": "/əbˈzɔːrbz ðə bɝːst/",
-   "vi": "hấp thụ đợt tăng vọt",
-   "explain": "Hàng đợi hay bộ đệm giữ tạm lượng việc tăng đột ngột để xử lý dần.",
-   "example": "The queue absorbs the burst, and the workers catch up within minutes.",
-   "exampleVi": "Hàng đợi hấp thụ đợt tăng vọt, và các worker xử lý kịp trong vài phút.",
-   "collocations": [
-    "absorbs the burst of traffic",
-    "a buffer that absorbs the burst",
-    "absorb short bursts"
-   ]
-  },
-  {
-   "w": "trim",
+   "w": "absorb",
    "pos": "verb",
-   "ipa": "/trɪm/",
-   "vi": "cắt bớt",
-   "explain": "Giảm bớt một phần không cần thiết, như thời gian khởi động hay kích thước.",
-   "example": "We trimmed the Docker image by removing build tools.",
-   "exampleVi": "Tụi mình cắt bớt Docker image bằng cách bỏ các công cụ build.",
+   "ipa": "/əbˈzɔːrb/",
+   "vi": "hấp thụ, đỡ (lượng tải dồn tới)",
+   "explain": "Hàng đợi 'absorb' burst nghĩa là gom request lại để xử lý dần thay vì làm sập hệ thống.",
+   "example": "The queue absorbs the burst, and emails go out a minute later.",
+   "exampleVi": "Hàng đợi sẽ hấp thụ đợt tăng vọt, và email được gửi chậm hơn một phút.",
    "collocations": [
-    "trim startup time",
-    "trim the payload",
-    "trim it down"
+    "absorb the burst",
+    "absorb the load",
+    "absorb the cost"
    ]
   },
   {
@@ -270,13 +256,125 @@
    "pos": "noun",
    "ipa": "/ˈrʌnbʊk/",
    "vi": "runbook, tài liệu hướng dẫn vận hành",
-   "explain": "Tài liệu từng bước để người on-call xử lý một tình huống cụ thể.",
-   "example": "The runbook says to scale the workers before restarting the broker.",
-   "exampleVi": "Runbook ghi rằng phải scale worker trước khi restart broker.",
+   "explain": "Hướng dẫn từng bước cho on-call xử lý tình huống cụ thể; dev Việt giữ nguyên từ này.",
+   "example": "I'll take pre-scaling and write the runbook with marketing.",
+   "exampleVi": "Mình nhận phần scale trước và cùng marketing viết runbook.",
    "collocations": [
     "write a runbook",
     "follow the runbook",
-    "update the runbook"
+    "on-call runbook"
+   ]
+  },
+  {
+   "w": "ran dry",
+   "pos": "idiom",
+   "ipa": "/ræn draɪ/",
+   "vi": "cạn sạch",
+   "explain": "'run dry' là dùng hết sạch tài nguyên (pool, tiền, ý tưởng), nghĩa gốc là sông cạn nước.",
+   "example": "Their request queues filled up, the connection pools ran dry, and liveness probes started timing out.",
+   "exampleVi": "Hàng đợi request đầy, connection pool cạn sạch, và liveness probe bắt đầu bị timeout.",
+   "collocations": [
+    "run dry",
+    "the pool ran dry",
+    "run out of"
+   ]
+  },
+  {
+   "w": "comes with a warning",
+   "pos": "collocation",
+   "ipa": "/kʌmz wɪð ə ˈwɔːrnɪŋ/",
+   "vi": "có báo trước",
+   "explain": "'come with' là đi kèm; 'come with a warning' là có cảnh báo, báo hiệu trước.",
+   "example": "But not every spike comes with a warning.",
+   "exampleVi": "Nhưng không phải đợt tăng đột biến nào cũng báo trước.",
+   "collocations": [
+    "come with a warning",
+    "without warning",
+    "advance notice"
+   ]
+  },
+  {
+   "w": "waits in line",
+   "pos": "collocation",
+   "ipa": "/weɪts ɪn laɪn/",
+   "vi": "xếp hàng chờ",
+   "explain": "Dùng cho người hay request phải chờ tới lượt; Anh-Anh hay nói 'queue'.",
+   "example": "Today every request waits in line, even with no chance of finishing in time.",
+   "exampleVi": "Hiện giờ request nào cũng xếp hàng chờ, kể cả khi nó không có cơ hội xong kịp.",
+   "collocations": [
+    "wait in line",
+    "stand in line",
+    "queue up"
+   ]
+  },
+  {
+   "w": "on purpose",
+   "pos": "phrase",
+   "ipa": "/ɑːn ˈpɜːrpəs/",
+   "vi": "cố ý, có chủ đích",
+   "explain": "Nhấn mạnh việc làm có tính toán, không phải tình cờ; trái nghĩa 'by accident'.",
+   "example": "Rejecting customers on purpose?",
+   "exampleVi": "Cố tình từ chối khách hàng á?",
+   "collocations": [
+    "on purpose",
+    "by accident",
+    "deliberately"
+   ]
+  },
+  {
+   "w": "a hard sell",
+   "pos": "idiom",
+   "ipa": "/ə ˌhɑːrd ˈsel/",
+   "vi": "điều khó thuyết phục người khác chấp nhận",
+   "explain": "Dùng khi một đề xuất khó được sếp hay khách hàng đồng ý.",
+   "example": "That's a hard sell to the business.",
+   "exampleVi": "Thuyết phục bên kinh doanh chuyện đó khó lắm.",
+   "collocations": [
+    "a hard sell",
+    "an easy sell",
+    "sell the idea"
+   ]
+  },
+  {
+   "w": "I get that.",
+   "pos": "response",
+   "ipa": "/aɪ ˈɡet ðæt/",
+   "vi": "Mình hiểu (điều bạn lo).",
+   "explain": "Thừa nhận quan điểm người kia trước khi đưa ra lập luận ngược lại.",
+   "example": "I get that.",
+   "exampleVi": "Mình hiểu.",
+   "collocations": [
+    "I get that",
+    "I see your point",
+    "fair enough"
+   ]
+  },
+  {
+   "w": "kill switch",
+   "pos": "collocation",
+   "ipa": "/ˈkɪl swɪtʃ/",
+   "vi": "kill switch, công tắc tắt khẩn cấp",
+   "explain": "Cờ cấu hình cho phép tắt nhanh một tính năng mà không cần deploy.",
+   "example": "We'll put them behind a kill switch, so on-call can turn them off in one click during a spike.",
+   "exampleVi": "Mình sẽ đặt nó sau một kill switch, để người on-call có thể tắt chỉ bằng một cú click khi có spike.",
+   "collocations": [
+    "behind a kill switch",
+    "feature flag",
+    "turn off a feature"
+   ]
+  },
+  {
+   "w": "I'll take",
+   "pos": "sentence pattern",
+   "ipa": "/aɪl teɪk/",
+   "vi": "Mình nhận phần…",
+   "explain": "Cách nhận việc ngắn gọn trong họp khi phân công người phụ trách.",
+   "example": "I'll take the bulkheads and the kill switch, and we'll test them with a spike scenario before the next campaign.",
+   "exampleVi": "Mình nhận bulkhead và kill switch, và tụi mình sẽ test chúng bằng một kịch bản spike trước chiến dịch tiếp theo.",
+   "collocations": [
+    "I'll take that one",
+    "I'll take ownership",
+    "who's taking this?"
    ]
   }
  ],

@@ -112,129 +112,227 @@
  ],
  "vocab": [
   {
-   "w": "have no idea",
-   "pos": "phrase",
-   "ipa": "/hæv noʊ aɪˈdiːə/",
-   "vi": "hoàn toàn không biết",
-   "explain": "Không biết gì cả về một việc, không nghĩ ra.",
-   "example": "I have no idea where my keys are.",
-   "exampleVi": "Tôi không biết chìa khóa của mình ở đâu nữa.",
+   "w": "tie",
+   "pos": "noun",
+   "ipa": "/taɪ/",
+   "vi": "cà vạt",
+   "explain": "Đeo cà vạt là wear a tie; động từ tie là 'buộc, thắt'.",
+   "example": "What about a new tie?",
+   "exampleVi": "Hay mua cà vạt mới?",
    "collocations": [
-    "have no idea what to do",
-    "have no idea why",
-    "I have absolutely no idea"
+    "a new tie",
+    "wear a tie",
+    "tie your shoes"
    ]
   },
   {
-   "w": "what about",
-   "pos": "phrase",
-   "ipa": "/wʌt əˈbaʊt/",
-   "vi": "hay là..., thế còn... thì sao",
-   "explain": "Cách đưa ra một gợi ý hoặc hỏi về một lựa chọn khác.",
-   "example": "I'm free this weekend. What about a movie on Sunday?",
-   "exampleVi": "Cuối tuần này mình rảnh. Hay là đi xem phim vào Chủ nhật?",
+   "w": "wear",
+   "pos": "verb",
+   "ipa": "/wer/",
+   "vi": "đeo, mặc",
+   "explain": "Wear dùng cho quần áo, phụ kiện, kính, giày; không cần động từ riêng cho đeo hay mặc.",
+   "example": "He got three ties last year, and he never wears them.",
+   "exampleVi": "Năm ngoái bố được tặng ba cái rồi, có bao giờ đeo đâu.",
    "collocations": [
-    "what about this one",
-    "what about tomorrow",
-    "what about you"
+    "wear a tie",
+    "wear glasses",
+    "never wear"
+   ]
+  },
+  {
+   "w": "headphones",
+   "pos": "noun",
+   "ipa": "/ˈhedfoʊnz/",
+   "vi": "tai nghe (chụp tai)",
+   "explain": "Luôn ở số nhiều; tai nghe nhét tai là earbuds.",
+   "example": "Okay, what about some nice headphones?",
+   "exampleVi": "Thế còn một cái tai nghe xịn thì sao?",
+   "collocations": [
+    "wireless headphones",
+    "a pair of headphones",
+    "earbuds"
+   ]
+  },
+  {
+   "w": "cheap",
+   "pos": "adjective",
+   "ipa": "/tʃiːp/",
+   "vi": "rẻ",
+   "explain": "It's not cheap = khá đắt (nói giảm); với người, cheap có nghĩa 'keo kiệt'.",
+   "example": "But it's not cheap.",
+   "exampleVi": "Nhưng không rẻ đâu.",
+   "collocations": [
+    "not cheap",
+    "cheap and good",
+    "expensive"
+   ]
+  },
+  {
+   "w": "book",
+   "pos": "verb",
+   "ipa": "/bʊk/",
+   "vi": "đặt (chỗ, lớp, vé)",
+   "explain": "Động từ book = đặt trước; danh từ booking = việc đặt chỗ.",
+   "example": "Let's book it tonight, before the class is full.",
+   "exampleVi": "Tối nay đặt luôn, kẻo lớp kín chỗ.",
+   "collocations": [
+    "book a class",
+    "book a table",
+    "book online"
+   ]
+  },
+  {
+   "w": "Definitely",
+   "pos": "adverb",
+   "ipa": "/ˈdefənətli/",
+   "vi": "Chắc chắn rồi",
+   "explain": "Dùng một mình để đồng ý mạnh; mạnh hơn yes.",
+   "example": "Definitely.",
+   "exampleVi": "Chắc chắn rồi.",
+   "collocations": [
+    "definitely not",
+    "Absolutely",
+    "for sure"
+   ]
+  },
+  {
+   "w": "print",
+   "pos": "verb",
+   "ipa": "/prɪnt/",
+   "vi": "in (ra giấy)",
+   "explain": "Print + tài liệu; print out cũng dùng được với cùng nghĩa.",
+   "example": "I'll print the gift certificate and put it in a nice card.",
+   "exampleVi": "Em sẽ in phiếu quà tặng rồi để vào một tấm thiệp đẹp.",
+   "collocations": [
+    "print it out",
+    "print a ticket",
+    "a printer"
+   ]
+  },
+  {
+   "w": "have no idea",
+   "pos": "expression",
+   "ipa": "/hæv ˌnoʊ aɪˈdiːə/",
+   "vi": "chẳng biết gì cả",
+   "explain": "Mạnh hơn I don't know; thường theo sau bởi what/how/where + to-V.",
+   "example": "I have no idea what to get him.",
+   "exampleVi": "Chị chẳng biết mua gì cho bố nữa.",
+   "collocations": [
+    "no idea what to do",
+    "I have no idea",
+    "not a clue"
+   ]
+  },
+  {
+   "w": "What about",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʌt əˌbaʊt/",
+   "vi": "Hay là … ? / Thế còn … ?",
+   "explain": "Dùng để gợi ý một lựa chọn; theo sau là danh từ hoặc V-ing.",
+   "example": "What about a new tie?",
+   "exampleVi": "Hay mua cà vạt mới?",
+   "collocations": [
+    "What about you?",
+    "How about",
+    "What about going out?"
    ]
   },
   {
    "w": "cooking class",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈkʊkɪŋ klæs/",
    "vi": "lớp học nấu ăn",
-   "explain": "Lớp học nơi bạn được dạy nấu các món ăn.",
-   "example": "We met at a cooking class in Hanoi.",
-   "exampleVi": "Chúng tôi quen nhau ở một lớp học nấu ăn tại Hà Nội.",
+   "explain": "Cooking + danh từ: cooking class, cooking show (chương trình dạy nấu ăn).",
+   "example": "Oh! What about a cooking class?",
+   "exampleVi": "Ồ! Hay là một lớp học nấu ăn?",
    "collocations": [
+    "cooking show",
     "take a cooking class",
-    "an Italian cooking class",
-    "sign up for a cooking class"
+    "a Thai cooking class"
+   ]
+  },
+  {
+   "w": "That's a great idea",
+   "pos": "response",
+   "ipa": "/ðæts ə ˌɡreɪt aɪˈdiːə/",
+   "vi": "Ý hay quá",
+   "explain": "Đáp lại một gợi ý một cách nhiệt tình.",
+   "example": "That's a great idea!",
+   "exampleVi": "Ý hay quá!",
+   "collocations": [
+    "Good idea",
+    "Sounds good",
+    "What a great idea"
    ]
   },
   {
    "w": "split the cost",
-   "pos": "phrase",
-   "ipa": "/splɪt ðə kɑːst/",
-   "vi": "chia tiền",
-   "explain": "Mỗi người trả một phần số tiền.",
-   "example": "Let's split the cost of the taxi.",
-   "exampleVi": "Mình chia tiền taxi đi.",
+   "pos": "collocation",
+   "ipa": "/ˌsplɪt ðə ˈkɔːst/",
+   "vi": "chia tiền, góp tiền chung",
+   "explain": "Chia đều chi phí giữa nhiều người; split the bill = chia tiền hóa đơn.",
+   "example": "Let's split the cost.",
+   "exampleVi": "Mình chia đôi tiền đi chị.",
    "collocations": [
-    "split the cost evenly",
-    "split the cost of dinner",
-    "split the bill"
-   ]
-  },
-  {
-   "w": "Deal",
-   "pos": "interjection",
-   "ipa": "/diːl/",
-   "vi": "chốt, đồng ý",
-   "explain": "Cách nói thân mật khi đồng ý với một đề nghị.",
-   "example": "You cook, and I'll wash the dishes. Deal?",
-   "exampleVi": "Bạn nấu, mình rửa bát. Chốt nhé?",
-   "collocations": [
-    "deal?",
-    "it's a deal",
-    "okay, deal"
+    "split the bill",
+    "go halves",
+    "share the cost"
    ]
   },
   {
    "w": "keep it a surprise",
    "pos": "phrase",
-   "ipa": "/kiːp ɪt ə sərˈpraɪz/",
+   "ipa": "/ˈkiːp ɪt ə sərˈpraɪz/",
    "vi": "giữ bí mật để gây bất ngờ",
-   "explain": "Không nói trước cho ai đó biết để họ bất ngờ.",
-   "example": "We're having a party for Mai, but keep it a surprise.",
-   "exampleVi": "Tụi mình làm tiệc cho Mai, nhưng giữ bí mật nhé.",
+   "explain": "Keep + vật + a surprise = không cho người được tặng biết trước.",
+   "example": "Should we keep it a surprise?",
+   "exampleVi": "Mình có nên giữ bí mật để bố bất ngờ không chị?",
    "collocations": [
-    "keep it a surprise",
     "a surprise party",
-    "ruin the surprise"
+    "It's a surprise",
+    "Don't tell him"
    ]
   },
   {
    "w": "keep a secret",
-   "pos": "phrase",
-   "ipa": "/kiːp ə ˈsiːkrət/",
+   "pos": "collocation",
+   "ipa": "/ˌkiːp ə ˈsiːkrət/",
    "vi": "giữ bí mật",
-   "explain": "Không kể cho người khác điều mà bạn được dặn không được nói.",
-   "example": "Can you keep a secret? I'm moving to Japan.",
-   "exampleVi": "Bạn giữ bí mật được không? Mình sắp chuyển sang Nhật.",
+   "explain": "Đi với keep; tiết lộ bí mật là tell a secret hoặc let it slip.",
+   "example": "She can't keep a secret.",
+   "exampleVi": "Mẹ không giữ bí mật được đâu.",
    "collocations": [
     "can't keep a secret",
-    "good at keeping secrets",
-    "tell a secret"
+    "tell a secret",
+    "Your secret is safe"
    ]
   },
   {
    "w": "gift certificate",
-   "pos": "noun phrase",
-   "ipa": "/ɡɪft sərˈtɪfɪkət/",
+   "pos": "collocation",
+   "ipa": "/ˈɡɪft sərˌtɪfɪkət/",
    "vi": "phiếu quà tặng",
-   "explain": "Phiếu có giá trị, người nhận dùng để mua hàng hoặc dịch vụ.",
-   "example": "She gave me a gift certificate for a bookstore.",
-   "exampleVi": "Cô ấy tặng tôi một phiếu quà tặng của hiệu sách.",
+   "explain": "Người Mỹ nói gift certificate hoặc gift card; Anh hay nói gift voucher.",
+   "example": "I'll print the gift certificate and put it in a nice card.",
+   "exampleVi": "Em sẽ in phiếu quà tặng rồi để vào một tấm thiệp đẹp.",
    "collocations": [
-    "a gift certificate for a spa",
-    "use a gift certificate",
-    "print a gift certificate"
+    "gift card",
+    "gift voucher",
+    "a birthday card"
    ]
   },
   {
-   "w": "can't wait",
-   "pos": "phrase",
-   "ipa": "/kænt weɪt/",
-   "vi": "nóng lòng, rất mong chờ",
-   "explain": "Rất háo hức muốn một việc xảy ra ngay.",
-   "example": "I can't wait for the summer vacation.",
-   "exampleVi": "Mình nóng lòng chờ kỳ nghỉ hè quá.",
+   "w": "can't wait to",
+   "pos": "sentence pattern",
+   "ipa": "/ˌkænt ˈweɪt tuː/",
+   "vi": "nóng lòng muốn …",
+   "explain": "Can't wait to + động từ = rất háo hức; không mang nghĩa 'không thể chờ'.",
+   "example": "I can't wait to see his face.",
+   "exampleVi": "Chị nóng lòng muốn thấy vẻ mặt của bố lúc đó quá.",
    "collocations": [
-    "can't wait to see",
-    "can't wait for the weekend",
-    "I just can't wait"
+    "can't wait to see you",
+    "I can't wait",
+    "looking forward to"
    ]
   }
  ],

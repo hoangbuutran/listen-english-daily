@@ -126,115 +126,213 @@
  ],
  "vocab": [
   {
+   "w": "image",
+   "pos": "noun",
+   "ipa": "/ˈɪmɪdʒ/",
+   "vi": "image (Docker), gói đóng sẵn để chạy container",
+   "explain": "Trong Docker, image là bản đóng gói app và môi trường; nghĩa thường là hình ảnh.",
+   "example": "But the image is one point two gigabytes.",
+   "exampleVi": "Nhưng image nặng tới một phẩy hai gigabyte.",
+   "collocations": [
+    "Docker image",
+    "base image",
+    "build an image"
+   ]
+  },
+  {
+   "w": "default",
+   "pos": "adjective",
+   "ipa": "/dɪˈfɔːlt/",
+   "vi": "mặc định",
+   "explain": "Lựa chọn có sẵn khi không cấu hình gì; danh từ \"by default\" = theo mặc định.",
+   "example": "Just the default Node image.",
+   "exampleVi": "Chỉ là image Node mặc định thôi.",
+   "collocations": [
+    "default settings",
+    "by default",
+    "default value"
+   ]
+  },
+  {
+   "w": "tutorial",
+   "pos": "noun",
+   "ipa": "/tuːˈtɔːriəl/",
+   "vi": "bài hướng dẫn",
+   "explain": "Bài hướng dẫn từng bước trên mạng; code lấy từ tutorial thường chưa tối ưu cho production.",
+   "example": "I took the Dockerfile from a tutorial.",
+   "exampleVi": "Mình lấy Dockerfile từ một bài hướng dẫn.",
+   "collocations": [
+    "follow a tutorial",
+    "online tutorial",
+    "video tutorial"
+   ]
+  },
+  {
+   "w": "install",
+   "pos": "verb",
+   "ipa": "/ɪnˈstɔːl/",
+   "vi": "cài đặt",
+   "explain": "Cài package, phần mềm; \"the install step\" dùng như danh từ trong văn nói dev.",
+   "example": "Let the build install them instead.",
+   "exampleVi": "Cứ để bước build tự cài thì hơn.",
+   "collocations": [
+    "install dependencies",
+    "npm install",
+    "reinstall everything"
+   ]
+  },
+  {
+   "w": "dependencies",
+   "pos": "noun",
+   "ipa": "/dɪˈpendənsiz/",
+   "vi": "dependency, các thư viện mà project phụ thuộc",
+   "explain": "Các package bên ngoài mà code cần để chạy; dev Việt thường giữ nguyên từ này.",
+   "example": "Then the install step stays cached unless your dependencies change.",
+   "exampleVi": "Khi đó bước install sẽ được cache, trừ khi dependencies của bạn thay đổi.",
+   "collocations": [
+    "update dependencies",
+    "dev dependencies",
+    "dependency conflict"
+   ]
+  },
+  {
+   "w": "compile",
+   "pos": "verb",
+   "ipa": "/kəmˈpaɪl/",
+   "vi": "biên dịch",
+   "explain": "Chuyển code nguồn (TypeScript, Java…) sang dạng chạy được; danh từ là \"compiler\".",
+   "example": "We also compile TypeScript first.",
+   "exampleVi": "Tụi mình còn compile TypeScript trước nữa.",
+   "collocations": [
+    "compile the code",
+    "compile error",
+    "compile to JavaScript"
+   ]
+  },
+  {
+   "w": "runtime",
+   "pos": "noun",
+   "ipa": "/ˈrʌntaɪm/",
+   "vi": "runtime, môi trường chạy chương trình",
+   "explain": "Phần cần để chạy app (như Node, JVM), không gồm công cụ build; \"at runtime\" là lúc chương trình đang chạy.",
+   "example": "So the final image only has the runtime, the production packages and our code.",
+   "exampleVi": "Vậy image cuối cùng chỉ có runtime, các package production và code của tụi mình.",
+   "collocations": [
+    "Node runtime",
+    "at runtime",
+    "runtime error"
+   ]
+  },
+  {
+   "w": "Is that normal?",
+   "pos": "expression",
+   "ipa": "/ɪz ðæt ˈnɔːrməl/",
+   "vi": "Vậy có bình thường không?",
+   "explain": "Câu hỏi tự nhiên khi thấy kết quả lạ và muốn người có kinh nghiệm xác nhận.",
+   "example": "Is that normal?",
+   "exampleVi": "Vậy có bình thường không?",
+   "collocations": [
+    "is that normal?",
+    "is that expected?",
+    "not really"
+   ]
+  },
+  {
    "w": "base image",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈbeɪs ˌɪmɪdʒ/",
-   "vi": "image nền",
-   "explain": "Image có sẵn mà Dockerfile dùng làm điểm bắt đầu để xây image của mình.",
-   "example": "We switched to a smaller base image and saved half a gigabyte.",
-   "exampleVi": "Tụi mình đổi sang một base image nhỏ hơn và tiết kiệm được nửa gigabyte.",
+   "vi": "base image, image nền để build lên",
+   "explain": "Image khai báo ở dòng FROM trong Dockerfile; chọn bản slim/Alpine giúp image nhỏ hơn.",
+   "example": "Which base image are you using?",
+   "exampleVi": "Bạn đang dùng base image nào?",
    "collocations": [
     "choose a base image",
-    "a slim base image",
+    "slim base image",
     "update the base image"
    ]
   },
   {
    "w": "a fraction of",
-   "pos": "expression",
+   "pos": "phrase",
    "ipa": "/ə ˈfrækʃən əv/",
    "vi": "chỉ bằng một phần nhỏ của",
-   "explain": "Nhỏ hơn rất nhiều so với cái được đem ra so sánh.",
-   "example": "The new server costs a fraction of what we paid before.",
-   "exampleVi": "Server mới chỉ tốn một phần nhỏ so với số tiền tụi mình trả trước đây.",
+   "explain": "Nhấn mạnh thứ gì đó nhỏ hơn nhiều; hay gặp trong \"a fraction of the cost\".",
+   "example": "It's a fraction of the size.",
+   "exampleVi": "Dung lượng chỉ bằng một phần nhỏ thôi.",
    "collocations": [
     "a fraction of the size",
     "a fraction of the cost",
-    "a fraction of the time"
+    "a fraction of a second"
    ]
   },
   {
    "w": "end up",
    "pos": "phrasal verb",
-   "ipa": "/end ˈʌp/",
-   "vi": "rốt cuộc, cuối cùng lại (ở đâu/thế nào)",
-   "explain": "Cuối cùng rơi vào một trạng thái hay vị trí, thường là ngoài dự định.",
-   "example": "Test files sometimes end up in the production bundle by mistake.",
-   "exampleVi": "File test đôi khi lại vô tình nằm trong bản bundle production.",
+   "ipa": "/ˌend ˈʌp/",
+   "vi": "rốt cuộc lại nằm ở / thành",
+   "explain": "Nói về kết quả cuối, thường ngoài ý muốn.",
+   "example": "So my local node modules end up inside the image?",
+   "exampleVi": "Vậy là node modules trên máy mình cũng bị chép vào image luôn à?",
    "collocations": [
-    "end up in",
-    "end up with",
-    "end up doing"
+    "end up in production",
+    "end up doing",
+    "end up with"
    ]
   },
   {
    "w": "layer cache",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈleɪər kæʃ/",
-   "vi": "cache theo từng layer của image",
-   "explain": "Docker lưu lại kết quả của từng bước build để dùng lại khi bước đó không đổi.",
-   "example": "Our CI keeps the layer cache, so most builds finish in a minute.",
-   "exampleVi": "CI của tụi mình giữ lại layer cache, nên hầu hết các lần build xong trong một phút.",
+   "vi": "layer cache, cache theo từng lớp của Docker",
+   "explain": "Docker dùng lại các bước build chưa đổi; đổi một lớp thì mọi lớp sau phải build lại.",
+   "example": "That's the layer cache.",
+   "exampleVi": "Đó là do layer cache.",
    "collocations": [
     "use the layer cache",
-    "break the layer cache",
-    "a warm layer cache"
-   ]
-  },
-  {
-   "w": "dependencies",
-   "pos": "noun (plural)",
-   "ipa": "/dɪˈpendənsiz/",
-   "vi": "các thư viện phụ thuộc",
-   "explain": "Các package bên ngoài mà dự án cần để chạy.",
-   "example": "Please don't add new dependencies without asking the team.",
-   "exampleVi": "Đừng thêm dependency mới khi chưa hỏi team nhé.",
-   "collocations": [
-    "install dependencies",
-    "update dependencies",
-    "dev dependencies"
+    "break the cache",
+    "cache hit"
    ]
   },
   {
    "w": "multi-stage build",
-   "pos": "noun phrase",
-   "ipa": "/ˌmʌlti steɪdʒ ˈbɪld/",
-   "vi": "build nhiều giai đoạn",
-   "explain": "Cách viết Dockerfile có nhiều stage để image cuối chỉ chứa những gì cần để chạy.",
-   "example": "With a multi-stage build, the Go compiler never reaches production.",
-   "exampleVi": "Với multi-stage build, compiler Go không bao giờ lọt vào production.",
+   "pos": "collocation",
+   "ipa": "/ˌmʌlti ˈsteɪdʒ ˈbɪld/",
+   "vi": "multi-stage build, build Docker nhiều giai đoạn",
+   "explain": "Build ở một stage có đủ công cụ, rồi chỉ copy kết quả sang stage cuối nhỏ gọn.",
+   "example": "No, that's what a multi-stage build is for.",
+   "exampleVi": "Không, multi-stage build sinh ra chính là để giải quyết chuyện đó.",
    "collocations": [
     "use a multi-stage build",
-    "a two-stage build",
-    "the final stage"
-   ]
-  },
-  {
-   "w": "non-root user",
-   "pos": "noun phrase",
-   "ipa": "/ˌnɑːn ruːt ˈjuːzər/",
-   "vi": "user không có quyền root",
-   "explain": "Tài khoản hệ thống không có quyền quản trị cao nhất, giúp giảm rủi ro bảo mật.",
-   "example": "The container runs as a non-root user, so an attacker has fewer permissions.",
-   "exampleVi": "Container chạy bằng user không phải root, nên kẻ tấn công có ít quyền hơn.",
-   "collocations": [
-    "run as a non-root user",
-    "create a non-root user",
-    "switch to a non-root user"
+    "build stage",
+    "final stage"
    ]
   },
   {
    "w": "security win",
-   "pos": "noun phrase",
-   "ipa": "/sɪˈkjʊrəti wɪn/",
+   "pos": "collocation",
+   "ipa": "/sɪˈkjʊrəti ˌwɪn/",
    "vi": "cải thiện bảo mật",
-   "explain": "Một thay đổi giúp hệ thống an toàn hơn, thường là dễ làm.",
-   "example": "Turning on two-factor login for admins was a quick security win.",
-   "exampleVi": "Bật đăng nhập hai lớp cho admin là một cải thiện bảo mật nhanh gọn.",
+   "explain": "\"An easy win\" là việc dễ làm mà lợi ích rõ; ở đây là chạy app bằng user không phải root.",
+   "example": "It's an easy security win.",
+   "exampleVi": "Đó là một cải thiện bảo mật rất dễ làm.",
    "collocations": [
-    "an easy security win",
-    "a quick security win",
-    "a big security win"
+    "an easy win",
+    "a quick win",
+    "security win"
+   ]
+  },
+  {
+   "w": "let you know",
+   "pos": "phrase",
+   "ipa": "/ˌlet juː ˈnoʊ/",
+   "vi": "báo cho bạn biết",
+   "explain": "Hứa sẽ thông báo kết quả sau; rất hay dùng trong email, chat công việc.",
+   "example": "I'll try all of that this afternoon and let you know the new size.",
+   "exampleVi": "Chiều nay mình sẽ thử hết mấy cái đó rồi báo bạn kích thước mới.",
+   "collocations": [
+    "I'll let you know",
+    "let me know",
+    "keep you posted"
    ]
   }
  ],

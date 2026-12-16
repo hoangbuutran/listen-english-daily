@@ -130,142 +130,226 @@
  "vocab": [
   {
    "w": "paged",
-   "pos": "verb (past participle)",
+   "pos": "verb",
    "ipa": "/peɪdʒd/",
-   "vi": "bị gọi/báo động (khi trực)",
-   "explain": "Nhận cảnh báo khẩn từ hệ thống giám sát, thường qua điện thoại, khi đang trực on-call.",
-   "example": "I got paged twice last night because of the same disk alert.",
-   "exampleVi": "Tối qua mình bị gọi dậy hai lần vì cùng một alert về ổ đĩa.",
+   "vi": "bị page, bị gọi báo động trực sự cố",
+   "explain": "\"Page someone\" là gửi cảnh báo khẩn tới người trực on-call; từ thời máy nhắn tin (pager).",
+   "example": "I was paged at two forty.",
+   "exampleVi": "Em bị page lúc hai giờ bốn mươi.",
    "collocations": [
     "get paged",
-    "be paged at night",
-    "page the on-call engineer"
+    "page the on-call",
+    "paged at night"
+   ]
+  },
+  {
+   "w": "certificate",
+   "pos": "noun",
+   "ipa": "/sərˈtɪfɪkət/",
+   "vi": "chứng chỉ (TLS/SSL)",
+   "explain": "Chứng chỉ số để mã hóa HTTPS, có hạn dùng; nghĩa thường là giấy chứng nhận, bằng cấp.",
+   "example": "Has the certificate expired?",
+   "exampleVi": "Có phải chứng chỉ hết hạn rồi không?",
+   "collocations": [
+    "TLS certificate",
+    "renew a certificate",
+    "certificate expiry"
+   ]
+  },
+  {
+   "w": "renew",
+   "pos": "verb",
+   "ipa": "/rɪˈnuː/",
+   "vi": "gia hạn",
+   "explain": "Dùng cho chứng chỉ, hợp đồng, hộ chiếu, thuê bao; danh từ là \"renewal\".",
+   "example": "I can renew the certificate manually, but I need approval for an emergency change on production.",
+   "exampleVi": "Em có thể gia hạn chứng chỉ bằng tay, nhưng em cần được duyệt cho một thay đổi khẩn cấp trên production.",
+   "collocations": [
+    "renew a certificate",
+    "renew a contract",
+    "auto-renew"
+   ]
+  },
+  {
+   "w": "manually",
+   "pos": "adverb",
+   "ipa": "/ˈmænjuəli/",
+   "vi": "bằng tay, thủ công",
+   "explain": "Trái với \"automatically\"; làm tay trên production thường cần được duyệt.",
+   "example": "I can renew the certificate manually, but I need approval for an emergency change on production.",
+   "exampleVi": "Em có thể gia hạn chứng chỉ bằng tay, nhưng em cần được duyệt cho một thay đổi khẩn cấp trên production.",
+   "collocations": [
+    "do it manually",
+    "manually trigger",
+    "manual step"
+   ]
+  },
+  {
+   "w": "approval",
+   "pos": "noun",
+   "ipa": "/əˈpruːvəl/",
+   "vi": "sự phê duyệt",
+   "explain": "Thay đổi trên production thường cần người có thẩm quyền duyệt; động từ \"approve\".",
+   "example": "I can renew the certificate manually, but I need approval for an emergency change on production.",
+   "exampleVi": "Em có thể gia hạn chứng chỉ bằng tay, nhưng em cần được duyệt cho một thay đổi khẩn cấp trên production.",
+   "collocations": [
+    "need approval",
+    "get approval",
+    "approval process"
+   ]
+  },
+  {
+   "w": "credentials",
+   "pos": "noun",
+   "ipa": "/krəˈdenʃəlz/",
+   "vi": "credentials, thông tin đăng nhập (key, mật khẩu)",
+   "explain": "Thứ dùng để xác thực: API key, token, mật khẩu; ở nghĩa khác là bằng cấp, uy tín.",
+   "example": "The DNS credentials were rotated, and nobody updated them.",
+   "exampleVi": "Thông tin đăng nhập DNS đã được đổi, mà không ai cập nhật lại.",
+   "collocations": [
+    "rotate credentials",
+    "store credentials",
+    "expired credentials"
+   ]
+  },
+  {
+   "w": "rotated",
+   "pos": "verb",
+   "ipa": "/ˈroʊteɪtɪd/",
+   "vi": "được đổi định kỳ (key, mật khẩu)",
+   "explain": "\"Rotate credentials\" là thay key/mật khẩu mới theo chu kỳ vì lý do bảo mật; nghĩa thường là xoay.",
+   "example": "The DNS credentials were rotated, and nobody updated them.",
+   "exampleVi": "Thông tin đăng nhập DNS đã được đổi, mà không ai cập nhật lại.",
+   "collocations": [
+    "rotate keys",
+    "rotate secrets",
+    "on-call rotation"
+   ]
+  },
+  {
+   "w": "resolved",
+   "pos": "adjective",
+   "ipa": "/rɪˈzɑːlvd/",
+   "vi": "đã khắc phục xong",
+   "explain": "Trạng thái cuối của incident hoặc ticket; \"mark it resolved\" là đóng sự cố.",
+   "example": "Let's watch it for fifteen minutes before we call it resolved.",
+   "exampleVi": "Mình theo dõi thêm mười lăm phút rồi mới tuyên bố là đã khắc phục xong.",
+   "collocations": [
+    "mark as resolved",
+    "call it resolved",
+    "resolve an issue"
    ]
   },
   {
    "w": "escalation policy",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˌeskəˈleɪʃən ˌpɑːləsi/",
-   "vi": "quy trình leo thang (báo lên cấp trên)",
-   "explain": "Quy định ai sẽ được gọi tiếp theo khi người trực không xử lý được sự cố.",
-   "example": "Our escalation policy calls the team lead if nobody answers in ten minutes.",
-   "exampleVi": "Quy trình leo thang của tụi mình sẽ gọi team lead nếu sau mười phút không ai trả lời.",
+   "vi": "escalation policy, quy định gọi người hỗ trợ cấp cao hơn",
+   "explain": "Quy định ai được gọi tiếp theo khi người trực không xử lý được hoặc không trả lời; \"escalate\" là chuyển lên cấp trên.",
+   "example": "No problem, that's what the escalation policy is for.",
+   "exampleVi": "Không sao, escalation policy có ra là để cho những lúc thế này mà.",
    "collocations": [
-    "follow the escalation policy",
-    "update the escalation policy",
-    "escalate to"
+    "escalation policy",
+    "escalate to",
+    "escalation contact"
+   ]
+  },
+  {
+   "w": "What do we know so far?",
+   "pos": "expression",
+   "ipa": "/ˌwʌt də wi ˈnoʊ soʊ ˌfɑːr/",
+   "vi": "Đến giờ mình biết được gì rồi?",
+   "explain": "Câu mở đầu điển hình khi tiếp nhận sự cố, để tóm tắt tình hình.",
+   "example": "What do we know so far?",
+   "exampleVi": "Đến giờ mình biết được gì rồi?",
+   "collocations": [
+    "what do we know so far?",
+    "so far",
+    "here's what we know"
    ]
   },
   {
    "w": "declare an incident",
-   "pos": "verb phrase",
-   "ipa": "/dɪˈkler ən ˈɪnsɪdənt/",
-   "vi": "công bố sự cố",
-   "explain": "Chính thức xác nhận đây là sự cố để bắt đầu quy trình xử lý.",
-   "example": "If customers are affected, don't wait, declare an incident.",
-   "exampleVi": "Nếu khách hàng bị ảnh hưởng thì đừng chờ, hãy công bố sự cố.",
+   "pos": "collocation",
+   "ipa": "/dɪˌkler ən ˈɪnsɪdənt/",
+   "vi": "công bố sự cố chính thức",
+   "explain": "Kích hoạt quy trình xử lý sự cố: chỉ định vai trò, mở kênh liên lạc, cập nhật status page.",
+   "example": "Let's declare an incident.",
+   "exampleVi": "Mình công bố sự cố đi.",
    "collocations": [
-    "declare an incident early",
-    "declare a major incident",
-    "close the incident"
-   ]
-  },
-  {
-   "w": "incident commander",
-   "pos": "noun phrase",
-   "ipa": "/ˈɪnsɪdənt kəˌmændər/",
-   "vi": "người chỉ huy xử lý sự cố",
-   "explain": "Người điều phối toàn bộ việc xử lý sự cố và phân công nhiệm vụ.",
-   "example": "The incident commander decides who works on what during an outage.",
-   "exampleVi": "Người chỉ huy sự cố quyết định ai làm việc gì trong lúc hệ thống sập.",
-   "collocations": [
-    "act as incident commander",
-    "hand over to the incident commander",
-    "the incident commander role"
+    "declare an incident",
+    "open an incident",
+    "incident commander"
    ]
   },
   {
    "w": "status page",
-   "pos": "noun phrase",
-   "ipa": "/ˈsteɪtəs peɪdʒ/",
-   "vi": "trang trạng thái hệ thống",
-   "explain": "Trang công khai thông báo cho khách hàng biết hệ thống đang hoạt động hay gặp sự cố.",
-   "example": "Customers can check the status page instead of calling support.",
-   "exampleVi": "Khách hàng có thể xem trang trạng thái thay vì gọi bộ phận hỗ trợ.",
+   "pos": "collocation",
+   "ipa": "/ˈsteɪtəs ˌpeɪdʒ/",
+   "vi": "status page, trang thông báo tình trạng dịch vụ",
+   "explain": "Trang công khai để khách hàng biết dịch vụ đang gặp sự cố gì.",
+   "example": "I'm also posting on the status page that logins and payments are down.",
+   "exampleVi": "Chị cũng đang đăng lên status page là đăng nhập và thanh toán đang bị gián đoạn.",
    "collocations": [
-    "post on the status page",
     "update the status page",
-    "a public status page"
+    "post on the status page",
+    "status update"
    ]
   },
   {
    "w": "keep you posted",
    "pos": "expression",
-   "ipa": "/kiːp juː ˈpoʊstɪd/",
-   "vi": "cập nhật tình hình cho bạn",
-   "explain": "Hứa sẽ thông báo tiến triển thường xuyên.",
-   "example": "I'm still testing the fix, but I'll keep you posted.",
-   "exampleVi": "Mình vẫn đang test bản sửa, nhưng mình sẽ cập nhật cho bạn.",
+   "ipa": "/ˌkiːp juː ˈpoʊstɪd/",
+   "vi": "cập nhật tình hình cho bạn liên tục",
+   "explain": "Hứa sẽ báo tin thường xuyên; rất hay dùng trong công việc.",
+   "example": "I'll stay on the call and keep you posted.",
+   "exampleVi": "Em sẽ ở lại trong cuộc gọi và cập nhật cho chị liên tục.",
    "collocations": [
-    "keep someone posted",
-    "I'll keep you posted",
-    "keep the team posted"
+    "keep you posted",
+    "keep me posted",
+    "keep you updated"
    ]
   },
   {
    "w": "in the meantime",
-   "pos": "adverb phrase",
+   "pos": "phrase",
    "ipa": "/ɪn ðə ˈmiːntaɪm/",
-   "vi": "trong lúc đó",
-   "explain": "Trong khoảng thời gian chờ một việc khác xảy ra.",
-   "example": "The fix is coming tomorrow. In the meantime, please use the old page.",
-   "exampleVi": "Ngày mai sẽ có bản sửa. Trong lúc đó, bạn dùng trang cũ nhé.",
+   "vi": "trong lúc chờ, trong khi đó",
+   "explain": "Nói việc xảy ra song song trong khoảng thời gian chờ đợi.",
+   "example": "I found something in the meantime.",
+   "exampleVi": "Trong lúc chờ em tìm ra một chuyện.",
    "collocations": [
-    "in the meantime, ...",
-    "work on something else in the meantime",
-    "and in the meantime"
-   ]
-  },
-  {
-   "w": "rotated",
-   "pos": "verb (past participle)",
-   "ipa": "/ˈroʊteɪtɪd/",
-   "vi": "đã được thay mới (khóa, mật khẩu)",
-   "explain": "Thay khóa, mật khẩu hoặc thông tin đăng nhập cũ bằng cái mới theo định kỳ.",
-   "example": "All API keys are rotated every ninety days.",
-   "exampleVi": "Tất cả API key đều được thay mới sau mỗi chín mươi ngày.",
-   "collocations": [
-    "rotate a key",
-    "rotate credentials",
-    "key rotation"
+    "in the meantime",
+    "meanwhile",
+    "for now"
    ]
   },
   {
    "w": "fails quietly",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/feɪlz ˈkwaɪətli/",
-   "vi": "lỗi mà không báo gì",
-   "explain": "Bị hỏng nhưng không gửi cảnh báo hay báo lỗi nào ra ngoài.",
-   "example": "The backup script fails quietly if the disk is full.",
-   "exampleVi": "Script backup sẽ lỗi mà không báo gì nếu ổ đĩa bị đầy.",
+   "vi": "fail âm thầm, không báo gì",
+   "explain": "Lỗi mà không ai được cảnh báo; còn gọi là \"fail silently\", rất nguy hiểm.",
+   "example": "And no one noticed, because the job fails quietly.",
+   "exampleVi": "Và không ai để ý, vì job đó fail mà chẳng báo gì.",
    "collocations": [
-    "fail quietly",
     "fail silently",
-    "a quiet failure"
+    "fail quietly",
+    "fail loudly"
    ]
   },
   {
    "w": "while it's still fresh",
    "pos": "expression",
    "ipa": "/waɪl ɪts stɪl ˈfreʃ/",
-   "vi": "khi còn nhớ rõ",
-   "explain": "Làm ngay khi mọi chi tiết vẫn còn trong trí nhớ.",
-   "example": "Let's write the meeting notes now, while it's still fresh.",
-   "exampleVi": "Mình viết biên bản cuộc họp ngay đi, khi còn nhớ rõ.",
+   "vi": "khi mọi chuyện còn nhớ rõ",
+   "explain": "Làm ngay khi ký ức còn mới, thường nói về việc ghi lại timeline, biên bản.",
+   "example": "I'll write up the timeline before stand-up, while it's still fresh.",
+   "exampleVi": "Em sẽ viết lại timeline trước buổi stand-up, khi mọi chuyện còn nhớ rõ.",
    "collocations": [
-    "while it's fresh in my mind",
-    "write it down while it's still fresh",
-    "fresh in memory"
+    "while it's still fresh",
+    "fresh in my mind",
+    "write it down"
    ]
   }
  ],

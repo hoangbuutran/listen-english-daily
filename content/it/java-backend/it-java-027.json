@@ -138,100 +138,72 @@
  "vocab": [
   {
    "w": "vanished",
-   "pos": "verb (past)",
+   "pos": "verb",
    "ipa": "/ˈvænɪʃt/",
-   "vi": "biến mất",
-   "explain": "Biến mất hoàn toàn mà không để lại dấu vết, thường là bất ngờ.",
-   "example": "After the restart, the queued jobs had vanished from the dashboard.",
-   "exampleVi": "Sau khi khởi động lại, các job đang chờ đã biến mất khỏi dashboard.",
+   "vi": "biến mất (không để lại dấu vết)",
+   "explain": "Mạnh hơn 'disappeared', nhấn mạnh việc mất hẳn một cách khó hiểu; gốc là 'vanish'.",
+   "example": "Two agents edited the same customer's address, and one of the changes just vanished.",
+   "exampleVi": "Hai nhân viên cùng sửa địa chỉ của một khách hàng, và một trong hai thay đổi biến mất luôn.",
    "collocations": [
-    "vanished without a trace",
-    "simply vanished",
-    "the data vanished"
+    "vanish without a trace",
+    "data vanished",
+    "the bug vanished"
    ]
   },
   {
-   "w": "lost update",
-   "pos": "noun phrase",
-   "ipa": "/lɔːst ˈʌpdeɪt/",
-   "vi": "lost update, mất cập nhật do ghi đè",
-   "explain": "Lỗi khi hai người cùng sửa một dữ liệu và lần lưu sau âm thầm ghi đè lần lưu trước.",
-   "example": "Without a version check, two quick edits can cause a lost update.",
-   "exampleVi": "Nếu không kiểm tra version, hai lần sửa nhanh liên tiếp có thể gây mất cập nhật.",
+   "w": "survived",
+   "pos": "verb",
+   "ipa": "/sərˈvaɪvd/",
+   "vi": "còn lại, giữ được (sau khi bị ghi đè)",
+   "explain": "Nghĩa gốc là sống sót; trong kỹ thuật chỉ dữ liệu/cấu hình vẫn còn sau một thao tác như restart, ghi đè.",
+   "example": "The first agent fixed the zip code, the second added an apartment number a minute later, and only the apartment number survived.",
+   "exampleVi": "Người thứ nhất sửa mã bưu điện, người thứ hai thêm số căn hộ một phút sau đó, và chỉ có số căn hộ là còn lại.",
    "collocations": [
-    "prevent a lost update",
-    "the lost update problem",
-    "a silent lost update"
+    "survive a restart",
+    "survive a deploy",
+    "only one change survived"
    ]
   },
   {
    "w": "overwrote",
-   "pos": "verb (past)",
+   "pos": "verb",
    "ipa": "/ˌoʊvərˈroʊt/",
    "vi": "ghi đè lên",
-   "explain": "Thay dữ liệu cũ bằng dữ liệu mới, làm mất dữ liệu cũ.",
-   "example": "The import overwrote the prices that the team had fixed by hand.",
-   "exampleVi": "Đợt import đã ghi đè lên những giá mà team đã sửa bằng tay.",
+   "explain": "Quá khứ của 'overwrite': ghi dữ liệu mới đè lên dữ liệu cũ, làm mất bản cũ.",
+   "example": "Both forms loaded the old address, and the second save overwrote everything the first one changed.",
+   "exampleVi": "Cả hai form đều load địa chỉ cũ, và lần lưu thứ hai ghi đè lên mọi thứ lần đầu đã sửa.",
    "collocations": [
     "overwrite a file",
-    "overwrite someone's changes",
-    "accidentally overwrote"
+    "overwrite changes",
+    "accidentally overwrote the data"
    ]
   },
   {
-   "w": "doesn't scale",
-   "pos": "verb phrase",
-   "ipa": "/ˈdʌzənt skeɪl/",
-   "vi": "không mở rộng được",
-   "explain": "Cách làm chạy được khi nhỏ nhưng sẽ hỏng hoặc quá tốn kém khi số người dùng hay dữ liệu tăng lên.",
-   "example": "Checking every order by hand works today, but it doesn't scale.",
-   "exampleVi": "Kiểm tra từng order bằng tay thì hôm nay còn được, nhưng sẽ không mở rộng được.",
+   "w": "optional",
+   "pos": "adjective",
+   "ipa": "/ˈɑːpʃənəl/",
+   "vi": "tùy chọn, không bắt buộc",
+   "explain": "Ngược với 'required/mandatory'; dùng cho tham số, header, bước kiểm tra.",
+   "example": "If the check is optional, someone will skip it.",
+   "exampleVi": "Nếu bước kiểm tra là tùy chọn, kiểu gì cũng có người bỏ qua.",
    "collocations": [
-    "that doesn't scale",
-    "an approach that doesn't scale",
-    "won't scale"
+    "an optional field",
+    "optional parameters",
+    "make it optional"
    ]
   },
   {
-   "w": "precondition",
-   "pos": "noun",
-   "ipa": "/ˌpriːkənˈdɪʃən/",
-   "vi": "điều kiện tiên quyết",
-   "explain": "Điều kiện phải đúng thì thao tác mới được thực hiện, ví dụ version phải khớp.",
-   "example": "The request includes a precondition, so the server only updates an unchanged record.",
-   "exampleVi": "Request có kèm một điều kiện tiên quyết, nên server chỉ cập nhật bản ghi chưa bị đổi.",
+   "w": "explicitly",
+   "pos": "adverb",
+   "ipa": "/ɪkˈsplɪsətli/",
+   "vi": "một cách tường minh, rõ ràng",
+   "explain": "Làm rõ trong code chứ không dựa vào hành vi ngầm định; ngược lại là 'implicitly'.",
+   "example": "Compare it explicitly and throw before touching anything.",
+   "exampleVi": "So sánh một cách tường minh và throw exception trước khi đụng vào bất cứ thứ gì.",
    "collocations": [
-    "a precondition fails",
-    "check a precondition",
-    "precondition required"
-   ]
-  },
-  {
-   "w": "managed entity",
-   "pos": "noun phrase",
-   "ipa": "/ˈmænɪdʒd ˈentəti/",
-   "vi": "managed entity, entity đang được quản lý",
-   "explain": "Entity đang nằm trong persistence context, mọi thay đổi trên nó sẽ được Hibernate theo dõi và ghi xuống.",
-   "example": "Changing a managed entity inside a transaction is enough to trigger an update.",
-   "exampleVi": "Chỉ cần sửa một managed entity trong transaction là đủ để sinh ra lệnh update.",
-   "collocations": [
-    "a managed entity",
-    "detach a managed entity",
-    "modify a managed entity"
-   ]
-  },
-  {
-   "w": "slips through",
-   "pos": "phrasal verb",
-   "ipa": "/slɪps θruː/",
-   "vi": "lọt qua",
-   "explain": "Đi qua được một lớp kiểm tra mà lẽ ra phải bị chặn lại.",
-   "example": "An invalid order slips through whenever the validator skips empty fields.",
-   "exampleVi": "Order không hợp lệ sẽ lọt qua mỗi khi validator bỏ qua các field rỗng.",
-   "collocations": [
-    "slip through the cracks",
-    "slip through validation",
-    "let a bug slip through"
+    "explicitly set",
+    "explicitly check",
+    "state it explicitly"
    ]
   },
   {
@@ -239,13 +211,111 @@
    "pos": "verb",
    "ipa": "/ˌriːəˈplaɪ/",
    "vi": "áp dụng lại",
-   "explain": "Thực hiện lại thay đổi của mình trên phiên bản dữ liệu mới nhất.",
-   "example": "After the rebase, you'll need to reapply your config changes.",
-   "exampleVi": "Sau khi rebase, bạn sẽ cần áp dụng lại các thay đổi config của mình.",
+   "explain": "Tiền tố 're-' nghĩa là làm lại; ở đây là nhập lại thay đổi của mình trên dữ liệu mới nhất.",
+   "example": "When an agent gets a four twelve, show the latest address and let them reapply their change.",
+   "exampleVi": "Khi nhân viên nhận bốn một hai, hiện địa chỉ mới nhất và để họ áp dụng lại thay đổi của mình.",
    "collocations": [
     "reapply a change",
-    "reapply the patch",
+    "reapply a patch",
     "reapply the settings"
+   ]
+  },
+  {
+   "w": "merge",
+   "pos": "verb",
+   "ipa": "/mɜːrdʒ/",
+   "vi": "gộp (các thay đổi)",
+   "explain": "Kết hợp hai bản thay đổi thành một; dev cũng dùng cho Git: merge a branch, merge a PR.",
+   "example": "Product might ask why we don't merge the changes automatically, though.",
+   "exampleVi": "Nhưng bên product có thể sẽ hỏi sao mình không tự động gộp các thay đổi.",
+   "collocations": [
+    "merge the changes",
+    "merge a branch",
+    "a merge conflict"
+   ]
+  },
+  {
+   "w": "lost update",
+   "pos": "collocation",
+   "ipa": "/lɑːst ˈʌpdeɪt/",
+   "vi": "lost update, mất cập nhật do bị ghi đè",
+   "explain": "Lỗi kinh điển khi hai người cùng sửa một bản ghi và lần lưu sau xóa mất thay đổi của lần trước.",
+   "example": "A classic lost update.",
+   "exampleVi": "Một ca lost update kinh điển.",
+   "collocations": [
+    "a lost update",
+    "prevent lost updates",
+    "a race condition"
+   ]
+  },
+  {
+   "w": "optimistic locking",
+   "pos": "collocation",
+   "ipa": "/ˌɑːptɪˈmɪstɪk ˈlɑːkɪŋ/",
+   "vi": "optimistic locking, khóa lạc quan bằng cột version",
+   "explain": "Không khóa dòng khi đọc, chỉ kiểm tra version lúc ghi; nếu version đã đổi thì báo xung đột.",
+   "example": "Shouldn't optimistic locking have caught that?",
+   "exampleVi": "Lẽ ra optimistic locking phải bắt được chứ ạ?",
+   "collocations": [
+    "optimistic locking",
+    "pessimistic locking",
+    "an optimistic locking failure"
+   ]
+  },
+  {
+   "w": "goes for coffee",
+   "pos": "phrasal verb",
+   "ipa": "/ɡoʊz fɔːr ˈkɑːfi/",
+   "vi": "đi pha/uống cà phê (rời bàn một lúc)",
+   "explain": "'go for + danh từ' nghĩa là đi làm/đi lấy cái gì: go for lunch, go for a walk.",
+   "example": "We'd have to hold one open while someone goes for coffee.",
+   "exampleVi": "Mình sẽ phải giữ transaction mở trong lúc ai đó đi pha cà phê.",
+   "collocations": [
+    "go for coffee",
+    "go for lunch",
+    "go for a walk"
+   ]
+  },
+  {
+   "w": "That doesn't scale",
+   "pos": "expression",
+   "ipa": "/ðæt ˈdʌzənt skeɪl/",
+   "vi": "cách đó không mở rộng được",
+   "explain": "Câu hay dùng để phản biện một giải pháp chỉ chạy được khi tải nhỏ hay ít người.",
+   "example": "That doesn't scale.",
+   "exampleVi": "Cách đó không scale được.",
+   "collocations": [
+    "that doesn't scale",
+    "scale horizontally",
+    "scale up"
+   ]
+  },
+  {
+   "w": "Fair enough",
+   "pos": "response",
+   "ipa": "/fer ɪˈnʌf/",
+   "vi": "cũng phải, hợp lý",
+   "explain": "Câu đáp khi chấp nhận lý lẽ của người khác, thường sau khi mình vừa đề xuất ý khác.",
+   "example": "Fair enough.",
+   "exampleVi": "Cũng phải.",
+   "collocations": [
+    "fair enough",
+    "fair point",
+    "that's fair"
+   ]
+  },
+  {
+   "w": "slips through",
+   "pos": "phrasal verb",
+   "ipa": "/slɪps θruː/",
+   "vi": "lọt qua",
+   "explain": "Chỉ lỗi hay trường hợp hiếm vượt qua được lớp kiểm tra; gốc là 'slip through'.",
+   "example": "And if a save still slips through that window, we get an optimistic locking failure.",
+   "exampleVi": "Còn nếu một lần lưu vẫn lọt qua khoảng đó thì mình sẽ gặp lỗi optimistic locking.",
+   "collocations": [
+    "slip through the cracks",
+    "a bug slipped through",
+    "slip through review"
    ]
   },
   {
@@ -253,13 +323,27 @@
    "pos": "expression",
    "ipa": "/kiːp ɪt ˈsɪmpəl/",
    "vi": "giữ cho đơn giản",
-   "explain": "Lời khuyên chọn giải pháp dễ hiểu, dễ bảo trì thay vì phức tạp.",
-   "example": "We could build a plugin system, but let's keep it simple for version one.",
-   "exampleVi": "Mình có thể làm hệ thống plugin, nhưng cứ giữ cho đơn giản ở version một.",
+   "explain": "Lời khuyên tránh giải pháp phức tạp không cần thiết; gần với nguyên tắc KISS.",
+   "example": "Let's keep it simple and explicit.",
+   "exampleVi": "Mình cứ giữ cho đơn giản và rõ ràng.",
    "collocations": [
-    "keep it simple for now",
-    "let's keep it simple",
-    "keep things simple"
+    "keep it simple",
+    "keep it short",
+    "keep things explicit"
+   ]
+  },
+  {
+   "w": "Makes sense",
+   "pos": "response",
+   "ipa": "/meɪks sens/",
+   "vi": "hợp lý",
+   "explain": "Câu đáp ngắn đồng ý với lời giải thích, dạng rút gọn của 'That makes sense'.",
+   "example": "Makes sense.",
+   "exampleVi": "Hợp lý ạ.",
+   "collocations": [
+    "that makes sense",
+    "it makes sense to",
+    "doesn't make sense"
    ]
   }
  ],

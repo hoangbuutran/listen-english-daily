@@ -133,115 +133,213 @@
  ],
  "vocab": [
   {
+   "w": "insurance",
+   "pos": "noun",
+   "ipa": "/ɪnˈʃʊrəns/",
+   "vi": "bảo hiểm",
+   "explain": "Ở đây là bảo hiểm (y tế) công ty đóng cho nhân viên, một phần quan trọng của phúc lợi.",
+   "example": "Good insurance, regular hours, and a clear path to promotion.",
+   "exampleVi": "Bảo hiểm tốt, giờ giấc ổn định, đường thăng tiến rõ ràng.",
+   "collocations": [
+    "health insurance",
+    "good insurance",
+    "insurance cover"
+   ]
+  },
+  {
+   "w": "promotion",
+   "pos": "noun",
+   "ipa": "/prəˈmoʊʃən/",
+   "vi": "sự thăng chức",
+   "explain": "Được lên vị trí cao hơn; trong bán hàng 'promotion' lại là chương trình khuyến mãi.",
+   "example": "Good insurance, regular hours, and a clear path to promotion.",
+   "exampleVi": "Bảo hiểm tốt, giờ giấc ổn định, đường thăng tiến rõ ràng.",
+   "collocations": [
+    "get a promotion",
+    "a path to promotion",
+    "up for promotion"
+   ]
+  },
+  {
+   "w": "security",
+   "pos": "noun",
+   "ipa": "/səˈkjʊrəti/",
+   "vi": "sự ổn định, an toàn (công việc)",
+   "explain": "'Job security' là sự ổn định, ít lo mất việc; trong IT 'security' là bảo mật.",
+   "example": "So on the one hand, you've got security.",
+   "exampleVi": "Vậy một mặt là sự ổn định.",
+   "collocations": [
+    "job security",
+    "financial security",
+    "a sense of security"
+   ]
+  },
+  {
+   "w": "risk",
+   "pos": "noun",
+   "ipa": "/rɪsk/",
+   "vi": "rủi ro",
+   "explain": "Khả năng xảy ra điều xấu; 'a real risk' là rủi ro có thật, cần tính đến.",
+   "example": "That's a real risk.",
+   "exampleVi": "Rủi ro đó có thật.",
+   "collocations": [
+    "a real risk",
+    "take a risk",
+    "at risk"
+   ]
+  },
+  {
+   "w": "mortgage",
+   "pos": "noun",
+   "ipa": "/ˈmɔːrɡɪdʒ/",
+   "vi": "khoản vay mua nhà",
+   "explain": "Khoản vay ngân hàng thế chấp bằng chính căn nhà; chữ 't' câm.",
+   "example": "And I don't have a mortgage or kids yet.",
+   "exampleVi": "Mà em cũng chưa vay mua nhà hay có con cái gì.",
+   "collocations": [
+    "take out a mortgage",
+    "pay off the mortgage",
+    "mortgage payments"
+   ]
+  },
+  {
+   "w": "doubt",
+   "pos": "verb",
+   "ipa": "/daʊt/",
+   "vi": "nghi ngờ",
+   "explain": "'Doubt yourself' là thiếu tự tin vào lựa chọn của mình; chữ 'b' câm.",
+   "example": "But then I picture that salary and start doubting myself.",
+   "exampleVi": "Nhưng cứ nghĩ tới mức lương kia là em lại nghi ngờ bản thân.",
+   "collocations": [
+    "doubt yourself",
+    "I doubt it",
+    "no doubt"
+   ]
+  },
+  {
+   "w": "wise",
+   "pos": "adjective",
+   "ipa": "/waɪz/",
+   "vi": "khôn ngoan, sáng suốt",
+   "explain": "Có phán đoán tốt dựa trên kinh nghiệm; trong bài dùng dạng so sánh 'wiser'.",
+   "example": "It's often wiser than you think.",
+   "exampleVi": "Nó thường khôn ngoan hơn em tưởng đấy.",
+   "collocations": [
+    "a wise decision",
+    "wiser than you think",
+    "older and wiser"
+   ]
+  },
+  {
+   "w": "a good problem to have",
+   "pos": "expression",
+   "ipa": "/ə ˈɡʊd ˈprɑːbləm tə ˈhæv/",
+   "vi": "vấn đề ai cũng muốn có",
+   "explain": "Nói đùa về một khó khăn thật ra là điều may mắn (như phải chọn giữa hai lời mời).",
+   "example": "That's a good problem to have.",
+   "exampleVi": "Vấn đề này thì ai cũng muốn có.",
+   "collocations": [
+    "a nice problem to have",
+    "lucky you",
+    "congratulations"
+   ]
+  },
+  {
    "w": "I'm torn",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/aɪm ˈtɔːrn/",
-   "vi": "em phân vân quá",
-   "explain": "Không quyết được vì hai lựa chọn đều có điểm hấp dẫn.",
-   "example": "I'm torn between the blue sofa and the gray one.",
-   "exampleVi": "Mình phân vân giữa cái sofa xanh và cái xám.",
+   "vi": "tôi phân vân quá",
+   "explain": "Bị giằng xé giữa hai lựa chọn; 'torn between A and B' là phân vân giữa A và B.",
+   "example": "I'm torn.",
+   "exampleVi": "Em phân vân quá.",
    "collocations": [
     "torn between two options",
-    "feel torn",
-    "be torn about something"
+    "I can't decide",
+    "I'm in two minds"
    ]
   },
   {
    "w": "talk me through",
    "pos": "phrasal verb",
-   "ipa": "/ˈtɔːk miː ˈθruː/",
-   "vi": "giải thích cho tôi từng bước",
-   "explain": "Nhờ ai đó giải thích chi tiết, lần lượt từng phần.",
-   "example": "Can you talk me through how this coffee machine works?",
-   "exampleVi": "Bạn giải thích cho mình cái máy pha cà phê này hoạt động thế nào được không?",
+   "ipa": "/ˈtɔːk mi ˈθruː/",
+   "vi": "giải thích, kể lần lượt cho tôi nghe",
+   "explain": "'Talk someone through something' là giải thích từng bước, từng phần; dùng nhiều trong công việc.",
+   "example": "Okay, talk me through them.",
+   "exampleVi": "Được, kể chị nghe từng bên.",
    "collocations": [
-    "talk someone through something",
+    "talk me through it",
     "walk me through",
-    "go through it"
+    "take me through"
+   ]
+  },
+  {
+   "w": "from scratch",
+   "pos": "idiom",
+   "ipa": "/frəm ˈskrætʃ/",
+   "vi": "từ đầu, từ con số không",
+   "explain": "Bắt đầu làm mà không có nền tảng sẵn; rất hay dùng trong IT ('build an app from scratch').",
+   "example": "Less money, but I'd be building their app from scratch.",
+   "exampleVi": "Lương thấp hơn, nhưng em sẽ xây app của họ từ đầu.",
+   "collocations": [
+    "build from scratch",
+    "start from scratch",
+    "cook from scratch"
    ]
   },
   {
    "w": "on the one hand",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/ɑːn ðə ˈwʌn ˈhænd/",
-   "vi": "một mặt",
-   "explain": "Dùng cùng 'on the other hand' để so sánh hai mặt của một vấn đề.",
-   "example": "On the one hand, the city is exciting. On the other hand, it's very expensive.",
-   "exampleVi": "Một mặt, thành phố rất sôi động. Mặt khác, nó rất đắt đỏ.",
+   "vi": "một mặt thì...",
+   "explain": "Dùng cùng 'on the other hand' (mặt khác) để so sánh hai mặt của một vấn đề.",
+   "example": "So on the one hand, you've got security.",
+   "exampleVi": "Vậy một mặt là sự ổn định.",
    "collocations": [
     "on the other hand",
-    "on the one hand..., on the other...",
-    "weigh both sides"
+    "weigh up the options",
+    "pros and cons"
    ]
   },
   {
-   "w": "It depends what you want",
-   "pos": "sentence pattern",
-   "ipa": "/ɪt dɪˈpendz wʌt juː ˈwɑːnt/",
-   "vi": "còn tùy bạn muốn gì",
-   "explain": "Trả lời khi lựa chọn đúng phụ thuộc vào mục tiêu của người hỏi.",
-   "example": "Train or plane? It depends what you want: comfort or speed.",
-   "exampleVi": "Tàu hay máy bay? Còn tùy bạn muốn gì: thoải mái hay nhanh.",
+   "w": "run out of money",
+   "pos": "phrasal verb",
+   "ipa": "/ˈrʌn ˈaʊt əv ˈmʌni/",
+   "vi": "hết tiền",
+   "explain": "'Run out of something' là dùng hết, không còn gì; đi được với time, ideas, battery...",
+   "example": "But the startup might run out of money.",
+   "exampleVi": "Nhưng startup có thể hết tiền.",
    "collocations": [
-    "it depends on the price",
-    "depends what you need",
-    "that depends"
+    "run out of time",
+    "run out of ideas",
+    "job hunting"
    ]
   },
   {
    "w": "If I were in your shoes",
    "pos": "sentence pattern",
-   "ipa": "/ɪf aɪ ˈwɜːr ɪn jʊr ˈʃuːz/",
+   "ipa": "/ɪf aɪ wɜːr ɪn jʊr ˈʃuːz/",
    "vi": "nếu tôi ở vị trí của bạn",
-   "explain": "Đặt mình vào hoàn cảnh người khác để đưa ra lời khuyên.",
-   "example": "If I were in your shoes, I'd ask for more time.",
-   "exampleVi": "Nếu mình ở vị trí của bạn, mình sẽ xin thêm thời gian.",
+   "explain": "Câu điều kiện loại 2 để đưa lời khuyên; dùng 'were' cho mọi ngôi.",
+   "example": "If I were in your shoes... actually, no.",
+   "exampleVi": "Nếu chị ở vị trí của em thì... thôi, không.",
    "collocations": [
-    "put yourself in my shoes",
     "if I were you",
-    "in someone's shoes"
-   ]
-  },
-  {
-   "w": "What matters most to you",
-   "pos": "sentence pattern",
-   "ipa": "/ˈwʌt ˈmætərz ˈmoʊst tə juː/",
-   "vi": "điều gì quan trọng nhất với bạn",
-   "explain": "Câu hỏi giúp người kia xác định ưu tiên của mình.",
-   "example": "When you choose an apartment, what matters most to you?",
-   "exampleVi": "Khi chọn căn hộ, điều gì quan trọng nhất với bạn?",
-   "collocations": [
-    "what matters most",
-    "it matters to me",
-    "doesn't matter"
+    "put yourself in my shoes",
+    "what would you do"
    ]
   },
   {
    "w": "Sleep on it",
    "pos": "idiom",
    "ipa": "/ˈsliːp ɑːn ɪt/",
-   "vi": "để ngủ một đêm rồi tính",
-   "explain": "Hoãn quyết định đến hôm sau để có thời gian suy nghĩ.",
-   "example": "You don't have to sign today. Sleep on it.",
-   "exampleVi": "Hôm nay chưa cần ký đâu. Để mai tính.",
+   "vi": "để qua một đêm rồi hãy quyết",
+   "explain": "Lời khuyên không vội quyết định, chờ đến hôm sau đầu óc tỉnh táo hơn.",
+   "example": "Sleep on it, and see how you feel in the morning.",
+   "exampleVi": "Cứ ngủ một đêm đã, sáng mai xem em thấy thế nào.",
    "collocations": [
     "let me sleep on it",
-    "sleep on the decision",
-    "think it over"
-   ]
-  },
-  {
-   "w": "Let me think about it",
-   "pos": "sentence pattern",
-   "ipa": "/ˈlet miː ˈθɪŋk əˌbaʊt ɪt/",
-   "vi": "để tôi suy nghĩ thêm",
-   "explain": "Xin thêm thời gian trước khi trả lời.",
-   "example": "It's a nice offer. Let me think about it over the weekend.",
-   "exampleVi": "Lời đề nghị hay đấy. Để mình suy nghĩ thêm qua cuối tuần.",
-   "collocations": [
     "think it over",
-    "think about it carefully",
-    "give me some time"
+    "don't decide tonight"
    ]
   },
   {
@@ -249,27 +347,13 @@
    "pos": "idiom",
    "ipa": "/ˈɡoʊ wɪð jʊr ˈɡʌt/",
    "vi": "nghe theo trực giác",
-   "explain": "Quyết định dựa trên cảm giác bản năng thay vì phân tích quá nhiều.",
-   "example": "When both houses seem perfect, just go with your gut.",
-   "exampleVi": "Khi cả hai căn nhà đều hoàn hảo, cứ nghe theo trực giác.",
+   "explain": "'Gut' (ruột) ở đây là cảm giác bản năng; 'gut feeling' là linh cảm.",
+   "example": "And if you're still stuck by then, go with your gut.",
+   "exampleVi": "Còn nếu tới lúc đó vẫn chưa quyết được thì nghe theo trực giác.",
    "collocations": [
     "trust your gut",
     "a gut feeling",
-    "my gut tells me"
-   ]
-  },
-  {
-   "w": "At the end of the day",
-   "pos": "idiom",
-   "ipa": "/æt ði ˈend əv ðə ˈdeɪ/",
-   "vi": "rốt cuộc, nói cho cùng",
-   "explain": "Nêu điều quan trọng nhất sau khi đã cân nhắc hết mọi thứ.",
-   "example": "At the end of the day, a job is just one part of your life.",
-   "exampleVi": "Nói cho cùng, công việc chỉ là một phần cuộc sống.",
-   "collocations": [
-    "at the end of the day, it's up to you",
-    "when all is said and done",
-    "in the end"
+    "follow your instincts"
    ]
   }
  ],

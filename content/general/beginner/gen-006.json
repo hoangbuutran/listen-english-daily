@@ -107,17 +107,17 @@
  ],
  "vocab": [
   {
-   "w": "something to drink",
-   "pos": "noun phrase",
-   "ipa": "/ˈsʌmθɪŋ tə drɪŋk/",
-   "vi": "đồ uống, cái gì đó để uống",
-   "explain": "Cụm từ hay dùng khi mời hoặc hỏi xin đồ uống.",
-   "example": "We stopped at a shop to buy something to drink.",
-   "exampleVi": "Tụi mình dừng ở một cửa hàng để mua gì đó uống.",
+   "w": "last",
+   "pos": "adjective",
+   "ipa": "/læst/",
+   "vi": "cuối cùng",
+   "explain": "\"The last + danh từ\" là cái cuối cùng; \"last week\" lại nghĩa là tuần trước.",
+   "example": "That's the last box.",
+   "exampleVi": "Đó là thùng cuối cùng rồi.",
    "collocations": [
-    "get you something to drink",
-    "something cold to drink",
-    "something hot to drink"
+    "the last box",
+    "the last bus",
+    "last week"
    ]
   },
   {
@@ -125,9 +125,9 @@
    "pos": "adjective",
    "ipa": "/ˈθɜːrsti/",
    "vi": "khát nước",
-   "explain": "Cảm giác muốn uống nước.",
-   "example": "Running in the sun makes me really thirsty.",
-   "exampleVi": "Chạy dưới nắng làm mình khát nước kinh khủng.",
+   "explain": "Cảm giác muốn uống; tương tự \"hungry\" (đói). Chú ý âm /θ/ đầu từ.",
+   "example": "I'm really thirsty.",
+   "exampleVi": "Mình khát lắm.",
    "collocations": [
     "really thirsty",
     "feel thirsty",
@@ -135,27 +135,13 @@
    ]
   },
   {
-   "w": "sounds great",
-   "pos": "expression",
-   "ipa": "/saʊndz ɡreɪt/",
-   "vi": "nghe hay đấy, được đấy",
-   "explain": "Câu đồng ý vui vẻ với một gợi ý.",
-   "example": "A movie tonight? That sounds great.",
-   "exampleVi": "Tối nay đi xem phim à? Nghe hay đấy.",
-   "collocations": [
-    "that sounds great",
-    "sounds great to me",
-    "sounds good"
-   ]
-  },
-  {
-   "w": "with ice",
-   "pos": "phrase",
-   "ipa": "/wɪð aɪs/",
-   "vi": "có đá, thêm đá",
-   "explain": "Dùng khi gọi đồ uống muốn bỏ đá vào.",
-   "example": "Can I have a cola with ice, please?",
-   "exampleVi": "Cho tôi một lon cola có đá nhé.",
+   "w": "ice",
+   "pos": "noun",
+   "ipa": "/aɪs/",
+   "vi": "đá (lạnh)",
+   "explain": "Danh từ không đếm được: \"some ice\", \"lots of ice\"; một viên đá là \"an ice cube\".",
+   "example": "With ice, please.",
+   "exampleVi": "Cho mình thêm đá nhé.",
    "collocations": [
     "with ice",
     "no ice",
@@ -163,17 +149,31 @@
    ]
   },
   {
+   "w": "warm",
+   "pos": "adjective",
+   "ipa": "/wɔːrm/",
+   "vi": "ấm",
+   "explain": "Nhiệt độ hơi nóng; với đồ uống lẽ ra phải lạnh thì \"warm\" mang ý chê.",
+   "example": "Warm orange juice?",
+   "exampleVi": "Nước cam ấm á?",
+   "collocations": [
+    "warm water",
+    "warm weather",
+    "keep warm"
+   ]
+  },
+  {
    "w": "tap",
    "pos": "noun",
    "ipa": "/tæp/",
    "vi": "vòi nước",
-   "explain": "Vòi nước trong nhà; water from the tap là nước máy.",
-   "example": "Don't leave the tap on while you brush your teeth.",
-   "exampleVi": "Đừng mở vòi nước suốt lúc đánh răng.",
+   "explain": "\"Water from the tap\" (tap water) là nước máy; người Mỹ còn gọi vòi nước là \"faucet\".",
+   "example": "How about a glass of water from the tap?",
+   "exampleVi": "Hay là một ly nước máy nhé?",
    "collocations": [
-    "water from the tap",
+    "tap water",
     "turn on the tap",
-    "tap water"
+    "faucet"
    ]
   },
   {
@@ -181,27 +181,13 @@
    "pos": "adverb",
    "ipa": "/ˌnekst ˈdɔːr/",
    "vi": "ngay nhà bên cạnh",
-   "explain": "Ở căn nhà hoặc căn phòng sát bên.",
-   "example": "A nice old couple lives next door to us.",
-   "exampleVi": "Một cặp vợ chồng già dễ thương sống ngay cạnh nhà tụi mình.",
+   "explain": "\"Live next door\" là ở nhà sát vách; \"the people next door\" là hàng xóm sát bên.",
+   "example": "Wait, I live next door.",
+   "exampleVi": "Khoan, nhà mình ngay bên cạnh mà.",
    "collocations": [
     "live next door",
-    "the girl next door",
+    "the house next door",
     "next-door neighbor"
-   ]
-  },
-  {
-   "w": "It's no trouble",
-   "pos": "expression",
-   "ipa": "/ɪts noʊ ˈtrʌbəl/",
-   "vi": "Không phiền gì đâu",
-   "explain": "Câu đáp lịch sự khi ai đó ngại vì bạn giúp họ.",
-   "example": "I can drive you home. It's no trouble at all.",
-   "exampleVi": "Mình chở bạn về được mà. Không phiền gì đâu.",
-   "collocations": [
-    "it's no trouble at all",
-    "no trouble",
-    "it's no bother"
    ]
   },
   {
@@ -209,13 +195,117 @@
    "pos": "noun",
    "ipa": "/ˈneɪbər/",
    "vi": "hàng xóm",
-   "explain": "Người sống gần nhà bạn.",
-   "example": "Our neighbor waters our plants when we travel.",
-   "exampleVi": "Hàng xóm tưới cây giúp nhà mình khi cả nhà đi du lịch.",
+   "explain": "Cách viết Mỹ; Anh viết \"neighbour\". Chữ \"gh\" câm.",
+   "example": "You're the best neighbor ever.",
+   "exampleVi": "Bạn đúng là người hàng xóm tuyệt nhất.",
    "collocations": [
     "a good neighbor",
-    "new neighbors",
+    "my new neighbor",
     "next-door neighbor"
+   ]
+  },
+  {
+   "w": "something to drink",
+   "pos": "phrase",
+   "ipa": "/ˈsʌmθɪŋ tə ˈdrɪŋk/",
+   "vi": "cái gì đó để uống",
+   "explain": "\"Can I get you something to drink?\" là câu mời nước lịch sự khi có khách.",
+   "example": "Can I get you something to drink?",
+   "exampleVi": "Bạn uống gì không, để mình lấy?",
+   "collocations": [
+    "something to eat",
+    "anything to drink"
+   ]
+  },
+  {
+   "w": "sounds great",
+   "pos": "collocation",
+   "ipa": "/ˌsaʊndz ˈɡreɪt/",
+   "vi": "nghe được đấy",
+   "explain": "Đồng ý với một lựa chọn hay đề nghị; chủ ngữ có thể là món đồ: \"Orange juice sounds great\".",
+   "example": "Orange juice sounds great.",
+   "exampleVi": "Nước cam nghe được đấy.",
+   "collocations": [
+    "sounds good",
+    "that sounds great"
+   ]
+  },
+  {
+   "w": "That's okay",
+   "pos": "response",
+   "ipa": "/ˌðæts oʊˈkeɪ/",
+   "vi": "không sao",
+   "explain": "Đáp lại lời xin lỗi để người kia yên tâm.",
+   "example": "That's okay.",
+   "exampleVi": "Không sao.",
+   "collocations": [
+    "That's fine",
+    "Don't worry about it"
+   ]
+  },
+  {
+   "w": "No, thanks",
+   "pos": "response",
+   "ipa": "/ˈnoʊ ˈθæŋks/",
+   "vi": "thôi, cảm ơn",
+   "explain": "Từ chối lịch sự một lời mời hay đề nghị.",
+   "example": "No, thanks!",
+   "exampleVi": "Thôi, cảm ơn!",
+   "collocations": [
+    "No, thank you",
+    "I'm fine, thanks"
+   ]
+  },
+  {
+   "w": "How about",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ əˈbaʊt/",
+   "vi": "hay là …",
+   "explain": "Đưa ra một gợi ý khác: \"How about + danh từ/V-ing?\".",
+   "example": "How about a glass of water from the tap?",
+   "exampleVi": "Hay là một ly nước máy nhé?",
+   "collocations": [
+    "How about tea?",
+    "How about going out?"
+   ]
+  },
+  {
+   "w": "You don't have to do that",
+   "pos": "expression",
+   "ipa": "/juː ˈdoʊnt ˈhæf tə ˈduː ðæt/",
+   "vi": "bạn không cần phải làm vậy đâu",
+   "explain": "Nói lịch sự khi người khác đề nghị giúp mình, thể hiện ngại làm phiền.",
+   "example": "You don't have to do that.",
+   "exampleVi": "Bạn không cần phải làm vậy đâu.",
+   "collocations": [
+    "you don't need to",
+    "don't worry about it"
+   ]
+  },
+  {
+   "w": "It's no trouble",
+   "pos": "response",
+   "ipa": "/ɪts ˈnoʊ ˈtrʌbl/",
+   "vi": "không phiền gì đâu",
+   "explain": "Đáp lại khi người kia ngại nhờ vả, để họ thấy thoải mái nhận giúp đỡ.",
+   "example": "It's no trouble.",
+   "exampleVi": "Không phiền gì đâu.",
+   "collocations": [
+    "no problem",
+    "it's no bother"
+   ]
+  },
+  {
+   "w": "the best neighbor ever",
+   "pos": "sentence pattern",
+   "ipa": "/ðə ˈbest ˈneɪbər ˈevər/",
+   "vi": "người hàng xóm tuyệt nhất",
+   "explain": "Mẫu \"the best + danh từ + ever\" để khen hết lời, thân mật.",
+   "example": "You're the best neighbor ever.",
+   "exampleVi": "Bạn đúng là người hàng xóm tuyệt nhất.",
+   "collocations": [
+    "the best day ever",
+    "the best friend ever"
    ]
   }
  ],

@@ -113,31 +113,115 @@
  ],
  "vocab": [
   {
-   "w": "take a photo",
-   "pos": "phrase",
-   "ipa": "/ˌteɪk ə ˈfoʊtoʊ/",
-   "vi": "chụp ảnh",
-   "explain": "Dùng máy ảnh hoặc điện thoại để chụp một tấm hình.",
-   "example": "Can I take a photo of your dog?",
-   "exampleVi": "Tôi chụp ảnh con chó của bạn được không?",
-   "collocations": [
-    "take a photo of",
-    "take a lot of photos",
-    "take a quick photo"
-   ]
-  },
-  {
    "w": "press",
    "pos": "verb",
    "ipa": "/pres/",
-   "vi": "bấm, nhấn",
-   "explain": "Dùng ngón tay ấn vào một cái nút.",
-   "example": "Press this button to turn on the light.",
-   "exampleVi": "Bấm nút này để bật đèn.",
+   "vi": "bấm, nhấn (nút)",
+   "explain": "Dùng cho nút bấm, phím; \"press\" còn có nghĩa danh từ là báo chí.",
+   "example": "Just press the big white button.",
+   "exampleVi": "Anh chỉ cần bấm cái nút trắng to này.",
    "collocations": [
-    "press a button",
-    "press the key",
-    "press and hold"
+    "press the button",
+    "press a key",
+    "press hard"
+   ]
+  },
+  {
+   "w": "button",
+   "pos": "noun",
+   "ipa": "/ˈbʌtən/",
+   "vi": "nút bấm",
+   "explain": "Chỉ nút trên máy móc, điện thoại; cũng là cái cúc áo.",
+   "example": "Just press the big white button.",
+   "exampleVi": "Anh chỉ cần bấm cái nút trắng to này.",
+   "collocations": [
+    "press the button",
+    "the start button",
+    "a big button"
+   ]
+  },
+  {
+   "w": "ready",
+   "pos": "adjective",
+   "ipa": "/ˈredi/",
+   "vi": "sẵn sàng",
+   "explain": "Hay dùng một mình như câu hỏi \"Ready?\" trước khi bắt đầu làm gì.",
+   "example": "Yes, ready!",
+   "exampleVi": "Rồi, sẵn sàng!",
+   "collocations": [
+    "get ready",
+    "ready to go",
+    "are you ready?"
+   ]
+  },
+  {
+   "w": "finger",
+   "pos": "noun",
+   "ipa": "/ˈfɪŋɡər/",
+   "vi": "ngón tay",
+   "explain": "Chỉ các ngón tay; ngón chân là \"toe\".",
+   "example": "My finger was in the photo.",
+   "exampleVi": "Ngón tay tôi lọt vào ảnh mất rồi.",
+   "collocations": [
+    "my finger",
+    "point a finger",
+    "cross your fingers"
+   ]
+  },
+  {
+   "w": "fountain",
+   "pos": "noun",
+   "ipa": "/ˈfaʊntən/",
+   "vi": "đài phun nước",
+   "explain": "Gặp nhiều ở quảng trường, công viên; nơi khách du lịch hay chụp ảnh.",
+   "example": "But we can't see the fountain behind us.",
+   "exampleVi": "Nhưng không thấy cái đài phun nước sau lưng chúng tôi.",
+   "collocations": [
+    "a water fountain",
+    "the fountain in the square",
+    "near the fountain"
+   ]
+  },
+  {
+   "w": "behind",
+   "pos": "preposition",
+   "ipa": "/bɪˈhaɪnd/",
+   "vi": "phía sau, sau lưng",
+   "explain": "Trái nghĩa với \"in front of\" (phía trước).",
+   "example": "But we can't see the fountain behind us.",
+   "exampleVi": "Nhưng không thấy cái đài phun nước sau lưng chúng tôi.",
+   "collocations": [
+    "behind us",
+    "behind the door",
+    "right behind you"
+   ]
+  },
+  {
+   "w": "perfect",
+   "pos": "adjective",
+   "ipa": "/ˈpɜːrfɪkt/",
+   "vi": "hoàn hảo, quá đẹp",
+   "explain": "Dùng để khen hoặc đồng ý rất hài lòng: \"Perfect!\" = quá tốt rồi.",
+   "example": "Now it's perfect!",
+   "exampleVi": "Giờ thì hoàn hảo rồi!",
+   "collocations": [
+    "just perfect",
+    "a perfect day",
+    "perfect for"
+   ]
+  },
+  {
+   "w": "take a photo of",
+   "pos": "collocation",
+   "ipa": "/ˌteɪk ə ˈfoʊtoʊ əv/",
+   "vi": "chụp ảnh (cho ai/cái gì)",
+   "explain": "Động từ đi với \"photo\" là \"take\", không dùng \"make a photo\".",
+   "example": "Could you take a photo of us?",
+   "exampleVi": "Anh chụp giúp chúng tôi một tấm ảnh được không?",
+   "collocations": [
+    "take a photo of us",
+    "take a photo of the view",
+    "take one more photo"
    ]
   },
   {
@@ -145,13 +229,13 @@
    "pos": "phrase",
    "ipa": "/ˌkloʊsər təˈɡeðər/",
    "vi": "sát vào nhau hơn",
-   "explain": "Đứng hoặc ngồi gần nhau hơn.",
-   "example": "Can everyone sit closer together, please?",
-   "exampleVi": "Mọi người ngồi sát vào nhau hơn được không?",
+   "explain": "Câu quen thuộc của người chụp ảnh nhóm; \"close\" ở đây đọc /kloʊs/ (gần).",
+   "example": "Stand a little closer together.",
+   "exampleVi": "Hai chị đứng sát vào nhau chút nữa.",
    "collocations": [
     "stand closer together",
     "move closer together",
-    "a bit closer"
+    "sit closer together"
    ]
   },
   {
@@ -159,54 +243,39 @@
    "pos": "expression",
    "ipa": "/ˌseɪ ˈtʃiːz/",
    "vi": "cười lên nào (khi chụp ảnh)",
-   "explain": "Câu người chụp ảnh nói để mọi người cùng cười.",
-   "example": "Okay, kids, look at me and say cheese!",
-   "exampleVi": "Nào các con, nhìn vào cô và cười lên nào!",
+   "explain": "Nói ngay trước khi bấm máy để mọi người cười; không liên quan tới phô mai.",
+   "example": "Say cheese!",
+   "exampleVi": "Cười lên nào!",
    "collocations": [
-    "everyone say cheese",
-    "say cheese for the camera"
+    "everyone, say cheese",
+    "say cheese!"
    ]
   },
   {
    "w": "try again",
    "pos": "phrase",
    "ipa": "/ˌtraɪ əˈɡen/",
-   "vi": "thử lại",
-   "explain": "Làm lại một lần nữa sau khi lần đầu chưa được.",
-   "example": "The door is locked. Let's try again later.",
-   "exampleVi": "Cửa khóa rồi. Lát nữa mình thử lại nhé.",
+   "vi": "thử lại, làm lại",
+   "explain": "Dùng khi lần đầu chưa được; có thể thêm \"one more time\".",
+   "example": "Can you try again?",
+   "exampleVi": "Anh chụp lại được không?",
    "collocations": [
     "try again later",
-    "please try again",
-    "try it again"
+    "let me try again",
+    "can you try again?"
    ]
   },
   {
-   "w": "smile",
-   "pos": "verb",
-   "ipa": "/smaɪl/",
-   "vi": "cười, mỉm cười",
-   "explain": "Cong môi lên để thể hiện vui vẻ.",
-   "example": "My baby always smiles when she sees her dad.",
-   "exampleVi": "Con gái tôi lúc nào cũng cười khi thấy bố.",
+   "w": "Here you go",
+   "pos": "expression",
+   "ipa": "/ˌhɪr juː ˈɡoʊ/",
+   "vi": "đây bạn / của bạn đây",
+   "explain": "Nói khi đưa đồ cho ai đó; giống \"Here you are\".",
+   "example": "Here you go.",
+   "exampleVi": "Đây chị.",
    "collocations": [
-    "smile at someone",
-    "a big smile",
-    "smile for the camera"
-   ]
-  },
-  {
-   "w": "behind",
-   "pos": "preposition",
-   "ipa": "/bɪˈhaɪnd/",
-   "vi": "phía sau",
-   "explain": "Ở phía sau một người hoặc vật.",
-   "example": "The bus stop is behind the bank.",
-   "exampleVi": "Trạm xe buýt ở phía sau ngân hàng.",
-   "collocations": [
-    "behind me",
-    "right behind",
-    "behind the door"
+    "here you go, sir",
+    "okay, here you go"
    ]
   },
   {
@@ -214,13 +283,40 @@
    "pos": "phrasal verb",
    "ipa": "/ˌstep ˈbæk/",
    "vi": "lùi lại",
-   "explain": "Bước lùi về phía sau một chút.",
-   "example": "Please step back from the door.",
-   "exampleVi": "Xin vui lòng lùi lại khỏi cửa.",
+   "explain": "Lùi ra xa một chút; nghĩa bóng là tạm dừng để nhìn tổng thể.",
+   "example": "Let me step back and take one more.",
+   "exampleVi": "Để tôi lùi lại rồi chụp thêm một tấm.",
    "collocations": [
     "step back a little",
-    "step back from",
-    "step forward"
+    "please step back",
+    "step back from the edge"
+   ]
+  },
+  {
+   "w": "first time",
+   "pos": "collocation",
+   "ipa": "/ˈfɜːrst ˌtaɪm/",
+   "vi": "lần đầu tiên",
+   "explain": "Mẫu hay dùng: \"It's my/our first time here\" = lần đầu tôi tới đây.",
+   "example": "It's our first time here.",
+   "exampleVi": "Đây là lần đầu chúng tôi tới đây.",
+   "collocations": [
+    "for the first time",
+    "my first time here",
+    "the first time I"
+   ]
+  },
+  {
+   "w": "Have a great trip",
+   "pos": "expression",
+   "ipa": "/ˌhæv ə ˌɡreɪt ˈtrɪp/",
+   "vi": "chúc chuyến đi vui vẻ",
+   "explain": "Lời chúc khi chia tay khách du lịch; có thể đổi \"great\" thành \"nice/safe\".",
+   "example": "Have a great trip.",
+   "exampleVi": "Chúc chuyến đi thật vui.",
+   "collocations": [
+    "have a safe trip",
+    "have a nice trip"
    ]
   }
  ],

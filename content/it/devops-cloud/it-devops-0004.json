@@ -126,129 +126,73 @@
  ],
  "vocab": [
   {
-   "w": "stack trace",
-   "pos": "noun phrase",
-   "ipa": "/ˈstæk treɪs/",
-   "vi": "stack trace (dấu vết lời gọi hàm khi lỗi)",
-   "explain": "Danh sách các hàm đang được gọi tại thời điểm xảy ra lỗi, giúp tìm chỗ hỏng.",
-   "example": "Please paste the full stack trace into the ticket.",
-   "exampleVi": "Bạn dán toàn bộ stack trace vào ticket giúp mình nhé.",
+   "w": "restarting",
+   "pos": "verb",
+   "ipa": "/ˌriːˈstɑːrtɪŋ/",
+   "vi": "khởi động lại (restart)",
+   "explain": "Pod restart liên tục là dấu hiệu app chết ngay sau khi chạy; danh từ \"restart\".",
+   "example": "All three pods keep restarting.",
+   "exampleVi": "Cả ba pod cứ restart liên tục.",
    "collocations": [
-    "print a stack trace",
-    "the full stack trace",
-    "read the stack trace"
+    "keep restarting",
+    "restart the pod",
+    "restart count"
    ]
   },
   {
-   "w": "without a word",
-   "pos": "adverb phrase",
-   "ipa": "/wɪˈðaʊt ə ˈwɜːrd/",
-   "vi": "không một lời, lặng lẽ",
-   "explain": "Xảy ra mà không có bất kỳ thông báo hay giải thích nào.",
-   "example": "The batch job stopped without a word, so nobody noticed for days.",
-   "exampleVi": "Batch job dừng lại lặng lẽ, nên mấy ngày liền không ai để ý.",
+   "w": "weird",
+   "pos": "adjective",
+   "ipa": "/wɪrd/",
+   "vi": "lạ, kỳ quặc",
+   "explain": "Từ thân mật cho \"strange\"; \"That's the weird part\" chỉ ra điểm khó hiểu nhất.",
+   "example": "That's the weird part.",
+   "exampleVi": "Đó mới là chỗ lạ.",
    "collocations": [
-    "leave without a word",
-    "fail without a word",
-    "disappear without a word"
+    "the weird part",
+    "weird bug",
+    "that's weird"
    ]
   },
   {
-   "w": "there you go",
-   "pos": "expression",
-   "ipa": "/ˌðer juː ˈɡoʊ/",
-   "vi": "đấy, thấy chưa",
-   "explain": "Dùng khi vừa tìm ra hoặc chỉ ra được câu trả lời.",
-   "example": "There you go, the config file still points to the old database.",
-   "exampleVi": "Đấy, file config vẫn trỏ tới database cũ.",
+   "w": "terminated",
+   "pos": "adjective",
+   "ipa": "/ˈtɜːrmɪneɪtɪd/",
+   "vi": "đã bị dừng (terminated)",
+   "explain": "Trạng thái container đã kết thúc; với nhân sự \"terminated\" là bị cho thôi việc.",
+   "example": "Last state, terminated.",
+   "exampleVi": "Last state là terminated.",
    "collocations": [
-    "there you go, that's it",
-    "and there you go",
-    "there you go again"
+    "process terminated",
+    "terminate an instance",
+    "terminated abnormally"
    ]
   },
   {
-   "w": "memory limit",
-   "pos": "noun phrase",
-   "ipa": "/ˈmeməri ˌlɪmɪt/",
-   "vi": "giới hạn bộ nhớ",
-   "explain": "Mức bộ nhớ tối đa mà một container được phép dùng.",
-   "example": "We set a memory limit on every container to protect the node.",
-   "exampleVi": "Tụi mình đặt giới hạn bộ nhớ cho mọi container để bảo vệ node.",
+   "w": "instantly",
+   "pos": "adverb",
+   "ipa": "/ˈɪnstəntli/",
+   "vi": "ngay lập tức",
+   "explain": "Đồng nghĩa \"immediately\"; ở đây nói kernel kill tiến trình không báo trước.",
+   "example": "It went over its memory limit, so it was killed instantly.",
+   "exampleVi": "Nó vượt quá memory limit nên bị kill ngay lập tức.",
    "collocations": [
-    "set a memory limit",
-    "hit the memory limit",
-    "raise the memory limit"
+    "killed instantly",
+    "respond instantly",
+    "almost instantly"
    ]
   },
   {
-   "w": "that would do it",
-   "pos": "expression",
-   "ipa": "/ðæt wʊd ˈduː ɪt/",
-   "vi": "vậy là ra nguyên nhân rồi",
-   "explain": "Câu nói khi nhận ra một điều đủ để giải thích vấn đề.",
-   "example": "You deployed on a Friday night with no tests? That would do it.",
-   "exampleVi": "Bạn deploy tối thứ Sáu mà không có test à? Vậy là ra nguyên nhân rồi.",
+   "w": "stream",
+   "pos": "verb",
+   "ipa": "/striːm/",
+   "vi": "stream, gửi dữ liệu dần từng phần",
+   "explain": "Xử lý và gửi dữ liệu theo luồng thay vì nạp hết vào memory; nghĩa thường là phát trực tuyến.",
+   "example": "And the real fix is to stream the file in chunks instead of building it all in memory.",
+   "exampleVi": "Còn cách sửa triệt để là stream file theo từng phần thay vì dựng hết trong memory.",
    "collocations": [
-    "yeah, that would do it",
-    "that'll do it",
-    "that would explain it"
-   ]
-  },
-  {
-   "w": "short term",
-   "pos": "adverb phrase",
-   "ipa": "/ˌʃɔːrt ˈtɜːrm/",
-   "vi": "trước mắt, trong ngắn hạn",
-   "explain": "Trong khoảng thời gian gần, trước khi có giải pháp lâu dài.",
-   "example": "Short term, we can add more servers, but we still need to fix the query.",
-   "exampleVi": "Trước mắt mình có thể thêm server, nhưng vẫn cần sửa câu query.",
-   "collocations": [
-    "in the short term",
-    "a short-term fix",
-    "short term and long term"
-   ]
-  },
-  {
-   "w": "stays up",
-   "pos": "phrasal verb",
-   "ipa": "/steɪz ˈʌp/",
-   "vi": "vẫn chạy, không bị sập",
-   "explain": "Hệ thống tiếp tục hoạt động bình thường.",
-   "example": "We need to make sure the website stays up during the sale.",
-   "exampleVi": "Tụi mình cần đảm bảo website không bị sập trong đợt sale.",
-   "collocations": [
-    "stay up during",
-    "keep the service up",
-    "stay up and running"
-   ]
-  },
-  {
-   "w": "feature flag",
-   "pos": "noun phrase",
-   "ipa": "/ˈfiːtʃər flæɡ/",
-   "vi": "cờ bật/tắt tính năng",
-   "explain": "Công tắc trong cấu hình cho phép bật hoặc tắt một tính năng mà không cần deploy lại.",
-   "example": "The new checkout is hidden behind a feature flag until Monday.",
-   "exampleVi": "Trang checkout mới được ẩn sau một feature flag cho tới thứ Hai.",
-   "collocations": [
-    "behind a feature flag",
-    "turn on a feature flag",
-    "remove the feature flag"
-   ]
-  },
-  {
-   "w": "in chunks",
-   "pos": "adverb phrase",
-   "ipa": "/ɪn ˈtʃʌŋks/",
-   "vi": "theo từng phần, từng khúc",
-   "explain": "Chia dữ liệu lớn thành nhiều phần nhỏ để xử lý dần.",
-   "example": "The app uploads large videos in chunks, so a bad connection is less of a problem.",
-   "exampleVi": "App tải video lớn lên theo từng phần, nên mạng yếu cũng ít gây vấn đề hơn.",
-   "collocations": [
-    "read in chunks",
-    "send in chunks",
-    "split into chunks"
+    "stream the response",
+    "stream data",
+    "live stream"
    ]
   },
   {
@@ -256,13 +200,153 @@
    "pos": "verb",
    "ipa": "/kæp/",
    "vi": "giới hạn tối đa",
-   "explain": "Đặt một mức trần không được vượt qua.",
-   "example": "We cap each search at one hundred results.",
-   "exampleVi": "Tụi mình giới hạn mỗi lần tìm kiếm tối đa một trăm kết quả.",
+   "explain": "Đặt mức trần cho một giá trị; danh từ \"cap\" là mức trần hoặc cái mũ lưỡi trai.",
+   "example": "I'll also cap the date range at three months.",
+   "exampleVi": "Em cũng sẽ giới hạn khoảng thời gian tối đa là ba tháng.",
    "collocations": [
     "cap the size",
-    "cap the number of",
-    "capped at"
+    "cap at",
+    "a hard cap"
+   ]
+  },
+  {
+   "w": "heap",
+   "pos": "noun",
+   "ipa": "/hiːp/",
+   "vi": "heap, vùng nhớ cấp phát động của JVM",
+   "explain": "Phần memory JVM dùng cho object; nếu heap gần chạm limit container thì dễ bị OOMKilled.",
+   "example": "If the heap can grow close to the limit, there's no room left for anything else.",
+   "exampleVi": "Nếu heap được phép phình gần tới limit thì không còn chỗ cho những thứ khác.",
+   "collocations": [
+    "heap size",
+    "max heap",
+    "heap dump"
+   ]
+  },
+  {
+   "w": "sensible",
+   "pos": "adjective",
+   "ipa": "/ˈsensəbəl/",
+   "vi": "hợp lý, khôn ngoan",
+   "explain": "Nghĩa là hợp lý; cẩn thận nhầm với \"sensitive\" (nhạy cảm).",
+   "example": "Sounds sensible.",
+   "exampleVi": "Nghe hợp lý đấy.",
+   "collocations": [
+    "sounds sensible",
+    "a sensible default",
+    "sensible choice"
+   ]
+  },
+  {
+   "w": "take a look",
+   "pos": "collocation",
+   "ipa": "/ˌteɪk ə ˈlʊk/",
+   "vi": "xem thử",
+   "explain": "Cách nói tự nhiên khi bắt đầu kiểm tra một vấn đề cùng đồng nghiệp.",
+   "example": "OK, let's take a look.",
+   "exampleVi": "Được, để anh xem nào.",
+   "collocations": [
+    "take a look at",
+    "take a quick look",
+    "have a look"
+   ]
+  },
+  {
+   "w": "without a word",
+   "pos": "idiom",
+   "ipa": "/wɪˈðaʊt ə ˈwɜːrd/",
+   "vi": "không nói một lời (không để lại log nào)",
+   "explain": "Nghĩa đen là bỏ đi không nói gì; ở đây chỉ container chết mà không ghi log.",
+   "example": "When a container dies without a word, something usually killed it from the outside.",
+   "exampleVi": "Khi container chết mà không để lại dòng log nào, thường là có thứ gì đó từ bên ngoài đã kill nó.",
+   "collocations": [
+    "leave without a word",
+    "without a word",
+    "silently"
+   ]
+  },
+  {
+   "w": "There you go",
+   "pos": "response",
+   "ipa": "/ˈðer juː ˌɡoʊ/",
+   "vi": "Đấy (thấy chưa)",
+   "explain": "Nói khi vừa tìm ra đáp án; cũng dùng khi đưa đồ cho ai (\"đây nè\").",
+   "example": "There you go.",
+   "exampleVi": "Đấy.",
+   "collocations": [
+    "there you go",
+    "there it is",
+    "here you go"
+   ]
+  },
+  {
+   "w": "memory limit",
+   "pos": "collocation",
+   "ipa": "/ˈmeməri ˌlɪmɪt/",
+   "vi": "memory limit, giới hạn bộ nhớ của container",
+   "explain": "Vượt limit thì Kubernetes kill container với lý do OOMKilled, exit code 137.",
+   "example": "It went over its memory limit, so it was killed instantly.",
+   "exampleVi": "Nó vượt quá memory limit nên bị kill ngay lập tức.",
+   "collocations": [
+    "raise the memory limit",
+    "go over the limit",
+    "memory request"
+   ]
+  },
+  {
+   "w": "That would do it",
+   "pos": "response",
+   "ipa": "/ˌðæt wʊd ˈduː ɪt/",
+   "vi": "Vậy là đúng nguyên nhân rồi",
+   "explain": "Nói khi vừa nghe một điều đủ để giải thích lỗi.",
+   "example": "That would do it.",
+   "exampleVi": "Vậy là đúng rồi.",
+   "collocations": [
+    "that would do it",
+    "that explains it",
+    "that's the culprit"
+   ]
+  },
+  {
+   "w": "short term",
+   "pos": "phrase",
+   "ipa": "/ˌʃɔːrt ˈtɜːrm/",
+   "vi": "trước mắt",
+   "explain": "Giải pháp tạm thời; đối lại \"long term\" hay \"the real fix\".",
+   "example": "Short term, raise the limit to one gigabyte so the service stays up, and turn off the export button with the feature flag.",
+   "exampleVi": "Trước mắt, tăng limit lên một gigabyte để service không bị sập, và tắt nút export bằng feature flag.",
+   "collocations": [
+    "in the short term",
+    "short-term fix",
+    "long term"
+   ]
+  },
+  {
+   "w": "feature flag",
+   "pos": "collocation",
+   "ipa": "/ˈfiːtʃər flæɡ/",
+   "vi": "feature flag, công tắc bật/tắt tính năng",
+   "explain": "Cho phép tắt một tính năng trên production mà không cần deploy lại.",
+   "example": "Short term, raise the limit to one gigabyte so the service stays up, and turn off the export button with the feature flag.",
+   "exampleVi": "Trước mắt, tăng limit lên một gigabyte để service không bị sập, và tắt nút export bằng feature flag.",
+   "collocations": [
+    "behind a feature flag",
+    "toggle a feature flag",
+    "flag off"
+   ]
+  },
+  {
+   "w": "in chunks",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈtʃʌŋks/",
+   "vi": "theo từng phần",
+   "explain": "Chia dữ liệu thành từng khúc nhỏ để xử lý dần, tránh ngốn memory.",
+   "example": "And the real fix is to stream the file in chunks instead of building it all in memory.",
+   "exampleVi": "Còn cách sửa triệt để là stream file theo từng phần thay vì dựng hết trong memory.",
+   "collocations": [
+    "in chunks",
+    "in small chunks",
+    "chunk size"
    ]
   }
  ],

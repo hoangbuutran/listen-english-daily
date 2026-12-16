@@ -127,115 +127,192 @@
  ],
  "vocab": [
   {
-   "w": "Can you do me a favor",
-   "pos": "phrase",
-   "ipa": "/kən juː ˈduː miː ə ˈfeɪvər/",
-   "vi": "bạn giúp tôi một việc được không?",
-   "explain": "Câu mở đầu trước khi nhờ ai đó; người nghe thường hỏi lại 'What is it?'.",
-   "example": "Can you do me a favor and close the door?",
-   "exampleVi": "Bạn giúp mình đóng cửa được không?",
+   "w": "favor",
+   "pos": "noun",
+   "ipa": "/ˈfeɪvər/",
+   "vi": "việc giúp đỡ, ân huệ",
+   "explain": "Mỹ viết \"favor\", Anh viết \"favour\"; \"do someone a favor\" = giúp ai một việc.",
+   "example": "Can you do me a favor?",
+   "exampleVi": "Bạn giúp mình một việc được không?",
    "collocations": [
-    "do someone a favor",
+    "do me a favor",
     "ask a favor",
     "a big favor"
    ]
   },
   {
-   "w": "Could you watch my bag",
-   "pos": "phrase",
-   "ipa": "/kʊd juː ˈwɑːtʃ maɪ ˈbæɡ/",
-   "vi": "bạn trông giúp tôi cái túi nhé?",
-   "explain": "Watch ở đây là trông chừng, để mắt đến đồ của ai đó.",
-   "example": "Could you watch my bag while I buy a ticket?",
-   "exampleVi": "Bạn trông túi giúp mình trong lúc mình mua vé được không?",
+   "w": "watch",
+   "pos": "verb",
+   "ipa": "/wɑːtʃ/",
+   "vi": "trông chừng, để mắt",
+   "explain": "Ở đây là trông giúp đồ; nghĩa thường gặp khác là xem (TV, phim).",
+   "example": "Could you watch my bag?",
+   "exampleVi": "Bạn trông giúp mình cái túi được không?",
    "collocations": [
-    "watch my things",
-    "keep an eye on",
-    "watch the kids"
+    "watch my bag",
+    "watch the kids",
+    "watch out"
    ]
   },
   {
-   "w": "Sure, no problem",
-   "pos": "phrase",
-   "ipa": "/ˈʃʊr ˌnoʊ ˈprɑːbləm/",
-   "vi": "được, không vấn đề gì",
-   "explain": "Câu đồng ý nhanh và vui vẻ khi được nhờ.",
-   "example": "\"Can I borrow your charger?\" \"Sure, no problem.\"",
-   "exampleVi": "\"Cho mình mượn sạc nhé?\" \"Được, không vấn đề gì.\"",
+   "w": "bathroom",
+   "pos": "noun",
+   "ipa": "/ˈbæθruːm/",
+   "vi": "nhà vệ sinh",
+   "explain": "Mỹ dùng \"bathroom\" cho nhà vệ sinh nói chung; nơi công cộng còn gọi \"restroom\".",
+   "example": "I need the bathroom.",
+   "exampleVi": "Mình cần đi vệ sinh.",
    "collocations": [
-    "no problem",
-    "sure thing",
-    "of course"
+    "need the bathroom",
+    "go to the bathroom",
+    "restroom"
    ]
   },
   {
-   "w": "Just for five minutes",
-   "pos": "phrase",
-   "ipa": "/ˈdʒʌst fər ˈfaɪv ˈmɪnɪts/",
-   "vi": "chỉ năm phút thôi",
-   "explain": "'Just for + thời gian' để nói việc chỉ mất ít thời gian, giúp lời nhờ nhẹ nhàng hơn.",
-   "example": "Can I park here? Just for five minutes.",
-   "exampleVi": "Tôi đỗ xe ở đây được không? Chỉ năm phút thôi.",
+   "w": "rang",
+   "pos": "verb (past)",
+   "ipa": "/ræŋ/",
+   "vi": "đã reo (chuông)",
+   "explain": "Quá khứ của \"ring\": ring - rang - rung.",
+   "example": "Your phone rang twice, but I didn't touch it.",
+   "exampleVi": "Điện thoại bạn reo hai lần, nhưng mình không động vào.",
    "collocations": [
-    "just for a minute",
-    "just for today",
-    "for a few minutes"
+    "the phone rang",
+    "ring twice",
+    "ring the bell"
+   ]
+  },
+  {
+   "w": "probably",
+   "pos": "adverb",
+   "ipa": "/ˈprɑːbəbli/",
+   "vi": "chắc là, có lẽ",
+   "explain": "Mức chắc chắn khá cao, khoảng 80%.",
+   "example": "Oh, that's probably my mom.",
+   "exampleVi": "Ồ, chắc là mẹ mình.",
+   "collocations": [
+    "probably not",
+    "most probably",
+    "probably my mom"
+   ]
+  },
+  {
+   "w": "favorite",
+   "pos": "adjective",
+   "ipa": "/ˈfeɪvərɪt/",
+   "vi": "yêu thích nhất",
+   "explain": "Có thể đứng một mình: \"My favorite!\" = món mình thích nhất.",
+   "example": "My favorite.",
+   "exampleVi": "Món mình thích nhất.",
+   "collocations": [
+    "my favorite",
+    "favorite food",
+    "favorite color"
+   ]
+  },
+  {
+   "w": "terrible",
+   "pos": "adjective",
+   "ipa": "/ˈterəbəl/",
+   "vi": "rất tệ, dở",
+   "explain": "\"Terrible at + môn/việc\" = rất dở; trái nghĩa \"good at\".",
+   "example": "I'm terrible at math.",
+   "exampleVi": "Mình dở toán lắm.",
+   "collocations": [
+    "terrible at math",
+    "a terrible day",
+    "good at"
+   ]
+  },
+  {
+   "w": "do me a favor",
+   "pos": "collocation",
+   "ipa": "/ˌduː miː ə ˈfeɪvər/",
+   "vi": "giúp tôi một việc",
+   "explain": "Mở lời nhờ vả lịch sự: \"Can you do me a favor?\"",
+   "example": "Can you do me a favor?",
+   "exampleVi": "Bạn giúp mình một việc được không?",
+   "collocations": [
+    "can you do me a favor?",
+    "ask you a favor"
    ]
   },
   {
    "w": "Take your time",
-   "pos": "phrase",
-   "ipa": "/ˌteɪk jɔːr ˈtaɪm/",
+   "pos": "expression",
+   "ipa": "/ˌteɪk jʊr ˈtaɪm/",
    "vi": "cứ thong thả",
-   "explain": "Nói để người khác không cần vội.",
-   "example": "There's no hurry. Take your time.",
-   "exampleVi": "Không gấp đâu. Cứ thong thả.",
+   "explain": "Bảo người khác không cần vội.",
+   "example": "Take your time.",
+   "exampleVi": "Cứ thong thả.",
    "collocations": [
-    "take your time",
-    "no hurry",
-    "in your own time"
+    "no rush",
+    "take your time, it's fine"
    ]
   },
   {
-   "w": "Thanks, I really appreciate it",
-   "pos": "phrase",
-   "ipa": "/ˈθæŋks aɪ ˈriːəli əˈpriːʃieɪt ɪt/",
-   "vi": "cảm ơn, tôi thật sự biết ơn",
-   "explain": "Câu cảm ơn mạnh hơn 'thanks', dùng khi ai đó giúp mình thật lòng.",
-   "example": "You fixed my bike? Thanks, I really appreciate it.",
-   "exampleVi": "Bạn sửa xe đạp cho mình à? Cảm ơn bạn, mình biết ơn lắm.",
+   "w": "I really appreciate it",
+   "pos": "expression",
+   "ipa": "/aɪ ˌrɪəli əˈpriːʃieɪt ɪt/",
+   "vi": "mình rất cảm kích",
+   "explain": "Cảm ơn chân thành hơn \"thanks\".",
+   "example": "Thanks, I really appreciate it.",
+   "exampleVi": "Cảm ơn bạn nhiều lắm.",
    "collocations": [
     "I appreciate your help",
-    "really appreciate it",
-    "thanks a lot"
+    "thanks, I appreciate it"
    ]
   },
   {
    "w": "I'll be right back",
-   "pos": "phrase",
-   "ipa": "/aɪl bi ˌraɪt ˈbæk/",
-   "vi": "tôi quay lại ngay",
-   "explain": "Báo là mình đi một chút rồi về liền.",
-   "example": "Wait here. I'll be right back with the keys.",
-   "exampleVi": "Đợi ở đây nhé. Mình lấy chìa khóa rồi quay lại ngay.",
+   "pos": "expression",
+   "ipa": "/aɪl biː ˌraɪt ˈbæk/",
+   "vi": "mình quay lại ngay",
+   "explain": "Báo rằng mình đi một lát rồi về; viết tắt khi chat: BRB.",
+   "example": "I'll be right back.",
+   "exampleVi": "Mình quay lại ngay.",
    "collocations": [
     "be right back",
-    "come back",
-    "be back soon"
+    "I'll be back soon"
+   ]
+  },
+  {
+   "w": "you don't have to",
+   "pos": "expression",
+   "ipa": "/juː ˌdoʊnt ˈhæf tuː/",
+   "vi": "không cần đâu",
+   "explain": "Từ chối nhẹ khi người khác muốn cho hoặc làm gì cho mình; \"have to\" đọc /ˈhæf tuː/.",
+   "example": "Oh, you don't have to.",
+   "exampleVi": "Ồ, không cần đâu.",
+   "collocations": [
+    "you don't have to do that",
+    "no need"
    ]
   },
   {
    "w": "I owe you one",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈoʊ juː ˈwʌn/",
-   "vi": "tôi nợ bạn một lần",
-   "explain": "Cách cảm ơn thân mật, ý là lần sau mình sẽ giúp lại.",
-   "example": "Thanks for the ride home. I owe you one.",
-   "exampleVi": "Cảm ơn đã chở mình về. Mình nợ bạn một lần.",
+   "pos": "expression",
+   "ipa": "/aɪ ˌoʊ juː ˈwʌn/",
+   "vi": "mình nợ bạn một lần",
+   "explain": "Thân mật: hứa sẽ đáp lại lần giúp đỡ này.",
+   "example": "I owe you one.",
+   "exampleVi": "Mình nợ bạn một lần.",
    "collocations": [
-    "I owe you one",
-    "owe someone a favor",
-    "I owe you a coffee"
+    "I owe you",
+    "you owe me one"
+   ]
+  },
+  {
+   "w": "Deal",
+   "pos": "response",
+   "ipa": "/diːl/",
+   "vi": "chốt luôn, đồng ý",
+   "explain": "Dùng một mình để đồng ý một đề nghị, thỏa thuận.",
+   "example": "Deal!",
+   "exampleVi": "Chốt luôn!",
+   "collocations": [
+    "it's a deal",
+    "deal!"
    ]
   }
  ],

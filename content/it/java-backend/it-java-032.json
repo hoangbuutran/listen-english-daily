@@ -141,43 +141,129 @@
  ],
  "vocab": [
   {
-   "w": "Nothing's down, but",
-   "pos": "sentence pattern",
-   "ipa": "/ˈnʌθɪŋz daʊn bʌt/",
-   "vi": "chưa có gì sập, nhưng…",
-   "explain": "Mở đầu báo cáo một vấn đề chưa phải sự cố nhưng đáng lo.",
-   "example": "Nothing's down, but the error rate on login has been creeping up all morning.",
-   "exampleVi": "Chưa có gì sập, nhưng tỉ lệ lỗi đăng nhập cứ tăng dần cả buổi sáng.",
+   "w": "doubled",
+   "pos": "verb",
+   "ipa": "/ˈdʌbəld/",
+   "vi": "tăng gấp đôi",
+   "explain": "'double' làm động từ là tăng gấp đôi; 'double to + số' là tăng gấp đôi lên mức đó.",
+   "example": "Nothing's down, but p99 on the ticket API has doubled to nine hundred milliseconds.",
+   "exampleVi": "Chưa có gì sập, nhưng p99 của ticket API đã tăng gấp đôi, lên chín trăm mili giây.",
    "collocations": [
-    "nothing's down yet",
-    "nothing's broken, but"
+    "latency doubled",
+    "double in size",
+    "double the timeout"
    ]
   },
   {
-   "w": "my first guess is",
+   "w": "overall",
+   "pos": "adverb",
+   "ipa": "/ˌoʊvərˈɔːl/",
+   "vi": "tính tổng thể, nhìn chung",
+   "explain": "Nhìn toàn bộ chứ không riêng từng phần; cũng là tính từ: overall performance.",
+   "example": "It can't tell us what's eating the CPU overall.",
+   "exampleVi": "Nó không cho biết tổng thể cái gì đang ngốn CPU.",
+   "collocations": [
+    "overall performance",
+    "the overall cost",
+    "overall, it went well"
+   ]
+  },
+  {
+   "w": "barely",
+   "pos": "adverb",
+   "ipa": "/ˈberli/",
+   "vi": "gần như không, hầu như không",
+   "explain": "Nghĩa là chỉ vừa đủ hoặc rất ít; mang nghĩa gần phủ định, đừng nhầm với 'nearly'.",
+   "example": "Three hundred million calls for a table that barely changes.",
+   "exampleVi": "Ba trăm triệu lần gọi cho một bảng gần như không đổi.",
+   "collocations": [
+    "barely changes",
+    "barely used",
+    "barely enough time"
+   ]
+  },
+  {
+   "w": "confirm",
+   "pos": "verb",
+   "ipa": "/kənˈfɜːrm/",
+   "vi": "xác nhận",
+   "explain": "Kiểm chứng một giả thuyết bằng dữ liệu hay bằng chứng; trong debug rất hay dùng.",
+   "example": "Can you confirm it from the application side, not just from the database?",
+   "exampleVi": "Bạn xác nhận được từ phía ứng dụng không, chứ không chỉ nhìn từ database?",
+   "collocations": [
+    "confirm the cause",
+    "confirm a booking",
+    "can you confirm"
+   ]
+  },
+  {
+   "w": "expiry",
+   "pos": "noun",
+   "ipa": "/ɪkˈspaɪri/",
+   "vi": "thời gian hết hạn",
+   "explain": "Khoảng thời gian dữ liệu cache còn hiệu lực (TTL); 'expiry date' là hạn sử dụng.",
+   "example": "A small in-memory cache with a short expiry, maybe sixty seconds.",
+   "exampleVi": "Một cache in-memory nhỏ với thời gian hết hạn ngắn, chắc sáu mươi giây.",
+   "collocations": [
+    "a short expiry",
+    "an expiry date",
+    "set an expiry"
+   ]
+  },
+  {
+   "w": "toggles",
+   "pos": "verb",
+   "ipa": "/ˈtɑːɡəlz/",
+   "vi": "bật/tắt (tính năng)",
+   "explain": "Chuyển qua lại giữa hai trạng thái; danh từ 'feature toggle' là cờ bật tắt tính năng.",
+   "example": "Support toggles features for customers while they're on the phone.",
+   "exampleVi": "Đội support hay bật tắt tính năng cho khách ngay lúc đang nói chuyện điện thoại đó.",
+   "collocations": [
+    "toggle a feature",
+    "a feature toggle",
+    "toggle dark mode"
+   ]
+  },
+  {
+   "w": "threshold",
+   "pos": "noun",
+   "ipa": "/ˈθreʃhoʊld/",
+   "vi": "ngưỡng",
+   "explain": "Giá trị giới hạn mà vượt qua thì hệ thống phản ứng (log, alert); nghĩa gốc là ngưỡng cửa.",
+   "example": "Threshold of five hundred milliseconds, but without the analyze option.",
+   "exampleVi": "Ngưỡng năm trăm mili giây, nhưng không bật tùy chọn analyze.",
+   "collocations": [
+    "an alert threshold",
+    "above the threshold",
+    "set a threshold"
+   ]
+  },
+  {
+   "w": "Nothing's down",
+   "pos": "expression",
+   "ipa": "/ˈnʌθɪŋz daʊn/",
+   "vi": "chưa có gì sập",
+   "explain": "'down' nghĩa là ngừng hoạt động; câu này báo hệ thống vẫn chạy nhưng có dấu hiệu xấu.",
+   "example": "Nothing's down, but p99 on the ticket API has doubled to nine hundred milliseconds.",
+   "exampleVi": "Chưa có gì sập, nhưng p99 của ticket API đã tăng gấp đôi, lên chín trăm mili giây.",
+   "collocations": [
+    "the site is down",
+    "nothing's down yet",
+    "go down"
+   ]
+  },
+  {
+   "w": "My first guess is",
    "pos": "sentence pattern",
    "ipa": "/maɪ fɜːrst ɡes ɪz/",
    "vi": "đoán đầu tiên của mình là",
-   "explain": "Đưa ra giả thuyết ban đầu, ngầm hiểu là có thể sai.",
-   "example": "My first guess is the new index, but let me check the plan before we blame it.",
-   "exampleVi": "Đoán đầu tiên của mình là cái index mới, nhưng để mình xem plan trước khi đổ lỗi cho nó.",
+   "explain": "Cách đưa ra giả thuyết khi debug mà vẫn khiêm tốn, chưa khẳng định.",
+   "example": "My first guess is the new SLA report.",
+   "exampleVi": "Đoán đầu tiên của mình là cái báo cáo SLA mới.",
    "collocations": [
-    "my first guess was",
-    "just a guess"
-   ]
-  },
-  {
-   "w": "slow query log",
-   "pos": "noun phrase",
-   "ipa": "/sloʊ ˈkwɪri lɑːɡ/",
-   "vi": "log các query chậm",
-   "explain": "Log ghi lại những câu lệnh chạy lâu hơn một ngưỡng nhất định.",
-   "example": "The slow query log showed the same report query every morning at nine.",
-   "exampleVi": "Slow query log cho thấy cùng một câu query báo cáo lúc chín giờ sáng mỗi ngày.",
-   "collocations": [
-    "check the slow query log",
-    "enable the slow query log",
-    "show up in the slow query log"
+    "my first guess is",
+    "my best guess is",
+    "at a guess"
    ]
   },
   {
@@ -185,95 +271,83 @@
    "pos": "expression",
    "ipa": "/wʌts ˈiːtɪŋ ðə ˌsiːpiːˈjuː/",
    "vi": "cái gì đang ngốn CPU",
-   "explain": "Cách nói thân mật để hỏi tiến trình hay truy vấn nào đang dùng nhiều CPU nhất.",
-   "example": "Before we add more nodes, let's find out what's eating the CPU.",
-   "exampleVi": "Trước khi thêm node, mình tìm xem cái gì đang ngốn CPU đã.",
+   "explain": "'eat' khẩu ngữ nghĩa là tiêu tốn tài nguyên: eat memory, eat disk space.",
+   "example": "It can't tell us what's eating the CPU overall.",
+   "exampleVi": "Nó không cho biết tổng thể cái gì đang ngốn CPU.",
    "collocations": [
-    "what's eating the memory",
-    "eating all the bandwidth"
-   ]
-  },
-  {
-   "w": "execution time",
-   "pos": "noun phrase",
-   "ipa": "/ˌeksɪˈkjuːʃən taɪm/",
-   "vi": "thời gian thực thi",
-   "explain": "Thời gian database cần để chạy một câu lệnh, có thể xem theo trung bình hoặc tổng.",
-   "example": "After the new index, the mean execution time dropped from forty to two milliseconds.",
-   "exampleVi": "Sau khi có index mới, thời gian thực thi trung bình giảm từ bốn mươi xuống hai mili giây.",
-   "collocations": [
-    "mean execution time",
-    "total execution time",
-    "reduce execution time"
+    "eat CPU",
+    "eat up memory",
+    "eat disk space"
    ]
   },
   {
    "w": "add up",
    "pos": "phrasal verb",
    "ipa": "/æd ʌp/",
-   "vi": "cộng dồn lại thành nhiều",
-   "explain": "Những thứ nhỏ lặp lại nhiều lần tạo thành một con số lớn.",
-   "example": "Each retry only costs a few milliseconds, but at our traffic it can add up quickly.",
-   "exampleVi": "Mỗi lần retry chỉ tốn vài mili giây, nhưng với lượng traffic của mình thì cộng dồn rất nhanh.",
+   "vi": "cộng dồn lại (thành nhiều)",
+   "explain": "Nhiều thứ nhỏ cộng lại thành lớn; 'it doesn't add up' còn nghĩa là chuyện này vô lý.",
+   "example": "That would add up fast.",
+   "exampleVi": "Vậy thì cộng dồn nhanh lắm.",
    "collocations": [
     "add up fast",
-    "it all adds up",
+    "it doesn't add up",
     "small costs add up"
    ]
   },
   {
-   "w": "servlet filter",
-   "pos": "noun phrase",
-   "ipa": "/ˈsɜːrvlət ˈfɪltər/",
-   "vi": "bộ lọc servlet (servlet filter)",
-   "explain": "Thành phần chạy trước controller cho mọi request đi qua, thường dùng cho xác thực hoặc logging.",
-   "example": "We added a servlet filter that attaches a correlation ID to every request.",
-   "exampleVi": "Tụi mình thêm một servlet filter gắn correlation ID vào mỗi request.",
+   "w": "show up",
+   "pos": "phrasal verb",
+   "ipa": "/ʃoʊ ʌp/",
+   "vi": "xuất hiện, có hiệu lực (hiện ra)",
+   "explain": "Chỉ thay đổi hay dữ liệu hiện ra cho người dùng thấy; cũng nghĩa là có mặt, tới nơi.",
+   "example": "Settings changes can wait a minute to show up.",
+   "exampleVi": "Thay đổi settings chờ một phút mới có hiệu lực cũng được.",
    "collocations": [
-    "register a servlet filter",
-    "run in a servlet filter",
-    "filter chain"
+    "show up in the logs",
+    "show up late",
+    "changes show up"
    ]
   },
   {
-   "w": "evict",
-   "pos": "verb",
-   "ipa": "/ɪˈvɪkt/",
-   "vi": "xóa khỏi cache",
-   "explain": "Chủ động loại một mục ra khỏi cache để lần sau phải đọc lại dữ liệu mới.",
-   "example": "The service should evict the product entry as soon as its price changes.",
-   "exampleVi": "Service nên xóa entry của sản phẩm khỏi cache ngay khi giá thay đổi.",
-   "collocations": [
-    "evict an entry",
-    "evict from the cache",
-    "cache eviction"
-   ]
-  },
-  {
-   "w": "fair point",
-   "pos": "expression",
+   "w": "Fair point",
+   "pos": "response",
    "ipa": "/fer pɔɪnt/",
-   "vi": "ý đúng đấy",
-   "explain": "Cách lịch sự để công nhận lập luận của người khác trước khi điều chỉnh ý mình.",
-   "example": "Fair point, we should check the rollback plan before we schedule the release.",
-   "exampleVi": "Ý đúng đấy, mình nên kiểm tra kế hoạch rollback trước khi lên lịch release.",
+   "vi": "cũng đúng, ý hay đấy",
+   "explain": "Đáp lại khi người khác nêu một lý lẽ hợp lý mà mình chưa nghĩ tới.",
+   "example": "Fair point.",
+   "exampleVi": "Cũng đúng.",
    "collocations": [
-    "that's a fair point",
-    "fair point, but",
-    "you make a fair point"
+    "fair point",
+    "good point",
+    "fair enough"
+   ]
+  },
+  {
+   "w": "double-check",
+   "pos": "phrasal verb",
+   "ipa": "/ˌdʌbəl ˈtʃek/",
+   "vi": "kiểm tra lại cho chắc",
+   "explain": "Xác nhận thêm một lần nữa để tránh sai sót; dùng được cả với người: double-check with someone.",
+   "example": "I'll double-check with the support lead.",
+   "exampleVi": "Mình sẽ hỏi lại trưởng nhóm support cho chắc.",
+   "collocations": [
+    "double-check with",
+    "double-check the numbers",
+    "let me double-check"
    ]
   },
   {
    "w": "the last thing we need",
    "pos": "expression",
-   "ipa": "/ðə læst θɪŋ wi niːd/",
-   "vi": "điều mình không muốn chút nào",
-   "explain": "Cách nói nhấn mạnh rằng một việc sẽ làm tình hình tệ hơn.",
-   "example": "With the launch on Friday, a risky database upgrade is the last thing we need.",
-   "exampleVi": "Thứ Sáu ra mắt rồi, một đợt nâng cấp database rủi ro là điều mình không muốn chút nào.",
+   "ipa": "/ðə læst θɪŋ wiː niːd/",
+   "vi": "điều mình không cần nhất (rất không muốn)",
+   "explain": "Nhấn mạnh một việc sẽ làm tình hình tệ hơn; hay dùng khi hệ thống đã căng.",
+   "example": "On a cluster already at eighty percent, that's the last thing we need.",
+   "exampleVi": "Cluster đang ở mức tám mươi phần trăm thì đó là điều mình không cần nhất.",
    "collocations": [
-    "the last thing we need is",
-    "the last thing anyone wants"
+    "the last thing we need",
+    "the last thing I want",
+    "that's all we need"
    ]
   }
  ],

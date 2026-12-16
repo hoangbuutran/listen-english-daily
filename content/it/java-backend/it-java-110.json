@@ -135,30 +135,59 @@
  ],
  "vocab": [
   {
-   "w": "rerun",
-   "pos": "verb",
-   "ipa": "/ˌriːˈrʌn/",
-   "vi": "chạy lại",
-   "explain": "Chạy lại một job hoặc một test, thường với hy vọng lần sau sẽ pass.",
-   "example": "Don't rerun the pipeline until we know why it failed.",
-   "exampleVi": "Đừng chạy lại pipeline khi chưa biết vì sao nó fail.",
+   "w": "nightly",
+   "pos": "adjective",
+   "ipa": "/ˈnaɪtli/",
+   "vi": "chạy hằng đêm",
+   "explain": "\"Nightly build\" là bản build tự động chạy mỗi đêm; cũng là trạng từ \"mỗi đêm\".",
+   "example": "Mark, the voucher expiry test failed again in the nightly build.",
+   "exampleVi": "Mark, test hạn dùng voucher lại fail trong nightly build.",
    "collocations": [
-    "rerun the job",
-    "rerun the tests",
-    "a rerun"
+    "nightly build",
+    "nightly job",
+    "runs nightly"
    ]
   },
   {
    "w": "flaky",
    "pos": "adjective",
    "ipa": "/ˈfleɪki/",
-   "vi": "chập chờn, lúc pass lúc fail",
-   "explain": "Test cho kết quả khác nhau dù code không đổi.",
-   "example": "We quarantine flaky tests so they don't block every merge.",
-   "exampleVi": "Tụi mình cách ly các test chập chờn để chúng không chặn mọi lần merge.",
+   "vi": "flaky, lúc pass lúc fail",
+   "explain": "Test cho kết quả không ổn định dù code không đổi; với người là hay thất hứa.",
+   "example": "Probably flaky.",
+   "exampleVi": "Chắc là flaky thôi.",
    "collocations": [
     "a flaky test",
-    "flaky builds"
+    "flaky CI",
+    "quarantine flaky tests"
+   ]
+  },
+  {
+   "w": "rerun",
+   "pos": "verb",
+   "ipa": "/riˈrʌn/",
+   "vi": "chạy lại",
+   "explain": "Chạy lại job hay test; chạy lại mà không tìm nguyên nhân thì dễ che giấu lỗi thật.",
+   "example": "Can you just rerun the job?",
+   "exampleVi": "Bạn chạy lại job giúp mình được không?",
+   "collocations": [
+    "rerun the job",
+    "rerun failed tests",
+    "a rerun"
+   ]
+  },
+  {
+   "w": "weird",
+   "pos": "adjective",
+   "ipa": "/wɪrd/",
+   "vi": "lạ, kỳ quặc",
+   "explain": "Văn nói, tương tự \"strange\"; dùng khi thấy hành vi bất thường.",
+   "example": "That's weird.",
+   "exampleVi": "Lạ thật.",
+   "collocations": [
+    "that's weird",
+    "weird behavior",
+    "a weird bug"
    ]
   },
   {
@@ -166,92 +195,167 @@
    "pos": "verb",
    "ipa": "/ˌriːprəˈduːs/",
    "vi": "tái hiện (lỗi)",
-   "explain": "Làm cho lỗi xảy ra lại một cách có chủ đích để tìm nguyên nhân.",
-   "example": "I can only reproduce the crash with a large file.",
-   "exampleVi": "Mình chỉ tái hiện được lỗi crash với file lớn.",
+   "explain": "Làm cho lỗi xảy ra lại để điều tra; lỗi không tái hiện được là khó sửa nhất.",
+   "example": "Can you reproduce it?",
+   "exampleVi": "Bạn tái hiện được không?",
    "collocations": [
-    "reproduce a bug",
-    "reproduce it locally",
-    "can't reproduce"
+    "reproduce the bug",
+    "steps to reproduce",
+    "can't reproduce it locally"
    ]
   },
   {
-   "w": "I see what's going on",
-   "pos": "expression",
-   "ipa": "/aɪ siː wʌts ˈɡoʊɪŋ ɑːn/",
-   "vi": "tôi hiểu chuyện gì đang xảy ra rồi",
-   "explain": "Câu nói khi bỗng nhận ra nguyên nhân của một vấn đề.",
-   "example": "Oh, I see what's going on: the cache still has the old config.",
-   "exampleVi": "À, mình hiểu rồi: cache vẫn còn config cũ.",
+   "w": "whenever",
+   "pos": "conjunction",
+   "ipa": "/wenˈevər/",
+   "vi": "bất cứ khi nào",
+   "explain": "Mỗi lần điều kiện xảy ra thì kết quả cũng xảy ra; khác \"when\" chỉ một thời điểm.",
+   "example": "On the CI runner, it fails whenever I run it before seven.",
+   "exampleVi": "Trên CI runner thì cứ chạy trước bảy giờ là fail.",
    "collocations": [
-    "oh, I see what's going on",
-    "see what's going on"
+    "whenever you're ready",
+    "whenever possible",
+    "whenever it runs"
    ]
   },
   {
-   "w": "default time zone",
-   "pos": "noun phrase",
-   "ipa": "/dɪˈfɔːlt taɪm zoʊn/",
-   "vi": "time zone mặc định",
-   "explain": "Múi giờ mà JVM tự dùng khi code không chỉ rõ múi giờ nào.",
-   "example": "Never rely on the default time zone when you format invoice dates.",
-   "exampleVi": "Đừng bao giờ dựa vào múi giờ mặc định khi định dạng ngày trên hóa đơn.",
+   "w": "apart",
+   "pos": "adverb",
+   "ipa": "/əˈpɑːrt/",
+   "vi": "cách nhau, lệch nhau",
+   "explain": "\"A day apart\" là cách nhau một ngày; \"apart from\" lại nghĩa là ngoài ra.",
+   "example": "So between midnight and seven, they're a day apart.",
+   "exampleVi": "Vậy từ nửa đêm tới bảy giờ, hai bên lệch nhau một ngày.",
    "collocations": [
-    "the JVM's default time zone",
-    "set the default time zone"
-   ]
-  },
-  {
-   "w": "good catch",
-   "pos": "expression",
-   "ipa": "/ɡʊd kætʃ/",
-   "vi": "phát hiện hay đấy",
-   "explain": "Khen ai đó vì đã nhận ra một lỗi hoặc chi tiết quan trọng.",
-   "example": "Good catch on the missing null check in my pull request.",
-   "exampleVi": "Phát hiện hay đó, chỗ thiếu kiểm tra null trong pull request của mình.",
-   "collocations": [
-    "good catch",
-    "nice catch"
+    "a day apart",
+    "far apart",
+    "apart from"
    ]
   },
   {
    "w": "inject",
    "pos": "verb",
    "ipa": "/ɪnˈdʒekt/",
-   "vi": "truyền vào (dependency injection)",
-   "explain": "Đưa một đối tượng phụ thuộc vào class từ bên ngoài thay vì để class tự tạo.",
-   "example": "We inject the payment client so tests can replace it with a fake.",
-   "exampleVi": "Tụi mình inject payment client để test có thể thay bằng bản giả.",
+   "vi": "inject, truyền vào (dependency)",
+   "explain": "Đưa một đối tượng từ bên ngoài vào class thay vì để class tự tạo, giúp dễ test; nghĩa gốc là tiêm.",
+   "example": "We inject a Clock into the service.",
+   "exampleVi": "Mình inject một Clock vào service.",
    "collocations": [
-    "inject a dependency",
-    "inject a clock",
+    "dependency injection",
+    "inject a mock",
     "constructor injection"
    ]
   },
   {
-   "w": "fixed clock",
-   "pos": "noun phrase",
-   "ipa": "/fɪkst klɑːk/",
-   "vi": "đồng hồ cố định (dùng trong test)",
-   "explain": "Một Clock luôn trả về cùng một thời điểm, giúp test cho kết quả ổn định.",
-   "example": "The test uses a fixed clock set to the last day of February.",
-   "exampleVi": "Test dùng một đồng hồ cố định đặt vào ngày cuối tháng Hai.",
+   "w": "in a row",
+   "pos": "phrase",
+   "ipa": "/ɪn ə roʊ/",
+   "vi": "liên tiếp",
+   "explain": "Xảy ra nhiều lần liên tục không gián đoạn.",
+   "example": "That's four nights in a row.",
+   "exampleVi": "Bốn đêm liền rồi đó.",
    "collocations": [
-    "a fixed clock",
-    "Clock.fixed"
+    "three days in a row",
+    "twice in a row",
+    "back to back"
+   ]
+  },
+  {
+   "w": "at random",
+   "pos": "phrase",
+   "ipa": "/ət ˈrændəm/",
+   "vi": "ngẫu nhiên",
+   "explain": "Không theo quy luật nào; ngược lại với \"on a schedule\" (theo lịch, theo giờ cố định).",
+   "example": "Flaky tests usually fail at random, not on a schedule.",
+   "exampleVi": "Test flaky thường fail ngẫu nhiên chứ đâu có theo giờ giấc.",
+   "collocations": [
+    "chosen at random",
+    "random failures",
+    "on a schedule"
+   ]
+  },
+  {
+   "w": "I see what's going on",
+   "pos": "expression",
+   "ipa": "/aɪ siː wʌts ˈɡoʊɪŋ ɑːn/",
+   "vi": "mình hiểu chuyện gì rồi",
+   "explain": "Nói khi vừa nhận ra nguyên nhân của vấn đề.",
+   "example": "Oh, I see what's going on.",
+   "exampleVi": "À, mình hiểu chuyện gì rồi.",
+   "collocations": [
+    "what's going on?",
+    "now I get it",
+    "that explains it"
+   ]
+  },
+  {
+   "w": "go on",
+   "pos": "response",
+   "ipa": "/ɡoʊ ˈɑːn/",
+   "vi": "nói tiếp đi",
+   "explain": "Khuyến khích người kia nói tiếp; \"go on\" còn nghĩa là đang diễn ra.",
+   "example": "Go on.",
+   "exampleVi": "Bạn nói tiếp đi.",
+   "collocations": [
+    "go on, I'm listening",
+    "what's going on?",
+    "carry on"
+   ]
+  },
+  {
+   "w": "time zone",
+   "pos": "collocation",
+   "ipa": "/taɪm zoʊn/",
+   "vi": "múi giờ (time zone)",
+   "explain": "Khu vực dùng chung một giờ chuẩn; server thường chạy UTC nên dễ lệch ngày so với giờ địa phương.",
+   "example": "The service calls LocalDate.now(), which uses the JVM's default time zone.",
+   "exampleVi": "Service gọi LocalDate.now(), tức là dùng time zone mặc định của JVM.",
+   "collocations": [
+    "default time zone",
+    "time zone difference",
+    "in UTC"
+   ]
+  },
+  {
+   "w": "looks like it",
+   "pos": "response",
+   "ipa": "/lʊks laɪk ɪt/",
+   "vi": "có vẻ vậy",
+   "explain": "Đồng ý nhưng chưa khẳng định chắc chắn 100%.",
+   "example": "Looks like it.",
+   "exampleVi": "Có vẻ vậy.",
+   "collocations": [
+    "seems like it",
+    "looks that way",
+    "it looks like"
+   ]
+  },
+  {
+   "w": "fixed clock",
+   "pos": "collocation",
+   "ipa": "/fɪkst klɑːk/",
+   "vi": "fixed clock (đồng hồ cố định cho test)",
+   "explain": "Clock luôn trả về một thời điểm định sẵn, giúp test ngày giờ cho kết quả ổn định.",
+   "example": "And the test uses a fixed clock, set to one in the morning Vietnam time, plus a normal daytime case.",
+   "exampleVi": "Còn test thì dùng một fixed clock, đặt lúc một giờ sáng giờ Việt Nam, thêm một case ban ngày bình thường.",
+   "collocations": [
+    "Clock.fixed",
+    "system clock",
+    "fix the time"
    ]
   },
   {
    "w": "add that to the checklist",
-   "pos": "sentence pattern",
+   "pos": "expression",
    "ipa": "/æd ðæt tə ðə ˈtʃeklɪst/",
    "vi": "thêm cái đó vào checklist",
-   "explain": "Biến một bài học thành bước kiểm tra cố định để lần sau không quên.",
-   "example": "Rotating the keys was easy to forget, so let's add that to the checklist.",
-   "exampleVi": "Việc xoay vòng key dễ bị quên, nên mình thêm cái đó vào checklist nhé.",
+   "explain": "Biến một bài học thành bước kiểm tra cố định trong quy trình.",
+   "example": "Let's add that to the checklist for code reviews.",
+   "exampleVi": "Mình thêm cái đó vào checklist code review.",
    "collocations": [
-    "add it to the checklist",
-    "a review checklist"
+    "review checklist",
+    "tick off the checklist",
+    "add it to the list"
    ]
   }
  ],

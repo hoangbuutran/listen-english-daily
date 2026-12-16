@@ -140,129 +140,227 @@
  ],
  "vocab": [
   {
-   "w": "what problem are we solving",
-   "pos": "question",
-   "ipa": "/wʌt ˈprɑːbləm ɑːr wi ˈsɑːlvɪŋ/",
-   "vi": "mình đang giải quyết vấn đề gì?",
-   "explain": "Câu hỏi để quay về mục tiêu thật trước khi chọn giải pháp kỹ thuật.",
-   "example": "A new framework sounds exciting, but what problem are we solving?",
-   "exampleVi": "Framework mới nghe hấp dẫn đấy, nhưng mình đang giải quyết vấn đề gì?",
+   "w": "proposal",
+   "pos": "noun",
+   "ipa": "/prəˈpoʊzəl/",
+   "vi": "đề xuất (bằng văn bản)",
+   "explain": "Tài liệu trình bày một thay đổi để mọi người góp ý; \"write up a proposal\" là viết đề xuất.",
+   "example": "James, I've written up a proposal to move the pricing service to gRPC.",
+   "exampleVi": "Anh James, em vừa viết đề xuất chuyển pricing service sang gRPC.",
    "collocations": [
-    "solve the right problem",
-    "the real problem",
-    "a solution looking for a problem"
+    "write up a proposal",
+    "a design proposal",
+    "reject a proposal"
+   ]
+  },
+  {
+   "w": "profiling",
+   "pos": "noun",
+   "ipa": "/ˈproʊfaɪlɪŋ/",
+   "vi": "profiling, đo xem code tốn CPU/bộ nhớ ở đâu",
+   "explain": "Dùng profiler để tìm điểm nóng hiệu năng; nghĩa khác là \"lập hồ sơ\" người dùng.",
+   "example": "Profiling shows JSON parsing takes almost a third of pricing's CPU.",
+   "exampleVi": "Profiling cho thấy parse JSON chiếm gần một phần ba CPU của pricing.",
+   "collocations": [
+    "CPU profiling",
+    "run a profiler",
+    "profiling shows"
+   ]
+  },
+  {
+   "w": "serialization",
+   "pos": "noun",
+   "ipa": "/ˌsɪriələˈzeɪʃən/",
+   "vi": "serialize, chuyển đối tượng thành dạng truyền đi được",
+   "explain": "Chuyển object sang JSON/byte để gửi qua mạng; ngược lại là deserialization.",
+   "example": "Partly serialization, partly connection setup.",
+   "exampleVi": "Một phần do serialize, một phần do thiết lập kết nối.",
+   "collocations": [
+    "JSON serialization",
+    "serialization cost",
+    "deserialization"
+   ]
+  },
+  {
+   "w": "drifted",
+   "pos": "verb (past)",
+   "ipa": "/ˈdrɪftɪd/",
+   "vi": "lệch dần, trôi dần khỏi chuẩn",
+   "explain": "\"Drift\" là thay đổi từ từ không ai kiểm soát; hay gặp trong \"configuration drift\", \"schema drift\".",
+   "example": "Our hand-written REST clients have drifted, I'll grant you that.",
+   "exampleVi": "Mấy REST client viết tay của mình đã lệch nhau rồi, cái đó anh công nhận.",
+   "collocations": [
+    "configuration drift",
+    "drift apart",
+    "schema drift"
+   ]
+  },
+  {
+   "w": "deadlines",
+   "pos": "noun (plural)",
+   "ipa": "/ˈdedlaɪnz/",
+   "vi": "deadline, thời hạn tối đa cho một lời gọi",
+   "explain": "Trong gRPC, deadline là thời điểm bên gọi hết chờ, được truyền theo request; nghĩa thường là \"hạn chót công việc\".",
+   "example": "And deadlines.",
+   "exampleVi": "Còn deadline nữa.",
+   "collocations": [
+    "set a deadline",
+    "deadline propagation",
+    "miss a deadline"
+   ]
+  },
+  {
+   "w": "admit",
+   "pos": "verb",
+   "ipa": "/ədˈmɪt/",
+   "vi": "thừa nhận",
+   "explain": "Công nhận điều bất lợi cho mình; còn nghĩa \"cho vào, nhận vào\" (admit to hospital).",
+   "example": "It's more tooling, I admit.",
+   "exampleVi": "Em thừa nhận là thêm công cụ.",
+   "collocations": [
+    "I admit",
+    "admit a mistake",
+    "have to admit"
+   ]
+  },
+  {
+   "w": "evenly",
+   "pos": "adverb",
+   "ipa": "/ˈiːvənli/",
+   "vi": "đều nhau",
+   "explain": "Chia tải, chia việc đồng đều; \"unevenly\" là không đều.",
+   "example": "And check that the pods share the load evenly.",
+   "exampleVi": "Và kiểm tra xem các pod có chia tải đều không.",
+   "collocations": [
+    "spread evenly",
+    "evenly distributed",
+    "split evenly"
+   ]
+  },
+  {
+   "w": "unfair",
+   "pos": "adjective",
+   "ipa": "/ʌnˈfer/",
+   "vi": "không công bằng",
+   "explain": "Trong benchmark, so sánh \"unfair\" là một bên được tối ưu, bên kia không.",
+   "example": "Make sure the REST side really is tuned, otherwise the comparison is unfair.",
+   "exampleVi": "Nhớ là phía REST phải được tối ưu thật, không thì phép so sánh sẽ không công bằng.",
+   "collocations": [
+    "an unfair comparison",
+    "unfair advantage",
+    "it's unfair to"
+   ]
+  },
+  {
+   "w": "what problem are we solving",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt ˈprɑːbləm ɑːr wi ˈsɑːlvɪŋ/",
+   "vi": "mình đang giải quyết vấn đề gì",
+   "explain": "Câu hỏi kinh điển để kéo cuộc bàn công nghệ về nhu cầu thật.",
+   "example": "Before we talk about protocols, what problem are we solving?",
+   "exampleVi": "Trước khi bàn về giao thức, mình đang giải quyết vấn đề gì?",
+   "collocations": [
+    "what problem are we solving",
+    "what's the goal",
+    "the real problem is"
    ]
   },
   {
    "w": "I'm not convinced",
-   "pos": "sentence pattern",
+   "pos": "expression",
    "ipa": "/aɪm nɑːt kənˈvɪnst/",
-   "vi": "tôi chưa bị thuyết phục",
-   "explain": "Cách nói lịch sự rằng mình còn nghi ngờ một đề xuất.",
-   "example": "I'm not convinced the cache is the bottleneck.",
-   "exampleVi": "Mình chưa tin cache là nút thắt.",
+   "vi": "tôi chưa tin, chưa bị thuyết phục",
+   "explain": "Bày tỏ nghi ngờ một cách lịch sự, mở đường cho phương án khác.",
+   "example": "Then I'm not convinced gRPC is the first fix.",
+   "exampleVi": "Vậy anh chưa tin gRPC là cách sửa đầu tiên.",
    "collocations": [
-    "not entirely convinced",
-    "convince someone",
-    "I need convincing"
+    "I'm not convinced that",
+    "not fully convinced",
+    "convince me"
    ]
   },
   {
-   "w": "On the other hand",
-   "pos": "linking phrase",
+   "w": "on the other hand",
+   "pos": "expression",
    "ipa": "/ɑːn ði ˈʌðər hænd/",
    "vi": "mặt khác",
-   "explain": "Dùng để đưa ra một mặt ngược lại hoặc một ưu điểm khác.",
-   "example": "The cloud option is cheaper. On the other hand, we lose control of the hardware.",
-   "exampleVi": "Phương án cloud rẻ hơn. Mặt khác, mình mất quyền kiểm soát phần cứng.",
+   "explain": "Đưa ra một góc nhìn đối lập để cân nhắc hai mặt.",
+   "example": "On the other hand, we'd get a real contract.",
+   "exampleVi": "Nhưng mặt khác, mình sẽ có một contract thật sự.",
    "collocations": [
     "on the one hand",
-    "but on the other hand",
+    "on the other hand",
     "then again"
    ]
   },
   {
    "w": "I'll grant you that",
-   "pos": "sentence pattern",
-   "ipa": "/aɪl ˈɡrænt ju ðæt/",
+   "pos": "expression",
+   "ipa": "/aɪl ɡrænt juː ðæt/",
    "vi": "cái đó tôi công nhận",
-   "explain": "Thừa nhận một điểm của người kia là đúng, dù vẫn chưa đồng ý toàn bộ.",
-   "example": "The old tool is ugly, I'll grant you that, but it works.",
-   "exampleVi": "Công cụ cũ xấu thật, cái đó mình công nhận, nhưng nó chạy được.",
+   "explain": "Thừa nhận một ý đúng của người kia, dù vẫn chưa đồng ý toàn bộ.",
+   "example": "Our hand-written REST clients have drifted, I'll grant you that.",
+   "exampleVi": "Mấy REST client viết tay của mình đã lệch nhau rồi, cái đó anh công nhận.",
    "collocations": [
-    "I'll give you that",
+    "I'll grant you that",
     "granted",
-    "fair enough"
+    "I'll give you that"
    ]
   },
   {
-   "w": "deadlines",
-   "pos": "noun",
-   "ipa": "/ˈdedlaɪnz/",
-   "vi": "deadline, thời hạn tối đa của một lượt gọi",
-   "explain": "Trong gRPC, thời điểm mà sau đó bên gọi không chờ kết quả nữa.",
-   "example": "Without deadlines, a slow downstream call can hold threads for minutes.",
-   "exampleVi": "Không có deadline, một lượt gọi xuống service chậm có thể giữ thread hàng phút.",
+   "w": "given up",
+   "pos": "phrasal verb",
+   "ipa": "/ˈɡɪvən ʌp/",
+   "vi": "bỏ cuộc, thôi không chờ nữa",
+   "explain": "\"Give up\" là từ bỏ; ở đây bên gọi đã hết thời gian chờ và không cần kết quả nữa.",
+   "example": "In gRPC Java, the caller's remaining time travels with the request, so pricing can stop working once checkout has already given up.",
+   "exampleVi": "Trong gRPC Java, thời gian còn lại của bên gọi đi kèm theo request, nên pricing có thể dừng xử lý khi checkout đã bỏ cuộc rồi.",
    "collocations": [
-    "set deadlines",
-    "propagate deadlines",
-    "deadline exceeded"
+    "give up on",
+    "give up waiting",
+    "never give up"
    ]
   },
   {
-   "w": "long-lived connections",
-   "pos": "noun phrase",
-   "ipa": "/ˌlɔːŋˈlɪvd kəˈnekʃənz/",
-   "vi": "kết nối tồn tại lâu",
-   "explain": "Các kết nối mạng được mở một lần và dùng lại rất lâu thay vì mở mới cho mỗi request.",
-   "example": "Long-lived connections make it hard to drain a pod quickly.",
-   "exampleVi": "Kết nối tồn tại lâu khiến việc rút một pod ra nhanh trở nên khó.",
+   "w": "day-to-day",
+   "pos": "collocation",
+   "ipa": "/ˌdeɪ tə ˈdeɪ/",
+   "vi": "hằng ngày, thường nhật",
+   "explain": "Tính từ đứng trước danh từ: day-to-day work, day-to-day operations.",
+   "example": "What worries me is day-to-day debugging.",
+   "exampleVi": "Anh lo là chuyện debug hằng ngày.",
    "collocations": [
-    "keep long-lived connections",
-    "long-lived streams",
-    "rebalance long-lived connections"
+    "day-to-day work",
+    "day-to-day operations",
+    "on a day-to-day basis"
    ]
   },
   {
-   "w": "it's a trade-off",
-   "pos": "sentence pattern",
-   "ipa": "/ɪts ə ˈtreɪd ɔːf/",
-   "vi": "đó là một sự đánh đổi",
-   "explain": "Câu nói khi mỗi lựa chọn đều có được có mất.",
-   "example": "Bigger batches are faster but use more memory. It's a trade-off.",
-   "exampleVi": "Batch lớn hơn thì nhanh hơn nhưng tốn bộ nhớ hơn. Đó là một sự đánh đổi.",
+   "w": "on paper",
+   "pos": "idiom",
+   "ipa": "/ɑːn ˈpeɪpər/",
+   "vi": "trên giấy tờ, về lý thuyết",
+   "explain": "Nghe có vẻ đúng theo lý thuyết nhưng thực tế chưa chắc.",
+   "example": "Covered on paper.",
+   "exampleVi": "Có sẵn trên giấy thôi.",
    "collocations": [
-    "make a trade-off",
-    "weigh the trade-offs",
-    "an acceptable trade-off"
+    "on paper",
+    "in theory",
+    "in practice"
    ]
   },
   {
-   "w": "share the load",
-   "pos": "verb phrase",
-   "ipa": "/ˌʃer ðə ˈloʊd/",
-   "vi": "chia tải",
-   "explain": "Phân chia công việc hoặc traffic đều cho nhiều máy hay nhiều người.",
-   "example": "Add two more workers so they share the load during the sale.",
-   "exampleVi": "Thêm hai worker nữa để chúng chia tải trong đợt sale.",
-   "collocations": [
-    "share the load evenly",
-    "spread the load",
-    "load balancing"
-   ]
-  },
-  {
-   "w": "Let's revisit it",
-   "pos": "sentence pattern",
+   "w": "let's revisit it",
+   "pos": "expression",
    "ipa": "/lets riːˈvɪzɪt ɪt/",
    "vi": "mình xem lại sau",
-   "explain": "Đề nghị tạm dừng quyết định và bàn lại khi có thêm thông tin.",
-   "example": "We don't have the budget yet, so let's revisit it in March.",
-   "exampleVi": "Mình chưa có ngân sách, nên tháng Ba mình xem lại.",
+   "explain": "Hẹn bàn lại một quyết định khi có thêm thông tin.",
+   "example": "Let's revisit it after the test, and if the numbers are close, we stay on REST.",
+   "exampleVi": "Mình xem lại sau khi test xong, và nếu số liệu sát nhau thì mình giữ REST.",
    "collocations": [
     "revisit the decision",
     "revisit it later",
-    "worth revisiting"
+    "come back to it"
    ]
   }
  ],

@@ -127,31 +127,31 @@
  ],
  "vocab": [
   {
-   "w": "the code isn't working",
-   "pos": "sentence",
-   "ipa": "/ðə koʊd ˈɪzənt ˈwɜːrkɪŋ/",
-   "vi": "mã không dùng được",
-   "explain": "Báo rằng mã số hoặc mật khẩu nhập vào không có tác dụng.",
-   "example": "I'm at the gate, but the code isn't working. Can you open it for me?",
-   "exampleVi": "Mình ở cổng rồi mà mã không dùng được. Bạn mở giúp mình được không?",
+   "w": "code",
+   "pos": "noun",
+   "ipa": "/koʊd/",
+   "vi": "mã số (để mở khóa)",
+   "explain": "Dãy số dùng để mở hộp khóa, cửa, điện thoại; trong IT 'code' là mã nguồn.",
+   "example": "We're outside, but the code isn't working.",
+   "exampleVi": "Giờ đang ở ngoài cửa mà mã không mở được.",
    "collocations": [
-    "the card isn't working",
-    "the password isn't working",
-    "stop working"
+    "enter the code",
+    "a door code",
+    "change the code"
    ]
   },
   {
-   "w": "I've tried it three times",
-   "pos": "sentence",
-   "ipa": "/aɪv traɪd ɪt θriː taɪmz/",
-   "vi": "tôi thử ba lần rồi",
-   "explain": "Cho người kia biết mình đã thử nhiều lần chứ không phải nhập sai một lần.",
-   "example": "The machine won't take my card. I've tried it three times.",
-   "exampleVi": "Máy không nhận thẻ của mình. Mình thử ba lần rồi.",
+   "w": "beeps",
+   "pos": "verb",
+   "ipa": "/biːps/",
+   "vi": "kêu bíp",
+   "explain": "Phát ra tiếng bíp ngắn của máy móc, khóa điện tử, lò vi sóng.",
+   "example": "It beeps, and the light goes red.",
+   "exampleVi": "Nó kêu bíp rồi đèn chuyển đỏ.",
    "collocations": [
-    "try it again",
-    "tried it a few times",
-    "try one more time"
+    "the machine beeps",
+    "a loud beep",
+    "beep twice"
    ]
   },
   {
@@ -159,110 +159,180 @@
    "pos": "verb",
    "ipa": "/ˌdʌbəl ˈtʃek/",
    "vi": "kiểm tra lại",
-   "explain": "Kiểm tra thêm một lần nữa cho chắc chắn.",
-   "example": "Can you double-check the time of our train?",
-   "exampleVi": "Bạn kiểm tra lại giờ tàu giúp mình được không?",
+   "explain": "Kiểm tra thêm lần nữa cho chắc chắn; dùng rất nhiều ở nơi làm việc.",
+   "example": "Could you double-check the code on your side?",
+   "exampleVi": "Anh kiểm tra lại mã bên anh giúp tôi được không?",
    "collocations": [
     "double-check the address",
-    "double-check your spelling",
-    "check and double-check"
+    "double-check your answers",
+    "let me double-check"
+   ]
+  },
+  {
+   "w": "exhausted",
+   "pos": "adjective",
+   "ipa": "/ɪɡˈzɔːstɪd/",
+   "vi": "mệt lả, kiệt sức",
+   "explain": "Mạnh hơn nhiều so với 'tired'; không dùng với 'very' mà dùng 'completely/absolutely'.",
+   "example": "My kids are exhausted.",
+   "exampleVi": "Bọn trẻ nhà tôi mệt lả rồi.",
+   "collocations": [
+    "completely exhausted",
+    "feel exhausted",
+    "exhausted after work"
+   ]
+  },
+  {
+   "w": "guests",
+   "pos": "noun",
+   "ipa": "/ɡests/",
+   "vi": "khách (thuê phòng)",
+   "explain": "Người ở nhà nghỉ, khách sạn hoặc khách đến chơi nhà.",
+   "example": "I changed it last week, after the last guests left.",
+   "exampleVi": "Tuần trước tôi đổi mã sau khi khách trước trả phòng.",
+   "collocations": [
+    "hotel guests",
+    "welcome guests",
+    "a guest room"
+   ]
+  },
+  {
+   "w": "stressed",
+   "pos": "adjective",
+   "ipa": "/strest/",
+   "vi": "căng thẳng",
+   "explain": "Cảm thấy lo lắng, áp lực; 'get stressed' là bắt đầu căng thẳng.",
+   "example": "To be honest, I was getting a bit stressed.",
+   "exampleVi": "Nói thật là tôi bắt đầu thấy căng thẳng.",
+   "collocations": [
+    "get stressed",
+    "stressed out",
+    "feel stressed about"
+   ]
+  },
+  {
+   "w": "patient",
+   "pos": "adjective",
+   "ipa": "/ˈpeɪʃənt/",
+   "vi": "kiên nhẫn",
+   "explain": "Bình tĩnh chờ đợi, không bực bội; khi là danh từ thì nghĩa là bệnh nhân.",
+   "example": "Thanks for being so patient.",
+   "exampleVi": "Cảm ơn chị đã kiên nhẫn.",
+   "collocations": [
+    "be patient with",
+    "thanks for being patient",
+    "a patient teacher"
    ]
   },
   {
    "w": "on your side",
-   "pos": "phrase",
+   "pos": "collocation",
    "ipa": "/ɑːn jʊr saɪd/",
-   "vi": "phía bên anh/chị",
-   "explain": "Chỉ phần việc, hệ thống hoặc thông tin ở phía người kia.",
-   "example": "Everything looks fine here. Is there a problem on your side?",
-   "exampleVi": "Bên mình thấy ổn hết. Có vấn đề gì phía bên bạn không?",
+   "vi": "ở phía anh/chị",
+   "explain": "Phần việc hoặc hệ thống do người kia quản lý; hay dùng khi cùng tìm lỗi.",
+   "example": "Could you double-check the code on your side?",
+   "exampleVi": "Anh kiểm tra lại mã bên anh giúp tôi được không?",
    "collocations": [
-    "on our side",
-    "on your end",
-    "from my side"
+    "on my side",
+    "on our end",
+    "check on your end"
+   ]
+  },
+  {
+   "w": "hold on",
+   "pos": "phrasal verb",
+   "ipa": "/hoʊld ɑːn/",
+   "vi": "chờ chút",
+   "explain": "Bảo người kia đợi một lát, nhất là khi nói điện thoại; thân mật hơn 'please wait'.",
+   "example": "Sure, hold on.",
+   "exampleVi": "Được, chị chờ chút.",
+   "collocations": [
+    "hold on a second",
+    "hold on a minute",
+    "hang on"
    ]
   },
   {
    "w": "in the meantime",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ɪn ðə ˈmiːntaɪm/",
-   "vi": "trong lúc chờ đợi",
-   "explain": "Trong khoảng thời gian chờ một việc khác xảy ra.",
-   "example": "The doctor will see you soon. In the meantime, please fill in this form.",
-   "exampleVi": "Bác sĩ sẽ khám cho anh ngay. Trong lúc chờ, anh điền giúp tờ này nhé.",
+   "vi": "trong lúc đó",
+   "explain": "Khoảng thời gian chờ một việc khác xảy ra.",
+   "example": "In the meantime, is there another way in?",
+   "exampleVi": "Trong lúc đó, có cách nào khác để vào không anh?",
    "collocations": [
+    "in the meantime, wait here",
     "meanwhile",
-    "for now",
-    "until then"
+    "for now"
    ]
   },
   {
-   "w": "is there another way in",
-   "pos": "question",
-   "ipa": "/ɪz ðer əˈnʌðər weɪ ɪn/",
-   "vi": "có lối nào khác để vào không",
-   "explain": "Hỏi cách khác để vào một nơi khi lối chính bị chặn.",
-   "example": "The front door is locked. Is there another way in?",
-   "exampleVi": "Cửa trước bị khóa. Có lối nào khác để vào không?",
+   "w": "Thank goodness.",
+   "pos": "expression",
+   "ipa": "/θæŋk ˈɡʊdnəs/",
+   "vi": "May quá.",
+   "explain": "Thốt lên khi nhẹ nhõm vì việc xấu không xảy ra hoặc vấn đề đã xong.",
+   "example": "Oh, thank goodness.",
+   "exampleVi": "Ôi, may quá.",
    "collocations": [
-    "another way out",
-    "the way in",
-    "a back entrance"
-   ]
-  },
-  {
-   "w": "traveling all day",
-   "pos": "verb phrase",
-   "ipa": "/ˈtrævəlɪŋ ɔːl deɪ/",
-   "vi": "đi đường cả ngày",
-   "explain": "Đi lại, di chuyển suốt cả ngày nên rất mệt.",
-   "example": "We've been traveling all day, so we just want a hot shower.",
-   "exampleVi": "Tụi mình đi đường cả ngày rồi, giờ chỉ muốn tắm nước nóng.",
-   "collocations": [
-    "travel all night",
-    "a long day of traveling",
-    "been on the road all day"
+    "thank God",
+    "what a relief",
+    "thank goodness for that"
    ]
   },
   {
    "w": "sorry for the trouble",
-   "pos": "sentence",
+   "pos": "expression",
    "ipa": "/ˈsɑːri fər ðə ˈtrʌbəl/",
-   "vi": "xin lỗi vì đã làm phiền",
-   "explain": "Xin lỗi vì đã gây rắc rối hoặc phiền phức cho người khác.",
-   "example": "Sorry for the trouble. I'll fix the booking right away.",
-   "exampleVi": "Xin lỗi vì đã làm phiền. Tôi sẽ sửa lại đơn đặt ngay.",
+   "vi": "xin lỗi đã làm phiền",
+   "explain": "Xin lỗi vì gây rắc rối hoặc bất tiện cho người khác.",
+   "example": "Sorry for the trouble, Linh.",
+   "exampleVi": "Xin lỗi đã làm phiền chị, Linh.",
    "collocations": [
+    "sorry for the inconvenience",
     "sorry to trouble you",
-    "no trouble at all",
-    "go to a lot of trouble"
+    "no trouble at all"
+   ]
+  },
+  {
+   "w": "I can imagine.",
+   "pos": "response",
+   "ipa": "/aɪ kən ɪˈmædʒɪn/",
+   "vi": "Tôi hiểu mà.",
+   "explain": "Thể hiện sự đồng cảm khi người kia kể chuyện mệt mỏi, khó khăn.",
+   "example": "I can imagine.",
+   "exampleVi": "Tôi hiểu mà.",
+   "collocations": [
+    "I can only imagine",
+    "I bet",
+    "that must be hard"
    ]
   },
   {
    "w": "help yourselves",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/help jʊrˈselvz/",
    "vi": "cứ tự nhiên dùng",
-   "explain": "Mời nhiều người tự lấy đồ ăn, thức uống mà không cần hỏi.",
-   "example": "There's coffee and cake on the table, so help yourselves.",
-   "exampleVi": "Có cà phê với bánh trên bàn, mọi người cứ tự nhiên nhé.",
+   "explain": "Mời người khác tự lấy đồ ăn uống; nói với một người là 'help yourself'.",
+   "example": "Please help yourselves.",
+   "exampleVi": "Cả nhà cứ tự nhiên dùng nhé.",
    "collocations": [
+    "help yourself to coffee",
     "help yourself",
-    "help yourself to a drink",
-    "please, help yourselves"
+    "make yourself at home"
    ]
   },
   {
-   "w": "these things happen",
-   "pos": "sentence",
+   "w": "These things happen.",
+   "pos": "expression",
    "ipa": "/ðiːz θɪŋz ˈhæpən/",
-   "vi": "chuyện thường thôi",
-   "explain": "Câu an ủi, cho người kia biết lỗi nhỏ đó không có gì nghiêm trọng.",
-   "example": "Don't worry about the broken glass. These things happen.",
-   "exampleVi": "Đừng lo vụ cái ly vỡ. Chuyện thường thôi mà.",
+   "vi": "Chuyện thường thôi mà.",
+   "explain": "Trấn an người đang xin lỗi rằng lỗi đó bình thường, không sao.",
+   "example": "These things happen.",
+   "exampleVi": "Chuyện thường thôi mà.",
    "collocations": [
     "it happens",
-    "it's not the end of the world",
+    "don't worry about it",
     "no harm done"
    ]
   }

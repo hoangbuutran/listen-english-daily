@@ -122,115 +122,193 @@
  ],
  "vocab": [
   {
-   "w": "How was your weekend",
-   "pos": "expression",
-   "ipa": "/haʊ wʌz jʊr ˈwiːkend/",
-   "vi": "cuối tuần của bạn thế nào?",
-   "explain": "Câu hỏi xã giao rất phổ biến vào sáng thứ Hai ở chỗ làm hoặc trường học.",
-   "example": "Hi, Anna! How was your weekend?",
-   "exampleVi": "Chào Anna! Cuối tuần của bạn thế nào?",
+   "w": "weekend",
+   "pos": "noun",
+   "ipa": "/ˈwiːkend/",
+   "vi": "cuối tuần",
+   "explain": "Thứ Bảy và Chủ nhật; người Mỹ nói \"on the weekend\", người Anh nói \"at the weekend\".",
+   "example": "How was your weekend?",
+   "exampleVi": "Cuối tuần của bạn thế nào?",
    "collocations": [
-    "how was your weekend",
-    "how was your day",
-    "how was the trip"
+    "on the weekend",
+    "the whole weekend",
+    "a long weekend"
+   ]
+  },
+  {
+   "w": "catch",
+   "pos": "verb",
+   "ipa": "/kætʃ/",
+   "vi": "bắt được (cá)",
+   "explain": "Nghĩa chung là bắt, chụp; quá khứ là \"caught\" /kɔːt/.",
+   "example": "Did you catch anything?",
+   "exampleVi": "Có bắt được con nào không?",
+   "collocations": [
+    "catch a fish",
+    "catch a bus",
+    "catch a cold"
+   ]
+  },
+  {
+   "w": "lake",
+   "pos": "noun",
+   "ipa": "/leɪk/",
+   "vi": "hồ",
+   "explain": "Hồ nước tự nhiên lớn; ao nhỏ là \"pond\".",
+   "example": "We sat by the lake for six hours.",
+   "exampleVi": "Hai bố con ngồi bên hồ sáu tiếng.",
+   "collocations": [
+    "by the lake",
+    "a big lake",
+    "swim in the lake"
+   ]
+  },
+  {
+   "w": "quiet",
+   "pos": "adjective",
+   "ipa": "/ˈkwaɪət/",
+   "vi": "yên tĩnh",
+   "explain": "Đừng nhầm với \"quite\" /kwaɪt/ (khá).",
+   "example": "Yes, but it was quiet.",
+   "exampleVi": "Ừ, nhưng yên tĩnh lắm.",
+   "collocations": [
+    "quiet place",
+    "keep quiet",
+    "nice and quiet"
+   ]
+  },
+  {
+   "w": "actually",
+   "pos": "adverb",
+   "ipa": "/ˈæktʃuəli/",
+   "vi": "thật ra, hóa ra",
+   "explain": "Dùng khi nói điều hơi bất ngờ hoặc khác với dự đoán; không có nghĩa \"hiện tại\".",
+   "example": "That sounds nice, actually.",
+   "exampleVi": "Nghe cũng thích đấy chứ.",
+   "collocations": [
+    "actually, I",
+    "it's actually nice",
+    "what actually happened"
+   ]
+  },
+  {
+   "w": "flat",
+   "pos": "noun",
+   "ipa": "/flæt/",
+   "vi": "căn hộ",
+   "explain": "Tiếng Anh-Anh; tiếng Anh-Mỹ dùng \"apartment\".",
+   "example": "Not much, just cleaning my flat.",
+   "exampleVi": "Không có gì nhiều, chỉ dọn căn hộ thôi.",
+   "collocations": [
+    "clean my flat",
+    "a small flat",
+    "share a flat"
+   ]
+  },
+  {
+   "w": "sunburned",
+   "pos": "adjective",
+   "ipa": "/ˈsʌnbɜːrnd/",
+   "vi": "bị cháy nắng",
+   "explain": "Thường đi với \"get\": \"get sunburned\" = bị cháy nắng.",
+   "example": "I caught nothing and got sunburned.",
+   "exampleVi": "Mình chẳng câu được gì mà còn bị cháy nắng.",
+   "collocations": [
+    "get sunburned",
+    "sunburn",
+    "badly sunburned"
+   ]
+  },
+  {
+   "w": "How was your weekend",
+   "pos": "sentence pattern",
+   "ipa": "/ˌhaʊ wəz jʊr ˈwiːkend/",
+   "vi": "cuối tuần của bạn thế nào?",
+   "explain": "Câu mở đầu quen thuộc vào sáng thứ Hai ở trường, chỗ làm.",
+   "example": "How was your weekend?",
+   "exampleVi": "Cuối tuần của bạn thế nào?",
+   "collocations": [
+    "how was your day?",
+    "how was the trip?"
    ]
   },
   {
    "w": "went fishing",
-   "pos": "verb phrase",
-   "ipa": "/went ˈfɪʃɪŋ/",
+   "pos": "collocation",
+   "ipa": "/ˌwent ˈfɪʃɪŋ/",
    "vi": "đã đi câu cá",
-   "explain": "Go + V-ing dùng cho hoạt động giải trí: go fishing, go shopping, go swimming.",
-   "example": "My grandpa and I went fishing on Saturday.",
-   "exampleVi": "Thứ Bảy mình với ông đi câu cá.",
+   "explain": "Mẫu \"go + V-ing\" cho hoạt động giải trí: go fishing, go swimming.",
+   "example": "I went fishing with my dad.",
+   "exampleVi": "Mình đi câu cá với bố.",
    "collocations": [
     "go fishing",
     "go swimming",
-    "go shopping"
+    "go camping"
    ]
   },
   {
-   "w": "Oh, that's too bad",
-   "pos": "expression",
-   "ipa": "/oʊ ðæts tuː bæd/",
-   "vi": "ôi, tiếc quá",
-   "explain": "Câu đáp khi nghe một chuyện không may nhỏ.",
-   "example": "The concert was cancelled? Oh, that's too bad.",
-   "exampleVi": "Buổi hoà nhạc bị huỷ à? Ôi, tiếc quá.",
+   "w": "Nothing at all",
+   "pos": "response",
+   "ipa": "/ˌnʌθɪŋ ət ˈɔːl/",
+   "vi": "chẳng được gì cả",
+   "explain": "\"At all\" nhấn mạnh ý phủ định: hoàn toàn không.",
+   "example": "Nothing at all.",
+   "exampleVi": "Chẳng được gì cả.",
    "collocations": [
-    "that's too bad",
-    "what a shame",
-    "oh no"
+    "not at all",
+    "nothing at all happened"
    ]
   },
   {
-   "w": "That sounds nice",
-   "pos": "expression",
-   "ipa": "/ðæt saʊndz naɪs/",
-   "vi": "nghe thích đấy",
-   "explain": "Câu đáp khi người khác kể một chuyện dễ chịu.",
-   "example": "You had breakfast in the garden? That sounds nice.",
-   "exampleVi": "Bạn ăn sáng ngoài vườn à? Nghe thích đấy.",
+   "w": "that's too bad",
+   "pos": "response",
+   "ipa": "/ˌðæts tuː ˈbæd/",
+   "vi": "tiếc quá",
+   "explain": "Đáp lại khi người khác kể chuyện không may.",
+   "example": "Oh, that's too bad.",
+   "exampleVi": "Ôi, tiếc quá.",
    "collocations": [
-    "that sounds nice",
-    "sounds fun",
-    "sounds relaxing"
+    "oh, that's too bad",
+    "that's a shame"
    ]
   },
   {
    "w": "What about you",
    "pos": "expression",
-   "ipa": "/wʌt əˈbaʊt juː/",
+   "ipa": "/ˌwʌt əˈbaʊt ˈjuː/",
    "vi": "còn bạn thì sao?",
-   "explain": "Hỏi lại người kia cùng câu hỏi để cuộc trò chuyện tiếp tục.",
-   "example": "I'm from Hanoi. What about you?",
-   "exampleVi": "Mình đến từ Hà Nội. Còn bạn thì sao?",
+   "explain": "Hỏi ngược lại người kia sau khi mình đã kể.",
+   "example": "What about you?",
+   "exampleVi": "Còn bạn thì sao?",
    "collocations": [
-    "what about you",
-    "how about you",
+    "how about you?",
     "and you?"
    ]
   },
   {
-   "w": "Not much, just",
-   "pos": "expression",
-   "ipa": "/nɑːt mʌtʃ dʒʌst/",
-   "vi": "không có gì nhiều, chỉ...",
-   "explain": "Câu trả lời khiêm tốn khi cuối tuần hay ngày của mình bình thường.",
-   "example": "What did you do yesterday? Not much, just watched TV.",
-   "exampleVi": "Hôm qua bạn làm gì? Không có gì nhiều, chỉ xem TV thôi.",
+   "w": "Not much",
+   "pos": "response",
+   "ipa": "/ˌnɑːt ˈmʌtʃ/",
+   "vi": "không có gì nhiều",
+   "explain": "Trả lời câu hỏi \"bạn đã làm gì\" khi không có gì đặc biệt.",
+   "example": "Not much, just cleaning my flat.",
+   "exampleVi": "Không có gì nhiều, chỉ dọn căn hộ thôi.",
    "collocations": [
-    "not much, just...",
-    "nothing special",
-    "just relaxing"
-   ]
-  },
-  {
-   "w": "Anything fun",
-   "pos": "expression",
-   "ipa": "/ˈeniθɪŋ fʌn/",
-   "vi": "có gì vui không?",
-   "explain": "Câu hỏi ngắn để người kia kể thêm.",
-   "example": "You went to the city? Anything fun?",
-   "exampleVi": "Bạn lên thành phố à? Có gì vui không?",
-   "collocations": [
-    "anything fun?",
-    "anything new?",
-    "anything interesting?"
+    "not much, just",
+    "not much happening"
    ]
   },
   {
    "w": "Lucky you",
    "pos": "expression",
-   "ipa": "/ˈlʌki juː/",
-   "vi": "sướng thế, may thế",
-   "explain": "Câu nói vui khi người khác gặp may.",
-   "example": "You won free movie tickets? Lucky you!",
-   "exampleVi": "Bạn trúng vé xem phim miễn phí à? Sướng thế!",
+   "ipa": "/ˌlʌki ˈjuː/",
+   "vi": "sướng thế, may cho bạn",
+   "explain": "Nói khi người khác gặp may; đôi khi kèm chút ghen tị vui vẻ.",
+   "example": "Lucky you!",
+   "exampleVi": "Sướng thế!",
    "collocations": [
-    "lucky you",
-    "you're so lucky",
-    "what luck"
+    "lucky me",
+    "you're so lucky"
    ]
   }
  ],

@@ -131,17 +131,129 @@
  ],
  "vocab": [
   {
-   "w": "flagged",
-   "pos": "verb (past)",
-   "ipa": "/flæɡd/",
-   "vi": "đánh dấu là có vấn đề",
-   "explain": "Công cụ hoặc người review đánh dấu một chỗ cần chú ý vì có thể có lỗi.",
-   "example": "The linter flagged three unused imports in my pull request.",
-   "exampleVi": "Linter đã đánh dấu ba import không dùng trong pull request của mình.",
+   "w": "flag",
+   "pos": "verb",
+   "ipa": "/flæɡ/",
+   "vi": "flag, đánh dấu là có vấn đề",
+   "explain": "Công cụ hay người review 'flag' một chỗ để cảnh báo cần xem lại; dev Việt hay giữ nguyên 'flag'.",
+   "example": "Peter, the security scan flagged your order search endpoint last night.",
+   "exampleVi": "Peter, tối qua công cụ quét bảo mật đã flag cái endpoint tìm kiếm order của em.",
    "collocations": [
     "flag an issue",
-    "get flagged by",
-    "flag something for review"
+    "get flagged",
+    "flag it for review"
+   ]
+  },
+  {
+   "w": "append",
+   "pos": "verb",
+   "ipa": "/əˈpend/",
+   "vi": "nối thêm vào cuối",
+   "explain": "Thêm chuỗi, phần tử hay dòng vào cuối; nối input vào SQL là nguồn gốc của SQL injection.",
+   "example": "The front end sends a field name, like total, and I just append it after ORDER BY.",
+   "exampleVi": "Frontend gửi lên tên field, ví dụ total, và em chỉ việc nối nó vào sau ORDER BY.",
+   "collocations": [
+    "append to a string",
+    "append a row",
+    "append-only log"
+   ]
+  },
+  {
+   "w": "placeholder",
+   "pos": "noun",
+   "ipa": "/ˈpleɪshoʊldər/",
+   "vi": "placeholder, chỗ giữ chỗ cho tham số trong câu SQL",
+   "explain": "Dấu ? hoặc :name trong prepared statement; chỉ thay được giá trị, không thay được tên cột.",
+   "example": "Placeholders only work for values.",
+   "exampleVi": "Placeholder chỉ dùng được cho giá trị.",
+   "collocations": [
+    "bind a placeholder",
+    "named placeholder",
+    "prepared statement"
+   ]
+  },
+  {
+   "w": "escape",
+   "pos": "verb",
+   "ipa": "/ɪˈskeɪp/",
+   "vi": "escape, thêm ký tự thoát cho ký tự đặc biệt",
+   "explain": "Trong lập trình là xử lý dấu nháy, ký tự đặc biệt để không bị hiểu sai; nghĩa thường là trốn thoát.",
+   "example": "Should I escape the quotes in the input?",
+   "exampleVi": "Em có nên escape mấy dấu nháy trong input không?",
+   "collocations": [
+    "escape the quotes",
+    "escape characters",
+    "HTML escaping"
+   ]
+  },
+  {
+   "w": "allow-list",
+   "pos": "noun",
+   "ipa": "/əˈlaʊ lɪst/",
+   "vi": "allow-list, danh sách giá trị được phép",
+   "explain": "Chỉ chấp nhận những giá trị đã liệt kê sẵn; an toàn hơn cách chặn giá trị xấu (deny-list).",
+   "example": "Use an allow-list: map each allowed sort key to a fixed column in code.",
+   "exampleVi": "Dùng allow-list đi: map từng sort key mà client được phép gửi sang một tên cột cố định trong code.",
+   "collocations": [
+    "use an allow-list",
+    "deny-list",
+    "allowed values"
+   ]
+  },
+  {
+   "w": "silently",
+   "pos": "adverb",
+   "ipa": "/ˈsaɪləntli/",
+   "vi": "âm thầm, không báo lỗi",
+   "explain": "Dùng khi hệ thống bỏ qua hay đổi hành vi mà không log, không báo, khiến lỗi khó phát hiện.",
+   "example": "Don't silently fall back to a default, or nobody will notice the attack.",
+   "exampleVi": "Đừng âm thầm quay về sort mặc định, không thì sẽ chẳng ai nhận ra có tấn công.",
+   "collocations": [
+    "fail silently",
+    "silently ignore",
+    "silently drop"
+   ]
+  },
+  {
+   "w": "concatenate",
+   "pos": "verb",
+   "ipa": "/kənˈkætəneɪt/",
+   "vi": "nối chuỗi",
+   "explain": "Thuật ngữ ghép các chuỗi lại với nhau; tạo SQL bằng cách nối input là thói quen nguy hiểm.",
+   "example": "The keyword search also builds a LIKE condition by concatenating percent signs around the input.",
+   "exampleVi": "Phần tìm theo từ khóa cũng tạo điều kiện LIKE bằng cách nối dấu phần trăm vào hai đầu input.",
+   "collocations": [
+    "concatenate strings",
+    "string concatenation",
+    "concatenate input"
+   ]
+  },
+  {
+   "w": "nasty",
+   "pos": "adjective",
+   "ipa": "/ˈnæsti/",
+   "vi": "độc hại, nguy hiểm (giá trị đầu vào)",
+   "explain": "Khẩu ngữ chỉ thứ xấu, khó chịu; trong test là input cố tình gây hại.",
+   "example": "And I'll add a test that sends a nasty sort value and expects a 400.",
+   "exampleVi": "Em cũng sẽ thêm một test gửi giá trị sort độc hại và kỳ vọng nhận về 400.",
+   "collocations": [
+    "a nasty bug",
+    "nasty input",
+    "a nasty surprise"
+   ]
+  },
+  {
+   "w": "by default",
+   "pos": "phrase",
+   "ipa": "/baɪ dɪˈfɔːlt/",
+   "vi": "mặc định",
+   "explain": "Nói về hành vi khi không cấu hình gì thêm.",
+   "example": "Isn't that safe by default?",
+   "exampleVi": "Vậy không phải mặc định là an toàn sao chị?",
+   "collocations": [
+    "safe by default",
+    "enabled by default",
+    "default value"
    ]
   },
   {
@@ -149,110 +261,83 @@
    "pos": "phrase",
    "ipa": "/streɪt ˈɪntuː/",
    "vi": "thẳng vào, trực tiếp vào",
-   "explain": "Đưa một thứ vào nơi khác mà không qua bước kiểm tra hay xử lý nào.",
-   "example": "Never pass user input straight into a shell command.",
-   "exampleVi": "Đừng bao giờ đưa input của người dùng thẳng vào một lệnh shell.",
+   "explain": "Nhấn mạnh việc đưa dữ liệu vào không qua bước kiểm tra nào.",
+   "example": "You put the sort column straight into the string.",
+   "exampleVi": "Em lấy tên cột sort từ request rồi nhét thẳng vào chuỗi SQL.",
    "collocations": [
+    "straight into the query",
     "go straight into",
-    "write straight into",
-    "copy straight into"
+    "straight to production"
    ]
   },
   {
-   "w": "placeholder",
-   "pos": "noun",
-   "ipa": "/ˈpleɪsˌhoʊldər/",
-   "vi": "chỗ giữ chỗ cho tham số trong câu SQL",
-   "explain": "Ký hiệu trong câu lệnh SQL, ví dụ dấu chấm hỏi, sẽ được driver thay bằng giá trị một cách an toàn.",
-   "example": "Each question mark in the statement is a placeholder for one value.",
-   "exampleVi": "Mỗi dấu chấm hỏi trong câu lệnh là một placeholder cho một giá trị.",
+   "w": "What's the fix?",
+   "pos": "expression",
+   "ipa": "/wʌts ðə fɪks/",
+   "vi": "Vậy sửa thế nào?",
+   "explain": "Câu hỏi ngắn khi đã hiểu lỗi và muốn biết cách khắc phục.",
+   "example": "So what's the fix?",
+   "exampleVi": "Vậy sửa sao chị?",
    "collocations": [
-    "named placeholder",
-    "bind a value to a placeholder",
-    "use placeholders"
+    "what's the fix",
+    "a quick fix",
+    "the proper fix"
    ]
   },
   {
-   "w": "allow-list",
-   "pos": "noun",
-   "ipa": "/əˈlaʊ lɪst/",
-   "vi": "danh sách cho phép",
-   "explain": "Danh sách cố định các giá trị hợp lệ; mọi thứ không có trong danh sách đều bị từ chối.",
-   "example": "We keep an allow-list of file types that users can upload.",
-   "exampleVi": "Tụi mình giữ một danh sách cho phép các loại file mà người dùng được upload.",
+   "w": "easy to get wrong",
+   "pos": "collocation",
+   "ipa": "/ˈiːzi tə ɡet rɔːŋ/",
+   "vi": "rất dễ làm sai",
+   "explain": "'get something wrong' là làm sai; cụm này hay dùng để khuyên tránh một cách làm rủi ro.",
+   "example": "It's easy to get wrong.",
+   "exampleVi": "Rất dễ làm sai.",
    "collocations": [
-    "an allow-list of",
-    "check against an allow-list",
-    "add to the allow-list"
+    "easy to get wrong",
+    "get it right",
+    "hard to get right"
    ]
   },
   {
    "w": "fall back to",
    "pos": "phrasal verb",
    "ipa": "/fɔːl bæk tuː/",
-   "vi": "quay về dùng (phương án dự phòng)",
-   "explain": "Dùng một lựa chọn mặc định hoặc dự phòng khi lựa chọn chính không dùng được.",
-   "example": "If the config value is missing, the service will fall back to a timeout of two seconds.",
-   "exampleVi": "Nếu thiếu giá trị cấu hình, service sẽ quay về dùng timeout hai giây.",
+   "vi": "quay về dùng (giá trị hoặc phương án dự phòng)",
+   "explain": "Khi cách chính không dùng được thì dùng cách dự phòng; danh từ là 'fallback'.",
+   "example": "Don't silently fall back to a default, or nobody will notice the attack.",
+   "exampleVi": "Đừng âm thầm quay về sort mặc định, không thì sẽ chẳng ai nhận ra có tấn công.",
    "collocations": [
     "fall back to a default",
-    "silently fall back",
-    "fall back to the cache"
-   ]
-  },
-  {
-   "w": "concatenating",
-   "pos": "verb (-ing)",
-   "ipa": "/kənˈkætəneɪtɪŋ/",
-   "vi": "nối chuỗi",
-   "explain": "Ghép nhiều chuỗi lại thành một chuỗi; nối input vào câu SQL là nguyên nhân phổ biến của SQL injection.",
-   "example": "Concatenating strings inside a loop can be slow, so use a StringBuilder.",
-   "exampleVi": "Nối chuỗi trong vòng lặp có thể chậm, nên hãy dùng StringBuilder.",
-   "collocations": [
-    "concatenate strings",
-    "concatenate user input",
-    "avoid concatenating"
-   ]
-  },
-  {
-   "w": "schema owner",
-   "pos": "noun phrase",
-   "ipa": "/ˈskiːmə ˈoʊnər/",
-   "vi": "user sở hữu schema",
-   "explain": "Tài khoản database sở hữu các bảng, có quyền tạo, sửa và xóa chúng.",
-   "example": "Only the migration job should connect as the schema owner.",
-   "exampleVi": "Chỉ job migration mới nên kết nối bằng user sở hữu schema.",
-   "collocations": [
-    "connect as the schema owner",
-    "schema owner privileges"
+    "fallback value",
+    "fall back on"
    ]
   },
   {
    "w": "least privilege",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/liːst ˈprɪvəlɪdʒ/",
-   "vi": "nguyên tắc quyền tối thiểu",
-   "explain": "Mỗi tài khoản hay thành phần chỉ được cấp đúng những quyền nó cần để làm việc.",
-   "example": "Following least privilege, the reporting service only gets read access.",
-   "exampleVi": "Theo nguyên tắc quyền tối thiểu, service báo cáo chỉ được quyền đọc.",
+   "vi": "least privilege, nguyên tắc quyền tối thiểu",
+   "explain": "Mỗi user hay service chỉ được cấp đúng quyền cần thiết, để giảm thiệt hại khi bị tấn công.",
+   "example": "That breaks least privilege.",
+   "exampleVi": "Vậy là vi phạm nguyên tắc least privilege.",
    "collocations": [
-    "the principle of least privilege",
-    "apply least privilege",
+    "principle of least privilege",
+    "grant minimal permissions",
     "break least privilege"
    ]
   },
   {
-   "w": "nasty",
-   "pos": "adjective",
-   "ipa": "/ˈnæsti/",
-   "vi": "độc hại, khó chịu",
-   "explain": "Ở đây là giá trị đầu vào cố tình được tạo ra để tấn công hoặc làm hỏng hệ thống.",
-   "example": "QA keeps a list of nasty inputs, like emoji and very long strings.",
-   "exampleVi": "QA có một danh sách các input oái oăm, như emoji và chuỗi rất dài.",
+   "w": "rerun the scan",
+   "pos": "collocation",
+   "ipa": "/ˌriːˈrʌn ðə skæn/",
+   "vi": "chạy lại scan",
+   "explain": "'re-' + động từ là làm lại; hay dùng sau khi sửa lỗi để xác nhận.",
+   "example": "Push the fix today, and let's rerun the scan before Thursday's release.",
+   "exampleVi": "Em push bản sửa trong hôm nay, rồi mình chạy lại scan trước bản release thứ Năm nhé.",
    "collocations": [
-    "a nasty bug",
-    "nasty input",
-    "a nasty surprise"
+    "rerun the scan",
+    "rerun the tests",
+    "push the fix"
    ]
   }
  ],

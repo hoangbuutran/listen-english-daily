@@ -141,142 +141,213 @@
  ],
  "vocab": [
   {
-   "w": "took out",
-   "pos": "phrasal verb (past)",
-   "ipa": "/tʊk aʊt/",
-   "vi": "làm sập, đánh sập",
-   "explain": "Khiến một hệ thống hay chức năng ngừng hoạt động.",
-   "example": "A bad config push took out the payment API for ten minutes.",
-   "exampleVi": "Một lần đẩy config lỗi đã làm sập API thanh toán mười phút.",
+   "w": "incident",
+   "pos": "noun",
+   "ipa": "/ˈɪnsɪdənt/",
+   "vi": "sự cố",
+   "explain": "Sự cố hệ thống ảnh hưởng người dùng; đi kèm postmortem, on-call, incident report.",
+   "example": "Minh, let's go over Saturday's incident before the postmortem.",
+   "exampleVi": "Minh, mình xem lại sự cố hôm thứ Bảy trước buổi postmortem nhé.",
    "collocations": [
-    "take out a service",
-    "take out the whole cluster",
-    "be taken out by"
+    "a production incident",
+    "incident report",
+    "handle an incident"
    ]
   },
   {
    "w": "dependency",
    "pos": "noun",
    "ipa": "/dɪˈpendənsi/",
-   "vi": "dịch vụ/thành phần phụ thuộc",
-   "explain": "Một service hay hệ thống bên ngoài mà service của mình cần gọi để hoạt động.",
-   "example": "Every external dependency should have its own timeout.",
-   "exampleVi": "Mọi dependency bên ngoài đều nên có timeout riêng.",
+   "vi": "dependency, dịch vụ hoặc thành phần mình phụ thuộc",
+   "explain": "Có thể là service bên ngoài hay thư viện; dev Việt giữ nguyên từ này.",
+   "example": "So one slow dependency took out pages that don't even need it.",
+   "exampleVi": "Vậy là một dependency chậm đã kéo sập cả những trang không hề cần đến nó.",
    "collocations": [
-    "slow dependency",
+    "a slow dependency",
     "external dependency",
-    "downstream dependency"
+    "dependency failure"
    ]
   },
   {
-   "w": "slow-call threshold",
-   "pos": "noun phrase",
-   "ipa": "/sloʊ kɔːl ˈθreʃhoʊld/",
-   "vi": "ngưỡng call chậm",
-   "explain": "Thời gian mà vượt quá thì một call bị circuit breaker tính là chậm.",
-   "example": "We lowered the slow-call threshold after users complained about checkout.",
-   "exampleVi": "Tụi mình hạ ngưỡng call chậm sau khi người dùng phàn nàn về checkout.",
+   "w": "draft",
+   "pos": "adjective",
+   "ipa": "/dræft/",
+   "vi": "nháp",
+   "explain": "Bản chưa hoàn chỉnh để góp ý; cũng là động từ 'draft a plan' (soạn).",
+   "example": "You've got a draft config?",
+   "exampleVi": "Em có bản config nháp chưa?",
    "collocations": [
-    "set the slow-call threshold",
-    "exceed the slow-call threshold"
+    "a draft config",
+    "first draft",
+    "draft PR"
+   ]
+  },
+  {
+   "w": "outage",
+   "pos": "noun",
+   "ipa": "/ˈaʊtɪdʒ/",
+   "vi": "sự cố ngừng hoạt động",
+   "explain": "Thời gian dịch vụ không dùng được; hẹp hơn 'incident'.",
+   "example": "If the provider returns a 400 because a customer typed a bad postcode, that's not their outage.",
+   "exampleVi": "Nếu bên provider trả về 400 vì khách nhập sai mã bưu chính, thì đó đâu phải sự cố của họ.",
+   "collocations": [
+    "a partial outage",
+    "cause an outage",
+    "outage window"
    ]
   },
   {
    "w": "fallback",
    "pos": "noun",
    "ipa": "/ˈfɔːlbæk/",
-   "vi": "phương án dự phòng",
-   "explain": "Kết quả thay thế được trả về khi call chính thất bại hoặc bị chặn.",
-   "example": "If the recommendation service fails, the fallback shows best sellers.",
-   "exampleVi": "Nếu service gợi ý bị lỗi, phương án dự phòng sẽ hiển thị các sản phẩm bán chạy.",
+   "vi": "fallback, phương án dự phòng",
+   "explain": "Giá trị hay cách xử lý thay thế khi cách chính lỗi; động từ là 'fall back'.",
+   "example": "The fallback method returns a flat rate based on the parcel weight.",
+   "exampleVi": "Fallback method trả về một mức phí cố định dựa trên cân nặng của gói hàng.",
    "collocations": [
     "fallback method",
     "fallback value",
-    "return a fallback"
-   ]
-  },
-  {
-   "w": "flat rate",
-   "pos": "noun phrase",
-   "ipa": "/flæt reɪt/",
-   "vi": "mức phí cố định",
-   "explain": "Một mức giá giống nhau, không phụ thuộc chi tiết cụ thể.",
-   "example": "During the outage we charged a flat rate for all deliveries.",
-   "exampleVi": "Trong lúc sự cố, tụi mình tính một mức phí cố định cho mọi đơn giao hàng.",
-   "collocations": [
-    "charge a flat rate",
-    "flat rate shipping",
-    "a flat rate of"
-   ]
-  },
-  {
-   "w": "absorb the difference",
-   "pos": "verb phrase",
-   "ipa": "/əbˈzɔːrb ðə ˈdɪfərəns/",
-   "vi": "chịu phần chênh lệch",
-   "explain": "Công ty tự gánh khoản tiền chênh lệch thay vì tính thêm cho khách.",
-   "example": "If the courier raises prices, we'll absorb the difference this month.",
-   "exampleVi": "Nếu bên giao hàng tăng giá, tháng này tụi mình sẽ chịu phần chênh lệch.",
-   "collocations": [
-    "absorb the cost",
-    "absorb the difference",
-    "absorb the loss"
+    "fall back to"
    ]
   },
   {
    "w": "half-open",
    "pos": "adjective",
    "ipa": "/ˌhæf ˈoʊpən/",
-   "vi": "trạng thái nửa mở",
-   "explain": "Trạng thái của circuit breaker cho một số call thử đi qua để kiểm tra dependency đã hồi phục chưa.",
-   "example": "In the half-open state, only a few requests reach the payment service.",
-   "exampleVi": "Ở trạng thái nửa mở, chỉ vài request được đi tới service thanh toán.",
+   "vi": "half-open, trạng thái nửa mở của circuit breaker",
+   "explain": "Breaker cho vài call thử đi qua để xem dependency đã hồi phục chưa.",
+   "example": "Thirty seconds, then it goes half-open and lets five trial calls through.",
+   "exampleVi": "Ba mươi giây, sau đó chuyển sang half-open và cho năm call thử đi qua.",
    "collocations": [
-    "go half-open",
     "half-open state",
-    "trial calls in half-open"
+    "go half-open",
+    "open and closed"
+   ]
+  },
+  {
+   "w": "hang",
+   "pos": "verb",
+   "ipa": "/hæŋ/",
+   "vi": "treo (chờ mãi không trả về)",
+   "explain": "Request, chương trình đứng yên không phản hồi; khác 'crash' là chết hẳn.",
+   "example": "Without a client timeout, the first calls still hang for twenty seconds before it opens.",
+   "exampleVi": "Nếu client không có timeout, những call đầu tiên vẫn treo hai mươi giây trước khi breaker mở.",
+   "collocations": [
+    "the call hangs",
+    "the app hung",
+    "hang forever"
+   ]
+  },
+  {
+   "w": "went down with it",
+   "pos": "phrase",
+   "ipa": "/went daʊn wɪð ɪt/",
+   "vi": "sập theo",
+   "explain": "'go down' là sập; 'with it' nhấn mạnh bị kéo theo một thứ khác.",
+   "example": "The shipping rate provider slowed down, and our whole checkout went down with it.",
+   "exampleVi": "Bên cung cấp giá vận chuyển bị chậm, và toàn bộ checkout của mình sập theo.",
+   "collocations": [
+    "go down",
+    "go down with it",
+    "take down"
+   ]
+  },
+  {
+   "w": "took out",
+   "pos": "phrasal verb",
+   "ipa": "/tʊk aʊt/",
+   "vi": "làm sập, đánh sập",
+   "explain": "Khẩu ngữ: 'take out' một hệ thống là làm nó ngừng hoạt động; nghĩa khác là lấy ra, mua mang về.",
+   "example": "So one slow dependency took out pages that don't even need it.",
+   "exampleVi": "Vậy là một dependency chậm đã kéo sập cả những trang không hề cần đến nó.",
+   "collocations": [
+    "take out the site",
+    "take down",
+    "knock out"
+   ]
+  },
+  {
+   "w": "counts as a success",
+   "pos": "collocation",
+   "ipa": "/kaʊnts æz ə səkˈses/",
+   "vi": "được tính là thành công",
+   "explain": "'count as' là được xem như; hay dùng khi bàn tiêu chí đo đạc.",
+   "example": "The default slow-call threshold is sixty seconds, so a twenty-second call still counts as a success.",
+   "exampleVi": "Slow-call threshold mặc định là sáu mươi giây, nên một call hai mươi giây vẫn được tính là thành công.",
+   "collocations": [
+    "count as a failure",
+    "count as a success",
+    "what counts as"
+   ]
+  },
+  {
+   "w": "Good point.",
+   "pos": "response",
+   "ipa": "/ɡʊd pɔɪnt/",
+   "vi": "Ý hay ạ.",
+   "explain": "Ghi nhận ý kiến hợp lý của người khác trước khi điều chỉnh.",
+   "example": "Good point.",
+   "exampleVi": "Ý hay ạ.",
+   "collocations": [
+    "good point",
+    "fair point",
+    "that's a good point"
+   ]
+  },
+  {
+   "w": "absorb the difference",
+   "pos": "collocation",
+   "ipa": "/əbˈzɔːrb ðə ˈdɪfrəns/",
+   "vi": "chịu phần chênh lệch (chi phí)",
+   "explain": "Trong kinh doanh, 'absorb a cost' là tự gánh chi phí thay vì chuyển cho khách.",
+   "example": "Finance agreed to absorb the difference for those orders.",
+   "exampleVi": "Bên tài chính đã đồng ý chịu phần chênh lệch cho những đơn đó.",
+   "collocations": [
+    "absorb the cost",
+    "absorb the difference",
+    "cover the cost"
    ]
   },
   {
    "w": "the exact opposite",
-   "pos": "noun phrase",
-   "ipa": "/ðə ɪɡˈzækt ˈɑːpəzɪt/",
+   "pos": "collocation",
+   "ipa": "/ðiː ɪɡˈzækt ˈɑːpəzɪt/",
    "vi": "hoàn toàn ngược lại",
-   "explain": "Kết quả trái ngược hoàn toàn với mong muốn ban đầu.",
-   "example": "Adding more retries did the exact opposite of what we hoped.",
-   "exampleVi": "Thêm retry lại cho kết quả hoàn toàn ngược với điều tụi mình mong.",
+   "explain": "Nhấn mạnh kết quả trái ngược hẳn với mong muốn.",
+   "example": "Wow, that's the exact opposite of what we want.",
+   "exampleVi": "Trời, vậy là ngược hoàn toàn với điều mình muốn.",
    "collocations": [
-    "the exact opposite of",
-    "do the exact opposite",
+    "the exact opposite",
+    "the complete opposite",
     "quite the opposite"
    ]
   },
   {
    "w": "cut short",
    "pos": "phrasal verb",
-   "ipa": "/kʌt ʃɔːrt/",
+   "ipa": "/kʌt ˈʃɔːrt/",
    "vi": "cắt ngang, dừng sớm",
-   "explain": "Kết thúc một việc sớm hơn bình thường, trước khi nó tự xong.",
-   "example": "A timeout will cut short any request that takes longer than two seconds.",
-   "exampleVi": "Timeout sẽ cắt ngang mọi request chạy lâu hơn hai giây.",
+   "explain": "Kết thúc một việc trước khi nó tự xong (cuộc gọi, cuộc họp, chuyến đi).",
+   "example": "Also remember, the breaker doesn't cut short a call that's already slow.",
+   "exampleVi": "Nhớ thêm là breaker không cắt ngang một call đang chậm.",
    "collocations": [
-    "cut a call short",
+    "cut short a call",
     "cut the meeting short",
-    "be cut short"
+    "interrupt"
    ]
   },
   {
    "w": "roll it out",
    "pos": "phrasal verb",
    "ipa": "/roʊl ɪt aʊt/",
-   "vi": "triển khai dần",
-   "explain": "Đưa một thay đổi lên production, thường là từng bước.",
-   "example": "Let's roll it out to five percent of users first.",
-   "exampleVi": "Mình triển khai cho năm phần trăm người dùng trước nhé.",
+   "vi": "triển khai (lên production)",
+   "explain": "Đưa thay đổi ra cho người dùng, thường từng bước; danh từ 'rollout'.",
+   "example": "Show me the breaker opening and closing on the dashboard, and then we'll roll it out on Thursday.",
+   "exampleVi": "Cho chị xem breaker mở và đóng trên dashboard, rồi mình roll out vào thứ Năm.",
    "collocations": [
-    "roll it out gradually",
-    "roll out a feature",
-    "roll it out to production"
+    "roll it out",
+    "gradual rollout",
+    "roll back"
    ]
   }
  ],

@@ -139,143 +139,227 @@
  ],
  "vocab": [
   {
-   "w": "not feeling well",
-   "pos": "phrase",
-   "ipa": "/nɑːt ˌfiːlɪŋ ˈwel/",
-   "vi": "không được khỏe",
-   "explain": "Cách nói nhẹ nhàng, phổ biến khi báo mình bị ốm.",
-   "example": "Can we meet tomorrow instead? I'm not feeling well today.",
-   "exampleVi": "Mai mình gặp được không? Hôm nay mình không được khỏe.",
+   "w": "fever",
+   "pos": "noun",
+   "ipa": "/ˈfiːvər/",
+   "vi": "cơn sốt",
+   "explain": "'Have a fever' hoặc 'I've got a fever' là bị sốt; 'a high fever' là sốt cao.",
+   "example": "I've had a fever since last night.",
+   "exampleVi": "Em bị sốt từ tối qua.",
    "collocations": [
-    "I'm not feeling well",
-    "feel sick",
-    "feeling a bit under the weather"
+    "have a fever",
+    "a high fever",
+    "run a fever"
+   ]
+  },
+  {
+   "w": "barely",
+   "pos": "adverb",
+   "ipa": "/ˈberli/",
+   "vi": "gần như không, khó khăn lắm mới",
+   "explain": "Mang nghĩa phủ định; 'can barely + V' là gần như không làm nổi.",
+   "example": "I can barely get out of bed.",
+   "exampleVi": "Em gần như không dậy nổi.",
+   "collocations": [
+    "barely awake",
+    "can barely see",
+    "hardly"
+   ]
+  },
+  {
+   "w": "presentation",
+   "pos": "noun",
+   "ipa": "/ˌpriːzenˈteɪʃən/",
+   "vi": "buổi thuyết trình",
+   "explain": "Bài trình bày trước người nghe; 'do/give a presentation'.",
+   "example": "But the client presentation is at two, right?",
+   "exampleVi": "Nhưng buổi thuyết trình với khách hàng lúc hai giờ phải không?",
+   "collocations": [
+    "give a presentation",
+    "client presentation",
+    "presentation slides"
+   ]
+  },
+  {
+   "w": "timing",
+   "pos": "noun",
+   "ipa": "/ˈtaɪmɪŋ/",
+   "vi": "thời điểm, lúc (xảy ra)",
+   "explain": "'Terrible timing' là xảy ra đúng lúc tệ nhất; 'good timing' là đúng lúc.",
+   "example": "Terrible timing.",
+   "exampleVi": "Đúng lúc tệ quá.",
+   "collocations": [
+    "bad timing",
+    "perfect timing",
+    "timing is everything"
+   ]
+  },
+  {
+   "w": "slides",
+   "pos": "noun",
+   "ipa": "/slaɪdz/",
+   "vi": "các trang slide (trình chiếu)",
+   "explain": "Các trang trong bài trình chiếu; dân văn phòng Việt cũng nói 'slide'.",
+   "example": "The slides are done.",
+   "exampleVi": "Slide làm xong rồi.",
+   "collocations": [
+    "prepare the slides",
+    "the next slide",
+    "slide deck"
+   ]
+  },
+  {
+   "w": "tricky",
+   "pos": "adjective",
+   "ipa": "/ˈtrɪki/",
+   "vi": "khó, dễ gặp rắc rối",
+   "explain": "Khó xử lý, cần khéo léo; thân mật hơn 'difficult'.",
+   "example": "Anything tricky?",
+   "exampleVi": "Có gì khó không?",
+   "collocations": [
+    "a tricky question",
+    "a tricky situation",
+    "it's a bit tricky"
+   ]
+  },
+  {
+   "w": "discount",
+   "pos": "noun",
+   "ipa": "/ˈdɪskaʊnt/",
+   "vi": "giảm giá, chiết khấu",
+   "explain": "Khoản giảm giá; 'push for a discount' là ép đòi giảm giá.",
+   "example": "Karen will push for a discount.",
+   "exampleVi": "Chị Karen sẽ ép giảm giá đấy.",
+   "collocations": [
+    "get a discount",
+    "a ten percent discount",
+    "ask for a discount"
+   ]
+  },
+  {
+   "w": "not feeling well",
+   "pos": "expression",
+   "ipa": "/ˌnɑːt ˌfiːlɪŋ ˈwel/",
+   "vi": "không được khỏe",
+   "explain": "Cách nói lịch sự, phổ biến khi báo ốm; không cần nói rõ bệnh gì.",
+   "example": "Sorry, I'm not feeling well.",
+   "exampleVi": "Em xin lỗi, em không được khỏe.",
+   "collocations": [
+    "feel unwell",
+    "call in sick",
+    "under the weather"
    ]
   },
   {
    "w": "make it in",
    "pos": "phrasal verb",
    "ipa": "/ˌmeɪk ɪt ˈɪn/",
-   "vi": "đến chỗ làm được",
-   "explain": "\"Make it in\" là đến được văn phòng hay nơi làm việc.",
-   "example": "The roads are flooded. I don't think anyone can make it in today.",
-   "exampleVi": "Đường ngập hết. Chắc hôm nay không ai đến văn phòng được.",
+   "vi": "vào làm được, đến văn phòng được",
+   "explain": "'Make it in (to work)' là đến chỗ làm được; 'make it' là kịp đến/tham gia được.",
+   "example": "I don't think I can make it in today.",
+   "exampleVi": "Em nghĩ hôm nay em không vào làm được.",
    "collocations": [
-    "make it in today",
-    "make it to work",
-    "can't make it"
+    "make it to the meeting",
+    "can't make it",
+    "make it on time"
    ]
   },
   {
    "w": "get some rest",
-   "pos": "phrase",
+   "pos": "collocation",
    "ipa": "/ˌɡet səm ˈrest/",
    "vi": "nghỉ ngơi đi",
-   "explain": "Lời khuyên hay nói với người ốm hoặc mệt.",
-   "example": "You look tired. Go home and get some rest.",
-   "exampleVi": "Trông bạn mệt quá. Về nhà nghỉ ngơi đi.",
+   "explain": "Lời khuyên dành cho người ốm hoặc mệt.",
+   "example": "Then get some rest.",
+   "exampleVi": "Sau đó nghỉ ngơi đi.",
    "collocations": [
-    "get some rest",
+    "take a rest",
     "get some sleep",
-    "take it easy"
+    "feel better soon"
    ]
   },
   {
    "w": "Here's where things stand",
-   "pos": "phrase",
-   "ipa": "/ˈhɪrz ˌwer ˌθɪŋz ˈstænd/",
-   "vi": "tình hình hiện tại thế này",
-   "explain": "Câu mở đầu khi tóm tắt công việc đang ở giai đoạn nào, rất hay dùng khi bàn giao.",
-   "example": "Before you take over, here's where things stand with the move.",
-   "exampleVi": "Trước khi bạn tiếp quản, tình hình vụ chuyển văn phòng hiện thế này.",
+   "pos": "sentence pattern",
+   "ipa": "/ˌhɪrz ˌwer ˈθɪŋz ˌstænd/",
+   "vi": "Tình hình hiện tại thế này",
+   "explain": "Dùng khi bàn giao hoặc cập nhật tiến độ công việc; 'where things stand' là tình hình hiện tại.",
+   "example": "Here's where things stand.",
+   "exampleVi": "Tình hình thế này.",
    "collocations": [
-    "here's where things stand",
-    "where things stand now",
-    "bring someone up to speed"
+    "where do things stand?",
+    "a quick update",
+    "the current status"
    ]
   },
   {
    "w": "The one thing to watch out for is",
    "pos": "sentence pattern",
-   "ipa": "/ðə ˈwʌn ˌθɪŋ tə ˌwɑːtʃ ˈaʊt fɔːr ɪz/",
-   "vi": "điều duy nhất cần để ý là",
-   "explain": "Mẫu câu để chỉ ra rủi ro quan trọng nhất mà người kia cần chú ý.",
-   "example": "The recipe is easy. The one thing to watch out for is the oven temperature.",
-   "exampleVi": "Công thức dễ thôi. Điều duy nhất cần để ý là nhiệt độ lò.",
+   "ipa": "/ðə ˈwʌn ˌθɪŋ tə ˌwɑːtʃ ˈaʊt fər ɪz/",
+   "vi": "Điều duy nhất cần để ý là",
+   "explain": "Mẫu câu cảnh báo điểm cần chú ý nhất; 'watch out for' là cẩn thận với.",
+   "example": "The one thing to watch out for is the price.",
+   "exampleVi": "Điều duy nhất cần để ý là giá.",
    "collocations": [
-    "the one thing to watch out for",
     "watch out for",
+    "be careful with",
     "the main risk is"
    ]
   },
   {
-   "w": "push for a discount",
-   "pos": "phrase",
-   "ipa": "/ˌpʊʃ fər ə ˈdɪskaʊnt/",
-   "vi": "ép giảm giá",
-   "explain": "\"Push for\" là cố gắng đòi bằng được điều gì.",
-   "example": "If you buy ten, you can push for a discount.",
-   "exampleVi": "Nếu mua mười cái thì bạn có thể đòi giảm giá.",
+   "w": "push for",
+   "pos": "phrasal verb",
+   "ipa": "/ˈpʊʃ fɔːr/",
+   "vi": "ép đòi, cố đòi",
+   "explain": "Cố gắng thuyết phục hoặc gây áp lực để đạt được điều gì.",
+   "example": "Karen will push for a discount.",
+   "exampleVi": "Chị Karen sẽ ép giảm giá đấy.",
    "collocations": [
-    "push for a discount",
-    "ask for a discount",
-    "push for a decision"
+    "push for a decision",
+    "push for change",
+    "push hard for"
    ]
   },
   {
    "w": "get back to them",
    "pos": "phrasal verb",
    "ipa": "/ˌɡet ˈbæk tə ðəm/",
-   "vi": "trả lời lại họ",
-   "explain": "\"Get back to someone\" là liên lạc lại sau, thường để trả lời một câu hỏi.",
-   "example": "The customers asked about prices, so I need to get back to them today.",
-   "exampleVi": "Khách hỏi giá nên hôm nay tôi phải trả lời lại họ.",
+   "vi": "trả lời/phản hồi họ sau",
+   "explain": "Hứa phản hồi sau khi có thông tin; rất phổ biến trong công việc.",
+   "example": "Just say we'll get back to them by Friday.",
+   "exampleVi": "Chỉ cần nói bên mình sẽ trả lời họ trước thứ Sáu.",
    "collocations": [
-    "get back to you",
-    "get back to them by Friday",
-    "I'll get back to you on that"
+    "I'll get back to you",
+    "get back to me by Monday",
+    "follow up"
    ]
   },
   {
-   "w": "keep my phone on",
-   "pos": "phrase",
-   "ipa": "/ˌkiːp maɪ ˈfoʊn ɑːn/",
-   "vi": "để điện thoại mở",
-   "explain": "Hứa rằng mình vẫn liên lạc được nếu cần.",
-   "example": "I'm on holiday, but I'll keep my phone on for emergencies.",
-   "exampleVi": "Mình đang nghỉ phép, nhưng vẫn để điện thoại mở phòng khi có chuyện gấp.",
+   "w": "get stuck",
+   "pos": "collocation",
+   "ipa": "/ˌɡet ˈstʌk/",
+   "vi": "bị vướng, bí",
+   "explain": "Gặp khó khăn không biết xử lý tiếp; cũng là bị kẹt (xe, thang máy).",
+   "example": "I'll keep my phone on if you get stuck.",
+   "exampleVi": "Mình sẽ để điện thoại mở, nếu bạn bị vướng chỗ nào thì gọi.",
    "collocations": [
-    "keep my phone on",
-    "turn my phone off",
-    "be reachable"
-   ]
-  },
-  {
-   "w": "Don't worry about it",
-   "pos": "phrase",
-   "ipa": "/doʊnt ˈwɜːri əˌbaʊt ɪt/",
-   "vi": "đừng lo chuyện đó",
-   "explain": "Câu trấn an khi người kia thấy áy náy hay lo lắng.",
-   "example": "You forgot the milk? Don't worry about it. I'll get some.",
-   "exampleVi": "Bạn quên mua sữa à? Đừng lo. Mình sẽ đi mua.",
-   "collocations": [
-    "don't worry about it",
-    "no worries",
-    "it's fine"
+    "get stuck on a problem",
+    "stuck in traffic",
+    "keep my phone on"
    ]
   },
   {
    "w": "I've got this",
-   "pos": "phrase",
-   "ipa": "/aɪv ˈɡɑːt ðɪs/",
-   "vi": "mình lo được",
-   "explain": "Câu tự tin cho biết mình xử lý được việc này.",
-   "example": "You can go home. I've got this.",
-   "exampleVi": "Bạn về đi. Việc này mình lo được.",
+   "pos": "response",
+   "ipa": "/aɪv ˈɡɑːt ˌðɪs/",
+   "vi": "Mình lo được",
+   "explain": "Trấn an người khác rằng mình tự xử lý được, thân mật và tự tin.",
+   "example": "I've got this.",
+   "exampleVi": "Mình lo được.",
    "collocations": [
-    "I've got this",
-    "you've got this",
-    "leave it to me"
+    "leave it to me",
+    "I can handle it",
+    "don't worry about it"
    ]
   }
  ],

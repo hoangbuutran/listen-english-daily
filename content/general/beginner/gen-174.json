@@ -127,129 +127,194 @@
  ],
  "vocab": [
   {
-   "w": "Not really",
-   "pos": "expression",
-   "ipa": "/nɑːt ˈriːəli/",
-   "vi": "không hẳn, không lắm",
-   "explain": "Cách trả lời không một cách nhẹ nhàng, tự nhiên hơn chỉ nói No.",
-   "example": "Are you hungry? Not really. I had a big breakfast.",
-   "exampleVi": "Bạn đói không? Không lắm. Mình ăn sáng no rồi.",
+   "w": "back",
+   "pos": "noun",
+   "ipa": "/bæk/",
+   "vi": "lưng",
+   "explain": "Ở đây là bộ phận cơ thể; \"my back hurts\" = đau lưng.",
+   "example": "My back hurts.",
+   "exampleVi": "Đau lưng quá.",
    "collocations": [
-    "not really",
-    "not much",
-    "not at all"
+    "my back hurts",
+    "back pain",
+    "lower back"
+   ]
+  },
+  {
+   "w": "exercise",
+   "pos": "verb",
+   "ipa": "/ˈeksərsaɪz/",
+   "vi": "tập thể dục",
+   "explain": "Có thể là động từ hoặc danh từ (\"do exercise\").",
+   "example": "Do you exercise much?",
+   "exampleVi": "Bạn có hay tập thể dục không?",
+   "collocations": [
+    "exercise every day",
+    "do exercise",
+    "get some exercise"
+   ]
+  },
+  {
+   "w": "gym",
+   "pos": "noun",
+   "ipa": "/dʒɪm/",
+   "vi": "phòng tập",
+   "explain": "\"Go to the gym\" = đi tập ở phòng gym.",
+   "example": "I don't have time for the gym.",
+   "exampleVi": "Mình không có thời gian đi phòng tập.",
+   "collocations": [
+    "go to the gym",
+    "time for the gym",
+    "gym membership"
+   ]
+  },
+  {
+   "w": "badminton",
+   "pos": "noun",
+   "ipa": "/ˈbædmɪntən/",
+   "vi": "cầu lông",
+   "explain": "Môn thể thao: dùng \"play\" (play badminton/tennis).",
+   "example": "I play badminton on Sundays.",
+   "exampleVi": "Chủ nhật mình chơi cầu lông.",
+   "collocations": [
+    "play badminton",
+    "badminton court",
+    "play tennis"
+   ]
+  },
+  {
+   "w": "should",
+   "pos": "modal verb",
+   "ipa": "/ʃʊd/",
+   "vi": "nên",
+   "explain": "Đưa ra lời khuyên hoặc việc mình thấy cần làm; sau đó là động từ nguyên mẫu.",
+   "example": "I should do something, too.",
+   "exampleVi": "Mình cũng nên làm gì đó.",
+   "collocations": [
+    "I should go",
+    "you should rest",
+    "should do something"
+   ]
+  },
+  {
+   "w": "alone",
+   "pos": "adverb",
+   "ipa": "/əˈloʊn/",
+   "vi": "một mình",
+   "explain": "\"Alone\" không đứng trước danh từ; \"lonely\" = cô đơn (cảm xúc).",
+   "example": "It's hard to start alone, right?",
+   "exampleVi": "Tự bắt đầu một mình khó lắm, nhỉ?",
+   "collocations": [
+    "start alone",
+    "live alone",
+    "on my own"
+   ]
+  },
+  {
+   "w": "stairs",
+   "pos": "noun (plural)",
+   "ipa": "/sterz/",
+   "vi": "cầu thang bộ",
+   "explain": "Luôn số nhiều khi nói cầu thang; \"upstairs/downstairs\" = tầng trên/dưới.",
+   "example": "The stairs?",
+   "exampleVi": "Cầu thang bộ á?",
+   "collocations": [
+    "take the stairs",
+    "go up the stairs",
+    "the stairs"
+   ]
+  },
+  {
+   "w": "Not really",
+   "pos": "response",
+   "ipa": "/ˌnɑːt ˈrɪəli/",
+   "vi": "không hẳn",
+   "explain": "Cách nói \"không\" nhẹ nhàng hơn \"No\".",
+   "example": "Not really.",
+   "exampleVi": "Không hẳn.",
+   "collocations": [
+    "not really, no",
+    "not exactly"
    ]
   },
   {
    "w": "Me neither",
-   "pos": "expression",
-   "ipa": "/miː ˈniːðər/",
+   "pos": "response",
+   "ipa": "/ˌmiː ˈniːðər/",
    "vi": "mình cũng không",
-   "explain": "Đồng ý với một câu phủ định; với câu khẳng định thì dùng Me too.",
-   "example": "I don't like cold coffee. Me neither.",
-   "exampleVi": "Mình không thích cà phê nguội. Mình cũng không.",
+   "explain": "Đồng ý với câu phủ định; với câu khẳng định dùng \"Me too\".",
+   "example": "Me neither.",
+   "exampleVi": "Mình cũng không.",
    "collocations": [
-    "me neither",
     "me too",
     "neither do I"
    ]
   },
   {
-   "w": "How often do you exercise",
-   "pos": "expression",
-   "ipa": "/haʊ ˈɔːfən duː juː ˈeksərsaɪz/",
-   "vi": "bạn tập thể dục bao lâu một lần?",
-   "explain": "How often do you...? dùng để hỏi mức độ thường xuyên của một việc.",
-   "example": "How often do you exercise in a week?",
-   "exampleVi": "Một tuần bạn tập thể dục mấy lần?",
+   "w": "How often",
+   "pos": "sentence pattern",
+   "ipa": "/ˌhaʊ ˈɔːfən/",
+   "vi": "bao lâu một lần?",
+   "explain": "Hỏi tần suất; trả lời bằng \"once a week, every day...\".",
+   "example": "How often do you exercise, then?",
+   "exampleVi": "Vậy bạn tập thể dục bao lâu một lần?",
    "collocations": [
-    "how often do you...",
-    "how often do you exercise",
-    "how often do you cook"
+    "how often do you exercise?",
+    "how often do you go?"
    ]
   },
   {
    "w": "once a week",
-   "pos": "adverb phrase",
-   "ipa": "/wʌns ə wiːk/",
+   "pos": "collocation",
+   "ipa": "/ˌwʌns ə ˈwiːk/",
    "vi": "một tuần một lần",
-   "explain": "Nói tần suất; tương tự twice a week, once a month.",
-   "example": "I call my parents once a week.",
-   "exampleVi": "Mình gọi cho bố mẹ một tuần một lần.",
+   "explain": "\"Once\" = một lần, \"twice\" = hai lần, \"three times\" = ba lần.",
+   "example": "Maybe once a week.",
+   "exampleVi": "Chắc một tuần một lần.",
    "collocations": [
-    "once a week",
     "twice a week",
-    "once a month"
-   ]
-  },
-  {
-   "w": "I should",
-   "pos": "expression",
-   "ipa": "/aɪ ʃʊd/",
-   "vi": "mình nên",
-   "explain": "Nói điều mình nghĩ là tốt và nên làm.",
-   "example": "It's late. I should go to bed.",
-   "exampleVi": "Muộn rồi. Mình nên đi ngủ.",
-   "collocations": [
-    "I should...",
-    "you should...",
-    "I really should"
-   ]
-  },
-  {
-   "w": "It's hard to start",
-   "pos": "expression",
-   "ipa": "/ɪts hɑːrd tə stɑːrt/",
-   "vi": "khó bắt đầu",
-   "explain": "It's hard to... dùng để nói một việc khó làm.",
-   "example": "It's hard to start a new habit.",
-   "exampleVi": "Khó bắt đầu một thói quen mới lắm.",
-   "collocations": [
-    "it's hard to...",
-    "it's hard to start",
-    "it's easy to..."
+    "once a month",
+    "three times a day"
    ]
   },
   {
    "w": "Why don't we",
-   "pos": "expression",
-   "ipa": "/waɪ doʊnt wiː/",
-   "vi": "hay là mình… nhé?",
-   "explain": "Cách gợi ý cùng làm một việc, thân thiện hơn We should.",
-   "example": "Why don't we eat out tonight?",
-   "exampleVi": "Hay tối nay mình đi ăn ngoài nhé?",
+   "pos": "sentence pattern",
+   "ipa": "/ˌwaɪ ˈdoʊnt wiː/",
+   "vi": "hay mình... nhé?",
+   "explain": "Mẫu rủ rê, gợi ý thân mật; không phải câu hỏi \"tại sao\".",
+   "example": "Why don't we walk together after lunch?",
+   "exampleVi": "Hay mình đi bộ cùng nhau sau bữa trưa nhé?",
    "collocations": [
-    "why don't we...",
-    "why don't you...",
-    "how about..."
-   ]
-  },
-  {
-   "w": "Deal",
-   "pos": "interjection",
-   "ipa": "/diːl/",
-   "vi": "chốt!, đồng ý!",
-   "explain": "Nói khi đồng ý với một đề nghị hoặc một thỏa thuận.",
-   "example": "You cook and I wash the dishes. Deal!",
-   "exampleVi": "Bạn nấu, mình rửa bát. Chốt!",
-   "collocations": [
-    "deal",
-    "it's a deal",
-    "okay, deal"
+    "why don't we go?",
+    "why don't you try?",
+    "let's"
    ]
   },
   {
    "w": "take the stairs",
-   "pos": "verb phrase",
-   "ipa": "/teɪk ðə sterz/",
+   "pos": "collocation",
+   "ipa": "/ˌteɪk ðə ˈsterz/",
    "vi": "đi cầu thang bộ",
-   "explain": "Đi bộ lên xuống cầu thang thay vì đi thang máy.",
-   "example": "The elevator is broken, so we have to take the stairs.",
-   "exampleVi": "Thang máy hỏng rồi, nên mình phải đi cầu thang bộ.",
+   "explain": "\"Take\" dùng với phương tiện/lối đi: take the bus, take the elevator.",
+   "example": "And maybe we can take the stairs, too.",
+   "exampleVi": "Có khi mình đi cả cầu thang bộ nữa.",
    "collocations": [
-    "take the stairs",
     "take the elevator",
-    "walk up the stairs"
+    "take the bus"
+   ]
+  },
+  {
+   "w": "Deal",
+   "pos": "response",
+   "ipa": "/diːl/",
+   "vi": "chốt!",
+   "explain": "Dùng một mình để đồng ý một đề nghị; \"It's a deal\".",
+   "example": "Deal!",
+   "exampleVi": "Chốt!",
+   "collocations": [
+    "it's a deal",
+    "deal!"
    ]
   }
  ],

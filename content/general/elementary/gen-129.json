@@ -122,59 +122,129 @@
  ],
  "vocab": [
   {
+   "w": "moving",
+   "pos": "verb",
+   "ipa": "/ˈmuːvɪŋ/",
+   "vi": "chuyển (nhà, nơi ở)",
+   "explain": "\"Move to + nơi\" = chuyển đến sống ở đâu; thì hiện tại tiếp diễn cho kế hoạch đã định.",
+   "example": "Anna's moving to Australia next month.",
+   "exampleVi": "Tháng sau Anna chuyển sang Úc rồi.",
+   "collocations": [
+    "move to Australia",
+    "move house",
+    "move abroad"
+   ]
+  },
+  {
+   "w": "miss",
+   "pos": "verb",
+   "ipa": "/mɪs/",
+   "vi": "nhớ (ai đó)",
+   "explain": "Nhớ người vắng mặt; nghĩa khác: lỡ (miss the bus).",
+   "example": "I'll really miss her.",
+   "exampleVi": "Mình sẽ nhớ chị ấy lắm.",
+   "collocations": [
+    "miss you",
+    "really miss",
+    "miss the bus"
+   ]
+  },
+  {
+   "w": "surprise",
+   "pos": "noun",
+   "ipa": "/sərˈpraɪz/",
+   "vi": "bất ngờ",
+   "explain": "\"Keep it a surprise\" = giữ bí mật để gây bất ngờ; \"surprise party\" = tiệc bất ngờ.",
+   "example": "No, let's keep it a surprise.",
+   "exampleVi": "Không, cứ giữ bí mật đi.",
+   "collocations": [
+    "surprise party",
+    "a big surprise",
+    "what a surprise"
+   ]
+  },
+  {
+   "w": "spicy",
+   "pos": "adjective",
+   "ipa": "/ˈspaɪsi/",
+   "vi": "cay (vị ớt)",
+   "explain": "Vị cay của ớt; \"hot\" cũng có nghĩa cay nhưng dễ nhầm với \"nóng\".",
+   "example": "Hmm, she can't eat spicy food.",
+   "exampleVi": "Ừm, chị ấy không ăn cay được.",
+   "collocations": [
+    "spicy food",
+    "too spicy",
+    "a bit spicy"
+   ]
+  },
+  {
+   "w": "invite",
+   "pos": "verb",
+   "ipa": "/ɪnˈvaɪt/",
+   "vi": "mời",
+   "explain": "Mời ai đến tiệc/sự kiện; danh từ là \"invitation\".",
+   "example": "Can you invite everyone?",
+   "exampleVi": "Bạn mời mọi người nhé?",
+   "collocations": [
+    "invite friends",
+    "invite someone to",
+    "invite everyone"
+   ]
+  },
+  {
+   "w": "quietly",
+   "pos": "adverb",
+   "ipa": "/ˈkwaɪətli/",
+   "vi": "kín đáo, nhỏ nhẹ",
+   "explain": "Ở đây là làm một cách kín đáo để người khác không biết.",
+   "example": "Quietly!",
+   "exampleVi": "Nhớ kín đáo đấy!",
+   "collocations": [
+    "speak quietly",
+    "quietly leave",
+    "sit quietly"
+   ]
+  },
+  {
+   "w": "gift",
+   "pos": "noun",
+   "ipa": "/ɡɪft/",
+   "vi": "món quà",
+   "explain": "Đồng nghĩa \"present\"; hay dùng trong văn viết và cửa hàng (gift shop).",
+   "example": "Should we get her a small gift, too?",
+   "exampleVi": "Mình có nên mua thêm cho chị ấy một món quà nhỏ không?",
+   "collocations": [
+    "a small gift",
+    "a goodbye gift",
+    "gift card"
+   ]
+  },
+  {
    "w": "Why don't we",
    "pos": "sentence pattern",
    "ipa": "/waɪ doʊnt wiː/",
-   "vi": "hay mình ... đi?",
-   "explain": "Gợi ý thân thiện để cả nhóm cùng làm một việc.",
-   "example": "Why don't we watch a movie tonight?",
-   "exampleVi": "Tối nay mình đi xem phim đi?",
+   "vi": "hay tụi mình ... đi",
+   "explain": "Đưa ra gợi ý thân thiện cho cả nhóm: Why don't we + động từ.",
+   "example": "Why don't we have a goodbye lunch for her?",
+   "exampleVi": "Hay tụi mình tổ chức bữa trưa chia tay cho chị ấy đi?",
    "collocations": [
-    "why don't we go",
-    "why don't we ask",
-    "let's"
+    "why don't we ask?",
+    "why don't we go?",
+    "why don't we meet?"
    ]
   },
   {
-   "w": "That's a great idea",
-   "pos": "phrase",
-   "ipa": "/ðæts ə ɡreɪt aɪˈdiːə/",
-   "vi": "ý hay đấy",
-   "explain": "Đáp lại một gợi ý mà mình rất thích.",
-   "example": "Let's cook dinner together. — That's a great idea!",
-   "exampleVi": "Mình cùng nấu bữa tối đi. — Ý hay đấy!",
-   "collocations": [
-    "good idea",
-    "brilliant idea",
-    "sounds good"
-   ]
-  },
-  {
-   "w": "let's keep it a surprise",
-   "pos": "phrase",
-   "ipa": "/lets kiːp ɪt ə sərˈpraɪz/",
-   "vi": "cứ giữ bí mật nhé",
-   "explain": "Keep something a surprise: không cho người được tặng biết trước.",
-   "example": "Don't tell Dad about the trip. Let's keep it a surprise.",
-   "exampleVi": "Đừng kể với bố về chuyến đi. Giữ bí mật nhé.",
+   "w": "keep it a surprise",
+   "pos": "expression",
+   "ipa": "/kiːp ɪt ə sərˈpraɪz/",
+   "vi": "giữ bí mật",
+   "explain": "Không nói trước để người kia bất ngờ.",
+   "example": "No, let's keep it a surprise.",
+   "exampleVi": "Không, cứ giữ bí mật đi.",
    "collocations": [
     "keep it a secret",
-    "a surprise party",
-    "surprise someone"
-   ]
-  },
-  {
-   "w": "How about",
-   "pos": "sentence pattern",
-   "ipa": "/haʊ əˈbaʊt/",
-   "vi": "... thì sao?",
-   "explain": "Đưa ra một lựa chọn để mọi người cân nhắc.",
-   "example": "How about the park near my house?",
-   "exampleVi": "Công viên gần nhà mình thì sao?",
-   "collocations": [
-    "how about Friday",
-    "how about going",
-    "what about"
+    "keep it quiet",
+    "keep it between us"
    ]
   },
   {
@@ -182,41 +252,55 @@
    "pos": "sentence pattern",
    "ipa": "/ʃæl wiː/",
    "vi": "mình ... nhé?",
-   "explain": "Cách gợi ý lịch sự, hơi trang trọng, để cùng làm việc gì.",
-   "example": "It's late. Shall we go home?",
-   "exampleVi": "Muộn rồi. Mình về nhé?",
+   "explain": "Đề nghị làm gì cùng nhau, hơi trang trọng hoặc kiểu Anh; người Mỹ hay nói \"Should we...?\".",
+   "example": "Shall we book a table for Friday?",
+   "exampleVi": "Mình đặt bàn vào thứ Sáu nhé?",
    "collocations": [
-    "shall we start",
-    "shall we go",
-    "shall I"
+    "shall we go?",
+    "shall we start?",
+    "shall we meet at six?"
+   ]
+  },
+  {
+   "w": "book a table",
+   "pos": "collocation",
+   "ipa": "/bʊk ə ˈteɪbəl/",
+   "vi": "đặt bàn",
+   "explain": "Đặt chỗ trước ở nhà hàng; \"make a reservation\" trang trọng hơn.",
+   "example": "Shall we book a table for Friday?",
+   "exampleVi": "Mình đặt bàn vào thứ Sáu nhé?",
+   "collocations": [
+    "book a table for ten",
+    "book a room",
+    "book tickets"
    ]
   },
   {
    "w": "Works for me",
-   "pos": "phrase",
-   "ipa": "/wɜːrks fɔːr miː/",
+   "pos": "response",
+   "ipa": "/wɜːrks fər miː/",
    "vi": "mình thấy được",
-   "explain": "Câu đồng ý ngắn khi một kế hoạch hay thời gian hợp với mình.",
-   "example": "Let's meet at ten. — Works for me.",
-   "exampleVi": "Mười giờ gặp nhé. — Mình thấy được.",
+   "explain": "Đồng ý với lịch hẹn hoặc kế hoạch, thân mật.",
+   "example": "Works for me.",
+   "exampleVi": "Mình thấy được.",
    "collocations": [
     "that works for me",
-    "suits me",
-    "fine by me"
+    "does Friday work?",
+    "works for everyone"
    ]
   },
   {
-   "w": "I'll take care of the card",
-   "pos": "sentence",
-   "ipa": "/aɪl teɪk ker əv ðə kɑːrd/",
-   "vi": "mình sẽ lo phần tấm thiệp",
-   "explain": "Take care of something: nhận phần việc đó, chịu trách nhiệm lo.",
-   "example": "You buy the flowers, and I'll take care of the card.",
-   "exampleVi": "Bạn mua hoa, còn mình lo phần thiệp.",
+   "w": "take care of",
+   "pos": "phrasal verb",
+   "ipa": "/teɪk ˈker əv/",
+   "vi": "lo, phụ trách",
+   "explain": "Nhận làm một phần việc; cũng có nghĩa chăm sóc (take care of a baby).",
+   "example": "And I'll take care of the card.",
+   "exampleVi": "Và mình sẽ lo phần tấm thiệp.",
    "collocations": [
-    "take care of the tickets",
+    "take care of the bill",
     "take care of it",
-    "be in charge of"
+    "take care of the kids"
    ]
   },
   {
@@ -224,12 +308,12 @@
    "pos": "idiom",
    "ipa": "/maɪ lɪps ɑːr siːld/",
    "vi": "mình kín miệng lắm",
-   "explain": "Hứa sẽ không kể bí mật cho ai.",
-   "example": "Don't tell anyone I'm leaving. — My lips are sealed.",
-   "exampleVi": "Đừng nói với ai là mình nghỉ việc nhé. — Mình kín miệng lắm.",
+   "explain": "Hứa giữ bí mật, không nói với ai.",
+   "example": "My lips are sealed.",
+   "exampleVi": "Mình kín miệng lắm.",
    "collocations": [
     "keep a secret",
-    "won't tell anyone",
+    "I won't tell anyone",
     "between you and me"
    ]
   }

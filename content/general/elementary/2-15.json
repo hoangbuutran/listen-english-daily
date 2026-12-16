@@ -107,129 +107,213 @@
  ],
  "vocab": [
   {
-   "w": "How was your vacation",
-   "pos": "question phrase",
-   "ipa": "/haʊ wəz jər veɪˈkeɪʃən/",
-   "vi": "kỳ nghỉ của bạn thế nào",
-   "explain": "Câu hỏi thăm khi gặp lại người vừa đi nghỉ về.",
-   "example": "Welcome back! How was your vacation in Da Nang?",
-   "exampleVi": "Chào mừng bạn trở lại! Kỳ nghỉ ở Đà Nẵng thế nào?",
+   "w": "vacation",
+   "pos": "noun",
+   "ipa": "/veɪˈkeɪʃən/",
+   "vi": "kỳ nghỉ",
+   "explain": "Tiếng Mỹ 'vacation', tiếng Anh-Anh 'holiday'.",
+   "example": "How was your vacation?",
+   "exampleVi": "Kỳ nghỉ của bạn thế nào?",
    "collocations": [
-    "How was your trip?",
-    "How was your weekend?",
+    "go on vacation",
+    "a summer vacation",
     "on vacation"
    ]
   },
   {
-   "w": "That sounds lovely",
-   "pos": "expression",
-   "ipa": "/ðæt saʊndz ˈlʌvli/",
-   "vi": "nghe tuyệt quá",
-   "explain": "Đáp lại khi người kia kể một điều dễ chịu.",
-   "example": "A picnic by the lake? That sounds lovely.",
-   "exampleVi": "Đi picnic bên hồ à? Nghe tuyệt quá.",
+   "w": "wonderful",
+   "pos": "adjective",
+   "ipa": "/ˈwʌndərfəl/",
+   "vi": "tuyệt vời",
+   "explain": "Mạnh hơn 'good'; dùng để kể trải nghiệm rất vui.",
+   "example": "It was wonderful, Laura.",
+   "exampleVi": "Tuyệt vời lắm Laura.",
    "collocations": [
-    "That sounds lovely.",
-    "sounds fun",
-    "sounds amazing"
+    "a wonderful time",
+    "wonderful weather",
+    "It was wonderful"
    ]
   },
   {
-   "w": "boat trip",
-   "pos": "noun phrase",
-   "ipa": "/ˈboʊt ˌtrɪp/",
-   "vi": "chuyến đi thuyền",
-   "explain": "Thường dùng với \"take a boat trip\".",
-   "example": "We took a boat trip around the bay.",
-   "exampleVi": "Tụi mình đi thuyền một vòng quanh vịnh.",
+   "w": "island",
+   "pos": "noun",
+   "ipa": "/ˈaɪlənd/",
+   "vi": "hòn đảo",
+   "explain": "Chữ 's' không phát âm.",
+   "example": "And we took a boat trip to an island.",
+   "exampleVi": "Còn đi thuyền ra một hòn đảo nữa.",
    "collocations": [
-    "take a boat trip",
-    "a day trip",
-    "a road trip"
+    "a small island",
+    "on the island",
+    "island trip"
    ]
   },
   {
-   "w": "try the local food",
-   "pos": "verb phrase",
-   "ipa": "/ˌtraɪ ðə ˈloʊkəl ˈfuːd/",
-   "vi": "thử đồ ăn địa phương",
-   "explain": "Ăn thử món đặc trưng của nơi mình đến.",
-   "example": "When I travel, I always try the local food.",
-   "exampleVi": "Đi du lịch là mình luôn thử đồ ăn địa phương.",
+   "w": "colorful",
+   "pos": "adjective",
+   "ipa": "/ˈkʌlərfəl/",
+   "vi": "nhiều màu sắc",
+   "explain": "Tiếng Anh-Anh viết 'colourful'.",
+   "example": "Yes, lots of colorful fish.",
+   "exampleVi": "Có, nhiều cá đủ màu lắm.",
    "collocations": [
-    "try the local food",
-    "street food",
-    "local dishes"
+    "colorful fish",
+    "colorful clothes",
+    "bright and colorful"
    ]
   },
   {
-   "w": "too spicy for me",
-   "pos": "adjective phrase",
-   "ipa": "/ˌtuː ˈspaɪsi fər miː/",
-   "vi": "quá cay với mình",
-   "explain": "Mẫu \"too ... for me\" để nói điều gì quá mức mình chịu được.",
-   "example": "This curry is too spicy for me. Can I have some water?",
-   "exampleVi": "Món cà ri này cay quá với mình. Cho mình xin ít nước.",
+   "w": "local",
+   "pos": "adjective",
+   "ipa": "/ˈloʊkəl/",
+   "vi": "địa phương",
+   "explain": "'Local food' là đồ ăn đặc trưng ở nơi đó; 'locals' là người dân địa phương.",
+   "example": "Did you try the local food?",
+   "exampleVi": "Bạn có thử đồ ăn địa phương không?",
    "collocations": [
+    "local food",
+    "local people",
+    "the locals"
+   ]
+  },
+  {
+   "w": "spicy",
+   "pos": "adjective",
+   "ipa": "/ˈspaɪsi/",
+   "vi": "cay (vị ớt, gia vị)",
+   "explain": "Cay vì ớt, gia vị; 'hot' cũng có thể mang nghĩa cay.",
+   "example": "I heard Thai food is really spicy.",
+   "exampleVi": "Nghe nói đồ Thái cay lắm.",
+   "collocations": [
+    "really spicy",
     "too spicy",
-    "too sweet for me",
-    "a bit spicy"
+    "spicy food"
+   ]
+  },
+  {
+   "w": "jealous",
+   "pos": "adjective",
+   "ipa": "/ˈdʒeləs/",
+   "vi": "ghen tị",
+   "explain": "Dùng vui khi bạn bè kể chuyện hay: I'm a little jealous.",
+   "example": "I'm a little jealous.",
+   "exampleVi": "Mình hơi ghen tị đấy.",
+   "collocations": [
+    "a little jealous",
+    "jealous of",
+    "so jealous"
+   ]
+  },
+  {
+   "w": "That sounds lovely",
+   "pos": "response",
+   "ipa": "/ðæt saʊndz ˈlʌvli/",
+   "vi": "nghe thật tuyệt",
+   "explain": "Câu đáp khi nghe kể về điều dễ chịu; 'lovely' rất hay dùng trong văn nói.",
+   "example": "That sounds lovely.",
+   "exampleVi": "Nghe thật tuyệt.",
+   "collocations": [
+    "That sounds great",
+    "Sounds lovely",
+    "That sounds fun"
+   ]
+  },
+  {
+   "w": "took a boat trip",
+   "pos": "collocation",
+   "ipa": "/ˈtʊk ə ˈboʊt trɪp/",
+   "vi": "đi một chuyến thuyền",
+   "explain": "'Take a trip' là đi một chuyến; 'took' là quá khứ.",
+   "example": "And we took a boat trip to an island.",
+   "exampleVi": "Còn đi thuyền ra một hòn đảo nữa.",
+   "collocations": [
+    "take a trip",
+    "a day trip",
+    "a boat tour"
+   ]
+  },
+  {
+   "w": "went snorkeling",
+   "pos": "collocation",
+   "ipa": "/ˈwent ˈsnɑːrkəlɪŋ/",
+   "vi": "đi lặn với ống thở",
+   "explain": "Go + V-ing cho hoạt động giải trí: go swimming, go shopping.",
+   "example": "We went snorkeling too.",
+   "exampleVi": "Chúng mình còn đi lặn với ống thở nữa.",
+   "collocations": [
+    "go snorkeling",
+    "go swimming",
+    "go diving"
+   ]
+  },
+  {
+   "w": "street food",
+   "pos": "collocation",
+   "ipa": "/ˈstriːt fuːd/",
+   "vi": "đồ ăn đường phố",
+   "explain": "Món ăn bán ở quán vỉa hè, xe đẩy.",
+   "example": "The street food was cheap and delicious.",
+   "exampleVi": "Đồ ăn đường phố vừa rẻ vừa ngon.",
+   "collocations": [
+    "try street food",
+    "street food stalls",
+    "local food"
+   ]
+  },
+  {
+   "w": "way too",
+   "pos": "collocation",
+   "ipa": "/ˈweɪ tuː/",
+   "vi": "quá mức, quá ... nhiều",
+   "explain": "'Way' trong văn nói nhấn mạnh 'too': way too spicy = cay quá trời.",
+   "example": "Some dishes were way too spicy for me.",
+   "exampleVi": "Có vài món cay quá với mình.",
+   "collocations": [
+    "way too expensive",
+    "way too hot",
+    "way too long"
    ]
   },
   {
    "w": "except for",
-   "pos": "preposition",
+   "pos": "collocation",
    "ipa": "/ɪkˈsept fɔːr/",
    "vi": "ngoại trừ",
-   "explain": "Dùng để nói một điều không giống phần còn lại.",
-   "example": "The hotel was great, except for the noisy street.",
-   "exampleVi": "Khách sạn rất tốt, trừ con phố ồn ào.",
+   "explain": "Dùng để nêu một trường hợp khác với phần còn lại.",
+   "example": "It was hot and sunny, except for one rainy day.",
+   "exampleVi": "Trời nóng và nắng, trừ một ngày mưa.",
    "collocations": [
-    "except for",
-    "apart from",
-    "all except one"
-   ]
-  },
-  {
-   "w": "I'm a little jealous",
-   "pos": "expression",
-   "ipa": "/aɪm ə ˌlɪtəl ˈdʒeləs/",
-   "vi": "mình hơi ghen tị đấy",
-   "explain": "Nói đùa vui khi người kia có trải nghiệm hay.",
-   "example": "You're going to Japan? I'm a little jealous!",
-   "exampleVi": "Bạn sắp đi Nhật à? Mình hơi ghen tị đấy!",
-   "collocations": [
-    "I'm so jealous!",
-    "a little jealous",
-    "Lucky you!"
+    "except for one day",
+    "except for me",
+    "apart from"
    ]
   },
   {
    "w": "I'd love to",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/aɪd ˈlʌv tə/",
    "vi": "mình rất muốn",
-   "explain": "Diễn tả mong muốn mạnh hoặc nhận lời mời.",
-   "example": "I'd love to learn how to surf one day.",
-   "exampleVi": "Mình rất muốn một ngày nào đó học lướt sóng.",
+   "explain": "I'd love to + động từ: diễn tả mong muốn mạnh, lịch sự.",
+   "example": "I'd love to go there next year.",
+   "exampleVi": "Mình rất muốn đến đó vào năm sau.",
    "collocations": [
-    "I'd love to.",
-    "I'd love to go",
-    "I'd love that."
+    "I'd love to come",
+    "I'd love to, but",
+    "I'd like to"
    ]
   },
   {
-   "w": "You should",
-   "pos": "expression",
+   "w": "You should!",
+   "pos": "response",
    "ipa": "/juː ˈʃʊd/",
-   "vi": "bạn nên làm đi",
-   "explain": "Khuyến khích người kia làm điều họ vừa nói muốn làm.",
-   "example": "You want to try diving? You should!",
-   "exampleVi": "Bạn muốn thử lặn biển à? Nên thử đi!",
+   "vi": "bạn nên đi đi!",
+   "explain": "Câu đáp khuyến khích ngắn gọn, bỏ phần động từ đã nhắc.",
+   "example": "You should!",
+   "exampleVi": "Bạn nên đi!",
    "collocations": [
-    "You should!",
-    "You should go.",
-    "You won't regret it."
+    "You should try it",
+    "You really should",
+    "You should go"
    ]
   }
  ],

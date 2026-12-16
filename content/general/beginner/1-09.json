@@ -102,143 +102,191 @@
  ],
  "vocab": [
   {
-   "w": "How much are",
-   "pos": "phrase",
-   "ipa": "/haʊ ˈmʌtʃ ɑːr/",
-   "vi": "… giá bao nhiêu",
-   "explain": "Hỏi giá của nhiều món (danh từ số nhiều); số ít thì dùng 'How much is'.",
-   "example": "How much are these shoes?",
-   "exampleVi": "Đôi giày này giá bao nhiêu?",
+   "w": "kilo",
+   "pos": "noun",
+   "ipa": "/ˈkiːloʊ/",
+   "vi": "ký, ki-lô-gam",
+   "explain": "Cách nói ngắn của \"kilogram\"; \"two dollars a kilo\" là hai đô mỗi ký.",
+   "example": "They're two dollars a kilo.",
+   "exampleVi": "Hai đô la một ký.",
    "collocations": [
-    "How much are the apples?",
-    "How much is it?",
-    "How much for two?"
+    "a kilo of apples",
+    "two kilos",
+    "per kilo"
    ]
   },
   {
-   "w": "a kilo",
-   "pos": "phrase",
-   "ipa": "/ə ˈkiːloʊ/",
-   "vi": "một ký",
-   "explain": "Giá tính theo ký: 'two dollars a kilo' = hai đô một ký.",
-   "example": "The mangoes are three dollars a kilo today.",
-   "exampleVi": "Hôm nay xoài ba đô một ký.",
+   "w": "fresh",
+   "pos": "adjective",
+   "ipa": "/freʃ/",
+   "vi": "tươi",
+   "explain": "Dùng cho thực phẩm mới, chưa để lâu; \"fresh air\" là không khí trong lành.",
+   "example": "They're very fresh.",
+   "exampleVi": "Táo rất tươi ạ.",
    "collocations": [
-    "two dollars a kilo",
-    "half a kilo",
-    "a kilo of rice"
+    "fresh fruit",
+    "fresh fish",
+    "fresh air"
+   ]
+  },
+  {
+   "w": "farm",
+   "pos": "noun",
+   "ipa": "/fɑːrm/",
+   "vi": "nông trại",
+   "explain": "Nơi trồng trọt, chăn nuôi; \"farmer\" là người nông dân.",
+   "example": "From a farm near the city.",
+   "exampleVi": "Từ một nông trại gần thành phố ạ.",
+   "collocations": [
+    "on a farm",
+    "a fruit farm",
+    "farm fresh"
+   ]
+  },
+  {
+   "w": "sweet",
+   "pos": "adjective",
+   "ipa": "/swiːt/",
+   "vi": "ngọt",
+   "explain": "Chỉ vị ngọt; nói về người thì \"sweet\" nghĩa là dễ thương, tử tế.",
+   "example": "They're sweet.",
+   "exampleVi": "Cam rất ngọt ạ.",
+   "collocations": [
+    "sweet oranges",
+    "too sweet",
+    "very sweet"
+   ]
+  },
+  {
+   "w": "change",
+   "pos": "noun",
+   "ipa": "/tʃeɪndʒ/",
+   "vi": "tiền thừa, tiền thối lại",
+   "explain": "Khi mua bán, \"change\" là tiền trả lại; nghĩa thường gặp khác là \"sự thay đổi\".",
+   "example": "Keep the change.",
+   "exampleVi": "Chị giữ tiền thừa nhé.",
+   "collocations": [
+    "keep the change",
+    "small change",
+    "give change"
+   ]
+  },
+  {
+   "w": "heavy",
+   "pos": "adjective",
+   "ipa": "/ˈhevi/",
+   "vi": "nặng",
+   "explain": "Trái nghĩa là \"light\"; \"heavy rain\" là mưa to.",
+   "example": "The fruit is heavy.",
+   "exampleVi": "Trái cây nặng quá.",
+   "collocations": [
+    "a heavy bag",
+    "too heavy",
+    "heavy rain"
+   ]
+  },
+  {
+   "w": "How much are",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ ˈmʌtʃ ɑːr/",
+   "vi": "… giá bao nhiêu",
+   "explain": "Dùng \"are\" với danh từ số nhiều (the apples), \"is\" với số ít.",
+   "example": "How much are the apples?",
+   "exampleVi": "Táo giá bao nhiêu vậy?",
+   "collocations": [
+    "How much is it?",
+    "How much are the bananas?"
    ]
   },
   {
    "w": "Where are they from?",
-   "pos": "phrase",
-   "ipa": "/ˈwer ɑːr ðeɪ ˌfrʌm/",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwer ɑːr ðeɪ frʌm/",
    "vi": "Chúng từ đâu tới?",
-   "explain": "Hỏi nguồn gốc của hàng hóa hoặc của người.",
-   "example": "These coffee beans smell great. Where are they from?",
-   "exampleVi": "Hạt cà phê này thơm quá. Từ đâu tới vậy?",
+   "explain": "Hỏi nguồn gốc hàng hóa; cũng dùng để hỏi quê quán của người.",
+   "example": "Where are they from?",
+   "exampleVi": "Táo này từ đâu tới vậy chị?",
    "collocations": [
-    "Where are they from?",
     "Where is it from?",
-    "from a local farm"
+    "Where are you from?"
    ]
   },
   {
    "w": "I'll take",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/aɪl ˈteɪk/",
-   "vi": "Tôi lấy …",
-   "explain": "Câu quyết định mua món gì đó.",
-   "example": "This one looks good. I'll take three.",
-   "exampleVi": "Cái này trông ngon. Tôi lấy ba cái.",
+   "vi": "tôi lấy …",
+   "explain": "Cách nói quyết định mua khi đi chợ, mua sắm.",
+   "example": "I'll take two kilos.",
+   "exampleVi": "Tôi lấy hai ký.",
    "collocations": [
     "I'll take it",
-    "I'll take two kilos",
     "I'll take this one"
    ]
   },
   {
-   "w": "How about",
-   "pos": "phrase",
+   "w": "how about",
+   "pos": "sentence pattern",
    "ipa": "/haʊ əˈbaʊt/",
-   "vi": "Còn … thì sao",
-   "explain": "Hỏi về một món khác hoặc đưa ra gợi ý.",
-   "example": "The red one is too small. How about the blue one?",
-   "exampleVi": "Cái màu đỏ nhỏ quá. Còn cái màu xanh thì sao?",
+   "vi": "còn … thì sao",
+   "explain": "Hỏi tiếp về một thứ khác; cũng dùng để gợi ý (How about tea?).",
+   "example": "And how about the bananas?",
+   "exampleVi": "Còn chuối thì sao?",
    "collocations": [
-    "How about the bananas?",
-    "How about this one?",
-    "How about tomorrow?"
+    "how about you?",
+    "how about this one?"
    ]
   },
   {
    "w": "Can I try one?",
-   "pos": "phrase",
-   "ipa": "/kən aɪ ˈtraɪ ˌwʌn/",
-   "vi": "Cho tôi thử một cái được không?",
-   "explain": "Xin nếm thử hoặc thử món hàng trước khi mua.",
-   "example": "These cookies look nice. Can I try one?",
-   "exampleVi": "Bánh quy này trông ngon. Cho tôi thử một cái được không?",
+   "pos": "sentence pattern",
+   "ipa": "/kən aɪ ˈtraɪ wʌn/",
+   "vi": "Cho tôi ăn thử một miếng được không?",
+   "explain": "Xin nếm thử trước khi mua; với quần áo thì nói \"Can I try it on?\".",
+   "example": "Can I try one?",
+   "exampleVi": "Cho tôi ăn thử một miếng được không?",
    "collocations": [
-    "Can I try one?",
-    "try a piece",
+    "try this piece",
     "Can I try it on?"
-   ]
-  },
-  {
-   "w": "How much is everything?",
-   "pos": "phrase",
-   "ipa": "/haʊ ˈmʌtʃ ɪz ˈevriθɪŋ/",
-   "vi": "Tất cả hết bao nhiêu?",
-   "explain": "Hỏi tổng tiền khi mua nhiều món.",
-   "example": "Two coffees and a cake. How much is everything?",
-   "exampleVi": "Hai cà phê và một bánh. Tất cả hết bao nhiêu?",
-   "collocations": [
-    "How much is everything?",
-    "How much altogether?",
-    "the total"
    ]
   },
   {
    "w": "in total",
    "pos": "phrase",
-   "ipa": "/ɪn ˈtoʊtəl/",
+   "ipa": "/ɪn ˈtoʊtl/",
    "vi": "tổng cộng",
-   "explain": "Dùng khi nói tổng số tiền hoặc tổng số lượng.",
-   "example": "We spent fifty dollars in total.",
-   "exampleVi": "Tụi mình tiêu tổng cộng năm mươi đô.",
+   "explain": "Đặt cuối câu khi nói tổng số tiền hoặc số lượng.",
+   "example": "That's eight dollars fifty in total.",
+   "exampleVi": "Tổng cộng là tám đô la rưỡi ạ.",
    "collocations": [
-    "in total",
-    "the total price",
-    "twenty people in total"
+    "How much in total?",
+    "ten people in total"
    ]
   },
   {
    "w": "Keep the change",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˌkiːp ðə ˈtʃeɪndʒ/",
-   "vi": "Giữ lại tiền thừa nhé",
-   "explain": "Nói khi đưa tiền dư và muốn người bán giữ phần thừa.",
-   "example": "Here's twenty dollars. Keep the change.",
-   "exampleVi": "Gửi anh hai mươi đô. Anh giữ tiền thừa nhé.",
+   "vi": "giữ lại tiền thừa nhé",
+   "explain": "Nói khi muốn người bán, tài xế giữ phần tiền dư, như một khoản tip nhỏ.",
+   "example": "Keep the change.",
+   "exampleVi": "Chị giữ tiền thừa nhé.",
    "collocations": [
-    "Keep the change",
-    "Here's your change",
-    "small change"
+    "Here's ten dollars",
+    "keep it"
    ]
   },
   {
    "w": "Do you need a bag?",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/də juː ˈniːd ə ˈbæɡ/",
    "vi": "Anh/chị có cần túi không?",
-   "explain": "Câu người bán hỏi khách có cần túi đựng không.",
-   "example": "That's twelve dollars. Do you need a bag?",
-   "exampleVi": "Mười hai đô ạ. Anh có cần túi không?",
+   "explain": "Câu hỏi quen thuộc của người bán hàng khi thanh toán.",
+   "example": "Do you need a bag?",
+   "exampleVi": "Anh có cần túi không ạ?",
    "collocations": [
-    "Do you need a bag?",
     "a plastic bag",
-    "No bag, thanks"
+    "I don't need a bag"
    ]
   }
  ],

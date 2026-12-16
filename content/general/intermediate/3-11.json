@@ -102,83 +102,153 @@
  ],
  "vocab": [
   {
-   "w": "I'd like to return",
-   "pos": "phrase",
-   "ipa": "/aɪd laɪk tə rɪˈtɜːrn/",
-   "vi": "tôi muốn trả lại",
-   "explain": "Câu mở đầu khi muốn trả hàng ở cửa hàng.",
-   "example": "Hi, I'd like to return these shoes. They're too small.",
-   "exampleVi": "Chào chị, tôi muốn trả lại đôi giày này. Nó chật quá.",
+   "w": "return",
+   "pos": "verb",
+   "ipa": "/rɪˈtɜːrn/",
+   "vi": "trả lại (hàng)",
+   "explain": "Mang hàng đã mua về cửa hàng để đổi hoặc lấy lại tiền; nghĩa khác: quay về.",
+   "example": "I'd like to return this jacket.",
+   "exampleVi": "Tôi muốn trả chiếc áo khoác này.",
    "collocations": [
     "return an item",
-    "return it for a refund",
-    "a return policy"
+    "return policy",
+    "return it to the store"
+   ]
+  },
+  {
+   "w": "fit",
+   "pos": "verb",
+   "ipa": "/fɪt/",
+   "vi": "vừa (kích cỡ)",
+   "explain": "Quần áo vừa người; khác 'suit' là hợp (màu, kiểu dáng).",
+   "example": "I bought it last Saturday, but it doesn't fit.",
+   "exampleVi": "Tôi mua hôm thứ Bảy tuần trước nhưng nó không vừa.",
+   "collocations": [
+    "fit well",
+    "doesn't fit",
+    "try it on to see if it fits"
+   ]
+  },
+  {
+   "w": "receipt",
+   "pos": "noun",
+   "ipa": "/rɪˈsiːt/",
+   "vi": "hóa đơn, biên lai",
+   "explain": "Chữ 'p' không đọc; cần khi trả, đổi hàng.",
+   "example": "Do you have the receipt with you?",
+   "exampleVi": "Anh có mang hóa đơn không?",
+   "collocations": [
+    "keep the receipt",
+    "a printed receipt",
+    "proof of purchase"
+   ]
+  },
+  {
+   "w": "refund",
+   "pos": "noun",
+   "ipa": "/ˈriːfʌnd/",
+   "vi": "tiền hoàn lại",
+   "explain": "Danh từ nhấn âm đầu /ˈriːfʌnd/; động từ 'refund' nhấn âm sau /rɪˈfʌnd/.",
+   "example": "Would you like a refund, or would you prefer to exchange it for another size?",
+   "exampleVi": "Anh muốn hoàn tiền hay đổi sang cỡ khác?",
+   "collocations": [
+    "get a refund",
+    "a full refund",
+    "ask for a refund"
+   ]
+  },
+  {
+   "w": "tight",
+   "pos": "adjective",
+   "ipa": "/taɪt/",
+   "vi": "chật",
+   "explain": "Quần áo bó, chật; đối nghĩa 'loose' (rộng).",
+   "example": "This one is a medium and it's too tight around the shoulders.",
+   "exampleVi": "Cái này size M, bị chật ở vai.",
+   "collocations": [
+    "too tight",
+    "tight around the waist",
+    "loose"
+   ]
+  },
+  {
+   "w": "elsewhere",
+   "pos": "adverb",
+   "ipa": "/ˈelswer/",
+   "vi": "ở chỗ khác",
+   "explain": "Trang trọng hơn 'somewhere else'; 'look elsewhere' là tìm nơi khác.",
+   "example": "Thanks, but I need a jacket for a trip this weekend, so I'll look elsewhere.",
+   "exampleVi": "Cảm ơn chị, nhưng tôi cần áo khoác cho chuyến đi cuối tuần này, nên tôi sẽ tìm chỗ khác.",
+   "collocations": [
+    "look elsewhere",
+    "go elsewhere",
+    "somewhere else"
    ]
   },
   {
    "w": "the tags are still on",
    "pos": "phrase",
-   "ipa": "/ðə ˈtæɡz ɑːr ˌstɪl ˈɑːn/",
+   "ipa": "/ðə ˈtæɡz ɑːr stɪl ˈɑːn/",
    "vi": "mác vẫn còn nguyên",
-   "explain": "Cho biết đồ chưa dùng, vẫn đủ điều kiện đổi trả.",
-   "example": "You can return the dress as long as the tags are still on.",
-   "exampleVi": "Bạn có thể trả chiếc váy miễn là mác vẫn còn nguyên.",
+   "explain": "Chứng tỏ hàng chưa dùng, thường là điều kiện để được đổi trả.",
+   "example": "I haven't worn it, and the tags are still on.",
+   "exampleVi": "Tôi chưa mặc, và mác vẫn còn nguyên.",
    "collocations": [
-    "take the tags off",
-    "a price tag",
+    "price tag",
+    "with tags attached",
     "unworn"
    ]
   },
   {
    "w": "exchange it for",
-   "pos": "verb phrase",
-   "ipa": "/ɪksˈtʃeɪndʒ ɪt fɔːr/",
-   "vi": "đổi nó lấy",
-   "explain": "Đổi món hàng lấy món khác (cỡ hoặc màu khác).",
-   "example": "If the shirt is too big, you can exchange it for a smaller one.",
-   "exampleVi": "Nếu áo rộng quá, bạn có thể đổi lấy cái nhỏ hơn.",
+   "pos": "collocation",
+   "ipa": "/ɪksˈtʃeɪndʒ ɪt fər/",
+   "vi": "đổi nó lấy (cái khác)",
+   "explain": "'Exchange A for B' là đổi món này lấy món khác.",
+   "example": "Would you like a refund, or would you prefer to exchange it for another size?",
+   "exampleVi": "Anh muốn hoàn tiền hay đổi sang cỡ khác?",
    "collocations": [
-    "exchange it for another size",
+    "exchange it for a smaller size",
     "make an exchange",
-    "exchange or refund"
+    "swap it for"
    ]
   },
   {
    "w": "Do you have it in a large?",
-   "pos": "question phrase",
+   "pos": "sentence pattern",
    "ipa": "/duː juː ˈhæv ɪt ɪn ə ˈlɑːrdʒ/",
    "vi": "có cỡ L không?",
-   "explain": "Hỏi cửa hàng còn cỡ hoặc màu khác không. Có thể đổi: in a small, in black…",
-   "example": "This T-shirt is nice. Do you have it in a large?",
-   "exampleVi": "Áo thun này đẹp. Có cỡ L không chị?",
+   "explain": "'Do you have it in + size/màu?' là cách hỏi chuẩn khi mua quần áo.",
+   "example": "Do you have it in a large?",
+   "exampleVi": "Chị có size L không?",
    "collocations": [
-    "do you have it in black?",
+    "do you have it in blue?",
     "in a smaller size",
-    "in stock"
+    "in a medium"
    ]
   },
   {
    "w": "we're out of",
    "pos": "phrase",
    "ipa": "/wɪr ˈaʊt əv/",
-   "vi": "chúng tôi hết",
-   "explain": "Cửa hàng đã bán hết một món hàng.",
-   "example": "Sorry, we're out of milk. We'll get more tomorrow.",
-   "exampleVi": "Xin lỗi, chúng tôi hết sữa rồi. Mai sẽ có thêm.",
+   "vi": "chúng tôi hết (hàng)",
+   "explain": "'Be out of + N' là hết thứ gì; 'out of stock' là hết hàng.",
+   "example": "Oh, I'm sorry, we're out of the large in blue.",
+   "exampleVi": "Ồ, tiếc quá, màu xanh dương hết size L rồi.",
    "collocations": [
-    "run out of",
     "out of stock",
-    "sold out"
+    "run out of",
+    "out of milk"
    ]
   },
   {
    "w": "I'm not a big fan of",
-   "pos": "phrase",
-   "ipa": "/aɪm ˌnɑːt ə ˌbɪɡ ˈfæn əv/",
+   "pos": "expression",
+   "ipa": "/aɪm nɑːt ə bɪɡ ˈfæn əv/",
    "vi": "tôi không thích lắm",
-   "explain": "Cách lịch sự, nhẹ nhàng để nói mình không thích.",
-   "example": "I'm not a big fan of horror movies. Can we watch a comedy?",
-   "exampleVi": "Mình không khoái phim kinh dị lắm. Xem phim hài được không?",
+   "explain": "Cách nói nhẹ nhàng, lịch sự thay cho 'I don't like'.",
+   "example": "Hmm, I'm not a big fan of gray.",
+   "exampleVi": "Ừm, tôi không thích màu xám lắm.",
    "collocations": [
     "a big fan of",
     "not really my thing",
@@ -186,44 +256,58 @@
    ]
   },
   {
-   "w": "look elsewhere",
-   "pos": "verb phrase",
-   "ipa": "/lʊk ˈelswer/",
-   "vi": "tìm chỗ khác",
-   "explain": "Đi tìm ở cửa hàng hay nơi khác.",
-   "example": "The rent here is too high, so we'll look elsewhere.",
-   "exampleVi": "Tiền thuê ở đây cao quá nên tụi mình sẽ tìm chỗ khác.",
+   "w": "Sure thing",
+   "pos": "response",
+   "ipa": "/ʃʊr ˈθɪŋ/",
+   "vi": "vâng, được thôi",
+   "explain": "Đáp lại thân mật, đồng ý ngay; giống 'of course'.",
+   "example": "Sure thing.",
+   "exampleVi": "Vâng.",
    "collocations": [
-    "shop elsewhere",
-    "look around",
-    "try somewhere else"
+    "no problem",
+    "of course",
+    "certainly"
+   ]
+  },
+  {
+   "w": "show up",
+   "pos": "phrasal verb",
+   "ipa": "/ʃoʊ ˈʌp/",
+   "vi": "hiện ra, xuất hiện (trong tài khoản)",
+   "explain": "Tiền, dữ liệu hiện lên; nghĩa khác: có mặt, đến (người).",
+   "example": "Yes, it'll show up in your account within three to five business days.",
+   "exampleVi": "Vâng, tiền sẽ vào tài khoản của anh trong ba đến năm ngày làm việc.",
+   "collocations": [
+    "show up on time",
+    "show up in the results",
+    "show up late"
    ]
   },
   {
    "w": "keep an eye out for",
-   "pos": "phrasal verb",
-   "ipa": "/ˌkiːp ən ˈaɪ ˌaʊt fɔːr/",
-   "vi": "để ý, canh",
-   "explain": "Chú ý để nhận ra khi thứ gì đó xuất hiện.",
-   "example": "Keep an eye out for a blue car. That's my brother.",
-   "exampleVi": "Để ý giúp mình một chiếc xe màu xanh nhé. Đó là anh mình.",
+   "pos": "idiom",
+   "ipa": "/kiːp ən ˈaɪ aʊt fɔːr/",
+   "vi": "để ý, canh chừng",
+   "explain": "Chú ý xem khi nào có thứ mình đang tìm.",
+   "example": "I'll keep an eye out for this jacket in a different color next time.",
+   "exampleVi": "Lần sau tôi sẽ để ý khi nào có kiểu này ở màu khác.",
    "collocations": [
     "keep an eye on",
-    "look out for",
-    "watch out for"
+    "watch out for",
+    "look out for"
    ]
   },
   {
    "w": "pop back in",
    "pos": "phrasal verb",
-   "ipa": "/ˌpɑːp ˌbæk ˈɪn/",
+   "ipa": "/pɑːp bæk ˈɪn/",
    "vi": "ghé lại",
-   "explain": "Quay lại một nơi trong thời gian ngắn (cách nói thân mật).",
-   "example": "I left my umbrella at the café, so I'll pop back in to get it.",
-   "exampleVi": "Mình để quên dù ở quán cà phê, nên sẽ ghé lại lấy.",
+   "explain": "Thân mật: quay lại ghé một chút; 'pop in' là ghé qua.",
+   "example": "I'll pop back in early next month, then.",
+   "exampleVi": "Vậy đầu tháng sau tôi sẽ ghé lại.",
    "collocations": [
     "pop in",
-    "pop out",
+    "pop by",
     "drop by"
    ]
   }

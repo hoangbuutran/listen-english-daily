@@ -92,41 +92,151 @@
  ],
  "vocab": [
   {
-   "w": "nice to see you",
-   "pos": "phrase",
-   "ipa": "/naɪs tə ˈsiː juː/",
-   "vi": "rất vui được gặp bạn",
-   "explain": "Câu chào khi gặp lại người quen (dùng 'meet' cho lần đầu gặp).",
-   "example": "Hi, Lan! It's so nice to see you again.",
-   "exampleVi": "Chào Lan! Gặp lại bạn vui quá.",
+   "w": "fine",
+   "pos": "adjective",
+   "ipa": "/faɪn/",
+   "vi": "khỏe, ổn",
+   "explain": "Dùng để trả lời câu hỏi thăm sức khỏe; \"fine\" còn có nghĩa là \"tiền phạt\" khi là danh từ.",
+   "example": "I'm fine, thanks.",
+   "exampleVi": "Mình khỏe, cảm ơn.",
    "collocations": [
-    "nice to see you again",
+    "I'm fine",
+    "fine, thanks",
+    "feel fine"
+   ]
+  },
+  {
+   "w": "busy",
+   "pos": "adjective",
+   "ipa": "/ˈbɪzi/",
+   "vi": "bận, bận rộn",
+   "explain": "Dùng cho người có nhiều việc hoặc nơi đông đúc (a busy street); chú ý đọc /ˈbɪzi/, không phải \"bu-di\".",
+   "example": "I have a busy day.",
+   "exampleVi": "Mình có một ngày bận rộn.",
+   "collocations": [
+    "a busy day",
+    "be busy with",
+    "a busy street"
+   ]
+  },
+  {
+   "w": "meeting",
+   "pos": "noun",
+   "ipa": "/ˈmiːtɪŋ/",
+   "vi": "cuộc họp",
+   "explain": "Danh từ chỉ buổi họp ở chỗ làm; động từ đi kèm thường là \"have\" hoặc \"attend\".",
+   "example": "I have three meetings and a long report.",
+   "exampleVi": "Mình có ba cuộc họp và một bản báo cáo dài.",
+   "collocations": [
+    "have a meeting",
+    "in a meeting",
+    "a team meeting"
+   ]
+  },
+  {
+   "w": "report",
+   "pos": "noun",
+   "ipa": "/rɪˈpɔːrt/",
+   "vi": "bản báo cáo",
+   "explain": "Văn bản trình bày kết quả công việc; cũng là động từ \"báo cáo\" (report to the manager).",
+   "example": "I have three meetings and a long report.",
+   "exampleVi": "Mình có ba cuộc họp và một bản báo cáo dài.",
+   "collocations": [
+    "write a report",
+    "a long report",
+    "a weekly report"
+   ]
+  },
+  {
+   "w": "free",
+   "pos": "adjective",
+   "ipa": "/friː/",
+   "vi": "rảnh, có thời gian",
+   "explain": "Trong câu hỏi hẹn gặp, \"free\" nghĩa là rảnh; ở cửa hàng \"free\" lại có nghĩa là miễn phí.",
+   "example": "Are you free for lunch on Friday?",
+   "exampleVi": "Thứ Sáu bạn có rảnh đi ăn trưa không?",
+   "collocations": [
+    "free time",
+    "free for lunch",
+    "are you free?"
+   ]
+  },
+  {
+   "w": "try",
+   "pos": "verb",
+   "ipa": "/traɪ/",
+   "vi": "thử",
+   "explain": "Dùng khi đề nghị thử một món ăn, quán mới hay việc gì đó lần đầu.",
+   "example": "Let's try the new noodle shop.",
+   "exampleVi": "Mình thử quán mì mới mở nhé.",
+   "collocations": [
+    "try a new place",
+    "try the food",
+    "try again"
+   ]
+  },
+  {
+   "w": "forget",
+   "pos": "verb",
+   "ipa": "/fərˈɡet/",
+   "vi": "quên",
+   "explain": "\"Don't forget…\" là cách nhắc nhở thân thiện; quá khứ là \"forgot\".",
+   "example": "Don't forget our lunch on Friday.",
+   "exampleVi": "Đừng quên bữa trưa thứ Sáu của tụi mình nhé.",
+   "collocations": [
+    "don't forget",
+    "forget about it",
+    "forget to call"
+   ]
+  },
+  {
+   "w": "How are you?",
+   "pos": "expression",
+   "ipa": "/haʊ ˈɑːr juː/",
+   "vi": "Bạn khỏe không?",
+   "explain": "Câu chào hỏi rất phổ biến, thường chỉ cần đáp ngắn như \"I'm fine, thanks. And you?\".",
+   "example": "Good morning, Tom! How are you?",
+   "exampleVi": "Chào buổi sáng, Tom! Bạn khỏe không?",
+   "collocations": [
+    "How are you doing?",
+    "How are you today?"
+   ]
+  },
+  {
+   "w": "nice to see you",
+   "pos": "expression",
+   "ipa": "/ˈnaɪs tə ˈsiː juː/",
+   "vi": "rất vui được gặp bạn",
+   "explain": "Dùng khi gặp lại người đã quen; lần đầu gặp thì nói \"nice to meet you\".",
+   "example": "It's nice to see you.",
+   "exampleVi": "Rất vui được gặp bạn.",
+   "collocations": [
     "nice to see you too",
-    "so nice to see you"
+    "good to see you",
+    "great to see you again"
    ]
   },
   {
    "w": "How's your day going?",
-   "pos": "phrase",
-   "ipa": "/haʊz jʊr ˈdeɪ ˌɡoʊɪŋ/",
-   "vi": "Hôm nay của bạn thế nào?",
-   "explain": "Câu hỏi thăm thân thiện về ngày hôm nay của người kia, thường dùng giữa ngày.",
-   "example": "Hey, Mark. How's your day going? Busy?",
-   "exampleVi": "Chào Mark. Hôm nay thế nào? Bận không?",
+   "pos": "expression",
+   "ipa": "/haʊz jʊr ˈdeɪ ˈɡoʊɪŋ/",
+   "vi": "Ngày hôm nay của bạn thế nào?",
+   "explain": "Câu hỏi thăm thân mật trong ngày; có thể trả lời \"Great so far\" hoặc \"Pretty busy\".",
+   "example": "How's your day going?",
+   "exampleVi": "Ngày hôm nay của bạn thế nào?",
    "collocations": [
-    "How's your day going so far?",
-    "How's your week going?",
-    "How's it going?"
+    "How's it going?",
+    "How's your week going?"
    ]
   },
   {
    "w": "so far",
    "pos": "phrase",
-   "ipa": "/ˈsoʊ ˌfɑːr/",
-   "vi": "cho đến giờ, tới lúc này",
-   "explain": "Nói về tình hình tính đến thời điểm hiện tại.",
-   "example": "The new job is great so far.",
-   "exampleVi": "Công việc mới đến giờ vẫn rất ổn.",
+   "ipa": "/soʊ ˈfɑːr/",
+   "vi": "cho đến giờ",
+   "explain": "Đặt cuối câu để nói tình hình tính đến thời điểm hiện tại, có thể còn thay đổi.",
+   "example": "It's great so far.",
+   "exampleVi": "Đến giờ thì rất tốt.",
    "collocations": [
     "so far so good",
     "great so far",
@@ -134,87 +244,57 @@
    ]
   },
   {
-   "w": "What's going on?",
-   "pos": "phrase",
-   "ipa": "/ˌwʌts ˌɡoʊɪŋ ˈɑːn/",
-   "vi": "Có chuyện gì vậy?",
-   "explain": "Câu hỏi tự nhiên khi muốn biết chuyện gì đang xảy ra.",
-   "example": "Everyone is outside. What's going on?",
-   "exampleVi": "Mọi người ra ngoài hết rồi. Có chuyện gì vậy?",
+   "w": "What's going on",
+   "pos": "expression",
+   "ipa": "/wʌts ˈɡoʊɪŋ ɑːn/",
+   "vi": "có chuyện gì vậy, đang có gì xảy ra",
+   "explain": "Hỏi chuyện gì đang diễn ra; tùy ngữ điệu có thể là tò mò hoặc lo lắng.",
+   "example": "What's going on at work today?",
+   "exampleVi": "Hôm nay ở chỗ làm có chuyện gì vậy?",
    "collocations": [
-    "What's going on at work?",
-    "What's going on with you?",
-    "What's going on here?"
-   ]
-  },
-  {
-   "w": "Are you free for lunch",
-   "pos": "phrase",
-   "ipa": "/ɑːr juː ˈfriː fɔːr ˈlʌntʃ/",
-   "vi": "Bạn có rảnh đi ăn trưa không",
-   "explain": "Cách rủ ai đó đi ăn trưa một cách lịch sự, tự nhiên.",
-   "example": "Are you free for lunch tomorrow? I know a good place.",
-   "exampleVi": "Mai bạn rảnh đi ăn trưa không? Mình biết một chỗ ngon.",
-   "collocations": [
-    "Are you free for lunch today?",
-    "free for dinner",
-    "free this weekend"
+    "What's going on here?",
+    "What's going on with you?"
    ]
   },
   {
    "w": "I have to go",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈhæf tə ˌɡoʊ/",
+   "pos": "expression",
+   "ipa": "/aɪ ˈhæf tə ˈɡoʊ/",
    "vi": "mình phải đi đây",
-   "explain": "Câu lịch sự để kết thúc cuộc nói chuyện khi phải rời đi.",
-   "example": "Sorry, I have to go. My bus is here.",
-   "exampleVi": "Xin lỗi, mình phải đi đây. Xe buýt tới rồi.",
+   "explain": "Câu lịch sự để kết thúc cuộc nói chuyện; \"have to\" thường đọc nhanh thành /ˈhæf tə/.",
+   "example": "Okay, I have to go.",
+   "exampleVi": "Được rồi, mình phải đi đây.",
    "collocations": [
-    "Sorry, I have to go",
-    "I really have to go",
-    "I have to go now"
+    "I have to go now",
+    "I've got to go",
+    "sorry, I have to go"
    ]
   },
   {
    "w": "See you later",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˈsiː juː ˈleɪtər/",
    "vi": "hẹn gặp lại",
-   "explain": "Câu chào tạm biệt thân mật, dùng khi sẽ gặp lại người kia.",
-   "example": "Okay, see you later at the gym!",
-   "exampleVi": "Được rồi, lát gặp ở phòng tập nhé!",
+   "explain": "Câu chào tạm biệt thân mật, không nhất thiết là sẽ gặp lại trong cùng ngày.",
+   "example": "See you later!",
+   "exampleVi": "Hẹn gặp lại nhé!",
    "collocations": [
-    "see you later",
     "see you soon",
+    "see you on Friday",
     "see you tomorrow"
    ]
   },
   {
    "w": "Have a nice day",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/hæv ə ˈnaɪs ˈdeɪ/",
-   "vi": "Chúc một ngày tốt lành",
-   "explain": "Lời chúc khi chia tay; người kia thường đáp 'You too'.",
-   "example": "Thanks for your help. Have a nice day!",
-   "exampleVi": "Cảm ơn bạn đã giúp. Chúc bạn một ngày tốt lành!",
+   "vi": "chúc bạn một ngày tốt lành",
+   "explain": "Lời chúc khi chia tay, rất hay dùng với đồng nghiệp hoặc nhân viên cửa hàng.",
+   "example": "Have a nice day!",
+   "exampleVi": "Chúc bạn một ngày tốt lành!",
    "collocations": [
-    "Have a nice day!",
-    "Have a great weekend!",
-    "You too!"
-   ]
-  },
-  {
-   "w": "You too",
-   "pos": "phrase",
-   "ipa": "/ˈjuː ˈtuː/",
-   "vi": "Bạn cũng vậy nhé",
-   "explain": "Câu đáp ngắn khi ai đó chúc mình điều gì, để chúc lại họ.",
-   "example": "Have a good weekend! — Thanks, you too!",
-   "exampleVi": "Cuối tuần vui vẻ nhé! — Cảm ơn, bạn cũng vậy!",
-   "collocations": [
-    "Thanks, you too",
-    "You too!",
-    "Same to you"
+    "have a good day",
+    "have a great weekend"
    ]
   }
  ],

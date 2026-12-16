@@ -97,129 +97,191 @@
  ],
  "vocab": [
   {
-   "w": "Can I speak to",
-   "pos": "phrase",
-   "ipa": "/kən aɪ ˈspiːk tə/",
-   "vi": "Cho tôi nói chuyện với",
-   "explain": "Câu lịch sự khi gọi điện và muốn gặp một người cụ thể.",
-   "example": "Hello, can I speak to Mr. Brown, please?",
-   "exampleVi": "Alo, cho tôi nói chuyện với ông Brown được không?",
+   "w": "movie",
+   "pos": "noun",
+   "ipa": "/ˈmuːvi/",
+   "vi": "bộ phim",
+   "explain": "Từ Mỹ; người Anh hay nói \"film\". \"See a movie\" là đi xem phim ở rạp.",
+   "example": "I want to see a movie.",
+   "exampleVi": "Mình muốn đi xem phim.",
    "collocations": [
-    "Can I speak to…, please?",
-    "May I speak to…?",
-    "This is…"
+    "see a movie",
+    "watch a movie",
+    "a new movie"
    ]
   },
   {
-   "w": "Are you free this evening?",
-   "pos": "phrase",
-   "ipa": "/ɑːr juː ˈfriː ðɪs ˈiːvnɪŋ/",
-   "vi": "Tối nay bạn rảnh không?",
-   "explain": "Câu hỏi trước khi rủ ai đó đi chơi.",
-   "example": "Are you free this evening? I need help with my homework.",
-   "exampleVi": "Tối nay bạn rảnh không? Mình cần giúp làm bài tập.",
+   "w": "wait",
+   "pos": "verb",
+   "ipa": "/weɪt/",
+   "vi": "khoan đã, đợi đã",
+   "explain": "Dùng ở đầu câu để gọi người khác dừng lại vì mình còn muốn hỏi.",
+   "example": "Wait, Kevin!",
+   "exampleVi": "Khoan đã, Kevin!",
    "collocations": [
-    "Are you free tonight?",
-    "free this weekend",
-    "busy this evening"
+    "wait a minute",
+    "wait for me",
+    "wait!"
+   ]
+  },
+  {
+   "w": "cinema",
+   "pos": "noun",
+   "ipa": "/ˈsɪnəmə/",
+   "vi": "rạp chiếu phim",
+   "explain": "Người Mỹ cũng hay gọi rạp phim là \"the movie theater\".",
+   "example": "In front of the cinema.",
+   "exampleVi": "Trước cửa rạp chiếu phim.",
+   "collocations": [
+    "go to the cinema",
+    "at the cinema",
+    "movie theater"
+   ]
+  },
+  {
+   "w": "popcorn",
+   "pos": "noun",
+   "ipa": "/ˈpɑːpkɔːrn/",
+   "vi": "bỏng ngô, bắp rang",
+   "explain": "Danh từ không đếm được, không thêm \"s\".",
+   "example": "I'll buy the popcorn this time.",
+   "exampleVi": "Lần này mình mua bỏng ngô nhé.",
+   "collocations": [
+    "buy popcorn",
+    "a bag of popcorn",
+    "popcorn and drinks"
+   ]
+  },
+  {
+   "w": "tickets",
+   "pos": "noun",
+   "ipa": "/ˈtɪkɪts/",
+   "vi": "vé",
+   "explain": "\"Get the tickets\" là mua/đặt vé; \"ticket\" cũng là vé phạt giao thông.",
+   "example": "I'll get the tickets online now.",
+   "exampleVi": "Giờ mình đặt vé trên mạng luôn.",
+   "collocations": [
+    "buy tickets",
+    "movie tickets",
+    "book tickets"
+   ]
+  },
+  {
+   "w": "online",
+   "pos": "adverb",
+   "ipa": "/ˌɑːnˈlaɪn/",
+   "vi": "trên mạng, trực tuyến",
+   "explain": "Làm việc gì qua Internet: buy online, book online; cũng là tính từ (online shopping).",
+   "example": "I'll get the tickets online now.",
+   "exampleVi": "Giờ mình đặt vé trên mạng luôn.",
+   "collocations": [
+    "buy online",
+    "book online",
+    "online shopping"
+   ]
+  },
+  {
+   "w": "Can I speak to",
+   "pos": "sentence pattern",
+   "ipa": "/kən aɪ ˈspiːk tə/",
+   "vi": "cho tôi nói chuyện với",
+   "explain": "Câu xin gặp ai đó qua điện thoại; thêm \"please\" cho lịch sự.",
+   "example": "Can I speak to Grace, please?",
+   "exampleVi": "Cho mình nói chuyện với Grace được không?",
+   "collocations": [
+    "May I speak to…?",
+    "Could I speak to…?"
+   ]
+  },
+  {
+   "w": "this is",
+   "pos": "sentence pattern",
+   "ipa": "/ˈðɪs ɪz/",
+   "vi": "tôi là, … đây (khi nghe điện thoại)",
+   "explain": "Trên điện thoại tự giới thiệu bằng \"This is + tên\", không nói \"I am…\".",
+   "example": "Hi, this is Kevin.",
+   "exampleVi": "Xin chào, mình là Kevin.",
+   "collocations": [
+    "This is Grace",
+    "Who's this?"
    ]
   },
   {
    "w": "Would you like to come?",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/wʊd juː ˈlaɪk tə ˈkʌm/",
    "vi": "Bạn có muốn đi cùng không?",
-   "explain": "Cách mời ai đó tham gia một cách lịch sự.",
-   "example": "We're having a barbecue. Would you like to come?",
-   "exampleVi": "Tụi mình tổ chức tiệc nướng. Bạn có muốn đến không?",
+   "explain": "Cách mời lịch sự; \"Would you like to + động từ\" dùng để mời, đề nghị.",
+   "example": "Would you like to come?",
+   "exampleVi": "Bạn có muốn đi cùng không?",
    "collocations": [
-    "Would you like to come?",
     "Would you like to join us?",
     "Do you want to come?"
    ]
   },
   {
    "w": "I'd love to",
-   "pos": "phrase",
+   "pos": "response",
    "ipa": "/aɪd ˈlʌv tuː/",
-   "vi": "Mình rất muốn",
-   "explain": "Câu nhận lời mời một cách vui vẻ.",
-   "example": "Do you want to have dinner with us? — I'd love to!",
-   "exampleVi": "Bạn ăn tối với tụi mình không? — Mình rất muốn!",
+   "vi": "mình rất muốn",
+   "explain": "Nhận lời mời nhiệt tình; từ chối lịch sự thì nói \"I'd love to, but…\".",
+   "example": "I'd love to!",
+   "exampleVi": "Mình rất muốn!",
    "collocations": [
-    "I'd love to!",
     "I'd love to, but…",
-    "I'd like to"
-   ]
-  },
-  {
-   "w": "What time does it start?",
-   "pos": "phrase",
-   "ipa": "/ˌwʌt ˈtaɪm dəz ɪt ˈstɑːrt/",
-   "vi": "Mấy giờ bắt đầu?",
-   "explain": "Hỏi giờ bắt đầu của phim, buổi họp, sự kiện.",
-   "example": "The concert is tonight? What time does it start?",
-   "exampleVi": "Buổi hòa nhạc là tối nay à? Mấy giờ bắt đầu?",
-   "collocations": [
-    "What time does it start?",
-    "What time does it finish?",
-    "It starts at seven"
+    "Sure, why not?"
    ]
   },
   {
    "w": "I can't hear you well",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈkænt ˈhɪr juː ˌwel/",
-   "vi": "Mình nghe không rõ",
-   "explain": "Câu nói khi gọi điện bị nhiễu hoặc ồn.",
-   "example": "Sorry, it's very noisy here. I can't hear you well.",
-   "exampleVi": "Xin lỗi, ở đây ồn quá. Mình nghe không rõ.",
+   "pos": "expression",
+   "ipa": "/aɪ ˈkænt ˈhɪr juː ˈwel/",
+   "vi": "mình nghe không rõ",
+   "explain": "Dùng khi sóng điện thoại yếu hoặc ồn; người Mỹ đọc \"can't\" là /kænt/.",
+   "example": "Sorry, I can't hear you well.",
+   "exampleVi": "Xin lỗi, mình nghe không rõ.",
    "collocations": [
-    "I can't hear you well",
     "You're breaking up",
-    "Speak louder, please"
+    "Can you speak up?"
    ]
   },
   {
    "w": "Can you say that again?",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/kən juː ˈseɪ ðæt əˈɡen/",
    "vi": "Bạn nói lại được không?",
-   "explain": "Nhờ người kia nhắc lại khi mình nghe không kịp.",
-   "example": "Sorry, can you say that again? A bit slower, please.",
-   "exampleVi": "Xin lỗi, bạn nói lại được không? Chậm hơn chút nhé.",
+   "explain": "Nhờ người khác nhắc lại một cách thân thiện; trang trọng hơn là \"Could you repeat that?\".",
+   "example": "Can you say that again?",
+   "exampleVi": "Bạn nói lại được không?",
    "collocations": [
-    "Can you say that again?",
     "Could you repeat that?",
-    "Pardon?"
+    "Sorry?"
    ]
   },
   {
    "w": "Talk to you later",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˈtɔːk tə juː ˈleɪtər/",
-   "vi": "Nói chuyện sau nhé",
-   "explain": "Câu chào khi kết thúc cuộc gọi hoặc tin nhắn.",
-   "example": "I'm at the bus stop now. Talk to you later!",
-   "exampleVi": "Mình đang ở trạm xe buýt. Nói chuyện sau nhé!",
+   "vi": "nói chuyện sau nhé",
+   "explain": "Câu chào khi kết thúc cuộc gọi hoặc tin nhắn; viết tắt là TTYL.",
+   "example": "Talk to you later!",
+   "exampleVi": "Nói chuyện sau nhé!",
    "collocations": [
-    "Talk to you later!",
     "Talk soon",
-    "Call you later"
+    "See you later"
    ]
   },
   {
    "w": "in front of",
-   "pos": "preposition",
+   "pos": "phrase",
    "ipa": "/ɪn ˈfrʌnt əv/",
-   "vi": "ở phía trước",
-   "explain": "Chỉ vị trí ngay phía trước một nơi, dùng nhiều khi hẹn gặp.",
-   "example": "Let's meet in front of the library at noon.",
-   "exampleVi": "Mình gặp nhau trước thư viện lúc trưa nhé.",
+   "vi": "ở phía trước, trước cửa",
+   "explain": "Cụm giới từ chỉ vị trí phía trước; trái nghĩa là \"behind\".",
+   "example": "In front of the cinema.",
+   "exampleVi": "Trước cửa rạp chiếu phim.",
    "collocations": [
-    "in front of the cinema",
-    "in front of the station",
-    "behind"
+    "in front of the house",
+    "meet in front of"
    ]
   }
  ],

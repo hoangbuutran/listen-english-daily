@@ -136,140 +136,210 @@
    "w": "handover",
    "pos": "noun",
    "ipa": "/ˈhændoʊvər/",
-   "vi": "việc bàn giao",
-   "explain": "Việc chuyển lại công việc và thông tin cho người khác khi mình nghỉ hoặc chuyển việc.",
-   "example": "We need a proper handover before Mai changes teams.",
-   "exampleVi": "Tụi mình cần bàn giao đàng hoàng trước khi Mai chuyển team.",
+   "vi": "việc bàn giao (công việc)",
+   "explain": "Chuyển giao việc đang làm cho người khác trước khi nghỉ phép/nghỉ việc; động từ 'hand over'.",
+   "example": "But first, let's get this handover done.",
+   "exampleVi": "Nhưng trước hết mình bàn giao cho xong đã.",
    "collocations": [
-    "a handover doc",
-    "do a handover",
-    "hand over to someone"
+    "a handover meeting",
+    "handover notes",
+    "hand over the work"
+   ]
+  },
+  {
+   "w": "migration",
+   "pos": "noun",
+   "ipa": "/maɪˈɡreɪʃən/",
+   "vi": "migration (thay đổi cấu trúc/chuyển dữ liệu database)",
+   "explain": "Trong backend là thay đổi schema database và chuyển dữ liệu cũ sang cấu trúc mới.",
+   "example": "The database migration?",
+   "exampleVi": "Migration database ấy?",
+   "collocations": [
+    "database migration",
+    "run a migration",
+    "data migration"
+   ]
+  },
+  {
+   "w": "rollback",
+   "pos": "noun",
+   "ipa": "/ˈroʊlbæk/",
+   "vi": "rollback, việc quay lại trạng thái trước",
+   "explain": "'rollback plan' = kế hoạch quay lui khi triển khai có lỗi; động từ viết rời 'roll back'.",
+   "example": "I've linked it in the ticket, with the steps and the rollback plan.",
+   "exampleVi": "Mình đã gắn link vào ticket, có đủ các bước và kế hoạch rollback.",
+   "collocations": [
+    "a rollback plan",
+    "roll back the release",
+    "rollback script"
+   ]
+  },
+  {
+   "w": "approved",
+   "pos": "adjective",
+   "ipa": "/əˈpruːvd/",
+   "vi": "đã được duyệt",
+   "explain": "Động từ 'approve' = phê duyệt; 'the design is approved' = thiết kế đã được thông qua.",
+   "example": "The design is approved, and the first part ships next sprint.",
+   "exampleVi": "Thiết kế đã được duyệt, phần đầu tiên sẽ ra ở sprint sau.",
+   "collocations": [
+    "approved design",
+    "approve a PR",
+    "get approval"
+   ]
+  },
+  {
+   "w": "original",
+   "pos": "adjective",
+   "ipa": "/əˈrɪdʒənəl/",
+   "vi": "gốc, ban đầu",
+   "explain": "'the original tables' = những bảng được tạo ra từ đầu; nghĩa khác: độc đáo, sáng tạo.",
+   "example": "He wrote the original tables.",
+   "exampleVi": "Anh ấy là người viết mấy bảng gốc.",
+   "collocations": [
+    "the original version",
+    "original author",
+    "original data"
+   ]
+  },
+  {
+   "w": "status",
+   "pos": "noun",
+   "ipa": "/ˈsteɪtəs/",
+   "vi": "trạng thái (trên Slack, hệ thống)",
+   "explain": "'Slack status' = dòng trạng thái cho mọi người biết bạn đang nghỉ, đang họp…; GA đọc /ˈsteɪtəs/ hoặc /ˈstætəs/.",
+   "example": "Just that my Slack status will say I'm away, so people might come to you instead.",
+   "exampleVi": "Chỉ là status Slack của mình sẽ báo là đang nghỉ, nên chắc mọi người sẽ tìm tới bạn.",
+   "collocations": [
+    "Slack status",
+    "status update",
+    "set your status"
+   ]
+  },
+  {
+   "w": "away",
+   "pos": "adjective",
+   "ipa": "/əˈweɪ/",
+   "vi": "đi vắng, đang nghỉ",
+   "explain": "'be away' = không có mặt ở chỗ làm (nghỉ phép, đi công tác); 'while you're away' = trong lúc bạn đi vắng.",
+   "example": "Should I run the copy script while you're away?",
+   "exampleVi": "Trong lúc bạn nghỉ, mình có nên chạy script chép dữ liệu không?",
+   "collocations": [
+    "while you're away",
+    "away on holiday",
+    "set status to away"
+   ]
+  },
+  {
+   "w": "Lucky you",
+   "pos": "response",
+   "ipa": "/ˈlʌki ˌjuː/",
+   "vi": "sướng thật đấy",
+   "explain": "Câu đáp vui khi ai đó kể tin tốt của họ (nghỉ dài, đi du lịch); có chút ghen tỵ đùa.",
+   "example": "Lucky you.",
+   "exampleVi": "Sướng thật.",
+   "collocations": [
+    "Lucky you!",
+    "Good for you",
+    "I'm jealous"
    ]
   },
   {
    "w": "Walk me through",
    "pos": "phrasal verb",
-   "ipa": "/ˈwɔːk mi ˈθruː/",
+   "ipa": "/ˌwɔːk mi ˈθruː/",
    "vi": "nói lần lượt cho mình nghe",
-   "explain": "Nhờ ai đó giải thích từng bước một.",
-   "example": "Can you walk me through the deployment steps?",
-   "exampleVi": "Bạn nói lần lượt cho mình các bước deploy được không?",
+   "explain": "'walk someone through something' = giải thích từng bước; rất hay dùng khi bàn giao hoặc review.",
+   "example": "Walk me through your tickets first.",
+   "exampleVi": "Bạn nói lần lượt mấy ticket của bạn trước đi.",
    "collocations": [
-    "walk someone through",
-    "talk me through",
-    "step by step"
+    "walk me through it",
+    "walk you through the steps",
+    "a walkthrough"
    ]
   },
   {
-   "w": "Here's where things stand",
-   "pos": "phrase",
-   "ipa": "/ˈhɪrz wer ˈθɪŋz ˈstænd/",
-   "vi": "tình hình hiện tại là thế này",
-   "explain": "Câu dẫn vào phần tóm tắt tình trạng công việc.",
-   "example": "Here's where things stand: we fixed two bugs, and one is still open.",
-   "exampleVi": "Tình hình hiện tại là: tụi mình sửa được hai bug, còn một cái vẫn mở.",
+   "w": "in review",
+   "pos": "collocation",
+   "ipa": "/ɪn rɪˈvjuː/",
+   "vi": "đang được review",
+   "explain": "Trạng thái ticket/PR đang chờ hoặc đang được người khác xem xét.",
+   "example": "Two tickets are in review, and the email template fix is done.",
+   "exampleVi": "Hai ticket đang được review, còn bản sửa template email thì xong rồi.",
    "collocations": [
-    "as things stand",
-    "where do we stand?",
-    "a status update"
+    "in review",
+    "in progress",
+    "done"
    ]
   },
   {
-   "w": "The one thing to watch out for is",
-   "pos": "sentence pattern",
-   "ipa": "/ðə ˈwʌn ˈθɪŋ tə ˈwɑːtʃ ˈaʊt fɔːr ɪz/",
-   "vi": "điều duy nhất cần để ý là…",
-   "explain": "Watch out for là cẩn thận với một rủi ro; câu này nhấn mạnh điều quan trọng nhất.",
-   "example": "The one thing to watch out for is the cache. Clear it after every deploy.",
-   "exampleVi": "Điều duy nhất cần để ý là cache. Mỗi lần deploy xong nhớ xóa nó.",
+   "w": "watch out for",
+   "pos": "phrasal verb",
+   "ipa": "/ˌwɑːtʃ ˈaʊt fɔːr/",
+   "vi": "để ý, cẩn thận với",
+   "explain": "Dùng khi cảnh báo một điểm dễ gây lỗi; 'The one thing to watch out for is…' = điều duy nhất cần để ý là….",
+   "example": "The one thing to watch out for is the batch size.",
+   "exampleVi": "Điều duy nhất cần để ý là batch size.",
    "collocations": [
-    "watch out for",
-    "keep an eye on",
-    "be careful with"
+    "watch out for bugs",
+    "watch out!",
+    "look out for"
    ]
   },
   {
-   "w": "It's all in the doc",
-   "pos": "phrase",
-   "ipa": "/ɪts ˈɔːl ɪn ðə ˈdɑːk/",
-   "vi": "có hết trong tài liệu rồi",
-   "explain": "Doc là cách nói ngắn của document; câu này cho biết mọi thông tin đã được ghi lại.",
-   "example": "You don't need to remember the steps. It's all in the doc.",
-   "exampleVi": "Bạn không cần nhớ các bước đâu. Có hết trong tài liệu rồi.",
+   "w": "written down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌrɪtən ˈdaʊn/",
+   "vi": "được ghi lại (thành văn bản)",
+   "explain": "'write something down' = ghi chép lại; câu hỏi 'Is that written down anywhere?' để tìm tài liệu.",
+   "example": "Is that written down anywhere?",
+   "exampleVi": "Cái đó có ghi lại ở đâu không?",
    "collocations": [
     "write it down",
-    "a shared doc",
-    "link the doc"
-   ]
-  },
-  {
-   "w": "It's on track",
-   "pos": "phrase",
-   "ipa": "/ɪts ɑːn ˈtræk/",
-   "vi": "vẫn đúng tiến độ",
-   "explain": "On track là đang đi đúng kế hoạch, không bị trễ.",
-   "example": "The new login page? It's on track for the end of the month.",
-   "exampleVi": "Trang đăng nhập mới hả? Vẫn đúng tiến độ để xong vào cuối tháng.",
-   "collocations": [
-    "stay on track",
-    "get back on track",
-    "off track"
+    "written down somewhere",
+    "document it"
    ]
   },
   {
    "w": "If anything comes up",
-   "pos": "phrase",
-   "ipa": "/ɪf ˈeniθɪŋ ˌkʌmz ˈʌp/",
+   "pos": "sentence pattern",
+   "ipa": "/ɪf ˌeniθɪŋ ˌkʌmz ˈʌp/",
    "vi": "nếu có chuyện gì phát sinh",
-   "explain": "Come up là phát sinh bất ngờ; câu này hay đi với lời dặn liên hệ ai.",
-   "example": "If anything comes up during the release, call me.",
-   "exampleVi": "Nếu có chuyện gì phát sinh trong lúc release thì gọi mình.",
+   "explain": "'come up' = (vấn đề) bất ngờ xảy ra; mẫu câu dặn dò khi bàn giao.",
+   "example": "If anything comes up with the migration, ping Khoa.",
+   "exampleVi": "Nếu có chuyện gì với migration thì nhắn Khoa.",
    "collocations": [
+    "if anything comes up",
     "something came up",
-    "if anything goes wrong",
-    "just in case"
+    "if any issues arise"
    ]
   },
   {
-   "w": "Anything else I should know?",
-   "pos": "question",
-   "ipa": "/ˈeniθɪŋ ˈels aɪ ʃʊd ˈnoʊ/",
-   "vi": "còn gì khác mình cần biết không?",
-   "explain": "Câu hỏi cuối để chắc là không bỏ sót thông tin.",
-   "example": "Okay, the server is ready. Anything else I should know?",
-   "exampleVi": "OK, server sẵn sàng rồi. Còn gì khác mình cần biết không?",
+   "w": "not around",
+   "pos": "collocation",
+   "ipa": "/ˌnɑːt əˈraʊnd/",
+   "vi": "không có mặt, không liên lạc được",
+   "explain": "'be around' = có mặt quanh đây/đang online; 'not around' = vắng mặt.",
+   "example": "And if he's not around?",
+   "exampleVi": "Còn nếu anh ấy không có mặt?",
    "collocations": [
-    "is there anything else?",
-    "did I miss anything?",
-    "good to know"
+    "Is he around?",
+    "I'll be around",
+    "not available"
    ]
   },
   {
-   "w": "Enjoy your time off",
-   "pos": "phrase",
-   "ipa": "/ɪnˈdʒɔɪ jʊr ˈtaɪm ˈɔːf/",
-   "vi": "nghỉ phép vui vẻ nhé",
-   "explain": "Time off là thời gian nghỉ làm; câu chúc quen thuộc trước kỳ nghỉ của đồng nghiệp.",
-   "example": "Have a great trip, Sam, and enjoy your time off.",
-   "exampleVi": "Đi chơi vui nha Sam, nghỉ phép vui vẻ nhé.",
+   "w": "call it a day",
+   "pos": "idiom",
+   "ipa": "/ˌkɔːl ɪt ə ˈdeɪ/",
+   "vi": "nghỉ thôi, kết thúc ngày làm việc",
+   "explain": "Thành ngữ khi quyết định dừng làm việc trong ngày.",
+   "example": "Let's call it a day.",
+   "exampleVi": "Mình nghỉ thôi.",
    "collocations": [
-    "take time off",
-    "be on leave",
-    "out of office"
-   ]
-  },
-  {
-   "w": "Let's call it a day",
-   "pos": "phrase",
-   "ipa": "/ˈlets ˌkɔːl ɪt ə ˈdeɪ/",
-   "vi": "mình nghỉ thôi",
-   "explain": "Đề nghị dừng làm việc trong ngày.",
-   "example": "We've fixed the worst bugs. Let's call it a day.",
-   "exampleVi": "Mình sửa được mấy bug tệ nhất rồi. Nghỉ thôi.",
-   "collocations": [
+    "call it a day",
     "call it a night",
-    "wrap up for today",
-    "finish for the day"
+    "wrap up for today"
    ]
   }
  ],

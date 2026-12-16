@@ -150,126 +150,224 @@
    "w": "outnumber",
    "pos": "verb",
    "ipa": "/ˌaʊtˈnʌmbər/",
-   "vi": "nhiều hơn về số lượng",
-   "explain": "Có số lượng lớn hơn hẳn một nhóm khác.",
-   "example": "On this service, failed logins outnumber successful ones during an attack.",
-   "exampleVi": "Trên service này, số lần đăng nhập thất bại nhiều hơn số lần thành công trong lúc bị tấn công.",
+   "vi": "nhiều hơn (về số lượng)",
+   "explain": "'A outnumber B' là A nhiều hơn B; tỉ lệ đọc/ghi cao là dấu hiệu nên dùng cache.",
+   "example": "Reads outnumber writes about forty to one.",
+   "exampleVi": "Lượng đọc nhiều hơn lượng ghi khoảng bốn mươi lần.",
    "collocations": [
     "reads outnumber writes",
-    "far outnumber",
-    "outnumber two to one"
+    "heavily outnumber",
+    "read-heavy workload"
    ]
   },
   {
-   "w": "cache-aside",
-   "pos": "noun / adjective",
-   "ipa": "/ˈkæʃ əˌsaɪd/",
-   "vi": "mô hình cache-aside",
-   "explain": "Ứng dụng tự đọc cache trước, nếu không có thì lấy từ database rồi ghi vào cache.",
-   "example": "With cache-aside, the application decides what to load and when.",
-   "exampleVi": "Với cache-aside, chính ứng dụng quyết định nạp cái gì và khi nào.",
+   "w": "obvious",
+   "pos": "adjective",
+   "ipa": "/ˈɑːbviəs/",
+   "vi": "hiển nhiên, rõ ràng",
+   "explain": "'The obvious move' là bước ai cũng nghĩ tới đầu tiên; 'move' ở đây là nước đi, hành động.",
+   "example": "So caching is the obvious move.",
+   "exampleVi": "Vậy cache là bước hiển nhiên rồi.",
    "collocations": [
-    "cache-aside pattern",
-    "use cache-aside",
-    "cache-aside strategy"
+    "the obvious choice",
+    "obvious move",
+    "not obvious at first"
    ]
   },
   {
-   "w": "write-through",
-   "pos": "noun / adjective",
-   "ipa": "/ˈraɪt θruː/",
-   "vi": "mô hình write-through",
-   "explain": "Mỗi lần ghi dữ liệu thì ghi cả vào cache và database cùng lúc.",
-   "example": "Write-through keeps the cache fresh but makes every write a little slower.",
-   "exampleVi": "Write-through giữ cache luôn mới nhưng làm mỗi lần ghi chậm hơn một chút.",
+   "w": "drafted",
+   "pos": "verb",
+   "ipa": "/ˈdræftɪd/",
+   "vi": "đã soạn bản nháp",
+   "explain": "'Draft' là viết bản đầu tiên để mọi người góp ý; danh từ 'a draft'.",
+   "example": "Khoa, you drafted a proposal.",
+   "exampleVi": "Khoa, bạn đã viết bản đề xuất.",
    "collocations": [
-    "write-through cache",
-    "switch to write-through",
-    "write-through strategy"
+    "draft a proposal",
+    "first draft",
+    "draft PR"
+   ]
+  },
+  {
+   "w": "invalidating",
+   "pos": "verb",
+   "ipa": "/ɪnˈvælɪdeɪtɪŋ/",
+   "vi": "invalidate, xóa/đánh dấu cache hết hiệu lực",
+   "explain": "Loại bỏ dữ liệu cache khi nguồn thay đổi; một trong những việc khó nhất của caching.",
+   "example": "It changes every few seconds during sales, so we'd either show wrong numbers or spend all our time invalidating.",
+   "exampleVi": "Trong đợt sale nó đổi vài giây một lần, nên mình hoặc là hiển thị số sai, hoặc là suốt ngày ngồi invalidate.",
+   "collocations": [
+    "cache invalidation",
+    "invalidate the key",
+    "invalidate on update"
    ]
   },
   {
    "w": "warm",
    "pos": "adjective",
    "ipa": "/wɔːrm/",
-   "vi": "(cache) đã có sẵn dữ liệu",
-   "explain": "Cache đã chứa các dữ liệu hay dùng, nên request ít bị miss.",
-   "example": "Response times are much better once the cache is warm.",
-   "exampleVi": "Thời gian phản hồi tốt hơn nhiều khi cache đã có sẵn dữ liệu.",
+   "vi": "(cache) nóng, đã có sẵn dữ liệu",
+   "explain": "Cache 'warm' là đã chứa dữ liệu hay dùng; 'cold cache' là trống. 'Warm up' là nạp trước.",
+   "example": "With write-through, the cache would always be warm.",
+   "exampleVi": "Với write-through thì cache lúc nào cũng nóng sẵn.",
    "collocations": [
-    "a warm cache",
-    "keep the cache warm",
+    "warm cache",
+    "cold cache",
     "warm up the cache"
+   ]
+  },
+  {
+   "w": "barely",
+   "pos": "adverb",
+   "ipa": "/ˈberli/",
+   "vi": "hầu như không",
+   "explain": "Mang nghĩa phủ định: 'barely change' là gần như không đổi; khác 'rarely' (hiếm khi).",
+   "example": "Categories barely change, so twelve hours.",
+   "exampleVi": "Danh mục hầu như không đổi, nên mười hai tiếng.",
+   "collocations": [
+    "barely change",
+    "barely used",
+    "barely noticeable"
+   ]
+  },
+  {
+   "w": "unreadable",
+   "pos": "adjective",
+   "ipa": "/ʌnˈriːdəbəl/",
+   "vi": "không đọc được (bằng mắt người)",
+   "explain": "Dữ liệu dạng nhị phân không xem được trực tiếp; cũng dùng cho code khó đọc.",
+   "example": "The default is JDK serialization, which is unreadable and breaks when a class changes during a rolling deploy.",
+   "exampleVi": "Mặc định là JDK serialization, vừa không đọc được, vừa dễ vỡ khi class thay đổi trong lúc rolling deploy.",
+   "collocations": [
+    "unreadable code",
+    "human-readable",
+    "unreadable binary"
+   ]
+  },
+  {
+   "w": "cold",
+   "pos": "adjective",
+   "ipa": "/koʊld/",
+   "vi": "(cache) trống, chưa có dữ liệu",
+   "explain": "Cache vừa khởi động hoặc vừa flush; request đầu tiên sẽ phải đọc từ database.",
+   "example": "Today the replica serves every read anyway, so a cold cache is no worse than now.",
+   "exampleVi": "Hiện giờ replica vẫn đang gánh toàn bộ lượt đọc, nên cache trống cũng không tệ hơn bây giờ.",
+   "collocations": [
+    "cold cache",
+    "cold start",
+    "warm cache"
+   ]
+  },
+  {
+   "w": "cache-aside",
+   "pos": "collocation",
+   "ipa": "/ˈkæʃ əˌsaɪd/",
+   "vi": "cache-aside (đọc cache trước, miss thì đọc DB rồi lưu vào cache)",
+   "explain": "Chiến lược cache phổ biến nhất, còn gọi là lazy loading; khác write-through (ghi cache cùng lúc ghi DB).",
+   "example": "I'd use cache-aside through Spring's cache abstraction: read Redis first, and on a miss, load from Postgres and store the result.",
+   "exampleVi": "Mình sẽ dùng cache-aside qua cache abstraction của Spring: đọc Redis trước, nếu miss thì load từ Postgres rồi lưu kết quả lại.",
+   "collocations": [
+    "write-through",
+    "cache miss",
+    "lazy loading"
+   ]
+  },
+  {
+   "w": "leave stock out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌliːv ˈstɑːk aʊt/",
+   "vi": "không đưa tồn kho vào (cache)",
+   "explain": "'Leave X out' là bỏ X ra khỏi phạm vi; 'stock' ở đây là hàng tồn kho.",
+   "example": "I'd leave stock out.",
+   "exampleVi": "Mình sẽ không cache tồn kho.",
+   "collocations": [
+    "leave it out",
+    "leave out of scope",
+    "out of stock"
    ]
   },
   {
    "w": "takes up",
    "pos": "phrasal verb",
-   "ipa": "/teɪks ʌp/",
-   "vi": "chiếm (chỗ, bộ nhớ)",
-   "explain": "Sử dụng một phần dung lượng hay tài nguyên.",
-   "example": "The session data takes up more memory than the product cache.",
-   "exampleVi": "Dữ liệu session chiếm nhiều bộ nhớ hơn cache sản phẩm.",
+   "ipa": "/ˌteɪks ˈʌp/",
+   "vi": "chiếm (bộ nhớ, chỗ, thời gian)",
+   "explain": "'Take up memory/space/time' là chiếm dụng tài nguyên.",
+   "example": "With cache-aside, only what's actually read takes up memory.",
+   "exampleVi": "Với cache-aside, chỉ những gì thực sự được đọc mới chiếm bộ nhớ.",
    "collocations": [
-    "takes up memory",
-    "takes up space",
-    "takes up too much"
+    "take up memory",
+    "take up space",
+    "take up too much time"
    ]
   },
   {
    "w": "on the hour",
    "pos": "phrase",
-   "ipa": "/ɑːn ði aʊr/",
+   "ipa": "/ɑːn ði ˈaʊər/",
    "vi": "đúng giờ chẵn",
-   "explain": "Vào phút thứ không của mỗi giờ, ví dụ mười giờ đúng.",
-   "example": "The report job runs on the hour, so expect a small spike at ten o'clock.",
-   "exampleVi": "Job báo cáo chạy vào mỗi giờ chẵn, nên sẽ có một đợt tăng nhẹ lúc mười giờ.",
+   "explain": "Vào phút :00 của mỗi giờ (9:00, 10:00); 'every hour on the hour'.",
+   "example": "Product details get one hour, and prices get five minutes, because promotions start on the hour.",
+   "exampleVi": "Chi tiết sản phẩm một tiếng, còn giá thì năm phút, vì khuyến mãi thường bắt đầu đúng giờ chẵn.",
    "collocations": [
-    "start on the hour",
     "every hour on the hour",
-    "run on the hour"
+    "on the half hour",
+    "start on time"
    ]
   },
   {
-   "w": "rolling deploy",
-   "pos": "noun phrase",
-   "ipa": "/ˈroʊlɪŋ dɪˈplɔɪ/",
-   "vi": "deploy cuốn chiếu",
-   "explain": "Cập nhật lần lượt từng instance, nên trong một lúc phiên bản cũ và mới cùng chạy.",
-   "example": "During a rolling deploy, old and new pods must understand the same messages.",
-   "exampleVi": "Trong lúc deploy cuốn chiếu, pod cũ và pod mới phải hiểu được cùng một message.",
+   "w": "fills up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌfɪlz ˈʌp/",
+   "vi": "bị đầy",
+   "explain": "Dùng cho bộ nhớ, ổ đĩa, hàng đợi đạt hết dung lượng.",
+   "example": "What happens when Redis fills up?",
+   "exampleVi": "Khi Redis đầy thì sao?",
    "collocations": [
-    "during a rolling deploy",
-    "do a rolling deploy",
-    "rolling deploy strategy"
+    "the disk fills up",
+    "fill up the queue",
+    "run out of memory"
    ]
   },
   {
    "w": "hit ratio",
-   "pos": "noun phrase",
-   "ipa": "/hɪt ˈreɪʃioʊ/",
-   "vi": "tỉ lệ cache hit",
-   "explain": "Phần trăm số lần đọc tìm thấy dữ liệu trong cache.",
-   "example": "After we changed the key format, the hit ratio dropped to forty percent.",
-   "exampleVi": "Sau khi đổi format key, tỉ lệ cache hit tụt xuống bốn mươi phần trăm.",
+   "pos": "collocation",
+   "ipa": "/ˈhɪt ˌreɪʃioʊ/",
+   "vi": "hit ratio, tỉ lệ đọc trúng cache",
+   "explain": "Số lần tìm thấy trong cache chia cho tổng số lần đọc; chỉ số chính để đánh giá cache.",
+   "example": "Khoa, start with categories and brands, measure the hit ratio for a week, and then we'll plan product details properly.",
+   "exampleVi": "Khoa, bắt đầu với danh mục và thương hiệu, đo hit ratio trong một tuần, rồi mình lên kế hoạch cho chi tiết sản phẩm cho đàng hoàng.",
    "collocations": [
     "cache hit ratio",
-    "improve the hit ratio",
-    "monitor the hit ratio"
+    "measure the hit ratio",
+    "hit and miss"
    ]
   },
   {
    "w": "something is off",
-   "pos": "phrase",
-   "ipa": "/ˈsʌmθɪŋ ɪz ɔːf/",
+   "pos": "expression",
+   "ipa": "/ˌsʌmθɪŋ ɪz ˈɔːf/",
    "vi": "có gì đó không ổn",
-   "explain": "Cách nói thân mật khi thấy dấu hiệu bất thường nhưng chưa rõ nguyên nhân.",
-   "example": "The numbers look too good; something is off with the test data.",
-   "exampleVi": "Số liệu đẹp quá mức; có gì đó không ổn với dữ liệu test.",
+   "explain": "'Off' ở đây là bất thường, sai sai; tương tự 'something's wrong' nhưng nhẹ hơn.",
+   "example": "If it drops below eighty percent, something is off.",
+   "exampleVi": "Nếu nó tụt dưới tám mươi phần trăm là có gì đó không ổn.",
    "collocations": [
-    "something is off with",
-    "feel like something is off",
-    "something is clearly off"
+    "something feels off",
+    "the numbers look off",
+    "something's wrong"
+   ]
+  },
+  {
+   "w": "Works for me",
+   "pos": "response",
+   "ipa": "/ˈwɜːrks fər mi/",
+   "vi": "Mình thấy ổn",
+   "explain": "Câu đồng ý ngắn gọn với kế hoạch hoặc lịch hẹn.",
+   "example": "Works for me.",
+   "exampleVi": "Mình thấy ổn.",
+   "collocations": [
+    "that works for me",
+    "sounds good",
+    "fine by me"
    ]
   }
  ],

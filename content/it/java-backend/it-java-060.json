@@ -133,56 +133,73 @@
  ],
  "vocab": [
   {
-   "w": "talk them through",
-   "pos": "phrasal verb",
-   "ipa": "/tɔːk ðem θruː/",
-   "vi": "trao đổi từng điểm một",
-   "explain": "Giải thích và bàn bạc lần lượt từng vấn đề bằng lời thay vì chỉ viết comment.",
-   "example": "The review had twenty comments, so we met to talk them through.",
-   "exampleVi": "Bài review có hai mươi comment, nên tụi mình gặp nhau để trao đổi từng cái.",
+   "w": "surprised",
+   "pos": "verb",
+   "ipa": "/sərˈpraɪzd/",
+   "vi": "làm bất ngờ",
+   "explain": "'X surprised me' là X làm mình bất ngờ; khác 'I was surprised' (mình thấy bất ngờ).",
+   "example": "The first one surprised me, actually.",
+   "exampleVi": "Thật ra comment đầu tiên làm em bất ngờ.",
    "collocations": [
-    "talk it through",
-    "talk someone through"
+    "it surprised me",
+    "I was surprised by",
+    "a pleasant surprise"
    ]
   },
   {
-   "w": "right away",
-   "pos": "adverb",
-   "ipa": "/raɪt əˈweɪ/",
-   "vi": "ngay lập tức",
-   "explain": "Xảy ra ngay, không có độ trễ.",
-   "example": "The endpoint returns right away and finishes the work in the background.",
-   "exampleVi": "Endpoint trả về ngay lập tức và hoàn tất công việc ở chạy nền.",
+   "w": "submits",
+   "pos": "verb",
+   "ipa": "/səbˈmɪts/",
+   "vi": "đẩy (task) vào, gửi vào (thread pool)",
+   "explain": "'Submit a task to an executor' là giao việc cho thread pool chạy; nghĩa chung là nộp (form, bài).",
+   "example": "Your listener takes the record, submits it to a thread pool and returns right away.",
+   "exampleVi": "Listener của em nhận record, đẩy vào thread pool rồi trả về ngay.",
    "collocations": [
-    "reply right away",
-    "fail right away"
+    "submit a task",
+    "submit to an executor",
+    "submit a form"
    ]
   },
   {
    "w": "throughput",
    "pos": "noun",
    "ipa": "/ˈθruːpʊt/",
-   "vi": "thông lượng",
-   "explain": "Lượng công việc hệ thống xử lý được trong một đơn vị thời gian.",
-   "example": "Batching the inserts doubled our throughput without new hardware.",
-   "exampleVi": "Gom insert thành batch đã tăng gấp đôi thông lượng mà không cần thêm phần cứng.",
+   "vi": "throughput, lượng xử lý trên một đơn vị thời gian",
+   "explain": "Số việc xử lý được mỗi giây; khác latency (thời gian cho một việc).",
+   "example": "I was worried about throughput.",
+   "exampleVi": "Em lo về throughput.",
    "collocations": [
-    "increase throughput",
     "high throughput",
-    "throughput per partition"
+    "throughput and latency",
+    "increase throughput"
    ]
   },
   {
-   "w": "swallow the exception",
-   "pos": "verb phrase",
-   "ipa": "/ˈswɑːloʊ ðiː ɪkˈsepʃən/",
-   "vi": "nuốt exception, bắt lỗi mà không xử lý",
-   "explain": "Bắt exception rồi bỏ qua, khiến lỗi không được báo lên và không được xử lý lại.",
-   "example": "Never swallow the exception in a scheduled job; nobody will know it failed.",
-   "exampleVi": "Đừng bao giờ nuốt exception trong scheduled job, không ai biết là nó đã lỗi.",
+   "w": "understandable",
+   "pos": "adjective",
+   "ipa": "/ˌʌndərˈstændəbəl/",
+   "vi": "cũng dễ hiểu (vì sao làm vậy)",
+   "explain": "Câu đáp đồng cảm trước khi góp ý: thừa nhận lý do của người kia là hợp lý.",
+   "example": "Understandable.",
+   "exampleVi": "Cũng dễ hiểu.",
    "collocations": [
-    "swallow an exception",
-    "silently swallow errors"
+    "completely understandable",
+    "that's understandable",
+    "understandable concern"
+   ]
+  },
+  {
+   "w": "concurrency",
+   "pos": "noun",
+   "ipa": "/kənˈkɜːrənsi/",
+   "vi": "concurrency, số luồng xử lý song song",
+   "explain": "Trong Spring Kafka là số consumer thread của listener; nghĩa chung là tính đồng thời.",
+   "example": "Okay, I'll drop the executor and set concurrency to six.",
+   "exampleVi": "Dạ, em bỏ executor và set concurrency là sáu.",
+   "collocations": [
+    "set concurrency",
+    "listener concurrency",
+    "concurrency issue"
    ]
   },
   {
@@ -190,64 +207,153 @@
    "pos": "verb",
    "ipa": "/ˌriːˈθroʊ/",
    "vi": "ném lại exception",
-   "explain": "Bắt exception để ghi log hoặc bổ sung thông tin rồi ném tiếp ra ngoài.",
-   "example": "Log the order ID, then rethrow so the caller can decide what to do.",
-   "exampleVi": "Ghi log order ID rồi ném lại để phía gọi tự quyết định làm gì.",
+   "explain": "Bắt exception rồi ném ra tiếp để tầng trên (error handler) xử lý, thay vì nuốt mất.",
+   "example": "So I should rethrow it, and let the error handler retry and then send it to the dead letter topic?",
+   "exampleVi": "Vậy em nên ném lại exception, để error handler retry rồi gửi sang dead letter topic ạ?",
    "collocations": [
     "rethrow the exception",
-    "catch and rethrow"
+    "catch and rethrow",
+    "wrap and rethrow"
    ]
   },
   {
-   "w": "safe to repeat",
-   "pos": "adjective phrase",
-   "ipa": "/seɪf tuː rɪˈpiːt/",
-   "vi": "an toàn khi chạy lại",
-   "explain": "Chạy lại nhiều lần vẫn cho cùng một kết quả, không gây hậu quả thêm.",
-   "example": "Make the migration safe to repeat in case it fails halfway.",
-   "exampleVi": "Làm cho migration an toàn khi chạy lại phòng khi nó lỗi giữa chừng.",
+   "w": "naturally",
+   "pos": "adverb",
+   "ipa": "/ˈnætʃərəli/",
+   "vi": "vốn dĩ, tự bản chất",
+   "explain": "Ở đây là 'tự nhiên đã như vậy'; còn nghĩa 'tất nhiên' khi đứng đầu câu.",
+   "example": "A deletion is naturally idempotent if you let it be.",
+   "exampleVi": "Việc xóa vốn dĩ đã idempotent nếu em để nó như vậy.",
    "collocations": [
-    "safe to retry",
-    "safe to run twice"
+    "naturally idempotent",
+    "naturally, yes",
+    "come naturally"
+   ]
+  },
+  {
+   "w": "shutdown",
+   "pos": "noun",
+   "ipa": "/ˈʃʌtdaʊn/",
+   "vi": "lúc tắt (ứng dụng, pod)",
+   "explain": "Danh từ viết liền; động từ là 'shut down'. 'Graceful shutdown' là tắt có xử lý xong việc dở.",
+   "example": "And think about shutdown: by default, the container finishes every record from the last poll before it stops, so the pod needs enough grace period.",
+   "exampleVi": "Và nghĩ tới lúc tắt nữa: mặc định container sẽ xử lý hết mọi record của lần poll cuối rồi mới dừng, nên pod cần đủ thời gian grace period.",
+   "collocations": [
+    "graceful shutdown",
+    "shutdown hook",
+    "shut down the pod"
+   ]
+  },
+  {
+   "w": "talk them through",
+   "pos": "phrasal verb",
+   "ipa": "/ˌtɔːk ðəm ˈθruː/",
+   "vi": "nói trực tiếp, giải thích từng điểm",
+   "explain": "'Talk something through' là trao đổi kỹ từng ý; hay dùng khi comment review dài quá.",
+   "example": "Trang, I left a few comments on the account deletion consumer, but it's easier to talk them through.",
+   "exampleVi": "Trang, anh có để vài comment trong consumer xóa tài khoản, nhưng nói trực tiếp thì dễ hơn.",
+   "collocations": [
+    "talk it through",
+    "talk me through",
+    "walk through"
+   ]
+  },
+  {
+   "w": "right away",
+   "pos": "phrase",
+   "ipa": "/ˌraɪt əˈweɪ/",
+   "vi": "ngay lập tức",
+   "explain": "Đồng nghĩa 'immediately', 'straight away'; rất phổ biến trong tiếng Anh-Mỹ.",
+   "example": "Your listener takes the record, submits it to a thread pool and returns right away.",
+   "exampleVi": "Listener của em nhận record, đẩy vào thread pool rồi trả về ngay.",
+   "collocations": [
+    "return right away",
+    "fix it right away",
+    "straight away"
+   ]
+  },
+  {
+   "w": "moves on",
+   "pos": "phrasal verb",
+   "ipa": "/ˌmuːvz ˈɑːn/",
+   "vi": "đi tiếp (sang việc kế tiếp)",
+   "explain": "Chuyển sang bước, chủ đề tiếp theo; 'let's move on' dùng nhiều trong họp.",
+   "example": "It moves on, and commits the offset once the whole batch is done, because that's the default.",
+   "exampleVi": "Nó đi tiếp, và commit offset khi xử lý xong cả batch, vì mặc định là vậy.",
+   "collocations": [
+    "let's move on",
+    "move on to the next item",
+    "move on from"
+   ]
+  },
+  {
+   "w": "swallow the exception",
+   "pos": "idiom",
+   "ipa": "/ˌswɑːloʊ ði ɪkˈsepʃən/",
+   "vi": "nuốt exception (bắt rồi bỏ qua)",
+   "explain": "Bắt exception mà không xử lý hay ném lại, khiến lỗi bị che đi; một anti-pattern phổ biến.",
+   "example": "If you swallow the exception, the container thinks it succeeded.",
+   "exampleVi": "Nếu em nuốt exception, container sẽ tưởng là đã thành công.",
+   "collocations": [
+    "swallow errors",
+    "silently swallowed",
+    "don't swallow exceptions"
+   ]
+  },
+  {
+   "w": "brings up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌbrɪŋz ˈʌp/",
+   "vi": "dẫn tới, gợi ra (ý tiếp theo)",
+   "explain": "'Which brings up…' là câu chuyển ý tự nhiên trong thảo luận; 'bring up' cũng là nêu ra một chủ đề.",
+   "example": "Which brings up the third thing: retries mean the same record can be processed twice.",
+   "exampleVi": "Điều đó dẫn tới ý thứ ba: retry nghĩa là cùng một record có thể bị xử lý hai lần.",
+   "collocations": [
+    "bring up an issue",
+    "which brings me to",
+    "bring it up in the meeting"
    ]
   },
   {
    "w": "blow past",
    "pos": "phrasal verb",
-   "ipa": "/bloʊ pæst/",
-   "vi": "vượt quá (giới hạn) rất nhanh",
-   "explain": "Vượt qua một ngưỡng hoặc giới hạn, thường là ngoài dự tính.",
-   "example": "One slow query can blow past the request timeout and fail the whole page.",
-   "exampleVi": "Một query chậm có thể vượt quá timeout và làm hỏng cả trang.",
+   "ipa": "/ˌbloʊ ˈpæst/",
+   "vi": "vượt quá (giới hạn) một cách dễ dàng",
+   "explain": "Cách nói thân mật cho 'exceed'; dùng với deadline, limit, budget.",
+   "example": "If a poll returns that many and some hit the timeout, you blow past the five-minute poll interval and drop out of the group.",
+   "exampleVi": "Nếu một lần poll trả về chừng đó mà vài cái dính timeout, em sẽ vượt quá poll interval năm phút và bị rớt khỏi group.",
    "collocations": [
     "blow past the limit",
-    "blow past a deadline"
+    "blow past the deadline",
+    "exceed the timeout"
    ]
   },
   {
    "w": "grace period",
-   "pos": "noun phrase",
-   "ipa": "/ɡreɪs ˈpɪriəd/",
-   "vi": "thời gian ân hạn trước khi bị dừng hẳn",
-   "explain": "Khoảng thời gian cho ứng dụng hoàn tất việc đang làm trước khi bị tắt cưỡng bức.",
-   "example": "Kubernetes sends a signal first and kills the container after the grace period.",
-   "exampleVi": "Kubernetes gửi tín hiệu trước và kill container sau khi hết grace period.",
+   "pos": "collocation",
+   "ipa": "/ˈɡreɪs ˌpɪriəd/",
+   "vi": "grace period, thời gian ân hạn (chờ tắt)",
+   "explain": "Trong Kubernetes là thời gian cho pod tự dừng êm trước khi bị kill; trong tài chính là thời gian gia hạn.",
+   "example": "I'll raise the grace period and keep the batch small, so a shutdown never cuts a deletion in half.",
+   "exampleVi": "Em sẽ tăng grace period và giữ batch nhỏ, để lúc tắt không bao giờ cắt ngang một lần xóa.",
    "collocations": [
     "termination grace period",
-    "extend the grace period"
+    "raise the grace period",
+    "graceful shutdown"
    ]
   },
   {
    "w": "too tight",
-   "pos": "adjective phrase",
-   "ipa": "/tuː taɪt/",
-   "vi": "quá sát, quá ít",
-   "explain": "Một giới hạn thời gian hoặc tài nguyên không đủ dư.",
-   "example": "A one-second timeout is too tight for a call that crosses regions.",
-   "exampleVi": "Timeout một giây là quá sát cho một lời gọi giữa hai region.",
+   "pos": "phrase",
+   "ipa": "/ˌtuː ˈtaɪt/",
+   "vi": "quá sát, quá ít (thời gian)",
+   "explain": "'Tight' là chật, sát; 'a tight deadline' là hạn gấp.",
+   "example": "Then the default thirty seconds is too tight.",
+   "exampleVi": "Vậy ba mươi giây mặc định là quá sát.",
    "collocations": [
-    "a tight deadline",
-    "too tight a limit"
+    "tight deadline",
+    "tight budget",
+    "too tight a timeout"
    ]
   }
  ],

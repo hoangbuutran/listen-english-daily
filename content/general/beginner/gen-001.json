@@ -112,73 +112,31 @@
  ],
  "vocab": [
   {
-   "w": "Is this seat free",
-   "pos": "phrase",
-   "ipa": "/ɪz ðɪs siːt friː/",
-   "vi": "Chỗ này có ai ngồi chưa?",
-   "explain": "Câu lịch sự để hỏi xem một chỗ ngồi còn trống không trước khi ngồi xuống.",
-   "example": "Sorry, is this seat free, or are you waiting for a friend?",
-   "exampleVi": "Xin lỗi, chỗ này còn trống không, hay bạn đang đợi bạn?",
+   "w": "free",
+   "pos": "adjective",
+   "ipa": "/friː/",
+   "vi": "(chỗ ngồi) còn trống, chưa có ai",
+   "explain": "\"Is this seat free?\" hỏi chỗ có người ngồi chưa; \"free\" còn nghĩa là rảnh hoặc miễn phí.",
+   "example": "Excuse me, is this seat free?",
+   "exampleVi": "Xin lỗi, chỗ này có ai ngồi chưa bạn?",
    "collocations": [
-    "Is this seat free?",
     "Is this seat taken?",
-    "a free seat"
-   ]
-  },
-  {
-   "w": "go ahead",
-   "pos": "phrasal verb",
-   "ipa": "/ˌɡoʊ əˈhed/",
-   "vi": "cứ tự nhiên, cứ làm đi",
-   "explain": "Câu cho phép người khác làm điều họ vừa hỏi.",
-   "example": "Can I use your pen? — Sure, go ahead.",
-   "exampleVi": "Mình dùng bút của bạn được không? — Được, cứ dùng đi.",
-   "collocations": [
-    "go ahead and sit",
-    "please go ahead",
-    "go ahead with the plan"
-   ]
-  },
-  {
-   "w": "on holiday",
-   "pos": "phrase",
-   "ipa": "/ɑːn ˈhɑːlədeɪ/",
-   "vi": "đi nghỉ, đi du lịch",
-   "explain": "Đang trong kỳ nghỉ, không phải đi làm hay đi học (cách nói của người Anh, người Mỹ hay nói on vacation).",
-   "example": "My boss is on holiday until next Monday.",
-   "exampleVi": "Sếp mình đi nghỉ đến thứ Hai tuần sau.",
-   "collocations": [
-    "go on holiday",
-    "be on holiday",
-    "a week on holiday"
-   ]
-  },
-  {
-   "w": "let me guess",
-   "pos": "phrase",
-   "ipa": "/ˌlet miː ˈɡes/",
-   "vi": "để mình đoán xem",
-   "explain": "Câu nói vui trước khi bạn đoán một điều gì đó về người kia.",
-   "example": "Let me guess, you forgot your keys again.",
-   "exampleVi": "Để mình đoán nhé, bạn lại quên chìa khóa rồi.",
-   "collocations": [
-    "let me guess",
-    "take a guess",
-    "a good guess"
+    "a free table",
+    "free time"
    ]
   },
   {
    "w": "close",
    "pos": "adjective",
    "ipa": "/kloʊs/",
-   "vi": "gần đúng",
-   "explain": "Dùng khi ai đó đoán gần đúng nhưng chưa trúng hẳn.",
-   "example": "Is she thirty? — Close. She's thirty-two.",
-   "exampleVi": "Cô ấy ba mươi à? — Gần đúng. Cô ấy ba mươi hai.",
+   "vi": "gần đúng, suýt trúng",
+   "explain": "Khi đoán, \"Close!\" nghĩa là gần đúng; tính từ đọc /kloʊs/, còn động từ \"close\" (đóng) đọc /kloʊz/.",
+   "example": "Close, but no.",
+   "exampleVi": "Gần đúng, nhưng không phải.",
    "collocations": [
-    "close, but no",
     "very close",
-    "a close guess"
+    "close to here",
+    "close, but no"
    ]
   },
   {
@@ -186,55 +144,160 @@
    "pos": "noun",
    "ipa": "/ˈæksent/",
    "vi": "giọng (vùng miền, quốc gia)",
-   "explain": "Cách phát âm riêng của người đến từ một nước hay một vùng.",
-   "example": "He has a strong Scottish accent, so I listen carefully.",
-   "exampleVi": "Anh ấy nói giọng Scotland rất nặng, nên mình phải nghe thật kỹ.",
+   "explain": "Cách phát âm đặc trưng của một vùng hay nước: an Irish accent, a strong accent.",
+   "example": "The two accents sound the same to me.",
+   "exampleVi": "Với mình thì giọng hai nước nghe y như nhau.",
    "collocations": [
     "a strong accent",
-    "a British accent",
-    "lose your accent"
+    "an Irish accent",
+    "a British accent"
    ]
   },
   {
-   "w": "Lucky you",
-   "pos": "phrase",
-   "ipa": "/ˈlʌki juː/",
-   "vi": "sướng thế, may cho bạn",
-   "explain": "Câu nói thân mật khi người kia có điều gì đó tốt mà mình hơi ghen tị.",
-   "example": "I have three days off next week. — Lucky you!",
-   "exampleVi": "Tuần sau mình được nghỉ ba ngày. — Sướng thế!",
+   "w": "town",
+   "pos": "noun",
+   "ipa": "/taʊn/",
+   "vi": "thị trấn",
+   "explain": "Nhỏ hơn \"city\"; \"a small town\" là thị trấn nhỏ, \"in town\" còn nghĩa là đang ở trong thành phố.",
+   "example": "A small town near Dublin.",
+   "exampleVi": "Một thị trấn nhỏ gần Dublin.",
    "collocations": [
-    "Lucky you!",
-    "lucky me",
-    "you're so lucky"
+    "a small town",
+    "my home town",
+    "in town"
    ]
   },
   {
-   "w": "No way",
+   "w": "station",
+   "pos": "noun",
+   "ipa": "/ˈsteɪʃn/",
+   "vi": "nhà ga",
+   "explain": "\"The station\" thường hiểu là ga tàu; \"bus station\" là bến xe buýt.",
+   "example": "Then let's go to the station together.",
+   "exampleVi": "Vậy tụi mình cùng ra ga nhé.",
+   "collocations": [
+    "train station",
+    "bus station",
+    "go to the station"
+   ]
+  },
+  {
+   "w": "company",
+   "pos": "noun",
+   "ipa": "/ˈkʌmpəni/",
+   "vi": "bạn đồng hành, có người đi cùng",
+   "explain": "Ở đây không phải \"công ty\" mà là việc có người bên cạnh cho vui; danh từ không đếm được.",
+   "example": "It's nice to have some company.",
+   "exampleVi": "Có bạn đi cùng thì vui rồi.",
+   "collocations": [
+    "have some company",
+    "good company",
+    "keep someone company"
+   ]
+  },
+  {
+   "w": "go ahead",
+   "pos": "phrasal verb",
+   "ipa": "/ˌɡoʊ əˈhed/",
+   "vi": "cứ tự nhiên, cứ làm đi",
+   "explain": "Cho phép ai làm điều họ vừa hỏi, như ngồi xuống, dùng đồ.",
+   "example": "Yeah, go ahead.",
+   "exampleVi": "Chưa, bạn cứ ngồi đi.",
+   "collocations": [
+    "go ahead and sit",
+    "please go ahead"
+   ]
+  },
+  {
+   "w": "on holiday",
    "pos": "phrase",
+   "ipa": "/ɑːn ˈhɑːlədeɪ/",
+   "vi": "đi nghỉ, đi du lịch",
+   "explain": "Cách nói kiểu Anh; người Mỹ thường nói \"on vacation\".",
+   "example": "Are you here on holiday?",
+   "exampleVi": "Bạn đến đây du lịch à?",
+   "collocations": [
+    "on vacation",
+    "go on holiday",
+    "here on business"
+   ]
+  },
+  {
+   "w": "Let me guess",
+   "pos": "expression",
+   "ipa": "/ˌlet mi ˈɡes/",
+   "vi": "để mình đoán nhé",
+   "explain": "Nói trước khi đoán điều gì về người kia, nghe vui và thân thiện.",
+   "example": "Let me guess.",
+   "exampleVi": "Để mình đoán nhé.",
+   "collocations": [
+    "guess what",
+    "good guess"
+   ]
+  },
+  {
+   "w": "sound the same",
+   "pos": "collocation",
+   "ipa": "/ˈsaʊnd ðə ˈseɪm/",
+   "vi": "nghe giống hệt nhau",
+   "explain": "\"Sound + tính từ\" nói về ấn tượng khi nghe; \"look the same\" là nhìn giống nhau.",
+   "example": "The two accents sound the same to me.",
+   "exampleVi": "Với mình thì giọng hai nước nghe y như nhau.",
+   "collocations": [
+    "look the same",
+    "sound different"
+   ]
+  },
+  {
+   "w": "Is this your first time",
+   "pos": "sentence pattern",
+   "ipa": "/ɪz ðɪs jʊr ˈfɜːrst ˈtaɪm/",
+   "vi": "đây là lần đầu bạn … à",
+   "explain": "Câu hỏi làm quen phổ biến với khách du lịch; trả lời \"It's my second time\".",
+   "example": "Is this your first time in Vietnam?",
+   "exampleVi": "Đây là lần đầu bạn đến Việt Nam à?",
+   "collocations": [
+    "my second time",
+    "for the first time"
+   ]
+  },
+  {
+   "w": "No way!",
+   "pos": "expression",
    "ipa": "/ˌnoʊ ˈweɪ/",
-   "vi": "không thể nào, thật á",
-   "explain": "Câu cảm thán khi bạn rất ngạc nhiên vì một điều khó tin.",
-   "example": "No way! You know my sister too?",
-   "exampleVi": "Thật á! Bạn cũng quen chị mình à?",
+   "vi": "không đùa chứ!, thật á!",
+   "explain": "Thể hiện ngạc nhiên vui; cũng có thể mang nghĩa từ chối thẳng \"không đời nào\".",
+   "example": "No way!",
+   "exampleVi": "Không đùa chứ!",
    "collocations": [
-    "No way!",
-    "no way, really?",
-    "there's no way"
+    "Really?",
+    "You're kidding!"
+   ]
+  },
+  {
+   "w": "Sounds good",
+   "pos": "response",
+   "ipa": "/ˌsaʊndz ˈɡʊd/",
+   "vi": "được đó, nghe hay đấy",
+   "explain": "Cách đồng ý nhanh, thân mật với một đề nghị.",
+   "example": "Sounds good.",
+   "exampleVi": "Được đó.",
+   "collocations": [
+    "sounds great",
+    "that sounds good"
    ]
   },
   {
    "w": "by the way",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˌbaɪ ðə ˈweɪ/",
-   "vi": "à mà này, nhân tiện",
-   "explain": "Dùng để thêm một thông tin mới, thường khác với chuyện đang nói.",
-   "example": "By the way, the meeting starts at ten, not nine.",
-   "exampleVi": "À mà này, cuộc họp bắt đầu lúc mười giờ chứ không phải chín giờ.",
+   "vi": "à mà, nhân tiện",
+   "explain": "Đặt cuối câu khi giới thiệu tên sau một lúc nói chuyện, rất tự nhiên.",
+   "example": "I'm Sophie, by the way.",
+   "exampleVi": "À mà mình tên Sophie.",
    "collocations": [
-    "by the way",
     "oh, by the way",
-    "and by the way"
+    "by the way, I'm…"
    ]
   }
  ],

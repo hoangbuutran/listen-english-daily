@@ -139,129 +139,213 @@
  ],
  "vocab": [
   {
+   "w": "repo",
+   "pos": "noun",
+   "ipa": "/ˈriːpoʊ/",
+   "vi": "repo, kho mã nguồn",
+   "explain": "Viết tắt của \"repository\" (kho Git chứa code); dân dev nói \"repo\" hằng ngày.",
+   "example": "Okay, Lucy, have you got the repo open?",
+   "exampleVi": "Ok, Lucy, em mở repo chưa?",
+   "collocations": [
+    "clone the repo",
+    "open the repo",
+    "repo access"
+   ]
+  },
+  {
+   "w": "persistence",
+   "pos": "noun",
+   "ipa": "/pərˈsɪstəns/",
+   "vi": "persistence, tầng lưu trữ dữ liệu",
+   "explain": "Trong kiến trúc là lớp làm việc với database; nghĩa thường là \"sự kiên trì\".",
+   "example": "There's an API module with the controllers, a domain module with the business rules, and a persistence module for the database.",
+   "exampleVi": "Có module API chứa các controller, module domain chứa business rule, và module persistence cho database.",
+   "collocations": [
+    "persistence layer",
+    "persistence module",
+    "data persistence"
+   ]
+  },
+  {
+   "w": "stock",
+   "pos": "noun",
+   "ipa": "/stɑːk/",
+   "vi": "tồn kho",
+   "explain": "Hàng còn trong kho; \"out of stock\" là hết hàng. Nghĩa khác là \"cổ phiếu\".",
+   "example": "The service checks stock, saves the order, and writes an event in the same transaction.",
+   "exampleVi": "Service kiểm tra tồn kho, lưu đơn, rồi ghi một event trong cùng transaction.",
+   "collocations": [
+    "check stock",
+    "out of stock",
+    "in stock"
+   ]
+  },
+  {
+   "w": "outbox",
+   "pos": "noun",
+   "ipa": "/ˈaʊtbɑːks/",
+   "vi": "outbox, bảng chứa event chờ gửi",
+   "explain": "Mẫu \"transactional outbox\": ghi event vào bảng cùng transaction, rồi job khác publish lên Kafka để không mất event.",
+   "example": "So it goes into an outbox table, and a small job publishes it.",
+   "exampleVi": "Nên event được ghi vào bảng outbox, rồi một job nhỏ sẽ publish nó.",
+   "collocations": [
+    "outbox table",
+    "outbox pattern",
+    "transactional outbox"
+   ]
+  },
+  {
+   "w": "silly",
+   "pos": "adjective",
+   "ipa": "/ˈsɪli/",
+   "vi": "ngớ ngẩn",
+   "explain": "Nhẹ hơn \"stupid\"; \"a silly question\" thường dùng để rào đón khi hỏi.",
+   "example": "This might be a silly question, but what's in the legacy folder?",
+   "exampleVi": "Câu này có thể hơi ngớ ngẩn, nhưng trong thư mục legacy có gì vậy anh?",
+   "collocations": [
+    "a silly question",
+    "a silly mistake",
+    "sound silly"
+   ]
+  },
+  {
+   "w": "legacy",
+   "pos": "adjective",
+   "ipa": "/ˈleɡəsi/",
+   "vi": "cũ, kế thừa (code/hệ thống cũ)",
+   "explain": "\"Legacy code\" là code cũ khó sửa nhưng vẫn đang chạy; danh từ \"legacy\" còn nghĩa là \"di sản\".",
+   "example": "This might be a silly question, but what's in the legacy folder?",
+   "exampleVi": "Câu này có thể hơi ngớ ngẩn, nhưng trong thư mục legacy có gì vậy anh?",
+   "collocations": [
+    "legacy code",
+    "legacy system",
+    "legacy folder"
+   ]
+  },
+  {
+   "w": "ignore",
+   "pos": "verb",
+   "ipa": "/ɪɡˈnɔːr/",
+   "vi": "bỏ qua, không để ý tới",
+   "explain": "Cố ý không quan tâm đến cái gì; khác với \"không biết\" (be ignorant of).",
+   "example": "Ignore it unless a ticket sends you there.",
+   "exampleVi": "Em cứ bỏ qua, trừ khi có ticket bắt em vào đó.",
+   "collocations": [
+    "ignore it",
+    "ignore the warning",
+    "safely ignore"
+   ]
+  },
+  {
    "w": "the big picture",
-   "pos": "noun phrase",
-   "ipa": "/ðə ˌbɪɡ ˈpɪktʃər/",
+   "pos": "idiom",
+   "ipa": "/ðə bɪɡ ˈpɪktʃər/",
    "vi": "bức tranh tổng thể",
-   "explain": "Cái nhìn chung về toàn bộ, chưa đi vào chi tiết.",
-   "example": "Before you fix that bug, try to understand the big picture of the system.",
-   "exampleVi": "Trước khi sửa bug đó, em thử hiểu bức tranh tổng thể của hệ thống.",
+   "explain": "Cái nhìn toàn cảnh trước khi đi vào chi tiết.",
+   "example": "Let me give you the big picture before we look at any code.",
+   "exampleVi": "Để anh nói bức tranh tổng thể trước rồi mình mới xem code.",
    "collocations": [
+    "the big picture",
     "see the big picture",
-    "give someone the big picture",
-    "lose sight of the big picture"
+    "high-level overview"
    ]
   },
   {
-   "w": "Stop me if",
+   "w": "does that make sense so far",
    "pos": "sentence pattern",
-   "ipa": "/ˈstɑːp mi ɪf/",
-   "vi": "cứ ngắt lời tôi nếu...",
-   "explain": "Mời người nghe ngắt lời khi cần, để buổi giải thích thân thiện hơn.",
-   "example": "Stop me if you've heard this story before.",
-   "exampleVi": "Cứ ngắt lời mình nếu bạn nghe chuyện này rồi nhé.",
+   "ipa": "/dʌz ðæt meɪk sens soʊ fɑːr/",
+   "vi": "tới đây có hiểu không",
+   "explain": "Kiểm tra người nghe theo kịp chưa, lịch sự hơn \"Do you understand?\".",
+   "example": "Does that make sense so far?",
+   "exampleVi": "Tới đây em thấy hợp lý không?",
    "collocations": [
-    "stop me if I'm wrong",
-    "feel free to stop me",
-    "jump in anytime"
+    "does that make sense",
+    "so far so good",
+    "any questions so far"
    ]
   },
   {
-   "w": "Does that make sense",
-   "pos": "question",
-   "ipa": "/dʌz ðæt ˌmeɪk ˈsens/",
-   "vi": "vậy có dễ hiểu không?",
-   "explain": "Câu kiểm tra xem người nghe có theo kịp không.",
-   "example": "We deploy on Tuesdays and freeze on Fridays. Does that make sense?",
-   "exampleVi": "Bọn mình deploy vào thứ Ba và đóng băng vào thứ Sáu. Vậy có dễ hiểu không?",
+   "w": "places an order",
+   "pos": "collocation",
+   "ipa": "/ˈpleɪsɪz ən ˈɔːrdər/",
+   "vi": "đặt hàng",
+   "explain": "Collocation cố định: \"place an order\" (không nói \"make an order\").",
+   "example": "What happens when a customer places an order?",
+   "exampleVi": "Khi khách đặt một đơn hàng thì chuyện gì xảy ra?",
    "collocations": [
-    "make sense of",
-    "it makes sense",
-    "that makes sense"
-   ]
-  },
-  {
-   "w": "outbox table",
-   "pos": "noun phrase",
-   "ipa": "/ˈaʊtbɑːks ˌteɪbəl/",
-   "vi": "bảng outbox",
-   "explain": "Bảng lưu các event chờ gửi, ghi cùng transaction với dữ liệu nghiệp vụ.",
-   "example": "A small job reads the outbox table every second and sends new events.",
-   "exampleVi": "Một job nhỏ đọc bảng outbox mỗi giây và gửi các event mới.",
-   "collocations": [
-    "write to the outbox table",
-    "poll the outbox table",
-    "clean up the outbox table"
+    "place an order",
+    "cancel an order",
+    "order history"
    ]
   },
   {
    "w": "pair with someone",
-   "pos": "verb phrase",
-   "ipa": "/ˈper wɪð ˌsʌmwʌn/",
+   "pos": "collocation",
+   "ipa": "/per wɪð ˈsʌmwʌn/",
    "vi": "làm cặp với ai đó",
-   "explain": "Hai người cùng làm trên một đoạn code, một người gõ, một người góp ý.",
-   "example": "If you're stuck for more than an hour, pair with someone.",
-   "exampleVi": "Nếu bị kẹt quá một tiếng thì làm cặp với ai đó.",
+   "explain": "Pair programming: hai người cùng code trên một máy, hay dùng khi sửa phần khó hoặc onboarding.",
+   "example": "If you need to change it, pair with someone.",
+   "exampleVi": "Nếu cần sửa thì làm cặp với ai đó nhé.",
    "collocations": [
+    "pair with someone",
     "pair programming",
-    "pair on a ticket",
-    "pair up"
+    "pair on a ticket"
    ]
   },
   {
-   "w": "No question is too small",
-   "pos": "sentence pattern",
-   "ipa": "/ˌnoʊ ˈkwestʃən ɪz tuː ˈsmɔːl/",
-   "vi": "không có câu hỏi nào là nhỏ",
-   "explain": "Câu khích lệ người mới cứ hỏi, không ngại.",
-   "example": "Ask in the team channel anytime. No question is too small.",
-   "exampleVi": "Cứ hỏi trong kênh của team bất cứ lúc nào. Không có câu hỏi nào là nhỏ.",
+   "w": "that's a relief",
+   "pos": "response",
+   "ipa": "/ðæts ə rɪˈliːf/",
+   "vi": "vậy thì nhẹ người",
+   "explain": "Đáp khi nghe tin làm mình bớt lo.",
+   "example": "That's a relief.",
+   "exampleVi": "Vậy thì nhẹ người.",
    "collocations": [
-    "there are no stupid questions",
-    "ask away",
-    "don't hesitate to ask"
+    "that's a relief",
+    "what a relief",
+    "I'm relieved"
    ]
   },
   {
    "w": "a lot to take in",
-   "pos": "phrase",
-   "ipa": "/ə ˈlɑːt tə ˌteɪk ˈɪn/",
+   "pos": "expression",
+   "ipa": "/ə lɑːt tə teɪk ɪn/",
    "vi": "nhiều thứ phải tiếp thu",
-   "explain": "Nói khi lượng thông tin mới quá nhiều để nhớ ngay.",
-   "example": "The first week at a new job is always a lot to take in.",
-   "exampleVi": "Tuần đầu ở chỗ làm mới lúc nào cũng nhiều thứ phải tiếp thu.",
+   "explain": "\"Take in\" là tiếp nhận, hiểu và nhớ thông tin mới.",
+   "example": "It's a lot to take in, though.",
+   "exampleVi": "Nhưng mà nhiều thứ phải nhớ quá.",
    "collocations": [
-    "take in information",
-    "hard to take in",
-    "take it all in"
+    "a lot to take in",
+    "take it all in",
+    "information overload"
    ]
   },
   {
    "w": "sink in",
    "pos": "phrasal verb",
-   "ipa": "/ˌsɪŋk ˈɪn/",
-   "vi": "thấm, hiểu ra",
-   "explain": "Dần dần được hiểu hoặc ghi nhớ hoàn toàn.",
-   "example": "The news didn't really sink in until the next morning.",
-   "exampleVi": "Tới sáng hôm sau tin đó mới thật sự thấm.",
+   "ipa": "/sɪŋk ɪn/",
+   "vi": "thấm, hiểu hết",
+   "explain": "Thông tin dần được hiểu sâu sau một thời gian.",
+   "example": "Don't worry if it doesn't all sink in today.",
+   "exampleVi": "Đừng lo nếu hôm nay chưa thấm hết.",
    "collocations": [
     "let it sink in",
-    "it's starting to sink in",
+    "it hasn't sunk in yet",
     "take time to sink in"
    ]
   },
   {
-   "w": "Feel free to ping me",
-   "pos": "sentence pattern",
-   "ipa": "/ˌfiːl ˈfriː tə ˈpɪŋ mi/",
-   "vi": "cứ nhắn cho tôi",
-   "explain": "Lời mời thân thiện để người khác liên hệ khi cần.",
-   "example": "If the build fails again, feel free to ping me.",
-   "exampleVi": "Nếu build lại fail thì cứ nhắn cho mình.",
+   "w": "feel free to ping me",
+   "pos": "expression",
+   "ipa": "/fiːl friː tə pɪŋ miː/",
+   "vi": "cứ nhắn tôi",
+   "explain": "\"Ping\" là nhắn tin nhanh (Slack, Teams); \"feel free to\" là lời mời thoải mái làm gì.",
+   "example": "Feel free to ping me anytime, and we'll pair on your first ticket.",
+   "exampleVi": "Lúc nào cần cứ nhắn anh nhé, và ticket đầu tiên của em thì hai anh em mình làm cùng.",
    "collocations": [
-    "ping me on Slack",
-    "give me a ping",
-    "feel free to ask"
+    "ping me",
+    "feel free to ask",
+    "reach out anytime"
    ]
   }
  ],

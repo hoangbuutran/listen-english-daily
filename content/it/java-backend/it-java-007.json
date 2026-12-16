@@ -133,12 +133,13 @@
    "w": "singleton",
    "pos": "noun",
    "ipa": "/ˈsɪŋɡəltən/",
-   "vi": "singleton (chỉ có một instance)",
-   "explain": "Bean mặc định trong Spring chỉ có một instance, dùng chung cho mọi request.",
-   "example": "Because the controller is a singleton, never store request data in its fields.",
-   "exampleVi": "Vì controller là singleton, đừng bao giờ lưu dữ liệu của request vào field của nó.",
+   "vi": "singleton (chỉ có một instance dùng chung)",
+   "explain": "Mặc định Spring bean là singleton, nên mọi thread dùng chung một object; cần cẩn thận với state có thể thay đổi.",
+   "example": "UsageTracker is a Spring service, so it's a singleton.",
+   "exampleVi": "UsageTracker là một Spring service, nên nó là singleton.",
    "collocations": [
     "singleton bean",
+    "singleton pattern",
     "singleton scope"
    ]
   },
@@ -146,40 +147,42 @@
    "w": "atomic",
    "pos": "adjective",
    "ipa": "/əˈtɑːmɪk/",
-   "vi": "nguyên tử, không thể chia nhỏ",
-   "explain": "Thao tác diễn ra trọn vẹn một lần, không thread nào chen vào giữa được.",
-   "example": "Incrementing a plain int field is not atomic in Java.",
-   "exampleVi": "Tăng giá trị một field int thường trong Java không phải là thao tác atomic.",
+   "vi": "atomic, không thể chia nhỏ (thực hiện trọn vẹn một bước)",
+   "explain": "Thao tác atomic hoặc xảy ra hết hoặc không xảy ra, không thread nào chen vào giữa; nghĩa gốc là \"thuộc nguyên tử\".",
+   "example": "Tiny, but not atomic.",
+   "exampleVi": "Bé thật, nhưng không atomic.",
    "collocations": [
     "atomic operation",
     "atomic update",
-    "atomic counter"
+    "AtomicLong"
    ]
   },
   {
-   "w": "lose updates",
-   "pos": "verb phrase",
-   "ipa": "/luːz ˈʌpdeɪts/",
-   "vi": "mất cập nhật",
-   "explain": "Khi hai thread ghi đè lên nhau, một trong hai thay đổi bị mất mà không báo lỗi.",
-   "example": "Without locking, two editors saving at once will lose updates.",
-   "exampleVi": "Không có lock thì hai người cùng lưu một lúc sẽ bị mất cập nhật.",
+   "w": "vanish",
+   "pos": "verb",
+   "ipa": "/ˈvænɪʃ/",
+   "vi": "biến mất",
+   "explain": "Biến mất đột ngột, không để lại dấu vết; mạnh hơn \"disappear\" một chút.",
+   "example": "Two threads can both read forty-two, both write forty-three, and one call simply vanishes.",
+   "exampleVi": "Hai thread có thể cùng đọc được bốn mươi hai, cùng ghi bốn mươi ba, và một lần gọi biến mất luôn.",
    "collocations": [
-    "lost update problem",
-    "silently lose updates"
+    "vanish without a trace",
+    "simply vanish",
+    "vanishing data"
    ]
   },
   {
-   "w": "queue up",
-   "pos": "phrasal verb",
-   "ipa": "/kjuː ʌp/",
-   "vi": "xếp hàng chờ",
-   "explain": "Các thread hay request phải đợi lần lượt để dùng một tài nguyên.",
-   "example": "During the sale, requests queue up behind the slow payment call.",
-   "exampleVi": "Trong đợt sale, request xếp hàng chờ sau lời gọi thanh toán chậm.",
+   "w": "corrupt",
+   "pos": "verb",
+   "ipa": "/kəˈrʌpt/",
+   "vi": "làm hỏng (dữ liệu, cấu trúc)",
+   "explain": "Trong IT là làm dữ liệu sai lệch, không dùng được; tính từ \"corrupt\" còn có nghĩa \"tham nhũng\".",
+   "example": "And a plain HashMap can do worse than that: concurrent puts during a resize can corrupt the map itself.",
+   "exampleVi": "Mà HashMap thường còn có thể tệ hơn: put đồng thời trong lúc resize có thể làm hỏng luôn cấu trúc của map.",
    "collocations": [
-    "queue up behind",
-    "requests queue up"
+    "corrupt the data",
+    "corrupted file",
+    "data corruption"
    ]
   },
   {
@@ -187,67 +190,139 @@
    "pos": "noun",
    "ipa": "/ˈbɑːtəlnek/",
    "vi": "nút cổ chai",
-   "explain": "Điểm chậm nhất trong hệ thống, giới hạn tốc độ của toàn bộ luồng xử lý.",
-   "example": "The single database writer became the bottleneck once traffic doubled.",
-   "exampleVi": "Khi traffic tăng gấp đôi, con database ghi duy nhất trở thành nút cổ chai.",
+   "explain": "Điểm chậm nhất làm giới hạn tốc độ của cả hệ thống.",
+   "example": "But every request thread would queue up behind one global lock, and that becomes a bottleneck as traffic grows.",
+   "exampleVi": "Nhưng mọi request thread sẽ phải xếp hàng chờ sau một cái lock chung duy nhất, và khi traffic tăng thì nó thành nút cổ chai.",
    "collocations": [
+    "performance bottleneck",
     "become a bottleneck",
-    "find the bottleneck",
-    "performance bottleneck"
+    "find the bottleneck"
    ]
   },
   {
-   "w": "thread-safe",
-   "pos": "adjective",
-   "ipa": "/ˈθred seɪf/",
-   "vi": "an toàn khi dùng đa luồng",
-   "explain": "Có thể được nhiều thread dùng cùng lúc mà vẫn cho kết quả đúng.",
-   "example": "DateTimeFormatter is thread-safe, unlike the old SimpleDateFormat.",
-   "exampleVi": "DateTimeFormatter thread-safe, không như SimpleDateFormat cũ.",
+   "w": "guarantee",
+   "pos": "verb",
+   "ipa": "/ˌɡerənˈtiː/",
+   "vi": "đảm bảo",
+   "explain": "Cam kết chắc chắn một điều sẽ đúng; cũng là danh từ \"sự bảo đảm, bảo hành\".",
+   "example": "Volatile only guarantees that other threads see the latest write.",
+   "exampleVi": "Volatile chỉ đảm bảo các thread khác thấy được lần ghi mới nhất.",
    "collocations": [
-    "thread-safe class",
-    "not thread-safe",
-    "make it thread-safe"
-   ]
-  },
-  {
-   "w": "by design",
-   "pos": "phrase",
-   "ipa": "/baɪ dɪˈzaɪn/",
-   "vi": "do thiết kế, có chủ đích",
-   "explain": "Một tính chất có được ngay từ cách thiết kế, không phải tình cờ.",
-   "example": "The event log is append-only by design, so nothing is ever overwritten.",
-   "exampleVi": "Event log chỉ cho ghi thêm theo thiết kế, nên không có gì bị ghi đè.",
-   "collocations": [
-    "safe by design",
-    "slow by design"
+    "guarantee visibility",
+    "guarantee order",
+    "no guarantee"
    ]
   },
   {
    "w": "contention",
    "pos": "noun",
    "ipa": "/kənˈtenʃən/",
-   "vi": "tranh chấp tài nguyên",
-   "explain": "Nhiều thread cùng cố truy cập một tài nguyên dùng chung, như lock hay biến đếm.",
-   "example": "Lock contention went up sharply after we added more worker threads.",
-   "exampleVi": "Tranh chấp lock tăng vọt sau khi bọn mình thêm worker thread.",
+   "vi": "contention, tranh chấp tài nguyên",
+   "explain": "Nhiều thread cùng tranh một lock hay một biến; nghĩa khác là \"sự tranh cãi\" hoặc \"quan điểm\" (my contention is…).",
+   "example": "computeIfAbsent creates each counter once, and increment stays safe and cheap, even under heavy contention.",
+   "exampleVi": "computeIfAbsent tạo mỗi counter đúng một lần, còn increment vẫn an toàn và rẻ, kể cả khi contention cao.",
    "collocations": [
     "lock contention",
-    "high contention",
-    "reduce contention"
+    "heavy contention",
+    "high contention"
    ]
   },
   {
-   "w": "hammering",
-   "pos": "verb",
-   "ipa": "/ˈhæmərɪŋ/",
-   "vi": "dồn dập gọi, nã liên tục",
-   "explain": "Gửi rất nhiều request hoặc thao tác liên tục vào cùng một chỗ.",
-   "example": "A buggy client was hammering our search endpoint all night.",
-   "exampleVi": "Một client bị lỗi đã nã liên tục vào endpoint search của mình suốt đêm.",
+   "w": "at the end of the month",
+   "pos": "phrase",
+   "ipa": "/æt ði ˈend əv ðə ˈmʌnθ/",
+   "vi": "vào cuối tháng",
+   "explain": "Cụm chỉ thời điểm rất hay dùng; tương tự \"at the end of the day\" còn có nghĩa bóng \"rốt cuộc thì\".",
+   "example": "It just counts API calls per customer, so we can bill them at the end of the month.",
+   "exampleVi": "Nó chỉ đếm số lần gọi API của từng khách hàng, để cuối tháng tính tiền thôi.",
    "collocations": [
-    "hammering the database",
-    "hammer the API"
+    "at the end of the week",
+    "by the end of the month",
+    "month-end"
+   ]
+  },
+  {
+   "w": "there you go",
+   "pos": "response",
+   "ipa": "/ˈðer juː ˌɡoʊ/",
+   "vi": "đúng nó rồi, đó thấy chưa",
+   "explain": "Dùng khi điều vừa nói xác nhận giả thuyết của mình; cũng dùng khi đưa đồ cho ai (\"của bạn đây\").",
+   "example": "There you go.",
+   "exampleVi": "Đúng nó rồi.",
+   "collocations": [
+    "there you are",
+    "there we go",
+    "here you go"
+   ]
+  },
+  {
+   "w": "queue up",
+   "pos": "phrasal verb",
+   "ipa": "/kjuː ˈʌp/",
+   "vi": "xếp hàng chờ",
+   "explain": "Dùng cho người, task hoặc thread phải chờ tới lượt; Anh-Anh dùng nhiều trong đời thường.",
+   "example": "But every request thread would queue up behind one global lock, and that becomes a bottleneck as traffic grows.",
+   "exampleVi": "Nhưng mọi request thread sẽ phải xếp hàng chờ sau một cái lock chung duy nhất, và khi traffic tăng thì nó thành nút cổ chai.",
+   "collocations": [
+    "queue up behind a lock",
+    "queue up for tickets",
+    "jobs queue up"
+   ]
+  },
+  {
+   "w": "lose updates",
+   "pos": "collocation",
+   "ipa": "/luːz ˈʌpdeɪts/",
+   "vi": "mất update (lần ghi bị ghi đè)",
+   "explain": "Lỗi \"lost update\" kinh điển: hai bên cùng đọc rồi cùng ghi, một lần ghi bị mất.",
+   "example": "It doesn't turn read, add and write into one step, so you'd still lose updates.",
+   "exampleVi": "Nó không gộp đọc, cộng và ghi thành một bước, nên bạn vẫn bị mất update.",
+   "collocations": [
+    "lost update",
+    "lose data",
+    "lose changes"
+   ]
+  },
+  {
+   "w": "by design",
+   "pos": "phrase",
+   "ipa": "/baɪ dɪˈzaɪn/",
+   "vi": "ngay từ thiết kế, có chủ đích",
+   "explain": "Một đặc tính có được vì được thiết kế như vậy, không phải tình cờ; \"It's by design\" còn dùng để nói \"không phải bug\".",
+   "example": "So I need something that's thread-safe by design.",
+   "exampleVi": "Vậy mình cần thứ gì đó thread-safe ngay từ thiết kế.",
+   "collocations": [
+    "secure by design",
+    "it's by design",
+    "by accident"
+   ]
+  },
+  {
+   "w": "scales better",
+   "pos": "collocation",
+   "ipa": "/skeɪlz ˈbetər/",
+   "vi": "scale tốt hơn, chịu tải tăng tốt hơn",
+   "explain": "Dạng gốc \"scale well/better\"; nói về khả năng hệ thống giữ hiệu năng khi tải hay số thread tăng.",
+   "example": "LongAdder spreads updates across internal cells, so it scales better when many threads hit one customer.",
+   "exampleVi": "LongAdder chia update ra nhiều ô bên trong, nên scale tốt hơn khi nhiều thread cùng cập nhật một khách hàng.",
+   "collocations": [
+    "scale well",
+    "scale out",
+    "doesn't scale"
+   ]
+  },
+  {
+   "w": "off by",
+   "pos": "phrase",
+   "ipa": "/ˈɔːf baɪ/",
+   "vi": "lệch, sai (một lượng)",
+   "explain": "Mẫu \"be off by + số lượng\" để nói kết quả sai bao nhiêu; \"off-by-one\" là lỗi lệch một đơn vị kinh điển.",
+   "example": "For billing, being off by a hundred and thirty calls is a bug, not noise.",
+   "exampleVi": "Với chuyện tính tiền, lệch một trăm ba mươi lần gọi là bug chứ không phải sai số.",
+   "collocations": [
+    "off by one",
+    "off by a few percent",
+    "way off"
    ]
   }
  ],

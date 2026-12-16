@@ -138,129 +138,227 @@
  ],
  "vocab": [
   {
-   "w": "I'm going to be honest",
-   "pos": "phrase",
-   "ipa": "/aɪm ˈɡoʊɪŋ tə bi ˈɑːnɪst/",
-   "vi": "nói thật nhé",
-   "explain": "Báo trước rằng mình sắp nói một điều thẳng thắn, có thể không dễ nghe.",
-   "example": "I'm going to be honest, the first version was hard to use.",
-   "exampleVi": "Nói thật nhé, phiên bản đầu khó dùng lắm.",
+   "w": "discount",
+   "pos": "noun",
+   "ipa": "/ˈdɪskaʊnt/",
+   "vi": "giảm giá",
+   "explain": "Danh từ nhấn âm đầu; \"discount feature\" là tính năng giảm giá, \"discount code\" là mã giảm giá.",
+   "example": "It's about your pull request for the discount feature.",
+   "exampleVi": "Chị muốn nói về pull request tính năng giảm giá của em.",
    "collocations": [
-    "to be honest",
-    "honestly",
-    "be honest with you"
+    "discount code",
+    "get a discount",
+    "discount feature"
    ]
   },
   {
-   "w": "it's hard to review",
-   "pos": "phrase",
-   "ipa": "/ɪts ˈhɑːrd tə rɪˈvjuː/",
-   "vi": "khó review",
-   "explain": "Nói rằng một thay đổi quá lớn hay quá rối để người khác kiểm tra.",
-   "example": "When tests and logic change together, it's hard to review.",
-   "exampleVi": "Khi test và logic cùng thay đổi một lúc thì rất khó review.",
+   "w": "renamed",
+   "pos": "verb (past)",
+   "ipa": "/ˌriːˈneɪmd/",
+   "vi": "đổi tên",
+   "explain": "Tiền tố re- nghĩa \"lại\"; trong code, \"rename\" thường đi kèm với \"move\" khi refactor.",
+   "example": "I renamed a few packages while I was adding the feature.",
+   "exampleVi": "Trong lúc làm tính năng, em tiện tay đổi tên mấy package.",
    "collocations": [
-    "hard to follow",
-    "easy to review",
-    "review it properly"
+    "rename a package",
+    "rename a variable",
+    "renames and moves"
+   ]
+  },
+  {
+   "w": "mixed",
+   "pos": "adjective",
+   "ipa": "/mɪkst/",
+   "vi": "trộn lẫn",
+   "explain": "Hai loại thay đổi bị lẫn vào nhau, khó tách; còn nghĩa \"lẫn lộn\" như \"mixed feelings\".",
+   "example": "The renames and the new logic are mixed, so it's hard to review.",
+   "exampleVi": "Phần đổi tên và logic mới trộn lẫn với nhau, nên rất khó review.",
+   "collocations": [
+    "mixed together",
+    "mixed feelings",
+    "mixed results"
+   ]
+  },
+  {
+   "w": "proud",
+   "pos": "adjective",
+   "ipa": "/praʊd/",
+   "vi": "tự hào, hài lòng",
+   "explain": "\"Not proud of it\" là thừa nhận mình chưa hài lòng với việc mình làm.",
+   "example": "Honestly, I wasn't proud of it either.",
+   "exampleVi": "Nói thật là em cũng không hài lòng với nó.",
+   "collocations": [
+    "proud of",
+    "not proud of it",
+    "be proud to"
+   ]
+  },
+  {
+   "w": "approve",
+   "pos": "verb",
+   "ipa": "/əˈpruːv/",
+   "vi": "duyệt, approve",
+   "explain": "Trong review là đồng ý cho PR được merge; danh từ \"approval\".",
+   "example": "That one I can approve quickly.",
+   "exampleVi": "Cái đó chị approve nhanh được.",
+   "collocations": [
+    "approve a PR",
+    "get approval",
+    "approve the change"
+   ]
+  },
+  {
+   "w": "careful",
+   "pos": "adjective",
+   "ipa": "/ˈkerfəl/",
+   "vi": "cẩn thận, kỹ",
+   "explain": "\"A careful look\" là xem kỹ; \"be careful with\" là cẩn thận với cái gì.",
+   "example": "It's small, but database changes need a careful look.",
+   "exampleVi": "Nhỏ thôi, nhưng thay đổi database thì cần xem kỹ.",
+   "collocations": [
+    "a careful look",
+    "be careful with",
+    "careful review"
+   ]
+  },
+  {
+   "w": "merge",
+   "pos": "verb",
+   "ipa": "/mɜːrdʒ/",
+   "vi": "merge, gộp code vào nhánh chính",
+   "explain": "Gộp nhánh vào main sau khi review; nghĩa chung là \"sáp nhập\".",
+   "example": "Won't four take longer to merge than one?",
+   "exampleVi": "Bốn cái thì chẳng phải merge lâu hơn một cái sao chị?",
+   "collocations": [
+    "merge a PR",
+    "merge conflict",
+    "merge into main"
+   ]
+  },
+  {
+   "w": "mention",
+   "pos": "verb",
+   "ipa": "/ˈmenʃən/",
+   "vi": "nhắc tới, ghi rõ",
+   "explain": "Nói hoặc viết ngắn về điều gì; \"as mentioned\" là như đã nói.",
+   "example": "Yes, just base it on the first branch and mention that in the description.",
+   "exampleVi": "Được, em cứ tạo nó dựa trên nhánh đầu tiên và ghi rõ điều đó trong phần mô tả.",
+   "collocations": [
+    "mention it",
+    "as mentioned",
+    "worth mentioning"
+   ]
+  },
+  {
+   "w": "did you get a chance to",
+   "pos": "sentence pattern",
+   "ipa": "/dɪd juː ɡet ə tʃæns tuː/",
+   "vi": "anh/chị đã kịp... chưa",
+   "explain": "Cách hỏi lịch sự xem ai đó đã làm việc gì chưa, không gây áp lực.",
+   "example": "Did you get a chance to look at it?",
+   "exampleVi": "Chị xem qua chưa chị?",
+   "collocations": [
+    "did you get a chance to",
+    "if you get a chance",
+    "when you get a chance"
+   ]
+  },
+  {
+   "w": "I'm going to be honest",
+   "pos": "expression",
+   "ipa": "/aɪm ˈɡoʊɪŋ tə bi ˈɑːnɪst/",
+   "vi": "nói thật nhé",
+   "explain": "Rào đón trước khi nói điều thẳng thắn, có thể không dễ nghe.",
+   "example": "I'm going to be honest: it's two thousand lines, and I got lost after the first few files.",
+   "exampleVi": "Nói thật nhé: nó tới hai nghìn dòng, và chị bị lạc ngay sau mấy file đầu.",
+   "collocations": [
+    "to be honest",
+    "I'll be honest",
+    "honestly"
    ]
   },
   {
    "w": "I see what you mean",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈsiː wʌt juː ˈmiːn/",
+   "pos": "response",
+   "ipa": "/aɪ siː wʌt juː miːn/",
    "vi": "tôi hiểu ý bạn",
-   "explain": "Cho thấy mình đã hiểu và phần nào đồng ý với lời người kia.",
-   "example": "I see what you mean; the button really is too small on mobile.",
-   "exampleVi": "Mình hiểu ý bạn, nút đó trên mobile nhỏ thật.",
+   "explain": "Thể hiện đã hiểu và phần nào đồng ý với người nói.",
+   "example": "I see what you mean.",
+   "exampleVi": "Em hiểu ý chị.",
    "collocations": [
-    "see what you mean",
-    "know what you mean",
+    "I see what you mean",
+    "I see your point",
     "I get it"
    ]
   },
   {
    "w": "split it up",
    "pos": "phrasal verb",
-   "ipa": "/ˌsplɪt ɪt ˈʌp/",
+   "ipa": "/splɪt ɪt ʌp/",
    "vi": "tách nó ra",
-   "explain": "Chia một thứ lớn thành nhiều phần nhỏ hơn.",
-   "example": "The ticket is too big for one sprint, so let's split it up.",
-   "exampleVi": "Ticket này quá lớn cho một sprint, mình tách nó ra nhé.",
+   "explain": "Chia một việc lớn thành nhiều phần nhỏ; với PR là tách thành nhiều PR.",
+   "example": "Could you split it up?",
+   "exampleVi": "Em tách nó ra được không?",
    "collocations": [
-    "split up the work",
-    "split it into",
-    "break it down"
+    "split it up",
+    "break it down",
+    "split into smaller PRs"
    ]
   },
   {
    "w": "take it personally",
-   "pos": "phrase",
-   "ipa": "/ˈteɪk ɪt ˈpɜːrsənəli/",
+   "pos": "idiom",
+   "ipa": "/teɪk ɪt ˈpɜːrsənəli/",
    "vi": "để bụng, coi là nhắm vào mình",
-   "explain": "Nghĩ rằng lời góp ý là chỉ trích bản thân mình.",
-   "example": "Code review is about the code, so try not to take it personally.",
-   "exampleVi": "Code review là về code thôi, nên đừng để bụng nhé.",
+   "explain": "Hiểu lời góp ý thành chỉ trích cá nhân; thường dùng ở dạng phủ định \"don't take it personally\".",
+   "example": "Please don't take it personally, though.",
+   "exampleVi": "Nhưng em đừng để bụng nhé.",
    "collocations": [
     "don't take it personally",
-    "take things personally",
+    "take it the wrong way",
     "nothing personal"
    ]
   },
   {
-   "w": "No hard feelings",
-   "pos": "phrase",
-   "ipa": "/ˈnoʊ ˈhɑːrd ˈfiːlɪŋz/",
-   "vi": "không có ý gì đâu, đừng giận nhé",
-   "explain": "Nói để chắc rằng người kia không buồn hay giận sau một lời góp ý hay quyết định.",
-   "example": "We picked the other design, but no hard feelings, I hope.",
-   "exampleVi": "Tụi mình chọn thiết kế kia, nhưng mong là bạn không giận nhé.",
+   "w": "no hard feelings",
+   "pos": "expression",
+   "ipa": "/noʊ hɑːrd ˈfiːlɪŋz/",
+   "vi": "không có ý gì đâu, không giận nhau",
+   "explain": "Nói để chắc chắn không ai phật lòng sau một góp ý hay bất đồng.",
+   "example": "No hard feelings, okay?",
+   "exampleVi": "Không có ý gì đâu, được chứ?",
    "collocations": [
-    "no hard feelings, okay?",
-    "no hard feelings at all",
-    "without hard feelings"
+    "no hard feelings",
+    "no offense",
+    "nothing personal"
    ]
   },
   {
-   "w": "Where should I start?",
-   "pos": "phrase",
-   "ipa": "/wer ʃʊd aɪ ˈstɑːrt/",
-   "vi": "tôi nên bắt đầu từ đâu?",
-   "explain": "Hỏi bước đầu tiên khi có một việc lớn hoặc mới.",
-   "example": "I've never used this framework. Where should I start?",
-   "exampleVi": "Mình chưa dùng framework này bao giờ. Mình nên bắt đầu từ đâu?",
+   "w": "where should I start",
+   "pos": "sentence pattern",
+   "ipa": "/wer ʃʊd aɪ stɑːrt/",
+   "vi": "tôi nên bắt đầu từ đâu",
+   "explain": "Hỏi thứ tự ưu tiên khi có nhiều việc cần làm.",
+   "example": "Where should I start?",
+   "exampleVi": "Em nên bắt đầu từ đâu?",
    "collocations": [
-    "a good place to start",
-    "start with",
-    "start small"
+    "where should I start",
+    "where do I begin",
+    "start with"
    ]
   },
   {
    "w": "pure refactor",
-   "pos": "noun phrase",
-   "ipa": "/ˈpjʊr ˈriːfæktər/",
-   "vi": "refactor thuần, không đổi hành vi",
-   "explain": "Thay đổi cấu trúc code mà không làm thay đổi chức năng.",
-   "example": "Keep the pure refactor in its own pull request.",
-   "exampleVi": "Hãy để phần refactor thuần trong một pull request riêng.",
+   "pos": "collocation",
+   "ipa": "/pjʊr riːˈfæktər/",
+   "vi": "refactor thuần",
+   "explain": "Thay đổi cấu trúc code mà không đổi hành vi; tách riêng giúp review nhanh.",
+   "example": "Start with the pure refactor: the moves and renames, with no change in behavior.",
+   "exampleVi": "Bắt đầu với phần refactor thuần: di chuyển và đổi tên, không thay đổi hành vi gì.",
    "collocations": [
-    "a pure refactor",
-    "no behavior change",
+    "pure refactor",
+    "no change in behavior",
     "refactor first"
-   ]
-  },
-  {
-   "w": "That's a good plan",
-   "pos": "phrase",
-   "ipa": "/ðæts ə ˈɡʊd ˈplæn/",
-   "vi": "kế hoạch hay đấy",
-   "explain": "Đồng ý và khen một kế hoạch người khác đề xuất.",
-   "example": "You'll test it on staging first? That's a good plan.",
-   "exampleVi": "Bạn sẽ test trên staging trước à? Kế hoạch hay đấy.",
-   "collocations": [
-    "sounds like a plan",
-    "a solid plan",
-    "stick to the plan"
    ]
   }
  ],

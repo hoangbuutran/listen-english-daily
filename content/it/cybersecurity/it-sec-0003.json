@@ -125,129 +125,227 @@
  ],
  "vocab": [
   {
-   "w": "Who sent it?",
-   "pos": "question",
-   "ipa": "/ˌhuː ˈsent ɪt/",
-   "vi": "Ai gửi vậy?",
-   "explain": "Câu hỏi đầu tiên nên hỏi khi nhận email hay tin nhắn lạ.",
-   "example": "This package isn't mine. Who sent it?",
-   "exampleVi": "Gói hàng này đâu phải của mình. Ai gửi vậy?",
+   "w": "expire",
+   "pos": "verb",
+   "ipa": "/ɪkˈspaɪər/",
+   "vi": "hết hạn",
+   "explain": "Dùng cho mật khẩu, thẻ, hợp đồng, link; chiêu lừa đảo hay dọa 'mật khẩu sắp hết hạn' để bạn bấm link.",
+   "example": "It says my password expires today.",
+   "exampleVi": "Nó bảo mật khẩu của mình hết hạn hôm nay.",
    "collocations": [
+    "password expires",
+    "expired card",
+    "expiry date"
+   ]
+  },
+  {
+   "w": "confirm",
+   "pos": "verb",
+   "ipa": "/kənˈfɜːrm/",
+   "vi": "xác nhận",
+   "explain": "Dùng khi kiểm tra lại cho chắc hoặc xác nhận thông tin; email đòi 'confirm your password' là dấu hiệu lừa đảo.",
+   "example": "I need to click this link and confirm it.",
+   "exampleVi": "Mình phải bấm vào link này để xác nhận.",
+   "collocations": [
+    "confirm your email",
+    "confirm a booking",
+    "please confirm"
+   ]
+  },
+  {
+   "w": "sender",
+   "pos": "noun",
+   "ipa": "/ˈsendər/",
+   "vi": "người gửi",
+   "explain": "Danh từ từ 'send'; 'the sender's address' là địa chỉ email người gửi, nơi đầu tiên cần kiểm tra.",
+   "example": "Check the sender's address.",
+   "exampleVi": "Bạn kiểm tra địa chỉ người gửi xem.",
+   "collocations": [
+    "the sender's address",
+    "check the sender",
+    "unknown sender"
+   ]
+  },
+  {
+   "w": "extra",
+   "pos": "adjective",
+   "ipa": "/ˈekstrə/",
+   "vi": "thừa, thêm",
+   "explain": "Nghĩa là nhiều hơn bình thường; 'an extra letter' = thừa một chữ cái, mẹo hay gặp trong tên miền giả.",
+   "example": "There's an extra letter.",
+   "exampleVi": "Có thừa một chữ cái.",
+   "collocations": [
+    "an extra letter",
+    "extra time",
+    "extra charge"
+   ]
+  },
+  {
+   "w": "locked",
+   "pos": "adjective",
+   "ipa": "/lɑːkt/",
+   "vi": "bị khóa",
+   "explain": "'account locked' = tài khoản bị khóa, không đăng nhập được; động từ 'lock' / 'unlock'.",
+   "example": "And it says your account will be locked in two hours.",
+   "exampleVi": "Còn nó bảo tài khoản của bạn sẽ bị khóa sau hai tiếng.",
+   "collocations": [
+    "account locked",
+    "locked out",
+    "lock the screen"
+   ]
+  },
+  {
+   "w": "trick",
+   "pos": "noun",
+   "ipa": "/trɪk/",
+   "vi": "chiêu, mánh khóe",
+   "explain": "Cách lừa người khác; cũng có nghĩa tích cực là 'mẹo' (a useful trick).",
+   "example": "That's a common trick.",
+   "exampleVi": "Đó là chiêu quen thuộc.",
+   "collocations": [
+    "a common trick",
+    "a cheap trick",
+    "tips and tricks"
+   ]
+  },
+  {
+   "w": "panic",
+   "pos": "verb",
+   "ipa": "/ˈpænɪk/",
+   "vi": "hoảng, hoảng loạn",
+   "explain": "Kẻ lừa đảo muốn bạn hoảng để làm theo ngay; 'Don't panic!' = Đừng hoảng!",
+   "example": "They want you to panic and click without thinking.",
+   "exampleVi": "Họ muốn bạn hoảng lên và bấm mà không suy nghĩ.",
+   "collocations": [
+    "don't panic",
+    "start to panic",
+    "panic attack"
+   ]
+  },
+  {
+   "w": "scan",
+   "pos": "verb",
+   "ipa": "/skæn/",
+   "vi": "quét (virus, mã độc)",
+   "explain": "Dùng cho phần mềm diệt virus kiểm tra máy; còn có nghĩa quét tài liệu hoặc mã QR.",
+   "example": "And let's ask IT to scan your laptop.",
+   "exampleVi": "Và mình nhờ IT quét laptop của bạn luôn nhé.",
+   "collocations": [
+    "scan for viruses",
+    "scan a QR code",
+    "virus scan"
+   ]
+  },
+  {
+   "w": "Who sent it?",
+   "pos": "sentence pattern",
+   "ipa": "/ˌhuː ˈsent ɪt/",
+   "vi": "ai gửi vậy?",
+   "explain": "Câu hỏi ngắn khi nhận email/tin lạ; 'sent' là quá khứ của 'send'.",
+   "example": "Who sent it?",
+   "exampleVi": "Ai gửi vậy?",
+   "collocations": [
+    "Who sent this email?",
     "Who is it from?",
-    "Who sent you this?",
     "Where did it come from?"
    ]
   },
   {
-   "w": "the sender's address",
-   "pos": "noun phrase",
-   "ipa": "/ðə ˈsendərz əˈdres/",
-   "vi": "địa chỉ người gửi",
-   "explain": "Địa chỉ email thật sự của người gửi, khác với tên hiển thị có thể bị giả mạo.",
-   "example": "The name looked right, but the sender's address was a free email account.",
-   "exampleVi": "Tên thì trông đúng, nhưng địa chỉ người gửi lại là một tài khoản email miễn phí.",
-   "collocations": [
-    "check the sender's address",
-    "the display name",
-    "a fake address"
-   ]
-  },
-  {
    "w": "spelled wrong",
-   "pos": "phrase",
-   "ipa": "/speld ˈrɑːŋ/",
+   "pos": "collocation",
+   "ipa": "/ˌspeld ˈrɔːŋ/",
    "vi": "bị viết sai chính tả",
-   "explain": "Một từ hoặc một cái tên được viết không đúng.",
-   "example": "The variable name is spelled wrong, so the code doesn't run.",
-   "exampleVi": "Tên biến bị viết sai nên code không chạy.",
+   "explain": "Khẩu ngữ, trang trọng hơn là 'misspelled'; tên công ty viết sai là dấu hiệu email giả.",
+   "example": "Our company name is spelled wrong.",
+   "exampleVi": "Tên công ty mình bị viết sai.",
    "collocations": [
-    "a name spelled wrong",
-    "a word spelled wrong",
-    "be spelled wrong"
-   ]
-  },
-  {
-   "w": "a common trick",
-   "pos": "noun phrase",
-   "ipa": "/ə ˌkɑːmən ˈtrɪk/",
-   "vi": "chiêu quen thuộc",
-   "explain": "Một mánh lừa đảo rất hay gặp; dùng để cảnh báo người khác.",
-   "example": "Fake delivery messages are a common trick during the holidays.",
-   "exampleVi": "Tin nhắn giao hàng giả là chiêu quen thuộc mùa lễ.",
-   "collocations": [
-    "an old trick",
-    "fall for a trick",
-    "a common scam"
+    "spelled correctly",
+    "misspelled",
+    "How do you spell it?"
    ]
   },
   {
    "w": "click without thinking",
-   "pos": "verb phrase",
-   "ipa": "/ˈklɪk wɪˌðaʊt ˈθɪŋkɪŋ/",
+   "pos": "collocation",
+   "ipa": "/ˌklɪk wɪˌðaʊt ˈθɪŋkɪŋ/",
    "vi": "bấm mà không suy nghĩ",
-   "explain": "\"without + V-ing\" = làm gì mà không làm việc kia; đây là điều kẻ lừa đảo muốn bạn làm.",
-   "example": "When I'm in a hurry, I sometimes click without thinking.",
-   "exampleVi": "Lúc vội, đôi khi mình bấm mà không suy nghĩ.",
+   "explain": "'without + V-ing' = mà không làm gì; mô tả phản xạ vội vàng mà kẻ lừa đảo nhắm tới.",
+   "example": "They want you to panic and click without thinking.",
+   "exampleVi": "Họ muốn bạn hoảng lên và bấm mà không suy nghĩ.",
    "collocations": [
-    "act without thinking",
-    "say yes without thinking",
+    "without thinking",
+    "without asking",
     "think before you click"
    ]
   },
   {
-   "w": "It's good that you told me",
-   "pos": "sentence",
-   "ipa": "/ɪts ˈɡʊd ðæt juː ˈtoʊld miː/",
-   "vi": "Bạn kể với mình là tốt rồi",
-   "explain": "Câu trấn an, khen người kia đã nói ra vấn đề thay vì giấu.",
-   "example": "I broke the coffee machine. — It's good that you told me. I'll call the repair shop.",
-   "exampleVi": "Mình làm hỏng máy pha cà phê rồi. — Bạn nói với mình là tốt rồi. Để mình gọi thợ.",
+   "w": "don't worry",
+   "pos": "response",
+   "ipa": "/ˌdoʊnt ˈwɜːri/",
+   "vi": "đừng lo",
+   "explain": "Câu trấn an quen thuộc khi người khác lo lắng hoặc vừa mắc lỗi.",
+   "example": "Okay, don't worry.",
+   "exampleVi": "Ok, đừng lo.",
    "collocations": [
-    "Thanks for telling me",
-    "I'm glad you told me",
-    "tell someone right away"
+    "Don't worry about it",
+    "No worries",
+    "Don't panic"
    ]
   },
   {
    "w": "report it as phishing",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/rɪˌpɔːrt ɪt əz ˈfɪʃɪŋ/",
-   "vi": "báo nó là email lừa đảo",
-   "explain": "Dùng chức năng báo cáo trong ứng dụng email để team bảo mật kiểm tra và chặn email đó.",
-   "example": "If an email asks for your bank details, report it as phishing.",
-   "exampleVi": "Nếu email nào hỏi thông tin ngân hàng của bạn thì báo nó là phishing.",
+   "vi": "báo cáo là email phishing (lừa đảo)",
+   "explain": "'phishing' là email/tin giả mạo để lừa lấy mật khẩu; 'report something as…' = báo cáo là…",
+   "example": "Report it as phishing in Outlook.",
+   "exampleVi": "Bạn báo nó là phishing trong Outlook đi.",
    "collocations": [
-    "report it as spam",
+    "report as spam",
     "a phishing email",
     "report a problem"
    ]
   },
   {
    "w": "just to be safe",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/dʒʌst tə bi ˈseɪf/",
    "vi": "cho chắc ăn, phòng khi",
-   "explain": "Làm thêm một việc để tránh rủi ro, dù có thể không cần thiết.",
-   "example": "I saved a copy of the database just to be safe.",
-   "exampleVi": "Tôi lưu một bản sao database cho chắc ăn.",
+   "explain": "Dùng khi làm thêm một việc dù có thể không cần, để tránh rủi ro.",
+   "example": "Yes, just to be safe.",
+   "exampleVi": "Có, cho chắc ăn.",
    "collocations": [
-    "do it just to be safe",
-    "just to be safe, let's",
-    "back it up just to be safe"
+    "just in case",
+    "to be on the safe side",
+    "better safe than sorry"
+   ]
+  },
+  {
+   "w": "Next time",
+   "pos": "expression",
+   "ipa": "/ˈnekst ˌtaɪm/",
+   "vi": "lần sau",
+   "explain": "Dùng khi hứa rút kinh nghiệm hoặc nói về lần tới; không cần 'in' phía trước.",
+   "example": "Next time I'll check the sender first.",
+   "exampleVi": "Lần sau mình sẽ kiểm tra người gửi trước.",
+   "collocations": [
+    "next time I'll…",
+    "see you next time",
+    "last time"
    ]
   },
   {
    "w": "hover over",
    "pos": "phrasal verb",
-   "ipa": "/ˈhʌvər ˈoʊvər/",
+   "ipa": "/ˈhʌvər ˌoʊvər/",
    "vi": "rê chuột lên",
-   "explain": "Đặt con trỏ chuột lên một thứ mà không bấm vào.",
-   "example": "Hover over the icon to see what it does.",
-   "exampleVi": "Rê chuột lên biểu tượng để xem nó dùng để làm gì.",
+   "explain": "Đặt con trỏ chuột lên link/nút mà không bấm để xem địa chỉ thật hoặc chú thích.",
+   "example": "And hover over links before you click.",
+   "exampleVi": "Và rê chuột lên link trước khi bấm.",
    "collocations": [
-    "hover over a link",
-    "hover over the button",
-    "hover over an icon"
+    "hover over the link",
+    "hover over the icon",
+    "mouse over"
    ]
   }
  ],

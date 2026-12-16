@@ -102,129 +102,227 @@
  ],
  "vocab": [
   {
-   "w": "keeps freezing",
-   "pos": "verb phrase",
-   "ipa": "/kiːps ˈfriːzɪŋ/",
-   "vi": "cứ bị treo",
-   "explain": "\"Keep + V-ing\" chỉ việc lặp đi lặp lại gây khó chịu; \"freeze\" là máy bị đơ.",
-   "example": "My phone keeps freezing when I open the camera.",
-   "exampleVi": "Điện thoại mình cứ bị đơ mỗi khi mở camera.",
+   "w": "freezing",
+   "pos": "verb",
+   "ipa": "/ˈfriːzɪŋ/",
+   "vi": "(máy tính) bị treo",
+   "explain": "Máy đứng hình, không phản hồi; nghĩa gốc 'freeze' là đóng băng, rất lạnh.",
+   "example": "My computer keeps freezing, and I'm about to miss a deadline.",
+   "exampleVi": "Máy tính của tôi cứ bị treo, và tôi sắp trễ hạn nộp.",
    "collocations": [
+    "keep freezing",
     "the screen froze",
-    "keeps crashing",
-    "keeps restarting"
+    "freeze up"
    ]
   },
   {
-   "w": "about to miss a deadline",
-   "pos": "phrase",
-   "ipa": "/əˈbaʊt tə mɪs ə ˈdedlaɪn/",
-   "vi": "sắp trễ hạn",
-   "explain": "\"Be about to\" = sắp sửa; \"miss a deadline\" = trễ hạn chót.",
-   "example": "I can't talk now. I'm about to miss a deadline.",
-   "exampleVi": "Giờ mình không nói chuyện được. Mình sắp trễ hạn rồi.",
+   "w": "deadline",
+   "pos": "noun",
+   "ipa": "/ˈdedlaɪn/",
+   "vi": "hạn chót",
+   "explain": "Thời hạn phải hoàn thành; 'meet a deadline' là kịp hạn, 'miss a deadline' là trễ hạn.",
+   "example": "My computer keeps freezing, and I'm about to miss a deadline.",
+   "exampleVi": "Máy tính của tôi cứ bị treo, và tôi sắp trễ hạn nộp.",
    "collocations": [
     "meet a deadline",
-    "a tight deadline",
-    "be about to leave"
+    "miss a deadline",
+    "a tight deadline"
+   ]
+  },
+  {
+   "w": "installed",
+   "pos": "verb",
+   "ipa": "/ɪnˈstɔːld/",
+   "vi": "đã cài đặt",
+   "explain": "'Install' là cài phần mềm hoặc lắp thiết bị; ngược lại là 'uninstall' (gỡ).",
+   "example": "This morning, right after I installed a software update.",
+   "exampleVi": "Sáng nay, ngay sau khi tôi cài bản cập nhật phần mềm.",
+   "collocations": [
+    "install an update",
+    "install software",
+    "uninstall an app"
+   ]
+  },
+  {
+   "w": "cause",
+   "pos": "noun",
+   "ipa": "/kɔːz/",
+   "vi": "nguyên nhân",
+   "explain": "Lý do gây ra sự cố; cũng là động từ 'cause a problem' (gây ra).",
+   "example": "That could be the cause.",
+   "exampleVi": "Có thể đó là nguyên nhân.",
+   "collocations": [
+    "the main cause",
+    "the cause of the problem",
+    "root cause"
+   ]
+  },
+  {
+   "w": "memory",
+   "pos": "noun",
+   "ipa": "/ˈmeməri/",
+   "vi": "bộ nhớ (RAM)",
+   "explain": "Trong máy tính là bộ nhớ làm việc; nghĩa thường là trí nhớ, kỷ niệm.",
+   "example": "Is anything using a lot of memory?",
+   "exampleVi": "Có gì đang dùng nhiều bộ nhớ không?",
+   "collocations": [
+    "use a lot of memory",
+    "out of memory",
+    "free up memory"
+   ]
+  },
+  {
+   "w": "culprit",
+   "pos": "noun",
+   "ipa": "/ˈkʌlprɪt/",
+   "vi": "thủ phạm, nguyên nhân gây lỗi",
+   "explain": "Nghĩa gốc là kẻ phạm tội; thân mật dùng chỉ thứ gây ra sự cố.",
+   "example": "That's the culprit.",
+   "exampleVi": "Đó là thủ phạm.",
+   "collocations": [
+    "the main culprit",
+    "the real culprit",
+    "find the culprit"
+   ]
+  },
+  {
+   "w": "remotely",
+   "pos": "adverb",
+   "ipa": "/rɪˈmoʊtli/",
+   "vi": "từ xa",
+   "explain": "Làm qua mạng, không cần có mặt trực tiếp; 'work remotely' là làm việc từ xa.",
+   "example": "Close it, and I'll uninstall the update remotely.",
+   "exampleVi": "Anh đóng nó lại, tôi sẽ gỡ bản cập nhật từ xa.",
+   "collocations": [
+    "work remotely",
+    "access remotely",
+    "fix it remotely"
    ]
   },
   {
    "w": "that's no fun",
-   "pos": "expression",
-   "ipa": "/ðæts ˌnoʊ ˈfʌn/",
-   "vi": "khổ thật",
-   "explain": "Câu cảm thông ngắn khi ai đó gặp chuyện phiền.",
-   "example": "\"I have to work all weekend.\" \"Oh, that's no fun.\"",
-   "exampleVi": "\"Mình phải làm cả cuối tuần.\" \"Ôi, khổ thật.\"",
+   "pos": "response",
+   "ipa": "/ðæts noʊ ˈfʌn/",
+   "vi": "khổ thật, chán nhỉ",
+   "explain": "Đáp thân mật thể hiện cảm thông khi người khác gặp chuyện phiền.",
+   "example": "Oh, that's no fun.",
+   "exampleVi": "Ôi, khổ thật.",
    "collocations": [
     "that's annoying",
-    "poor you",
-    "that's a pain"
+    "that's a pain",
+    "poor you"
    ]
   },
   {
    "w": "turning it off and on again",
-   "pos": "phrase",
-   "ipa": "/ˈtɜːrnɪŋ ɪt ɔːf ən ɑːn əˈɡen/",
-   "vi": "tắt đi bật lại",
-   "explain": "Cách sửa lỗi đầu tiên mà ai cũng khuyên khi máy móc trục trặc.",
-   "example": "Before you call the technician, try turning it off and on again.",
-   "exampleVi": "Trước khi gọi thợ, thử tắt đi bật lại xem.",
-   "collocations": [
-    "turn it off",
-    "switch it on",
-    "restart your computer"
-   ]
-  },
-  {
-   "w": "the screen goes blank",
-   "pos": "phrase",
-   "ipa": "/ðə ˈskriːn ˌɡoʊz ˈblæŋk/",
-   "vi": "màn hình tối đen",
-   "explain": "Màn hình đột nhiên không hiển thị gì.",
-   "example": "Every time I plug in the charger, the screen goes blank.",
-   "exampleVi": "Cứ mỗi lần mình cắm sạc là màn hình tối đen.",
-   "collocations": [
-    "go blank",
-    "my mind went blank",
-    "a blank screen"
-   ]
-  },
-  {
-   "w": "That's the culprit",
    "pos": "expression",
-   "ipa": "/ðæts ðə ˈkʌlprɪt/",
-   "vi": "thủ phạm là nó đấy",
-   "explain": "Chỉ ra nguyên nhân gây ra sự cố.",
-   "example": "Your plant is dying because you water it every day. That's the culprit.",
-   "exampleVi": "Cây của bạn sắp chết vì ngày nào bạn cũng tưới. Thủ phạm là nó đấy.",
+   "ipa": "/ˈtɜːrnɪŋ ɪt ɔːf ənd ɑːn əˈɡen/",
+   "vi": "tắt đi rồi bật lại",
+   "explain": "Câu kinh điển của bộ phận IT, cách thử đầu tiên khi máy gặp lỗi.",
+   "example": "Have you tried turning it off and on again?",
+   "exampleVi": "Anh đã thử tắt rồi bật lại chưa?",
    "collocations": [
-    "the main culprit",
-    "find the culprit",
-    "the real culprit"
+    "restart the computer",
+    "reboot",
+    "turn it off"
+   ]
+  },
+  {
+   "w": "goes blank",
+   "pos": "collocation",
+   "ipa": "/ɡoʊz ˈblæŋk/",
+   "vi": "(màn hình) tối đen, trống trơn",
+   "explain": "'Go blank' dùng cho màn hình mất hiển thị; 'my mind went blank' là đầu óc trống rỗng.",
+   "example": "It works for a few minutes, and then the screen goes blank.",
+   "exampleVi": "Nó chạy được vài phút rồi màn hình tối đen.",
+   "collocations": [
+    "the screen went blank",
+    "my mind went blank",
+    "a blank page"
    ]
   },
   {
    "w": "Go ahead",
-   "pos": "expression",
+   "pos": "response",
    "ipa": "/ɡoʊ əˈhed/",
    "vi": "cứ làm đi",
-   "explain": "Cho phép ai đó làm việc họ vừa đề nghị.",
-   "example": "\"Can I open the window?\" \"Sure, go ahead.\"",
-   "exampleVi": "\"Mình mở cửa sổ được không?\" \"Ừ, cứ mở đi.\"",
+   "explain": "Cho phép hoặc khuyến khích người khác bắt đầu làm gì.",
+   "example": "Go ahead.",
+   "exampleVi": "Chị cứ làm đi.",
    "collocations": [
-    "go ahead and…",
-    "after you",
-    "be my guest"
-   ]
-  },
-  {
-   "w": "act up",
-   "pos": "phrasal verb",
-   "ipa": "/ˌækt ˈʌp/",
-   "vi": "trục trặc",
-   "explain": "(Máy móc) chạy không bình thường.",
-   "example": "My printer always acts up when I'm in a hurry.",
-   "exampleVi": "Máy in của mình cứ lúc nào vội là trục trặc.",
-   "collocations": [
-    "the car is acting up",
-    "my knee is acting up",
-    "start acting up"
+    "go ahead with",
+    "please go ahead",
+    "get the go-ahead"
    ]
   },
   {
    "w": "run smoothly",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/rʌn ˈsmuːðli/",
    "vi": "chạy trơn tru",
-   "explain": "Hoạt động tốt, không có vấn đề gì.",
-   "example": "With a good team, the event ran smoothly.",
-   "exampleVi": "Nhờ đội ngũ tốt, sự kiện diễn ra trơn tru.",
+   "explain": "Dùng cho máy móc, công việc, sự kiện diễn ra suôn sẻ.",
+   "example": "Then everything should run smoothly.",
+   "exampleVi": "Sau đó mọi thứ sẽ chạy trơn tru.",
    "collocations": [
-    "things are running smoothly",
     "go smoothly",
-    "run like clockwork"
+    "run like clockwork",
+    "keep things running smoothly"
+   ]
+  },
+  {
+   "w": "acts up",
+   "pos": "phrasal verb",
+   "ipa": "/ækts ˈʌp/",
+   "vi": "trục trặc, giở chứng",
+   "explain": "Máy móc chạy không bình thường; với trẻ con là quậy, không ngoan.",
+   "example": "Let me know if it acts up again.",
+   "exampleVi": "Nếu lại trục trặc thì báo tôi nhé.",
+   "collocations": [
+    "my car is acting up",
+    "the printer acts up",
+    "act up again"
+   ]
+  },
+  {
+   "w": "Let me know",
+   "pos": "expression",
+   "ipa": "/let mi ˈnoʊ/",
+   "vi": "báo cho tôi biết",
+   "explain": "Câu rất thông dụng để nhờ người khác báo tin, phản hồi sau.",
+   "example": "Let me know if it acts up again.",
+   "exampleVi": "Nếu lại trục trặc thì báo tôi nhé.",
+   "collocations": [
+    "let me know if",
+    "keep me posted",
+    "just let me know"
+   ]
+  },
+  {
+   "w": "Glad to hear it",
+   "pos": "response",
+   "ipa": "/ɡlæd tə ˈhɪr ɪt/",
+   "vi": "mừng quá, nghe vậy tôi vui",
+   "explain": "Đáp lại khi nghe tin tốt từ người khác.",
+   "example": "Glad to hear it.",
+   "exampleVi": "Mừng quá.",
+   "collocations": [
+    "good to hear",
+    "glad it worked",
+    "happy to help"
+   ]
+  },
+  {
+   "w": "I'd better",
+   "pos": "sentence pattern",
+   "ipa": "/aɪd ˈbetər/",
+   "vi": "tôi nên, tôi phải (làm ngay)",
+   "explain": "'Had better + V' nói việc nên làm ngay kẻo có hậu quả; mạnh hơn 'should'.",
+   "example": "Now I'd better get back to work and finish that report.",
+   "exampleVi": "Giờ tôi phải quay lại làm cho xong bản báo cáo.",
+   "collocations": [
+    "you'd better hurry",
+    "we'd better go",
+    "I'd better not"
    ]
   }
  ],

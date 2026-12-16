@@ -135,126 +135,224 @@
    "w": "orchestration",
    "pos": "noun",
    "ipa": "/ˌɔːrkɪˈstreɪʃən/",
-   "vi": "điều phối tập trung (orchestration)",
-   "explain": "Cách triển khai saga trong đó một thành phần trung tâm ra lệnh cho từng service thực hiện bước của mình.",
-   "example": "With orchestration, the booking flow is easy to read in a single class.",
-   "exampleVi": "Với cách điều phối tập trung, luồng đặt chỗ dễ đọc trong một class duy nhất.",
+   "vi": "orchestration, điều phối tập trung",
+   "explain": "Kiểu saga có một bộ điều phối trung tâm ra lệnh cho từng service; đối lập với choreography.",
+   "example": "I went with orchestration.",
+   "exampleVi": "Mình chọn orchestration.",
    "collocations": [
-    "use orchestration",
     "saga orchestration",
-    "orchestration versus choreography"
+    "orchestration layer",
+    "orchestration-based saga"
    ]
   },
   {
    "w": "choreography",
    "pos": "noun",
    "ipa": "/ˌkɔːriˈɑːɡrəfi/",
-   "vi": "phối hợp phân tán qua event (choreography)",
-   "explain": "Cách triển khai saga không có trung tâm điều phối; mỗi service tự phản ứng với event của service khác.",
-   "example": "Choreography worked well while the flow had only two steps.",
-   "exampleVi": "Kiểu choreography chạy tốt khi luồng chỉ có hai bước.",
+   "vi": "choreography, phối hợp phân tán qua event",
+   "explain": "Nghĩa gốc là 'biên đạo múa'; trong kiến trúc là các service tự phản ứng với event của nhau, không có trung tâm.",
+   "example": "Why not choreography?",
+   "exampleVi": "Sao không dùng choreography?",
    "collocations": [
-    "event-based choreography",
-    "switch to choreography",
-    "choreography gets hard to follow"
+    "event choreography",
+    "choreography vs orchestration",
+    "choreography-based saga"
    ]
   },
   {
-   "w": "unhappy path",
-   "pos": "noun phrase",
-   "ipa": "/ʌnˈhæpi pæθ/",
-   "vi": "luồng lỗi, các tình huống không suôn sẻ",
-   "explain": "Những trường hợp xảy ra khi có lỗi hoặc dữ liệu bất thường, trái với luồng chạy đúng.",
-   "example": "Most of our bugs hide in the unhappy path, not in the main flow.",
-   "exampleVi": "Phần lớn bug của tụi mình nằm ở luồng lỗi, không phải ở luồng chính.",
-   "collocations": [
-    "test the unhappy path",
-    "handle the unhappy path",
-    "unhappy path scenarios"
-   ]
-  },
-  {
-   "w": "compensations",
+   "w": "compensation",
    "pos": "noun",
-   "ipa": "/ˌkɑːmpənˈseɪʃənz/",
-   "vi": "các bước bù trừ (hoàn tác nghiệp vụ)",
-   "explain": "Các thao tác làm ngược lại một bước đã commit, ví dụ hoàn tiền hoặc hủy giữ chỗ.",
-   "example": "Each step in the booking flow has compensations that cancel what it did.",
-   "exampleVi": "Mỗi bước trong luồng đặt chỗ đều có thao tác bù trừ để hủy những gì nó đã làm.",
+   "ipa": "/ˌkɑːmpənˈseɪʃən/",
+   "vi": "bước bù trừ (hoàn tác nghiệp vụ)",
+   "explain": "Nghĩa thường là 'tiền bồi thường, lương thưởng'; trong saga là thao tác đảo ngược bước đã làm.",
+   "example": "With four steps plus compensations, the flow was spread across four code bases, and nobody could say where a given order was stuck.",
+   "exampleVi": "Bốn bước cộng thêm các bước bù trừ, luồng xử lý bị rải ra bốn code base, và chẳng ai trả lời được một đơn cụ thể đang kẹt ở đâu.",
    "collocations": [
-    "run compensations",
-    "idempotent compensations",
-    "compensations must not fail"
+    "run a compensation",
+    "compensation step",
+    "compensating action"
    ]
   },
   {
-   "w": "lose track of",
-   "pos": "phrasal verb",
-   "ipa": "/luːz ˈtræk əv/",
-   "vi": "mất dấu, không còn biết",
-   "explain": "Không còn theo dõi được trạng thái hoặc vị trí của một thứ.",
-   "example": "Without correlation IDs, we lose track of requests once they leave the gateway.",
-   "exampleVi": "Không có correlation ID thì mình mất dấu request ngay khi nó rời gateway.",
+   "w": "idempotent",
+   "pos": "adjective",
+   "ipa": "/ˌaɪdəmˈpoʊtənt/",
+   "vi": "idempotent, gọi nhiều lần vẫn cho cùng kết quả",
+   "explain": "Thuộc tính quan trọng khi có retry: chạy lại không gây tác dụng phụ lần hai.",
+   "example": "The void is idempotent, keyed by the order ID.",
+   "exampleVi": "Lệnh void là idempotent, khóa theo order ID.",
    "collocations": [
-    "lose track of time",
-    "lose track of state",
-    "easy to lose track of"
+    "idempotent operation",
+    "make it idempotent",
+    "idempotent consumer"
    ]
   },
   {
-   "w": "optimistic locking",
-   "pos": "noun phrase",
-   "ipa": "/ˌɑːptəˈmɪstɪk ˈlɑːkɪŋ/",
-   "vi": "optimistic locking, khóa lạc quan",
-   "explain": "Không khóa dòng khi đọc, nhưng khi ghi sẽ kiểm tra version; nếu ai đó đã sửa trước thì báo xung đột.",
-   "example": "Optimistic locking stopped two admins from overwriting each other's edits.",
-   "exampleVi": "Optimistic locking đã ngăn hai admin ghi đè lên chỉnh sửa của nhau.",
+   "w": "isolation",
+   "pos": "noun",
+   "ipa": "/ˌaɪsəˈleɪʃən/",
+   "vi": "isolation, tính cô lập giữa các transaction",
+   "explain": "Chữ I trong ACID; nghĩa thường là 'sự cô lập, tách biệt'.",
+   "example": "Now the part I'm least comfortable with: isolation.",
+   "exampleVi": "Giờ tới phần mình thấy lấn cấn nhất: isolation.",
    "collocations": [
-    "use optimistic locking",
-    "optimistic locking failure",
-    "optimistic locking with a version column"
-   ]
-  },
-  {
-   "w": "semantic lock",
-   "pos": "noun phrase",
-   "ipa": "/sɪˈmæntɪk lɑːk/",
-   "vi": "khóa ngữ nghĩa (bằng trạng thái nghiệp vụ)",
-   "explain": "Dùng một trạng thái như PENDING để báo các request khác rằng bản ghi đang được một saga xử lý.",
-   "example": "The booking's pending status acts as a semantic lock until payment is confirmed.",
-   "exampleVi": "Trạng thái pending của booking đóng vai trò khóa ngữ nghĩa cho tới khi thanh toán được xác nhận.",
-   "collocations": [
-    "apply a semantic lock",
-    "release the semantic lock",
-    "semantic lock countermeasure"
+    "isolation level",
+    "lack of isolation",
+    "transaction isolation"
    ]
   },
   {
    "w": "pivot",
    "pos": "noun",
    "ipa": "/ˈpɪvət/",
-   "vi": "điểm pivot, bước không thể quay lại",
-   "explain": "Bước trong saga mà sau khi thành công thì các bước sau chỉ đi tiếp, không bù trừ ngược nữa.",
-   "example": "Shipping the parcel is the pivot; after that we can only offer a return.",
-   "exampleVi": "Giao gói hàng cho đơn vị vận chuyển là điểm pivot; sau đó chỉ có thể đề nghị trả hàng.",
+   "vi": "điểm pivot, bước không quay lại được",
+   "explain": "Nghĩa gốc là 'trục xoay, bước ngoặt'; trong saga là bước mà sau đó chỉ đi tiếp chứ không bù trừ ngược.",
+   "example": "Restaurant acceptance is the pivot.",
+   "exampleVi": "Việc nhà hàng nhận đơn là điểm pivot.",
    "collocations": [
-    "the pivot step",
-    "the pivot transaction",
-    "after the pivot"
+    "pivot transaction",
+    "pivot point",
+    "pivot to something"
    ]
   },
   {
-   "w": "mess",
-   "pos": "noun",
-   "ipa": "/mes/",
-   "vi": "mớ rắc rối, tình trạng lộn xộn",
-   "explain": "Một tình huống rối rắm, khó xử lý.",
-   "example": "Merging those two branches by hand would be a mess.",
-   "exampleVi": "Tự merge tay hai nhánh đó thì rối tung lên.",
+   "w": "resume",
+   "pos": "verb",
+   "ipa": "/rɪˈzuːm/",
+   "vi": "chạy tiếp, tiếp tục (sau khi bị ngắt)",
+   "explain": "Khác với 'résumé' /ˈrezəmeɪ/ (sơ yếu lý lịch); động từ này nhấn âm thứ hai.",
+   "example": "I'll also add a test that kills the order service between steps and checks that the saga resumes correctly.",
+   "exampleVi": "Mình cũng sẽ thêm một test tắt order service giữa các bước và kiểm tra saga chạy tiếp đúng.",
+   "collocations": [
+    "resume from a step",
+    "resume correctly",
+    "resume work"
+   ]
+  },
+  {
+   "w": "went through",
+   "pos": "phrasal verb",
+   "ipa": "/ˌwent ˈθruː/",
+   "vi": "đã xem kỹ, rà qua (tài liệu, thiết kế)",
+   "explain": "'Go through' một tài liệu là đọc kỹ từng phần; cũng có nghĩa 'trải qua' (go through a hard time).",
+   "example": "Chris, I went through your saga design for the new ordering flow.",
+   "exampleVi": "Chris, mình đã xem thiết kế saga của bạn cho luồng đặt món mới.",
+   "collocations": [
+    "go through the design",
+    "go through the logs",
+    "go through the steps"
+   ]
+  },
+  {
+   "w": "went with",
+   "pos": "phrasal verb",
+   "ipa": "/ˈwent wɪð/",
+   "vi": "đã chọn (phương án)",
+   "explain": "'Go with X' là chọn X trong số các lựa chọn, rất hay dùng khi giải thích quyết định thiết kế.",
+   "example": "I went with orchestration.",
+   "exampleVi": "Mình chọn orchestration.",
+   "collocations": [
+    "go with option A",
+    "let's go with",
+    "I'd go with"
+   ]
+  },
+  {
+   "w": "unhappy path",
+   "pos": "collocation",
+   "ipa": "/ʌnˌhæpi ˈpæθ/",
+   "vi": "luồng lỗi, các tình huống không suôn sẻ",
+   "explain": "Ngược với 'happy path' (luồng chạy đúng như mong đợi); dùng nhiều khi review thiết kế và viết test.",
+   "example": "Now, the unhappy path.",
+   "exampleVi": "Giờ tới luồng lỗi.",
+   "collocations": [
+    "happy path",
+    "test the unhappy path",
+    "unhappy path handling"
+   ]
+  },
+  {
+   "w": "lose track of",
+   "pos": "phrasal verb",
+   "ipa": "/ˌluːz ˈtræk əv/",
+   "vi": "mất dấu, không còn biết (đang ở đâu)",
+   "explain": "Ngược lại là 'keep track of' (theo dõi); dùng cho cả dữ liệu lẫn thời gian (lose track of time).",
+   "example": "If the pod restarts halfway, we can't lose track of which step we're on.",
+   "exampleVi": "Nếu pod khởi động lại giữa chừng, mình không được để mất dấu đang ở bước nào.",
+   "collocations": [
+    "keep track of",
+    "lose track of time",
+    "lose track of the state"
+   ]
+  },
+  {
+   "w": "optimistic locking",
+   "pos": "collocation",
+   "ipa": "/ˌɑːptəˌmɪstɪk ˈlɑːkɪŋ/",
+   "vi": "optimistic locking, khóa lạc quan",
+   "explain": "Không khóa dòng trước, mà kiểm tra cột version lúc lưu; nếu version đã đổi thì báo xung đột.",
+   "example": "Optimistic locking on the saga row, nice.",
+   "exampleVi": "Optimistic locking trên dòng saga, hay đấy.",
+   "collocations": [
+    "pessimistic locking",
+    "version check",
+    "optimistic lock exception"
+   ]
+  },
+  {
+   "w": "semantic lock",
+   "pos": "collocation",
+   "ipa": "/sɪˌmæntɪk ˈlɑːk/",
+   "vi": "semantic lock, khóa bằng trạng thái nghiệp vụ",
+   "explain": "Dùng một trạng thái như PENDING để báo các request khác rằng bản ghi đang được saga xử lý.",
+   "example": "A semantic lock, then.",
+   "exampleVi": "Vậy là semantic lock.",
+   "collocations": [
+    "apply a semantic lock",
+    "pending state",
+    "release the lock"
+   ]
+  },
+  {
+   "w": "straight away",
+   "pos": "phrase",
+   "ipa": "/ˌstreɪt əˈweɪ/",
+   "vi": "ngay lập tức",
+   "explain": "Đồng nghĩa với 'right away', 'immediately'; hơi thiên về tiếng Anh-Anh nhưng người Mỹ vẫn hiểu.",
+   "example": "A cancel request in that state is queued, not executed straight away.",
+   "exampleVi": "Yêu cầu hủy ở trạng thái đó sẽ được xếp hàng chờ, không thực hiện ngay.",
+   "collocations": [
+    "start straight away",
+    "reply straight away",
+    "right away"
+   ]
+  },
+  {
+   "w": "would be a mess",
+   "pos": "expression",
+   "ipa": "/wʊd bi ə ˈmes/",
+   "vi": "sẽ loạn lắm, sẽ rất rắc rối",
+   "explain": "Cách nói thân mật để chê một hướng xử lý sẽ gây hỗn loạn.",
+   "example": "Refunding after the kitchen starts cooking would be a mess.",
+   "exampleVi": "Bếp đã nấu rồi mà còn hoàn tiền thì loạn lắm.",
    "collocations": [
     "a real mess",
     "make a mess of",
     "clean up the mess"
+   ]
+  },
+  {
+   "w": "I'm happy to approve",
+   "pos": "sentence pattern",
+   "ipa": "/aɪm ˈhæpi tu əˈpruːv/",
+   "vi": "mình sẵn sàng approve",
+   "explain": "Câu hay gặp trong code review; 'happy to + V' là sẵn lòng làm gì, không phải 'vui'.",
+   "example": "If that test passes on Testcontainers with a real Kafka broker, I'm happy to approve.",
+   "exampleVi": "Nếu test đó pass trên Testcontainers với một Kafka broker thật thì mình approve.",
+   "collocations": [
+    "happy to help",
+    "happy to merge",
+    "approve the PR"
    ]
   }
  ],

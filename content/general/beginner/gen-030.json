@@ -117,27 +117,13 @@
  ],
  "vocab": [
   {
-   "w": "going home",
-   "pos": "phrase",
-   "ipa": "/ˈɡoʊɪŋ hoʊm/",
-   "vi": "về nhà, về quê",
-   "explain": "Trở về nhà hoặc về nơi gia đình mình sống.",
-   "example": "I'm going home early today. I have a headache.",
-   "exampleVi": "Hôm nay mình về sớm. Mình bị đau đầu.",
-   "collocations": [
-    "go home",
-    "going home for the holidays",
-    "on my way home"
-   ]
-  },
-  {
    "w": "village",
    "pos": "noun",
    "ipa": "/ˈvɪlɪdʒ/",
    "vi": "làng, ngôi làng",
-   "explain": "Nơi ở nhỏ ở nông thôn, ít người hơn thị trấn.",
-   "example": "My grandmother still lives in the same village.",
-   "exampleVi": "Bà mình vẫn sống ở ngôi làng đó.",
+   "explain": "Chỉ khu dân cư nhỏ ở nông thôn; 'về quê' thường nói là go home / go back to my village.",
+   "example": "In a small village in the north.",
+   "exampleVi": "Ở một ngôi làng nhỏ ngoài Bắc.",
    "collocations": [
     "a small village",
     "a fishing village",
@@ -145,101 +131,199 @@
    ]
   },
   {
-   "w": "far from",
-   "pos": "phrase",
-   "ipa": "/fɑːr frəm/",
-   "vi": "xa (nơi nào đó)",
-   "explain": "Cách một nơi khác một khoảng dài.",
-   "example": "My school isn't far from my house.",
-   "exampleVi": "Trường mình không xa nhà lắm.",
-   "collocations": [
-    "far from here",
-    "not far from",
-    "too far from"
-   ]
-  },
-  {
-   "w": "a long way",
-   "pos": "phrase",
-   "ipa": "/ə lɔːŋ ˈweɪ/",
-   "vi": "một quãng đường xa",
-   "explain": "Khoảng cách rất xa.",
-   "example": "The airport is a long way from the city.",
-   "exampleVi": "Sân bay cách thành phố rất xa.",
-   "collocations": [
-    "a long way from home",
-    "walk a long way",
-    "a long way to go"
-   ]
-  },
-  {
    "w": "farmer",
    "pos": "noun",
    "ipa": "/ˈfɑːrmər/",
-   "vi": "nông dân",
-   "explain": "Người làm nông, trồng trọt hoặc chăn nuôi.",
-   "example": "The farmer sells his eggs at the market.",
-   "exampleVi": "Người nông dân bán trứng ở chợ.",
+   "vi": "nông dân, người làm nông",
+   "explain": "Người trồng trọt hoặc chăn nuôi; 'làm nông' nói là They're farmers, không cần dịch từng chữ.",
+   "example": "They're farmers. They grow rice and keep some ducks.",
+   "exampleVi": "Bố mẹ mình làm nông. Trồng lúa và nuôi ít vịt.",
    "collocations": [
     "a rice farmer",
-    "a young farmer",
-    "local farmers"
+    "a local farmer",
+    "farmers' market"
    ]
   },
   {
    "w": "grow",
    "pos": "verb",
    "ipa": "/ɡroʊ/",
-   "vi": "trồng",
-   "explain": "Gieo trồng và chăm sóc cây để thu hoạch.",
-   "example": "We grow tomatoes on our balcony.",
-   "exampleVi": "Nhà mình trồng cà chua ngoài ban công.",
+   "vi": "trồng (cây, lúa)",
+   "explain": "Với cây trồng, grow nghĩa là trồng; nghĩa khác hay gặp là 'lớn lên': grow up.",
+   "example": "They're farmers. They grow rice and keep some ducks.",
+   "exampleVi": "Bố mẹ mình làm nông. Trồng lúa và nuôi ít vịt.",
    "collocations": [
     "grow rice",
     "grow vegetables",
-    "grow flowers"
+    "grow up"
+   ]
+  },
+  {
+   "w": "keep",
+   "pos": "verb",
+   "ipa": "/kiːp/",
+   "vi": "nuôi (gia súc, gia cầm)",
+   "explain": "Keep + con vật nghĩa là nuôi; nghĩa thường gặp hơn là 'giữ': keep the change.",
+   "example": "They're farmers. They grow rice and keep some ducks.",
+   "exampleVi": "Bố mẹ mình làm nông. Trồng lúa và nuôi ít vịt.",
+   "collocations": [
+    "keep ducks",
+    "keep chickens",
+    "keep a pet"
    ]
   },
   {
    "w": "miss",
    "pos": "verb",
    "ipa": "/mɪs/",
-   "vi": "nhớ (ai đó)",
-   "explain": "Buồn vì không được gặp ai đó hoặc không ở một nơi nào đó.",
-   "example": "I miss my dog when I travel.",
-   "exampleVi": "Mỗi lần đi xa mình nhớ con chó lắm.",
+   "vi": "nhớ (ai, nơi nào)",
+   "explain": "Miss + người/nơi chốn là nhớ; cẩn thận nghĩa khác là 'lỡ': miss the bus.",
+   "example": "That sounds lovely. Do you miss them?",
+   "exampleVi": "Nghe thích quá. Bạn có nhớ bố mẹ không?",
    "collocations": [
-    "miss someone",
+    "miss someone a lot",
     "miss home",
-    "miss you a lot"
+    "miss the bus"
+   ]
+  },
+  {
+   "w": "often",
+   "pos": "adverb",
+   "ipa": "/ˈɔːfən/",
+   "vi": "thường, hay (xảy ra)",
+   "explain": "Trạng từ tần suất, đứng trước động từ thường; not very often = không thường lắm, ít.",
+   "example": "That's not very often.",
+   "exampleVi": "Ít thật nhỉ.",
+   "collocations": [
+    "not very often",
+    "how often",
+    "call often"
+   ]
+  },
+  {
+   "w": "further",
+   "pos": "adjective",
+   "ipa": "/ˈfɜːrðər/",
+   "vi": "xa hơn",
+   "explain": "Dạng so sánh hơn của far; trong tiếng Mỹ farther cũng dùng được với nghĩa khoảng cách.",
+   "example": "No. They live in Canada. That's even further!",
+   "exampleVi": "Không. Bố mẹ mình ở Canada. Còn xa hơn nữa!",
+   "collocations": [
+    "even further",
+    "further away",
+    "a bit further"
+   ]
+  },
+  {
+   "w": "What's going on?",
+   "pos": "expression",
+   "ipa": "/wʌts ˈɡoʊɪŋ ɑːn/",
+   "vi": "Có chuyện gì vậy?",
+   "explain": "Câu hỏi thân mật khi thấy ai đó có vẻ khác thường (vui, buồn, lo lắng).",
+   "example": "Tuan, you look happy today. What's going on?",
+   "exampleVi": "Tuấn, hôm nay trông bạn vui thế. Có chuyện gì vậy?",
+   "collocations": [
+    "What's going on here?",
+    "Is something going on?",
+    "What's going on with you?"
+   ]
+  },
+  {
+   "w": "going home",
+   "pos": "phrase",
+   "ipa": "/ˈɡoʊɪŋ hoʊm/",
+   "vi": "về nhà, về quê",
+   "explain": "Go home không cần 'to'; với người sống xa nhà, going home thường hiểu là về quê thăm gia đình.",
+   "example": "I'm going home this weekend, to see my parents.",
+   "exampleVi": "Cuối tuần này mình về quê, thăm bố mẹ.",
+   "collocations": [
+    "go home for the weekend",
+    "go home for Tet",
+    "on my way home"
+   ]
+  },
+  {
+   "w": "far from here",
+   "pos": "phrase",
+   "ipa": "/ˈfɑːr frəm hɪr/",
+   "vi": "xa đây",
+   "explain": "Mẫu be far from + nơi chốn; câu hỏi thường dùng: Is it far from here?",
+   "example": "Is it far from here?",
+   "exampleVi": "Có xa đây không?",
+   "collocations": [
+    "not far from here",
+    "far from the city",
+    "far from home"
+   ]
+  },
+  {
+   "w": "a long way",
+   "pos": "expression",
+   "ipa": "/ə ˈlɔːŋ weɪ/",
+   "vi": "một quãng đường xa",
+   "explain": "Hay dùng để phản ứng khi nghe khoảng cách xa: That's a long way!",
+   "example": "Wow, that's a long way. What do they do there?",
+   "exampleVi": "Chà, xa thật. Bố mẹ bạn làm gì ở đó?",
+   "collocations": [
+    "a long way from home",
+    "come a long way",
+    "a long way to go"
    ]
   },
   {
    "w": "twice a year",
    "pos": "phrase",
-   "ipa": "/twaɪs ə ˈjɪr/",
+   "ipa": "/ˈtwaɪs ə ˈjɪr/",
    "vi": "hai lần một năm",
-   "explain": "Mỗi năm làm việc gì đó hai lần.",
-   "example": "We visit the dentist twice a year.",
-   "exampleVi": "Nhà mình đi khám răng mỗi năm hai lần.",
+   "explain": "Mẫu số lần + a + đơn vị thời gian: once a week, twice a year, three times a day.",
+   "example": "Yes, a lot. I only go home twice a year.",
+   "exampleVi": "Có, nhớ lắm. Một năm mình chỉ về được hai lần.",
    "collocations": [
-    "twice a year",
-    "once a week",
-    "twice a day"
+    "once a year",
+    "twice a week",
+    "three times a day"
+   ]
+  },
+  {
+   "w": "What about",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʌt əˌbaʊt/",
+   "vi": "Còn … thì sao?",
+   "explain": "Dùng để hỏi lại người kia cùng câu hỏi, hoặc gợi ý một lựa chọn khác.",
+   "example": "What about your parents?",
+   "exampleVi": "Còn bố mẹ bạn thì sao?",
+   "collocations": [
+    "What about you?",
+    "What about tomorrow?",
+    "How about"
    ]
   },
   {
    "w": "a great cook",
-   "pos": "phrase",
-   "ipa": "/ə ɡreɪt ˈkʊk/",
+   "pos": "collocation",
+   "ipa": "/ə ˈɡreɪt kʊk/",
    "vi": "người nấu ăn rất ngon",
-   "explain": "Cook ở đây là danh từ: người nấu ăn.",
-   "example": "My dad is a great cook, but he hates washing dishes.",
-   "exampleVi": "Bố mình nấu ăn rất ngon, nhưng ghét rửa bát.",
+   "explain": "Cook ở đây là danh từ (người nấu ăn), không phải 'cooker' (cái nồi, bếp).",
+   "example": "Then come with me next time. My mom is a great cook!",
+   "exampleVi": "Vậy lần sau đi với mình đi. Mẹ mình nấu ăn ngon lắm!",
    "collocations": [
-    "a great cook",
+    "a good cook",
     "a terrible cook",
-    "a good cook"
+    "cook for someone"
+   ]
+  },
+  {
+   "w": "I'd love that",
+   "pos": "response",
+   "ipa": "/aɪd ˈlʌv ðæt/",
+   "vi": "Thích quá / Mình rất muốn",
+   "explain": "Cách nhận lời mời nhiệt tình, tự nhiên hơn chỉ nói Yes hay OK.",
+   "example": "Really? I'd love that!",
+   "exampleVi": "Thật á? Thích quá đi!",
+   "collocations": [
+    "I'd love to",
+    "I'd like that",
+    "That would be great"
    ]
   }
  ],

@@ -132,31 +132,115 @@
  ],
  "vocab": [
   {
-   "w": "Have you managed to",
-   "pos": "sentence pattern",
-   "ipa": "/hæv juː ˈmænɪdʒd tuː/",
-   "vi": "Em đã làm xong/được… chưa?",
-   "explain": "\"manage to + V\" là làm được việc gì đó (thường hơi khó); câu hỏi lịch sự về tiến độ.",
-   "example": "Have you managed to fix the login bug?",
-   "exampleVi": "Em sửa được bug đăng nhập chưa?",
+   "w": "clone",
+   "pos": "verb",
+   "ipa": "/kloʊn/",
+   "vi": "clone (tải bản sao repo về máy)",
+   "explain": "Lệnh 'git clone' sao chép toàn bộ repo từ server về máy mình; nghĩa chung là nhân bản.",
+   "example": "Clone the main repo first, then open the README.",
+   "exampleVi": "Em clone repo chính trước, rồi mở file README ra.",
    "collocations": [
-    "Have you managed to finish?",
-    "I managed to…",
-    "I didn't manage to…"
+    "clone a repo",
+    "git clone",
+    "clone it again"
    ]
   },
   {
-   "w": "Getting there",
-   "pos": "expression",
-   "ipa": "/ˈɡetɪŋ ˌðer/",
-   "vi": "Đang làm dần, sắp xong rồi",
-   "explain": "Câu trả lời ngắn khi việc chưa xong nhưng đang tiến triển tốt.",
-   "example": "How's the migration going? — Getting there. Two more tables to go.",
-   "exampleVi": "Migration tới đâu rồi? — Đang làm dần. Còn hai bảng nữa.",
+   "w": "install",
+   "pos": "verb",
+   "ipa": "/ɪnˈstɔːl/",
+   "vi": "cài đặt (phần mềm)",
+   "explain": "Dùng cho phần mềm, công cụ, thư viện; danh từ 'installation', trái nghĩa 'uninstall'.",
+   "example": "Install nvm.",
+   "exampleVi": "Em cài nvm.",
    "collocations": [
-    "We're getting there",
-    "slowly getting there",
-    "almost there"
+    "install a package",
+    "install Node",
+    "uninstall an app"
+   ]
+  },
+  {
+   "w": "switch",
+   "pos": "verb",
+   "ipa": "/swɪtʃ/",
+   "vi": "chuyển (sang cái khác)",
+   "explain": "'switch to + cái mới' = đổi sang; cũng là danh từ 'a switch' (công tắc).",
+   "example": "Then a quick command switches you to the project's version.",
+   "exampleVi": "Rồi chỉ cần một lệnh ngắn là nó chuyển sang đúng version của project.",
+   "collocations": [
+    "switch to Node 20",
+    "switch branches",
+    "switch off"
+   ]
+  },
+  {
+   "w": "locally",
+   "pos": "adverb",
+   "ipa": "/ˈloʊkəli/",
+   "vi": "ở máy local, trên máy của mình",
+   "explain": "Trong IT là chạy trên máy cá nhân, đối lập với server/production.",
+   "example": "No, never use production passwords locally.",
+   "exampleVi": "Không, đừng bao giờ dùng mật khẩu production ở máy local.",
+   "collocations": [
+    "run it locally",
+    "test locally",
+    "local machine"
+   ]
+  },
+  {
+   "w": "port",
+   "pos": "noun",
+   "ipa": "/pɔːrt/",
+   "vi": "cổng (port mạng)",
+   "explain": "Số cổng mà một dịch vụ lắng nghe (vd. Postgres dùng 5432); nghĩa khác là bến cảng.",
+   "example": "It says the port is already in use.",
+   "exampleVi": "Nó báo port đang được dùng rồi.",
+   "collocations": [
+    "port 5432",
+    "open a port",
+    "change the port"
+   ]
+  },
+  {
+   "w": "container",
+   "pos": "noun",
+   "ipa": "/kənˈteɪnər/",
+   "vi": "container (môi trường chạy được đóng gói)",
+   "explain": "Trong Docker là một tiến trình chạy độc lập kèm mọi thứ nó cần; nghĩa thường là thùng chứa.",
+   "example": "Both containers are running.",
+   "exampleVi": "Cả hai container đều đang chạy.",
+   "collocations": [
+    "start a container",
+    "Docker container",
+    "stop the containers"
+   ]
+  },
+  {
+   "w": "unclear",
+   "pos": "adjective",
+   "ipa": "/ʌnˈklɪr/",
+   "vi": "chưa rõ, khó hiểu",
+   "explain": "Dùng cho hướng dẫn, yêu cầu viết chưa rõ ràng; trái nghĩa 'clear'.",
+   "example": "If any step in the README was unclear, please update it.",
+   "exampleVi": "Bước nào trong README chưa rõ thì em sửa lại giúp anh nhé.",
+   "collocations": [
+    "unclear instructions",
+    "it's unclear why",
+    "make it clear"
+   ]
+  },
+  {
+   "w": "Have you managed to",
+   "pos": "sentence pattern",
+   "ipa": "/ˌhæv juː ˈmænɪdʒd tuː/",
+   "vi": "em đã làm được… chưa?",
+   "explain": "'manage to + V' = xoay xở làm được việc gì (có chút khó khăn); câu hỏi nhẹ nhàng về tiến độ.",
+   "example": "Have you managed to set up your laptop?",
+   "exampleVi": "Em cài đặt laptop xong chưa?",
+   "collocations": [
+    "manage to finish",
+    "I managed to fix it",
+    "didn't manage to"
    ]
   },
   {
@@ -164,97 +248,97 @@
    "pos": "phrasal verb",
    "ipa": "/ˌset ˈʌp/",
    "vi": "cài đặt, thiết lập",
-   "explain": "Chuẩn bị máy hoặc phần mềm để sẵn sàng làm việc. Danh từ viết liền: setup.",
-   "example": "It took me a whole morning to set up the new server.",
-   "exampleVi": "Mình mất cả buổi sáng để cài đặt server mới.",
+   "explain": "Chuẩn bị máy, môi trường, tài khoản để dùng được; danh từ viết liền 'setup'.",
+   "example": "Have you managed to set up your laptop?",
+   "exampleVi": "Em cài đặt laptop xong chưa?",
    "collocations": [
     "set up a laptop",
-    "set up the project",
-    "set up an account"
+    "set up the database",
+    "environment setup"
    ]
   },
   {
-   "w": "let's do it together",
-   "pos": "sentence",
-   "ipa": "/ˌlets ˈduː ɪt təˈɡeðər/",
-   "vi": "mình làm cùng nhau nhé",
-   "explain": "Câu đề nghị làm cùng để hướng dẫn hoặc hỗ trợ người mới, nghe thân thiện.",
-   "example": "The deployment is tricky the first time, so let's do it together.",
-   "exampleVi": "Lần đầu deploy hơi khó, nên mình làm cùng nhau nhé.",
+   "w": "Getting there",
+   "pos": "response",
+   "ipa": "/ˈɡetɪŋ ˌðer/",
+   "vi": "đang làm dần, sắp xong rồi",
+   "explain": "Câu đáp khi việc đang tiến triển nhưng chưa xong hẳn.",
+   "example": "Getting there.",
+   "exampleVi": "Đang làm dần anh ạ.",
    "collocations": [
-    "let's go through it together",
-    "Let's pair on it",
-    "do it on your own"
+    "almost there",
+    "nearly done",
+    "getting there slowly"
    ]
   },
   {
    "w": "What's next?",
-   "pos": "question",
+   "pos": "response",
    "ipa": "/ˌwʌts ˈnekst/",
-   "vi": "Tiếp theo là gì?",
-   "explain": "Câu hỏi ngắn khi xong một bước và muốn biết bước tiếp theo.",
-   "example": "OK, the tests pass. What's next?",
-   "exampleVi": "Ok, test pass rồi. Tiếp theo là gì?",
+   "vi": "tiếp theo là gì?",
+   "explain": "Câu hỏi ngắn khi làm xong một bước và muốn biết bước kế tiếp.",
+   "example": "What's next?",
+   "exampleVi": "Tiếp theo là gì anh?",
    "collocations": [
     "What's the next step?",
-    "next up",
-    "What do I do next?"
+    "next step",
+    "What now?"
+   ]
+  },
+  {
+   "w": "make a copy of",
+   "pos": "collocation",
+   "ipa": "/ˌmeɪk ə ˈkɑːpi əv/",
+   "vi": "tạo một bản sao của",
+   "explain": "Cách nói đầy đủ của 'copy'; hay dùng khi tạo file .env từ file mẫu .env.example.",
+   "example": "Make a copy of the example environment file.",
+   "exampleVi": "Em tạo một bản copy của file environment mẫu.",
+   "collocations": [
+    "make a copy of the file",
+    "keep a copy",
+    "a backup copy"
    ]
   },
   {
    "w": "already in use",
-   "pos": "adjective phrase",
+   "pos": "collocation",
    "ipa": "/ɔːlˈredi ɪn ˈjuːs/",
    "vi": "đang được dùng rồi",
-   "explain": "Thông báo lỗi rất hay gặp khi một port, tên hay tài nguyên đã có chương trình khác chiếm.",
-   "example": "I can't start the server because port eight thousand is already in use.",
-   "exampleVi": "Mình không chạy được server vì port tám nghìn đang bị dùng rồi.",
+   "explain": "'in use' = đang được sử dụng; lỗi 'port already in use' nghĩa là có chương trình khác đang chiếm port đó.",
+   "example": "It says the port is already in use.",
+   "exampleVi": "Nó báo port đang được dùng rồi.",
    "collocations": [
-    "The port is already in use",
-    "The name is already in use",
-    "free up a port"
-   ]
-  },
-  {
-   "w": "container",
-   "pos": "noun",
-   "ipa": "/kənˈteɪnər/",
-   "vi": "container (môi trường chạy đóng gói)",
-   "explain": "Một gói chạy độc lập chứa ứng dụng và mọi thứ nó cần, ví dụ một database chạy trong Docker.",
-   "example": "Restart the database container if the connection fails.",
-   "exampleVi": "Khởi động lại container database nếu không kết nối được.",
-   "collocations": [
-    "start a container",
-    "the container is running",
-    "stop all containers"
+    "in use",
+    "address already in use",
+    "not in use"
    ]
   },
   {
    "w": "seed script",
-   "pos": "noun phrase",
-   "ipa": "/ˈsiːd skrɪpt/",
-   "vi": "script tạo dữ liệu mẫu",
-   "explain": "Đoạn script đổ dữ liệu ban đầu vào database để bạn có dữ liệu để test.",
-   "example": "The seed script creates ten fake customers for testing.",
-   "exampleVi": "Seed script tạo mười khách hàng giả để test.",
+   "pos": "collocation",
+   "ipa": "/ˈsiːd ˌskrɪpt/",
+   "vi": "seed script (script tạo dữ liệu mẫu)",
+   "explain": "'seed the database' = đổ dữ liệu mẫu vào database để dev/test; 'seed' nghĩa gốc là hạt giống.",
+   "example": "Now run the seed script.",
+   "exampleVi": "Giờ em chạy seed script.",
    "collocations": [
     "run the seed script",
-    "update the seed script",
-    "seed data"
+    "seed data",
+    "seed the database"
    ]
   },
   {
    "w": "quicker than I expected",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/ˈkwɪkər ðən aɪ ɪkˈspektɪd/",
-   "vi": "nhanh hơn mình tưởng",
-   "explain": "Cách nói khi việc gì đó tốn ít thời gian hơn bạn nghĩ.",
-   "example": "The migration finished quicker than I expected.",
-   "exampleVi": "Quá trình migration xong nhanh hơn mình tưởng.",
+   "vi": "nhanh hơn em tưởng",
+   "explain": "Mẫu 'so sánh hơn + than I expected' để nói kết quả khác với dự đoán.",
+   "example": "That was quicker than I expected.",
+   "exampleVi": "Nhanh hơn em tưởng.",
    "collocations": [
-    "much quicker than I expected",
     "easier than I expected",
-    "better than expected"
+    "harder than expected",
+    "as expected"
    ]
   }
  ],

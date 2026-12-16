@@ -102,111 +102,209 @@
  ],
  "vocab": [
   {
-   "w": "Can I take a look?",
-   "pos": "question phrase",
-   "ipa": "/kən aɪ ˌteɪk ə ˈlʊk/",
-   "vi": "cho mình xem với?",
-   "explain": "Xin phép xem một món đồ của người khác.",
-   "example": "Nice watch! Can I take a look?",
-   "exampleVi": "Đồng hồ đẹp thế! Cho mình xem với?",
+   "w": "sleek",
+   "pos": "adjective",
+   "ipa": "/sliːk/",
+   "vi": "gọn đẹp, bóng bẩy",
+   "explain": "Tả thiết kế mỏng, mượt, hiện đại (điện thoại, xe hơi).",
+   "example": "It looks really sleek.",
+   "exampleVi": "Trông gọn đẹp thật.",
    "collocations": [
-    "have a look",
-    "take a closer look",
-    "let me see"
+    "a sleek design",
+    "sleek and modern",
+    "look sleek"
+   ]
+  },
+  {
+   "w": "sharp",
+   "pos": "adjective",
+   "ipa": "/ʃɑːrp/",
+   "vi": "sắc nét",
+   "explain": "Với ảnh là rõ nét; nghĩa gốc là sắc, nhọn; 'at 7 sharp' là đúng 7 giờ.",
+   "example": "The photos are sharp even in low light.",
+   "exampleVi": "Ảnh sắc nét kể cả khi thiếu sáng.",
+   "collocations": [
+    "sharp photos",
+    "a sharp image",
+    "sharp knife"
+   ]
+  },
+  {
+   "w": "dies",
+   "pos": "verb",
+   "ipa": "/daɪz/",
+   "vi": "(pin, máy) hết pin, tắt ngúm",
+   "explain": "Thân mật, dùng cho pin hoặc thiết bị ngừng hoạt động; nghĩa gốc là chết.",
+   "example": "My phone dies by lunchtime, so how's the battery life?",
+   "exampleVi": "Điện thoại mình chưa tới trưa đã hết pin, vậy pin máy này thế nào?",
+   "collocations": [
+    "my phone died",
+    "the battery died",
+    "dead battery"
+   ]
+  },
+  {
+   "w": "upgrading",
+   "pos": "verb",
+   "ipa": "/ˌʌpˈɡreɪdɪŋ/",
+   "vi": "nâng cấp, đổi máy mới tốt hơn",
+   "explain": "'Upgrade' là đổi lên đời mới hoặc hạng cao hơn (phòng, vé máy bay).",
+   "example": "I'm thinking about upgrading mine, but they're so expensive these days.",
+   "exampleVi": "Mình đang tính đổi máy mới, nhưng dạo này điện thoại đắt quá.",
+   "collocations": [
+    "upgrade your phone",
+    "upgrade to business class",
+    "a free upgrade"
+   ]
+  },
+  {
+   "w": "cracked",
+   "pos": "adjective",
+   "ipa": "/krækt/",
+   "vi": "bị nứt",
+   "explain": "Có vết nứt nhưng chưa vỡ hẳn; 'crack' cũng là động từ.",
+   "example": "Almost four years, and the screen was cracked, but they still took it.",
+   "exampleVi": "Gần bốn năm, màn hình còn bị nứt, vậy mà họ vẫn nhận.",
+   "collocations": [
+    "a cracked screen",
+    "cracked glass",
+    "crack the screen"
+   ]
+  },
+  {
+   "w": "separately",
+   "pos": "adverb",
+   "ipa": "/ˈseprətli/",
+   "vi": "riêng, tách riêng",
+   "explain": "Không đi kèm, phải mua/làm riêng; 'sold separately' là bán riêng.",
+   "example": "I had to buy one separately.",
+   "exampleVi": "Mình phải mua riêng.",
+   "collocations": [
+    "sold separately",
+    "pay separately",
+    "buy separately"
+   ]
+  },
+  {
+   "w": "picked it up",
+   "pos": "phrasal verb",
+   "ipa": "/pɪkt ɪt ˈʌp/",
+   "vi": "mua, lấy (về)",
+   "explain": "Thân mật: mua hoặc đi lấy một món đồ; nghĩa khác: nhặt lên, đón ai.",
+   "example": "I picked it up yesterday.",
+   "exampleVi": "Hôm qua mình mới mua.",
+   "collocations": [
+    "pick up some milk",
+    "pick someone up",
+    "pick up a language"
    ]
   },
   {
    "w": "couldn't stand it anymore",
-   "pos": "phrase",
-   "ipa": "/ˈkʊdənt stænd ɪt ˌeniˈmɔːr/",
+   "pos": "expression",
+   "ipa": "/ˈkʊdnt stænd ɪt ˌeniˈmɔːr/",
    "vi": "không chịu nổi nữa",
-   "explain": "\"Can't stand\" = không chịu được; thêm \"anymore\" để nói sức chịu đựng đã hết.",
-   "example": "The noise next door was so bad that I couldn't stand it anymore.",
-   "exampleVi": "Tiếng ồn nhà bên tệ đến mức mình không chịu nổi nữa.",
+   "explain": "'Can't stand' là không chịu được, rất ghét.",
+   "example": "My old one was so slow I couldn't stand it anymore.",
+   "exampleVi": "Cái cũ chậm quá, mình chịu hết nổi.",
    "collocations": [
-    "can't stand the heat",
     "can't stand waiting",
-    "put up with"
+    "I can't stand it",
+    "fed up with"
    ]
   },
   {
    "w": "What's the camera like?",
-   "pos": "question phrase",
+   "pos": "sentence pattern",
    "ipa": "/wʌts ðə ˈkæmərə laɪk/",
    "vi": "camera thế nào?",
-   "explain": "Mẫu \"What's … like?\" dùng để hỏi ai/cái gì như thế nào.",
-   "example": "Before I buy it, what's the camera like in low light?",
-   "exampleVi": "Trước khi mua, cho mình hỏi camera chụp thiếu sáng thế nào?",
+   "explain": "'What's + N + like?' dùng để hỏi đặc điểm, chất lượng của thứ gì.",
+   "example": "What's the camera like?",
+   "exampleVi": "Camera thế nào?",
    "collocations": [
+    "what's it like?",
     "what's the weather like?",
-    "what's your boss like?",
-    "what's it like?"
+    "what's he like?"
+   ]
+  },
+  {
+   "w": "battery life",
+   "pos": "collocation",
+   "ipa": "/ˈbætəri laɪf/",
+   "vi": "thời lượng pin",
+   "explain": "Pin dùng được bao lâu sau mỗi lần sạc.",
+   "example": "My phone dies by lunchtime, so how's the battery life?",
+   "exampleVi": "Điện thoại mình chưa tới trưa đã hết pin, vậy pin máy này thế nào?",
+   "collocations": [
+    "long battery life",
+    "save battery",
+    "low battery"
    ]
   },
   {
    "w": "That's a big plus",
    "pos": "expression",
-   "ipa": "/ðæts ə ˌbɪɡ ˈplʌs/",
+   "ipa": "/ðæts ə bɪɡ ˈplʌs/",
    "vi": "đó là điểm cộng lớn",
-   "explain": "Nói một ưu điểm quan trọng.",
-   "example": "The apartment is close to my office. That's a big plus.",
-   "exampleVi": "Căn hộ gần chỗ làm của mình. Đó là điểm cộng lớn.",
+   "explain": "'Plus' là ưu điểm; ngược lại là 'minus' hay 'downside'.",
+   "example": "That's a big plus.",
+   "exampleVi": "Đó là điểm cộng lớn.",
    "collocations": [
     "a real plus",
-    "pros and cons",
-    "a big advantage"
+    "pluses and minuses",
+    "the downside"
    ]
   },
   {
    "w": "got a good deal",
-   "pos": "verb phrase",
-   "ipa": "/ˌɡɑːt ə ˌɡʊd ˈdiːl/",
+   "pos": "collocation",
+   "ipa": "/ɡɑːt ə ɡʊd ˈdiːl/",
    "vi": "mua được giá hời",
-   "explain": "Mua được món đồ với giá tốt.",
-   "example": "I got a good deal on these shoes. They were half price.",
-   "exampleVi": "Mình mua được đôi giày này giá hời. Giảm nửa giá.",
+   "explain": "'Get a good deal' là mua với giá tốt; 'a great deal' cũng có nghĩa 'rất nhiều'.",
+   "example": "I got a good deal by trading in my old phone.",
+   "exampleVi": "Mình được giá tốt nhờ đổi máy cũ lấy máy mới.",
    "collocations": [
-    "get a good deal",
     "a great deal",
-    "a bargain"
+    "a bad deal",
+    "look for a deal"
    ]
   },
   {
-   "w": "trade in",
+   "w": "trading in",
    "pos": "phrasal verb",
-   "ipa": "/ˌtreɪd ˈɪn/",
-   "vi": "đổi cũ lấy mới",
-   "explain": "Đưa đồ cũ cho cửa hàng để được giảm giá khi mua đồ mới.",
-   "example": "You can trade in your old laptop and save fifty dollars.",
-   "exampleVi": "Bạn có thể đổi laptop cũ và tiết kiệm năm mươi đô.",
+   "ipa": "/ˈtreɪdɪŋ ɪn/",
+   "vi": "đổi cũ lấy mới (bù tiền)",
+   "explain": "Đưa đồ cũ cho cửa hàng để được giảm giá món mới.",
+   "example": "I got a good deal by trading in my old phone.",
+   "exampleVi": "Mình được giá tốt nhờ đổi máy cũ lấy máy mới.",
    "collocations": [
-    "trade in your old phone",
-    "a trade-in offer",
-    "trade-in value"
+    "trade in your car",
+    "trade-in value",
+    "trade in an old phone"
    ]
   },
   {
-   "w": "knock off",
+   "w": "knocked a hundred dollars off",
    "pos": "phrasal verb",
-   "ipa": "/ˌnɑːk ˈɔːf/",
-   "vi": "bớt, giảm (giá)",
-   "explain": "\"Knock + số tiền + off (the price)\" = bớt bao nhiêu tiền.",
-   "example": "The seller knocked twenty dollars off because of a small scratch.",
-   "exampleVi": "Người bán bớt hai mươi đô vì có một vết xước nhỏ.",
+   "ipa": "/nɑːkt ə ˈhʌndrəd ˈdɑːlərz ɔːf/",
+   "vi": "bớt một trăm đô",
+   "explain": "'Knock + số tiền + off (the price)' là giảm giá, thân mật.",
+   "example": "The store knocked a hundred dollars off the price.",
+   "exampleVi": "Cửa hàng bớt cho mình một trăm đô.",
    "collocations": [
     "knock ten percent off",
-    "knock a bit off the price",
-    "take money off"
+    "take money off",
+    "give a discount"
    ]
   },
   {
    "w": "drop by",
    "pos": "phrasal verb",
-   "ipa": "/ˌdrɑːp ˈbaɪ/",
+   "ipa": "/drɑːp ˈbaɪ/",
    "vi": "ghé qua",
-   "explain": "Ghé một nơi trong thời gian ngắn, không cần hẹn trước.",
-   "example": "Drop by my place after work if you want to borrow the book.",
-   "exampleVi": "Tan làm thì ghé nhà mình nếu muốn mượn sách.",
+   "explain": "Ghé thăm nhanh, không hẹn trước.",
+   "example": "Still, I might drop by that store this weekend and check it out.",
+   "exampleVi": "Dù vậy, chắc cuối tuần này mình ghé cửa hàng đó xem thử.",
    "collocations": [
     "drop by the office",
     "drop in",
@@ -216,29 +314,15 @@
   {
    "w": "check it out",
    "pos": "phrasal verb",
-   "ipa": "/ˌtʃek ɪt ˈaʊt/",
+   "ipa": "/tʃek ɪt ˈaʊt/",
    "vi": "xem thử",
-   "explain": "Đến xem, tìm hiểu một thứ gì đó.",
-   "example": "There's a new bookstore near the park. Let's check it out.",
-   "exampleVi": "Gần công viên có tiệm sách mới. Đi xem thử đi.",
+   "explain": "Xem, tìm hiểu xem thứ gì có hay không; rất thân mật.",
+   "example": "Still, I might drop by that store this weekend and check it out.",
+   "exampleVi": "Dù vậy, chắc cuối tuần này mình ghé cửa hàng đó xem thử.",
    "collocations": [
     "check out a new place",
-    "worth checking out",
-    "check this out"
-   ]
-  },
-  {
-   "w": "Tell him I sent you",
-   "pos": "expression",
-   "ipa": "/ˈtel hɪm aɪ ˈsent juː/",
-   "vi": "cứ nói là mình giới thiệu",
-   "explain": "Câu giới thiệu để người quen (người bán, thợ…) giúp đỡ mình chu đáo hơn.",
-   "example": "The mechanic is my cousin. Tell him I sent you.",
-   "exampleVi": "Thợ sửa xe là anh họ mình. Cứ nói là mình giới thiệu.",
-   "collocations": [
-    "tell them I sent you",
-    "mention my name",
-    "a friend of mine"
+    "check this out",
+    "worth checking out"
    ]
   }
  ],

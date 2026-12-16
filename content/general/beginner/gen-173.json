@@ -122,129 +122,181 @@
  ],
  "vocab": [
   {
-   "w": "Do you feel like",
-   "pos": "expression",
-   "ipa": "/duː juː fiːl laɪk/",
-   "vi": "bạn có muốn… không?",
-   "explain": "Cách rủ rê thân mật; sau feel like là danh từ hoặc động từ thêm -ing.",
-   "example": "Do you feel like pizza tonight?",
-   "exampleVi": "Tối nay bạn có muốn ăn pizza không?",
+   "w": "outside",
+   "pos": "adverb",
+   "ipa": "/ˌaʊtˈsaɪd/",
+   "vi": "ngoài trời, bên ngoài",
+   "explain": "Trái nghĩa \"inside\"; \"It's nice outside\" = thời tiết đẹp.",
+   "example": "It's so nice outside.",
+   "exampleVi": "Ngoài trời dễ chịu quá.",
    "collocations": [
-    "do you feel like...",
+    "nice outside",
+    "go outside",
+    "wait outside"
+   ]
+  },
+  {
+   "w": "tired",
+   "pos": "adjective",
+   "ipa": "/ˈtaɪərd/",
+   "vi": "mệt",
+   "explain": "\"A bit tired\" = hơi mệt; \"tired of\" = chán.",
+   "example": "I'm a bit tired.",
+   "exampleVi": "Mình hơi mệt.",
+   "collocations": [
+    "a bit tired",
+    "too tired",
+    "tired of"
+   ]
+  },
+  {
+   "w": "answer",
+   "pos": "verb",
+   "ipa": "/ˈænsər/",
+   "vi": "trả lời",
+   "explain": "Chữ \"w\" câm. Trả lời email, điện thoại, câu hỏi đều dùng \"answer\".",
+   "example": "Well, I still have some emails to answer.",
+   "exampleVi": "Ừm, mình còn mấy cái email phải trả lời.",
+   "collocations": [
+    "answer emails",
+    "answer the phone",
+    "answer a question"
+   ]
+  },
+  {
+   "w": "cool",
+   "pos": "adjective",
+   "ipa": "/kuːl/",
+   "vi": "mát",
+   "explain": "Về thời tiết: mát (giữa ấm và lạnh); văn nói: \"cool\" = hay, tuyệt.",
+   "example": "The air is cool tonight.",
+   "exampleVi": "Tối nay trời mát lắm.",
+   "collocations": [
+    "cool air",
+    "cool weather",
+    "a cool evening"
+   ]
+  },
+  {
+   "w": "jacket",
+   "pos": "noun",
+   "ipa": "/ˈdʒækɪt/",
+   "vi": "áo khoác",
+   "explain": "Áo khoác nhẹ; áo khoác dày mùa đông là \"coat\".",
+   "example": "Just grab a jacket.",
+   "exampleVi": "Cứ lấy cái áo khoác là được.",
+   "collocations": [
+    "grab a jacket",
+    "put on a jacket",
+    "rain jacket"
+   ]
+  },
+  {
+   "w": "corner",
+   "pos": "noun",
+   "ipa": "/ˈkɔːrnər/",
+   "vi": "góc (đường)",
+   "explain": "\"On the corner\" = ở góc phố; \"in the corner\" = trong góc phòng.",
+   "example": "There's a shop on the corner.",
+   "exampleVi": "Ở góc đường có một tiệm.",
+   "collocations": [
+    "on the corner",
+    "around the corner",
+    "in the corner"
+   ]
+  },
+  {
+   "w": "finally",
+   "pos": "adverb",
+   "ipa": "/ˈfaɪnəli/",
+   "vi": "cuối cùng thì",
+   "explain": "Dùng khi đã chờ lâu; có thể hơi trêu chọc.",
+   "example": "Finally!",
+   "exampleVi": "Cuối cùng cũng xong!",
+   "collocations": [
+    "finally!",
+    "finally home",
+    "at last"
+   ]
+  },
+  {
+   "w": "Do you feel like",
+   "pos": "sentence pattern",
+   "ipa": "/duː juː ˈfiːl laɪk/",
+   "vi": "bạn có muốn...?",
+   "explain": "Rủ rê thân mật: \"feel like + V-ing/danh từ\".",
+   "example": "Do you feel like going for a walk?",
+   "exampleVi": "Bạn có muốn đi dạo không?",
+   "collocations": [
     "feel like going out",
-    "I don't feel like it"
+    "I don't feel like it",
+    "feel like a coffee"
    ]
   },
   {
    "w": "going for a walk",
-   "pos": "verb phrase",
-   "ipa": "/ˈɡoʊɪŋ fɔːr ə wɔːk/",
+   "pos": "collocation",
+   "ipa": "/ˌɡoʊɪŋ fɔːr ə ˈwɔːk/",
    "vi": "đi dạo",
-   "explain": "Go for a walk là đi bộ thư giãn, không phải để đến đâu cả.",
-   "example": "I love going for a walk in the rain.",
-   "exampleVi": "Mình thích đi dạo dưới mưa.",
+   "explain": "\"Go for a walk/run/swim\" = đi dạo/chạy/bơi một lát.",
+   "example": "Do you feel like going for a walk?",
+   "exampleVi": "Bạn có muốn đi dạo không?",
    "collocations": [
     "go for a walk",
-    "take a walk",
-    "an evening walk"
+    "go for a run",
+    "take a walk"
    ]
   },
   {
-   "w": "Maybe next time",
+   "w": "Come on",
    "pos": "expression",
-   "ipa": "/ˈmeɪbi nekst taɪm/",
-   "vi": "để lần sau nhé",
-   "explain": "Cách từ chối lời mời nhẹ nhàng.",
-   "example": "Thanks for asking, but maybe next time.",
-   "exampleVi": "Cảm ơn bạn đã rủ, nhưng để lần sau nhé.",
+   "ipa": "/ˌkʌm ˈɑːn/",
+   "vi": "thôi mà, đi mà",
+   "explain": "Thuyết phục ai đó làm gì; cũng có nghĩa \"nhanh lên\".",
+   "example": "Come on.",
+   "exampleVi": "Thôi mà.",
    "collocations": [
-    "maybe next time",
-    "another time",
-    "next time for sure"
-   ]
-  },
-  {
-   "w": "grab a jacket",
-   "pos": "verb phrase",
-   "ipa": "/ɡræb ə ˈdʒækɪt/",
-   "vi": "lấy cái áo khoác",
-   "explain": "Grab nghĩa là cầm lấy nhanh; câu hay dùng trước khi ra ngoài.",
-   "example": "It's windy. You should grab a jacket.",
-   "exampleVi": "Trời gió đấy. Bạn nên lấy cái áo khoác.",
-   "collocations": [
-    "grab a jacket",
-    "grab your keys",
-    "grab a coffee"
+    "oh, come on",
+    "come on, let's go"
    ]
   },
   {
    "w": "why not",
-   "pos": "expression",
-   "ipa": "/waɪ nɑːt/",
+   "pos": "response",
+   "ipa": "/ˌwaɪ ˈnɑːt/",
    "vi": "sao lại không, được thôi",
-   "explain": "Câu đồng ý thoải mái, nhất là khi vừa đổi ý.",
-   "example": "Another cup of tea? Sure, why not?",
-   "exampleVi": "Thêm một tách trà nữa à? Ừ, sao lại không?",
+   "explain": "Đồng ý một đề nghị, thường sau khi hơi lưỡng lự.",
+   "example": "Okay, why not?",
+   "exampleVi": "Thôi được, sao lại không?",
    "collocations": [
-    "why not",
-    "sure, why not",
-    "okay, why not"
-   ]
-  },
-  {
-   "w": "Sounds good",
-   "pos": "expression",
-   "ipa": "/saʊndz ɡʊd/",
-   "vi": "nghe được đấy",
-   "explain": "Câu đồng ý ngắn gọn với một kế hoạch.",
-   "example": "Lunch at twelve? Sounds good to me.",
-   "exampleVi": "Ăn trưa lúc mười hai giờ à? Mình thấy được đấy.",
-   "collocations": [
-    "sounds good",
-    "sounds great",
-    "sounds good to me"
+    "okay, why not?",
+    "sure, why not"
    ]
   },
   {
    "w": "Give me five minutes",
    "pos": "expression",
-   "ipa": "/ɡɪv miː faɪv ˈmɪnɪts/",
+   "ipa": "/ˌɡɪv miː ˌfaɪv ˈmɪnɪts/",
    "vi": "cho mình năm phút",
-   "explain": "Xin người khác chờ mình chuẩn bị một chút.",
-   "example": "I'm still in the shower. Give me five minutes!",
-   "exampleVi": "Mình còn đang tắm. Cho mình năm phút!",
+   "explain": "Xin thêm thời gian để chuẩn bị.",
+   "example": "Give me five minutes.",
+   "exampleVi": "Cho mình năm phút.",
    "collocations": [
-    "give me five minutes",
     "give me a minute",
-    "give me a second"
-   ]
-  },
-  {
-   "w": "I'm ready",
-   "pos": "expression",
-   "ipa": "/aɪm ˈredi/",
-   "vi": "mình xong rồi, sẵn sàng rồi",
-   "explain": "Báo cho người khác biết mình đã chuẩn bị xong.",
-   "example": "Okay, I'm ready. We can leave now.",
-   "exampleVi": "Được rồi, mình sẵn sàng rồi. Mình đi được rồi.",
-   "collocations": [
-    "I'm ready",
-    "are you ready",
-    "get ready"
+    "give me one more minute"
    ]
   },
   {
    "w": "Let's go",
    "pos": "expression",
-   "ipa": "/lets ɡoʊ/",
+   "ipa": "/ˌlets ˈɡoʊ/",
    "vi": "đi thôi",
-   "explain": "Rủ mọi người cùng đi ngay.",
-   "example": "The taxi is here. Let's go!",
-   "exampleVi": "Taxi tới rồi. Đi thôi!",
+   "explain": "Rủ bắt đầu đi hoặc bắt đầu làm gì.",
+   "example": "Let's go.",
+   "exampleVi": "Đi thôi.",
    "collocations": [
-    "let's go",
-    "let's go out",
-    "let's get going"
+    "let's go!",
+    "ready to go"
    ]
   }
  ],

@@ -139,129 +139,227 @@
  ],
  "vocab": [
   {
-   "w": "Can you reproduce it",
-   "pos": "sentence pattern",
-   "ipa": "/kən juː ˌriːprəˈduːs ɪt/",
-   "vi": "bạn tái hiện được lỗi không",
-   "explain": "Hỏi xem lỗi có lặp lại được không; lỗi tái hiện được thì mới dễ sửa.",
-   "example": "Can you reproduce it on the staging server?",
-   "exampleVi": "Bạn tái hiện được lỗi đó trên server staging không?",
+   "w": "release",
+   "pos": "noun",
+   "ipa": "/rɪˈliːs/",
+   "vi": "đợt release, phát hành phiên bản",
+   "explain": "Lần đưa phiên bản mới tới người dùng; dev Việt thường giữ nguyên release.",
+   "example": "Okay, we've got five new bugs and a release on Thursday, so let's be quick.",
+   "exampleVi": "Rồi, mình có năm bug mới và đợt release vào thứ Năm, nên làm nhanh nhé.",
+   "collocations": [
+    "release date",
+    "a new release",
+    "block the release"
+   ]
+  },
+  {
+   "w": "upload",
+   "pos": "verb",
+   "ipa": "/ˌʌpˈloʊd/",
+   "vi": "tải lên",
+   "explain": "Gửi file từ máy lên server; danh từ đọc /ˈʌploʊd/. Ngược lại là download.",
+   "example": "The app crashes when you upload a photo bigger than twenty megabytes.",
+   "exampleVi": "App bị crash khi tải lên ảnh lớn hơn hai mươi megabyte.",
+   "collocations": [
+    "upload a file",
+    "upload limit",
+    "upload a photo"
+   ]
+  },
+  {
+   "w": "reproduce",
+   "pos": "verb",
+   "ipa": "/ˌriːprəˈduːs/",
+   "vi": "tái hiện (lỗi)",
+   "explain": "Làm lại đúng các bước để lỗi xảy ra lần nữa; dev hay nói tắt là repro.",
+   "example": "Can you reproduce it every time?",
+   "exampleVi": "Bạn tái hiện được lỗi đó lần nào cũng bị không?",
    "collocations": [
     "reproduce a bug",
     "steps to reproduce",
-    "hard to reproduce"
+    "can't reproduce it"
    ]
   },
   {
-   "w": "What's the impact",
-   "pos": "sentence pattern",
-   "ipa": "/ˈwʌts ði ˈɪmpækt/",
-   "vi": "ảnh hưởng thế nào",
-   "explain": "Hỏi lỗi ảnh hưởng tới bao nhiêu người, bao nhiêu tiền, để quyết định mức ưu tiên.",
-   "example": "Before we fix it tonight, what's the impact on users?",
-   "exampleVi": "Trước khi sửa trong tối nay, ảnh hưởng tới người dùng thế nào?",
+   "w": "impact",
+   "pos": "noun",
+   "ipa": "/ˈɪmpækt/",
+   "vi": "mức ảnh hưởng",
+   "explain": "Khi phân loại bug, impact là bao nhiêu người dùng và chức năng bị ảnh hưởng.",
+   "example": "A crash sounds serious, but what's the impact?",
+   "exampleVi": "Crash nghe thì nghiêm trọng, nhưng ảnh hưởng thế nào?",
    "collocations": [
-    "what's the impact?",
     "high impact",
-    "impact on users"
+    "impact on users",
+    "business impact"
    ]
   },
   {
-   "w": "It's an edge case",
-   "pos": "phrase",
-   "ipa": "/ɪts ən ˈedʒ ˌkeɪs/",
-   "vi": "đây là trường hợp hiếm",
-   "explain": "Edge case là tình huống ở biên, ít xảy ra, như dữ liệu rất lớn hoặc rỗng.",
-   "example": "An empty shopping cart at checkout? It's an edge case, but we should handle it.",
-   "exampleVi": "Giỏ hàng trống lúc thanh toán à? Đó là trường hợp hiếm, nhưng mình nên xử lý.",
+   "w": "ignore",
+   "pos": "verb",
+   "ipa": "/ɪɡˈnɔːr/",
+   "vi": "bỏ qua, không phân biệt",
+   "explain": "Ignore case là không phân biệt chữ hoa chữ thường; nghĩa chung là phớt lờ.",
+   "example": "A customer reported that search ignores capital letters.",
+   "exampleVi": "Một khách hàng báo là tìm kiếm không phân biệt chữ hoa.",
    "collocations": [
-    "an edge case",
+    "ignore case",
+    "case-insensitive",
+    "ignore a warning"
+   ]
+  },
+  {
+   "w": "layout",
+   "pos": "noun",
+   "ipa": "/ˈleɪaʊt/",
+   "vi": "bố cục (giao diện)",
+   "explain": "Cách sắp xếp các phần tử trên màn hình; layout bug là lỗi hiển thị.",
+   "example": "They're both layout problems on small screens.",
+   "exampleVi": "Cả hai đều là lỗi bố cục trên màn hình nhỏ.",
+   "collocations": [
+    "page layout",
+    "layout bug",
+    "responsive layout"
+   ]
+  },
+  {
+   "w": "Let's be quick",
+   "pos": "expression",
+   "ipa": "/lets bi ˈkwɪk/",
+   "vi": "làm nhanh nhé",
+   "explain": "Nhắc mọi người họp ngắn gọn vì thời gian gấp.",
+   "example": "Okay, we've got five new bugs and a release on Thursday, so let's be quick.",
+   "exampleVi": "Rồi, mình có năm bug mới và đợt release vào thứ Năm, nên làm nhanh nhé.",
+   "collocations": [
+    "keep it short",
+    "a quick meeting",
+    "time-box it"
+   ]
+  },
+  {
+   "w": "edge case",
+   "pos": "collocation",
+   "ipa": "/ˈedʒ ˌkeɪs/",
+   "vi": "edge case, trường hợp hiếm, trường hợp biên",
+   "explain": "Tình huống ít gặp ở giới hạn của hệ thống; dev Việt thường giữ nguyên tiếng Anh.",
+   "example": "It's an edge case.",
+   "exampleVi": "Đây là trường hợp hiếm.",
+   "collocations": [
     "handle edge cases",
-    "test edge cases"
+    "a rare edge case",
+    "corner case"
    ]
   },
   {
-   "w": "Let's not block the release on this",
-   "pos": "sentence pattern",
-   "ipa": "/lets ˈnɑːt ˈblɑːk ðə rɪˈliːs ɑːn ˈðɪs/",
-   "vi": "đừng vì chuyện này mà chặn release",
-   "explain": "Đề nghị vẫn release đúng hẹn, còn vấn đề nhỏ sẽ xử lý sau.",
-   "example": "The icon is a bit blurry, but let's not block the release on this.",
-   "exampleVi": "Cái icon hơi mờ, nhưng đừng vì chuyện này mà chặn release.",
+   "w": "block the release",
+   "pos": "collocation",
+   "ipa": "/ˌblɑːk ðə rɪˈliːs/",
+   "vi": "chặn release",
+   "explain": "Một lỗi nghiêm trọng đến mức không được phát hành nếu chưa sửa; lỗi như vậy gọi là blocker.",
+   "example": "Then let's not block the release on this.",
+   "exampleVi": "Vậy mình đừng vì lỗi này mà chặn release.",
    "collocations": [
-    "block the release",
     "a release blocker",
-    "ship it anyway"
+    "block a merge",
+    "blocking issue"
    ]
   },
   {
-   "w": "Can we live with it for now",
-   "pos": "sentence pattern",
-   "ipa": "/kən wiː ˈlɪv wɪð ɪt fər ˈnaʊ/",
-   "vi": "tạm thời mình chấp nhận được không",
-   "explain": "Live with something là chấp nhận một điều chưa hoàn hảo trong một thời gian.",
-   "example": "The report is a little slow. Can we live with it for now?",
-   "exampleVi": "Báo cáo hơi chậm. Tạm thời mình chấp nhận được không?",
+   "w": "live with it",
+   "pos": "idiom",
+   "ipa": "/ˈlɪv wɪð ɪt/",
+   "vi": "tạm chấp nhận nó",
+   "explain": "Chấp nhận một vấn đề vì chưa cần hoặc chưa thể sửa ngay.",
+   "example": "Can we live with it for now?",
+   "exampleVi": "Tạm thời mình chấp nhận nó được không?",
    "collocations": [
-    "live with something",
+    "learn to live with it",
     "for now",
-    "a temporary workaround"
+    "a known issue"
    ]
   },
   {
    "w": "Works as designed",
-   "pos": "phrase",
-   "ipa": "/ˈwɜːrks æz dɪˈzaɪnd/",
+   "pos": "expression",
+   "ipa": "/ˌwɜːrks əz dɪˈzaɪnd/",
    "vi": "chạy đúng như thiết kế",
-   "explain": "Dùng khi thứ bị báo là lỗi thật ra là hành vi có chủ đích.",
-   "example": "The ticket was closed as works as designed, because the limit is intentional.",
-   "exampleVi": "Ticket bị đóng với lý do chạy đúng như thiết kế, vì giới hạn đó là có chủ đích.",
+   "explain": "Câu dùng khi đóng ticket bị báo nhầm là bug; trong Jira hay có trạng thái Works as Designed.",
+   "example": "Works as designed.",
+   "exampleVi": "Nó chạy đúng như thiết kế.",
    "collocations": [
-    "works as designed",
-    "by design",
-    "intended behavior"
+    "works as intended",
+    "not a bug",
+    "by design"
    ]
   },
   {
-   "w": "How does it rank against",
-   "pos": "sentence pattern",
-   "ipa": "/ˈhaʊ dʌz ɪt ˈræŋk əˈɡenst/",
-   "vi": "nó xếp thế nào so với",
-   "explain": "So sánh mức ưu tiên giữa hai việc.",
-   "example": "How does it rank against the login work?",
-   "exampleVi": "Nó xếp thế nào so với việc làm phần đăng nhập?",
+   "w": "on purpose",
+   "pos": "phrase",
+   "ipa": "/ɑːn ˈpɜːrpəs/",
+   "vi": "cố ý",
+   "explain": "Làm điều gì đó có chủ đích, không phải tình cờ; trái nghĩa by accident.",
+   "example": "We made search ignore case on purpose, because that's what people expect.",
+   "exampleVi": "Tụi mình cố ý cho tìm kiếm không phân biệt hoa thường, vì người dùng mong như vậy.",
    "collocations": [
-    "rank against something",
-    "rank higher",
-    "rank by priority"
+    "do it on purpose",
+    "by accident",
+    "intentionally"
+   ]
+  },
+  {
+   "w": "get charged twice",
+   "pos": "collocation",
+   "ipa": "/ɡet ˌtʃɑːrdʒd ˈtwaɪs/",
+   "vi": "bị trừ tiền hai lần",
+   "explain": "Charge là tính tiền, trừ tiền; lỗi thanh toán kiểu này luôn được ưu tiên cao.",
+   "example": "Some users get charged twice when they tap Pay two times quickly.",
+   "exampleVi": "Một số người dùng bị trừ tiền hai lần khi bấm nút Thanh toán hai lần liên tiếp.",
+   "collocations": [
+    "charge a card",
+    "double charge",
+    "get a refund"
+   ]
+  },
+  {
+   "w": "rank against",
+   "pos": "phrase",
+   "ipa": "/ˈræŋk əˌɡenst/",
+   "vi": "xếp hạng so với",
+   "explain": "Dùng khi so mức ưu tiên giữa các việc với nhau.",
+   "example": "How does it rank against the last two bugs?",
+   "exampleVi": "Nó xếp thế nào so với hai bug cuối?",
+   "collocations": [
+    "rank by priority",
+    "compare against",
+    "rank higher"
    ]
   },
   {
    "w": "Let's go with that",
-   "pos": "phrase",
-   "ipa": "/lets ˈɡoʊ wɪð ˈðæt/",
+   "pos": "expression",
+   "ipa": "/lets ˈɡoʊ wɪð ðæt/",
    "vi": "chốt vậy nhé",
-   "explain": "Đồng ý và chốt một phương án sau khi bàn bạc.",
-   "example": "Friday at ten works for everyone? Let's go with that.",
-   "exampleVi": "Mười giờ thứ Sáu ai cũng được à? Vậy chốt thế nhé.",
+   "explain": "Đồng ý chọn phương án vừa đề xuất và kết thúc thảo luận.",
+   "example": "Let's go with that.",
+   "exampleVi": "Chốt vậy nhé.",
    "collocations": [
-    "go with an option",
-    "let's go with that",
-    "settle on"
+    "go with option B",
+    "Sounds like a plan.",
+    "Let's do that."
    ]
   },
   {
-   "w": "low priority",
-   "pos": "noun phrase",
-   "ipa": "/ˌloʊ praɪˈɔːrəti/",
-   "vi": "ưu tiên thấp",
-   "explain": "Priority là mức độ cần sửa sớm; khác với severity là mức độ nghiêm trọng của lỗi.",
-   "example": "Typos in the help page are low priority this week.",
-   "exampleVi": "Lỗi chính tả ở trang trợ giúp là ưu tiên thấp trong tuần này.",
+   "w": "I'm on it",
+   "pos": "response",
+   "ipa": "/aɪm ˈɑːn ɪt/",
+   "vi": "mình làm ngay",
+   "explain": "Câu đáp ngắn nhận việc và bắt tay vào làm ngay.",
+   "example": "Yes, I'm on it.",
+   "exampleVi": "Được, mình làm ngay.",
    "collocations": [
-    "low priority",
-    "top priority",
-    "high severity"
+    "I'll handle it.",
+    "Leave it with me.",
+    "on it"
    ]
   }
  ],

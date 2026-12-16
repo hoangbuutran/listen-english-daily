@@ -132,73 +132,17 @@
  ],
  "vocab": [
   {
-   "w": "go through",
-   "pos": "phrasal verb",
-   "ipa": "/ɡoʊ θruː/",
-   "vi": "xem qua, rà lại từng phần",
-   "explain": "Cùng nhau xem lần lượt từng phần của một thứ, ví dụ code hoặc tài liệu, để kiểm tra.",
-   "example": "Let's go through the failing tests one by one before the stand-up.",
-   "exampleVi": "Mình xem qua từng test bị fail trước buổi stand-up nhé.",
+   "w": "cover",
+   "pos": "verb",
+   "ipa": "/ˈkʌvər/",
+   "vi": "cover, bao phủ (viết test cho)",
+   "explain": "Trong testing là có test cho một trường hợp; danh từ 'coverage'.",
+   "example": "I think I covered all the rules: domestic, international, express, and the free shipping threshold.",
+   "exampleVi": "Em nghĩ em cover hết các rule rồi: nội địa, quốc tế, express, và ngưỡng free ship.",
    "collocations": [
-    "go through the code",
-    "go through the changes",
-    "go through it together"
-   ]
-  },
-  {
-   "w": "fair enough",
-   "pos": "expression",
-   "ipa": "/fer ɪˈnʌf/",
-   "vi": "cũng hợp lý, được thôi",
-   "explain": "Câu đáp lại khi mình chấp nhận ý kiến của người khác là có lý.",
-   "example": "Fair enough, we can keep the old endpoint until the mobile app is updated.",
-   "exampleVi": "Cũng hợp lý, mình có thể giữ endpoint cũ tới khi app mobile được cập nhật.",
-   "collocations": [
-    "that's fair enough",
-    "fair enough, but",
-    "fair enough point"
-   ]
-  },
-  {
-   "w": "copy and paste",
-   "pos": "noun phrase",
-   "ipa": "/ˈkɑːpi ən peɪst/",
-   "vi": "sao chép rồi dán, code lặp lại",
-   "explain": "Việc nhân bản đoạn code giống nhau ở nhiều chỗ, dễ gây khó bảo trì.",
-   "example": "Half of these test classes are copy and paste from the old module.",
-   "exampleVi": "Một nửa số class test này là copy and paste từ module cũ.",
-   "collocations": [
-    "a lot of copy and paste",
-    "avoid copy and paste",
-    "copy and paste code"
-   ]
-  },
-  {
-   "w": "parameterized test",
-   "pos": "noun phrase",
-   "ipa": "/pəˈræmətəraɪzd test/",
-   "vi": "test tham số hóa",
-   "explain": "Một method test chạy nhiều lần với các bộ dữ liệu đầu vào khác nhau, mỗi bộ là một case riêng.",
-   "example": "A parameterized test with twenty rows replaced twenty almost identical methods.",
-   "exampleVi": "Một parameterized test với hai mươi dòng đã thay thế hai mươi method gần như giống hệt nhau.",
-   "collocations": [
-    "write a parameterized test",
-    "turn it into a parameterized test",
-    "parameterized test case"
-   ]
-  },
-  {
-   "w": "display name",
-   "pos": "noun phrase",
-   "ipa": "/dɪˈspleɪ neɪm/",
-   "vi": "tên hiển thị của test",
-   "explain": "Tên dễ đọc hiện trong report thay cho tên method, giúp hiểu ngay test đang kiểm tra gì.",
-   "example": "Give each case a clear display name, so the report explains itself.",
-   "exampleVi": "Hãy đặt cho mỗi case một display name rõ ràng để report tự giải thích được.",
-   "collocations": [
-    "set a display name",
-    "a readable display name",
-    "include arguments in the display name"
+    "cover all the cases",
+    "test coverage",
+    "covered by tests"
    ]
   },
   {
@@ -206,55 +150,195 @@
    "pos": "noun",
    "ipa": "/ˈθreʃhoʊld/",
    "vi": "ngưỡng",
-   "explain": "Mức giá trị mà khi vượt qua thì một quy tắc khác được áp dụng, ví dụ ngưỡng được free ship.",
-   "example": "Orders above the threshold skip the manual fraud review.",
-   "exampleVi": "Các đơn hàng vượt ngưỡng sẽ bỏ qua bước kiểm tra gian lận thủ công.",
+   "explain": "Mốc giá trị mà vượt qua thì quy tắc thay đổi (ví dụ đơn đủ tiền thì free ship).",
+   "example": "I think I covered all the rules: domestic, international, express, and the free shipping threshold.",
+   "exampleVi": "Em nghĩ em cover hết các rule rồi: nội địa, quốc tế, express, và ngưỡng free ship.",
    "collocations": [
     "free shipping threshold",
-    "reach the threshold",
-    "above the threshold"
+    "above the threshold",
+    "set a threshold"
    ]
   },
   {
-   "w": "greater than or equal",
-   "pos": "phrase",
-   "ipa": "/ˈɡreɪtər ðæn ɔːr ˈiːkwəl/",
-   "vi": "lớn hơn hoặc bằng",
-   "explain": "Phép so sánh bao gồm cả giá trị bằng; nhầm với lớn hơn là lỗi off-by-one rất phổ biến.",
-   "example": "The discount applies when the total is greater than or equal to fifty dollars.",
-   "exampleVi": "Giảm giá được áp dụng khi tổng tiền lớn hơn hoặc bằng năm mươi đô.",
+   "w": "assertion",
+   "pos": "noun",
+   "ipa": "/əˈsɜːrʃn/",
+   "vi": "assertion, câu kiểm tra kết quả trong test",
+   "explain": "Dòng code khẳng định giá trị mong đợi (assertEquals…); fail nếu sai.",
+   "example": "You did, but everything is in one method called testCalculate, with twelve assertions.",
+   "exampleVi": "Có cover, nhưng tất cả nằm trong một method tên là testCalculate, với mười hai assertion.",
    "collocations": [
-    "greater than or equal to",
-    "less than or equal to",
-    "strictly greater than"
+    "twelve assertions",
+    "assertion error",
+    "assert on"
    ]
   },
   {
-   "w": "edge cases",
-   "pos": "noun phrase",
-   "ipa": "/edʒ ˈkeɪsɪz/",
-   "vi": "các trường hợp biên",
-   "explain": "Những tình huống ít gặp hoặc ở giới hạn của dữ liệu, như giá trị rỗng, bằng không hoặc cực lớn.",
-   "example": "We missed two edge cases: an empty cart and a cart with a single free item.",
-   "exampleVi": "Tụi mình bỏ sót hai edge case: giỏ hàng trống và giỏ hàng chỉ có một món miễn phí.",
+   "w": "boundaries",
+   "pos": "noun",
+   "ipa": "/ˈbaʊndriz/",
+   "vi": "ranh giới, các giá trị biên",
+   "explain": "Giá trị ngay tại mốc chuyển đổi, nơi bug hay xuất hiện (off-by-one).",
+   "example": "Fine, but bugs like to hide at the boundaries.",
+   "exampleVi": "Ổn, nhưng bug hay nấp ở các ranh giới.",
    "collocations": [
-    "cover the edge cases",
-    "handle edge cases",
-    "obvious edge cases"
+    "boundary value",
+    "at the boundaries",
+    "boundary testing"
    ]
   },
   {
-   "w": "easy to spot",
-   "pos": "phrase",
-   "ipa": "/ˈiːzi tə spɑːt/",
-   "vi": "dễ nhận ra",
-   "explain": "Dễ được nhìn thấy hoặc phát hiện ngay.",
-   "example": "Keep each refactoring in its own commit, so mistakes are easy to spot in review.",
-   "exampleVi": "Để mỗi lần refactor trong một commit riêng, để lỗi dễ nhận ra khi review.",
+   "w": "charge",
+   "pos": "verb",
+   "ipa": "/tʃɑːrdʒ/",
+   "vi": "tính (phí), thu tiền",
+   "explain": "'charge + mức giá' là tính giá; 'charge a customer' là thu tiền khách.",
+   "example": "It charges the heavy rate!",
+   "exampleVi": "Nó tính giá hàng nặng!",
    "collocations": [
-    "easy to spot in the history",
-    "hard to spot",
-    "easy to spot in review"
+    "charge the heavy rate",
+    "charge a fee",
+    "charge the customer"
+   ]
+  },
+  {
+   "w": "negative",
+   "pos": "adjective",
+   "ipa": "/ˈneɡətɪv/",
+   "vi": "âm (số)",
+   "explain": "Số nhỏ hơn 0; cũng là tiêu cực. 'positive' là số dương.",
+   "example": "And negative weights?",
+   "exampleVi": "Còn cân nặng âm thì sao anh?",
+   "collocations": [
+    "negative weights",
+    "negative number",
+    "must be positive"
+   ]
+  },
+  {
+   "w": "spot",
+   "pos": "verb",
+   "ipa": "/spɑːt/",
+   "vi": "nhận ra, phát hiện",
+   "explain": "Thấy được điều gì đó, thường là nhỏ hoặc khó thấy.",
+   "example": "Put the fix in its own commit, so it's easy to spot in the history.",
+   "exampleVi": "Em để bản fix trong một commit riêng cho dễ nhìn thấy trong lịch sử.",
+   "collocations": [
+    "easy to spot",
+    "spot a bug",
+    "well spotted"
+   ]
+  },
+  {
+   "w": "go through",
+   "pos": "phrasal verb",
+   "ipa": "/ɡoʊ ˈθruː/",
+   "vi": "xem qua, rà lại từng phần",
+   "explain": "Cùng nhau xem lần lượt từng mục (test, tài liệu, code).",
+   "example": "Have you got ten minutes to go through them?",
+   "exampleVi": "Em có mười phút để mình cùng xem qua không?",
+   "collocations": [
+    "go through the tests",
+    "go through the code",
+    "walk through"
+   ]
+  },
+  {
+   "w": "fair enough",
+   "pos": "response",
+   "ipa": "/ˌfer ɪˈnʌf/",
+   "vi": "cũng đúng, hợp lý",
+   "explain": "Chấp nhận lý lẽ của người khác.",
+   "example": "Hmm, fair enough.",
+   "exampleVi": "Ừm, cũng đúng ạ.",
+   "collocations": [
+    "fair enough",
+    "fair point",
+    "makes sense"
+   ]
+  },
+  {
+   "w": "copy and paste",
+   "pos": "collocation",
+   "ipa": "/ˈkɑːpi ən ˈpeɪst/",
+   "vi": "copy and paste, sao chép rồi dán (code lặp lại)",
+   "explain": "Ám chỉ code trùng lặp, khó bảo trì; cũng dùng làm động từ.",
+   "example": "But if I split it into twelve test methods, that's a lot of copy and paste.",
+   "exampleVi": "Nhưng nếu tách ra thành mười hai method test thì phải copy and paste nhiều lắm.",
+   "collocations": [
+    "copy and paste",
+    "duplicated code",
+    "copy-paste error"
+   ]
+  },
+  {
+   "w": "shows up as",
+   "pos": "phrasal verb",
+   "ipa": "/ʃoʊz ˈʌp æz/",
+   "vi": "hiện ra dưới dạng",
+   "explain": "'show up' là xuất hiện (trên màn hình, báo cáo) hoặc có mặt.",
+   "example": "So each row shows up as its own test in the report?",
+   "exampleVi": "Vậy mỗi dòng hiện thành một test riêng trong report hả anh?",
+   "collocations": [
+    "show up as",
+    "show up in the logs",
+    "show up late"
+   ]
+  },
+  {
+   "w": "I missed that.",
+   "pos": "expression",
+   "ipa": "/aɪ mɪst ðæt/",
+   "vi": "Em sót cái đó.",
+   "explain": "Thừa nhận đã bỏ sót một trường hợp hay chi tiết.",
+   "example": "Oh, I missed that.",
+   "exampleVi": "Ơ, em sót cái đó.",
+   "collocations": [
+    "I missed that",
+    "miss a case",
+    "overlook"
+   ]
+  },
+  {
+   "w": "just under",
+   "pos": "collocation",
+   "ipa": "/dʒʌst ˈʌndər/",
+   "vi": "dưới (mốc) một chút",
+   "explain": "Cặp 'just under / just over' dùng mô tả giá trị sát hai bên một mốc.",
+   "example": "Add rows for just under five, exactly five, and just over five.",
+   "exampleVi": "Em thêm các dòng cho dưới năm ký một chút, đúng năm ký, và hơn năm ký một chút nhé.",
+   "collocations": [
+    "just under",
+    "just over",
+    "exactly five"
+   ]
+  },
+  {
+   "w": "Will do.",
+   "pos": "response",
+   "ipa": "/wɪl ˈduː/",
+   "vi": "Dạ em làm ạ.",
+   "explain": "Câu đáp ngắn nhận lời làm việc được giao.",
+   "example": "Will do.",
+   "exampleVi": "Dạ em làm ạ.",
+   "collocations": [
+    "will do",
+    "on it",
+    "sure thing"
+   ]
+  },
+  {
+   "w": "once it's green",
+   "pos": "sentence pattern",
+   "ipa": "/wʌns ɪts ɡriːn/",
+   "vi": "khi build/test đã xanh",
+   "explain": "'once' là ngay khi; 'green' là build/test pass, 'red' là fail.",
+   "example": "I'll approve once it's green.",
+   "exampleVi": "Build xanh là anh approve.",
+   "collocations": [
+    "once it's green",
+    "the build is green",
+    "went red"
    ]
   }
  ],

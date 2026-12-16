@@ -112,31 +112,31 @@
  ],
  "vocab": [
   {
-   "w": "have you seen",
-   "pos": "phrase",
-   "ipa": "/hæv juː siːn/",
-   "vi": "bạn có thấy... không",
-   "explain": "Câu hỏi dùng khi bạn đang tìm một thứ và hỏi người khác có thấy nó không.",
-   "example": "Have you seen my keys anywhere?",
-   "exampleVi": "Con có thấy chìa khóa của mẹ đâu không?",
+   "w": "wallet",
+   "pos": "noun",
+   "ipa": "/ˈwɑːlɪt/",
+   "vi": "cái ví",
+   "explain": "Ví đựng tiền, thẻ; ví nữ to hơn thường gọi là purse.",
+   "example": "Lily, have you seen my wallet?",
+   "exampleVi": "Lily ơi, con có thấy ví của bố không?",
    "collocations": [
-    "have you seen my phone",
-    "have you seen it anywhere",
-    "have you seen Tom"
+    "lose my wallet",
+    "leather wallet",
+    "purse"
    ]
   },
   {
-   "w": "can't find",
-   "pos": "phrase",
-   "ipa": "/kænt faɪnd/",
-   "vi": "tìm không thấy",
-   "explain": "Đã tìm mà vẫn không thấy.",
-   "example": "I can't find my glasses. Can you help me?",
-   "exampleVi": "Mẹ tìm không thấy kính. Con giúp mẹ được không?",
+   "w": "jacket",
+   "pos": "noun",
+   "ipa": "/ˈdʒækɪt/",
+   "vi": "áo khoác",
+   "explain": "Áo khoác ngắn, nhẹ; áo khoác dày dài hơn gọi là coat.",
+   "example": "Did you look in your jacket?",
+   "exampleVi": "Bố tìm trong áo khoác chưa?",
    "collocations": [
-    "can't find it anywhere",
-    "can't find my keys",
-    "still can't find"
+    "in your jacket",
+    "a jacket pocket",
+    "put on a jacket"
    ]
   },
   {
@@ -144,83 +144,195 @@
    "pos": "noun",
    "ipa": "/ˈpɑːkɪts/",
    "vi": "túi (quần, áo)",
-   "explain": "Những cái túi nhỏ may trên quần áo để đựng đồ.",
-   "example": "Check your pockets before you wash your jeans.",
-   "exampleVi": "Kiểm tra túi trước khi giặt quần jean nhé.",
+   "explain": "Túi may trên quần áo; túi xách là bag.",
+   "example": "Yes, both pockets. Nothing.",
+   "exampleVi": "Rồi, cả hai túi. Không có gì.",
    "collocations": [
-    "empty your pockets",
-    "jacket pockets",
-    "hands in your pockets"
+    "both pockets",
+    "in my pocket",
+    "pocket money"
+   ]
+  },
+  {
+   "w": "leave",
+   "pos": "verb",
+   "ipa": "/liːv/",
+   "vi": "đi, rời đi",
+   "explain": "Leave = rời khỏi nơi nào; nghĩa khác là 'để lại, bỏ quên' (leave it at home).",
+   "example": "Thanks. I have to leave in five minutes.",
+   "exampleVi": "Cảm ơn con. Năm phút nữa bố phải đi rồi.",
+   "collocations": [
+    "have to leave",
+    "leave home",
+    "leave for work"
+   ]
+  },
+  {
+   "w": "snack",
+   "pos": "noun",
+   "ipa": "/snæk/",
+   "vi": "đồ ăn vặt, bữa ăn nhẹ",
+   "explain": "Make a snack = làm chút gì đó ăn nhẹ; đi với make, have.",
+   "example": "I made a snack and got some milk.",
+   "exampleVi": "Bố làm chút đồ ăn vặt rồi lấy ít sữa.",
+   "collocations": [
+    "make a snack",
+    "have a snack",
+    "a late-night snack"
+   ]
+  },
+  {
+   "w": "fridge",
+   "pos": "noun",
+   "ipa": "/frɪdʒ/",
+   "vi": "tủ lạnh",
+   "explain": "Cách nói ngắn, thông dụng của refrigerator.",
+   "example": "Let me look in the fridge.",
+   "exampleVi": "Để con xem trong tủ lạnh.",
+   "collocations": [
+    "in the fridge",
+    "put it in the fridge",
+    "freezer"
+   ]
+  },
+  {
+   "w": "late",
+   "pos": "adjective",
+   "ipa": "/leɪt/",
+   "vi": "trễ, muộn",
+   "explain": "Be late for + sự việc = trễ cái gì; trạng từ cũng là late, không phải lately.",
+   "example": "Now go, or you'll be late!",
+   "exampleVi": "Giờ bố đi đi, không thì trễ đó!",
+   "collocations": [
+    "be late for work",
+    "too late",
+    "late again"
+   ]
+  },
+  {
+   "w": "have you seen",
+   "pos": "sentence pattern",
+   "ipa": "/hæv juː ˈsiːn/",
+   "vi": "Có thấy … không?",
+   "explain": "Hiện tại hoàn thành dùng khi tìm đồ bị lạc: Have you seen my keys?",
+   "example": "Lily, have you seen my wallet?",
+   "exampleVi": "Lily ơi, con có thấy ví của bố không?",
+   "collocations": [
+    "Have you seen my phone?",
+    "I haven't seen it",
+    "Has anyone seen"
+   ]
+  },
+  {
+   "w": "I can't find it",
+   "pos": "expression",
+   "ipa": "/aɪ ˌkænt ˈfaɪnd ɪt/",
+   "vi": "Tìm không ra",
+   "explain": "Câu thông dụng khi mất đồ; can't đọc /kænt/ trong giọng Mỹ.",
+   "example": "I can't find it.",
+   "exampleVi": "Bố tìm không ra.",
+   "collocations": [
+    "can't find my keys",
+    "look for",
+    "find it"
+   ]
+  },
+  {
+   "w": "Where did you put it",
+   "pos": "sentence pattern",
+   "ipa": "/ˌwer dɪd juː ˈpʊt ɪt/",
+   "vi": "Bạn để nó ở đâu?",
+   "explain": "Put không đổi ở quá khứ (put – put – put).",
+   "example": "Where did you put it last night?",
+   "exampleVi": "Tối qua bố để nó ở đâu?",
+   "collocations": [
+    "put it on the table",
+    "put it away",
+    "Where is it?"
+   ]
+  },
+  {
+   "w": "look in",
+   "pos": "phrasal verb",
+   "ipa": "/ˈlʊk ɪn/",
+   "vi": "tìm trong, xem trong",
+   "explain": "Look in + nơi chốn = tìm bên trong; look for = tìm kiếm thứ gì.",
+   "example": "Did you look in your jacket?",
+   "exampleVi": "Bố tìm trong áo khoác chưa?",
+   "collocations": [
+    "look in the bag",
+    "look for",
+    "look under"
    ]
   },
   {
    "w": "check under",
-   "pos": "phrase",
-   "ipa": "/tʃek ˈʌndər/",
-   "vi": "xem dưới, kiểm tra bên dưới",
-   "explain": "Nhìn xuống phía dưới một vật để tìm đồ.",
-   "example": "Did you check under the bed?",
-   "exampleVi": "Con đã xem dưới gầm giường chưa?",
+   "pos": "collocation",
+   "ipa": "/ˈtʃek ˈʌndər/",
+   "vi": "xem dưới (gầm)",
+   "explain": "Check + giới từ vị trí: check under, check in, check behind.",
+   "example": "I'll check under the sofa.",
+   "exampleVi": "Con xem dưới ghế sofa nhé.",
    "collocations": [
     "check under the bed",
-    "check under the table",
-    "check under the seat"
+    "check behind",
+    "check again"
    ]
   },
   {
    "w": "bus pass",
-   "pos": "noun",
+   "pos": "collocation",
    "ipa": "/ˈbʌs pæs/",
-   "vi": "thẻ xe buýt",
-   "explain": "Thẻ dùng để đi xe buýt mà không cần mua vé mỗi lần.",
-   "example": "My bus pass is good for one month.",
-   "exampleVi": "Thẻ xe buýt của tôi dùng được một tháng.",
+   "vi": "thẻ xe buýt (vé tháng)",
+   "explain": "Pass là thẻ/vé dùng nhiều lần; boarding pass là thẻ lên máy bay.",
+   "example": "Oh no. My bus pass is in it too.",
+   "exampleVi": "Chết rồi. Thẻ xe buýt của bố cũng ở trong đó.",
    "collocations": [
     "a monthly bus pass",
-    "show your bus pass",
-    "lose your bus pass"
+    "student pass",
+    "boarding pass"
    ]
   },
   {
    "w": "No way",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˌnoʊ ˈweɪ/",
-   "vi": "không thể nào",
-   "explain": "Câu cảm thán khi bạn rất ngạc nhiên hoặc không tin.",
-   "example": "You won the prize? No way!",
-   "exampleVi": "Bạn thắng giải à? Không thể nào!",
+   "vi": "Không thể nào",
+   "explain": "Thể hiện sự ngạc nhiên, không tin; cũng có nghĩa từ chối mạnh 'không đời nào'.",
+   "example": "No way.",
+   "exampleVi": "Không thể nào.",
    "collocations": [
-    "no way, really",
-    "no way, that's crazy",
-    "no way it's true"
+    "No way!",
+    "Really?",
+    "You're kidding"
    ]
   },
   {
    "w": "right here",
    "pos": "phrase",
-   "ipa": "/raɪt hɪr/",
+   "ipa": "/ˌraɪt ˈhɪr/",
    "vi": "ngay đây",
-   "explain": "Ở đúng chỗ này, rất gần.",
-   "example": "Put your bag right here, next to mine.",
-   "exampleVi": "Để túi của bạn ngay đây, cạnh túi của mình.",
+   "explain": "Right nhấn mạnh vị trí chính xác: right here, right there, right now.",
+   "example": "Yep. It's right here, next to the milk!",
+   "exampleVi": "Đúng rồi. Nó ở ngay đây, cạnh hộp sữa!",
    "collocations": [
-    "right here, next to",
-    "I'm right here",
-    "sit right here"
+    "right there",
+    "right now",
+    "right next to"
    ]
   },
   {
-   "w": "be late",
-   "pos": "phrase",
-   "ipa": "/biː leɪt/",
-   "vi": "bị trễ, đến muộn",
-   "explain": "Đến sau giờ đã hẹn hoặc giờ phải có mặt.",
-   "example": "Hurry up, or we'll be late for school.",
-   "exampleVi": "Nhanh lên, không thì mình trễ học đó.",
+   "w": "You saved me",
+   "pos": "expression",
+   "ipa": "/juː ˈseɪvd miː/",
+   "vi": "Con cứu bố rồi",
+   "explain": "Cách cảm ơn thân mật khi ai đó giúp mình thoát khỏi rắc rối.",
+   "example": "You saved me.",
+   "exampleVi": "Con cứu bố rồi.",
    "collocations": [
-    "be late for work",
-    "don't be late",
-    "be a little late"
+    "You saved my life",
+    "a lifesaver",
+    "Thank goodness"
    ]
   }
  ],

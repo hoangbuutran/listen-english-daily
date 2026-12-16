@@ -155,136 +155,227 @@
  ],
  "vocab": [
   {
-   "w": "running this incident",
-   "pos": "phrase",
-   "ipa": "/ˈrʌnɪŋ ðɪs ˈɪnsɪdənt/",
-   "vi": "điều phối sự cố này",
-   "explain": "Đảm nhận vai trò incident commander: điều phối mọi người và ra quyết định trong lúc xử lý sự cố.",
-   "example": "Sarah is running this incident, so send all updates to her.",
-   "exampleVi": "Sarah đang điều phối sự cố này, nên mọi cập nhật gửi cho chị ấy.",
+   "w": "incident",
+   "pos": "noun",
+   "ipa": "/ˈɪnsɪdənt/",
+   "vi": "sự cố (production)",
+   "explain": "Trong vận hành phần mềm, incident là sự cố ảnh hưởng tới người dùng; \"run an incident\" là điều phối việc xử lý sự cố.",
+   "example": "Okay, it's two fifteen, and I'm running this incident.",
+   "exampleVi": "Ok, bây giờ là hai giờ mười lăm, và tôi điều phối sự cố này.",
    "collocations": [
     "run an incident",
-    "running the incident call",
-    "who's running this incident"
+    "incident response",
+    "major incident"
+   ]
+  },
+  {
+   "w": "latency",
+   "pos": "noun",
+   "ipa": "/ˈleɪtənsi/",
+   "vi": "độ trễ (latency)",
+   "explain": "Thời gian từ lúc gửi request tới lúc nhận phản hồi; dev Việt thường giữ nguyên từ \"latency\".",
+   "example": "Checkout latency at p99 jumped from three hundred milliseconds to thirty seconds.",
+   "exampleVi": "Latency p99 của checkout tăng vọt từ ba trăm mili giây lên ba mươi giây.",
+   "collocations": [
+    "high latency",
+    "p99 latency",
+    "reduce latency"
+   ]
+  },
+  {
+   "w": "idle",
+   "pos": "adjective",
+   "ipa": "/ˈaɪdəl/",
+   "vi": "rảnh, không làm gì (idle)",
+   "explain": "Dùng cho máy, CPU, connection đang không xử lý việc gì; với người thì mang nghĩa ngồi không.",
+   "example": "But the pods look almost idle: CPU is under ten percent.",
+   "exampleVi": "Nhưng các pod trông gần như rảnh: CPU dưới mười phần trăm.",
+   "collocations": [
+    "sit idle",
+    "idle connections",
+    "mostly idle"
+   ]
+  },
+  {
+   "w": "pin",
+   "pos": "verb",
+   "ipa": "/pɪn/",
+   "vi": "ghim, giữ chặt (virtual thread vào carrier thread)",
+   "explain": "Nghĩa gốc là ghim bằng đinh ghim; trong Java, \"pinning\" là khi virtual thread không thể nhả carrier thread lúc đang chặn chờ.",
+   "example": "But the SDK makes its network call inside a synchronized method, and on Java 21 that pins the virtual thread to its carrier.",
+   "exampleVi": "Nhưng SDK đó gọi mạng bên trong một method synchronized, mà trên Java 21 thì như vậy sẽ ghim virtual thread vào carrier của nó.",
+   "collocations": [
+    "pin a thread",
+    "pinned events",
+    "pin down the cause"
+   ]
+  },
+  {
+   "w": "vendor",
+   "pos": "noun",
+   "ipa": "/ˈvendər/",
+   "vi": "nhà cung cấp (bên thứ ba)",
+   "explain": "Công ty bên ngoài cung cấp dịch vụ hay thư viện cho mình; hay gặp trong \"vendor outage\", \"vendor SDK\".",
+   "example": "The vendor is taking twenty-five seconds per call, so four stuck requests freeze the whole pod.",
+   "exampleVi": "Bên vendor đang mất hai mươi lăm giây mỗi lần gọi, nên chỉ bốn request bị kẹt là cả pod đứng hình.",
+   "collocations": [
+    "third-party vendor",
+    "vendor outage",
+    "contact the vendor"
+   ]
+  },
+  {
+   "w": "freeze",
+   "pos": "verb",
+   "ipa": "/friːz/",
+   "vi": "làm đứng hình, treo",
+   "explain": "Nghĩa gốc là đóng băng; trong IT là hệ thống bị treo, không phản hồi. \"Code freeze\" lại là ngừng merge code trước release.",
+   "example": "The vendor is taking twenty-five seconds per call, so four stuck requests freeze the whole pod.",
+   "exampleVi": "Bên vendor đang mất hai mươi lăm giây mỗi lần gọi, nên chỉ bốn request bị kẹt là cả pod đứng hình.",
+   "collocations": [
+    "the app froze",
+    "freeze the whole pod",
+    "code freeze"
+   ]
+  },
+  {
+   "w": "fallback",
+   "pos": "noun",
+   "ipa": "/ˈfɔːlbæk/",
+   "vi": "phương án dự phòng",
+   "explain": "Cách chạy thay thế khi phần chính gặp lỗi; động từ tương ứng là \"fall back to\".",
+   "example": "Product signed off on that mode last quarter, as our fallback for vendor outages.",
+   "exampleVi": "Bên product đã duyệt chế độ này từ quý trước, làm phương án dự phòng khi vendor gặp sự cố.",
+   "collocations": [
+    "fallback plan",
+    "as a fallback",
+    "fall back to"
+   ]
+  },
+  {
+   "w": "backlog",
+   "pos": "noun",
+   "ipa": "/ˈbæklɔːɡ/",
+   "vi": "lượng việc dồn lại, tồn đọng",
+   "explain": "Ở đây là các request/đơn hàng tồn chờ xử lý; trong Scrum, \"product backlog\" là danh sách việc cần làm.",
+   "example": "Jack, watch the pool when the backlog hits the database.",
+   "exampleVi": "Jack, theo dõi pool khi đống request dồn lại đổ xuống database nhé.",
+   "collocations": [
+    "clear the backlog",
+    "a growing backlog",
+    "product backlog"
    ]
   },
   {
    "w": "here's the odd part",
    "pos": "expression",
-   "ipa": "/hɪrz ði ɑːd pɑːrt/",
+   "ipa": "/hɪrz ði ˈɑːd pɑːrt/",
    "vi": "có điểm lạ là",
-   "explain": "Dẫn vào chi tiết bất thường, không khớp với giả thuyết đang có.",
-   "example": "The disk is half empty, but here's the odd part: writes still fail.",
-   "exampleVi": "Ổ đĩa còn trống một nửa, nhưng có điểm lạ là ghi vẫn lỗi.",
+   "explain": "Dùng để dẫn vào chi tiết bất thường, đáng chú ý khi báo cáo tình hình.",
+   "example": "But here's the odd part: the Hikari pool is mostly idle too.",
+   "exampleVi": "Nhưng có điểm lạ là Hikari pool cũng gần như không dùng tới.",
    "collocations": [
-    "the odd thing is",
-    "here's the strange part"
-   ]
-  },
-  {
-   "w": "waiting, not working",
-   "pos": "phrase",
-   "ipa": "/ˈweɪtɪŋ nɑːt ˈwɜːrkɪŋ/",
-   "vi": "đang chờ chứ không phải đang làm",
-   "explain": "Nhận định nhanh khi tài nguyên rảnh mà request vẫn chậm: các thread đang chờ thứ gì đó.",
-   "example": "Low CPU and high latency usually means the threads are waiting, not working.",
-   "exampleVi": "CPU thấp mà latency cao thường có nghĩa là các thread đang chờ chứ không phải đang làm.",
-   "collocations": [
-    "waiting on I/O",
-    "busy waiting"
+    "here's the thing",
+    "here's the strange part",
+    "the odd thing is"
    ]
   },
   {
    "w": "grab a thread dump",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/ɡræb ə θred dʌmp/",
    "vi": "lấy nhanh một thread dump",
-   "explain": "Chụp nhanh trạng thái của mọi thread trong JVM để xem chúng đang làm gì.",
-   "example": "Grab a thread dump before you restart anything, or we lose the evidence.",
-   "exampleVi": "Lấy một thread dump trước khi restart gì nhé, không là mất bằng chứng.",
+   "explain": "\"Grab\" là lấy nhanh, cách nói thân mật; thread dump là ảnh chụp trạng thái mọi thread của JVM tại một thời điểm.",
+   "example": "Minh, can you grab a thread dump from one of the pods?",
+   "exampleVi": "Minh, anh lấy giúp một thread dump từ một pod được không?",
    "collocations": [
     "take a heap dump",
-    "grab the logs"
+    "grab the logs",
+    "grab a coffee"
    ]
   },
   {
    "w": "the whole point of",
-   "pos": "noun phrase",
+   "pos": "sentence pattern",
    "ipa": "/ðə hoʊl pɔɪnt əv/",
    "vi": "mục đích chính của",
-   "explain": "Nêu lý do cốt lõi khiến một công cụ hay cách làm tồn tại, thường để phản biện.",
-   "example": "The whole point of a feature flag is that we can turn it off without a deploy.",
-   "exampleVi": "Mục đích chính của feature flag là mình tắt được nó mà không cần deploy.",
+   "explain": "Nhấn mạnh lý do tồn tại của một thứ; hay dùng khi thấy điều gì đó trái với mục đích ban đầu.",
+   "example": "I thought the whole point of virtual threads was that blocking is cheap.",
+   "exampleVi": "Tôi tưởng mục đích chính của virtual thread là chặn chờ thì rất rẻ chứ.",
    "collocations": [
     "that's the whole point",
+    "the whole point of testing",
     "miss the point"
-   ]
-  },
-  {
-   "w": "pins",
-   "pos": "verb",
-   "ipa": "/pɪnz/",
-   "vi": "ghim (virtual thread vào carrier thread)",
-   "explain": "Virtual thread bị giữ chặt trên carrier thread khi chặn chờ, nên carrier không phục vụ được thread khác.",
-   "example": "Blocking inside a synchronized block pins the virtual thread on Java 21.",
-   "exampleVi": "Chặn chờ bên trong khối synchronized sẽ ghim virtual thread trên Java 21.",
-   "collocations": [
-    "pinned virtual threads",
-    "avoid pinning"
-   ]
-  },
-  {
-   "w": "carrier threads",
-   "pos": "noun phrase",
-   "ipa": "/ˈkæriər θredz/",
-   "vi": "carrier thread, thread nền chạy virtual thread",
-   "explain": "Các platform thread mà JVM dùng để chạy virtual thread; số lượng mặc định bằng số core.",
-   "example": "With only two cores, the pod has just two carrier threads.",
-   "exampleVi": "Chỉ có hai core thì pod chỉ có hai carrier thread.",
-   "collocations": [
-    "free up a carrier",
-    "carrier thread pool"
    ]
   },
   {
    "w": "stop the bleeding",
    "pos": "idiom",
    "ipa": "/stɑːp ðə ˈbliːdɪŋ/",
-   "vi": "cầm máu, ngăn thiệt hại trước mắt",
-   "explain": "Làm ngay một biện pháp để thiệt hại ngừng tăng, rồi mới tìm cách sửa triệt để.",
-   "example": "First we stop the bleeding with a rate limit, then we look for the cause.",
-   "exampleVi": "Trước hết cầm máu bằng rate limit, sau đó mới tìm nguyên nhân.",
+   "vi": "cầm máu, chặn thiệt hại trước mắt",
+   "explain": "Thành ngữ trong xử lý sự cố: làm ngay việc giảm thiệt hại trước, tìm nguyên nhân gốc sau.",
+   "example": "Okay, options to stop the bleeding.",
+   "exampleVi": "Ok, phương án để cầm máu trước.",
    "collocations": [
     "stop the bleeding first",
-    "to stop the bleeding",
-    "a quick way to stop the bleeding"
+    "a quick fix to stop the bleeding",
+    "contain the damage"
+   ]
+  },
+  {
+   "w": "roll back",
+   "pos": "phrasal verb",
+   "ipa": "/roʊl bæk/",
+   "vi": "rollback, quay về bản trước",
+   "explain": "Gỡ bản release mới, trả hệ thống về phiên bản cũ; danh từ viết liền \"rollback\".",
+   "example": "Do we roll back last Tuesday's release?",
+   "exampleVi": "Mình có rollback bản release thứ Ba tuần trước không?",
+   "collocations": [
+    "roll back a release",
+    "roll it back",
+    "a quick rollback"
+   ]
+  },
+  {
+   "w": "I'd rather not",
+   "pos": "response",
+   "ipa": "/aɪd ˈræðər nɑːt/",
+   "vi": "tôi không muốn lắm",
+   "explain": "Cách từ chối nhẹ nhàng, lịch sự; thường kèm lý do ngay sau đó.",
+   "example": "I'd rather not.",
+   "exampleVi": "Tôi không muốn lắm.",
+   "collocations": [
+    "I'd rather not say",
+    "I'd rather wait",
+    "I'd rather we didn't"
    ]
   },
   {
    "w": "signed off on",
    "pos": "phrasal verb",
-   "ipa": "/saɪnd ɔːf ɑːn/",
-   "vi": "đã phê duyệt",
-   "explain": "Chính thức đồng ý hoặc chấp thuận một kế hoạch.",
-   "example": "Security signed off on the new login flow yesterday.",
-   "exampleVi": "Bên security đã phê duyệt luồng đăng nhập mới hôm qua.",
+   "ipa": "/saɪnd ˈɔːf ɑːn/",
+   "vi": "đã phê duyệt, đồng ý chính thức",
+   "explain": "\"Sign off on something\" là người có thẩm quyền chấp thuận; khác với \"sign off\" là kết thúc ca, rời cuộc gọi.",
+   "example": "Product signed off on that mode last quarter, as our fallback for vendor outages.",
+   "exampleVi": "Bên product đã duyệt chế độ này từ quý trước, làm phương án dự phòng khi vendor gặp sự cố.",
    "collocations": [
-    "sign off on a change",
+    "sign off on a design",
     "get sign-off",
-    "signed off by"
+    "final sign-off"
    ]
   },
   {
-   "w": "Flip it",
-   "pos": "expression",
-   "ipa": "/flɪp ɪt/",
-   "vi": "bật/tắt nó đi (flag, công tắc)",
-   "explain": "Ra lệnh ngắn gọn để bật hoặc tắt một feature flag ngay.",
-   "example": "Okay, the new search is throwing errors. Flip it back.",
-   "exampleVi": "Ok, tính năng search mới đang lỗi. Tắt nó lại đi.",
+   "w": "back to normal",
+   "pos": "phrase",
+   "ipa": "/bæk tə ˈnɔːrməl/",
+   "vi": "trở lại bình thường",
+   "explain": "Dùng khi hệ thống hay tình hình đã ổn định lại sau sự cố.",
+   "example": "Active connections spiked for a minute, and the pool's already back to normal.",
+   "exampleVi": "Số connection đang hoạt động tăng vọt trong một phút, và pool đã trở lại bình thường.",
    "collocations": [
-    "flip the flag",
-    "flip it back"
+    "get back to normal",
+    "things are back to normal",
+    "return to normal"
    ]
   }
  ],

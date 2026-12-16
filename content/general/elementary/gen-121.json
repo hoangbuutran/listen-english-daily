@@ -122,129 +122,213 @@
  ],
  "vocab": [
   {
-   "w": "Can I get",
-   "pos": "sentence pattern",
-   "ipa": "/kən aɪ ɡet/",
-   "vi": "cho tôi ... được không?",
-   "explain": "Mẫu câu thân mật để gọi món: Can I get + món + cách làm (iced, hot, large...).",
-   "example": "Can I get my tea iced, please?",
-   "exampleVi": "Cho tôi trà đá được không?",
+   "w": "order",
+   "pos": "noun",
+   "ipa": "/ˈɔːrdər/",
+   "vi": "lượt gọi món, đơn gọi đồ",
+   "explain": "Danh từ chỉ những món mình gọi ở quán; cũng là động từ \"gọi món\" (order a coffee).",
+   "example": "Sorry, it's a big order today.",
+   "exampleVi": "Xin lỗi nhé, hôm nay tôi gọi nhiều.",
    "collocations": [
-    "Can I get a large one?",
-    "Can I get it to go?",
-    "Can I get that iced?"
+    "a big order",
+    "place an order",
+    "take your order"
    ]
   },
   {
-   "w": "with oat milk",
-   "pos": "phrase",
-   "ipa": "/wɪð oʊt mɪlk/",
-   "vi": "với sữa yến mạch",
-   "explain": "Dùng with để nói món đồ uống được pha với loại sữa hay thành phần gì.",
-   "example": "I'd like a cappuccino with oat milk, please.",
-   "exampleVi": "Cho tôi một ly cappuccino với sữa yến mạch.",
+   "w": "iced",
+   "pos": "adjective",
+   "ipa": "/aɪst/",
+   "vi": "(đồ uống) có đá, uống lạnh",
+   "explain": "Dùng sau tên đồ uống hoặc trước nó: an iced latte, a latte iced; đối lập với hot.",
+   "example": "Can I get the other one iced?",
+   "exampleVi": "Ly còn lại cho tôi uống đá được không?",
    "collocations": [
-    "with soy milk",
-    "with almond milk",
-    "with extra milk"
+    "iced coffee",
+    "iced tea",
+    "hot or iced"
    ]
   },
   {
-   "w": "less sugar",
-   "pos": "noun phrase",
-   "ipa": "/les ˈʃʊɡər/",
-   "vi": "ít đường",
-   "explain": "Yêu cầu cho ít đường hơn bình thường; tương tự less ice là ít đá.",
-   "example": "Could you make my milk tea with less sugar?",
-   "exampleVi": "Bạn làm trà sữa cho mình ít đường được không?",
+   "w": "regular",
+   "pos": "adjective",
+   "ipa": "/ˈreɡjələr/",
+   "vi": "thường, loại bình thường",
+   "explain": "Chỉ loại tiêu chuẩn, không đặc biệt (sữa thường, cỡ vừa); cũng có nghĩa \"đều đặn\" (regular exercise).",
+   "example": "This iced latte has regular milk.",
+   "exampleVi": "Ly latte đá này lại dùng sữa thường.",
    "collocations": [
-    "less ice",
-    "no sugar",
-    "half sugar"
+    "regular milk",
+    "regular size",
+    "a regular customer"
    ]
   },
   {
-   "w": "For here or to go?",
-   "pos": "question",
-   "ipa": "/fər hɪr ɔːr tə ɡoʊ/",
-   "vi": "dùng ở đây hay mang đi?",
-   "explain": "Câu nhân viên hay hỏi để biết khách ngồi lại hay mang đồ về.",
-   "example": "For here or to go? — To go, please.",
-   "exampleVi": "Dùng ở đây hay mang đi ạ? — Mang đi nhé.",
+   "w": "mistake",
+   "pos": "noun",
+   "ipa": "/mɪˈsteɪk/",
+   "vi": "chỗ nhầm, lỗi",
+   "explain": "Dùng khi có gì đó sai; nói \"make a mistake\" (không nói \"do a mistake\").",
+   "example": "Hmm, I think there's a mistake.",
+   "exampleVi": "Ừm, tôi nghĩ có nhầm chỗ này.",
    "collocations": [
-    "to go, please",
-    "for here, please",
-    "a to-go cup"
-   ]
-  },
-  {
-   "w": "I think there's a mistake",
-   "pos": "sentence",
-   "ipa": "/aɪ θɪŋk ðerz ə mɪˈsteɪk/",
-   "vi": "tôi nghĩ có nhầm lẫn",
-   "explain": "Cách nhẹ nhàng, lịch sự để báo có gì đó sai mà không trách ai.",
-   "example": "I think there's a mistake on my bill. I only had one drink.",
-   "exampleVi": "Tôi nghĩ hóa đơn bị nhầm. Tôi chỉ uống một ly thôi.",
-   "collocations": [
-    "there's a mistake on the bill",
     "make a mistake",
+    "by mistake",
     "a small mistake"
    ]
   },
   {
+   "w": "decaf",
+   "pos": "adjective",
+   "ipa": "/ˈdiːkæf/",
+   "vi": "không caffeine",
+   "explain": "Viết tắt của decaffeinated; dùng như tính từ (a decaf latte) hoặc danh từ (a decaf).",
+   "example": "That's the decaf one.",
+   "exampleVi": "Đó là ly không caffeine.",
+   "collocations": [
+    "a decaf latte",
+    "decaf coffee",
+    "regular or decaf"
+   ]
+  },
+  {
+   "w": "sticker",
+   "pos": "noun",
+   "ipa": "/ˈstɪkər/",
+   "vi": "miếng dán, nhãn dán",
+   "explain": "Quán hay dán sticker lên ly để đánh dấu từng loại đồ uống.",
+   "example": "The one with the blue sticker.",
+   "exampleVi": "Ly có miếng dán màu xanh.",
+   "collocations": [
+    "a blue sticker",
+    "put a sticker on",
+    "a name sticker"
+   ]
+  },
+  {
+   "w": "across",
+   "pos": "preposition",
+   "ipa": "/əˈkrɔːs/",
+   "vi": "bên kia, phía bên kia",
+   "explain": "\"Across the street/road\" = ở phía đối diện bên kia đường; khác \"along\" (dọc theo).",
+   "example": "Our office is just across the street.",
+   "exampleVi": "Văn phòng tôi ở ngay bên kia đường.",
+   "collocations": [
+    "across the street",
+    "across the road",
+    "just across from"
+   ]
+  },
+  {
+   "w": "No problem at all",
+   "pos": "response",
+   "ipa": "/noʊ ˈprɑːbləm ət ɔːl/",
+   "vi": "không sao đâu, chẳng sao cả",
+   "explain": "Câu đáp lại lời xin lỗi hoặc lời nhờ, \"at all\" làm câu nhấn mạnh và thân thiện hơn.",
+   "example": "No problem at all.",
+   "exampleVi": "Không sao đâu anh.",
+   "collocations": [
+    "no problem",
+    "not at all",
+    "no trouble at all"
+   ]
+  },
+  {
+   "w": "Go ahead",
+   "pos": "expression",
+   "ipa": "/ɡoʊ əˈhed/",
+   "vi": "cứ nói/làm đi",
+   "explain": "Dùng để mời người khác bắt đầu nói, gọi món hoặc làm việc gì đó.",
+   "example": "Go ahead.",
+   "exampleVi": "Anh cứ gọi đi.",
+   "collocations": [
+    "go ahead and order",
+    "please go ahead",
+    "go ahead, I'm listening"
+   ]
+  },
+  {
+   "w": "Can I get",
+   "pos": "sentence pattern",
+   "ipa": "/kən aɪ ɡet/",
+   "vi": "cho tôi ... được không?",
+   "explain": "Mẫu câu thân mật, rất phổ biến khi gọi món ở quán Mỹ: Can I get + món/cách làm.",
+   "example": "Can I get the other one iced?",
+   "exampleVi": "Ly còn lại cho tôi uống đá được không?",
+   "collocations": [
+    "Can I get a latte?",
+    "Can I get it to go?",
+    "Can I get a large one?"
+   ]
+  },
+  {
+   "w": "less sugar",
+   "pos": "collocation",
+   "ipa": "/les ˈʃʊɡər/",
+   "vi": "ít đường",
+   "explain": "Dùng \"less\" + danh từ không đếm được để yêu cầu giảm bớt (less ice, less milk).",
+   "example": "One normal, one with less sugar and less ice.",
+   "exampleVi": "Một ly bình thường, một ly ít đường và ít đá.",
+   "collocations": [
+    "less sugar",
+    "less ice",
+    "no sugar"
+   ]
+  },
+  {
+   "w": "for here or to go",
+   "pos": "expression",
+   "ipa": "/fər hɪr ɔːr tə ɡoʊ/",
+   "vi": "uống ở đây hay mang đi",
+   "explain": "Câu nhân viên hay hỏi ở quán; trả lời \"For here\" hoặc \"To go\". Người Anh hay nói \"eat in or take away\".",
+   "example": "Is that for here or to go?",
+   "exampleVi": "Anh uống ở đây hay mang đi?",
+   "collocations": [
+    "for here, please",
+    "to go, please",
+    "a coffee to go"
+   ]
+  },
+  {
    "w": "Sorry about that",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˈsɑːri əˈbaʊt ðæt/",
-   "vi": "xin lỗi nhé (vì chuyện đó)",
-   "explain": "Lời xin lỗi ngắn, tự nhiên khi mình làm sai một việc nhỏ.",
-   "example": "Sorry about that. I sent you the wrong file.",
-   "exampleVi": "Xin lỗi nhé. Mình gửi nhầm file cho bạn.",
+   "vi": "xin lỗi vì chuyện đó",
+   "explain": "Xin lỗi nhẹ nhàng cho một lỗi nhỏ, thường đi kèm cách khắc phục.",
+   "example": "Sorry about that.",
+   "exampleVi": "Xin lỗi anh nhé.",
    "collocations": [
     "sorry about the wait",
-    "sorry about the noise",
+    "sorry about the mix-up",
     "so sorry about that"
    ]
   },
   {
    "w": "No worries",
-   "pos": "phrase",
+   "pos": "response",
    "ipa": "/noʊ ˈwɜːriz/",
    "vi": "không sao đâu",
-   "explain": "Câu đáp thân thiện khi ai đó xin lỗi hoặc cảm ơn mình.",
-   "example": "I'm late, sorry! — No worries, we just started.",
-   "exampleVi": "Mình đến muộn, xin lỗi nhé! — Không sao, bọn mình mới bắt đầu thôi.",
+   "explain": "Đáp lại lời xin lỗi hoặc cảm ơn một cách thoải mái, thân mật.",
+   "example": "No worries.",
+   "exampleVi": "Không sao đâu.",
    "collocations": [
     "no worries at all",
-    "no problem",
-    "don't worry about it"
+    "oh, no worries",
+    "no worries, thanks"
    ]
   },
   {
-   "w": "No problem at all",
-   "pos": "phrase",
-   "ipa": "/noʊ ˈprɑːbləm ət ɔːl/",
-   "vi": "không sao cả",
-   "explain": "Nói khi người khác ngại vì nhờ mình hoặc làm phiền mình; at all làm câu mạnh hơn.",
-   "example": "Can you carry this box for me? — No problem at all.",
-   "exampleVi": "Bạn bê hộ mình cái thùng này được không? — Được chứ, không sao cả.",
+   "w": "Have a good afternoon",
+   "pos": "expression",
+   "ipa": "/hæv ə ɡʊd ˌæftərˈnuːn/",
+   "vi": "chúc buổi chiều vui vẻ",
+   "explain": "Lời chào khi chia tay; đổi theo thời điểm: have a good day/evening/weekend.",
+   "example": "Have a good afternoon!",
+   "exampleVi": "Chúc anh buổi chiều vui vẻ!",
    "collocations": [
-    "not at all",
-    "no trouble at all",
-    "happy to help"
-   ]
-  },
-  {
-   "w": "That's the decaf one",
-   "pos": "sentence",
-   "ipa": "/ðæts ðə ˈdiːkæf wʌn/",
-   "vi": "đó là ly không caffeine",
-   "explain": "Dùng the ... one để chỉ một món cụ thể trong nhiều món giống nhau.",
-   "example": "Don't drink the red cup. That's the decaf one.",
-   "exampleVi": "Đừng uống cái ly đỏ. Đó là ly không caffeine.",
-   "collocations": [
-    "the blue one",
-    "the big one",
-    "decaf coffee"
+    "have a good day",
+    "have a nice evening",
+    "have a great weekend"
    ]
   }
  ],

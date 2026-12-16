@@ -113,59 +113,157 @@
  ],
  "vocab": [
   {
-   "w": "endpoint",
+   "w": "role",
    "pos": "noun",
-   "ipa": "/ˈendpɔɪnt/",
-   "vi": "địa chỉ API mà client gọi tới",
-   "explain": "Mỗi endpoint là một đường dẫn cụ thể của API, nhận request và trả về response.",
-   "example": "The mobile team needs a new endpoint to upload profile pictures.",
-   "exampleVi": "Team mobile cần một endpoint mới để tải ảnh đại diện lên.",
+   "ipa": "/roʊl/",
+   "vi": "vị trí, vai trò công việc",
+   "explain": "\"Current role\" là công việc hiện tại; câu hỏi mở đầu rất hay gặp trong phỏng vấn.",
+   "example": "To start, could you tell me a bit about your current role?",
+   "exampleVi": "Để bắt đầu, em kể anh nghe một chút về công việc hiện tại nhé?",
    "collocations": [
-    "call an endpoint",
-    "expose an endpoint",
-    "a new endpoint"
+    "current role",
+    "a backend role",
+    "take on a role"
    ]
   },
   {
-   "w": "resource",
-   "pos": "noun",
-   "ipa": "/ˈriːsɔːrs/",
-   "vi": "tài nguyên (đối tượng dữ liệu mà REST API quản lý)",
-   "explain": "Trong REST, resource là thứ API cung cấp, như đơn hàng hay khách hàng, thường đặt tên bằng danh từ.",
-   "example": "Each customer is a resource with its own unique URL.",
-   "exampleVi": "Mỗi khách hàng là một resource có URL riêng.",
+   "w": "structure",
+   "pos": "verb",
+   "ipa": "/ˈstrʌktʃər/",
+   "vi": "tổ chức, sắp xếp (theo cấu trúc)",
+   "explain": "Dùng như động từ: sắp xếp các phần cho có hệ thống; danh từ là cấu trúc.",
+   "example": "How would you structure the endpoints?",
+   "exampleVi": "Em sẽ tổ chức các endpoint thế nào?",
    "collocations": [
-    "REST resource",
-    "create a resource",
-    "resource name"
+    "structure the code",
+    "structure an answer",
+    "well structured"
+   ]
+  },
+  {
+   "w": "resources",
+   "pos": "noun",
+   "ipa": "/ˈriːsɔːrsɪz/",
+   "vi": "resource, đối tượng dữ liệu mà API quản lý",
+   "explain": "Trong REST, resource là thứ được đặt tên bằng danh từ (orders, customers); nghĩa thường là tài nguyên.",
+   "example": "I'd use nouns for resources, like a collection called orders.",
+   "exampleVi": "Em sẽ dùng danh từ cho resource, ví dụ một collection tên là orders.",
+   "collocations": [
+    "REST resources",
+    "resource name",
+    "nested resources"
+   ]
+  },
+  {
+   "w": "invalid",
+   "pos": "adjective",
+   "ipa": "/ɪnˈvælɪd/",
+   "vi": "không hợp lệ",
+   "explain": "\"Invalid input\" thường trả về 400 Bad Request; lưu ý danh từ \"invalid\" /ˈɪnvəlɪd/ là người tàn tật.",
+   "example": "For invalid input, a four hundred with a clear error message.",
+   "exampleVi": "Còn nếu input không hợp lệ thì trả về 400, kèm thông báo lỗi rõ ràng.",
+   "collocations": [
+    "invalid input",
+    "invalid request",
+    "invalid token"
+   ]
+  },
+  {
+   "w": "relational",
+   "pos": "adjective",
+   "ipa": "/rɪˈleɪʃənəl/",
+   "vi": "quan hệ (database dạng bảng có liên kết)",
+   "explain": "\"Relational database\" như PostgreSQL, MySQL lưu dữ liệu dạng bảng, hỗ trợ join và transaction.",
+   "example": "For orders, why would you choose a relational database like PostgreSQL over something like MongoDB?",
+   "exampleVi": "Với đơn hàng, tại sao em lại chọn một database quan hệ như PostgreSQL thay vì MongoDB chẳng hạn?",
+   "collocations": [
+    "relational database",
+    "relational model",
+    "non-relational"
+   ]
+  },
+  {
+   "w": "transactions",
+   "pos": "noun",
+   "ipa": "/trænˈzækʃənz/",
+   "vi": "transaction, giao dịch database (tất cả hoặc không)",
+   "explain": "Nhóm thao tác hoặc thành công hết hoặc hủy hết; nghĩa thường là giao dịch mua bán.",
+   "example": "Orders, customers and payments are closely related, so we need joins and transactions.",
+   "exampleVi": "Đơn hàng, khách hàng và thanh toán liên quan chặt chẽ với nhau, nên bọn em cần join và transaction.",
+   "collocations": [
+    "database transaction",
+    "commit a transaction",
+    "roll back a transaction"
+   ]
+  },
+  {
+   "w": "risky",
+   "pos": "adjective",
+   "ipa": "/ˈrɪski/",
+   "vi": "rủi ro",
+   "explain": "\"Sounds risky\" là cách nhà tuyển dụng thử xem ứng viên có nghĩ tới rủi ro không.",
+   "example": "Adding an index to such a big table during a sale sounds risky.",
+   "exampleVi": "Thêm index vào một bảng lớn như vậy giữa đợt sale nghe có vẻ rủi ro.",
+   "collocations": [
+    "sounds risky",
+    "a risky change",
+    "too risky"
+   ]
+  },
+  {
+   "w": "Thanks for coming in",
+   "pos": "expression",
+   "ipa": "/ˈθæŋks fər ˌkʌmɪŋ ˈɪn/",
+   "vi": "Cảm ơn đã đến (phỏng vấn)",
+   "explain": "Câu mở đầu lịch sự của người phỏng vấn; \"come in\" là đến văn phòng.",
+   "example": "Thanks for coming in, Ha.",
+   "exampleVi": "Cảm ơn em đã đến, Hà.",
+   "collocations": [
+    "thanks for coming in",
+    "thanks for your time",
+    "nice to meet you"
+   ]
+  },
+  {
+   "w": "Let's say",
+   "pos": "sentence pattern",
+   "ipa": "/ˌlets ˈseɪ/",
+   "vi": "Giả sử",
+   "explain": "Dùng để đưa ra một tình huống giả định, rất hay gặp trong câu hỏi phỏng vấn kỹ thuật.",
+   "example": "Let's say you need to design an API for orders.",
+   "exampleVi": "Giả sử em cần thiết kế một API cho đơn hàng.",
+   "collocations": [
+    "let's say",
+    "suppose that",
+    "imagine that"
    ]
   },
   {
    "w": "status code",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈsteɪtəs koʊd/",
-   "vi": "mã trạng thái HTTP",
-   "explain": "Con số server trả về để cho biết request thành công hay gặp lỗi gì.",
-   "example": "The client should check the status code before reading the response.",
-   "exampleVi": "Client nên kiểm tra status code trước khi đọc response.",
+   "vi": "status code, mã trạng thái HTTP",
+   "explain": "Số ba chữ số cho biết kết quả request: 201 Created, 400 Bad Request, 404 Not Found…",
+   "example": "And what status code would you return when an order is created successfully?",
+   "exampleVi": "Vậy khi tạo đơn hàng thành công thì em trả về status code nào?",
    "collocations": [
     "return a status code",
     "HTTP status code",
-    "error status code"
+    "error code"
    ]
   },
   {
-   "w": "transaction",
-   "pos": "noun",
-   "ipa": "/trænˈzækʃən/",
-   "vi": "giao dịch (nhóm thao tác database thành công hoặc thất bại cùng nhau)",
-   "explain": "Nhiều thao tác được gộp lại: hoặc tất cả cùng được lưu, hoặc không thao tác nào được lưu.",
-   "example": "Wrap both updates in a transaction so the balance is never wrong.",
-   "exampleVi": "Gói cả hai lệnh update vào một transaction để số dư không bao giờ bị sai.",
+   "w": "closely related",
+   "pos": "collocation",
+   "ipa": "/ˌkloʊsli rɪˈleɪtɪd/",
+   "vi": "liên quan chặt chẽ",
+   "explain": "\"Closely\" bổ nghĩa cho \"related\"; cũng nói \"closely linked\", \"closely connected\".",
+   "example": "Orders, customers and payments are closely related, so we need joins and transactions.",
+   "exampleVi": "Đơn hàng, khách hàng và thanh toán liên quan chặt chẽ với nhau, nên bọn em cần join và transaction.",
    "collocations": [
-    "open a transaction",
-    "commit a transaction",
-    "roll back a transaction"
+    "closely related",
+    "closely linked",
+    "work closely with"
    ]
   },
   {
@@ -173,69 +271,55 @@
    "pos": "phrasal verb",
    "ipa": "/ˈdiːl wɪð/",
    "vi": "xử lý, giải quyết",
-   "explain": "Đối mặt và xử lý một vấn đề hoặc tình huống.",
-   "example": "Our support team has to deal with angry customers whenever payments fail.",
-   "exampleVi": "Team support phải xử lý những khách hàng bực bội mỗi khi thanh toán bị lỗi.",
+   "explain": "Rất thông dụng khi nói về xử lý vấn đề, khách hàng, áp lực.",
+   "example": "Tell me about a difficult production issue you had to deal with.",
+   "exampleVi": "Em kể về một sự cố production khó mà em từng phải xử lý đi.",
    "collocations": [
     "deal with an issue",
-    "deal with an incident",
-    "deal with a lot of traffic"
+    "deal with customers",
+    "deal with pressure"
    ]
   },
   {
-   "w": "response time",
-   "pos": "noun phrase",
-   "ipa": "/rɪˈspɑːns taɪm/",
-   "vi": "thời gian phản hồi",
-   "explain": "Khoảng thời gian từ lúc gửi request đến lúc nhận được response.",
-   "example": "After we added caching, the average response time dropped by half.",
-   "exampleVi": "Sau khi thêm cache, response time trung bình giảm một nửa.",
+   "w": "pointed to",
+   "pos": "phrasal verb",
+   "ipa": "/ˈpɔɪntɪd tuː/",
+   "vi": "chỉ ra, cho thấy (nguyên nhân)",
+   "explain": "\"Point to\" dùng khi dữ liệu, log, bằng chứng gợi ý một nguyên nhân.",
+   "example": "The slow query log pointed to a query doing a full table scan on forty million rows.",
+   "exampleVi": "Slow query log chỉ ra một query bị full table scan trên bốn mươi triệu dòng.",
    "collocations": [
-    "average response time",
-    "improve response time",
-    "slow response times"
+    "point to a problem",
+    "the evidence points to",
+    "all signs point to"
    ]
   },
   {
    "w": "full table scan",
-   "pos": "noun phrase",
-   "ipa": "/ˌfʊl ˈteɪbəl skæn/",
-   "vi": "quét toàn bộ bảng",
-   "explain": "Database phải đọc từng dòng trong bảng để tìm dữ liệu, thường vì thiếu index phù hợp.",
-   "example": "The query plan showed a full table scan, so we knew an index was missing.",
-   "exampleVi": "Query plan cho thấy full table scan, nên tụi mình biết là đang thiếu index.",
+   "pos": "collocation",
+   "ipa": "/ˌfʊl ˈteɪbəl ˌskæn/",
+   "vi": "full table scan, quét toàn bộ bảng",
+   "explain": "Database đọc mọi dòng vì không có index phù hợp; nguyên nhân phổ biến của query chậm.",
+   "example": "The slow query log pointed to a query doing a full table scan on forty million rows.",
+   "exampleVi": "Slow query log chỉ ra một query bị full table scan trên bốn mươi triệu dòng.",
    "collocations": [
-    "do a full table scan",
-    "avoid a full table scan",
-    "cause a full table scan"
+    "full table scan",
+    "index scan",
+    "avoid a table scan"
    ]
   },
   {
-   "w": "index",
-   "pos": "noun",
-   "ipa": "/ˈɪndeks/",
-   "vi": "chỉ mục (giúp database tìm dữ liệu nhanh)",
-   "explain": "Cấu trúc dữ liệu giúp tìm dòng cần thiết mà không phải đọc cả bảng, đổi lại ghi dữ liệu sẽ chậm hơn một chút.",
-   "example": "We added an index on the email column to speed up login.",
-   "exampleVi": "Tụi mình thêm index cho cột email để đăng nhập nhanh hơn.",
+   "w": "Do you have any questions for us?",
+   "pos": "expression",
+   "ipa": "/də juː ˌhæv ˌeni ˈkwestʃənz fər ʌs/",
+   "vi": "Em có câu hỏi nào cho bên anh không?",
+   "explain": "Câu hỏi gần cuối buổi phỏng vấn; nên chuẩn bị sẵn vài câu hỏi về team, quy trình.",
+   "example": "Do you have any questions for us?",
+   "exampleVi": "Em có câu hỏi nào cho bên anh không?",
    "collocations": [
-    "add an index",
-    "create an index concurrently",
-    "missing index"
-   ]
-  },
-  {
-   "w": "on-call",
-   "pos": "noun",
-   "ipa": "/ˈɑːn kɔːl/",
-   "vi": "trực sự cố ngoài giờ",
-   "explain": "Chế độ trực luân phiên, người trực phải xử lý sự cố khi hệ thống gặp vấn đề, kể cả ban đêm.",
-   "example": "The on-call engineer got an alert at three in the morning.",
-   "exampleVi": "Kỹ sư trực on-call nhận được alert lúc ba giờ sáng.",
-   "collocations": [
-    "be on call",
-    "on-call rotation",
-    "on-call engineer"
+    "any questions for us?",
+    "ask about the team",
+    "ask about onboarding"
    ]
   }
  ],

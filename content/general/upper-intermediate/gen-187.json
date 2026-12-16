@@ -139,73 +139,170 @@
  ],
  "vocab": [
   {
-   "w": "Bear with me",
-   "pos": "sentence pattern",
-   "ipa": "/ˈber wɪð miː/",
-   "vi": "chờ tôi một chút",
-   "explain": "Lịch sự xin người nghe kiên nhẫn trong lúc mình chuẩn bị hoặc giải thích.",
-   "example": "Bear with me, the file is taking a while to open.",
-   "exampleVi": "Chờ tôi chút nhé, file mở hơi lâu.",
+   "w": "sketch",
+   "pos": "noun",
+   "ipa": "/sketʃ/",
+   "vi": "bản phác thảo",
+   "explain": "Hình vẽ nhanh, sơ bộ để minh họa ý tưởng; cũng là động từ 'sketch out a plan' (phác ra kế hoạch).",
+   "example": "Bear with me, I've brought a little sketch.",
+   "exampleVi": "Mọi người chờ tôi chút, tôi có mang theo bản phác thảo.",
    "collocations": [
-    "bear with me for a second",
-    "please bear with us",
-    "thanks for bearing with me"
+    "a rough sketch",
+    "draw a sketch",
+    "sketch out an idea"
    ]
   },
   {
-   "w": "I'd like to raise a concern",
-   "pos": "sentence pattern",
-   "ipa": "/aɪd ˈlaɪk tə ˈreɪz ə kənˈsɜːrn/",
-   "vi": "tôi xin nêu một mối lo ngại",
-   "explain": "Cách trang trọng để nêu một vấn đề hoặc sự lo lắng trong cuộc họp.",
-   "example": "Before we sign, I'd like to raise a concern about the delivery date.",
-   "exampleVi": "Trước khi ký, tôi xin nêu một lo ngại về ngày giao hàng.",
+   "w": "tight",
+   "pos": "adjective",
+   "ipa": "/taɪt/",
+   "vi": "chật, eo hẹp",
+   "explain": "Không còn nhiều chỗ, thời gian hay tiền; 'a tight budget' là ngân sách eo hẹp, 'a tight deadline' là hạn gấp.",
+   "example": "Parking is already tight.",
+   "exampleVi": "Chỗ đỗ xe vốn đã chật rồi.",
    "collocations": [
-    "raise a concern about something",
+    "space is tight",
+    "a tight budget",
+    "a tight deadline"
+   ]
+  },
+  {
+   "w": "complaint",
+   "pos": "noun",
+   "ipa": "/kəmˈpleɪnt/",
+   "vi": "lời phàn nàn, khiếu nại",
+   "explain": "Ý kiến không hài lòng chính thức hoặc không chính thức; động từ là 'complain about'.",
+   "example": "I've had a few complaints about weekend parking myself.",
+   "exampleVi": "Chính tôi cũng nhận vài lời phàn nàn về chỗ đỗ xe cuối tuần.",
+   "collocations": [
+    "make a complaint",
+    "complaints about",
+    "a formal complaint"
+   ]
+  },
+  {
+   "w": "fence",
+   "pos": "noun",
+   "ipa": "/fens/",
+   "vi": "hàng rào",
+   "explain": "Rào chắn bằng gỗ, kim loại quanh khu đất; 'sit on the fence' là thành ngữ 'đứng giữa, không chọn bên'.",
+   "example": "If you want something green, what about a few big pots along the fence?",
+   "exampleVi": "Nếu chị muốn có cây xanh thì đặt vài chậu to dọc hàng rào thì sao?",
+   "collocations": [
+    "along the fence",
+    "a wooden fence",
+    "sit on the fence"
+   ]
+  },
+  {
+   "w": "trial",
+   "pos": "noun",
+   "ipa": "/ˈtraɪəl/",
+   "vi": "sự thử nghiệm",
+   "explain": "Giai đoạn chạy thử để xem có hiệu quả không; 'free trial' là dùng thử miễn phí. Trong pháp luật là phiên tòa.",
+   "example": "A trial I could live with.",
+   "exampleVi": "Thử nghiệm thì tôi chấp nhận được.",
+   "collocations": [
+    "a one-year trial",
+    "on a trial basis",
+    "free trial"
+   ]
+  },
+  {
+   "w": "commit",
+   "pos": "verb",
+   "ipa": "/kəˈmɪt/",
+   "vi": "cam kết",
+   "explain": "Hứa chắc chắn sẽ làm hoặc tham gia; 'commit to something'. Trong Git 'commit' là lưu thay đổi.",
+   "example": "And before anyone commits, we should weigh up the pros and cons properly.",
+   "exampleVi": "Và trước khi ai cam kết gì, mình nên cân nhắc kỹ cái lợi cái hại.",
+   "collocations": [
+    "commit to a plan",
+    "fully committed",
+    "commit time"
+   ]
+  },
+  {
+   "w": "budget",
+   "pos": "noun",
+   "ipa": "/ˈbʌdʒɪt/",
+   "vi": "dự trù kinh phí, ngân sách",
+   "explain": "Số tiền dự tính chi cho một việc; 'a rough budget' là dự trù sơ bộ.",
+   "example": "I can send everyone the sketch and a rough budget by next week.",
+   "exampleVi": "Tuần sau tôi sẽ gửi mọi người bản phác thảo và dự trù kinh phí sơ bộ.",
+   "collocations": [
+    "a rough budget",
+    "on a tight budget",
+    "over budget"
+   ]
+  },
+  {
+   "w": "Bear with me",
+   "pos": "expression",
+   "ipa": "/ˈber wɪð mi/",
+   "vi": "chờ tôi một chút, kiên nhẫn với tôi",
+   "explain": "Xin người nghe kiên nhẫn khi mình đang chuẩn bị hoặc giải thích; lịch sự, hay dùng trong họp.",
+   "example": "Bear with me, I've brought a little sketch.",
+   "exampleVi": "Mọi người chờ tôi chút, tôi có mang theo bản phác thảo.",
+   "collocations": [
+    "bear with me a moment",
+    "please bear with us",
+    "one moment"
+   ]
+  },
+  {
+   "w": "raise a concern",
+   "pos": "collocation",
+   "ipa": "/ˈreɪz ə kənˈsɜːrn/",
+   "vi": "nêu một mối lo ngại",
+   "explain": "Cách trang trọng để bày tỏ lo lắng hoặc phản đối trong cuộc họp.",
+   "example": "I'd like to raise a concern before we get carried away.",
+   "exampleVi": "Tôi xin nêu một mối lo trước khi mọi người hào hứng quá.",
+   "collocations": [
     "raise an issue",
-    "voice a concern"
+    "raise a question",
+    "share a concern"
    ]
   },
   {
    "w": "get carried away",
-   "pos": "phrasal verb",
+   "pos": "idiom",
    "ipa": "/ˈɡet ˈkærid əˈweɪ/",
    "vi": "hào hứng quá đà",
-   "explain": "Quá phấn khích đến mức làm hoặc quyết định nhiều hơn mức hợp lý.",
-   "example": "It's easy to get carried away at a sale and buy things you don't need.",
-   "exampleVi": "Ở đợt giảm giá rất dễ hăng quá mà mua những thứ không cần.",
+   "explain": "Quá phấn khích đến mức mất kiểm soát hoặc thiếu suy xét.",
+   "example": "I'd like to raise a concern before we get carried away.",
+   "exampleVi": "Tôi xin nêu một mối lo trước khi mọi người hào hứng quá.",
    "collocations": [
-    "get a bit carried away",
     "don't get carried away",
-    "get carried away with something"
+    "got a bit carried away"
    ]
   },
   {
    "w": "To be fair",
-   "pos": "phrase",
-   "ipa": "/tə biː ˈfer/",
+   "pos": "expression",
+   "ipa": "/tə bi ˈfer/",
    "vi": "công bằng mà nói",
-   "explain": "Dùng trước khi nói điều công nhận phía bên kia cũng có lý.",
-   "example": "To be fair, the shop did warn us about the delay.",
-   "exampleVi": "Công bằng mà nói, cửa hàng có báo trước về vụ chậm trễ.",
+   "explain": "Dùng trước khi thừa nhận một ý đúng của phía bên kia; thường đi với 'has a point' (nói có lý).",
+   "example": "To be fair, Daniel has a point.",
+   "exampleVi": "Công bằng mà nói, anh Daniel nói cũng có lý.",
    "collocations": [
     "to be fair to him",
-    "but to be fair",
-    "in all fairness"
+    "have a point",
+    "in fairness"
    ]
   },
   {
    "w": "That's not quite what I had in mind",
-   "pos": "sentence pattern",
-   "ipa": "/ˈðæts ˈnɑːt ˈkwaɪt ˈwʌt aɪ hæd ɪn ˈmaɪnd/",
+   "pos": "expression",
+   "ipa": "/ˈðæts ˈnɑːt ˈkwaɪt wʌt aɪ ˈhæd ɪn ˈmaɪnd/",
    "vi": "đó không hẳn là điều tôi nghĩ tới",
-   "explain": "Nhẹ nhàng từ chối một đề xuất vì nó khác với ý mình muốn.",
-   "example": "A quick lunch? That's not quite what I had in mind for her birthday.",
-   "exampleVi": "Ăn trưa qua loa à? Đó không hẳn là điều mình nghĩ tới cho sinh nhật cô ấy.",
+   "explain": "Từ chối một đề xuất nhẹ nhàng; 'not quite' làm câu mềm hơn 'That's not what I want'.",
+   "example": "That's not quite what I had in mind.",
+   "exampleVi": "Đó không hẳn là điều tôi nghĩ tới.",
    "collocations": [
+    "have something in mind",
     "what did you have in mind",
-    "I had something else in mind",
-    "have something in mind"
+    "not quite"
    ]
   },
   {
@@ -213,69 +310,55 @@
    "pos": "idiom",
    "ipa": "/ˈmiːt ˌhæfˈweɪ/",
    "vi": "mỗi bên nhường một chút",
-   "explain": "Hai bên cùng nhượng bộ để đạt thỏa thuận ở giữa.",
-   "example": "You want five hundred, I offered three. Can we meet halfway at four?",
-   "exampleVi": "Anh muốn năm trăm, tôi trả ba. Mình nhường nhau ở mức bốn được không?",
+   "explain": "Thỏa hiệp, mỗi bên lùi một bước để đạt thỏa thuận.",
+   "example": "Could we meet halfway, then?",
+   "exampleVi": "Vậy hai bên mỗi người nhường một chút được không?",
    "collocations": [
     "meet someone halfway",
-    "willing to meet halfway",
-    "reach a compromise"
-   ]
-  },
-  {
-   "w": "On the other hand",
-   "pos": "phrase",
-   "ipa": "/ɑːn ðə ˈʌðər ˌhænd/",
-   "vi": "mặt khác",
-   "explain": "Dùng để đưa ra một ý ngược lại hoặc một khía cạnh khác.",
-   "example": "The flat is cheap. On the other hand, it's an hour from work.",
-   "exampleVi": "Căn hộ rẻ. Mặt khác, nó cách chỗ làm cả tiếng.",
-   "collocations": [
-    "on the one hand",
-    "but on the other hand",
-    "then again"
+    "reach a compromise",
+    "find a middle ground"
    ]
   },
   {
    "w": "weigh up the pros and cons",
-   "pos": "collocation",
-   "ipa": "/ˈweɪ ˌʌp ðə ˈproʊz ən ˈkɑːnz/",
-   "vi": "cân nhắc lợi hại",
-   "explain": "Xem xét kỹ mặt lợi và mặt hại trước khi quyết định.",
-   "example": "Take a week to weigh up the pros and cons before you buy a car.",
-   "exampleVi": "Dành một tuần cân nhắc lợi hại trước khi mua xe.",
+   "pos": "idiom",
+   "ipa": "/ˈweɪ ʌp ðə ˈproʊz ən ˈkɑːnz/",
+   "vi": "cân nhắc lợi và hại",
+   "explain": "'Weigh up' là cân nhắc kỹ; 'pros and cons' là ưu và nhược điểm.",
+   "example": "And before anyone commits, we should weigh up the pros and cons properly.",
+   "exampleVi": "Và trước khi ai cam kết gì, mình nên cân nhắc kỹ cái lợi cái hại.",
    "collocations": [
     "weigh up the options",
-    "the pros and cons of something",
-    "weigh up the risks"
+    "pros and cons",
+    "on the other hand"
    ]
   },
   {
    "w": "put it to a vote",
-   "pos": "phrase",
-   "ipa": "/ˈpʊt ɪt tuː ə ˈvoʊt/",
+   "pos": "collocation",
+   "ipa": "/ˈpʊt ɪt tu ə ˈvoʊt/",
    "vi": "đưa ra biểu quyết",
-   "explain": "Để mọi người bỏ phiếu quyết định một vấn đề.",
-   "example": "We can't agree on a name for the club, so let's put it to a vote.",
-   "exampleVi": "Mình không thống nhất được tên câu lạc bộ, nên đưa ra biểu quyết đi.",
+   "explain": "Để mọi người bỏ phiếu quyết định; 'if it passes' là nếu được thông qua.",
+   "example": "Then at next month's meeting, we'll put it to a vote.",
+   "exampleVi": "Vậy họp tháng sau mình sẽ biểu quyết.",
    "collocations": [
-    "put something to a vote",
     "take a vote",
-    "a show of hands"
+    "vote on it",
+    "does that work for everyone"
    ]
   },
   {
    "w": "hearing me out",
    "pos": "phrasal verb",
-   "ipa": "/ˈhɪrɪŋ miː ˈaʊt/",
+   "ipa": "/ˈhɪrɪŋ mi ˈaʊt/",
    "vi": "nghe tôi nói hết",
-   "explain": "Kiên nhẫn nghe ai đó trình bày trọn ý trước khi phản hồi.",
-   "example": "Thanks for hearing me out. I know it's a strange idea.",
-   "exampleVi": "Cảm ơn bạn đã nghe mình nói hết. Mình biết ý này hơi lạ.",
+   "explain": "Dạng gốc 'hear someone out': nghe trọn ý ai trước khi phản bác; 'Hear me out' là xin người khác nghe hết.",
+   "example": "Thanks for hearing me out, Daniel.",
+   "exampleVi": "Cảm ơn anh Daniel đã nghe tôi nói hết.",
    "collocations": [
+    "hear me out",
     "hear someone out",
-    "just hear me out",
-    "at least hear him out"
+    "thanks for listening"
    ]
   }
  ],

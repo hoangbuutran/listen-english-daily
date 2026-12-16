@@ -115,42 +115,31 @@
  ],
  "vocab": [
   {
-   "w": "like clockwork",
-   "pos": "idiom",
-   "ipa": "/laɪk ˈklɑːkwɝːk/",
-   "vi": "đều đặn như đồng hồ",
-   "explain": "Xảy ra rất đều, đúng giờ, lặp lại theo một chu kỳ cố định.",
-   "example": "The backup job slows the database every night at two, like clockwork.",
-   "exampleVi": "Đêm nào job backup cũng làm database chậm lúc hai giờ, đều như đồng hồ.",
+   "w": "spike",
+   "pos": "noun",
+   "ipa": "/spaɪk/",
+   "vi": "spike, sự tăng vọt đột ngột (của độ trễ, traffic)",
+   "explain": "Trên biểu đồ monitoring, spike là đỉnh nhọn bất thường; cũng dùng làm động từ: \"latency spiked\".",
+   "example": "But every spike lines up with a full GC of around four hundred.",
+   "exampleVi": "Nhưng lần spike nào cũng trùng với một lần full GC khoảng bốn trăm mili giây.",
    "collocations": [
-    "happens like clockwork",
-    "run like clockwork"
+    "latency spike",
+    "traffic spike",
+    "spike in errors"
    ]
   },
   {
-   "w": "lines up with",
-   "pos": "phrasal verb",
-   "ipa": "/laɪnz ʌp wɪð/",
-   "vi": "trùng khớp với",
-   "explain": "Hai sự kiện xảy ra cùng thời điểm, gợi ý có liên quan với nhau.",
-   "example": "The error spike lines up with the moment we rotated the certificates.",
-   "exampleVi": "Đợt tăng lỗi trùng đúng lúc mình đổi certificate.",
+   "w": "survivor",
+   "pos": "noun",
+   "ipa": "/sərˈvaɪvər/",
+   "vi": "object còn sống (sau một lần GC)",
+   "explain": "Nghĩa gốc là \"người sống sót\"; trong GC là object vẫn còn được tham chiếu nên phải giữ lại.",
+   "example": "Most objects die young, so G1 only copies the few survivors out of eden.",
+   "exampleVi": "Phần lớn object chết sớm, nên G1 chỉ phải copy vài object còn sống ra khỏi eden.",
    "collocations": [
-    "line up with the deploy",
-    "lines up nicely with"
-   ]
-  },
-  {
-   "w": "die young",
-   "pos": "verb phrase",
-   "ipa": "/daɪ jʌŋ/",
-   "vi": "chết sớm (object bị thu hồi khi còn mới)",
-   "explain": "Ý tưởng cốt lõi của GC thế hệ: phần lớn object chỉ sống rất ngắn rồi thành rác.",
-   "example": "Request objects usually die young, so young collections stay cheap.",
-   "exampleVi": "Object của request thường chết sớm, nên young collection vẫn rẻ.",
-   "collocations": [
-    "most objects die young",
-    "let objects die young"
+    "survivor space",
+    "the few survivors",
+    "sole survivor"
    ]
   },
   {
@@ -158,82 +147,181 @@
    "pos": "noun",
    "ipa": "/ˈfɔːlbæk/",
    "vi": "phương án dự phòng",
-   "explain": "Cách xử lý được dùng khi cách chính không thực hiện được.",
-   "example": "If the recommendation service is down, we show the bestseller list as a fallback.",
-   "exampleVi": "Nếu service gợi ý bị sập, mình hiển thị danh sách bán chạy làm phương án dự phòng.",
+   "explain": "Thứ được dùng khi cách chính không thành công; động từ tương ứng là \"fall back on/to\".",
+   "example": "With G1 it's a fallback.",
+   "exampleVi": "Với G1 thì đó là phương án dự phòng.",
    "collocations": [
-    "as a fallback",
     "fallback option",
-    "fall back to"
+    "fallback value",
+    "as a fallback"
+   ]
+  },
+  {
+   "w": "concurrently",
+   "pos": "adverb",
+   "ipa": "/kənˈkɜːrəntli/",
+   "vi": "song song, đồng thời (với ứng dụng đang chạy)",
+   "explain": "Nghĩa là hai việc diễn ra cùng lúc; \"concurrent\" là tính từ, ví dụ \"concurrent users\".",
+   "example": "Normally it marks the old generation concurrently, then cleans it in mixed collections.",
+   "exampleVi": "Bình thường nó đánh dấu old generation song song với ứng dụng, rồi dọn nó trong các mixed collection.",
+   "collocations": [
+    "run concurrently",
+    "concurrent marking",
+    "concurrent requests"
+   ]
+  },
+  {
+   "w": "clue",
+   "pos": "noun",
+   "ipa": "/kluː/",
+   "vi": "manh mối",
+   "explain": "Dấu hiệu giúp tìm ra nguyên nhân; hay gặp trong \"That's the clue\" hoặc \"I have no clue\" (tôi chịu, không biết).",
+   "example": "That's the clue.",
+   "exampleVi": "Manh mối là ở đó.",
+   "collocations": [
+    "a big clue",
+    "no clue",
+    "find a clue"
+   ]
+  },
+  {
+   "w": "expire",
+   "pos": "verb",
+   "ipa": "/ɪkˈspaɪər/",
+   "vi": "hết hạn",
+   "explain": "Dùng cho cache entry, token, session, hợp đồng, thẻ; danh từ là \"expiry\" hoặc \"expiration\".",
+   "example": "They survive a few young collections, get promoted, and expire in the old generation.",
+   "exampleVi": "Chúng sống qua vài lần young collection, bị promote, rồi hết hạn ngay trong old generation.",
+   "collocations": [
+    "the token expired",
+    "expire after ten minutes",
+    "expiration time"
+   ]
+  },
+  {
+   "w": "cap",
+   "pos": "verb",
+   "ipa": "/kæp/",
+   "vi": "giới hạn tối đa, đặt mức trần",
+   "explain": "Đặt một mức trên không được vượt qua; danh từ \"a cap\" là mức trần, ví dụ \"a price cap\".",
+   "example": "I'd cap the cache at the five thousand hottest products instead.",
+   "exampleVi": "Mình thì sẽ giới hạn cache chỉ còn năm nghìn sản phẩm được truy cập nhiều nhất.",
+   "collocations": [
+    "cap the cache size",
+    "cap the number of retries",
+    "a hard cap"
+   ]
+  },
+  {
+   "w": "a second pair of eyes",
+   "pos": "idiom",
+   "ipa": "/ə ˈsekənd ˌper əv ˈaɪz/",
+   "vi": "người xem giùm, người kiểm tra lại",
+   "explain": "Nhờ người khác nhìn lại vấn đề hoặc code để phát hiện điều mình bỏ sót; giọng nhờ vả lịch sự.",
+   "example": "Tuan, I need a second pair of eyes on the pricing API.",
+   "exampleVi": "Tuấn ơi, mình cần bạn xem giùm cái pricing API.",
+   "collocations": [
+    "need a second pair of eyes",
+    "a fresh pair of eyes",
+    "another set of eyes"
+   ]
+  },
+  {
+   "w": "like clockwork",
+   "pos": "idiom",
+   "ipa": "/laɪk ˈklɑːkwɜːrk/",
+   "vi": "đều đặn như đồng hồ",
+   "explain": "Chỉ việc xảy ra đúng giờ, đều đặn tới mức đáng ngờ hoặc đáng tin.",
+   "example": "Every six minutes, like clockwork?",
+   "exampleVi": "Đều sáu phút một lần luôn à?",
+   "collocations": [
+    "run like clockwork",
+    "every day like clockwork",
+    "go like clockwork"
+   ]
+  },
+  {
+   "w": "lines up with",
+   "pos": "phrasal verb",
+   "ipa": "/laɪnz ˈʌp wɪð/",
+   "vi": "trùng khớp với (về thời điểm)",
+   "explain": "Dạng gốc \"line up with\"; dùng khi so hai sự kiện xảy ra cùng lúc trên log hay biểu đồ.",
+   "example": "But every spike lines up with a full GC of around four hundred.",
+   "exampleVi": "Nhưng lần spike nào cũng trùng với một lần full GC khoảng bốn trăm mili giây.",
+   "collocations": [
+    "line up with the deploy",
+    "the numbers line up",
+    "line things up"
    ]
   },
   {
    "w": "keep up",
    "pos": "phrasal verb",
-   "ipa": "/kiːp ʌp/",
+   "ipa": "/kiːp ˈʌp/",
    "vi": "theo kịp",
-   "explain": "Xử lý kịp với tốc độ công việc hoặc dữ liệu đổ vào.",
-   "example": "The consumers can't keep up when the producer sends a burst of events.",
-   "exampleVi": "Consumer không theo kịp khi producer gửi một loạt event dồn dập.",
+   "explain": "Không bị tụt lại so với tốc độ của thứ khác; hay dùng \"keep up with\".",
+   "example": "A full GC means it couldn't keep up.",
+   "exampleVi": "Có full GC tức là nó không theo kịp.",
    "collocations": [
-    "keep up with traffic",
-    "struggle to keep up",
+    "keep up with the load",
+    "keep up with demand",
     "can't keep up"
    ]
   },
   {
-   "w": "promoted",
-   "pos": "verb (past participle)",
-   "ipa": "/prəˈmoʊtɪd/",
-   "vi": "được đẩy lên old generation",
-   "explain": "Object sống sót qua đủ số lần young collection sẽ được chuyển sang vùng old generation.",
-   "example": "Large session objects get promoted quickly and fill the old generation.",
-   "exampleVi": "Các object session lớn bị promote nhanh và làm đầy old generation.",
+   "w": "get promoted",
+   "pos": "collocation",
+   "ipa": "/ɡet prəˈmoʊtɪd/",
+   "vi": "bị promote (chuyển từ young sang old generation)",
+   "explain": "Trong GC là object sống đủ lâu được chuyển sang vùng old; nghĩa thường ngày là \"được thăng chức\".",
+   "example": "Lots of objects live long enough to get promoted, then die soon after.",
+   "exampleVi": "Rất nhiều object sống đủ lâu để bị promote, rồi chết ngay sau đó.",
    "collocations": [
-    "get promoted",
+    "get promoted to old generation",
     "promotion rate",
-    "premature promotion"
+    "get promoted at work"
    ]
   },
   {
-   "w": "hit ratio",
-   "pos": "noun phrase",
-   "ipa": "/hɪt ˈreɪʃioʊ/",
-   "vi": "tỉ lệ trúng cache",
-   "explain": "Phần trăm số lần đọc tìm thấy dữ liệu trong cache, không phải đi lấy lại.",
-   "example": "After we changed the cache key, the hit ratio climbed to ninety percent.",
-   "exampleVi": "Sau khi đổi cache key, tỉ lệ hit tăng lên chín mươi phần trăm.",
+   "w": "that would do it",
+   "pos": "expression",
+   "ipa": "/ðæt wʊd ˈduː ɪt/",
+   "vi": "đúng là nguyên nhân rồi",
+   "explain": "Câu nói khi nhận ra điều vừa nghe đủ để giải thích vấn đề.",
+   "example": "That would do it.",
+   "exampleVi": "Đúng là nó rồi.",
    "collocations": [
-    "cache hit ratio",
-    "low hit ratio",
-    "improve the hit ratio"
+    "that'll do it",
+    "that explains it",
+    "that's the culprit"
    ]
   },
   {
    "w": "paper over",
    "pos": "phrasal verb",
    "ipa": "/ˈpeɪpər ˈoʊvər/",
-   "vi": "che lấp, chữa cháy bề ngoài",
-   "explain": "Giấu vấn đề đi thay vì giải quyết nguyên nhân gốc.",
-   "example": "Adding retries would only paper over the bug in the payment client.",
-   "exampleVi": "Thêm retry chỉ che lấp con bug trong payment client thôi.",
+   "vi": "che lấp, chữa cháy cho qua (không sửa tận gốc)",
+   "explain": "Mang sắc thái phê phán: che giấu vấn đề cho tạm ổn thay vì giải quyết thật sự.",
+   "example": "We could tell G1 to start marking earlier, but I'd rather fix the allocation pattern than paper over it with flags.",
+   "exampleVi": "Mình có thể chỉnh cho G1 bắt đầu marking sớm hơn, nhưng mình thích sửa cách cấp phát bộ nhớ hơn là lấy flag ra che lấp vấn đề.",
    "collocations": [
     "paper over the cracks",
-    "paper over a problem"
+    "paper over the problem",
+    "a quick workaround"
    ]
   },
   {
    "w": "roll it out",
    "pos": "phrasal verb",
-   "ipa": "/roʊl ɪt aʊt/",
-   "vi": "triển khai dần",
-   "explain": "Đưa một thay đổi lên môi trường thật, thường từng phần một.",
-   "example": "Let's roll it out to ten percent of users and watch the error rate.",
-   "exampleVi": "Mình triển khai cho mười phần trăm người dùng rồi theo dõi tỉ lệ lỗi.",
+   "ipa": "/roʊl ɪt ˈaʊt/",
+   "vi": "roll out, triển khai dần",
+   "explain": "Dạng gốc \"roll out\"; đưa thay đổi lên production từng bước, ví dụ một instance trước rồi mới tới toàn bộ.",
+   "example": "I'll open the PR today, and we can roll it out to one instance first.",
+   "exampleVi": "Hôm nay mình mở PR, rồi mình roll out lên một instance trước.",
    "collocations": [
-    "roll it out gradually",
-    "roll out to one region",
-    "rollout plan"
+    "roll out gradually",
+    "roll out to all users",
+    "a staged rollout"
    ]
   }
  ],

@@ -141,129 +141,227 @@
  ],
  "vocab": [
   {
-   "w": "Can everyone see my screen",
-   "pos": "sentence pattern",
+   "w": "instantly",
+   "pos": "adverb",
+   "ipa": "/ˈɪnstəntli/",
+   "vi": "ngay lập tức",
+   "explain": "Xảy ra không có độ trễ đáng kể; tính từ instant.",
+   "example": "I'll send a request from the console, and results should come back instantly.",
+   "exampleVi": "Mình sẽ gửi một request từ console, và kết quả sẽ trả về ngay lập tức.",
+   "collocations": [
+    "load instantly",
+    "instant results",
+    "almost instantly"
+   ]
+  },
+  {
+   "w": "rehearsing",
+   "pos": "verb",
+   "ipa": "/rɪˈhɜːrsɪŋ/",
+   "vi": "tập dượt",
+   "explain": "Luyện trước buổi thuyết trình hoặc demo; danh từ rehearsal.",
+   "example": "I think I hit our own rate limit while I was rehearsing.",
+   "exampleVi": "Chắc mình đụng phải giới hạn request của chính mình lúc tập dượt.",
+   "collocations": [
+    "rehearse a demo",
+    "a dry run",
+    "rehearsal"
+   ]
+  },
+  {
+   "w": "technically",
+   "pos": "adverb",
+   "ipa": "/ˈteknɪkli/",
+   "vi": "về mặt kỹ thuật",
+   "explain": "Đúng về lý thuyết hoặc theo định nghĩa, thường hơi đùa hoặc bào chữa.",
+   "example": "So, technically, the feature works.",
+   "exampleVi": "Vậy về mặt kỹ thuật thì tính năng chạy đúng.",
+   "collocations": [
+    "technically correct",
+    "technically speaking",
+    "technically possible"
+   ]
+  },
+  {
+   "w": "header",
+   "pos": "noun",
+   "ipa": "/ˈhedər/",
+   "vi": "header (phần đầu của HTTP request/response)",
+   "explain": "Thông tin kèm theo request hoặc response, như Retry-After hay Authorization.",
+   "example": "They get a 429 with a Retry-After header, which tells them how many seconds to wait.",
+   "exampleVi": "Họ nhận lỗi 429 kèm header Retry-After, cho biết phải chờ bao nhiêu giây.",
+   "collocations": [
+    "HTTP header",
+    "response header",
+    "add a header"
+   ]
+  },
+  {
+   "w": "roadmap",
+   "pos": "noun",
+   "ipa": "/ˈroʊdmæp/",
+   "vi": "roadmap, lộ trình phát triển sản phẩm",
+   "explain": "Kế hoạch các tính năng sẽ làm theo thời gian.",
+   "example": "That's out of scope for today, but it's on the roadmap for next quarter.",
+   "exampleVi": "Chuyện đó nằm ngoài phạm vi buổi hôm nay, nhưng nó có trong roadmap quý tới.",
+   "collocations": [
+    "on the roadmap",
+    "product roadmap",
+    "roadmap planning"
+   ]
+  },
+  {
+   "w": "recovery",
+   "pos": "noun",
+   "ipa": "/rɪˈkʌvəri/",
+   "vi": "cách gỡ tình huống, sự phục hồi",
+   "explain": "Nice recovery là khen ai đó xử lý tốt khi gặp sự cố; trong IT còn có disaster recovery.",
+   "example": "And nice recovery, by the way.",
+   "exampleVi": "Mà bạn xử lý tình huống hay lắm.",
+   "collocations": [
+    "nice recovery",
+    "disaster recovery",
+    "quick recovery"
+   ]
+  },
+  {
+   "w": "Can everyone see my screen?",
+   "pos": "expression",
    "ipa": "/kən ˈevriwʌn ˈsiː maɪ ˈskriːn/",
-   "vi": "mọi người thấy màn hình của tôi không",
-   "explain": "Câu hỏi quen thuộc khi bắt đầu chia sẻ màn hình trong họp online.",
-   "example": "Before we start, can everyone see my screen?",
-   "exampleVi": "Trước khi bắt đầu, mọi người thấy màn hình của mình không?",
+   "vi": "mọi người thấy màn hình của mình không?",
+   "explain": "Câu kiểm tra quen thuộc khi chia sẻ màn hình trong họp online.",
+   "example": "Can everyone see my screen?",
+   "exampleVi": "Mọi người thấy màn hình của mình không?",
    "collocations": [
     "share my screen",
     "stop sharing",
-    "can you see my screen?"
+    "Can you hear me?"
    ]
   },
   {
    "w": "you're on mute",
-   "pos": "phrase",
-   "ipa": "/jʊr ˈɑːn ˈmjuːt/",
+   "pos": "expression",
+   "ipa": "/jʊr ɑːn ˈmjuːt/",
    "vi": "bạn đang tắt mic",
-   "explain": "Nhắc người khác trong họp online rằng mic của họ đang tắt.",
-   "example": "Sorry to interrupt, but you're on mute.",
-   "exampleVi": "Xin lỗi chen ngang, nhưng bạn đang tắt mic.",
+   "explain": "Nhắc ai đó đang tắt tiếng mà vẫn nói; câu cực kỳ phổ biến trong họp online.",
+   "example": "And Tuan, you're on mute, by the way.",
+   "exampleVi": "À Tuấn ơi, bạn đang tắt mic đấy.",
    "collocations": [
-    "you're on mute",
-    "mute yourself",
-    "unmute"
+    "unmute yourself",
+    "go on mute",
+    "mute your mic"
    ]
   },
   {
    "w": "Bear with me",
-   "pos": "phrase",
-   "ipa": "/ˈber wɪð ˈmiː/",
-   "vi": "chờ tôi một chút",
-   "explain": "Xin người khác kiên nhẫn trong lúc mình xử lý việc gì đó.",
-   "example": "Bear with me, the file is still loading.",
-   "exampleVi": "Chờ mình chút nhé, file vẫn đang tải.",
+   "pos": "expression",
+   "ipa": "/ˈber wɪð miː/",
+   "vi": "chờ mình một chút",
+   "explain": "Xin người khác kiên nhẫn khi mình đang xử lý việc gì đó; bear đọc như bare.",
+   "example": "Bear with me.",
+   "exampleVi": "Mọi người chờ mình một chút.",
    "collocations": [
-    "bear with me",
+    "thanks for bearing with me",
     "bear with us",
-    "thanks for bearing with me"
+    "one moment"
    ]
   },
   {
-   "w": "It worked five minutes ago",
-   "pos": "phrase",
-   "ipa": "/ɪt ˈwɜːrkt ˈfaɪv ˈmɪnɪts əˈɡoʊ/",
-   "vi": "năm phút trước nó vẫn chạy mà",
-   "explain": "Câu than quen thuộc, nửa đùa nửa thật, khi thứ gì đó hỏng đúng lúc cần dùng.",
-   "example": "I don't understand why the build is red. It worked five minutes ago!",
-   "exampleVi": "Không hiểu sao build lại đỏ. Năm phút trước nó vẫn chạy mà!",
+   "w": "rate limit",
+   "pos": "collocation",
+   "ipa": "/ˈreɪt ˌlɪmɪt/",
+   "vi": "rate limit, giới hạn số request",
+   "explain": "Số request tối đa trong một khoảng thời gian; vượt quá sẽ nhận lỗi 429 Too Many Requests.",
+   "example": "I think I hit our own rate limit while I was rehearsing.",
+   "exampleVi": "Chắc mình đụng phải giới hạn request của chính mình lúc tập dượt.",
    "collocations": [
-    "it worked yesterday",
-    "it works on my machine",
-    "stopped working"
+    "hit the rate limit",
+    "rate limiting",
+    "per API key"
+   ]
+  },
+  {
+   "w": "get around it",
+   "pos": "phrasal verb",
+   "ipa": "/ˌɡet əˈraʊnd ɪt/",
+   "vi": "vượt qua, lách qua",
+   "explain": "Tìm cách tránh một trở ngại thay vì giải quyết trực tiếp.",
+   "example": "Can you get around it?",
+   "exampleVi": "Bạn có cách nào vượt qua không?",
+   "collocations": [
+    "get around a problem",
+    "a workaround",
+    "work around"
+   ]
+  },
+  {
+   "w": "there we go",
+   "pos": "expression",
+   "ipa": "/ˈðer wi ˌɡoʊ/",
+   "vi": "được rồi",
+   "explain": "Nói khi mọi thứ cuối cùng cũng chạy như ý.",
+   "example": "Okay, there we go.",
+   "exampleVi": "Rồi, được rồi.",
+   "collocations": [
+    "There you go.",
+    "Here we go.",
+    "That's it."
    ]
   },
   {
    "w": "Off the top of my head",
    "pos": "idiom",
    "ipa": "/ˌɔːf ðə ˈtɑːp əv maɪ ˈhed/",
-   "vi": "theo trí nhớ của tôi, nói nhanh thì",
-   "explain": "Trả lời ngay theo trí nhớ, không kiểm tra lại, nên có thể chưa chính xác.",
-   "example": "Off the top of my head, we have about forty services in production.",
-   "exampleVi": "Theo mình nhớ thì mình có khoảng bốn mươi service trên production.",
+   "vi": "theo mình nhớ thì",
+   "explain": "Trả lời nhanh theo trí nhớ, chưa kiểm tra lại.",
+   "example": "Off the top of my head, it's per API key, about a hundred a minute.",
+   "exampleVi": "Theo mình nhớ thì là theo API key, khoảng một trăm request mỗi phút.",
    "collocations": [
-    "off the top of my head",
-    "I can't remember off the top of my head",
-    "a rough answer"
+    "I don't know off the top of my head",
+    "roughly",
+    "if I remember right"
    ]
   },
   {
    "w": "Let me get back to you on",
    "pos": "sentence pattern",
-   "ipa": "/let miː ˌɡet ˈbæk tə juː ɑːn/",
-   "vi": "để tôi kiểm tra rồi báo lại về",
-   "explain": "Hẹn trả lời sau khi chưa chắc chắn, thay vì đoán bừa.",
-   "example": "Let me get back to you on the pricing after I talk to sales.",
-   "exampleVi": "Để mình nói chuyện với bên sales rồi báo lại bạn về giá.",
+   "ipa": "/let mi ˌɡet ˈbæk tə juː ɑːn/",
+   "vi": "để mình kiểm tra rồi báo lại về…",
+   "explain": "Cách chuyên nghiệp khi chưa có câu trả lời chính xác trong buổi họp.",
+   "example": "Let me get back to you on the exact number.",
+   "exampleVi": "Để mình kiểm tra con số chính xác rồi báo lại bạn.",
    "collocations": [
-    "get back to someone",
     "get back to you on that",
-    "follow up"
+    "follow up on",
+    "the exact number"
    ]
   },
   {
-   "w": "That's out of scope for today, but",
-   "pos": "sentence pattern",
-   "ipa": "/ˈðæts ˌaʊt əv ˈskoʊp fər təˈdeɪ bʌt/",
-   "vi": "chuyện đó nằm ngoài phạm vi hôm nay, nhưng",
-   "explain": "Lịch sự từ chối đi sâu vào một câu hỏi lạc đề, nhưng vẫn cho người hỏi một thông tin ngắn.",
-   "example": "That's out of scope for today, but I can share some links after the call.",
-   "exampleVi": "Chuyện đó nằm ngoài phạm vi hôm nay, nhưng sau buổi họp mình có thể gửi vài đường link.",
+   "w": "out of scope for today",
+   "pos": "phrase",
+   "ipa": "/ˌaʊt əv ˈskoʊp fər təˈdeɪ/",
+   "vi": "nằm ngoài phạm vi hôm nay",
+   "explain": "Lịch sự từ chối đi sâu vào câu hỏi không thuộc nội dung buổi họp.",
+   "example": "That's out of scope for today, but it's on the roadmap for next quarter.",
+   "exampleVi": "Chuyện đó nằm ngoài phạm vi buổi hôm nay, nhưng nó có trong roadmap quý tới.",
    "collocations": [
     "out of scope",
     "in scope",
-    "scope creep"
+    "for another time"
    ]
   },
   {
-   "w": "Does that answer your question",
-   "pos": "sentence pattern",
-   "ipa": "/dʌz ˈðæt ˈænsər jʊr ˈkwestʃən/",
-   "vi": "vậy đã trả lời được câu hỏi của bạn chưa",
-   "explain": "Hỏi lại để chắc người hỏi đã hài lòng với câu trả lời.",
-   "example": "We store the logs for thirty days. Does that answer your question?",
-   "exampleVi": "Tụi mình lưu log ba mươi ngày. Vậy đã trả lời được câu hỏi của bạn chưa?",
+   "w": "Does that answer your question?",
+   "pos": "expression",
+   "ipa": "/dʌz ðæt ˈænsər jʊr ˈkwestʃən/",
+   "vi": "vậy đã trả lời được câu hỏi chưa?",
+   "explain": "Kiểm tra người hỏi đã hài lòng với câu trả lời chưa.",
+   "example": "Does that answer your question?",
+   "exampleVi": "Vậy đã trả lời được câu hỏi chưa ạ?",
    "collocations": [
-    "does that answer your question?",
-    "does that make sense?",
+    "Does that help?",
+    "Any other questions?",
     "answer a question"
-   ]
-  },
-  {
-   "w": "rate limit",
-   "pos": "noun",
-   "ipa": "/ˈreɪt ˌlɪmɪt/",
-   "vi": "giới hạn số request",
-   "explain": "Số request tối đa một client được gửi trong một khoảng thời gian; vượt quá sẽ nhận lỗi 429.",
-   "example": "The public API has a rate limit of sixty requests per minute.",
-   "exampleVi": "API công khai có giới hạn sáu mươi request mỗi phút.",
-   "collocations": [
-    "hit the rate limit",
-    "rate limiter",
-    "raise the rate limit"
    ]
   }
  ],

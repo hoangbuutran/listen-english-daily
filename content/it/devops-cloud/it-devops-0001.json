@@ -115,129 +115,213 @@
  ],
  "vocab": [
   {
-   "w": "health check",
-   "pos": "noun phrase",
-   "ipa": "/ˈhelθ tʃek/",
-   "vi": "kiểm tra tình trạng hoạt động (của service/pod)",
-   "explain": "Hệ thống định kỳ gọi vào ứng dụng để xem nó còn chạy và sẵn sàng nhận request hay không.",
-   "example": "The load balancer stopped sending traffic to the server after three failed health checks.",
-   "exampleVi": "Load balancer ngừng gửi traffic tới server sau ba lần health check thất bại.",
+   "w": "affected",
+   "pos": "adjective",
+   "ipa": "/əˈfektɪd/",
+   "vi": "bị ảnh hưởng",
+   "explain": "Câu hỏi đầu tiên khi có sự cố là người dùng có bị ảnh hưởng không; động từ là \"affect\".",
+   "example": "Are customers affected?",
+   "exampleVi": "Khách hàng có bị ảnh hưởng không em?",
    "collocations": [
-    "fail a health check",
-    "pass a health check",
-    "health check endpoint"
+    "affected users",
+    "be affected by",
+    "badly affected"
    ]
   },
   {
    "w": "rollout",
    "pos": "noun",
    "ipa": "/ˈroʊlaʊt/",
-   "vi": "quá trình triển khai dần phiên bản mới",
-   "explain": "Rollout là việc thay thế dần các bản cũ bằng bản mới, thường từng nhóm nhỏ một.",
-   "example": "We paused the rollout when the error rate started to climb.",
-   "exampleVi": "Chúng tôi tạm dừng rollout khi tỉ lệ lỗi bắt đầu tăng.",
+   "vi": "rollout, quá trình triển khai dần bản mới",
+   "explain": "Bản mới thay dần các pod/server cũ; động từ là \"roll out\".",
+   "example": "The rollout is just stuck.",
+   "exampleVi": "Rollout chỉ đang bị kẹt thôi.",
    "collocations": [
-    "a gradual rollout",
-    "pause the rollout",
-    "the rollout is stuck"
+    "watch the rollout",
+    "gradual rollout",
+    "roll out a feature"
+   ]
+  },
+  {
+   "w": "investigate",
+   "pos": "verb",
+   "ipa": "/ɪnˈvestɪɡeɪt/",
+   "vi": "điều tra, tìm nguyên nhân",
+   "explain": "Tìm hiểu kỹ nguyên nhân lỗi; trang trọng hơn \"look into\".",
+   "example": "Let's roll back first and investigate afterwards.",
+   "exampleVi": "Rollback trước đã, rồi điều tra sau.",
+   "collocations": [
+    "investigate the issue",
+    "investigate the cause",
+    "still investigating"
+   ]
+  },
+  {
+   "w": "healthy",
+   "pos": "adjective",
+   "ipa": "/ˈhelθi/",
+   "vi": "healthy, đang chạy bình thường (qua health check)",
+   "explain": "Trong vận hành là pod/server vượt health check; trái nghĩa \"unhealthy\".",
+   "example": "We're back on version two point three, and all six pods are healthy.",
+   "exampleVi": "Đã quay về version 2.3, cả sáu pod đều healthy.",
+   "collocations": [
+    "healthy pods",
+    "mark as healthy",
+    "unhealthy instance"
+   ]
+  },
+  {
+   "w": "crashes",
+   "pos": "verb",
+   "ipa": "/ˈkræʃɪz/",
+   "vi": "bị crash, sập",
+   "explain": "\"Crash\" là chương trình đột ngột dừng vì lỗi; nghĩa thường là đâm xe, va chạm.",
+   "example": "The app crashes right at startup.",
+   "exampleVi": "App bị crash ngay lúc khởi động.",
+   "collocations": [
+    "crash at startup",
+    "keep crashing",
+    "crash report"
+   ]
+  },
+  {
+   "w": "blaming",
+   "pos": "verb",
+   "ipa": "/ˈbleɪmɪŋ/",
+   "vi": "đổ lỗi",
+   "explain": "\"Blame someone for something\"; văn hóa \"blameless post-mortem\" tập trung vào quy trình, không đổ lỗi người.",
+   "example": "Linh, don't worry, this isn't about blaming anyone.",
+   "exampleVi": "Linh, em đừng lo, chuyện này không phải để đổ lỗi cho ai cả.",
+   "collocations": [
+    "blame someone for",
+    "no blame",
+    "blameless post-mortem"
+   ]
+  },
+  {
+   "w": "redeploy",
+   "pos": "verb",
+   "ipa": "/ˌriːdɪˈplɔɪ/",
+   "vi": "deploy lại",
+   "explain": "Triển khai lại sau khi đã sửa lỗi hoặc cấu hình.",
+   "example": "For today, let's add the key to production and redeploy this afternoon.",
+   "exampleVi": "Còn hôm nay thì mình thêm key đó vào production rồi deploy lại chiều nay.",
+   "collocations": [
+    "redeploy the service",
+    "redeploy after the fix",
+    "trigger a redeploy"
+   ]
+  },
+  {
+   "w": "heads-up",
+   "pos": "expression",
+   "ipa": "/ˈhedz ʌp/",
+   "vi": "báo trước một chuyện, lưu ý nhé",
+   "explain": "Dùng để báo trước tin quan trọng cho đồng nghiệp; \"give someone a heads-up\".",
+   "example": "Sarah, heads-up.",
+   "exampleVi": "Chị Sarah, em báo chị một chuyện.",
+   "collocations": [
+    "give someone a heads-up",
+    "just a heads-up",
+    "thanks for the heads-up"
    ]
   },
   {
    "w": "roll back",
    "pos": "phrasal verb",
    "ipa": "/ˌroʊl ˈbæk/",
-   "vi": "quay về phiên bản trước (rollback)",
-   "explain": "Khi bản mới gặp lỗi, ta đưa hệ thống trở lại phiên bản ổn định gần nhất.",
-   "example": "If the migration fails, we can roll back to last night's release in two minutes.",
-   "exampleVi": "Nếu migration lỗi, mình có thể rollback về bản release tối qua trong hai phút.",
+   "vi": "rollback, quay lại bản trước",
+   "explain": "Đưa hệ thống về phiên bản ổn định trước đó; danh từ viết liền \"rollback\".",
+   "example": "Let's roll back first and investigate afterwards.",
+   "exampleVi": "Rollback trước đã, rồi điều tra sau.",
    "collocations": [
-    "roll back a release",
-    "roll back to the previous version",
-    "roll back the change"
-   ]
-  },
-  {
-   "w": "crash",
-   "pos": "verb",
-   "ipa": "/kræʃ/",
-   "vi": "bị sập, dừng đột ngột",
-   "explain": "Chương trình gặp lỗi nghiêm trọng và tự dừng chạy.",
-   "example": "The mobile app crashes whenever the user uploads a very large photo.",
-   "exampleVi": "App mobile bị crash mỗi khi người dùng tải lên một tấm ảnh quá lớn.",
-   "collocations": [
-    "crash at startup",
-    "crash on launch",
-    "keep crashing"
+    "roll back the release",
+    "roll back a migration",
+    "rollback plan"
    ]
   },
   {
    "w": "environment variable",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ɪnˈvaɪrənmənt ˈveriəbəl/",
-   "vi": "biến môi trường",
-   "explain": "Giá trị cấu hình được truyền vào ứng dụng từ bên ngoài code, khác nhau theo từng môi trường.",
-   "example": "Store the database password in an environment variable instead of hard-coding it.",
-   "exampleVi": "Hãy lưu mật khẩu database trong biến môi trường thay vì viết cứng trong code.",
+   "vi": "environment variable, biến môi trường",
+   "explain": "Giá trị cấu hình truyền vào app từ môi trường chạy (key, URL…), khác nhau giữa staging và production.",
+   "example": "I added a new environment variable for the payment gateway last week.",
+   "exampleVi": "Tuần trước em có thêm một environment variable mới cho payment gateway.",
    "collocations": [
     "set an environment variable",
-    "read an environment variable",
-    "a missing environment variable"
+    "missing environment variable",
+    "env var"
    ]
   },
   {
-   "w": "pipeline",
-   "pos": "noun",
-   "ipa": "/ˈpaɪplaɪn/",
-   "vi": "chuỗi các bước build, test, deploy tự động (CI/CD pipeline)",
-   "explain": "Pipeline tự động chạy các bước kiểm tra và triển khai mỗi khi có code mới.",
-   "example": "Our pipeline runs the unit tests and a security scan before every deploy.",
-   "exampleVi": "Pipeline của tụi mình chạy unit test và quét bảo mật trước mỗi lần deploy.",
+   "w": "That explains it",
+   "pos": "response",
+   "ipa": "/ˌðæt ɪkˈspleɪnz ɪt/",
+   "vi": "Vậy là rõ rồi",
+   "explain": "Nói khi vừa hiểu ra nguyên nhân của vấn đề.",
+   "example": "That explains it.",
+   "exampleVi": "Vậy là rõ rồi.",
    "collocations": [
-    "CI/CD pipeline",
-    "break the pipeline",
-    "add a step to the pipeline"
+    "that explains it",
+    "that makes sense",
+    "now it makes sense"
    ]
   },
   {
-   "w": "catch",
-   "pos": "verb",
-   "ipa": "/kætʃ/",
-   "vi": "phát hiện ra (lỗi) kịp thời",
-   "explain": "Nói về việc một bước kiểm tra phát hiện được lỗi trước khi nó gây hại.",
-   "example": "Good integration tests catch this kind of bug before customers ever see it.",
-   "exampleVi": "Integration test tốt sẽ phát hiện loại bug này trước khi khách hàng kịp thấy nó.",
+   "w": "pair with",
+   "pos": "phrasal verb",
+   "ipa": "/ˈper wɪð/",
+   "vi": "làm cùng (lập trình theo cặp)",
+   "explain": "Từ \"pair programming\": hai người cùng làm một việc, hay dùng để hỗ trợ người mới.",
+   "example": "Tuan, can you pair with Linh on that?",
+   "exampleVi": "Tuấn, em làm cùng Linh việc đó được không?",
    "collocations": [
-    "catch a bug",
-    "catch an error early",
-    "catch it in review"
+    "pair with someone",
+    "pair programming",
+    "pair on a task"
    ]
   },
   {
    "w": "post-mortem",
-   "pos": "noun",
-   "ipa": "/ˌpoʊstˈmɔːrtəm/",
-   "vi": "báo cáo phân tích sau sự cố",
-   "explain": "Tài liệu phân tích nguyên nhân sự cố và việc cần làm để nó không lặp lại, không nhằm đổ lỗi cá nhân.",
-   "example": "The post-mortem showed that the alert had been firing for an hour before anyone noticed.",
-   "exampleVi": "Bản post-mortem cho thấy alert đã kêu suốt một tiếng trước khi có người để ý.",
+   "pos": "collocation",
+   "ipa": "/ˌpoʊst ˈmɔːrtəm/",
+   "vi": "post-mortem, bản phân tích sau sự cố",
+   "explain": "Tài liệu ghi lại diễn biến, nguyên nhân và bài học sau incident; nghĩa gốc là khám nghiệm tử thi.",
+   "example": "I'll write up the post-mortem and schedule a review for Thursday.",
+   "exampleVi": "Chị sẽ viết post-mortem và lên lịch họp review vào thứ Năm.",
    "collocations": [
-    "write a post-mortem",
-    "a blameless post-mortem",
+    "write up a post-mortem",
+    "blameless post-mortem",
     "post-mortem review"
    ]
   },
   {
-   "w": "action item",
-   "pos": "noun phrase",
-   "ipa": "/ˈækʃən ˌaɪtəm/",
-   "vi": "đầu việc cần làm (sau cuộc họp)",
-   "explain": "Một việc cụ thể được giao cho một người, thường có hạn chót.",
-   "example": "Each action item from the retro needs an owner and a due date.",
-   "exampleVi": "Mỗi action item từ buổi retro cần có người phụ trách và hạn hoàn thành.",
+   "w": "action items",
+   "pos": "collocation",
+   "ipa": "/ˈækʃən ˌaɪtəmz/",
+   "vi": "action item, việc cần làm (có người phụ trách)",
+   "explain": "Các việc cụ thể rút ra sau họp, mỗi việc nên có owner và deadline.",
+   "example": "Let's list the action items, each with an owner.",
+   "exampleVi": "Mình liệt kê các action item, mỗi việc có một người phụ trách nhé.",
    "collocations": [
-    "assign an action item",
+    "list the action items",
     "follow up on action items",
-    "open action items"
+    "assign an owner"
+   ]
+  },
+  {
+   "w": "I'll take",
+   "pos": "sentence pattern",
+   "ipa": "/aɪl ˈteɪk/",
+   "vi": "em nhận (phần việc)…",
+   "explain": "\"I'll take + việc\" là cách chủ động nhận việc trong họp.",
+   "example": "I'll take the pipeline check.",
+   "exampleVi": "Em nhận phần kiểm tra trong pipeline.",
+   "collocations": [
+    "I'll take that one",
+    "I'll take care of it",
+    "can you take this?"
    ]
   }
  ],

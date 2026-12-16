@@ -152,135 +152,213 @@
  ],
  "vocab": [
   {
-   "w": "stack trace",
-   "pos": "noun phrase",
-   "ipa": "/ˈstæk treɪs/",
-   "vi": "stack trace, vết ngăn xếp lời gọi",
-   "explain": "Danh sách các method đang được gọi lúc exception xảy ra, rất hữu ích khi debug nhưng không được lộ cho client.",
-   "example": "The stack trace pointed straight at the date parser.",
-   "exampleVi": "Stack trace chỉ thẳng vào bộ parse ngày tháng.",
+   "w": "negative",
+   "pos": "adjective",
+   "ipa": "/ˈneɡətɪv/",
+   "vi": "âm (số nhỏ hơn 0)",
+   "explain": "Trong ngữ cảnh số liệu là \"số âm\"; nghĩa chung là \"tiêu cực\".",
+   "example": "A negative quantity gives a five hundred, and the body has the full stack trace, with our package names and the SQL.",
+   "exampleVi": "Gửi số lượng âm là nhận về lỗi 500, và body chứa nguyên stack trace, có cả tên package và câu SQL của mình.",
    "collocations": [
-    "print the stack trace",
-    "full stack trace",
-    "leak a stack trace"
+    "negative quantity",
+    "negative number",
+    "negative feedback"
    ]
   },
   {
-   "w": "That's the worst one",
-   "pos": "expression",
-   "ipa": "/ðæts ðə wɜːrst wʌn/",
-   "vi": "đó là cái tệ nhất",
-   "explain": "Câu nói tự nhiên để chỉ ra vấn đề nghiêm trọng nhất trong một loạt vấn đề.",
-   "example": "We found three security issues, and the open admin port? That's the worst one.",
-   "exampleVi": "Tụi mình tìm ra ba lỗi bảo mật, còn cái cổng admin bị mở à? Đó là cái tệ nhất.",
+   "w": "generic",
+   "pos": "adjective",
+   "ipa": "/dʒəˈnerɪk/",
+   "vi": "chung chung, không cụ thể",
+   "explain": "Lỗi generic không cho biết nguyên nhân cụ thể; trong Java, \"generics\" lại là kiểu tổng quát như List<T>.",
+   "example": "Nothing maps that, so it becomes a generic server error.",
+   "exampleVi": "Không có gì map exception đó, nên cuối cùng nó thành lỗi server chung chung.",
    "collocations": [
-    "that's the worst one by far",
-    "the worst one is"
+    "generic error",
+    "generic message",
+    "Java generics"
    ]
   },
   {
-   "w": "never got reverted",
-   "pos": "verb phrase",
-   "ipa": "/ˈnevər ɡɑːt rɪˈvɜːrtɪd/",
-   "vi": "không bao giờ được đổi lại như cũ",
-   "explain": "Dùng khi một thay đổi tạm thời (để debug, để thử) bị quên và vẫn nằm lại trên hệ thống.",
-   "example": "Someone turned on debug logging for a test, and it never got reverted.",
-   "exampleVi": "Có người bật debug log để thử, rồi không ai đổi lại cả.",
+   "w": "consistency",
+   "pos": "noun",
+   "ipa": "/kənˈsɪstənsi/",
+   "vi": "tính nhất quán",
+   "explain": "Mọi phần làm theo cùng một cách; tính từ \"consistent\".",
+   "example": "The rest are about consistency.",
+   "exampleVi": "Mấy bug còn lại là về tính nhất quán.",
    "collocations": [
-    "revert a change",
-    "get reverted quickly"
+    "data consistency",
+    "for consistency",
+    "consistent format"
    ]
   },
   {
-   "w": "fix that properly",
-   "pos": "verb phrase",
-   "ipa": "/fɪks ðæt ˈprɑːpərli/",
-   "vi": "sửa tận gốc cho đàng hoàng",
-   "explain": "Sửa đúng cách, giải quyết nguyên nhân thay vì chắp vá tạm thời.",
-   "example": "The workaround is fine for today, but we need to fix that properly next sprint.",
-   "exampleVi": "Cách tạm thời thì ổn cho hôm nay, nhưng sprint sau mình phải sửa tận gốc cho đàng hoàng.",
+   "w": "announce",
+   "pos": "verb",
+   "ipa": "/əˈnaʊns/",
+   "vi": "thông báo (chính thức, trước)",
+   "explain": "Báo cho mọi người biết một thay đổi hay quyết định, trang trọng hơn \"tell\".",
+   "example": "Problem Details lets us add extra properties, so we keep a code field for now and announce the change before removing anything.",
+   "exampleVi": "Problem Details cho phép thêm thuộc tính riêng, nên trước mắt mình giữ field code và thông báo thay đổi trước khi bỏ bất cứ thứ gì.",
    "collocations": [
-    "fix that properly later",
-    "time to fix that properly"
-   ]
-  },
-  {
-   "w": "rely on one shape",
-   "pos": "verb phrase",
-   "ipa": "/rɪˈlaɪ ɑːn wʌn ʃeɪp/",
-   "vi": "dựa vào một cấu trúc dữ liệu duy nhất",
-   "explain": "Client có thể yên tâm mọi response (ở đây là lỗi) đều có cùng một cấu trúc.",
-   "example": "If every list endpoint pages the same way, the frontend can rely on one shape.",
-   "exampleVi": "Nếu mọi endpoint danh sách phân trang giống nhau thì frontend có thể dựa vào một cấu trúc duy nhất.",
-   "collocations": [
-    "rely on the format",
-    "one shape for all errors"
-   ]
-  },
-  {
-   "w": "Wouldn't that break",
-   "pos": "sentence pattern",
-   "ipa": "/ˈwʊdənt ðæt breɪk/",
-   "vi": "như vậy có làm hỏng … không?",
-   "explain": "Mẫu câu lịch sự để phản biện, nêu lo ngại một thay đổi sẽ làm hỏng thứ khác.",
-   "example": "Wouldn't that break the old clients that still send the date as a string?",
-   "exampleVi": "Như vậy có làm hỏng mấy client cũ vẫn gửi ngày dạng chuỗi không?",
-   "collocations": [
-    "wouldn't that break existing clients",
-    "wouldn't that break the build"
-   ]
-  },
-  {
-   "w": "announce the change",
-   "pos": "verb phrase",
-   "ipa": "/əˈnaʊns ðə tʃeɪndʒ/",
-   "vi": "thông báo trước về thay đổi",
-   "explain": "Báo cho người dùng API hoặc các team liên quan biết trước khi thay đổi hay bỏ một thứ gì đó.",
-   "example": "Let's announce the change in the partner newsletter a month before the cut-over.",
-   "exampleVi": "Mình thông báo thay đổi trong bản tin gửi đối tác một tháng trước khi chuyển đổi nhé.",
-   "collocations": [
-    "announce the change early",
-    "announce a breaking change"
+    "announce the change",
+    "announce a release",
+    "an announcement"
    ]
   },
   {
    "w": "internals",
    "pos": "noun",
    "ipa": "/ɪnˈtɜːrnəlz/",
-   "vi": "chi tiết nội bộ",
-   "explain": "Những chi tiết bên trong hệ thống như tên class, câu SQL, không nên lộ ra bên ngoài.",
-   "example": "Error messages for customers shouldn't reveal any internals of the system.",
-   "exampleVi": "Thông báo lỗi cho khách hàng không nên để lộ chi tiết nội bộ nào của hệ thống.",
+   "vi": "chi tiết nội bộ (cách hệ thống hoạt động bên trong)",
+   "explain": "Thông tin như tên package, câu SQL, stack trace không nên lộ ra cho client.",
+   "example": "I don't want to see internals in a response again.",
+   "exampleVi": "Mình không muốn thấy chi tiết nội bộ trong response nữa.",
    "collocations": [
     "expose internals",
-    "leak internals",
-    "hide the internals"
+    "JVM internals",
+    "internal details"
    ]
   },
   {
-   "w": "trace ID",
-   "pos": "noun phrase",
-   "ipa": "/ˈtreɪs aɪˌdiː/",
-   "vi": "trace ID, mã truy vết",
-   "explain": "Mã duy nhất gắn với một request, giúp tìm đúng log của request đó.",
-   "example": "Support asked the customer for the trace ID shown on the error page.",
-   "exampleVi": "Bộ phận hỗ trợ hỏi khách mã truy vết hiển thị trên trang lỗi.",
+   "w": "revert",
+   "pos": "verb",
+   "ipa": "/rɪˈvɜːrt/",
+   "vi": "revert, đổi lại như cũ",
+   "explain": "Quay về trạng thái hoặc commit trước; \"git revert\" tạo commit đảo ngược thay đổi.",
+   "example": "So: revert the stack trace setting today as a hotfix, then one advice, Problem Details, and a test per error case.",
+   "exampleVi": "Vậy chốt: hôm nay revert cấu hình stack trace như một hotfix, sau đó là một advice dùng chung, Problem Details, và mỗi trường hợp lỗi một test.",
    "collocations": [
-    "include a trace ID",
-    "search by trace ID"
+    "revert the change",
+    "revert a commit",
+    "never got reverted"
    ]
   },
   {
-   "w": "field errors",
-   "pos": "noun phrase",
-   "ipa": "/ˈfiːld ˌerərz/",
-   "vi": "lỗi theo từng field",
-   "explain": "Danh sách lỗi validation gắn với từng field của request.",
-   "example": "The form highlights every input that has field errors.",
-   "exampleVi": "Form tô sáng mọi ô nhập có lỗi theo field.",
+   "w": "checklist",
+   "pos": "noun",
+   "ipa": "/ˈtʃeklɪst/",
+   "vi": "danh sách kiểm tra",
+   "explain": "Danh sách các mục cần kiểm tra lần lượt, đánh dấu khi xong.",
+   "example": "I'll turn my six bugs into one test checklist and verify everything on staging once it's merged.",
+   "exampleVi": "Mình sẽ gộp sáu bug thành một checklist test và kiểm tra lại tất cả trên staging sau khi merge.",
    "collocations": [
-    "return field errors",
-    "list of field errors"
+    "test checklist",
+    "release checklist",
+    "go through the checklist"
+   ]
+  },
+  {
+   "w": "thanks for joining",
+   "pos": "expression",
+   "ipa": "/ˈθæŋks fər ˈdʒɔɪnɪŋ/",
+   "vi": "cảm ơn đã vào họp",
+   "explain": "Câu mở đầu cuộc họp lịch sự, rất phổ biến trong họp online.",
+   "example": "Chris, Trang, thanks for joining.",
+   "exampleVi": "Chris, Trang, cảm ơn hai bạn đã vào họp.",
+   "collocations": [
+    "thanks for coming",
+    "thanks for your time",
+    "thanks for joining us"
+   ]
+  },
+  {
+   "w": "that's the worst one",
+   "pos": "expression",
+   "ipa": "/ðæts ðə ˈwɜːrst wʌn/",
+   "vi": "đó là cái tệ nhất",
+   "explain": "Dùng khi xếp hạng mức nghiêm trọng của các vấn đề.",
+   "example": "That's the worst one.",
+   "exampleVi": "Đó là cái tệ nhất.",
+   "collocations": [
+    "the worst part",
+    "the worst case",
+    "the most serious one"
+   ]
+  },
+  {
+   "w": "lives in",
+   "pos": "phrase",
+   "ipa": "/lɪvz ɪn/",
+   "vi": "nằm ở (đoạn code, module nào)",
+   "explain": "Cách nói thân mật của dev: logic hay dữ liệu \"lives in\" một chỗ nghĩa là được đặt ở đó.",
+   "example": "It is, but the quantity check lives in the service and throws an illegal argument exception.",
+   "exampleVi": "Có, nhưng phần kiểm tra số lượng nằm trong service, và nó ném IllegalArgumentException.",
+   "collocations": [
+    "lives in the service",
+    "where does it live",
+    "live in the database"
+   ]
+  },
+  {
+   "w": "fix that properly",
+   "pos": "collocation",
+   "ipa": "/ˈfɪks ðæt ˈprɑːpərli/",
+   "vi": "sửa tận gốc cho đàng hoàng",
+   "explain": "\"Properly\" nhấn mạnh sửa đúng cách, khác với vá tạm (quick fix, workaround).",
+   "example": "Let's fix that properly once, instead of six times.",
+   "exampleVi": "Mình sửa tận gốc một lần cho đàng hoàng, thay vì sửa sáu lần.",
+   "collocations": [
+    "fix it properly",
+    "do it properly",
+    "a proper fix"
+   ]
+  },
+  {
+   "w": "built in",
+   "pos": "phrase",
+   "ipa": "/ˌbɪlt ˈɪn/",
+   "vi": "có sẵn (trong framework, sản phẩm)",
+   "explain": "Không cần cài hay tự viết thêm; khi đứng trước danh từ viết \"built-in feature\".",
+   "example": "It's built in since Spring Framework six, and the content type is application problem plus JSON.",
+   "exampleVi": "Nó có sẵn từ Spring Framework 6, và content type là application/problem+json.",
+   "collocations": [
+    "built-in support",
+    "built into the framework",
+    "built-in feature"
+   ]
+  },
+  {
+   "w": "rely on",
+   "pos": "phrasal verb",
+   "ipa": "/rɪˈlaɪ ɑːn/",
+   "vi": "dựa vào, tin cậy vào",
+   "explain": "Phụ thuộc vào một thứ vì tin nó ổn định, đúng.",
+   "example": "Clients can rely on one shape.",
+   "exampleVi": "Client có thể dựa vào một cấu trúc duy nhất.",
+   "collocations": [
+    "rely on the format",
+    "rely on each other",
+    "reliable"
+   ]
+  },
+  {
+   "w": "wouldn't that break",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwʊdənt ðæt ˈbreɪk/",
+   "vi": "như vậy có làm hỏng … không",
+   "explain": "Mẫu \"Wouldn't that + động từ…?\" để nêu lo ngại một cách lịch sự, mang tính hỏi lại.",
+   "example": "Wouldn't that break the mobile app?",
+   "exampleVi": "Như vậy có làm hỏng app mobile không?",
+   "collocations": [
+    "wouldn't that cause",
+    "wouldn't that slow down",
+    "would that break"
+   ]
+  },
+  {
+   "w": "good point",
+   "pos": "response",
+   "ipa": "/ˌɡʊd ˈpɔɪnt/",
+   "vi": "ý hay đấy",
+   "explain": "Câu đáp ghi nhận ý kiến đúng của người khác, thường kèm cách xử lý ngay sau đó.",
+   "example": "Good point.",
+   "exampleVi": "Ý hay đấy.",
+   "collocations": [
+    "that's a good point",
+    "fair point",
+    "you have a point"
    ]
   }
  ],

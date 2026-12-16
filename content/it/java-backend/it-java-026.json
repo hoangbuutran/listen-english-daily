@@ -136,30 +136,30 @@
  "vocab": [
   {
    "w": "flagged",
-   "pos": "verb (past)",
+   "pos": "verb",
    "ipa": "/flæɡd/",
    "vi": "báo lên, đánh dấu là có vấn đề",
-   "explain": "Chỉ ra một điều bất thường để người khác chú ý và xử lý.",
-   "example": "The fraud system flagged three orders from the same card within a minute.",
-   "exampleVi": "Hệ thống chống gian lận đã đánh dấu ba order từ cùng một thẻ trong vòng một phút.",
+   "explain": "'flag' nghĩa là chỉ ra một vấn đề để người khác chú ý; hay dùng trong công việc: flag an issue, flag a risk.",
+   "example": "Khoa, finance flagged forty-two double charges from Saturday.",
+   "exampleVi": "Khoa, bên tài chính báo có bốn mươi hai giao dịch bị trừ tiền hai lần hôm thứ Bảy.",
    "collocations": [
     "flag an issue",
-    "flagged for review",
-    "get flagged by"
+    "flag a risk early",
+    "flagged for review"
    ]
   },
   {
-   "w": "double charges",
-   "pos": "noun phrase",
-   "ipa": "/ˈdʌbəl ˈtʃɑːrdʒɪz/",
-   "vi": "trừ tiền hai lần",
-   "explain": "Lỗi khiến khách hàng bị thu tiền hai lần cho cùng một giao dịch.",
-   "example": "Support refunded every customer who reported double charges last week.",
-   "exampleVi": "Bộ phận support đã hoàn tiền cho mọi khách báo bị trừ tiền hai lần tuần trước.",
+   "w": "meanwhile",
+   "pos": "adverb",
+   "ipa": "/ˈmiːnwaɪl/",
+   "vi": "trong lúc đó",
+   "explain": "Nối hai việc xảy ra cùng lúc; cũng dùng để chuyển sang ý đối lập ('trong khi đó').",
+   "example": "Meanwhile the first request was still running, so both charges succeeded.",
+   "exampleVi": "Trong lúc đó request đầu tiên vẫn đang chạy, nên cả hai lần trừ tiền đều thành công.",
    "collocations": [
-    "prevent double charges",
-    "refund double charges",
-    "a wave of double charges"
+    "meanwhile, in production",
+    "in the meantime",
+    "meanwhile the job kept running"
    ]
   },
   {
@@ -167,97 +167,181 @@
    "pos": "adjective",
    "ipa": "/ləˈdʒɪtəmət/",
    "vi": "hợp lệ, chính đáng",
-   "explain": "Đúng quy tắc và có lý do hợp lý, không phải lỗi hay gian lận.",
-   "example": "A spike at midnight can be legitimate traffic from a scheduled promotion.",
-   "exampleVi": "Lưu lượng tăng vọt lúc nửa đêm có thể là traffic hợp lệ từ một chương trình khuyến mãi định sẵn.",
+   "explain": "Dùng để phân biệt hành động có lý do chính đáng với lỗi hay gian lận; trang trọng hơn 'valid' khi nói về ý định.",
+   "example": "And a declined card followed by another card is a legitimate new attempt.",
+   "exampleVi": "Còn thẻ bị từ chối rồi đổi sang thẻ khác là một lần thử mới hoàn toàn hợp lệ.",
    "collocations": [
     "a legitimate request",
     "legitimate traffic",
-    "a legitimate use case"
+    "a legitimate concern"
    ]
   },
   {
-   "w": "memory pressure",
-   "pos": "noun phrase",
-   "ipa": "/ˈmeməri ˈpreʃər/",
-   "vi": "tình trạng thiếu bộ nhớ",
-   "explain": "Khi bộ nhớ gần đầy, hệ thống phải xóa bớt dữ liệu hoặc chạy chậm lại.",
-   "example": "Under memory pressure, the cache started dropping the oldest sessions.",
-   "exampleVi": "Khi thiếu bộ nhớ, cache bắt đầu xóa những session cũ nhất.",
+   "w": "evicts",
+   "pos": "verb",
+   "ipa": "/ɪˈvɪkts/",
+   "vi": "evict, đẩy (key) ra khỏi cache",
+   "explain": "Nghĩa gốc là đuổi người thuê nhà; trong cache/Redis là tự xóa dữ liệu khi hết bộ nhớ hoặc hết hạn. Động từ gốc 'evict'.",
+   "example": "If Redis evicts a key under memory pressure, we're back to double charges.",
+   "exampleVi": "Nếu Redis evict mất một key khi thiếu bộ nhớ, mình lại quay về chuyện trừ tiền hai lần.",
    "collocations": [
-    "under memory pressure",
-    "high memory pressure",
-    "relieve memory pressure"
+    "evict a key",
+    "eviction policy",
+    "evict from the cache"
    ]
   },
   {
-   "w": "unique constraint",
-   "pos": "noun phrase",
-   "ipa": "/juːˈniːk kənˈstreɪnt/",
-   "vi": "unique constraint, ràng buộc duy nhất",
-   "explain": "Quy tắc trong database không cho phép hai dòng có cùng giá trị trên một hoặc nhiều cột.",
-   "example": "A unique constraint on the email column stops duplicate sign-ups.",
-   "exampleVi": "Unique constraint trên cột email chặn việc đăng ký trùng.",
+   "w": "concurrent",
+   "pos": "adjective",
+   "ipa": "/kənˈkɜːrənt/",
+   "vi": "chạy song song, đồng thời",
+   "explain": "Chỉ các request/luồng xử lý cùng một lúc; danh từ là 'concurrency'.",
+   "example": "Otherwise a concurrent duplicate can't see it yet.",
+   "exampleVi": "Nếu không, một request trùng chạy song song sẽ chưa thấy được nó.",
    "collocations": [
-    "add a unique constraint",
-    "violate a unique constraint",
-    "a unique constraint on"
+    "concurrent requests",
+    "concurrent users",
+    "handle concurrency"
    ]
   },
   {
    "w": "replay",
    "pos": "verb",
    "ipa": "/ˌriːˈpleɪ/",
-   "vi": "trả lại, phát lại",
-   "explain": "Gửi lại đúng kết quả đã lưu từ lần xử lý trước thay vì chạy lại logic.",
-   "example": "The service can replay the saved response if the client retries.",
-   "exampleVi": "Service có thể trả lại response đã lưu nếu client retry.",
+   "vi": "trả lại y nguyên (response đã lưu)",
+   "explain": "Nghĩa thường là phát lại (video, trận đấu); trong idempotency là trả lại đúng response cũ cho request trùng.",
+   "example": "If it's finished, we replay the stored response exactly.",
+   "exampleVi": "Nếu xong rồi thì mình trả lại y nguyên response đã lưu.",
    "collocations": [
-    "replay a response",
+    "replay the response",
     "replay events",
-    "safe to replay"
+    "watch the replay"
    ]
   },
   {
-   "w": "smells like",
-   "pos": "verb phrase",
-   "ipa": "/smelz laɪk/",
-   "vi": "nghe có mùi, có vẻ là",
-   "explain": "Có dấu hiệu cho thấy đó là một vấn đề, dù chưa chắc chắn.",
-   "example": "A class with forty methods smells like it's doing too much.",
-   "exampleVi": "Một class có bốn mươi method nghe có mùi là đang ôm quá nhiều việc.",
+   "w": "deduplicate",
+   "pos": "verb",
+   "ipa": "/diːˈduːplɪkeɪt/",
+   "vi": "loại trùng, khử trùng lặp",
+   "explain": "Bỏ các bản ghi hay request bị lặp để chỉ xử lý một lần; hay viết tắt 'dedupe'.",
+   "example": "They deduplicate on their side, so a retried charge returns the original one.",
+   "exampleVi": "Họ tự loại trùng ở phía họ, nên lần trừ tiền được retry sẽ trả về giao dịch gốc.",
    "collocations": [
-    "smells like a bug",
-    "smells like a race condition",
-    "something smells wrong"
-   ]
-  },
-  {
-   "w": "fingerprint",
-   "pos": "noun",
-   "ipa": "/ˈfɪŋɡərprɪnt/",
-   "vi": "dấu vân tay, mã nhận dạng của dữ liệu",
-   "explain": "Giá trị hash đại diện cho nội dung request, dùng để kiểm tra hai request có giống nhau không.",
-   "example": "We compare the fingerprint of each upload to skip files we already have.",
-   "exampleVi": "Tụi mình so sánh fingerprint của mỗi file upload để bỏ qua những file đã có.",
-   "collocations": [
-    "a request fingerprint",
-    "compute a fingerprint",
-    "the fingerprint doesn't match"
+    "deduplicate messages",
+    "deduplicate records",
+    "dedupe by key"
    ]
   },
   {
    "w": "purge",
    "pos": "verb",
-   "ipa": "/pɝːdʒ/",
-   "vi": "xóa sạch, dọn bỏ",
-   "explain": "Xóa hẳn dữ liệu cũ hoặc không còn cần thiết.",
-   "example": "The job purges audit rows older than two years every Sunday.",
-   "exampleVi": "Job đó xóa các dòng audit cũ hơn hai năm vào mỗi Chủ nhật.",
+   "ipa": "/pɜːrdʒ/",
+   "vi": "purge, xóa sạch (dữ liệu cũ)",
+   "explain": "Xóa hẳn và triệt để, thường theo lịch; mạnh hơn 'delete' hay 'clean up'.",
+   "example": "A nightly job can purge older rows, and we'll state that window in the API docs.",
+   "exampleVi": "Một job chạy ban đêm có thể purge các dòng cũ hơn, và mình sẽ ghi rõ khoảng thời gian đó trong tài liệu API.",
    "collocations": [
-    "purge old records",
+    "purge old rows",
     "purge the cache",
-    "purge expired keys"
+    "a nightly purge job"
+   ]
+  },
+  {
+   "w": "double charges",
+   "pos": "collocation",
+   "ipa": "/ˈdʌbəl ˈtʃɑːrdʒɪz/",
+   "vi": "trừ tiền hai lần",
+   "explain": "Lỗi thanh toán khi khách bị tính tiền hai lần cho cùng một giao dịch; động từ là 'double-charge'.",
+   "example": "If Redis evicts a key under memory pressure, we're back to double charges.",
+   "exampleVi": "Nếu Redis evict mất một key khi thiếu bộ nhớ, mình lại quay về chuyện trừ tiền hai lần.",
+   "collocations": [
+    "prevent double charges",
+    "double-charge a customer",
+    "refund a double charge"
+   ]
+  },
+  {
+   "w": "I'd rather",
+   "pos": "sentence pattern",
+   "ipa": "/aɪd ˈræðər/",
+   "vi": "mình muốn ... hơn",
+   "explain": "Cách nói lịch sự để đề xuất lựa chọn khác: I'd rather + động từ nguyên mẫu.",
+   "example": "I'd rather use Postgres, next to the payments.",
+   "exampleVi": "Chị muốn dùng Postgres, nằm cạnh dữ liệu payment hơn.",
+   "collocations": [
+    "I'd rather not",
+    "I'd rather keep it simple",
+    "I'd rather wait"
+   ]
+  },
+  {
+   "w": "memory pressure",
+   "pos": "collocation",
+   "ipa": "/ˈmeməri ˈpreʃər/",
+   "vi": "tình trạng thiếu bộ nhớ",
+   "explain": "Khi hệ thống gần hết RAM, cache bắt đầu xóa bớt dữ liệu hoặc ứng dụng chậm lại.",
+   "example": "If Redis evicts a key under memory pressure, we're back to double charges.",
+   "exampleVi": "Nếu Redis evict mất một key khi thiếu bộ nhớ, mình lại quay về chuyện trừ tiền hai lần.",
+   "collocations": [
+    "under memory pressure",
+    "reduce memory pressure",
+    "high memory usage"
+   ]
+  },
+  {
+   "w": "unique constraint",
+   "pos": "collocation",
+   "ipa": "/juːˈniːk kənˈstreɪnt/",
+   "vi": "unique constraint, ràng buộc không cho trùng giá trị",
+   "explain": "Ràng buộc ở database bảo đảm không có hai dòng cùng giá trị trên các cột đã chọn.",
+   "example": "So an idempotency table with a unique constraint on merchant ID and key.",
+   "exampleVi": "Vậy là một bảng idempotency với unique constraint trên merchant ID và key.",
+   "collocations": [
+    "add a unique constraint",
+    "violate a unique constraint",
+    "a unique index"
+   ]
+  },
+  {
+   "w": "in progress",
+   "pos": "collocation",
+   "ipa": "/ɪn ˈprɑːɡres/",
+   "vi": "đang xử lý, đang diễn ra",
+   "explain": "Trạng thái việc đã bắt đầu nhưng chưa xong; rất hay gặp trong ticket và trạng thái job.",
+   "example": "If the original is still in progress, a four oh nine, and the app retries a bit later.",
+   "exampleVi": "Nếu request gốc vẫn đang xử lý thì trả bốn không chín, và app sẽ retry sau một chút.",
+   "collocations": [
+    "work in progress",
+    "still in progress",
+    "mark as in progress"
+   ]
+  },
+  {
+   "w": "smells like",
+   "pos": "expression",
+   "ipa": "/smelz laɪk/",
+   "vi": "nghe có mùi, có vẻ là",
+   "explain": "Khẩu ngữ để nói điều gì gợi ý một vấn đề; dev hay dùng 'code smell' cho code có dấu hiệu xấu.",
+   "example": "That smells like a client bug, or something worse.",
+   "exampleVi": "Nghe có mùi bug phía client, hoặc tệ hơn thế.",
+   "collocations": [
+    "smells like a bug",
+    "a code smell",
+    "something smells off"
+   ]
+  },
+  {
+   "w": "design doc",
+   "pos": "collocation",
+   "ipa": "/dɪˈzaɪn dɑːk/",
+   "vi": "design doc, tài liệu thiết kế",
+   "explain": "Tài liệu mô tả giải pháp kỹ thuật để team review trước khi làm; 'draft' là viết bản nháp.",
+   "example": "I'll draft the design doc today, and ask the mobile team to start sending keys in their next release.",
+   "exampleVi": "Hôm nay em sẽ viết bản nháp design doc, và nhờ team mobile bắt đầu gửi key từ bản release tới.",
+   "collocations": [
+    "draft a design doc",
+    "review the design doc",
+    "write up a proposal"
    ]
   }
  ],

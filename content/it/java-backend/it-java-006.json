@@ -130,16 +130,17 @@
  ],
  "vocab": [
   {
-   "w": "went down",
-   "pos": "phrasal verb",
-   "ipa": "/went daʊn/",
-   "vi": "bị sập, ngừng hoạt động",
-   "explain": "Hệ thống hoặc service ngừng phục vụ người dùng.",
-   "example": "The login page went down for ten minutes during the database failover.",
-   "exampleVi": "Trang đăng nhập bị sập mười phút trong lúc database failover.",
+   "w": "executor",
+   "pos": "noun",
+   "ipa": "/ɪɡˈzekjətər/",
+   "vi": "executor (đối tượng quản lý và chạy task trên các thread)",
+   "explain": "Trong Java, ExecutorService nhận task và giao cho thread pool chạy; nghĩa pháp lý là \"người thi hành di chúc\".",
+   "example": "Let me guess: the executor is newCachedThreadPool.",
+   "exampleVi": "Để chị đoán: executor là newCachedThreadPool đúng không?",
    "collocations": [
-    "the site went down",
-    "go down hard"
+    "executor service",
+    "thread pool executor",
+    "submit to the executor"
    ]
   },
   {
@@ -147,107 +148,194 @@
    "pos": "adjective",
    "ipa": "/ˈaɪdəl/",
    "vi": "đang rảnh, không làm gì",
-   "explain": "Thread hay kết nối đang tồn tại nhưng không xử lý việc gì.",
-   "example": "Idle connections are closed after thirty seconds to save resources.",
-   "exampleVi": "Các kết nối rảnh sẽ bị đóng sau ba mươi giây để tiết kiệm tài nguyên.",
+   "explain": "Dùng cho thread, máy, người đang không có việc; \"idle time\" là thời gian chết.",
+   "example": "Every report request submits a task, and if no thread is idle, the pool just creates another one.",
+   "exampleVi": "Mỗi request báo cáo submit một task, nếu không có thread nào rảnh thì pool cứ thế tạo thêm.",
    "collocations": [
     "idle thread",
-    "idle timeout",
+    "idle connection",
     "sit idle"
    ]
   },
   {
-   "w": "upper limit",
-   "pos": "noun phrase",
-   "ipa": "/ˈʌpər ˈlɪmɪt/",
-   "vi": "giới hạn trên",
-   "explain": "Mức tối đa mà một giá trị không được vượt qua.",
-   "example": "Set an upper limit on retries, or one bad message can loop forever.",
-   "exampleVi": "Hãy đặt giới hạn trên cho số lần retry, không thì một message lỗi có thể lặp mãi.",
+   "w": "queue",
+   "pos": "noun",
+   "ipa": "/kjuː/",
+   "vi": "queue, hàng đợi",
+   "explain": "Nơi task nằm chờ tới lượt xử lý; Anh-Anh còn dùng \"queue\" cho hàng người xếp hàng.",
+   "example": "The fixed pool sits on an unbounded queue.",
+   "exampleVi": "Fixed pool dùng một queue không giới hạn.",
    "collocations": [
-    "set an upper limit",
-    "hard upper limit"
+    "unbounded queue",
+    "queue size",
+    "message queue"
    ]
   },
   {
-   "w": "pile up",
-   "pos": "phrasal verb",
-   "ipa": "/paɪl ʌp/",
-   "vi": "dồn đống, ùn lại",
-   "explain": "Công việc hoặc request tích tụ nhanh hơn tốc độ được xử lý.",
-   "example": "When the database slows down, requests pile up in the web tier.",
-   "exampleVi": "Khi database chậm lại, request dồn đống ở tầng web.",
+   "w": "reject",
+   "pos": "verb",
+   "ipa": "/rɪˈdʒekt/",
+   "vi": "từ chối (không nhận thêm việc)",
+   "explain": "Dùng cho request, đề xuất, đơn xin; danh từ là \"rejection\".",
+   "example": "Beyond that, we reject new work instead of accepting jobs we can't finish.",
+   "exampleVi": "Quá mức đó thì mình từ chối việc mới, thay vì nhận những job mà mình không làm xong nổi.",
    "collocations": [
-    "tasks pile up",
-    "messages pile up",
-    "let work pile up"
-   ]
-  },
-  {
-   "w": "bounded queue",
-   "pos": "noun phrase",
-   "ipa": "/ˈbaʊndɪd kjuː/",
-   "vi": "hàng đợi có giới hạn",
-   "explain": "Queue có sức chứa tối đa; khi đầy thì việc mới bị từ chối hoặc phải chờ.",
-   "example": "A bounded queue protects the service from accepting more work than it can handle.",
-   "exampleVi": "Bounded queue giúp service không nhận nhiều việc hơn mức nó xử lý được.",
-   "collocations": [
-    "use a bounded queue",
-    "queue capacity",
-    "unbounded queue"
-   ]
-  },
-  {
-   "w": "tie up",
-   "pos": "phrasal verb",
-   "ipa": "/taɪ ʌp/",
-   "vi": "chiếm giữ, làm kẹt (tài nguyên)",
-   "explain": "Khiến một tài nguyên bị bận và không dùng cho việc khác được.",
-   "example": "Long uploads can tie up every worker in the pool.",
-   "exampleVi": "Các lần upload dài có thể chiếm hết mọi worker trong pool.",
-   "collocations": [
-    "tie up a thread",
-    "tie up resources",
-    "tied up waiting"
-   ]
-  },
-  {
-   "w": "fail fast",
-   "pos": "verb phrase",
-   "ipa": "/feɪl fæst/",
-   "vi": "báo lỗi sớm, thất bại nhanh",
-   "explain": "Từ chối hoặc báo lỗi ngay khi biết không làm được, thay vì để người dùng chờ lâu.",
-   "example": "The client should fail fast when the downstream service is unavailable.",
-   "exampleVi": "Client nên báo lỗi ngay khi service phía sau không sẵn sàng.",
-   "collocations": [
-    "fail fast and clearly",
-    "fail-fast behavior"
+    "reject the request",
+    "reject new work",
+    "rejected task"
    ]
   },
   {
    "w": "CPU-bound",
    "pos": "adjective",
-   "ipa": "/ˌsiːpiːˈjuː baʊnd/",
-   "vi": "nặng về CPU",
-   "explain": "Công việc bị giới hạn bởi sức tính toán của CPU, không phải do chờ I/O.",
-   "example": "Image resizing is CPU-bound, so more threads than cores won't help.",
-   "exampleVi": "Resize ảnh là việc nặng CPU, nên nhiều thread hơn số core cũng chẳng giúp gì.",
+   "ipa": "/ˌsiː piː ˈjuː baʊnd/",
+   "vi": "CPU-bound, nặng về tính toán CPU",
+   "explain": "Việc bị giới hạn bởi tốc độ CPU; đối lập với \"I/O-bound\" là việc chủ yếu chờ đọc ghi, mạng.",
+   "example": "This work is CPU-bound, so they wouldn't add any throughput.",
+   "exampleVi": "Việc này là CPU-bound, nên chẳng tăng được throughput.",
    "collocations": [
     "CPU-bound work",
-    "I/O-bound",
-    "CPU-bound task"
+    "I/O-bound task",
+    "memory-bound"
+   ]
+  },
+  {
+   "w": "expose",
+   "pos": "verb",
+   "ipa": "/ɪkˈspoʊz/",
+   "vi": "đưa ra ngoài, công khai (số liệu, API) để hệ thống khác đọc",
+   "explain": "Trong IT là cho phép bên ngoài truy cập metrics, API, port; nghĩa thường ngày là \"phơi bày, để lộ\".",
+   "example": "I'll expose queue size and active thread count as metrics, and alert when the queue stays above eighty percent.",
+   "exampleVi": "Em sẽ đưa kích thước queue và số thread đang chạy ra metrics, và alert khi queue nằm trên tám mươi phần trăm một thời gian.",
+   "collocations": [
+    "expose metrics",
+    "expose an API",
+    "expose a port"
+   ]
+  },
+  {
+   "w": "volume",
+   "pos": "noun",
+   "ipa": "/ˈvɑːljuːm/",
+   "vi": "lưu lượng, khối lượng (dữ liệu, request)",
+   "explain": "Trong ngữ cảnh này là lượng công việc; nghĩa thường gặp khác là \"âm lượng\".",
+   "example": "Load test it with month-end volume before Friday, and name the threads, so the next thread dump is easier to read.",
+   "exampleVi": "Load test với lưu lượng cuối tháng trước thứ Sáu nhé, và đặt tên cho các thread để lần thread dump sau dễ đọc hơn.",
+   "collocations": [
+    "high volume",
+    "traffic volume",
+    "month-end volume"
+   ]
+  },
+  {
+   "w": "went down",
+   "pos": "phrasal verb",
+   "ipa": "/went ˈdaʊn/",
+   "vi": "bị sập, ngừng hoạt động",
+   "explain": "Dạng gốc \"go down\"; dùng cho server, website, service; \"go down\" cũng có nghĩa là \"giảm\".",
+   "example": "It went down twice during month-end, and both times the log ends with OutOfMemoryError, unable to create native thread.",
+   "exampleVi": "Dịp cuối tháng nó sập hai lần, lần nào log cũng kết thúc bằng OutOfMemoryError, unable to create native thread.",
+   "collocations": [
+    "the site went down",
+    "go down for maintenance",
+    "the server is down"
+   ]
+  },
+  {
+   "w": "thread dump",
+   "pos": "collocation",
+   "ipa": "/ˈθred dʌmp/",
+   "vi": "thread dump (ảnh chụp trạng thái mọi thread)",
+   "explain": "Liệt kê mọi thread và stack của chúng tại một thời điểm; dùng để tìm thread bị treo, chờ lock.",
+   "example": "The last thread dump shows just over four thousand.",
+   "exampleVi": "Thread dump cuối cùng cho thấy hơn bốn nghìn một chút.",
+   "collocations": [
+    "take a thread dump",
+    "read the thread dump",
+    "heap dump"
+   ]
+  },
+  {
+   "w": "let me guess",
+   "pos": "expression",
+   "ipa": "/let miː ˈɡes/",
+   "vi": "để chị đoán nhé",
+   "explain": "Nói trước khi đưa ra phỏng đoán mà mình khá chắc, đôi khi mang sắc thái \"biết ngay mà\".",
+   "example": "Let me guess: the executor is newCachedThreadPool.",
+   "exampleVi": "Để chị đoán: executor là newCachedThreadPool đúng không?",
+   "collocations": [
+    "let me guess, it's the cache",
+    "I'd guess",
+    "take a guess"
+   ]
+  },
+  {
+   "w": "upper limit",
+   "pos": "collocation",
+   "ipa": "/ˌʌpər ˈlɪmɪt/",
+   "vi": "giới hạn trên",
+   "explain": "Mức tối đa không được vượt; đối lập là \"lower limit\".",
+   "example": "There's no upper limit at all.",
+   "exampleVi": "Hoàn toàn không có giới hạn trên.",
+   "collocations": [
+    "set an upper limit",
+    "no upper limit",
+    "lower limit"
+   ]
+  },
+  {
+   "w": "pile up",
+   "pos": "phrasal verb",
+   "ipa": "/paɪl ˈʌp/",
+   "vi": "dồn đống, ùn lại",
+   "explain": "Dùng khi việc, task, email, thread tích tụ ngày càng nhiều mà không được xử lý kịp.",
+   "example": "But a big PDF takes ten seconds of pure CPU, so threads pile up and fight over eight cores.",
+   "exampleVi": "Nhưng một file PDF lớn tốn mười giây CPU thuần, nên thread dồn đống lại và tranh nhau tám core.",
+   "collocations": [
+    "work piles up",
+    "emails pile up",
+    "requests pile up"
+   ]
+  },
+  {
+   "w": "tie up",
+   "pos": "phrasal verb",
+   "ipa": "/taɪ ˈʌp/",
+   "vi": "chiếm giữ, làm kẹt (tài nguyên)",
+   "explain": "Khiến tài nguyên hoặc người bận, không làm việc khác được; \"I'm tied up\" là \"tôi đang kẹt việc\".",
+   "example": "Here the caller is a web request thread, so it would render the PDF itself and tie up the web server.",
+   "exampleVi": "Ở đây bên gọi là request thread của web, nên nó sẽ tự render PDF và chiếm luôn web server.",
+   "collocations": [
+    "tie up resources",
+    "tie up a thread",
+    "I'm tied up right now"
+   ]
+  },
+  {
+   "w": "fail fast",
+   "pos": "collocation",
+   "ipa": "/feɪl ˈfæst/",
+   "vi": "fail fast, báo lỗi ngay",
+   "explain": "Nguyên tắc thiết kế: phát hiện và trả lỗi sớm thay vì để hệ thống chậm dần hoặc treo.",
+   "example": "I'd rather fail fast.",
+   "exampleVi": "Chị thà fail fast còn hơn.",
+   "collocations": [
+    "fail fast and recover",
+    "fail-fast iterator",
+    "fail early"
    ]
   },
   {
    "w": "the right tool",
-   "pos": "noun phrase",
-   "ipa": "/ðə raɪt tuːl/",
+   "pos": "collocation",
+   "ipa": "/ðə ˌraɪt ˈtuːl/",
    "vi": "công cụ phù hợp",
-   "explain": "Giải pháp đúng cho đúng loại vấn đề.",
-   "example": "A message queue is the right tool when the work can happen later.",
-   "exampleVi": "Message queue là công cụ phù hợp khi công việc có thể làm sau.",
+   "explain": "Cụm hay gặp trong \"the right tool for the job\": chọn giải pháp hợp với vấn đề cụ thể.",
+   "example": "A small pool is the right tool here.",
+   "exampleVi": "Ở đây một pool nhỏ mới là công cụ đúng.",
    "collocations": [
     "the right tool for the job",
+    "the wrong tool",
     "pick the right tool"
    ]
   }

@@ -122,115 +122,192 @@
  ],
  "vocab": [
   {
-   "w": "Do you need a hand",
-   "pos": "phrase",
-   "ipa": "/duː juː ˈniːd ə ˈhænd/",
-   "vi": "bạn có cần giúp không?",
-   "explain": "'A hand' ở đây là sự giúp đỡ; câu này để đề nghị giúp ai đó một việc tay chân.",
-   "example": "That box looks heavy. Do you need a hand?",
-   "exampleVi": "Cái thùng đó trông nặng đấy. Bạn có cần giúp không?",
+   "w": "lift",
+   "pos": "noun",
+   "ipa": "/lɪft/",
+   "vi": "thang máy",
+   "explain": "Tiếng Anh-Anh; Mỹ nói \"elevator\". Động từ \"lift\" là nhấc lên.",
+   "example": "There's no lift here.",
+   "exampleVi": "Ở đây không có thang máy.",
    "collocations": [
-    "give someone a hand",
-    "need a hand",
-    "lend a hand"
+    "take the lift",
+    "there's no lift",
+    "elevator"
+   ]
+  },
+  {
+   "w": "heavy",
+   "pos": "adjective",
+   "ipa": "/ˈhevi/",
+   "vi": "nặng",
+   "explain": "Trái nghĩa \"light\" (nhẹ).",
+   "example": "It's very heavy.",
+   "exampleVi": "Nặng lắm đấy.",
+   "collocations": [
+    "very heavy",
+    "a heavy bag",
+    "too heavy"
+   ]
+  },
+  {
+   "w": "wet",
+   "pos": "adjective",
+   "ipa": "/wet/",
+   "vi": "ướt",
+   "explain": "Trái nghĩa \"dry\"; biển báo \"wet floor\" = sàn ướt.",
+   "example": "This step is wet.",
+   "exampleVi": "Bậc này bị ướt.",
+   "collocations": [
+    "wet floor",
+    "get wet",
+    "wet step"
+   ]
+  },
+  {
+   "w": "rail",
+   "pos": "noun",
+   "ipa": "/reɪl/",
+   "vi": "tay vịn (cầu thang)",
+   "explain": "Thanh vịn ở cầu thang, sân ga; \"rail\" cũng là đường ray.",
+   "example": "I'll hold the rail.",
+   "exampleVi": "Bà sẽ vịn tay vịn.",
+   "collocations": [
+    "hold the rail",
+    "handrail",
+    "by rail"
+   ]
+  },
+  {
+   "w": "presents",
+   "pos": "noun (plural)",
+   "ipa": "/ˈprezənts/",
+   "vi": "quà tặng",
+   "explain": "Danh từ trọng âm đầu /ˈprezənt/; động từ \"present\" trọng âm sau /prɪˈzent/.",
+   "example": "Presents for my grandson.",
+   "exampleVi": "Quà cho cháu trai của bà.",
+   "collocations": [
+    "birthday presents",
+    "buy a present",
+    "gift"
+   ]
+  },
+  {
+   "w": "grandson",
+   "pos": "noun",
+   "ipa": "/ˈɡrænsʌn/",
+   "vi": "cháu trai (của ông bà)",
+   "explain": "Cháu gái là \"granddaughter\"; cháu nói chung là \"grandchild\".",
+   "example": "Presents for my grandson.",
+   "exampleVi": "Quà cho cháu trai của bà.",
+   "collocations": [
+    "my grandson",
+    "granddaughter",
+    "grandchildren"
+   ]
+  },
+  {
+   "w": "platform",
+   "pos": "noun",
+   "ipa": "/ˈplætfɔːrm/",
+   "vi": "sân ga",
+   "explain": "Nơi đứng chờ tàu; \"platform three\" = sân ga số ba.",
+   "example": "Which platform do you need?",
+   "exampleVi": "Bà đi sân ga số mấy?",
+   "collocations": [
+    "platform three",
+    "which platform?",
+    "on the platform"
+   ]
+  },
+  {
+   "w": "Do you need a hand",
+   "pos": "expression",
+   "ipa": "/duː juː ˌniːd ə ˈhænd/",
+   "vi": "bạn cần giúp không?",
+   "explain": "\"A hand\" ở đây là sự giúp đỡ; \"give someone a hand\" = giúp ai.",
+   "example": "Do you need a hand?",
+   "exampleVi": "Bà ơi, bà có cần cháu giúp không ạ?",
+   "collocations": [
+    "give me a hand",
+    "need a hand with"
    ]
   },
   {
    "w": "Let me help you with that",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˌlet miː ˈhelp juː wɪð ðæt/",
-   "vi": "để tôi giúp bạn",
-   "explain": "Câu đề nghị giúp một cách chủ động, thường khi thấy ai đang mang vác hoặc gặp khó.",
-   "example": "Your hands are full. Let me help you with that.",
-   "exampleVi": "Tay bạn đầy đồ rồi. Để mình giúp cho.",
+   "vi": "để tôi giúp bạn việc đó",
+   "explain": "Chủ động giúp, \"that\" là thứ người kia đang mang hay làm.",
+   "example": "Let me help you with that.",
+   "exampleVi": "Để cháu xách giúp bà.",
    "collocations": [
     "let me help",
-    "help you with your bags",
-    "let me carry it"
+    "can I help you with that?"
    ]
   },
   {
    "w": "It's no trouble",
-   "pos": "phrase",
+   "pos": "response",
    "ipa": "/ɪts ˌnoʊ ˈtrʌbəl/",
    "vi": "không phiền gì đâu",
-   "explain": "Nói để người kia yên tâm rằng việc giúp đỡ không làm mình vất vả.",
-   "example": "\"Are you sure you can drive me home?\" \"Yes, it's no trouble.\"",
-   "exampleVi": "\"Bạn chở mình về được thật à?\" \"Ừ, không phiền gì đâu.\"",
+   "explain": "Trấn an người được giúp rằng mình không thấy phiền.",
+   "example": "It's no trouble.",
+   "exampleVi": "Không sao đâu ạ.",
    "collocations": [
     "no trouble at all",
-    "it's no problem",
-    "be in trouble"
+    "it's no problem"
    ]
   },
   {
    "w": "That's very kind of you",
-   "pos": "phrase",
-   "ipa": "/ðæts ˈveri ˈkaɪnd əv juː/",
+   "pos": "response",
+   "ipa": "/ðæts ˌveri ˈkaɪnd əv juː/",
    "vi": "bạn thật tốt bụng",
-   "explain": "Câu cảm ơn lịch sự khi ai đó giúp hoặc đề nghị giúp mình.",
-   "example": "You saved me a seat? That's very kind of you.",
-   "exampleVi": "Bạn giữ chỗ cho mình à? Bạn tốt quá.",
+   "explain": "Cảm ơn lịch sự khi ai đó giúp mình.",
+   "example": "That's very kind of you.",
+   "exampleVi": "Cháu tốt bụng quá.",
    "collocations": [
-    "kind of you",
-    "that's so nice of you",
-    "very kind"
+    "that's kind of you",
+    "how kind of you"
    ]
   },
   {
    "w": "Be careful",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˌbiː ˈkerfəl/",
-   "vi": "cẩn thận!",
-   "explain": "Lời nhắc khi có nguy hiểm nhỏ ở gần.",
-   "example": "Be careful! The plate is very hot.",
-   "exampleVi": "Cẩn thận! Cái đĩa nóng lắm.",
+   "vi": "cẩn thận nhé",
+   "explain": "Lời nhắc khi có nguy hiểm; \"be careful with/of\".",
+   "example": "Be careful!",
+   "exampleVi": "Bà cẩn thận!",
    "collocations": [
-    "be careful with...",
-    "drive carefully",
-    "careful!"
+    "be careful with that",
+    "watch your step"
    ]
   },
   {
    "w": "Here we are",
-   "pos": "phrase",
-   "ipa": "/ˌhɪr wiː ˈɑːr/",
+   "pos": "expression",
+   "ipa": "/ˈhɪr wiː ˌɑːr/",
    "vi": "đến nơi rồi",
-   "explain": "Câu nói khi cùng nhau đến được nơi cần đến.",
-   "example": "Here we are, the hotel. Let's check in.",
-   "exampleVi": "Đến nơi rồi, khách sạn đây. Mình làm thủ tục nhận phòng nhé.",
+   "explain": "Nói khi vừa đến đích; khác với \"Here you are\" (đưa đồ).",
+   "example": "Here we are.",
+   "exampleVi": "Đến nơi rồi ạ.",
    "collocations": [
-    "here we are",
-    "here you are",
-    "there we go"
+    "here we are at last",
+    "we're here"
    ]
   },
   {
-   "w": "No worries",
-   "pos": "phrase",
-   "ipa": "/ˌnoʊ ˈwɜːriz/",
-   "vi": "không có gì đâu",
-   "explain": "Câu đáp thân mật khi ai đó cảm ơn hoặc xin lỗi mình.",
-   "example": "\"Sorry I'm late.\" \"No worries. We just started.\"",
-   "exampleVi": "\"Xin lỗi mình đến muộn.\" \"Không sao đâu. Bọn mình mới bắt đầu.\"",
+   "w": "Take care",
+   "pos": "expression",
+   "ipa": "/ˌteɪk ˈker/",
+   "vi": "giữ gìn sức khỏe, đi cẩn thận",
+   "explain": "Lời chào tạm biệt thân thiện.",
+   "example": "Take care.",
+   "exampleVi": "Cháu đi cẩn thận.",
    "collocations": [
-    "no worries",
-    "no problem",
-    "don't worry about it"
-   ]
-  },
-  {
-   "w": "Have a nice trip",
-   "pos": "phrase",
-   "ipa": "/ˌhæv ə ˈnaɪs ˈtrɪp/",
-   "vi": "chúc bạn đi đường vui vẻ",
-   "explain": "Lời chúc khi ai đó sắp đi xa.",
-   "example": "You leave tomorrow? Have a nice trip!",
-   "exampleVi": "Mai bạn đi à? Chúc bạn đi vui vẻ!",
-   "collocations": [
-    "have a safe trip",
-    "have a good flight",
-    "enjoy your trip"
+    "take care of yourself",
+    "see you"
    ]
   }
  ],

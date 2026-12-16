@@ -133,124 +133,225 @@
  ],
  "vocab": [
   {
-   "w": "walk me through",
-   "pos": "phrasal verb",
-   "ipa": "/wɑːk miː θruː/",
-   "vi": "giải thích cho tôi từng bước",
-   "explain": "Nhờ ai đó trình bày lần lượt từng bước của một sự việc hay một quy trình.",
-   "example": "Can you walk me through how the token gets refreshed?",
-   "exampleVi": "Bạn giải thích từng bước cho mình xem token được làm mới thế nào được không?",
+   "w": "payout",
+   "pos": "noun",
+   "ipa": "/ˈpeɪaʊt/",
+   "vi": "khoản chi trả (tiền trả ra cho đối tác, người bán)",
+   "explain": "Danh từ viết liền; động từ là 'pay out'. Hay gặp trong hệ thống thanh toán, marketplace.",
+   "example": "After last month's double payout, I want to turn on exactly-once in the payout consumer: the idempotent producer, transactions, and read committed.",
+   "exampleVi": "Sau vụ chi trả hai lần tháng trước, em muốn bật exactly-once cho payout consumer: idempotent producer, transaction, và read committed.",
    "collocations": [
-    "walk me through it",
-    "walk someone through the code"
+    "double payout",
+    "payout ID",
+    "process a payout"
    ]
   },
   {
-   "w": "went through",
-   "pos": "phrasal verb",
-   "ipa": "/went θruː/",
-   "vi": "đã thành công, đã được thực hiện",
-   "explain": "Dùng cho giao dịch hoặc yêu cầu đã được xử lý xong, ví dụ thanh toán đã qua.",
-   "example": "The payment went through, but the confirmation page never loaded.",
-   "exampleVi": "Thanh toán đã thành công, nhưng trang xác nhận không bao giờ hiện ra.",
+   "w": "concern",
+   "pos": "noun",
+   "ipa": "/kənˈsɜːrn/",
+   "vi": "điều lo ngại",
+   "explain": "'Here's my concern' là cách nêu phản biện nhẹ nhàng, chuyên nghiệp trong review.",
+   "example": "Here's my concern.",
+   "exampleVi": "Chị lo thế này.",
    "collocations": [
-    "the payment went through",
-    "the request went through",
-    "the deal went through"
+    "raise a concern",
+    "my main concern",
+    "address the concern"
    ]
   },
   {
    "w": "atomically",
    "pos": "adverb",
    "ipa": "/əˈtɑːmɪkli/",
-   "vi": "một cách nguyên tử, tất cả hoặc không gì cả",
-   "explain": "Nhiều thao tác cùng thành công hoặc cùng thất bại, không có trạng thái làm dở dang.",
-   "example": "The two balance updates must happen atomically, or money disappears.",
-   "exampleVi": "Hai lần cập nhật số dư phải diễn ra theo kiểu tất cả hoặc không, nếu không tiền sẽ biến mất.",
+   "vi": "một cách atomic (tất cả cùng thành công hoặc cùng không)",
+   "explain": "Từ tính từ 'atomic': không thể chia nhỏ, hoặc xong hết hoặc không có gì xảy ra.",
+   "example": "Kafka transactions commit the consumed offsets and the produced messages atomically.",
+   "exampleVi": "Transaction của Kafka commit offset đã đọc và message đã gửi một cách atomic.",
    "collocations": [
     "commit atomically",
-    "update atomically",
-    "happen atomically"
+    "atomic operation",
+    "update atomically"
    ]
   },
   {
    "w": "aborts",
    "pos": "verb",
    "ipa": "/əˈbɔːrts/",
-   "vi": "bị hủy giữa chừng (transaction)",
-   "explain": "Transaction dừng lại và mọi thay đổi trong nó bị loại bỏ.",
-   "example": "If any write fails, the transaction aborts and nothing becomes visible.",
-   "exampleVi": "Nếu có lần ghi nào lỗi thì transaction bị hủy và không có gì được nhìn thấy.",
+   "vi": "bị abort, bị hủy giữa chừng",
+   "explain": "Transaction 'aborts' là dừng và hủy mọi thay đổi chưa commit; danh từ 'abort' cũng dùng như vậy.",
+   "example": "Wait, so even with transactions, if the pod dies right after the bank call, the transaction aborts and...",
+   "exampleVi": "Khoan, vậy là kể cả có transaction, nếu pod chết ngay sau khi gọi ngân hàng thì transaction bị abort và...",
    "collocations": [
-    "a transaction aborts",
     "abort the transaction",
-    "aborted messages"
-   ]
-  },
-  {
-   "w": "at the edge of",
-   "pos": "prepositional phrase",
-   "ipa": "/æt ði ˈedʒ əv/",
-   "vi": "ở ranh giới của",
-   "explain": "Điểm mà một hệ thống kết thúc và hệ thống khác bắt đầu.",
-   "example": "Our retry logic sits at the edge of the service, in the HTTP client.",
-   "exampleVi": "Logic retry của tụi mình nằm ở ranh giới của service, trong HTTP client.",
-   "collocations": [
-    "at the edge of the system",
-    "edge of the network"
-   ]
-  },
-  {
-   "w": "idempotency key",
-   "pos": "noun phrase",
-   "ipa": "/ˌaɪdemˈpoʊtənsi kiː/",
-   "vi": "khóa chống xử lý trùng",
-   "explain": "Giá trị duy nhất gửi kèm yêu cầu để phía nhận nhận ra yêu cầu lặp lại và trả kết quả cũ.",
-   "example": "The mobile app sends an idempotency key with every order so double taps are harmless.",
-   "exampleVi": "App mobile gửi idempotency key kèm mỗi đơn hàng nên bấm hai lần cũng không sao.",
-   "collocations": [
-    "send an idempotency key",
-    "reuse the idempotency key"
+    "aborted transactions",
+    "abort the deploy"
    ]
   },
   {
    "w": "redelivered",
    "pos": "adjective",
    "ipa": "/ˌriːdɪˈlɪvərd/",
-   "vi": "được giao lại",
-   "explain": "Message được gửi tới consumer thêm lần nữa, thường sau lỗi hoặc rebalance.",
-   "example": "A redelivered event should produce the same result as the first delivery.",
-   "exampleVi": "Một event được giao lại phải cho ra cùng kết quả như lần giao đầu tiên.",
+   "vi": "bị giao lại (message được gửi thêm lần nữa)",
+   "explain": "Với at-least-once, message có thể được redeliver sau rebalance hoặc crash.",
+   "example": "Then a redelivered message finds the existing row and either skips or resumes, depending on its status.",
+   "exampleVi": "Khi đó một message bị giao lại sẽ thấy dòng đã có và bỏ qua hoặc làm tiếp, tùy trạng thái.",
    "collocations": [
     "redelivered message",
-    "get redelivered",
-    "redelivery after a crash"
+    "message redelivery",
+    "get redelivered"
+   ]
+  },
+  {
+   "w": "downstream",
+   "pos": "adjective",
+   "ipa": "/ˌdaʊnˈstriːm/",
+   "vi": "phía sau, phía nhận dữ liệu",
+   "explain": "Hệ thống nhận dữ liệu từ mình là downstream; hệ thống cấp dữ liệu cho mình là upstream.",
+   "example": "One cost to keep in mind: downstream consumers only see the entries when the transaction commits, so their latency depends on how often we commit.",
+   "exampleVi": "Có một cái giá cần nhớ: consumer phía sau chỉ thấy dữ liệu khi transaction commit, nên độ trễ của họ phụ thuộc vào việc mình commit thường xuyên cỡ nào.",
+   "collocations": [
+    "downstream consumers",
+    "downstream services",
+    "upstream"
+   ]
+  },
+  {
+   "w": "settled",
+   "pos": "verb",
+   "ipa": "/ˈsetəld/",
+   "vi": "được quyết toán, thanh toán xong",
+   "explain": "Trong tài chính 'settle' là hoàn tất thanh toán; đời thường là ổn định, giải quyết (settle an argument).",
+   "example": "That's fine for fees; they're settled daily anyway.",
+   "exampleVi": "Với phí thì không sao, đằng nào cũng quyết toán theo ngày.",
+   "collocations": [
+    "settled daily",
+    "settle a payment",
+    "settlement"
+   ]
+  },
+  {
+   "w": "reclaimed",
+   "pos": "verb",
+   "ipa": "/rɪˈkleɪmd/",
+   "vi": "đã thu hồi (tiền)",
+   "explain": "Lấy lại thứ đã mất hoặc đã trả nhầm; cũng dùng cho thu hồi bộ nhớ, dung lượng.",
+   "example": "Finance has reclaimed it.",
+   "exampleVi": "Bên tài chính đã thu hồi rồi.",
+   "collocations": [
+    "reclaim the money",
+    "reclaim disk space",
+    "reclaim memory"
+   ]
+  },
+  {
+   "w": "turn on",
+   "pos": "phrasal verb",
+   "ipa": "/ˌtɜːrn ˈɑːn/",
+   "vi": "bật (tính năng, cấu hình)",
+   "explain": "Ngược lại là 'turn off'; dùng cho feature flag, chế độ cấu hình.",
+   "example": "After last month's double payout, I want to turn on exactly-once in the payout consumer: the idempotent producer, transactions, and read committed.",
+   "exampleVi": "Sau vụ chi trả hai lần tháng trước, em muốn bật exactly-once cho payout consumer: idempotent producer, transaction, và read committed.",
+   "collocations": [
+    "turn on a feature flag",
+    "turn on logging",
+    "turn off"
+   ]
+  },
+  {
+   "w": "walk me through",
+   "pos": "sentence pattern",
+   "ipa": "/ˌwɔːk mi ˈθruː/",
+   "vi": "kể/giải thích cho mình từng bước",
+   "explain": "Câu đề nghị lịch sự khi muốn người kia trình bày chi tiết theo trình tự.",
+   "example": "I read it. Before we get into config, walk me through what actually happened that night.",
+   "exampleVi": "Chị đọc rồi. Trước khi bàn config, em kể lại từng bước chuyện thật sự xảy ra đêm đó đi.",
+   "collocations": [
+    "walk me through the code",
+    "walk through the steps",
+    "a walkthrough"
+   ]
+  },
+  {
+   "w": "went through",
+   "pos": "phrasal verb",
+   "ipa": "/ˌwent ˈθruː/",
+   "vi": "đã thành công, đã được thực hiện (giao dịch)",
+   "explain": "Với giao dịch, thanh toán: 'go through' là được chấp nhận và xử lý xong; khác nghĩa 'xem kỹ'.",
+   "example": "The consumer called the bank API for one payout, the transfer went through, and then the pod was killed by a deployment before the offset was committed.",
+   "exampleVi": "Consumer gọi API ngân hàng cho một khoản chi trả, giao dịch chuyển tiền đã thành công, rồi pod bị kill do deploy trước khi offset kịp commit.",
+   "collocations": [
+    "the payment went through",
+    "didn't go through",
+    "the deal went through"
+   ]
+  },
+  {
+   "w": "what it says on the tin",
+   "pos": "idiom",
+   "ipa": "/ˌwʌt ɪt ˈsez ɑːn ðə ˈtɪn/",
+   "vi": "đúng như tên gọi, đúng như mô tả",
+   "explain": "Thành ngữ gốc Anh: một thứ hoạt động đúng như nhãn trên hộp; dùng hài hước khi nó hoạt động đúng nhưng không như mình muốn.",
+   "example": "That's at-least-once doing what it says on the tin.",
+   "exampleVi": "Đó là at-least-once hoạt động đúng như tên gọi của nó.",
+   "collocations": [
+    "does what it says on the tin",
+    "exactly as advertised",
+    "works as designed"
+   ]
+  },
+  {
+   "w": "at the edge of",
+   "pos": "phrase",
+   "ipa": "/ət ði ˈedʒ əv/",
+   "vi": "tới ranh giới của",
+   "explain": "Chỉ giới hạn phạm vi tác dụng; 'stops at the edge of X' là không có hiệu lực ra ngoài X.",
+   "example": "Exactly-once stops at the edge of Kafka.",
+   "exampleVi": "Exactly-once chỉ có hiệu lực tới ranh giới của Kafka.",
+   "collocations": [
+    "at the edge of the system",
+    "system boundary",
+    "edge case"
    ]
   },
   {
    "w": "worth it",
-   "pos": "expression",
-   "ipa": "/wɝːθ ɪt/",
-   "vi": "đáng công, đáng bỏ ra",
-   "explain": "Lợi ích nhận được lớn hơn chi phí hoặc độ phức tạp phải trả.",
-   "example": "Adding a second cache layer wasn't worth it for such a small gain.",
-   "exampleVi": "Thêm một lớp cache nữa không đáng với mức cải thiện nhỏ như vậy.",
+   "pos": "phrase",
+   "ipa": "/ˈwɜːrθ ɪt/",
+   "vi": "đáng (bỏ công, chi phí)",
+   "explain": "Hỏi xem lợi ích có xứng với chi phí, độ phức tạp không.",
+   "example": "Then is exactly-once still worth it anywhere?",
+   "exampleVi": "Vậy exactly-once còn đáng dùng ở đâu không chị?",
    "collocations": [
-    "is it worth it",
-    "well worth it",
-    "not worth the effort"
+    "not worth it",
+    "is it worth it?",
+    "worth the effort"
+   ]
+  },
+  {
+   "w": "keep in mind",
+   "pos": "phrase",
+   "ipa": "/ˌkiːp ɪn ˈmaɪnd/",
+   "vi": "cần nhớ, lưu ý",
+   "explain": "Dùng để nhắc một điểm quan trọng, nhất là đánh đổi hay rủi ro.",
+   "example": "One cost to keep in mind: downstream consumers only see the entries when the transaction commits, so their latency depends on how often we commit.",
+   "exampleVi": "Có một cái giá cần nhớ: consumer phía sau chỉ thấy dữ liệu khi transaction commit, nên độ trễ của họ phụ thuộc vào việc mình commit thường xuyên cỡ nào.",
+   "collocations": [
+    "keep that in mind",
+    "bear in mind",
+    "something to keep in mind"
    ]
   },
   {
    "w": "sign off",
    "pos": "phrasal verb",
-   "ipa": "/saɪn ɔːf/",
-   "vi": "duyệt, chấp thuận chính thức",
-   "explain": "Đồng ý chính thức để một thay đổi hay thiết kế được triển khai.",
-   "example": "Security has to sign off on the new login flow before release.",
-   "exampleVi": "Bên security phải duyệt luồng đăng nhập mới trước khi release.",
+   "ipa": "/ˌsaɪn ˈɔːf/",
+   "vi": "duyệt, đồng ý chính thức",
+   "explain": "'Sign off on X' là chính thức chấp thuận; cũng có nghĩa kết thúc (ký tên cuối thư, rời ca làm).",
+   "example": "If that test ends with exactly one transfer, I'll sign off.",
+   "exampleVi": "Nếu test đó kết thúc với đúng một lần chuyển khoản thì chị sẽ duyệt.",
    "collocations": [
-    "sign off on",
+    "sign off on the design",
     "get sign-off",
     "final sign-off"
    ]

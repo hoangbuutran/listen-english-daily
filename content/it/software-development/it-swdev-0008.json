@@ -136,129 +136,227 @@
  ],
  "vocab": [
   {
-   "w": "How long have you been stuck",
-   "pos": "sentence pattern",
-   "ipa": "/ˈhaʊ ˈlɔːŋ həv juː bɪn ˈstʌk/",
-   "vi": "bạn bị kẹt bao lâu rồi",
-   "explain": "Thì hiện tại hoàn thành tiếp diễn để hỏi một tình trạng đã kéo dài từ trước đến giờ.",
-   "example": "How long have you been stuck on this test?",
-   "exampleVi": "Bạn bị kẹt ở bài test này bao lâu rồi?",
+   "w": "staring",
+   "pos": "verb",
+   "ipa": "/ˈsterɪŋ/",
+   "vi": "nhìn chằm chằm",
+   "explain": "Stare at là nhìn lâu không rời mắt, thường vì bối rối hoặc tập trung.",
+   "example": "Hey Phuong, you've been staring at that terminal since this morning.",
+   "exampleVi": "Phương ơi, em nhìn cái terminal đó từ sáng tới giờ rồi.",
    "collocations": [
-    "be stuck on something",
-    "get stuck",
-    "stuck for hours"
+    "stare at the screen",
+    "stare blankly",
+    "stare at the code"
    ]
   },
   {
-   "w": "walk me through what you've tried so far",
-   "pos": "sentence pattern",
-   "ipa": "/ˈwɔːk miː θruː ˈwʌt juːv ˈtraɪd ˌsoʊ ˈfɑːr/",
-   "vi": "kể tôi nghe bạn đã thử những gì",
-   "explain": "Nhờ người khác kể lại từng bước họ đã làm, rất hay dùng khi giúp debug.",
-   "example": "Before I look at the code, walk me through what you've tried so far.",
-   "exampleVi": "Trước khi mình xem code, bạn kể mình nghe bạn đã thử những gì rồi.",
+   "w": "bother",
+   "pos": "verb",
+   "ipa": "/ˈbɑːðər/",
+   "vi": "làm phiền",
+   "explain": "Bother someone là làm phiền ai; Sorry to bother you là câu mở đầu lịch sự.",
+   "example": "I didn't want to bother anyone with something so basic.",
+   "exampleVi": "Em không muốn làm phiền ai vì chuyện cơ bản như vậy.",
    "collocations": [
-    "walk someone through something",
+    "sorry to bother you",
+    "don't bother",
+    "bother someone with"
+   ]
+  },
+  {
+   "w": "basic",
+   "pos": "adjective",
+   "ipa": "/ˈbeɪsɪk/",
+   "vi": "cơ bản",
+   "explain": "Đơn giản, ai cũng nên biết; người mới hay ngại hỏi chuyện basic.",
+   "example": "I didn't want to bother anyone with something so basic.",
+   "exampleVi": "Em không muốn làm phiền ai vì chuyện cơ bản như vậy.",
+   "collocations": [
+    "a basic question",
+    "the basics",
+    "basic knowledge"
+   ]
+  },
+  {
+   "w": "reinstalled",
+   "pos": "verb",
+   "ipa": "/ˌriːɪnˈstɔːld/",
+   "vi": "cài lại",
+   "explain": "Gỡ ra rồi cài lại phần mềm hoặc thư viện; bước thường thử đầu tiên khi build lỗi.",
+   "example": "I deleted the node modules folder and reinstalled everything three times.",
+   "exampleVi": "Em xóa thư mục node modules rồi cài lại mọi thứ ba lần.",
+   "collocations": [
+    "reinstall dependencies",
+    "uninstall and reinstall",
+    "clean install"
+   ]
+  },
+  {
+   "w": "disagree",
+   "pos": "verb",
+   "ipa": "/ˌdɪsəˈɡriː/",
+   "vi": "không khớp nhau",
+   "explain": "Với dữ liệu hay file, disagree nghĩa là không khớp; nghĩa thường là bất đồng ý kiến.",
+   "example": "That command never updates the lock file, so it stops when the two files disagree.",
+   "exampleVi": "Lệnh đó không bao giờ cập nhật file lock, nên nó dừng lại khi hai file không khớp.",
+   "collocations": [
+    "the numbers disagree",
+    "disagree with someone",
+    "out of sync"
+   ]
+  },
+  {
+   "w": "tiny",
+   "pos": "adjective",
+   "ipa": "/ˈtaɪni/",
+   "vi": "rất nhỏ",
+   "explain": "Nhỏ hơn small; something tiny là chuyện rất nhỏ nhặt.",
+   "example": "Even if it's something tiny, like a typo?",
+   "exampleVi": "Kể cả khi là chuyện rất nhỏ, kiểu gõ nhầm hả chị?",
+   "collocations": [
+    "a tiny change",
+    "a tiny bug",
+    "tiny detail"
+   ]
+  },
+  {
+   "w": "figure out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌfɪɡjər ˈaʊt/",
+   "vi": "tìm ra, hiểu ra",
+   "explain": "Suy nghĩ để tìm ra nguyên nhân hoặc cách giải quyết; rất hay dùng khi debug.",
+   "example": "My local build keeps failing, and I can't figure out why.",
+   "exampleVi": "Build ở máy em cứ bị lỗi mà em không hiểu tại sao.",
+   "collocations": [
+    "figure out why",
+    "figure it out",
+    "figure out a way"
+   ]
+  },
+  {
+   "w": "How long have you been stuck?",
+   "pos": "expression",
+   "ipa": "/haʊ ˈlɔːŋ həv juː bɪn ˈstʌk/",
+   "vi": "em bị kẹt bao lâu rồi?",
+   "explain": "Câu lead hay hỏi để biết có nên giúp ngay không; be stuck là bị kẹt, không tiến được.",
+   "example": "How long have you been stuck?",
+   "exampleVi": "Em bị kẹt bao lâu rồi?",
+   "collocations": [
+    "get stuck on",
+    "stuck with a bug",
+    "unblock someone"
+   ]
+  },
+  {
+   "w": "walk me through",
+   "pos": "phrasal verb",
+   "ipa": "/ˌwɔːk mi ˈθruː/",
+   "vi": "kể/giải thích từng bước cho tôi",
+   "explain": "Nhờ ai đó trình bày lần lượt từng bước; rất hay dùng khi debug cùng nhau.",
+   "example": "Come on, walk me through what you've tried so far.",
+   "exampleVi": "Nào, kể chị nghe em đã thử những gì rồi.",
+   "collocations": [
     "walk me through it",
-    "step by step"
-   ]
-  },
-  {
-   "w": "Have you tried",
-   "pos": "sentence pattern",
-   "ipa": "/həv juː ˈtraɪd/",
-   "vi": "bạn đã thử ... chưa",
-   "explain": "Cách gợi ý nhẹ nhàng một giải pháp dưới dạng câu hỏi.",
-   "example": "Have you tried clearing the browser cache?",
-   "exampleVi": "Bạn đã thử xóa cache trình duyệt chưa?",
-   "collocations": [
-    "have you tried restarting it?",
-    "try doing something",
-    "worth a try"
+    "walk someone through the code",
+    "so far"
    ]
   },
   {
    "w": "I've already tried that",
-   "pos": "phrase",
-   "ipa": "/aɪv ɔːlˈredi ˈtraɪd ˈðæt/",
-   "vi": "tôi thử rồi",
-   "explain": "Trả lời khi người khác gợi ý một cách mà mình đã làm, nên nói thêm kết quả.",
-   "example": "I've already tried that, and the error is still the same.",
-   "exampleVi": "Mình thử rồi, mà lỗi vẫn y như cũ.",
+   "pos": "response",
+   "ipa": "/aɪv ɔːlˈredi ˈtraɪd ðæt/",
+   "vi": "em thử rồi",
+   "explain": "Câu đáp khi người khác gợi ý cách mình đã làm; nên kèm kết quả.",
+   "example": "I've already tried that.",
+   "exampleVi": "Em thử rồi chị.",
    "collocations": [
-    "already tried that",
-    "tried everything",
+    "Have you tried…?",
+    "tried and failed",
     "no luck"
    ]
   },
   {
-   "w": "You're on the right track",
-   "pos": "phrase",
-   "ipa": "/jʊr ˈɑːn ðə ˈraɪt ˈtræk/",
-   "vi": "bạn đang đi đúng hướng",
-   "explain": "Động viên người khác rằng cách họ đang làm là đúng, cứ tiếp tục.",
-   "example": "You're on the right track, the problem is somewhere in that function.",
-   "exampleVi": "Bạn đang đi đúng hướng đấy, lỗi nằm đâu đó trong hàm đó.",
+   "w": "That's it, then",
+   "pos": "expression",
+   "ipa": "/ðæts ˈɪt ðen/",
+   "vi": "vậy là ra rồi",
+   "explain": "Nói khi vừa tìm ra nguyên nhân hoặc câu trả lời.",
+   "example": "That's it, then.",
+   "exampleVi": "Vậy là ra rồi.",
    "collocations": [
-    "on the right track",
+    "That's the problem.",
+    "There it is.",
+    "Found it."
+   ]
+  },
+  {
+   "w": "on the right track",
+   "pos": "idiom",
+   "ipa": "/ɑːn ðə ˌraɪt ˈtræk/",
+   "vi": "đi đúng hướng",
+   "explain": "Động viên ai đó đang làm đúng cách, dù chưa xong.",
+   "example": "You're on the right track.",
+   "exampleVi": "Em đi đúng hướng mà.",
+   "collocations": [
     "on the wrong track",
-    "keep going"
+    "keep on track",
+    "get back on track"
    ]
   },
   {
-   "w": "Don't be afraid to ask",
-   "pos": "phrase",
-   "ipa": "/ˈdoʊnt bi əˈfreɪd tə ˈæsk/",
+   "w": "It happens to everyone",
+   "pos": "response",
+   "ipa": "/ɪt ˈhæpənz tu ˈevriwʌn/",
+   "vi": "ai cũng từng bị vậy",
+   "explain": "Câu an ủi để người kia bớt ngại.",
+   "example": "It happens to everyone.",
+   "exampleVi": "Ai cũng từng bị vậy mà.",
+   "collocations": [
+    "Don't worry about it.",
+    "It happens.",
+    "We've all been there."
+   ]
+  },
+  {
+   "w": "don't be afraid to ask",
+   "pos": "expression",
+   "ipa": "/ˌdoʊnt bi əˈfreɪd tu ˈæsk/",
    "vi": "đừng ngại hỏi",
-   "explain": "Lời khuyến khích người mới chủ động hỏi khi cần.",
-   "example": "You're new here, so don't be afraid to ask about anything.",
-   "exampleVi": "Bạn mới vào, nên có gì cứ hỏi, đừng ngại.",
+   "explain": "Khuyến khích người mới chủ động hỏi khi gặp khó.",
+   "example": "But don't be afraid to ask.",
+   "exampleVi": "Nhưng đừng ngại hỏi nhé.",
    "collocations": [
-    "don't be afraid to ask",
     "feel free to ask",
-    "ask for help"
-   ]
-  },
-  {
-   "w": "If you're stuck for more than thirty minutes, ask",
-   "pos": "sentence pattern",
-   "ipa": "/ɪf jʊr ˈstʌk fər ˈmɔːr ðən ˈθɜːrti ˈmɪnɪts ˈæsk/",
-   "vi": "nếu bị kẹt quá ba mươi phút thì hỏi",
-   "explain": "Một quy tắc phổ biến trong team: tự thử trước, nhưng không cố quá lâu một mình.",
-   "example": "Our rule is simple: if you're stuck for more than thirty minutes, ask in the team chat.",
-   "exampleVi": "Quy tắc của team rất đơn giản: nếu bị kẹt quá ba mươi phút thì hỏi trong chat của team.",
-   "collocations": [
-    "stuck for more than an hour",
-    "the thirty-minute rule",
-    "ask early"
+    "ask for help",
+    "reach out"
    ]
   },
   {
    "w": "No question is too small",
-   "pos": "phrase",
-   "ipa": "/ˈnoʊ ˈkwestʃən ɪz ˈtuː ˈsmɔːl/",
+   "pos": "expression",
+   "ipa": "/ˌnoʊ ˈkwestʃən ɪz tuː ˈsmɔːl/",
    "vi": "không có câu hỏi nào là quá nhỏ",
-   "explain": "Câu trấn an để người khác yên tâm hỏi cả những điều cơ bản.",
-   "example": "In your first month, no question is too small.",
-   "exampleVi": "Trong tháng đầu tiên, không có câu hỏi nào là quá nhỏ cả.",
+   "explain": "Câu khích lệ văn hóa hỏi han cởi mở trong team.",
+   "example": "No question is too small.",
+   "exampleVi": "Không có câu hỏi nào là quá nhỏ cả.",
    "collocations": [
-    "no question is too small",
-    "a silly question",
-    "there are no stupid questions"
+    "there are no stupid questions",
+    "ask anything",
+    "a safe space to ask"
    ]
   },
   {
    "w": "You'll be fine",
-   "pos": "phrase",
+   "pos": "response",
    "ipa": "/juːl bi ˈfaɪn/",
-   "vi": "bạn sẽ ổn thôi",
-   "explain": "Câu động viên ngắn khi ai đó lo lắng.",
-   "example": "It's your first demo, but you'll be fine.",
-   "exampleVi": "Đây là buổi demo đầu tiên của bạn, nhưng bạn sẽ ổn thôi.",
+   "vi": "em sẽ ổn thôi",
+   "explain": "Lời trấn an thân mật, tạo sự tự tin.",
+   "example": "You'll be fine.",
+   "exampleVi": "Em sẽ ổn thôi.",
    "collocations": [
-    "you'll be fine",
-    "it'll be fine",
-    "don't worry"
+    "Don't worry.",
+    "You've got this.",
+    "It'll be OK."
    ]
   }
  ],

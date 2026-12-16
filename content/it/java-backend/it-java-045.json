@@ -129,82 +129,55 @@
  ],
  "vocab": [
   {
-   "w": "out of sync",
-   "pos": "adjective phrase",
-   "ipa": "/ˌaʊt əv ˈsɪŋk/",
-   "vi": "lệch nhau, không đồng bộ",
-   "explain": "Hai nơi lưu dữ liệu lẽ ra phải khớp nhưng lại khác nhau.",
-   "example": "The cache got out of sync with the database after the failed deploy.",
-   "exampleVi": "Cache bị lệch với database sau lần deploy lỗi.",
+   "w": "ledger",
+   "pos": "noun",
+   "ipa": "/ˈledʒər/",
+   "vi": "sổ cái (hệ thống ghi nhận giao dịch)",
+   "explain": "Trong tài chính, ledger là nơi ghi lại mọi bút toán; dev thường giữ nguyên chữ ledger khi nói về service này.",
+   "example": "The ledger has the entries, but the wallets were never debited.",
+   "exampleVi": "Ledger có ghi nhận, nhưng ví thì chưa hề bị trừ tiền.",
    "collocations": [
-    "get out of sync",
-    "out of sync with",
-    "bring back in sync"
+    "ledger entry",
+    "ledger service",
+    "general ledger"
    ]
   },
   {
-   "w": "gave up",
-   "pos": "phrasal verb",
-   "ipa": "/ɡeɪv ʌp/",
-   "vi": "bỏ cuộc, thôi không chờ nữa",
-   "explain": "Ngừng cố gắng hoặc ngừng chờ sau một khoảng thời gian.",
-   "example": "The health probe gave up after three failed attempts and restarted the pod.",
-   "exampleVi": "Health probe thôi thử sau ba lần thất bại và khởi động lại pod.",
-   "collocations": [
-    "give up after",
-    "give up waiting",
-    "never give up retrying"
-   ]
-  },
-  {
-   "w": "classic trap",
-   "pos": "noun phrase",
-   "ipa": "/ˈklæsɪk træp/",
-   "vi": "cái bẫy kinh điển",
-   "explain": "Một sai lầm rất phổ biến mà nhiều người mắc phải.",
-   "example": "Caching user-specific pages globally is a classic trap.",
-   "exampleVi": "Cache chung các trang riêng của từng người dùng là một cái bẫy kinh điển.",
-   "collocations": [
-    "fall into the classic trap",
-    "a classic trap for beginners"
-   ]
-  },
-  {
-   "w": "enlist",
+   "w": "debit",
    "pos": "verb",
-   "ipa": "/ɪnˈlɪst/",
-   "vi": "đưa vào tham gia (một transaction)",
-   "explain": "Đăng ký một tài nguyên, như database hoặc queue, để nó tham gia vào transaction chung.",
-   "example": "The transaction manager can enlist both the database and the JMS queue.",
-   "exampleVi": "Transaction manager có thể đưa cả database lẫn hàng đợi JMS vào cùng transaction.",
+   "ipa": "/ˈdebɪt/",
+   "vi": "trừ tiền (khỏi tài khoản, số dư)",
+   "explain": "Ngược nghĩa với credit (cộng tiền); cũng dùng như danh từ: 'the debit' là khoản trừ.",
+   "example": "The wallet service debits the balance inside a @Transactional method, and then calls the ledger service over HTTP before the method returns.",
+   "exampleVi": "Wallet service trừ số dư bên trong một method @Transactional, rồi gọi sang ledger service qua HTTP trước khi method đó return.",
    "collocations": [
-    "enlist a resource",
-    "enlist in a transaction",
-    "enlist a connection"
+    "debit the balance",
+    "debit an account",
+    "debit card"
    ]
   },
   {
-   "w": "two-phase commit",
-   "pos": "noun phrase",
-   "ipa": "/ˌtuː feɪz kəˈmɪt/",
-   "vi": "two-phase commit, cơ chế commit hai pha",
-   "explain": "Giao thức trong đó coordinator hỏi mọi bên chuẩn bị trước, rồi mới yêu cầu tất cả cùng commit.",
-   "example": "Most message brokers we use don't support two-phase commit.",
-   "exampleVi": "Phần lớn các message broker tụi mình dùng không hỗ trợ two-phase commit.",
+   "w": "trace",
+   "pos": "verb",
+   "ipa": "/treɪs/",
+   "vi": "lần ra, truy ra nguyên nhân",
+   "explain": "Dùng khi điều tra lỗi từng bước tới gốc; 'I've traced it' nghĩa là đã tìm ra chỗ gây lỗi.",
+   "example": "I've traced it.",
+   "exampleVi": "Em đã lần ra rồi.",
    "collocations": [
-    "use two-phase commit",
-    "avoid two-phase commit",
-    "two-phase commit protocol"
+    "trace the bug",
+    "trace a request",
+    "trace it back to"
    ]
   },
   {
    "w": "coordinator",
    "pos": "noun",
-   "ipa": "/koʊˈɔːrdəneɪtər/",
-   "vi": "bộ điều phối",
-   "explain": "Thành phần quyết định khi nào các bên trong transaction phân tán được commit hay rollback.",
-   "example": "When the coordinator crashed, the participants waited for a decision that never came.",
-   "exampleVi": "Khi bộ điều phối bị crash, các bên tham gia cứ chờ một quyết định không bao giờ tới.",
+   "ipa": "/koʊˈɔːrdɪneɪtər/",
+   "vi": "bộ điều phối (transaction coordinator)",
+   "explain": "Thành phần quyết định commit hay rollback cho mọi bên trong distributed transaction.",
+   "example": "Only if both databases sat behind one coordinator.",
+   "exampleVi": "Chỉ khi cả hai database cùng nằm sau một coordinator.",
    "collocations": [
     "transaction coordinator",
     "the coordinator decides",
@@ -212,43 +185,157 @@
    ]
   },
   {
-   "w": "in-doubt transactions",
-   "pos": "noun phrase",
-   "ipa": "/ɪn ˈdaʊt trænˈzækʃənz/",
-   "vi": "các transaction lơ lửng, chưa rõ kết quả",
-   "explain": "Transaction đã chuẩn bị xong nhưng chưa biết sẽ commit hay rollback, thường vẫn giữ lock.",
-   "example": "The DBA had to resolve the in-doubt transactions by hand after the outage.",
-   "exampleVi": "DBA đã phải xử lý tay các transaction lơ lửng sau sự cố.",
+   "w": "enlist",
+   "pos": "verb",
+   "ipa": "/ɪnˈlɪst/",
+   "vi": "đưa (một resource) vào tham gia transaction",
+   "explain": "Nghĩa thường ngày là 'nhập ngũ, tranh thủ sự giúp đỡ'; trong JTA là đăng ký một resource vào transaction.",
+   "example": "We reach it over HTTP, and you can't enlist an HTTP call in an XA transaction.",
+   "exampleVi": "Mình gọi nó qua HTTP, mà một lời gọi HTTP thì không thể tham gia vào XA transaction được.",
    "collocations": [
-    "resolve in-doubt transactions",
-    "in-doubt transactions hold locks"
+    "enlist a resource",
+    "enlist in a transaction",
+    "enlist someone's help"
+   ]
+  },
+  {
+   "w": "coupled",
+   "pos": "adjective",
+   "ipa": "/ˈkʌpəld/",
+   "vi": "bị phụ thuộc chặt (vào hệ thống khác)",
+   "explain": "'Coupled to X' là thay đổi của X sẽ kéo theo mình phải sửa; ngược lại là 'decoupled'.",
+   "example": "Technically, yes, but we'd be coupled to their schema forever.",
+   "exampleVi": "Về kỹ thuật thì được, nhưng mình sẽ dính chặt vào schema của họ mãi mãi.",
+   "collocations": [
+    "tightly coupled",
+    "coupled to the schema",
+    "loosely coupled"
+   ]
+  },
+  {
+   "w": "compensating",
+   "pos": "adjective",
+   "ipa": "/ˈkɑːmpənseɪtɪŋ/",
+   "vi": "bù trừ, để bù lại (bước trước)",
+   "explain": "Compensating action/transaction là thao tác nghiệp vụ đảo ngược một bước đã commit, thay cho rollback.",
+   "example": "Then we post a compensating credit to put the money back.",
+   "exampleVi": "Thì mình ghi một khoản cộng bù để trả lại tiền.",
+   "collocations": [
+    "compensating credit",
+    "compensating transaction",
+    "compensating action"
+   ]
+  },
+  {
+   "w": "out of sync",
+   "pos": "idiom",
+   "ipa": "/ˌaʊt əv ˈsɪŋk/",
+   "vi": "lệch nhau, không đồng bộ",
+   "explain": "Nói khi hai nguồn dữ liệu không còn khớp nhau; ngược lại là 'in sync'.",
+   "example": "That's about forty-one thousand dollars out of sync.",
+   "exampleVi": "Tổng cộng lệch khoảng bốn mươi mốt nghìn đô.",
+   "collocations": [
+    "get out of sync",
+    "out of sync with",
+    "back in sync"
+   ]
+  },
+  {
+   "w": "gave up",
+   "pos": "phrasal verb",
+   "ipa": "/ɡeɪv ˈʌp/",
+   "vi": "bỏ cuộc, thôi không chờ nữa",
+   "explain": "Quá khứ của 'give up'; với client/request nghĩa là dừng chờ sau khi hết thời gian.",
+   "example": "Our client gave up after five seconds and threw an exception, so Spring rolled back the debit.",
+   "exampleVi": "Client của mình bỏ cuộc sau năm giây và ném exception, nên Spring rollback phần trừ tiền.",
+   "collocations": [
+    "give up after",
+    "give up on something",
+    "never give up"
+   ]
+  },
+  {
+   "w": "rolled back",
+   "pos": "phrasal verb",
+   "ipa": "/ˌroʊld ˈbæk/",
+   "vi": "rollback, hoàn tác (transaction)",
+   "explain": "Dạng quá khứ của 'roll back'; viết liền 'rollback' khi là danh từ.",
+   "example": "Our client gave up after five seconds and threw an exception, so Spring rolled back the debit.",
+   "exampleVi": "Client của mình bỏ cuộc sau năm giây và ném exception, nên Spring rollback phần trừ tiền.",
+   "collocations": [
+    "roll back a transaction",
+    "roll back the deploy",
+    "roll it back"
+   ]
+  },
+  {
+   "w": "classic trap",
+   "pos": "collocation",
+   "ipa": "/ˌklæsɪk ˈtræp/",
+   "vi": "cái bẫy kinh điển",
+   "explain": "Chỉ một sai lầm rất phổ biến mà nhiều người mắc; 'classic' ở đây là 'điển hình'.",
+   "example": "That's the classic trap.",
+   "exampleVi": "Đó là cái bẫy kinh điển.",
+   "collocations": [
+    "fall into the trap",
+    "a classic mistake",
+    "the classic trap of"
+   ]
+  },
+  {
+   "w": "two-phase commit",
+   "pos": "collocation",
+   "ipa": "/ˌtuː feɪz kəˈmɪt/",
+   "vi": "two-phase commit, cơ chế commit hai giai đoạn (2PC)",
+   "explain": "Giao thức prepare rồi commit để nhiều resource cùng commit; giữ nguyên tên tiếng Anh hoặc viết 2PC.",
+   "example": "Then two-phase commit would work.",
+   "exampleVi": "Lúc đó two-phase commit sẽ chạy được.",
+   "collocations": [
+    "use two-phase commit",
+    "2PC protocol",
+    "prepare phase"
    ]
   },
   {
    "w": "safe to repeat",
-   "pos": "adjective phrase",
-   "ipa": "/seɪf tə rɪˈpiːt/",
+   "pos": "phrase",
+   "ipa": "/ˌseɪf tə rɪˈpiːt/",
    "vi": "có thể chạy lại an toàn",
-   "explain": "Một thao tác chạy lại nhiều lần vẫn cho cùng kết quả, không gây hậu quả phụ.",
-   "example": "Every migration script should be safe to repeat in case the job restarts.",
-   "exampleVi": "Mọi script migration đều nên chạy lại được an toàn phòng khi job khởi động lại.",
+   "explain": "Cách nói đời thường của 'idempotent': làm lại nhiều lần mà kết quả không sai.",
+   "example": "So instead of pretending this is one transaction, let's admit it's two steps and make each step safe to repeat.",
+   "exampleVi": "Nên thay vì giả vờ đây là một transaction, mình cứ thừa nhận nó là hai bước và làm cho mỗi bước có thể chạy lại an toàn.",
    "collocations": [
-    "make it safe to repeat",
-    "safe to repeat on failure"
+    "safe to retry",
+    "safe to run twice",
+    "make it safe to repeat"
+   ]
+  },
+  {
+   "w": "idempotency key",
+   "pos": "collocation",
+   "ipa": "/ˌaɪdəmˈpoʊtənsi kiː/",
+   "vi": "idempotency key, khóa chống xử lý trùng",
+   "explain": "Một ID gửi kèm request để bên nhận nhận ra request lặp và không xử lý hai lần.",
+   "example": "Then we call the ledger with the transfer ID as an idempotency key.",
+   "exampleVi": "Sau đó mới gọi ledger, dùng transfer ID làm idempotency key.",
+   "collocations": [
+    "send an idempotency key",
+    "use the ID as an idempotency key",
+    "idempotent call"
    ]
   },
   {
    "w": "by hand",
-   "pos": "adverb phrase",
+   "pos": "phrase",
    "ipa": "/baɪ ˈhænd/",
-   "vi": "làm thủ công, bằng tay",
-   "explain": "Làm trực tiếp, không qua công cụ hay quy trình tự động.",
-   "example": "We fixed the broken records by hand because there were only twenty of them.",
-   "exampleVi": "Tụi mình sửa tay các bản ghi lỗi vì chỉ có hai mươi cái.",
+   "vi": "làm thủ công, sửa tay",
+   "explain": "Nghĩa là không dùng script hay tự động hóa; hay gặp trong 'fix it by hand'.",
+   "example": "And let's fix Saturday's three hundred and twelve transfers by hand with finance today, before the month-end close.",
+   "exampleVi": "Hôm nay mình cùng bên tài chính sửa tay ba trăm mười hai giao dịch hôm thứ Bảy luôn nhé, trước khi chốt sổ cuối tháng.",
    "collocations": [
     "fix it by hand",
-    "update by hand",
-    "done by hand"
+    "done by hand",
+    "update by hand"
    ]
   }
  ],

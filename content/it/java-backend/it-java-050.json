@@ -144,65 +144,51 @@
    "pos": "adjective",
    "ipa": "/dɪˈɡreɪdɪd/",
    "vi": "bị suy giảm (vẫn chạy nhưng kém)",
-   "explain": "Hệ thống vẫn hoạt động nhưng chậm hơn hoặc mất một phần chức năng.",
-   "example": "Search was degraded for an hour, but users could still browse categories.",
-   "exampleVi": "Search bị suy giảm một tiếng, nhưng người dùng vẫn duyệt được danh mục.",
+   "explain": "Hệ thống 'degraded' là chưa sập hẳn nhưng chậm hoặc lỗi một phần; 'graceful degradation' là xuống cấp có kiểm soát.",
+   "example": "The payment provider was down for eighteen minutes, but our checkout was degraded for forty-three.",
+   "exampleVi": "Nhà cung cấp thanh toán sập mười tám phút, nhưng checkout của mình bị suy giảm tới bốn mươi ba phút.",
    "collocations": [
     "degraded performance",
-    "run in degraded mode",
-    "partially degraded"
+    "degraded mode",
+    "graceful degradation"
    ]
   },
   {
    "w": "self-inflicted",
    "pos": "adjective",
    "ipa": "/ˌself ɪnˈflɪktɪd/",
-   "vi": "tự mình gây ra",
-   "explain": "Vấn đề do chính hệ thống hoặc đội của mình tạo ra, không phải do bên ngoài.",
-   "example": "The outage was self-inflicted: a cleanup script deleted live config.",
-   "exampleVi": "Sự cố đó là tự mình gây ra: một script dọn dẹp đã xóa config đang dùng.",
+   "vi": "do chính mình tự gây ra",
+   "explain": "Hay dùng trong postmortem để thừa nhận phần sự cố do hệ thống của mình làm tệ thêm.",
+   "example": "Most of it was self-inflicted.",
+   "exampleVi": "Phần lớn là do tụi mình tự gây ra.",
    "collocations": [
-    "a self-inflicted outage",
-    "self-inflicted wound",
-    "largely self-inflicted"
+    "self-inflicted outage",
+    "self-inflicted damage",
+    "self-inflicted wound"
    ]
   },
   {
-   "w": "retry storm",
-   "pos": "noun phrase",
-   "ipa": "/ˈriːtraɪ stɔːrm/",
-   "vi": "cơn bão retry",
-   "explain": "Rất nhiều client cùng retry một lúc, tạo tải lớn đè lên service đang yếu.",
-   "example": "Adding jitter to the backoff stopped the retry storm after the database restart.",
-   "exampleVi": "Thêm jitter vào backoff đã chặn được cơn bão retry sau khi database khởi động lại.",
-   "collocations": [
-    "cause a retry storm",
-    "prevent a retry storm",
-    "retry storm amplification"
-   ]
-  },
-  {
-   "w": "rate limiting",
+   "w": "outage",
    "pos": "noun",
-   "ipa": "/ˈreɪt ˌlɪmɪtɪŋ/",
-   "vi": "giới hạn tốc độ request",
-   "explain": "Bên nhận chặn hoặc từ chối bớt request khi bên gọi vượt quá ngưỡng cho phép.",
-   "example": "The public API applies rate limiting per customer, not per server.",
-   "exampleVi": "API công khai giới hạn tốc độ theo từng khách hàng, không phải theo từng server.",
+   "ipa": "/ˈaʊtɪdʒ/",
+   "vi": "sự cố ngừng dịch vụ",
+   "explain": "Khoảng thời gian dịch vụ không dùng được; cũng dùng cho mất điện (power outage).",
+   "example": "That was our second outage.",
+   "exampleVi": "Đó chính là sự cố thứ hai.",
    "collocations": [
-    "start rate limiting",
-    "rate limiting per client",
-    "hit rate limiting"
+    "a major outage",
+    "cause an outage",
+    "outage window"
    ]
   },
   {
    "w": "jitter",
    "pos": "noun",
    "ipa": "/ˈdʒɪtər/",
-   "vi": "jitter, độ trễ ngẫu nhiên thêm vào",
-   "explain": "Một khoảng thời gian ngẫu nhiên cộng vào thời gian chờ retry để các client không retry cùng lúc.",
-   "example": "Without jitter, all the workers woke up and hit the queue at the same moment.",
-   "exampleVi": "Không có jitter thì mọi worker cùng thức dậy và dội vào hàng đợi cùng một lúc.",
+   "vi": "jitter, độ lệch ngẫu nhiên thêm vào thời gian chờ",
+   "explain": "Thêm khoảng ngẫu nhiên vào backoff để các client không retry cùng một lúc.",
+   "example": "Three attempts at most, exponential backoff with jitter, and only on timeouts and 503s, never on declined cards.",
+   "exampleVi": "Tối đa ba lần, exponential backoff có jitter, và chỉ retry khi timeout hoặc lỗi 503, không bao giờ retry khi thẻ bị từ chối.",
    "collocations": [
     "add jitter",
     "backoff with jitter",
@@ -210,31 +196,17 @@
    ]
   },
   {
-   "w": "circuit breaker",
-   "pos": "noun phrase",
-   "ipa": "/ˈsɝːkɪt ˌbreɪkər/",
-   "vi": "circuit breaker, cầu dao ngắt mạch",
-   "explain": "Cơ chế ngừng gọi một service đang lỗi trong một thời gian, rồi thử lại dần.",
-   "example": "The circuit breaker opened after half of the calls to the tax service failed.",
-   "exampleVi": "Circuit breaker mở ra sau khi một nửa số lời gọi tới service thuế bị lỗi.",
+   "w": "threshold",
+   "pos": "noun",
+   "ipa": "/ˈθreʃhoʊld/",
+   "vi": "ngưỡng",
+   "explain": "Giá trị mà vượt qua thì hệ thống đổi hành vi (mở circuit breaker, bắn cảnh báo); nghĩa gốc là ngưỡng cửa.",
+   "example": "What thresholds would you use?",
+   "exampleVi": "Bạn định đặt ngưỡng thế nào?",
    "collocations": [
-    "the circuit breaker opens",
-    "configure a circuit breaker",
-    "circuit breaker state"
-   ]
-  },
-  {
-   "w": "half-open",
-   "pos": "adjective",
-   "ipa": "/ˌhæf ˈoʊpən/",
-   "vi": "trạng thái half-open (nửa mở)",
-   "explain": "Trạng thái circuit breaker cho một số ít lời gọi thử đi qua để xem service đã hồi phục chưa.",
-   "example": "In the half-open state, only a handful of requests reach the provider.",
-   "exampleVi": "Ở trạng thái half-open, chỉ vài request lọt tới nhà cung cấp.",
-   "collocations": [
-    "half-open state",
-    "move to half-open",
-    "trial calls in half-open"
+    "failure threshold",
+    "alert threshold",
+    "set a threshold"
    ]
   },
   {
@@ -242,12 +214,12 @@
    "pos": "verb",
    "ipa": "/pɑːrk/",
    "vi": "tạm cất lại để xử lý sau",
-   "explain": "Đặt một yêu cầu hay message sang một chỗ chờ, để xử lý sau khi điều kiện cho phép.",
-   "example": "We park messages that fail validation and review them every morning.",
-   "exampleVi": "Tụi mình tạm cất các message không qua được validation và xem lại mỗi sáng.",
+   "explain": "Nghĩa gốc là đỗ xe; trong công việc 'park' một yêu cầu, một chủ đề là gác lại để làm sau.",
+   "example": "We could accept the order as payment pending, park the payment request, and charge once the provider recovers.",
+   "exampleVi": "Mình có thể nhận đơn với trạng thái chờ thanh toán, tạm cất yêu cầu thanh toán lại, rồi trừ tiền khi nhà cung cấp hồi phục.",
    "collocations": [
-    "park a message",
     "park the request",
+    "park that topic",
     "parking lot queue"
    ]
   },
@@ -255,28 +227,140 @@
    "w": "drain",
    "pos": "verb",
    "ipa": "/dreɪn/",
-   "vi": "xả dần, xử lý hết hàng đợi",
-   "explain": "Xử lý dần các yêu cầu đang tồn đọng cho tới khi hết.",
-   "example": "It took two hours to drain the backlog after the consumer came back.",
-   "exampleVi": "Mất hai tiếng để xả hết tồn đọng sau khi consumer chạy lại.",
+   "vi": "xả dần (hàng đợi, backlog)",
+   "explain": "Nghĩa gốc là làm cạn nước; trong hệ thống là xử lý hết dần các phần tử đang chờ.",
+   "example": "The replay job will drain them at a fixed rate, say twenty per second, and each charge reuses its original idempotency key.",
+   "exampleVi": "Job chạy lại sẽ xả chúng ra với tốc độ cố định, ví dụ hai mươi cái mỗi giây, và mỗi lần trừ tiền dùng lại idempotency key ban đầu của nó.",
    "collocations": [
     "drain the queue",
     "drain the backlog",
-    "drain traffic from a node"
+    "drain a node"
+   ]
+  },
+  {
+   "w": "go through",
+   "pos": "phrasal verb",
+   "ipa": "/ˌɡoʊ ˈθruː/",
+   "vi": "cùng xem lại, rà lại",
+   "explain": "'Let's go through the incident' là mở đầu buổi postmortem, xem lại từng diễn biến.",
+   "example": "Let's go through Thursday's incident.",
+   "exampleVi": "Mình cùng xem lại sự cố hôm thứ Năm nhé.",
+   "collocations": [
+    "go through the timeline",
+    "go through the logs",
+    "go through the details"
+   ]
+  },
+  {
+   "w": "retry storm",
+   "pos": "collocation",
+   "ipa": "/ˈriːtraɪ stɔːrm/",
+   "vi": "cơn bão retry",
+   "explain": "Khi nhiều tầng/client cùng retry, lượng request nhân lên và đè sập dịch vụ vừa hồi phục.",
+   "example": "So when the provider came back, it got hit by a retry storm and started rate limiting us.",
+   "exampleVi": "Vậy khi nhà cung cấp hoạt động lại thì bị một cơn bão retry dội vào và bắt đầu rate limit tụi mình.",
+   "collocations": [
+    "cause a retry storm",
+    "avoid a retry storm",
+    "thundering herd"
+   ]
+  },
+  {
+   "w": "rate limiting",
+   "pos": "collocation",
+   "ipa": "/ˈreɪt ˌlɪmɪtɪŋ/",
+   "vi": "rate limit, giới hạn số request",
+   "explain": "Bên cung cấp chặn bớt khi client gửi quá nhiều request trong một khoảng thời gian.",
+   "example": "So when the provider came back, it got hit by a retry storm and started rate limiting us.",
+   "exampleVi": "Vậy khi nhà cung cấp hoạt động lại thì bị một cơn bão retry dội vào và bắt đầu rate limit tụi mình.",
+   "collocations": [
+    "rate limit exceeded",
+    "hit the rate limit",
+    "rate-limit a client"
+   ]
+  },
+  {
+   "w": "worth retrying",
+   "pos": "sentence pattern",
+   "ipa": "/ˌwɜːrθ ˈriːtraɪɪŋ/",
+   "vi": "đáng để retry",
+   "explain": "Mẫu 'worth + V-ing': đáng làm gì; ví dụ 'worth checking', 'worth a try'.",
+   "example": "I'd pick our payment client, since it knows which errors are worth retrying.",
+   "exampleVi": "Mình chọn payment client, vì nó biết lỗi nào đáng để retry.",
+   "collocations": [
+    "worth checking",
+    "worth a try",
+    "not worth the risk"
+   ]
+  },
+  {
+   "w": "circuit breaker",
+   "pos": "collocation",
+   "ipa": "/ˈsɜːrkɪt ˌbreɪkər/",
+   "vi": "circuit breaker, cầu dao ngắt gọi sang dịch vụ lỗi",
+   "explain": "Nghĩa gốc là cầu dao điện; pattern này ngừng gọi dịch vụ đang lỗi một thời gian (open, half-open, closed).",
+   "example": "Why didn't the circuit breaker open?",
+   "exampleVi": "Sao circuit breaker không mở?",
+   "collocations": [
+    "the circuit breaker opens",
+    "half-open state",
+    "circuit breaker state"
+   ]
+  },
+  {
+   "w": "I'd rather avoid that",
+   "pos": "sentence pattern",
+   "ipa": "/aɪd ˈræðər əˈvɔɪd ðæt/",
+   "vi": "mình muốn tránh chuyện đó",
+   "explain": "'I'd rather + V' là thích/muốn làm gì hơn; cách từ chối khéo một phương án.",
+   "example": "I'd rather avoid that.",
+   "exampleVi": "Mình muốn tránh chuyện đó.",
+   "collocations": [
+    "I'd rather not",
+    "I'd rather wait",
+    "I'd rather keep it simple"
+   ]
+  },
+  {
+   "w": "take it to",
+   "pos": "phrase",
+   "ipa": "/ˈteɪk ɪt tə/",
+   "vi": "đem chuyện này bàn với (ai)",
+   "explain": "'Take it to product/management' là đưa vấn đề lên bên có quyền quyết định.",
+   "example": "I'll take it to product this week.",
+   "exampleVi": "Tuần này mình sẽ đem chuyện này bàn với product.",
+   "collocations": [
+    "take it to the team",
+    "take it to management",
+    "raise it with"
    ]
   },
   {
    "w": "game day",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈɡeɪm deɪ/",
-   "vi": "buổi diễn tập sự cố (game day)",
-   "explain": "Buổi cố ý gây lỗi trong môi trường kiểm soát để kiểm tra hệ thống và đội trực phản ứng thế nào.",
-   "example": "During the game day, we cut off the cache and watched the alerts fire.",
-   "exampleVi": "Trong buổi diễn tập sự cố, tụi mình ngắt cache và theo dõi cảnh báo nổ.",
+   "vi": "game day, buổi diễn tập sự cố",
+   "explain": "Buổi cố ý gây lỗi trong môi trường kiểm soát để kiểm tra hệ thống và quy trình ứng cứu.",
+   "example": "Okay. So: a single retry layer, a circuit breaker on the provider client, parking with a throttled replay, and a game day next month to test it all.",
+   "exampleVi": "Okay. Vậy chốt: chỉ một tầng retry, circuit breaker cho client gọi nhà cung cấp, tạm cất yêu cầu kèm chạy lại có giới hạn tốc độ, và một buổi game day tháng sau để kiểm tra tất cả.",
    "collocations": [
     "run a game day",
-    "plan a game day",
-    "game day exercise"
+    "chaos engineering",
+    "failure drill"
+   ]
+  },
+  {
+   "w": "I'll own",
+   "pos": "sentence pattern",
+   "ipa": "/aɪl ˈoʊn/",
+   "vi": "mình nhận phần (việc này)",
+   "explain": "'Own' một việc là chịu trách nhiệm chính cho nó; cách nhận việc rõ ràng trong team.",
+   "example": "I'll own the client changes.",
+   "exampleVi": "Mình nhận phần sửa client.",
+   "collocations": [
+    "own the fix",
+    "who owns this?",
+    "take ownership of"
    ]
   }
  ],

@@ -117,44 +117,45 @@
  ],
  "vocab": [
   {
-   "w": "Where to",
-   "pos": "question phrase",
-   "ipa": "/wer tuː/",
-   "vi": "đi đâu ạ?",
-   "explain": "Câu tài xế taxi hay dùng để hỏi khách muốn đi đến đâu.",
-   "example": "The driver smiled and asked, \"Where to, sir?\"",
-   "exampleVi": "Tài xế mỉm cười và hỏi: \"Anh đi đâu ạ?\"",
-   "collocations": [
-    "Where to, madam?",
-    "So, where to?"
-   ]
-  },
-  {
    "w": "highway",
    "pos": "noun",
    "ipa": "/ˈhaɪweɪ/",
    "vi": "đường cao tốc",
-   "explain": "Con đường lớn, xe chạy nhanh, nối các thành phố.",
-   "example": "There was an accident on the highway this morning.",
-   "exampleVi": "Sáng nay có một vụ tai nạn trên đường cao tốc.",
+   "explain": "Đường lớn nối các thành phố, xe chạy nhanh; khác \"city streets\" là đường trong phố.",
+   "example": "Do you want the highway or the city streets?",
+   "exampleVi": "Chị muốn đi cao tốc hay đi đường trong phố?",
    "collocations": [
     "take the highway",
-    "get off the highway",
-    "a busy highway"
+    "on the highway",
+    "highway exit"
    ]
   },
   {
-   "w": "Whichever",
-   "pos": "determiner / pronoun",
+   "w": "whichever",
+   "pos": "determiner",
    "ipa": "/wɪtʃˈevər/",
-   "vi": "cái nào cũng được, bất cứ cái nào",
-   "explain": "Dùng khi bạn không quan tâm chọn cái nào, miễn là thỏa điều kiện.",
-   "example": "Take whichever seat you like.",
-   "exampleVi": "Bạn thích ghế nào thì cứ ngồi ghế đó.",
+   "vi": "cái nào ... cũng được",
+   "explain": "Dùng khi để người kia chọn, miễn đạt điều kiện nêu ra.",
+   "example": "Whichever is faster.",
+   "exampleVi": "Đường nào nhanh hơn thì đi.",
    "collocations": [
     "whichever is cheaper",
-    "whichever you prefer",
-    "whichever comes first"
+    "whichever you like",
+    "whichever way"
+   ]
+  },
+  {
+   "w": "roughly",
+   "pos": "adverb",
+   "ipa": "/ˈrʌfli/",
+   "vi": "khoảng, chừng",
+   "explain": "Nghĩa giống \"about\", \"around\" khi ước lượng số lượng hay giá tiền.",
+   "example": "Roughly how much will it be?",
+   "exampleVi": "Khoảng bao nhiêu tiền vậy anh?",
+   "collocations": [
+    "roughly ten minutes",
+    "roughly speaking",
+    "roughly the same"
    ]
   },
   {
@@ -162,68 +163,27 @@
    "pos": "noun",
    "ipa": "/ˈmiːtər/",
    "vi": "đồng hồ tính tiền (taxi)",
-   "explain": "Thiết bị trong taxi tính tiền theo quãng đường và thời gian.",
-   "example": "Please make sure the driver turns on the meter.",
-   "exampleVi": "Nhớ kiểm tra tài xế có bật đồng hồ tính tiền không nhé.",
+   "explain": "Trong taxi là đồng hồ tính cước; nghĩa thường gặp khác là \"mét\".",
+   "example": "The meter's running now.",
+   "exampleVi": "Đồng hồ tính tiền bắt đầu chạy rồi.",
    "collocations": [
-    "turn on the meter",
     "the meter is running",
-    "pay what's on the meter"
+    "turn on the meter",
+    "parking meter"
    ]
   },
   {
-   "w": "pay by card",
-   "pos": "verb phrase",
-   "ipa": "/peɪ baɪ kɑːrd/",
-   "vi": "trả bằng thẻ",
-   "explain": "Thanh toán bằng thẻ ngân hàng thay vì tiền mặt.",
-   "example": "Most shops here let you pay by card.",
-   "exampleVi": "Hầu hết cửa hàng ở đây cho bạn trả bằng thẻ.",
-   "collocations": [
-    "pay by card",
-    "pay in cash",
-    "pay by phone"
-   ]
-  },
-  {
-   "w": "in cash",
-   "pos": "phrase",
-   "ipa": "/ɪn kæʃ/",
-   "vi": "bằng tiền mặt",
-   "explain": "Trả tiền bằng tiền giấy hoặc tiền xu.",
-   "example": "The market only takes payment in cash.",
-   "exampleVi": "Chợ đó chỉ nhận thanh toán bằng tiền mặt.",
+   "w": "cash",
+   "pos": "noun",
+   "ipa": "/kæʃ/",
+   "vi": "tiền mặt",
+   "explain": "Không đếm được; \"in cash\" là trả bằng tiền mặt.",
+   "example": "I only have twenty in cash.",
+   "exampleVi": "Tôi chỉ có hai mươi đô tiền mặt.",
    "collocations": [
     "pay in cash",
-    "fifty dollars in cash",
-    "keep some money in cash"
-   ]
-  },
-  {
-   "w": "Take your time",
-   "pos": "expression",
-   "ipa": "/teɪk jʊr taɪm/",
-   "vi": "cứ từ từ",
-   "explain": "Câu nói để người khác không phải vội.",
-   "example": "Take your time with the menu. I'll come back in a minute.",
-   "exampleVi": "Anh chị cứ từ từ xem thực đơn. Lát nữa tôi quay lại.",
-   "collocations": [
-    "take your time",
-    "no rush, take your time"
-   ]
-  },
-  {
-   "w": "pull over",
-   "pos": "phrasal verb",
-   "ipa": "/pʊl ˈoʊvər/",
-   "vi": "tấp xe vào lề",
-   "explain": "Lái xe vào sát lề đường và dừng lại.",
-   "example": "The police officer asked me to pull over.",
-   "exampleVi": "Anh cảnh sát yêu cầu tôi tấp xe vào lề.",
-   "collocations": [
-    "pull over here",
-    "pull over to the side",
-    "pull over for a minute"
+    "cash only",
+    "get some cash"
    ]
   },
   {
@@ -231,13 +191,125 @@
    "pos": "noun",
    "ipa": "/rɪˈsiːt/",
    "vi": "hóa đơn, biên lai",
-   "explain": "Tờ giấy ghi số tiền bạn đã trả.",
-   "example": "Keep the receipt in case you want to return the shoes.",
-   "exampleVi": "Giữ hóa đơn lại phòng khi bạn muốn trả đôi giày.",
+   "explain": "Chữ \"p\" câm; xin hóa đơn sau khi trả tiền.",
+   "example": "Could I have a receipt?",
+   "exampleVi": "Cho tôi xin hóa đơn nhé.",
    "collocations": [
     "ask for a receipt",
     "keep the receipt",
-    "print a receipt"
+    "a taxi receipt"
+   ]
+  },
+  {
+   "w": "Where to?",
+   "pos": "expression",
+   "ipa": "/wer tuː/",
+   "vi": "Đi đâu ạ?",
+   "explain": "Câu hỏi ngắn gọn tài xế taxi hay dùng, nghĩa là \"Where do you want to go?\".",
+   "example": "Evening! Where to?",
+   "exampleVi": "Chào chị! Chị đi đâu ạ?",
+   "collocations": [
+    "Where to?",
+    "Where are you going?",
+    "Where would you like to go?"
+   ]
+  },
+  {
+   "w": "How much will it be",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ mʌtʃ wɪl ɪt biː/",
+   "vi": "Hết bao nhiêu tiền?",
+   "explain": "Hỏi giá trước khi trả tiền một dịch vụ.",
+   "example": "Roughly how much will it be?",
+   "exampleVi": "Khoảng bao nhiêu tiền vậy anh?",
+   "collocations": [
+    "How much is it?",
+    "How much do I owe you?",
+    "What's the fare?"
+   ]
+  },
+  {
+   "w": "pay by card",
+   "pos": "collocation",
+   "ipa": "/peɪ baɪ kɑːrd/",
+   "vi": "trả bằng thẻ",
+   "explain": "Dùng \"by card\" nhưng \"in cash\".",
+   "example": "Can I pay by card?",
+   "exampleVi": "Tôi trả bằng thẻ được không?",
+   "collocations": [
+    "pay in cash",
+    "pay by credit card",
+    "pay online"
+   ]
+  },
+  {
+   "w": "isn't working",
+   "pos": "phrase",
+   "ipa": "/ˈɪzənt ˈwɜːrkɪŋ/",
+   "vi": "bị hỏng, không hoạt động",
+   "explain": "\"Work\" ở đây là hoạt động (máy móc), không phải \"làm việc\".",
+   "example": "But my card machine isn't working tonight.",
+   "exampleVi": "Nhưng tối nay máy quẹt thẻ của tôi bị hỏng.",
+   "collocations": [
+    "the printer isn't working",
+    "it doesn't work",
+    "stop working"
+   ]
+  },
+  {
+   "w": "Take your time",
+   "pos": "expression",
+   "ipa": "/teɪk jʊr taɪm/",
+   "vi": "Cứ từ từ",
+   "explain": "Nói để người khác không phải vội.",
+   "example": "Take your time, I'll wait.",
+   "exampleVi": "Chị cứ từ từ, tôi đợi.",
+   "collocations": [
+    "take your time",
+    "no rush",
+    "there's no hurry"
+   ]
+  },
+  {
+   "w": "pull over",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpʊl ˈoʊvər/",
+   "vi": "tấp (xe) vào lề",
+   "explain": "Dùng khi xe dừng sát lề đường.",
+   "example": "Could you pull over by the red door, please?",
+   "exampleVi": "Anh tấp vào chỗ cái cửa màu đỏ giúp tôi nhé?",
+   "collocations": [
+    "pull over here",
+    "pull over to the side",
+    "the police pulled him over"
+   ]
+  },
+  {
+   "w": "This is it",
+   "pos": "expression",
+   "ipa": "/ðɪs ɪz ɪt/",
+   "vi": "Tới rồi, chỗ này đây",
+   "explain": "Nói khi đã đến đúng nơi; cũng có nghĩa \"đây là lúc quyết định\".",
+   "example": "This is it.",
+   "exampleVi": "Tới rồi.",
+   "collocations": [
+    "here we are",
+    "this is the place",
+    "we're here"
+   ]
+  },
+  {
+   "w": "Here you go",
+   "pos": "expression",
+   "ipa": "/hɪr juː ɡoʊ/",
+   "vi": "Của chị đây",
+   "explain": "Nói khi đưa vật gì cho người khác.",
+   "example": "Here you go.",
+   "exampleVi": "Của chị đây.",
+   "collocations": [
+    "here you are",
+    "there you go",
+    "here it is"
    ]
   }
  ],

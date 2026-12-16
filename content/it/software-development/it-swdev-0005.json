@@ -129,59 +129,59 @@
  ],
  "vocab": [
   {
-   "w": "pair with",
-   "pos": "phrasal verb",
-   "ipa": "/ˈper wɪð/",
-   "vi": "làm cặp với, pair với",
-   "explain": "Cùng một người khác ngồi code hoặc debug chung trên một màn hình.",
-   "example": "New developers usually pair with a senior engineer in their first week.",
-   "exampleVi": "Lập trình viên mới thường pair với một kỹ sư senior trong tuần đầu.",
+   "w": "pair",
+   "pos": "verb",
+   "ipa": "/per/",
+   "vi": "pair, làm cặp cùng nhau (pair programming)",
+   "explain": "Hai người cùng ngồi làm hoặc debug một đoạn code; pair with someone.",
+   "example": "Sarah, could you pair with me for ten minutes?",
+   "exampleVi": "Sarah, bạn pair với mình mười phút được không?",
    "collocations": [
     "pair with someone",
-    "pair on a bug",
-    "pair programming"
+    "pair programming",
+    "pair on a bug"
    ]
   },
   {
-   "w": "share your screen",
-   "pos": "phrase",
-   "ipa": "/ˌʃer jɔːr ˈskriːn/",
-   "vi": "chia sẻ màn hình",
-   "explain": "Cho người khác xem màn hình của bạn trong cuộc gọi trực tuyến.",
-   "example": "Can you share your screen so we can all see the error?",
-   "exampleVi": "Bạn chia sẻ màn hình để mọi người cùng thấy lỗi được không?",
+   "w": "weird",
+   "pos": "adjective",
+   "ipa": "/wɪrd/",
+   "vi": "lạ, kỳ quặc",
+   "explain": "Từ thân mật chỉ điều bất thường; the weird part is là phần khó hiểu nhất.",
+   "example": "That's the weird part.",
+   "exampleVi": "Đó mới là chỗ lạ.",
    "collocations": [
-    "share your screen",
-    "stop sharing",
-    "screen sharing"
+    "the weird part",
+    "weird behavior",
+    "that's weird"
    ]
   },
   {
-   "w": "click handler",
-   "pos": "noun phrase",
-   "ipa": "/ˈklɪk ˌhændlər/",
-   "vi": "hàm xử lý sự kiện click",
-   "explain": "Hàm chạy khi người dùng bấm vào một nút hoặc phần tử trên giao diện.",
-   "example": "The click handler sends the form data to the server.",
-   "exampleVi": "Click handler gửi dữ liệu form lên server.",
+   "w": "familiar",
+   "pos": "adjective",
+   "ipa": "/fəˈmɪljər/",
+   "vi": "quen thuộc",
+   "explain": "That sounds familiar là mình từng gặp chuyện tương tự.",
+   "example": "Ah, that sounds familiar.",
+   "exampleVi": "À, nghe quen quá.",
    "collocations": [
-    "add a click handler",
-    "the click handler fires",
-    "write a click handler"
+    "sounds familiar",
+    "familiar with",
+    "look familiar"
    ]
   },
   {
    "w": "mutating",
-   "pos": "verb (-ing)",
+   "pos": "verb",
    "ipa": "/ˈmjuːteɪtɪŋ/",
-   "vi": "sửa trực tiếp (dữ liệu gốc)",
-   "explain": "Thay đổi chính đối tượng gốc thay vì tạo bản mới. Dạng gốc: mutate.",
-   "example": "Mutating props inside a component can cause strange bugs.",
-   "exampleVi": "Sửa trực tiếp props bên trong component có thể gây ra bug kỳ lạ.",
+   "vi": "sửa trực tiếp (mutate state)",
+   "explain": "Trong lập trình, mutate là thay đổi trực tiếp đối tượng gốc; React yêu cầu không mutate state.",
+   "example": "You're mutating the state directly.",
+   "exampleVi": "Bạn đang sửa trực tiếp state.",
    "collocations": [
     "mutate state",
-    "mutating an array",
-    "avoid mutating objects"
+    "immutable data",
+    "avoid mutation"
    ]
   },
   {
@@ -189,69 +189,167 @@
    "pos": "noun",
    "ipa": "/ˈrefərəns/",
    "vi": "tham chiếu",
-   "explain": "Địa chỉ trỏ tới một đối tượng trong bộ nhớ; hai biến có thể cùng trỏ tới một đối tượng.",
-   "example": "Both variables point to the same reference, so changing one changes the other.",
-   "exampleVi": "Cả hai biến cùng trỏ tới một tham chiếu, nên sửa cái này thì cái kia cũng đổi.",
+   "explain": "Trong JavaScript, mảng và object được so sánh theo reference, không theo nội dung.",
+   "example": "React sees the same array reference, so it skips the re-render.",
+   "exampleVi": "React thấy vẫn là tham chiếu mảng cũ, nên nó bỏ qua việc re-render.",
    "collocations": [
-    "the same reference",
-    "a new reference",
-    "pass by reference"
-   ]
-  },
-  {
-   "w": "re-render",
-   "pos": "noun / verb",
-   "ipa": "/ˌriːˈrendər/",
-   "vi": "render lại (vẽ lại giao diện)",
-   "explain": "Khi React chạy lại component để cập nhật giao diện theo dữ liệu mới.",
-   "example": "Typing in the search box causes a re-render on every key press.",
-   "exampleVi": "Gõ vào ô tìm kiếm gây ra re-render sau mỗi lần nhấn phím.",
-   "collocations": [
-    "trigger a re-render",
-    "skip the re-render",
-    "unnecessary re-renders"
-   ]
-  },
-  {
-   "w": "spread syntax",
-   "pos": "noun phrase",
-   "ipa": "/ˈspred ˌsɪntæks/",
-   "vi": "cú pháp spread (ba dấu chấm)",
-   "explain": "Cú pháp JavaScript dùng để sao chép các phần tử của mảng hoặc thuộc tính của object sang cái mới.",
-   "example": "You can use the spread syntax to copy an object and change one field.",
-   "exampleVi": "Bạn có thể dùng spread syntax để copy một object và đổi một trường.",
-   "collocations": [
-    "use the spread syntax",
-    "spread syntax for arrays",
-    "spread an object"
-   ]
-  },
-  {
-   "w": "straight away",
-   "pos": "adverb",
-   "ipa": "/ˌstreɪt əˈweɪ/",
-   "vi": "ngay lập tức",
-   "explain": "Xảy ra liền, không chờ đợi.",
-   "example": "If you see a security alert, report it straight away.",
-   "exampleVi": "Nếu thấy cảnh báo bảo mật, báo cáo ngay lập tức nhé.",
-   "collocations": [
-    "start straight away",
-    "fix it straight away",
-    "reply straight away"
+    "same reference",
+    "pass by reference",
+    "reference equality"
    ]
   },
   {
    "w": "snapshot",
    "pos": "noun",
    "ipa": "/ˈsnæpʃɑːt/",
-   "vi": "ảnh chụp nhanh (trạng thái tại một thời điểm)",
-   "explain": "Dữ liệu được giữ cố định tại một thời điểm, không thay đổi sau đó.",
-   "example": "We take a snapshot of the database every night.",
-   "exampleVi": "Tối nào tụi mình cũng chụp một bản snapshot của database.",
+   "vi": "ảnh chụp (trạng thái tại một thời điểm)",
+   "explain": "Bản ghi trạng thái tại một thời điểm; trong React, state của mỗi lần render là cố định.",
+   "example": "State works like a snapshot for each render.",
+   "exampleVi": "State giống như một bức ảnh chụp cho mỗi lần render.",
    "collocations": [
-    "take a snapshot",
-    "a snapshot of the data",
-    "like a snapshot"
+    "a snapshot of",
+    "snapshot test",
+    "database snapshot"
+   ]
+  },
+  {
+   "w": "confusing",
+   "pos": "adjective",
+   "ipa": "/kənˈfjuːzɪŋ/",
+   "vi": "gây rối, khó hiểu",
+   "explain": "Ở đây là dạng tiếp diễn của động từ confuse: làm ai đó rối; người bị rối thì là confused.",
+   "example": "So the log was confusing me even more.",
+   "exampleVi": "Vậy là cái log càng làm mình rối thêm.",
+   "collocations": [
+    "confusing error message",
+    "get confused",
+    "a bit confusing"
+   ]
+  },
+  {
+   "w": "makes no sense",
+   "pos": "expression",
+   "ipa": "/ˌmeɪks noʊ ˈsens/",
+   "vi": "vô lý, không hiểu nổi",
+   "explain": "Diễn tả điều gì đó không logic; ngược lại là makes sense.",
+   "example": "I've got a React bug that makes no sense.",
+   "exampleVi": "Mình gặp một bug React vô lý lắm.",
+   "collocations": [
+    "It doesn't make sense.",
+    "That makes sense.",
+    "make sense of"
+   ]
+  },
+  {
+   "w": "share your screen",
+   "pos": "collocation",
+   "ipa": "/ˌʃer jʊr ˈskriːn/",
+   "vi": "chia sẻ màn hình",
+   "explain": "Câu rất hay dùng trong họp và debug online.",
+   "example": "Sure, share your screen.",
+   "exampleVi": "Được, bạn share màn hình đi.",
+   "collocations": [
+    "share my screen",
+    "screen sharing",
+    "Can you see my screen?"
+   ]
+  },
+  {
+   "w": "show up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌʃoʊ ˈʌp/",
+   "vi": "hiện ra",
+   "explain": "Xuất hiện trên màn hình; nghĩa khác là có mặt, đến nơi.",
+   "example": "Or does it show up later?",
+   "exampleVi": "Hay lát sau nó mới hiện?",
+   "collocations": [
+    "show up in the list",
+    "doesn't show up",
+    "show up late"
+   ]
+  },
+  {
+   "w": "click handler",
+   "pos": "collocation",
+   "ipa": "/ˈklɪk ˌhændlər/",
+   "vi": "click handler, hàm xử lý sự kiện bấm",
+   "explain": "Hàm chạy khi người dùng bấm; giữ nguyên tiếng Anh.",
+   "example": "Show me the click handler.",
+   "exampleVi": "Cho mình xem click handler.",
+   "collocations": [
+    "event handler",
+    "onClick",
+    "attach a handler"
+   ]
+  },
+  {
+   "w": "There it is",
+   "pos": "expression",
+   "ipa": "/ˈðer ɪt ˈɪz/",
+   "vi": "đây rồi",
+   "explain": "Nói khi vừa phát hiện ra lỗi hoặc thứ đang tìm.",
+   "example": "There it is.",
+   "exampleVi": "Đây rồi.",
+   "collocations": [
+    "Found it.",
+    "Here it is.",
+    "That's the problem."
+   ]
+  },
+  {
+   "w": "That explains it",
+   "pos": "response",
+   "ipa": "/ðæt ɪkˈspleɪnz ɪt/",
+   "vi": "hiểu rồi, thảo nào",
+   "explain": "Câu đáp khi lời giải thích làm rõ hiện tượng khó hiểu trước đó.",
+   "example": "That explains it.",
+   "exampleVi": "Hiểu rồi.",
+   "collocations": [
+    "That explains why",
+    "No wonder.",
+    "Now it makes sense."
+   ]
+  },
+  {
+   "w": "straight away",
+   "pos": "phrase",
+   "ipa": "/ˌstreɪt əˈweɪ/",
+   "vi": "ngay lập tức",
+   "explain": "Đồng nghĩa right away, immediately.",
+   "example": "It shows up straight away now.",
+   "exampleVi": "Giờ nó hiện ra ngay lập tức.",
+   "collocations": [
+    "right away",
+    "immediately",
+    "start straight away"
+   ]
+  },
+  {
+   "w": "Good to know",
+   "pos": "response",
+   "ipa": "/ˌɡʊd tə ˈnoʊ/",
+   "vi": "hay đấy, mình ghi nhớ",
+   "explain": "Câu đáp khi nhận được thông tin hữu ích.",
+   "example": "Good to know.",
+   "exampleVi": "Cái này hay nè, mình ghi nhớ.",
+   "collocations": [
+    "Thanks for the tip.",
+    "Noted.",
+    "I'll keep that in mind."
+   ]
+  },
+  {
+   "w": "That's expected",
+   "pos": "response",
+   "ipa": "/ðæts ɪkˈspektɪd/",
+   "vi": "chuyện đó bình thường",
+   "explain": "Cho biết hành vi đó là đúng như thiết kế, không phải lỗi.",
+   "example": "That's expected.",
+   "exampleVi": "Chuyện đó bình thường.",
+   "collocations": [
+    "expected behavior",
+    "as expected",
+    "That's by design."
    ]
   }
  ],

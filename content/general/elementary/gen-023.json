@@ -117,41 +117,13 @@
  ],
  "vocab": [
   {
-   "w": "do you have a minute",
-   "pos": "phrase",
-   "ipa": "/duː juː hæv ə ˈmɪnɪt/",
-   "vi": "bạn rảnh một chút không",
-   "explain": "Câu lịch sự hỏi xem người kia có thời gian nói chuyện hay giúp mình không.",
-   "example": "Do you have a minute? I want to show you something.",
-   "exampleVi": "Bạn rảnh một chút không? Mình muốn cho bạn xem cái này.",
-   "collocations": [
-    "do you have a minute",
-    "got a minute",
-    "just a minute"
-   ]
-  },
-  {
-   "w": "What's up",
-   "pos": "phrase",
-   "ipa": "/wʌts ˈʌp/",
-   "vi": "có chuyện gì thế",
-   "explain": "Câu hỏi thân mật xem có việc gì hoặc người kia cần gì.",
-   "example": "You called me three times. What's up?",
-   "exampleVi": "Bạn gọi mình ba lần rồi. Có chuyện gì thế?",
-   "collocations": [
-    "What's up?",
-    "what's wrong",
-    "what's going on"
-   ]
-  },
-  {
    "w": "fancy",
    "pos": "adjective",
    "ipa": "/ˈfænsi/",
    "vi": "sang trọng, đắt tiền",
-   "explain": "Đẹp, sang và thường đắt hơn bình thường.",
-   "example": "We don't need a fancy hotel. A clean room is fine.",
-   "exampleVi": "Tụi mình không cần khách sạn sang. Phòng sạch là được.",
+   "explain": "Dùng cho nhà hàng, khách sạn sang; trong tiếng Anh-Anh 'fancy' còn là động từ: muốn.",
+   "example": "I'm taking my girlfriend to a fancy restaurant tonight.",
+   "exampleVi": "Tối nay mình dẫn bạn gái đi nhà hàng sang.",
    "collocations": [
     "a fancy restaurant",
     "a fancy hotel",
@@ -159,31 +131,73 @@
    ]
   },
   {
+   "w": "sweet",
+   "pos": "adjective",
+   "ipa": "/swiːt/",
+   "vi": "dễ thương, chu đáo",
+   "explain": "Khen hành động tử tế; nghĩa gốc là ngọt.",
+   "example": "Aw, that's sweet.",
+   "exampleVi": "Ôi, dễ thương ghê.",
+   "collocations": [
+    "That's sweet",
+    "so sweet of you",
+    "sweet food"
+   ]
+  },
+  {
+   "w": "letter",
+   "pos": "noun",
+   "ipa": "/ˈletər/",
+   "vi": "chữ cái",
+   "explain": "Ở đây là chữ cái; 'letter' còn là lá thư.",
+   "example": "I always say the letter L.",
+   "exampleVi": "Lúc nào mình cũng đọc cả chữ L.",
+   "collocations": [
+    "the letter L",
+    "capital letter",
+    "write a letter"
+   ]
+  },
+  {
    "w": "silent",
    "pos": "adjective",
    "ipa": "/ˈsaɪlənt/",
    "vi": "câm (không phát âm)",
-   "explain": "Chữ cái có viết nhưng không đọc ra.",
-   "example": "The K in knife is silent.",
-   "exampleVi": "Chữ K trong knife là âm câm.",
+   "explain": "Dùng cho chữ cái không đọc ra; nghĩa chung là im lặng.",
+   "example": "The L is silent.",
+   "exampleVi": "Chữ L câm.",
    "collocations": [
     "a silent letter",
-    "silent K",
-    "be silent"
+    "keep silent",
+    "silent mode"
    ]
   },
   {
-   "w": "syllable",
+   "w": "syllables",
    "pos": "noun",
-   "ipa": "/ˈsɪləbəl/",
+   "ipa": "/ˈsɪləbəlz/",
    "vi": "âm tiết",
-   "explain": "Một phần của từ có một nguyên âm, ví dụ water có hai âm tiết.",
-   "example": "Banana has three syllables: ba, na, na.",
-   "exampleVi": "Banana có ba âm tiết: ba, na, na.",
+   "explain": "Đơn vị phát âm của từ; 'vegetable' đọc tự nhiên chỉ 3 âm tiết.",
+   "example": "But say it fast, with three syllables, not four.",
+   "exampleVi": "Nhưng đọc nhanh hơn chút, chỉ ba âm tiết thôi, không phải bốn.",
    "collocations": [
     "three syllables",
-    "the first syllable",
-    "stressed syllable"
+    "the second syllable",
+    "syllable stress"
+   ]
+  },
+  {
+   "w": "dessert",
+   "pos": "noun",
+   "ipa": "/dɪˈzɜːrt/",
+   "vi": "món tráng miệng",
+   "explain": "Nhấn âm sau; đừng nhầm với 'desert' /ˈdezərt/ là sa mạc.",
+   "example": "You want dessert.",
+   "exampleVi": "Bạn cần nói dessert, món tráng miệng.",
+   "collocations": [
+    "for dessert",
+    "order dessert",
+    "dessert menu"
    ]
   },
   {
@@ -191,27 +205,13 @@
    "pos": "noun",
    "ipa": "/stres/",
    "vi": "trọng âm",
-   "explain": "Phần của từ được đọc to hơn, dài hơn và rõ hơn.",
-   "example": "In the word hotel, the stress is on the second part.",
-   "exampleVi": "Trong từ hotel, trọng âm rơi vào phần thứ hai.",
+   "explain": "Trong phát âm là trọng âm; nghĩa thường gặp khác là căng thẳng.",
+   "example": "Put the stress on the second part.",
+   "exampleVi": "Nhấn trọng âm vào phần sau.",
    "collocations": [
-    "put the stress on",
     "word stress",
-    "the main stress"
-   ]
-  },
-  {
-   "w": "What's the difference",
-   "pos": "phrase",
-   "ipa": "/wʌts ðə ˈdɪfərəns/",
-   "vi": "khác nhau chỗ nào",
-   "explain": "Câu hỏi khi muốn biết hai thứ khác nhau ra sao.",
-   "example": "Big and large? What's the difference?",
-   "exampleVi": "Big với large à? Khác nhau chỗ nào?",
-   "collocations": [
-    "what's the difference between",
-    "a big difference",
-    "make a difference"
+    "put the stress on",
+    "stress and pressure"
    ]
   },
   {
@@ -219,27 +219,111 @@
    "pos": "adjective",
    "ipa": "/ɪmˈprest/",
    "vi": "ấn tượng, thán phục",
-   "explain": "Thấy ai đó giỏi hoặc làm tốt nên rất khâm phục.",
-   "example": "My boss was impressed with my report.",
-   "exampleVi": "Sếp mình rất ấn tượng với bản báo cáo của mình.",
+   "explain": "'Impressed' tả người cảm thấy ấn tượng; 'impressive' tả điều gây ấn tượng.",
+   "example": "She'll be impressed.",
+   "exampleVi": "Cô ấy sẽ ấn tượng lắm cho xem.",
    "collocations": [
-    "be impressed",
-    "impressed with",
-    "really impressed"
+    "be impressed by",
+    "really impressed",
+    "impressive"
+   ]
+  },
+  {
+   "w": "do you have a minute",
+   "pos": "sentence pattern",
+   "ipa": "/duː juː ˌhæv ə ˈmɪnɪt/",
+   "vi": "bạn rảnh chút không",
+   "explain": "Cách lịch sự mở đầu khi muốn nhờ ai hoặc nói chuyện ngắn.",
+   "example": "Sarah, do you have a minute?",
+   "exampleVi": "Sarah, bạn rảnh chút không?",
+   "collocations": [
+    "Got a minute?",
+    "Do you have a second?",
+    "Can I ask you something?"
+   ]
+  },
+  {
+   "w": "What's up?",
+   "pos": "expression",
+   "ipa": "/wʌts ˈʌp/",
+   "vi": "có chuyện gì thế?",
+   "explain": "Thân mật; khi ai đó nhờ việc thì nghĩa là 'có chuyện gì?', khi chào thì là 'khỏe không?'.",
+   "example": "What's up?",
+   "exampleVi": "Có chuyện gì thế?",
+   "collocations": [
+    "What's up?",
+    "What's wrong?",
+    "What's going on?"
+   ]
+  },
+  {
+   "w": "order in English",
+   "pos": "collocation",
+   "ipa": "/ˈɔːrdər ɪn ˈɪŋɡlɪʃ/",
+   "vi": "gọi món bằng tiếng Anh",
+   "explain": "'In + ngôn ngữ' để nói làm gì bằng ngôn ngữ nào.",
+   "example": "I want to order in English.",
+   "exampleVi": "Mình muốn gọi món bằng tiếng Anh.",
+   "collocations": [
+    "speak in English",
+    "order food",
+    "write in English"
+   ]
+  },
+  {
+   "w": "Is that better?",
+   "pos": "sentence pattern",
+   "ipa": "/ɪz ðæt ˈbetər/",
+   "vi": "vậy được hơn chưa?",
+   "explain": "Hỏi lại sau khi sửa để xem đã ổn chưa.",
+   "example": "Is that better?",
+   "exampleVi": "Vậy được hơn chưa?",
+   "collocations": [
+    "Much better!",
+    "Is that okay?",
+    "a lot better"
+   ]
+  },
+  {
+   "w": "Anything else?",
+   "pos": "sentence pattern",
+   "ipa": "/ˈeniθɪŋ ˈels/",
+   "vi": "còn gì nữa không?",
+   "explain": "Hỏi xem người kia còn cần gì thêm; nhân viên bán hàng cũng hay dùng.",
+   "example": "Anything else?",
+   "exampleVi": "Còn gì nữa không?",
+   "collocations": [
+    "Anything else?",
+    "Is that all?",
+    "something else"
+   ]
+  },
+  {
+   "w": "What's the difference?",
+   "pos": "sentence pattern",
+   "ipa": "/wʌts ðə ˈdɪfərəns/",
+   "vi": "khác nhau chỗ nào?",
+   "explain": "Hỏi điểm khác giữa hai thứ; 'the difference between A and B'.",
+   "example": "What's the difference?",
+   "exampleVi": "Khác nhau chỗ nào?",
+   "collocations": [
+    "the difference between",
+    "make a difference",
+    "no difference"
    ]
   },
   {
    "w": "I owe you one",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈoʊ juː wʌn/",
+   "pos": "idiom",
+   "ipa": "/aɪ ˈoʊ juː ˈwʌn/",
    "vi": "mình nợ bạn một lần",
-   "explain": "Câu cảm ơn thân mật, nghĩa là lần sau mình sẽ giúp lại bạn.",
-   "example": "You fixed my laptop? Thanks, I owe you one.",
-   "exampleVi": "Bạn sửa laptop cho mình rồi à? Cảm ơn, mình nợ bạn một lần.",
+   "explain": "Cảm ơn thân mật khi được giúp, ngụ ý sẽ giúp lại sau.",
+   "example": "I owe you one!",
+   "exampleVi": "Mình nợ bạn một lần nhé!",
    "collocations": [
-    "I owe you one",
     "I owe you",
-    "owe someone a favor"
+    "Thanks a million",
+    "I owe you a coffee"
    ]
   }
  ],

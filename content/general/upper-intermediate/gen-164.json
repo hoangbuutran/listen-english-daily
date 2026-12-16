@@ -133,143 +133,213 @@
  ],
  "vocab": [
   {
-   "w": "I'd like to cancel my membership",
-   "pos": "sentence pattern",
-   "ipa": "/aɪd ˈlaɪk tə ˈkænsəl maɪ ˈmembərʃɪp/",
-   "vi": "tôi muốn hủy thẻ thành viên",
-   "explain": "Câu nói rõ ràng, lịch sự để yêu cầu chấm dứt một dịch vụ đăng ký.",
-   "example": "Hello, I'd like to cancel my membership at the swimming club.",
-   "exampleVi": "Xin chào, tôi muốn hủy thẻ thành viên ở câu lạc bộ bơi.",
+   "w": "cancel",
+   "pos": "verb",
+   "ipa": "/ˈkænsəl/",
+   "vi": "hủy (dịch vụ, đặt chỗ)",
+   "explain": "Chấm dứt một dịch vụ, cuộc hẹn hay đơn hàng; 'cancel a membership/subscription' là hủy gói thành viên.",
+   "example": "My name's Trang, and I'd like to cancel my membership, please.",
+   "exampleVi": "Tôi tên Trang, tôi muốn hủy thẻ thành viên.",
    "collocations": [
+    "cancel my membership",
     "cancel a subscription",
-    "cancel my account",
-    "renew my membership"
+    "cancel an order"
+   ]
+  },
+  {
+   "w": "branch",
+   "pos": "noun",
+   "ipa": "/bræntʃ/",
+   "vi": "chi nhánh",
+   "explain": "Cơ sở của một công ty, ngân hàng ở địa điểm khác; nghĩa gốc là 'cành cây', trong Git là 'nhánh'.",
+   "example": "I'm moving to the other side of the city, and there's no branch near my new place.",
+   "exampleVi": "Tôi chuyển sang đầu kia thành phố, mà gần chỗ mới không có chi nhánh nào.",
+   "collocations": [
+    "a local branch",
+    "branch manager",
+    "open a new branch"
+   ]
+  },
+  {
+   "w": "commute",
+   "pos": "noun",
+   "ipa": "/kəˈmjuːt/",
+   "vi": "quãng đường đi lại (hằng ngày)",
+   "explain": "Việc đi lại thường xuyên giữa nhà và nơi làm, phòng tập; cũng là động từ 'commute to work'.",
+   "example": "Before you go, we could give you a free month to try the commute and see how it feels.",
+   "exampleVi": "Trước khi chị nghỉ, bên tôi có thể tặng chị một tháng miễn phí để thử đi lại xem sao.",
+   "collocations": [
+    "a long commute",
+    "daily commute",
+    "commute to work"
+   ]
+  },
+  {
+   "w": "freeze",
+   "pos": "verb",
+   "ipa": "/friːz/",
+   "vi": "tạm khóa, đóng băng (tài khoản)",
+   "explain": "Với tài khoản, thẻ: tạm ngưng hoạt động; nghĩa gốc là 'đóng băng', còn 'freeze' máy tính là bị đơ.",
+   "example": "We can freeze your account for up to three months, free of charge.",
+   "exampleVi": "Bên tôi có thể tạm khóa tài khoản của chị tối đa ba tháng, không mất phí.",
+   "collocations": [
+    "freeze an account",
+    "freeze your membership",
+    "a hiring freeze"
+   ]
+  },
+  {
+   "w": "reconsider",
+   "pos": "verb",
+   "ipa": "/ˌriːkənˈsɪdər/",
+   "vi": "cân nhắc lại",
+   "explain": "Nghĩ lại để có thể đổi quyết định; hay dùng khi nhân viên muốn giữ chân khách.",
+   "example": "You're sure you won't reconsider?",
+   "exampleVi": "Chị chắc là không cân nhắc lại chứ?",
+   "collocations": [
+    "reconsider a decision",
+    "please reconsider",
+    "won't reconsider"
+   ]
+  },
+  {
+   "w": "survey",
+   "pos": "noun",
+   "ipa": "/ˈsɜːrveɪ/",
+   "vi": "khảo sát",
+   "explain": "Bộ câu hỏi lấy ý kiến khách hàng; động từ 'survey' đọc /sərˈveɪ/.",
+   "example": "Would you mind doing a quick survey about your experience with us?",
+   "exampleVi": "Chị có phiền làm một khảo sát ngắn về trải nghiệm ở bên tôi không?",
+   "collocations": [
+    "do a survey",
+    "a quick survey",
+    "customer survey"
+   ]
+  },
+  {
+   "w": "charge",
+   "pos": "noun",
+   "ipa": "/tʃɑːrdʒ/",
+   "vi": "khoản phí, tiền bị tính",
+   "explain": "Số tiền bị tính cho dịch vụ; 'free of charge' là miễn phí, 'in charge of' lại là 'phụ trách'.",
+   "example": "Your membership ends on the thirtieth, and there are no further charges after that.",
+   "exampleVi": "Thẻ của chị sẽ hết hạn vào ngày ba mươi, sau đó không phát sinh phí nào nữa.",
+   "collocations": [
+    "no further charges",
+    "free of charge",
+    "an extra charge"
    ]
   },
   {
    "w": "I appreciate the offer, but",
    "pos": "sentence pattern",
-   "ipa": "/aɪ əˈpriːʃieɪt ði ˈɔːfər bʌt/",
-   "vi": "cảm ơn lời đề nghị, nhưng …",
-   "explain": "Từ chối lịch sự sau khi ghi nhận thiện ý của người kia.",
-   "example": "I appreciate the offer, but I already have a ride home.",
-   "exampleVi": "Cảm ơn bạn, nhưng mình có người đưa về rồi.",
+   "ipa": "/aɪ əˈpriːʃieɪt ði ˈɔːfər bət/",
+   "vi": "cảm ơn đề nghị, nhưng...",
+   "explain": "Cách từ chối lịch sự: ghi nhận thiện ý trước rồi mới nói lý do không nhận.",
+   "example": "I appreciate the offer, but it's an hour each way.",
+   "exampleVi": "Cảm ơn anh đã đề nghị, nhưng mỗi chiều mất một tiếng.",
    "collocations": [
     "thanks for the offer",
-    "turn down an offer",
-    "a generous offer"
+    "kind of you to offer",
+    "an hour each way"
    ]
   },
   {
    "w": "I'll pass",
-   "pos": "phrase",
+   "pos": "response",
    "ipa": "/aɪl ˈpæs/",
    "vi": "thôi, tôi không lấy đâu",
-   "explain": "Cách từ chối ngắn gọn, thân thiện một lời mời hay đề nghị.",
-   "example": "More cake? Thanks, but I'll pass. I'm full.",
-   "exampleVi": "Thêm bánh nữa không? Cảm ơn, mình thôi. No rồi.",
+   "explain": "Từ chối ngắn gọn, thân thiện một lời mời hay ưu đãi; thường đi kèm 'Thanks, but...'.",
+   "example": "Thanks, but I'll pass.",
+   "exampleVi": "Cảm ơn, nhưng thôi ạ.",
    "collocations": [
-    "I think I'll pass",
-    "pass on the offer",
-    "I'll pass this time"
+    "thanks, but I'll pass",
+    "I'll give it a miss",
+    "no, thank you"
+   ]
+  },
+  {
+   "w": "free of charge",
+   "pos": "collocation",
+   "ipa": "/ˈfriː əv ˈtʃɑːrdʒ/",
+   "vi": "miễn phí",
+   "explain": "Cách nói trang trọng hơn 'free', hay gặp trong thông báo, hợp đồng, dịch vụ khách hàng.",
+   "example": "We can freeze your account for up to three months, free of charge.",
+   "exampleVi": "Bên tôi có thể tạm khóa tài khoản của chị tối đa ba tháng, không mất phí.",
+   "collocations": [
+    "provided free of charge",
+    "at no extra cost",
+    "for free"
    ]
   },
   {
    "w": "That's not what I'm asking for",
-   "pos": "sentence pattern",
-   "ipa": "/ðæts ˈnɑːt wʌt aɪm ˈæskɪŋ fɔːr/",
+   "pos": "expression",
+   "ipa": "/ˈðæts ˈnɑːt wʌt aɪm ˈæskɪŋ fɔːr/",
    "vi": "đó không phải điều tôi yêu cầu",
-   "explain": "Kéo cuộc nói chuyện về đúng yêu cầu khi người kia lái sang hướng khác.",
-   "example": "A voucher is nice, but that's not what I'm asking for. I want a refund.",
-   "exampleVi": "Phiếu quà tặng thì hay đấy, nhưng đó không phải điều tôi yêu cầu. Tôi muốn hoàn tiền.",
+   "explain": "Kéo cuộc nói chuyện về đúng yêu cầu của mình một cách lịch sự nhưng dứt khoát.",
+   "example": "That's not what I'm asking for.",
+   "exampleVi": "Đó không phải điều tôi yêu cầu.",
    "collocations": [
+    "that's not what I meant",
     "what I'm asking for is",
-    "ask for a refund",
-    "exactly what I asked for"
+    "I want to end it"
    ]
   },
   {
    "w": "My mind's made up",
-   "pos": "idiom",
-   "ipa": "/maɪ ˈmaɪndz ˈmeɪd ˈʌp/",
+   "pos": "expression",
+   "ipa": "/maɪ ˈmaɪndz ˌmeɪd ˈʌp/",
    "vi": "tôi quyết rồi",
-   "explain": "Nói rằng mình đã quyết định dứt khoát, không đổi nữa.",
-   "example": "Don't bother arguing. My mind's made up.",
-   "exampleVi": "Đừng cãi nữa. Mình quyết rồi.",
+   "explain": "Khẳng định đã quyết định xong, không đổi ý; dạng đầy đủ 'My mind is made up', gần với 'make up your mind'.",
+   "example": "My mind's made up.",
+   "exampleVi": "Tôi quyết rồi.",
    "collocations": [
     "make up your mind",
-    "change your mind",
-    "my mind is made up"
-   ]
-  },
-  {
-   "w": "I'd rather not",
-   "pos": "phrase",
-   "ipa": "/aɪd ˈræðər ˈnɑːt/",
-   "vi": "tôi xin phép không",
-   "explain": "Từ chối nhẹ nhàng, lịch sự khi không muốn làm gì.",
-   "example": "Would you like to sing first? I'd rather not, honestly.",
-   "exampleVi": "Bạn có muốn hát trước không? Thật lòng mình xin thôi.",
-   "collocations": [
-    "I'd rather not say",
-    "I'd rather not talk about it",
-    "I'd rather wait"
+    "I've made up my mind",
+    "I'm sure"
    ]
   },
   {
    "w": "short on time",
-   "pos": "phrase",
+   "pos": "collocation",
    "ipa": "/ˈʃɔːrt ɑːn ˈtaɪm/",
    "vi": "không có nhiều thời gian, đang gấp",
-   "explain": "Không còn nhiều thời gian để làm việc gì.",
-   "example": "We're short on time, so let's skip the introductions.",
-   "exampleVi": "Mình đang gấp, nên bỏ qua phần giới thiệu nhé.",
+   "explain": "'Be short on/of something' là thiếu thứ gì; lý do lịch sự để từ chối việc phụ.",
+   "example": "I'm a little short on time.",
+   "exampleVi": "Tôi hơi gấp.",
    "collocations": [
     "short on money",
-    "run short on time",
-    "a bit short on time"
+    "short of staff",
+    "pressed for time"
    ]
   },
   {
    "w": "Could you confirm that by email",
-   "pos": "sentence pattern",
-   "ipa": "/kʊd juː kənˈfɜːrm ðæt baɪ ˈiːmeɪl/",
-   "vi": "anh/chị xác nhận qua email giúp tôi được không",
-   "explain": "Yêu cầu bằng chứng bằng văn bản sau một cuộc gọi.",
-   "example": "Thanks for moving my appointment. Could you confirm that by email?",
-   "exampleVi": "Cảm ơn đã dời lịch hẹn giúp tôi. Anh xác nhận qua email được không?",
+   "pos": "expression",
+   "ipa": "/kʊd ju kənˈfɜːrm ðæt baɪ ˈiːmeɪl/",
+   "vi": "bạn xác nhận giúp tôi qua email được không",
+   "explain": "Yêu cầu xác nhận bằng văn bản để có bằng chứng; rất hữu ích khi làm việc với dịch vụ khách hàng.",
+   "example": "Could you confirm that by email?",
+   "exampleVi": "Anh xác nhận giúp tôi qua email được không?",
    "collocations": [
-    "confirm a booking",
-    "send a confirmation",
-    "confirm in writing"
-   ]
-  },
-  {
-   "w": "I'm not interested, thanks",
-   "pos": "phrase",
-   "ipa": "/aɪm ˈnɑːt ˈɪntrestɪd θæŋks/",
-   "vi": "tôi không quan tâm, cảm ơn",
-   "explain": "Từ chối ngắn gọn nhưng vẫn lịch sự một lời chào mời.",
-   "example": "A new credit card? I'm not interested, thanks.",
-   "exampleVi": "Thẻ tín dụng mới à? Tôi không quan tâm, cảm ơn.",
-   "collocations": [
-    "not interested at all",
-    "be interested in",
-    "sorry, not interested"
+    "confirm in writing",
+    "have a record of it",
+    "send a confirmation"
    ]
   },
   {
    "w": "Is there anything else I need to do",
-   "pos": "sentence pattern",
-   "ipa": "/ɪz ðer ˈeniθɪŋ ˈels aɪ ˈniːd tə ˈduː/",
+   "pos": "expression",
+   "ipa": "/ɪz ðer ˈeniθɪŋ ˈels aɪ ˈniːd tə duː/",
    "vi": "tôi còn cần làm gì nữa không",
-   "explain": "Hỏi để chắc chắn đã hoàn tất mọi thủ tục.",
-   "example": "I've signed the form. Is there anything else I need to do?",
-   "exampleVi": "Tôi ký đơn rồi. Tôi còn cần làm gì nữa không?",
+   "explain": "Câu hỏi kết thúc thủ tục để chắc không bỏ sót bước nào.",
+   "example": "Is there anything else I need to do?",
+   "exampleVi": "Tôi còn cần làm gì nữa không?",
    "collocations": [
     "anything else I should know",
-    "is that everything",
-    "anything else you need"
+    "is that it",
+    "that's it"
    ]
   }
  ],

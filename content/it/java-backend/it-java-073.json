@@ -142,17 +142,17 @@
  ],
  "vocab": [
   {
-   "w": "inherited",
-   "pos": "verb (past)",
-   "ipa": "/ɪnˈherɪtɪd/",
-   "vi": "tiếp quản, thừa hưởng (hệ thống cũ)",
-   "explain": "Nhận lại một hệ thống, code hay dữ liệu do người khác hoặc công ty khác làm ra trước đó.",
-   "example": "We inherited a billing service with no tests and no documentation.",
-   "exampleVi": "Tụi mình tiếp quản một service billing không có test và không có tài liệu.",
+   "w": "inherit",
+   "pos": "verb",
+   "ipa": "/ɪnˈherɪt/",
+   "vi": "tiếp quản, thừa hưởng (hệ thống, dữ liệu cũ)",
+   "explain": "Trong công việc là nhận lại hệ thống hoặc code từ team khác; trong Java là kế thừa lớp.",
+   "example": "Oliver, I've been going through the user table we inherited from the loyalty app.",
+   "exampleVi": "Oliver, mình đang xem bảng user mà tụi mình tiếp quản từ app loyalty.",
    "collocations": [
     "inherit a codebase",
-    "inherited system",
-    "inherit technical debt"
+    "inherited data",
+    "legacy system"
    ]
   },
   {
@@ -160,111 +160,195 @@
    "pos": "adjective",
    "ipa": "/ʌnˈsɔːltɪd/",
    "vi": "không có salt",
-   "explain": "Hash mật khẩu được tạo mà không thêm chuỗi ngẫu nhiên riêng cho từng user, nên dễ bị tấn công hàng loạt.",
-   "example": "Unsalted hashes let attackers crack identical passwords all at once.",
-   "exampleVi": "Hash không có salt cho phép kẻ tấn công crack các mật khẩu giống nhau cùng một lúc.",
+   "explain": "Hash mật khẩu không thêm chuỗi ngẫu nhiên (salt), nên dễ bị tấn công bằng bảng tra sẵn.",
+   "example": "Two point three million accounts, and every password is unsalted SHA-256.",
+   "exampleVi": "Hai triệu ba trăm nghìn tài khoản, và mọi mật khẩu đều là SHA-256 không có salt.",
    "collocations": [
     "unsalted hash",
-    "unsalted MD5",
-    "store passwords unsalted"
+    "add a salt",
+    "salted hash"
    ]
   },
   {
-   "w": "cracked",
-   "pos": "verb (past participle)",
-   "ipa": "/krækt/",
-   "vi": "bị bẻ khóa",
-   "explain": "Mật khẩu bị tìm ra từ giá trị hash bằng cách thử rất nhiều khả năng.",
-   "example": "Weak passwords were cracked within minutes during the security exercise.",
-   "exampleVi": "Các mật khẩu yếu bị bẻ khóa chỉ trong vài phút trong buổi diễn tập bảo mật.",
+   "w": "leak",
+   "pos": "verb",
+   "ipa": "/liːk/",
+   "vi": "bị lộ, rò rỉ (dữ liệu)",
+   "explain": "Dữ liệu bị lộ ra ngoài; danh từ 'data leak'. Cũng dùng cho memory leak.",
+   "example": "If that table ever leaks, most of those passwords get cracked within days on a single rented GPU server.",
+   "exampleVi": "Nếu bảng đó bị lộ, phần lớn mật khẩu sẽ bị crack trong vài ngày chỉ với một server GPU đi thuê.",
    "collocations": [
-    "get cracked",
+    "data leak",
+    "leak credentials",
+    "leak to the logs"
+   ]
+  },
+  {
+   "w": "crack",
+   "pos": "verb",
+   "ipa": "/kræk/",
+   "vi": "crack, bẻ khoá (tìm ra mật khẩu gốc)",
+   "explain": "Tìm ra mật khẩu từ hash bằng cách thử hàng loạt; nghĩa thường là làm nứt.",
+   "example": "If that table ever leaks, most of those passwords get cracked within days on a single rented GPU server.",
+   "exampleVi": "Nếu bảng đó bị lộ, phần lớn mật khẩu sẽ bị crack trong vài ngày chỉ với một server GPU đi thuê.",
+   "collocations": [
     "crack a password",
-    "cracked hashes"
+    "get cracked",
+    "password cracking"
    ]
   },
   {
-   "w": "rehash on login",
-   "pos": "verb phrase",
-   "ipa": "/riːˈhæʃ ɑːn ˈlɔːɡɪn/",
-   "vi": "băm lại khi đăng nhập",
-   "explain": "Khi user đăng nhập thành công, dùng mật khẩu vừa nhập để tạo lại hash bằng thuật toán mới.",
-   "example": "If we rehash on login, active users move to the new algorithm within weeks.",
-   "exampleVi": "Nếu băm lại khi đăng nhập, user hoạt động thường xuyên sẽ chuyển sang thuật toán mới trong vài tuần.",
+   "w": "wrap",
+   "pos": "verb",
+   "ipa": "/ræp/",
+   "vi": "bọc (hash cũ bằng một lớp hash mới)",
+   "explain": "Bao một thứ bên trong thứ khác; trong code cũng dùng cho wrapper class, wrap an exception.",
+   "example": "So wrap the old hashes now.",
+   "exampleVi": "Vậy thì bọc các hash cũ ngay bây giờ.",
    "collocations": [
-    "rehash on login",
-    "rehash the password",
-    "rehash with a higher cost"
+    "wrap the old hashes",
+    "wrap an exception",
+    "wrapper class"
    ]
   },
   {
-   "w": "side by side",
-   "pos": "adverb phrase",
-   "ipa": "/ˌsaɪd baɪ ˈsaɪd/",
-   "vi": "song song, cùng tồn tại",
-   "explain": "Hai hay nhiều thứ cùng tồn tại hoặc chạy cùng lúc trong một hệ thống.",
-   "example": "During the migration, the old and new APIs ran side by side for a month.",
-   "exampleVi": "Trong lúc migrate, API cũ và mới chạy song song suốt một tháng.",
+   "w": "benchmark",
+   "pos": "verb",
+   "ipa": "/ˈbentʃmɑːrk/",
+   "vi": "benchmark, đo hiệu năng",
+   "explain": "Chạy thử để đo tốc độ, tài nguyên trên môi trường thật; cũng là danh từ.",
+   "example": "Benchmark it on a real pod.",
+   "exampleVi": "Benchmark trên pod thật đi.",
    "collocations": [
-    "run side by side",
-    "live side by side",
-    "compare side by side"
-   ]
-  },
-  {
-   "w": "in good shape",
-   "pos": "phrase",
-   "ipa": "/ɪn ɡʊd ʃeɪp/",
-   "vi": "ở trạng thái tốt, ổn",
-   "explain": "Mọi thứ đang ổn, đạt yêu cầu.",
-   "example": "With all tests green, the release branch is in good shape.",
-   "exampleVi": "Test đều xanh hết, branch release đang ở trạng thái tốt.",
-   "collocations": [
-    "be in good shape",
-    "in good shape for the release",
-    "get it in good shape"
-   ]
-  },
-  {
-   "w": "do the math",
-   "pos": "phrase",
-   "ipa": "/duː ðə mæθ/",
-   "vi": "tính toán thử",
-   "explain": "Tính nhanh các con số để kiểm tra một giả định có đúng không.",
-   "example": "Do the math before buying bigger servers; we might just need fewer queries.",
-   "exampleVi": "Tính thử đi trước khi mua server lớn hơn; có khi mình chỉ cần bớt query.",
-   "collocations": [
-    "do the math on",
-    "let's do the math",
-    "the math doesn't work"
-   ]
-  },
-  {
-   "w": "in flight",
-   "pos": "adjective phrase",
-   "ipa": "/ɪn flaɪt/",
-   "vi": "đang được xử lý",
-   "explain": "Đang chạy dở, chưa hoàn tất tại một thời điểm.",
-   "example": "We wait until no requests are in flight before shutting down the pod.",
-   "exampleVi": "Tụi mình đợi đến khi không còn request nào đang xử lý rồi mới tắt pod.",
-   "collocations": [
-    "requests in flight",
-    "in-flight messages",
-    "work in flight"
+    "benchmark it",
+    "run a benchmark",
+    "benchmark results"
    ]
   },
   {
    "w": "dormant",
    "pos": "adjective",
    "ipa": "/ˈdɔːrmənt/",
-   "vi": "không hoạt động, ngủ đông",
-   "explain": "Tồn tại nhưng không được sử dụng trong một thời gian dài.",
-   "example": "We disable dormant admin accounts after ninety days.",
-   "exampleVi": "Tụi mình vô hiệu hóa các tài khoản admin không hoạt động sau chín mươi ngày.",
+   "vi": "không hoạt động (lâu ngày)",
+   "explain": "Tài khoản, tính năng đang 'ngủ', lâu không ai dùng; nghĩa gốc là ngủ đông.",
+   "example": "And the dormant accounts, the ones nobody has used for over two years?",
+   "exampleVi": "Còn mấy tài khoản không hoạt động, những tài khoản hơn hai năm không ai dùng thì sao?",
    "collocations": [
-    "dormant account",
-    "dormant user",
-    "lie dormant"
+    "dormant accounts",
+    "lie dormant",
+    "inactive users"
+   ]
+  },
+  {
+   "w": "go through",
+   "pos": "phrasal verb",
+   "ipa": "/ɡoʊ θruː/",
+   "vi": "xem xét kỹ / đi qua (một bước)",
+   "explain": "Ở câu 1 là rà xem kỹ dữ liệu; ở câu 18 là phải trải qua bước reset.",
+   "example": "If those users come back, they go through a reset.",
+   "exampleVi": "Nếu họ quay lại thì phải đi qua bước đặt lại mật khẩu.",
+   "collocations": [
+    "go through the data",
+    "go through a reset",
+    "go through the process"
+   ]
+  },
+  {
+   "w": "from day one",
+   "pos": "phrase",
+   "ipa": "/frʌm deɪ wʌn/",
+   "vi": "ngay từ ngày đầu",
+   "explain": "Nhấn mạnh việc có hiệu lực ngay từ lúc bắt đầu.",
+   "example": "You don't need the password, and every account is protected from day one.",
+   "exampleVi": "Không cần mật khẩu gốc, và mọi tài khoản được bảo vệ ngay từ ngày đầu.",
+   "collocations": [
+    "from day one",
+    "since day one",
+    "right from the start"
+   ]
+  },
+  {
+   "w": "side by side",
+   "pos": "phrase",
+   "ipa": "/ˌsaɪd baɪ ˈsaɪd/",
+   "vi": "song song, cùng tồn tại",
+   "explain": "Hai thứ cùng tồn tại hoặc chạy cạnh nhau, ví dụ định dạng cũ và mới.",
+   "example": "Each hash starts with an ID in curly braces, so several formats can live side by side.",
+   "exampleVi": "Mỗi hash bắt đầu bằng một ID trong dấu ngoặc nhọn, nên nhiều định dạng có thể tồn tại song song.",
+   "collocations": [
+    "live side by side",
+    "run side by side",
+    "side-by-side comparison"
+   ]
+  },
+  {
+   "w": "in good shape",
+   "pos": "idiom",
+   "ipa": "/ɪn ɡʊd ʃeɪp/",
+   "vi": "ở mức ổn, trạng thái tốt",
+   "explain": "Đánh giá một chỉ số, dự án hay hệ thống đang ổn; nghĩa gốc là sức khoẻ tốt.",
+   "example": "Around fifty milliseconds per hash would be in good shape.",
+   "exampleVi": "Khoảng năm mươi mili giây mỗi hash là ổn.",
+   "collocations": [
+    "in good shape",
+    "in bad shape",
+    "on track"
+   ]
+  },
+  {
+   "w": "Do the math.",
+   "pos": "expression",
+   "ipa": "/duː ðə mæθ/",
+   "vi": "Tính thử đi.",
+   "explain": "Khuyên người khác tự tính để thấy kết luận; Anh-Anh nói 'do the maths'.",
+   "example": "Do the math.",
+   "exampleVi": "Tính thử đi.",
+   "collocations": [
+    "do the math",
+    "run the numbers",
+    "back-of-the-envelope"
+   ]
+  },
+  {
+   "w": "in flight",
+   "pos": "phrase",
+   "ipa": "/ɪn flaɪt/",
+   "vi": "đang được xử lý (dở dang)",
+   "explain": "Chỉ request hay tác vụ đã bắt đầu nhưng chưa xong tại một thời điểm.",
+   "example": "Three hundred a second at fifty milliseconds is about fifteen hashes in flight across the whole fleet.",
+   "exampleVi": "Ba trăm lượt mỗi giây, mỗi lượt năm mươi mili giây, thì chỉ khoảng mười lăm hash đang chạy cùng lúc trên toàn bộ cụm.",
+   "collocations": [
+    "in-flight requests",
+    "in flight",
+    "concurrent work"
+   ]
+  },
+  {
+   "w": "stick with",
+   "pos": "phrasal verb",
+   "ipa": "/stɪk wɪð/",
+   "vi": "giữ nguyên, tiếp tục dùng",
+   "explain": "Không đổi sang lựa chọn khác, tiếp tục dùng cái quen thuộc.",
+   "example": "Why not just stick with BCrypt, though?",
+   "exampleVi": "Nhưng sao không dùng luôn BCrypt?",
+   "collocations": [
+    "stick with it",
+    "stick with the plan",
+    "stick to"
+   ]
+  },
+  {
+   "w": "make sure that",
+   "pos": "sentence pattern",
+   "ipa": "/meɪk ˈʃʊr ðæt/",
+   "vi": "nhớ đảm bảo rằng",
+   "explain": "Dặn dò ai kiểm tra kỹ để điều gì đó chắc chắn xảy ra hoặc không xảy ra.",
+   "example": "And make sure that job never writes the old hashes to the logs.",
+   "exampleVi": "Và nhớ đảm bảo job đó không bao giờ ghi hash cũ ra log nhé.",
+   "collocations": [
+    "make sure that",
+    "make sure to",
+    "double-check that"
    ]
   }
  ],

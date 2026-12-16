@@ -126,13 +126,27 @@
  ],
  "vocab": [
   {
+   "w": "stable",
+   "pos": "adjective",
+   "ipa": "/ˈsteɪbəl/",
+   "vi": "ổn định (hệ thống chạy bình thường trở lại)",
+   "explain": "Hay dùng sau sự cố để báo hệ thống đã hết lỗi; 'stable release' là bản phát hành ổn định.",
+   "example": "Okay, the search API is stable again.",
+   "exampleVi": "Ok, API search ổn định lại rồi.",
+   "collocations": [
+    "stable again",
+    "a stable release",
+    "keep the system stable"
+   ]
+  },
+  {
    "w": "backoff",
    "pos": "noun",
-   "ipa": "/ˈbækɔːf/",
-   "vi": "backoff, thời gian chờ tăng dần trước khi thử lại",
-   "explain": "Khoảng chờ giữa các lần retry, thường tăng dần để không làm quá tải hệ thống.",
-   "example": "The client waits longer after each failure thanks to exponential backoff.",
-   "exampleVi": "Nhờ exponential backoff, client chờ lâu hơn sau mỗi lần lỗi.",
+   "ipa": "/ˈbækɑːf/",
+   "vi": "backoff, khoảng chờ tăng dần trước mỗi lần thử lại",
+   "explain": "Thuật ngữ retry: sau mỗi lần lỗi client chờ lâu hơn (thường gấp đôi) rồi mới gọi lại, để không dồn tải lên server.",
+   "example": "A retry loop with no backoff.",
+   "exampleVi": "Một vòng retry không có backoff.",
    "collocations": [
     "exponential backoff",
     "retry with backoff",
@@ -141,112 +155,58 @@
   },
   {
    "w": "snowballed",
-   "pos": "verb (past)",
-   "ipa": "/ˈsnoʊbɔːld/",
-   "vi": "lớn dần như quả cầu tuyết",
-   "explain": "Một vấn đề nhỏ nhanh chóng lớn lên và trở nên nghiêm trọng.",
-   "example": "A few slow queries snowballed into a full outage within ten minutes.",
-   "exampleVi": "Vài câu query chậm đã lớn dần thành một sự cố sập toàn bộ chỉ trong mười phút.",
+   "pos": "verb",
+   "ipa": "/ˈsnoʊbɑːld/",
+   "vi": "lớn dần lên như quả cầu tuyết, leo thang",
+   "explain": "Chỉ một vấn đề nhỏ tự khuếch đại thành vấn đề lớn; động từ gốc là 'snowball'.",
+   "example": "Every timeout triggered three more calls, so it snowballed.",
+   "exampleVi": "Mỗi lần timeout lại kéo theo ba lần gọi nữa, nên nó lớn dần như quả cầu tuyết.",
    "collocations": [
-    "snowball into an outage",
     "the problem snowballed",
-    "quickly snowballed"
+    "snowball into a crisis",
+    "costs snowballed"
    ]
   },
   {
-   "w": "maxed out",
-   "pos": "phrasal verb (past)",
-   "ipa": "/mækst aʊt/",
-   "vi": "bị dùng hết công suất",
-   "explain": "Đạt tới giới hạn tối đa, không còn tài nguyên trống.",
-   "example": "CPU maxed out on two nodes during the flash sale.",
-   "exampleVi": "CPU bị dùng hết trên hai node trong đợt flash sale.",
+   "w": "legitimately",
+   "pos": "adverb",
+   "ipa": "/ləˈdʒɪtəmətli/",
+   "vi": "một cách hợp lệ, chính đáng",
+   "explain": "Dùng để phân biệt hành vi bình thường, có lý do chính đáng với hành vi lạm dụng; tính từ là 'legitimate'.",
+   "example": "Some partners legitimately send bursts when they sync their catalog in the morning.",
+   "exampleVi": "Có partner gửi dồn dập vào buổi sáng khi đồng bộ catalog, mà việc đó hoàn toàn hợp lệ.",
    "collocations": [
-    "the pool maxed out",
-    "max out the CPU",
-    "maxed out connections"
+    "legitimately need access",
+    "a legitimate request",
+    "legitimate traffic"
    ]
   },
   {
-   "w": "took down",
-   "pos": "phrasal verb (past)",
-   "ipa": "/tʊk daʊn/",
-   "vi": "làm sập",
-   "explain": "Khiến một hệ thống hoặc dịch vụ ngừng hoạt động.",
-   "example": "A bad config change took down the login service for an hour.",
-   "exampleVi": "Một thay đổi config sai đã làm sập login service trong một tiếng.",
+   "w": "replenish",
+   "pos": "verb",
+   "ipa": "/rɪˈplenɪʃ/",
+   "vi": "nạp lại, bổ sung lại (token)",
+   "explain": "Từ trang trọng nghĩa là làm đầy lại; trong token bucket, 'replenish rate' là số token được nạp thêm mỗi giây.",
+   "example": "Say a replenish rate of fifty per second and a burst of a hundred and fifty.",
+   "exampleVi": "Ví dụ tốc độ nạp lại năm mươi mỗi giây và burst một trăm năm mươi.",
    "collocations": [
-    "take down a service",
-    "take the site down",
-    "took down production"
-   ]
-  },
-  {
-   "w": "token bucket",
-   "pos": "noun phrase",
-   "ipa": "/ˈtoʊkən ˈbʌkɪt/",
-   "vi": "thuật toán token bucket",
-   "explain": "Thuật toán giới hạn tần suất: token được nạp đều đặn, mỗi request tiêu một token, hết token thì bị từ chối.",
-   "example": "With a token bucket, short bursts are fine as long as the average stays low.",
-   "exampleVi": "Với token bucket, các đợt dồn dập ngắn vẫn ổn miễn là trung bình vẫn thấp.",
-   "collocations": [
-    "a token bucket algorithm",
-    "refill the token bucket",
-    "a token bucket per user"
-   ]
-  },
-  {
-   "w": "burst capacity",
-   "pos": "noun phrase",
-   "ipa": "/bɝːst kəˈpæsəti/",
-   "vi": "sức chứa cho lưu lượng dồn dập",
-   "explain": "Số request tối đa có thể đi qua cùng lúc trong một đợt tăng đột ngột.",
-   "example": "We raised the burst capacity so the nightly sync stops getting rejected.",
-   "exampleVi": "Tụi mình tăng burst capacity để job đồng bộ ban đêm không bị từ chối nữa.",
-   "collocations": [
-    "raise the burst capacity",
-    "a burst capacity of",
-    "burst capacity per key"
+    "replenish rate",
+    "replenish the stock",
+    "replenish tokens"
    ]
   },
   {
    "w": "well-behaved",
    "pos": "adjective",
    "ipa": "/ˌwel bɪˈheɪvd/",
-   "vi": "hoạt động đúng chuẩn, cư xử tốt",
-   "explain": "Ở đây chỉ client tuân theo quy tắc, ví dụ biết chờ trước khi retry.",
-   "example": "A well-behaved crawler respects the limits and slows down on errors.",
-   "exampleVi": "Một crawler đúng chuẩn sẽ tôn trọng giới hạn và chạy chậm lại khi gặp lỗi.",
+   "vi": "(client) viết đàng hoàng, tuân thủ quy tắc",
+   "explain": "Nghĩa gốc là ngoan, cư xử tốt (trẻ em, thú cưng); trong kỹ thuật chỉ client/chương trình làm đúng quy ước như chờ Retry-After.",
+   "example": "Well-behaved clients wait, and bad ones get rejected before they touch the database.",
+   "exampleVi": "Client viết đàng hoàng sẽ chờ, còn client viết ẩu thì bị từ chối trước khi chạm tới database.",
    "collocations": [
     "a well-behaved client",
-    "well-behaved traffic"
-   ]
-  },
-  {
-   "w": "fails open",
-   "pos": "verb phrase",
-   "ipa": "/feɪlz ˈoʊpən/",
-   "vi": "fail open, khi lỗi thì cho request đi qua",
-   "explain": "Khi thành phần kiểm soát bị lỗi, hệ thống chọn cho phép thay vì chặn tất cả.",
-   "example": "If the feature service is down, the check fails open and shows the default page.",
-   "exampleVi": "Nếu feature service sập, bước kiểm tra sẽ cho đi qua và hiển thị trang mặc định.",
-   "collocations": [
-    "fail open or fail closed",
-    "designed to fail open",
-    "fails open by default"
-   ]
-  },
-  {
-   "w": "I can live with that",
-   "pos": "expression",
-   "ipa": "/aɪ kən lɪv wɪð ðæt/",
-   "vi": "vậy mình chấp nhận được",
-   "explain": "Cách nói đồng ý với một phương án dù nó chưa hoàn hảo.",
-   "example": "It's not my favorite option, but I can live with that for the first release.",
-   "exampleVi": "Đó không phải phương án mình thích nhất, nhưng cho bản phát hành đầu thì mình chấp nhận được.",
-   "collocations": [
-    "I can live with that for now",
-    "something we can live with"
+    "well-behaved code",
+    "a well-behaved child"
    ]
   },
   {
@@ -254,13 +214,125 @@
    "pos": "verb",
    "ipa": "/spɑːt/",
    "vi": "phát hiện, nhận ra",
-   "explain": "Nhận ra một điều gì đó, thường là vấn đề, khi nhìn vào dữ liệu.",
-   "example": "The on-call engineer was the first to spot the memory growth.",
-   "exampleVi": "Kỹ sư on-call là người đầu tiên phát hiện bộ nhớ tăng dần.",
+   "explain": "Dùng khi nhìn thấy, nhận ra điều gì đó (thường là vấn đề) sớm hoặc khó thấy; thân mật hơn 'detect'.",
+   "example": "And let's add a dashboard of four twenty-nines per API key, so we spot abuse before it turns into an incident.",
+   "exampleVi": "Mình thêm một dashboard thống kê mã bốn hai chín theo từng API key nữa, để phát hiện lạm dụng trước khi nó thành sự cố.",
    "collocations": [
-    "spot a pattern",
-    "spot the problem early",
-    "hard to spot"
+    "spot a bug",
+    "spot a problem early",
+    "spot the difference"
+   ]
+  },
+  {
+   "w": "maxed out",
+   "pos": "phrasal verb",
+   "ipa": "/mækst aʊt/",
+   "vi": "bị dùng hết, chạm mức tối đa",
+   "explain": "Khẩu ngữ, chỉ tài nguyên (pool, CPU, thẻ tín dụng) đã dùng tới giới hạn; gốc là 'max out'.",
+   "example": "Our Hikari pool maxed out and everyone's searches slowed down.",
+   "exampleVi": "Pool Hikari của mình bị dùng hết và search của mọi người đều chậm đi.",
+   "collocations": [
+    "CPU maxed out",
+    "max out the connection pool",
+    "max out a credit card"
+   ]
+  },
+  {
+   "w": "took down",
+   "pos": "phrasal verb",
+   "ipa": "/tʊk daʊn/",
+   "vi": "làm sập (dịch vụ)",
+   "explain": "'take down' trong IT là làm một hệ thống ngừng hoạt động, do sự cố hoặc chủ động bảo trì; nghĩa khác là ghi chép lại hoặc gỡ xuống.",
+   "example": "So one client took down search for everybody.",
+   "exampleVi": "Vậy là một client đã làm sập search của tất cả mọi người.",
+   "collocations": [
+    "take down the site",
+    "take a service down for maintenance",
+    "take down notes"
+   ]
+  },
+  {
+   "w": "rate limiting",
+   "pos": "collocation",
+   "ipa": "/reɪt ˈlɪmɪtɪŋ/",
+   "vi": "rate limiting, giới hạn số request trong một khoảng thời gian",
+   "explain": "Kỹ thuật chặn bớt request khi một client gọi quá nhiều; dev Việt thường giữ nguyên tiếng Anh.",
+   "example": "We need per-client rate limiting, not just more autoscaling.",
+   "exampleVi": "Mình cần rate limiting theo từng client, chứ không chỉ autoscale thêm.",
+   "collocations": [
+    "per-client rate limiting",
+    "a rate limiter",
+    "hit the rate limit"
+   ]
+  },
+  {
+   "w": "burst capacity",
+   "pos": "collocation",
+   "ipa": "/bɜːrst kəˈpæsəti/",
+   "vi": "burst capacity, số request dồn dập tối đa được phép",
+   "explain": "Trong token bucket là dung lượng của 'xô', cho phép một đợt request ngắn vượt tốc độ trung bình.",
+   "example": "That's what burst capacity is for.",
+   "exampleVi": "Burst capacity sinh ra là để lo việc đó.",
+   "collocations": [
+    "burst capacity",
+    "a short burst of traffic",
+    "allow bursts"
+   ]
+  },
+  {
+   "w": "hit the limit",
+   "pos": "collocation",
+   "ipa": "/hɪt ðə ˈlɪmɪt/",
+   "vi": "chạm giới hạn",
+   "explain": "Cách nói tự nhiên khi dùng tới mức tối đa cho phép (quota, rate limit, dung lượng).",
+   "example": "And what does the client get when they hit the limit?",
+   "exampleVi": "Thế client nhận được gì khi chạm giới hạn?",
+   "collocations": [
+    "hit the rate limit",
+    "hit the quota",
+    "hit a memory limit"
+   ]
+  },
+  {
+   "w": "fails open",
+   "pos": "collocation",
+   "ipa": "/feɪlz ˈoʊpən/",
+   "vi": "fail open, khi lỗi thì vẫn cho request đi qua",
+   "explain": "Thiết kế khi thành phần kiểm soát bị hỏng thì mở cửa cho mọi thứ qua; ngược lại là 'fail closed' (chặn tất cả).",
+   "example": "The Redis limiter fails open by default, and I think that's right.",
+   "exampleVi": "Mặc định Redis limiter sẽ fail open, và mình thấy vậy là đúng.",
+   "collocations": [
+    "fail open",
+    "fail closed",
+    "fail safely"
+   ]
+  },
+  {
+   "w": "I can live with that",
+   "pos": "response",
+   "ipa": "/aɪ kən lɪv wɪð ðæt/",
+   "vi": "vậy mình chấp nhận được",
+   "explain": "Câu đáp khi đồng ý dù giải pháp chưa hoàn hảo; thể hiện sự chấp nhận có cân nhắc.",
+   "example": "I can live with that.",
+   "exampleVi": "Vậy mình chấp nhận được.",
+   "collocations": [
+    "I can live with that",
+    "I can't live with that",
+    "we can live with the risk"
+   ]
+  },
+  {
+   "w": "action items",
+   "pos": "collocation",
+   "ipa": "/ˈækʃən ˈaɪtəmz/",
+   "vi": "việc cần làm (sau cuộc họp)",
+   "explain": "Dùng cuối buổi họp để liệt kê ai làm việc gì; rất phổ biến trong môi trường công sở.",
+   "example": "Action items: I'll talk to the partner about exponential backoff today.",
+   "exampleVi": "Việc cần làm: hôm nay mình sẽ nói chuyện với partner về exponential backoff.",
+   "collocations": [
+    "list the action items",
+    "follow up on action items",
+    "own an action item"
    ]
   }
  ],

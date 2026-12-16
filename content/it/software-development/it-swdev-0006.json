@@ -129,129 +129,227 @@
  ],
  "vocab": [
   {
+   "w": "maintain",
+   "pos": "verb",
+   "ipa": "/meɪnˈteɪn/",
+   "vi": "bảo trì",
+   "explain": "Giữ cho code chạy tốt và cập nhật theo thời gian; code thừa làm tăng chi phí maintain.",
+   "example": "The client already has retries built in, so a second helper feels like extra code we'll have to maintain.",
+   "exampleVi": "Client đó đã có sẵn retry, nên thêm một hàm nữa thì anh thấy như là code thừa mà mình phải bảo trì.",
+   "collocations": [
+    "maintain code",
+    "easy to maintain",
+    "maintenance cost"
+   ]
+  },
+  {
+   "w": "bursts",
+   "pos": "noun",
+   "ipa": "/bɜːrsts/",
+   "vi": "đợt (dồn dập)",
+   "explain": "Một loạt sự kiện xảy ra dồn trong thời gian ngắn.",
+   "example": "A few hundred times a day, usually in short bursts.",
+   "exampleVi": "Vài trăm lần một ngày, thường dồn vào từng đợt ngắn.",
+   "collocations": [
+    "in short bursts",
+    "traffic burst",
+    "a burst of errors"
+   ]
+  },
+  {
+   "w": "backoff",
+   "pos": "noun",
+   "ipa": "/ˈbækɔːf/",
+   "vi": "backoff, chờ tăng dần giữa các lần retry",
+   "explain": "Kỹ thuật tăng thời gian chờ sau mỗi lần thử lại để không làm quá tải server.",
+   "example": "I went with this because it adds backoff and jitter, so we don't hammer them all at once.",
+   "exampleVi": "Em chọn cách này vì nó có backoff và jitter, để mình không dội request vào họ cùng một lúc.",
+   "collocations": [
+    "exponential backoff",
+    "backoff and jitter",
+    "retry policy"
+   ]
+  },
+  {
+   "w": "hammer",
+   "pos": "verb",
+   "ipa": "/ˈhæmər/",
+   "vi": "dội (request) liên tục vào",
+   "explain": "Nghĩa bóng trong IT: gửi rất nhiều request tới một server; nghĩa gốc là đóng búa.",
+   "example": "I went with this because it adds backoff and jitter, so we don't hammer them all at once.",
+   "exampleVi": "Em chọn cách này vì nó có backoff và jitter, để mình không dội request vào họ cùng một lúc.",
+   "collocations": [
+    "hammer the server",
+    "hammer the API",
+    "flood with requests"
+   ]
+  },
+  {
+   "w": "multiplies",
+   "pos": "verb",
+   "ipa": "/ˈmʌltəplaɪz/",
+   "vi": "nhân lên",
+   "explain": "Làm số lượng tăng gấp nhiều lần; retry ở nhiều tầng làm tải tăng nhanh.",
+   "example": "That multiplies the load.",
+   "exampleVi": "Như vậy tải sẽ nhân lên.",
+   "collocations": [
+    "multiply the load",
+    "multiply by",
+    "retry storm"
+   ]
+  },
+  {
+   "w": "idempotent",
+   "pos": "adjective",
+   "ipa": "/ˌaɪdəmˈpoʊtənt/",
+   "vi": "idempotent, gọi nhiều lần cho kết quả như một lần",
+   "explain": "POST thường không idempotent nên retry có thể tạo bản ghi hay giao dịch trùng.",
+   "example": "You're retrying that too, and it's a POST, so it isn't idempotent.",
+   "exampleVi": "Em cũng retry cái đó, mà nó là POST, nên không có tính idempotent.",
+   "collocations": [
+    "idempotency key",
+    "idempotent request",
+    "safe to retry"
+   ]
+  },
+  {
+   "w": "minor",
+   "pos": "adjective",
+   "ipa": "/ˈmaɪnər/",
+   "vi": "nhỏ, không quan trọng",
+   "explain": "Ngược với major; minor comments là góp ý nhỏ.",
+   "example": "Those are minor.",
+   "exampleVi": "Mấy cái đó nhỏ thôi.",
+   "collocations": [
+    "minor issue",
+    "minor changes",
+    "minor version"
+   ]
+  },
+  {
+   "w": "blocking",
+   "pos": "verb",
+   "ipa": "/ˈblɑːkɪŋ/",
+   "vi": "làm vướng, cản trở",
+   "explain": "Is anything blocking you? là câu hỏi quen thuộc của lead hay trong standup.",
+   "example": "Is anything blocking you right now?",
+   "exampleVi": "Giờ em có đang bị vướng gì không?",
+   "collocations": [
+    "a blocker",
+    "blocked by",
+    "unblock someone"
+   ]
+  },
+  {
    "w": "I see your point, but",
    "pos": "sentence pattern",
    "ipa": "/aɪ ˈsiː jʊr ˈpɔɪnt bʌt/",
-   "vi": "tôi hiểu ý bạn, nhưng",
-   "explain": "Công nhận ý người kia trước rồi mới nêu ý kiến khác, giúp phản biện mà không gay gắt.",
-   "example": "I see your point, but moving the meeting to Friday won't give us more time.",
-   "exampleVi": "Mình hiểu ý bạn, nhưng dời cuộc họp sang thứ Sáu cũng không cho mình thêm thời gian.",
+   "vi": "em hiểu ý anh, nhưng",
+   "explain": "Cách phản biện lịch sự: thừa nhận ý người khác trước rồi mới đưa lý do của mình.",
+   "example": "I see your point, but the shared client only retries on timeouts.",
+   "exampleVi": "Em hiểu ý anh, nhưng client chung chỉ retry khi bị timeout thôi.",
    "collocations": [
-    "I see your point, but...",
-    "I see your point about...",
-    "I take your point"
-   ]
-  },
-  {
-   "w": "I went with this because",
-   "pos": "sentence pattern",
-   "ipa": "/aɪ ˈwent wɪð ˈðɪs bɪˈkɔːz/",
-   "vi": "tôi chọn cách này vì",
-   "explain": "Giải thích lý do mình đã chọn một giải pháp, hay dùng khi trả lời reviewer.",
-   "example": "I went with this because the library we use doesn't support streaming yet.",
-   "exampleVi": "Mình chọn cách này vì thư viện đang dùng chưa hỗ trợ streaming.",
-   "collocations": [
-    "go with an option",
-    "I went with this approach",
-    "we went with Postgres"
-   ]
-  },
-  {
-   "w": "Good catch",
-   "pos": "phrase",
-   "ipa": "/ˌɡʊd ˈkætʃ/",
-   "vi": "phát hiện hay đấy",
-   "explain": "Khen người khác vì đã phát hiện ra một lỗi hoặc điểm mình bỏ sót.",
-   "example": "Good catch, that variable is never reset after the loop.",
-   "exampleVi": "Phát hiện hay đấy, biến đó không bao giờ được reset sau vòng lặp.",
-   "collocations": [
-    "good catch",
-    "nice catch",
-    "thanks for catching that"
-   ]
-  },
-  {
-   "w": "Happy to change it if you feel strongly",
-   "pos": "sentence pattern",
-   "ipa": "/ˈhæpi tə ˈtʃeɪndʒ ɪt ɪf juː ˈfiːl ˈstrɔːŋli/",
-   "vi": "nếu bạn thấy thật sự cần thì tôi sẵn sàng đổi",
-   "explain": "Cách nhượng bộ lịch sự: mình vẫn thích cách cũ nhưng sẵn sàng đổi nếu người kia rất muốn.",
-   "example": "I prefer tabs here, but I'm happy to change it if you feel strongly.",
-   "exampleVi": "Mình thích dùng tab ở đây hơn, nhưng nếu bạn thấy thật sự cần thì mình sẵn sàng đổi.",
-   "collocations": [
-    "feel strongly about something",
-    "happy to change it",
-    "I don't feel strongly either way"
+    "I take your point",
+    "That's true, but",
+    "I hear you, but"
    ]
   },
   {
    "w": "Could you say more about",
    "pos": "sentence pattern",
    "ipa": "/kʊd juː ˈseɪ ˈmɔːr əˈbaʊt/",
-   "vi": "bạn nói rõ hơn về ... được không",
-   "explain": "Mời người kia giải thích thêm một điểm, nghe tò mò chứ không nghe như chất vấn.",
-   "example": "Could you say more about why the old approach didn't work?",
-   "exampleVi": "Bạn nói rõ hơn được không, vì sao cách cũ không hiệu quả?",
+   "vi": "em nói rõ hơn được không về…",
+   "explain": "Mời người khác giải thích thêm, thể hiện sự cởi mở khi review.",
+   "example": "Could you say more about how often it happens?",
+   "exampleVi": "Em nói rõ hơn được không, nó xảy ra thường xuyên cỡ nào?",
    "collocations": [
-    "say more about something",
-    "could you say more?",
-    "can you expand on that?"
+    "tell me more about",
+    "elaborate on",
+    "Can you expand on that?"
+   ]
+  },
+  {
+   "w": "I went with this because",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˈwent wɪð ðɪs bɪˈkɔːz/",
+   "vi": "em chọn cách này vì",
+   "explain": "Giải thích lý do cho một quyết định kỹ thuật khi bị hỏi trong review.",
+   "example": "I went with this because it adds backoff and jitter, so we don't hammer them all at once.",
+   "exampleVi": "Em chọn cách này vì nó có backoff và jitter, để mình không dội request vào họ cùng một lúc.",
+   "collocations": [
+    "go with an approach",
+    "the reason I chose",
+    "trade-off"
+   ]
+  },
+  {
+   "w": "Good catch",
+   "pos": "response",
+   "ipa": "/ˌɡʊd ˈkætʃ/",
+   "vi": "anh để ý hay quá",
+   "explain": "Khen ai đó phát hiện ra lỗi hoặc vấn đề, rất phổ biến trong code review.",
+   "example": "Good catch.",
+   "exampleVi": "Anh để ý hay quá.",
+   "collocations": [
+    "Nice catch.",
+    "Good spot.",
+    "Thanks for catching that."
+   ]
+  },
+  {
+   "w": "Happy to change it if you feel strongly",
+   "pos": "expression",
+   "ipa": "/ˈhæpi tə ˈtʃeɪndʒ ɪt ɪf juː ˈfiːl ˈstrɔːŋli/",
+   "vi": "nếu anh thấy thật sự cần thì em sẵn sàng đổi",
+   "explain": "Cách mềm mỏng giữ ý mình mà vẫn tôn trọng người review.",
+   "example": "Happy to change it if you feel strongly.",
+   "exampleVi": "Nếu anh thấy thật sự cần thì em sẵn sàng đổi.",
+   "collocations": [
+    "feel strongly about",
+    "happy to discuss",
+    "no strong opinion"
+   ]
+  },
+  {
+   "w": "long term",
+   "pos": "phrase",
+   "ipa": "/ˌlɔːŋ ˈtɜːrm/",
+   "vi": "về lâu dài",
+   "explain": "Xét trong thời gian dài; tính từ viết có gạch nối long-term.",
+   "example": "I'm still not sure we need our own helper long term, though.",
+   "exampleVi": "Nhưng anh vẫn chưa chắc về lâu dài mình có cần hàm riêng không.",
+   "collocations": [
+    "in the long term",
+    "long-term solution",
+    "short term"
    ]
   },
   {
    "w": "Let's take this offline",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/lets ˈteɪk ðɪs ˌɔːfˈlaɪn/",
    "vi": "mình bàn riêng sau nhé",
-   "explain": "Đề nghị chuyển một chủ đề dài sang buổi nói chuyện riêng, để không làm lan man cuộc trao đổi hiện tại.",
-   "example": "This is getting too detailed for the whole team, so let's take this offline.",
-   "exampleVi": "Chuyện này đi vào chi tiết quá so với cả team, nên mình bàn riêng sau nhé.",
+   "explain": "Đề nghị bàn chủ đề này ở buổi riêng, không làm mất thời gian cuộc trao đổi hiện tại.",
+   "example": "Let's take this offline and invite someone from the platform team.",
+   "exampleVi": "Mình bàn riêng sau nhé, và mời thêm một người bên team platform.",
    "collocations": [
-    "take something offline",
-    "discuss offline",
-    "follow up offline"
+    "take it offline",
+    "a separate discussion",
+    "park this for now"
    ]
   },
   {
    "w": "push a fix",
    "pos": "collocation",
    "ipa": "/ˌpʊʃ ə ˈfɪks/",
-   "vi": "đẩy bản sửa lỗi lên",
-   "explain": "Commit và đẩy code sửa lỗi lên nhánh hoặc repo để người khác xem.",
-   "example": "I'll push a fix to the branch after lunch.",
-   "exampleVi": "Sau bữa trưa mình sẽ đẩy bản sửa lên nhánh.",
+   "vi": "đẩy bản sửa lên",
+   "explain": "Push code sửa lỗi lên repo; push a fix for something.",
+   "example": "I'll push a fix for the refund retry and the double retries this morning, and ping you when it's ready.",
+   "exampleVi": "Sáng nay em sẽ đẩy bản sửa cho phần retry hoàn tiền và vụ retry hai tầng, xong em nhắn anh.",
    "collocations": [
-    "push a fix",
-    "push a change",
-    "push to the branch"
-   ]
-  },
-  {
-   "w": "idempotent",
-   "pos": "adjective",
-   "ipa": "/ˌaɪdemˈpoʊtənt/",
-   "vi": "có tính idempotent (gọi nhiều lần cũng như một lần)",
-   "explain": "Một thao tác mà gọi một lần hay nhiều lần thì kết quả trên server vẫn như nhau, nên retry an toàn.",
-   "example": "A DELETE request should be idempotent, so retrying it is safe.",
-   "exampleVi": "Request DELETE nên có tính idempotent, nên retry nó là an toàn.",
-   "collocations": [
-    "idempotent request",
-    "make an operation idempotent",
-    "idempotency key"
-   ]
-  },
-  {
-   "w": "backoff",
-   "pos": "noun",
-   "ipa": "/ˈbækˌɔːf/",
-   "vi": "thời gian chờ tăng dần giữa các lần thử lại",
-   "explain": "Chờ lâu dần giữa các lần retry để không dồn tải lên hệ thống đang gặp sự cố.",
-   "example": "With exponential backoff, the client waits one, two, then four seconds.",
-   "exampleVi": "Với exponential backoff, client chờ một, hai rồi bốn giây.",
-   "collocations": [
-    "exponential backoff",
-    "backoff and jitter",
-    "retry with backoff"
+    "push a fix for",
+    "ship a fix",
+    "hotfix"
    ]
   }
  ],

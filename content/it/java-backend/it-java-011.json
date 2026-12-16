@@ -130,97 +130,171 @@
  ],
  "vocab": [
   {
-   "w": "belong together",
-   "pos": "verb phrase",
-   "ipa": "/bɪˈlɔːŋ təˈɡeðər/",
-   "vi": "thuộc về cùng một nhóm, đi chung với nhau",
-   "explain": "Dùng khi các thứ có liên quan chặt chẽ và nên được đặt cùng một chỗ.",
-   "example": "These three classes belong together, so let's move them into one package.",
-   "exampleVi": "Ba class này đi chung với nhau, nên mình chuyển chúng vào một package nhé.",
+   "w": "draft",
+   "pos": "noun",
+   "ipa": "/dræft/",
+   "vi": "bản nháp",
+   "explain": "Phiên bản đầu, chưa hoàn chỉnh của tài liệu hay thiết kế; cũng là động từ \"soạn thảo\".",
+   "example": "Minh, I read your draft for the gift card service.",
+   "exampleVi": "Minh, chị đọc bản nháp gift card service của em rồi.",
    "collocations": [
-    "clearly belong together",
+    "first draft",
+    "a rough draft",
+    "draft PR"
+   ]
+  },
+  {
+   "w": "group",
+   "pos": "verb",
+   "ipa": "/ɡruːp/",
+   "vi": "gom nhóm, chia nhóm",
+   "explain": "Hay đi với \"by\": group by feature, group by date; cũng là danh từ \"nhóm\".",
+   "example": "So you'd group by feature instead?",
+   "exampleVi": "Vậy chị muốn chia theo feature ạ?",
+   "collocations": [
+    "group by feature",
+    "group together",
+    "group the results"
+   ]
+  },
+  {
+   "w": "bundle",
+   "pos": "verb",
+   "ipa": "/ˈbʌndəl/",
+   "vi": "gom lại thành một khối",
+   "explain": "Gộp nhiều thứ rời rạc vào một chỗ; danh từ \"bundle\" là gói, bó.",
+   "example": "I'd bundle those into one configuration properties class per prefix.",
+   "exampleVi": "Chị sẽ gom chúng vào một class configuration properties, mỗi prefix một class.",
+   "collocations": [
+    "bundle into one class",
+    "bundle together",
+    "a software bundle"
+   ]
+  },
+  {
+   "w": "validate",
+   "pos": "verb",
+   "ipa": "/ˈvælɪdeɪt/",
+   "vi": "validate, kiểm tra tính hợp lệ",
+   "explain": "Kiểm tra dữ liệu có đúng quy định không; dev Việt hay nói luôn \"validate\".",
+   "example": "You get type safety, and you can validate values at startup.",
+   "exampleVi": "Em có type safety, lại validate được giá trị ngay lúc khởi động.",
+   "collocations": [
+    "validate input",
+    "validate the config",
+    "validation error"
+   ]
+  },
+  {
+   "w": "refuse",
+   "pos": "verb",
+   "ipa": "/rɪˈfjuːz/",
+   "vi": "không chịu, từ chối",
+   "explain": "Mẫu \"refuse to + động từ\"; dùng cho cả người lẫn máy móc (\"the app refuses to start\").",
+   "example": "Then the app refuses to start, instead of running in production with a zero limit.",
+   "exampleVi": "Khi đó app sẽ không chịu khởi động, thay vì chạy trên production với hạn mức bằng không.",
+   "collocations": [
+    "refuse to start",
+    "refuse to connect",
+    "refuse an offer"
+   ]
+  },
+  {
+   "w": "secret",
+   "pos": "noun",
+   "ipa": "/ˈsiːkrət/",
+   "vi": "secret (mật khẩu, khóa, thông tin nhạy cảm)",
+   "explain": "Trong DevOps là mọi thông tin bí mật như API key, password; không được commit vào Git.",
+   "example": "But please don't put secrets in them.",
+   "exampleVi": "Nhưng đừng để secret trong đó nhé.",
+   "collocations": [
+    "store secrets",
+    "leak a secret",
+    "secret manager"
+   ]
+  },
+  {
+   "w": "locally",
+   "pos": "adverb",
+   "ipa": "/ˈloʊkəli/",
+   "vi": "trên máy local",
+   "explain": "Chạy trên máy của mình thay vì server; nghĩa thường ngày là \"tại địa phương\".",
+   "example": "Wouldn't that make it harder to run locally, though?",
+   "exampleVi": "Nhưng như vậy chạy local có khó hơn không chị?",
+   "collocations": [
+    "run locally",
+    "test locally",
+    "locally sourced"
+   ]
+  },
+  {
+   "w": "agree on",
+   "pos": "phrasal verb",
+   "ipa": "/əˈɡriː ɑːn/",
+   "vi": "thống nhất về",
+   "explain": "Dùng khi các bên cùng chốt một quyết định; khác \"agree with\" là đồng ý với ai hoặc ý kiến nào.",
+   "example": "Before we create the repo, let's agree on the structure.",
+   "exampleVi": "Trước khi tạo repo, mình thống nhất cấu trúc đã nhé.",
+   "collocations": [
+    "agree on the structure",
+    "agree on a plan",
+    "agree with you"
+   ]
+  },
+  {
+   "w": "belong together",
+   "pos": "collocation",
+   "ipa": "/bɪˈlɔːŋ təˈɡeðər/",
+   "vi": "đi chung với nhau, thuộc cùng một nhóm",
+   "explain": "Dùng cho những thứ liên quan nên được đặt cạnh nhau; cũng nói về hai người \"hợp nhau\".",
+   "example": "Billing has forty classes in its service package, and nobody can tell which ones belong together.",
+   "exampleVi": "Billing có bốn mươi class trong package service, và chẳng ai biết class nào đi chung với class nào.",
+   "collocations": [
+    "belong together",
+    "belong to",
     "things that belong together"
    ]
   },
   {
-   "w": "side by side",
-   "pos": "adverb phrase",
-   "ipa": "/ˌsaɪd baɪ ˈsaɪd/",
-   "vi": "cạnh nhau",
-   "explain": "Đặt hai hay nhiều thứ ngay bên cạnh nhau để dễ thấy và dễ so sánh.",
-   "example": "In the new layout, the tests live side by side with the code they cover.",
-   "exampleVi": "Trong cấu trúc mới, test nằm cạnh code mà nó kiểm tra.",
+   "w": "picks up",
+   "pos": "phrasal verb",
+   "ipa": "/pɪks ˈʌp/",
+   "vi": "tự nhận, tự quét thấy",
+   "explain": "Dạng gốc \"pick up\"; trong IT là tự phát hiện và nạp (bean, config, thay đổi); nghĩa thường ngày là \"nhặt lên, đón ai đó\".",
+   "example": "Component scanning starts from there, so it picks up every feature package automatically.",
+   "exampleVi": "Component scanning bắt đầu từ đó, nên nó tự quét được mọi package feature.",
    "collocations": [
-    "sit side by side",
-    "work side by side",
-    "compare side by side"
-   ]
-  },
-  {
-   "w": "package-private",
-   "pos": "adjective",
-   "ipa": "/ˈpækɪdʒ ˈpraɪvət/",
-   "vi": "chỉ truy cập được trong cùng package",
-   "explain": "Mức truy cập mặc định trong Java khi không ghi public, protected hay private.",
-   "example": "Make the mapper package-private so other features can't depend on it.",
-   "exampleVi": "Hãy để mapper ở mức package-private để các feature khác không phụ thuộc vào nó.",
-   "collocations": [
-    "package-private class",
-    "make it package-private"
-   ]
-  },
-  {
-   "w": "component scanning",
-   "pos": "noun phrase",
-   "ipa": "/kəmˈpoʊnənt ˈskænɪŋ/",
-   "vi": "cơ chế quét tìm bean tự động",
-   "explain": "Spring tự tìm các class có annotation như @Component, @Service trong package gốc và các package con để tạo bean.",
-   "example": "The bean wasn't created because its package was outside the range of component scanning.",
-   "exampleVi": "Bean không được tạo vì package của nó nằm ngoài phạm vi component scanning.",
-   "collocations": [
-    "component scanning picks up",
-    "limit component scanning"
-   ]
-  },
-  {
-   "w": "type safety",
-   "pos": "noun",
-   "ipa": "/ˈtaɪp ˌseɪfti/",
-   "vi": "an toàn kiểu dữ liệu",
-   "explain": "Trình biên dịch kiểm tra kiểu dữ liệu, nên lỗi sai kiểu bị phát hiện sớm thay vì lúc chạy.",
-   "example": "Switching from plain strings to an enum gave us type safety for order statuses.",
-   "exampleVi": "Chuyển từ chuỗi thường sang enum giúp tụi mình có type safety cho trạng thái đơn hàng.",
-   "collocations": [
-    "get type safety",
-    "lose type safety",
-    "compile-time type safety"
+    "pick up changes",
+    "pick up the config",
+    "pick you up"
    ]
   },
   {
    "w": "at startup",
-   "pos": "prepositional phrase",
+   "pos": "phrase",
    "ipa": "/æt ˈstɑːrtʌp/",
    "vi": "lúc khởi động",
-   "explain": "Vào thời điểm ứng dụng đang khởi động, trước khi nhận request.",
-   "example": "The service checks its database connection at startup and exits if it can't connect.",
-   "exampleVi": "Service kiểm tra kết nối database lúc khởi động và thoát nếu không kết nối được.",
+   "explain": "Chỉ thời điểm ứng dụng bắt đầu chạy; \"startup\" còn có nghĩa là công ty khởi nghiệp.",
+   "example": "You get type safety, and you can validate values at startup.",
+   "exampleVi": "Em có type safety, lại validate được giá trị ngay lúc khởi động.",
    "collocations": [
     "fail at startup",
-    "validate at startup",
-    "load at startup"
+    "startup time",
+    "run at startup"
    ]
   },
   {
-   "w": "refuses to start",
-   "pos": "verb phrase",
-   "ipa": "/rɪˈfjuːzɪz tə stɑːrt/",
-   "vi": "không chịu khởi động",
-   "explain": "Ứng dụng chủ động dừng ngay khi khởi động vì phát hiện cấu hình sai.",
-   "example": "If the encryption key is missing, the app refuses to start instead of running unsafely.",
-   "exampleVi": "Nếu thiếu encryption key, app sẽ không khởi động thay vì chạy một cách thiếu an toàn.",
+   "w": "not really",
+   "pos": "response",
+   "ipa": "/nɑːt ˈriːəli/",
+   "vi": "không hẳn",
+   "explain": "Câu đáp phủ định nhẹ nhàng, lịch sự hơn \"No\".",
+   "example": "Not really.",
+   "exampleVi": "Không hẳn.",
    "collocations": [
-    "the app refuses to start",
-    "refuses to start without"
+    "not really, no",
+    "not exactly",
+    "not at all"
    ]
   },
   {
@@ -228,25 +302,41 @@
    "pos": "idiom",
    "ipa": "/frəm ˌdeɪ ˈwʌn/",
    "vi": "ngay từ đầu",
-   "explain": "Làm điều gì đó ngay từ lúc bắt đầu dự án, thay vì thêm vào sau.",
-   "example": "We added structured logging from day one, and it paid off during the first incident.",
-   "exampleVi": "Tụi mình thêm structured logging ngay từ đầu, và nó phát huy tác dụng ở sự cố đầu tiên.",
+   "explain": "Từ ngày đầu tiên của dự án hay công việc.",
+   "example": "Should I add Actuator from day one?",
+   "exampleVi": "Có nên thêm Actuator ngay từ đầu không chị?",
    "collocations": [
-    "plan for it from day one",
-    "from day one of the project"
+    "from day one",
+    "on day one",
+    "since day one"
+   ]
+  },
+  {
+   "w": "for now",
+   "pos": "phrase",
+   "ipa": "/fər ˈnaʊ/",
+   "vi": "trước mắt, tạm thời",
+   "explain": "Ngụ ý sau này có thể thay đổi.",
+   "example": "Yes, with only health exposed for now.",
+   "exampleVi": "Có, nhưng trước mắt chỉ expose health thôi.",
+   "collocations": [
+    "that's all for now",
+    "for now, let's",
+    "good enough for now"
    ]
   },
   {
    "w": "to sum up",
    "pos": "phrase",
-   "ipa": "/tə ˈsʌm ʌp/",
+   "ipa": "/tə ˌsʌm ˈʌp/",
    "vi": "tóm lại",
-   "explain": "Dùng để nhắc lại ngắn gọn những điểm chính trước khi kết thúc cuộc thảo luận.",
-   "example": "To sum up, we'll ship the fix today and do the refactoring next sprint.",
-   "exampleVi": "Tóm lại, hôm nay mình ship bản fix và sprint sau sẽ refactor.",
+   "explain": "Dùng để tổng kết các ý chính ở cuối cuộc thảo luận.",
+   "example": "Okay, so to sum up: feature packages, the main class at the root, typed properties with validation, and secrets from the environment.",
+   "exampleVi": "Dạ, vậy tóm lại: package theo feature, class main ở root, properties có kiểu kèm validation, và secret lấy từ môi trường.",
    "collocations": [
-    "so, to sum up",
-    "to sum up the decision"
+    "to sum up",
+    "sum it up",
+    "in summary"
    ]
   }
  ],

@@ -130,129 +130,227 @@
  ],
  "vocab": [
   {
-   "w": "Nobody's looking at these",
-   "pos": "phrase",
-   "ipa": "/ˈnoʊbədiz ˈlʊkɪŋ æt ˈðiːz/",
-   "vi": "chẳng ai ngó tới mấy cái này",
-   "explain": "Nói rằng một việc đang bị bỏ mặc, không ai chịu xử lý.",
-   "example": "Look at all these alerts. Nobody's looking at these anymore.",
-   "exampleVi": "Nhìn đống alert này xem. Giờ chẳng ai ngó tới mấy cái này nữa.",
+   "w": "dependency",
+   "pos": "noun",
+   "ipa": "/dɪˈpendənsi/",
+   "vi": "dependency, thư viện phụ thuộc",
+   "explain": "Thư viện bên ngoài mà project dùng; \"dependency bot\" (như Dependabot, Renovate) tự mở PR cập nhật.",
+   "example": "The dependency bot has opened thirty update PRs, and some are two months old.",
+   "exampleVi": "Con bot dependency mở ba mươi PR cập nhật, có cái đã hai tháng tuổi.",
    "collocations": [
-    "look at",
-    "nobody's checking",
-    "get ignored"
+    "dependency update",
+    "update dependencies",
+    "dependency bot"
    ]
   },
   {
-   "w": "That's the problem",
-   "pos": "phrase",
-   "ipa": "/ˈðæts ðə ˈprɑːbləm/",
-   "vi": "vấn đề là ở đó",
-   "explain": "Chỉ ra điểm mấu chốt gây ra rắc rối.",
-   "example": "The test only fails at night. That's the problem.",
-   "exampleVi": "Test chỉ fail vào ban đêm. Vấn đề là ở đó.",
+   "w": "tiny",
+   "pos": "adjective",
+   "ipa": "/ˈtaɪni/",
+   "vi": "rất nhỏ",
+   "explain": "Mạnh hơn \"small\"; với thay đổi code là thay đổi nhỏ xíu, ít rủi ro.",
+   "example": "Most of them are tiny, though.",
+   "exampleVi": "Mà phần lớn đều rất nhỏ.",
    "collocations": [
-    "the real problem",
-    "part of the problem",
-    "that's exactly the problem"
+    "a tiny change",
+    "tiny fix",
+    "tiny bit"
    ]
   },
   {
-   "w": "What if we",
-   "pos": "phrase",
-   "ipa": "/ˈwʌt ɪf wi/",
-   "vi": "hay là mình ...",
-   "explain": "Đưa ra một đề xuất dưới dạng câu hỏi gợi mở.",
-   "example": "What if we moved the meeting to Thursday?",
-   "exampleVi": "Hay là mình dời cuộc họp sang thứ năm?",
+   "w": "patch",
+   "pos": "noun",
+   "ipa": "/pætʃ/",
+   "vi": "bản patch, bản vá",
+   "explain": "Trong semantic versioning (major.minor.patch), bản patch chỉ sửa lỗi nhỏ; nghĩa thường là \"miếng vá\".",
+   "example": "Patch versions of logging and test libraries.",
+   "exampleVi": "Toàn là bản patch của thư viện logging với thư viện test.",
+   "collocations": [
+    "patch version",
+    "security patch",
+    "apply a patch"
+   ]
+  },
+  {
+   "w": "separate",
+   "pos": "adjective",
+   "ipa": "/ˈsepərət/",
+   "vi": "riêng lẻ, tách biệt",
+   "explain": "Tính từ đọc /ˈsepərət/; động từ \"separate\" đọc /ˈsepəreɪt/.",
+   "example": "One PR a week for all the patch updates, instead of twenty separate ones.",
+   "exampleVi": "Mỗi tuần một PR cho tất cả bản patch, thay vì hai mươi cái riêng lẻ.",
+   "collocations": [
+    "separate PRs",
+    "a separate ticket",
+    "keep separate"
+   ]
+  },
+  {
+   "w": "trust",
+   "pos": "verb",
+   "ipa": "/trʌst/",
+   "vi": "tin tưởng",
+   "explain": "\"Trust our tests\" là tin bộ test đủ tốt để bắt lỗi.",
+   "example": "Do we trust our tests that much?",
+   "exampleVi": "Mình tin test của mình tới mức đó à?",
+   "collocations": [
+    "trust the tests",
+    "trust someone with",
+    "build trust"
+   ]
+  },
+  {
+   "w": "chores",
+   "pos": "noun (plural)",
+   "ipa": "/tʃɔːrz/",
+   "vi": "việc vặt",
+   "explain": "Việc lặt vặt định kỳ; trong Git, commit loại \"chore\" là việc bảo trì không đổi tính năng.",
+   "example": "They're small projects, not chores.",
+   "exampleVi": "Chúng là dự án nhỏ, không phải việc vặt.",
+   "collocations": [
+    "household chores",
+    "a chore commit",
+    "routine chores"
+   ]
+  },
+  {
+   "w": "estimate",
+   "pos": "noun",
+   "ipa": "/ˈestɪmət/",
+   "vi": "ước lượng",
+   "explain": "Danh từ đọc /-mət/; động từ \"estimate\" đọc /ˈestɪmeɪt/. Trong Agile là ước lượng công sức (story points, ngày).",
+   "example": "Those get their own ticket in the sprint, with an estimate.",
+   "exampleVi": "Mấy cái đó có ticket riêng trong sprint, kèm ước lượng.",
+   "collocations": [
+    "rough estimate",
+    "give an estimate",
+    "time estimate"
+   ]
+  },
+  {
+   "w": "rotate",
+   "pos": "verb",
+   "ipa": "/ˈroʊteɪt/",
+   "vi": "xoay vòng, luân phiên",
+   "explain": "Chia việc cho mỗi người làm một lượt; còn dùng \"rotate keys\" là thay khóa định kỳ.",
+   "example": "Let's rotate it.",
+   "exampleVi": "Mình xoay vòng đi.",
+   "collocations": [
+    "rotate the duty",
+    "rotate keys",
+    "on rotation"
+   ]
+  },
+  {
+   "w": "sit there",
+   "pos": "phrasal verb",
+   "ipa": "/sɪt ðer/",
+   "vi": "nằm đó (không ai động tới)",
+   "explain": "Mô tả việc bị bỏ mặc, không tiến triển.",
+   "example": "They just sit there until they get merge conflicts.",
+   "exampleVi": "Chúng cứ nằm đó tới khi bị merge conflict.",
+   "collocations": [
+    "just sit there",
+    "sit around",
+    "sit idle"
+   ]
+  },
+  {
+   "w": "versions behind",
+   "pos": "collocation",
+   "ipa": "/ˈvɜːrʒənz bɪˈhaɪnd/",
+   "vi": "chậm (mấy) phiên bản",
+   "explain": "\"X versions behind\" là đang dùng bản cũ hơn bản mới nhất X bản.",
+   "example": "When we finally merge one, it's three versions behind and something breaks.",
+   "exampleVi": "Tới lúc mình merge một cái thì nó đã chậm ba phiên bản và thế nào cũng có gì đó hỏng.",
+   "collocations": [
+    "three versions behind",
+    "fall behind",
+    "up to date"
+   ]
+  },
+  {
+   "w": "what if we",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt ɪf wi/",
+   "vi": "hay là mình",
+   "explain": "Đưa ra đề xuất nhẹ nhàng dưới dạng câu hỏi; theo sau là động từ quá khứ hoặc hiện tại.",
+   "example": "What if we grouped them?",
+   "exampleVi": "Hay là mình gộp chúng lại?",
    "collocations": [
     "what if we tried",
-    "what about",
-    "how about"
+    "how about",
+    "why don't we"
+   ]
+  },
+  {
+   "w": "green build",
+   "pos": "collocation",
+   "ipa": "/ɡriːn bɪld/",
+   "vi": "build xanh, build chạy thành công",
+   "explain": "CI hiển thị màu xanh khi mọi bước pass, đỏ khi lỗi (\"the build is red\").",
+   "example": "Because each one needs a review and a green build, and nobody feels it's their job.",
+   "exampleVi": "Vì cái nào cũng cần review và build xanh, mà chẳng ai thấy đó là việc của mình.",
+   "collocations": [
+    "a green build",
+    "the build is red",
+    "keep the build green"
    ]
   },
   {
    "w": "auto-merge",
-   "pos": "verb",
-   "ipa": "/ˈɔːtoʊ ˌmɜːrdʒ/",
+   "pos": "collocation",
+   "ipa": "/ˈɔːtoʊ mɜːrdʒ/",
    "vi": "tự động merge",
-   "explain": "Để hệ thống tự merge pull request khi các điều kiện như build xanh đã đạt.",
-   "example": "We auto-merge documentation changes once the checks pass.",
-   "exampleVi": "Tụi mình tự động merge các thay đổi tài liệu khi kiểm tra đã qua.",
+   "explain": "Cho phép PR tự merge khi đủ điều kiện (build xanh, đủ approve).",
+   "example": "We could also auto-merge patches when the build is green.",
+   "exampleVi": "Mình còn có thể tự động merge bản patch khi build xanh.",
    "collocations": [
     "enable auto-merge",
     "auto-merge patches",
-    "auto-merge on green"
+    "merge automatically"
    ]
   },
   {
-   "w": "let's not boil the ocean",
-   "pos": "idiom",
-   "ipa": "/lets ˈnɑːt ˈbɔɪl ði ˈoʊʃn/",
-   "vi": "đừng ôm đồm",
-   "explain": "Đừng cố làm mọi thứ một lúc, hãy bắt đầu với phạm vi nhỏ.",
-   "example": "We can migrate the other teams later, so let's not boil the ocean.",
-   "exampleVi": "Các team khác mình migrate sau cũng được, nên đừng ôm đồm.",
+   "w": "makes me a bit nervous",
+   "pos": "expression",
+   "ipa": "/meɪks mi ə bɪt ˈnɜːrvəs/",
+   "vi": "làm tôi hơi lo",
+   "explain": "Bày tỏ lo ngại nhẹ nhàng, không phản đối thẳng.",
+   "example": "Auto-merge makes me a bit nervous.",
+   "exampleVi": "Tự động merge làm anh hơi lo.",
    "collocations": [
-    "boil the ocean",
-    "start small",
-    "narrow the scope"
+    "makes me nervous",
+    "I'm a bit worried",
+    "I'm uneasy about"
    ]
   },
   {
-   "w": "Works for me",
-   "pos": "phrase",
-   "ipa": "/ˈwɜːrks fər ˈmiː/",
-   "vi": "tôi thấy ổn",
-   "explain": "Cách đồng ý ngắn gọn, thân mật với một đề xuất.",
-   "example": "Lunch at noon? Works for me.",
-   "exampleVi": "Ăn trưa lúc mười hai giờ nhé? Mình thấy ổn.",
+   "w": "to start with",
+   "pos": "expression",
+   "ipa": "/tə stɑːrt wɪð/",
+   "vi": "ban đầu, trước mắt",
+   "explain": "Chỉ giai đoạn đầu, có thể mở rộng sau; cũng dùng để nêu lý do thứ nhất.",
+   "example": "Auto-merge only for test and build dependencies, to start with.",
+   "exampleVi": "Ban đầu chỉ tự động merge cho dependency phục vụ test và build thôi.",
    "collocations": [
-    "that works",
-    "works for everyone",
-    "if that works for you"
+    "to start with",
+    "to begin with",
+    "for a start"
    ]
   },
   {
-   "w": "chore",
-   "pos": "noun",
-   "ipa": "/tʃɔːr/",
-   "vi": "việc vặt",
-   "explain": "Một việc nhỏ, lặp đi lặp lại, ít ai hào hứng làm.",
-   "example": "Updating the changelog is a chore, but somebody has to do it.",
-   "exampleVi": "Cập nhật changelog là việc vặt, nhưng phải có người làm.",
+   "w": "on-call",
+   "pos": "collocation",
+   "ipa": "/ˈɑːn kɔːl/",
+   "vi": "trực on-call",
+   "explain": "Ca trực sẵn sàng xử lý sự cố ngoài giờ; \"be on call\" là đang trực.",
+   "example": "Each week, one developer owns the update PR, a bit like on-call.",
+   "exampleVi": "Mỗi tuần một developer phụ trách PR cập nhật, giống như trực on-call.",
    "collocations": [
-    "a boring chore",
-    "household chores",
-    "chore commit"
-   ]
-  },
-  {
-   "w": "Who owns this?",
-   "pos": "phrase",
-   "ipa": "/ˈhuː ˈoʊnz ðɪs/",
-   "vi": "ai phụ trách việc này?",
-   "explain": "Hỏi người chịu trách nhiệm chính cho một việc.",
-   "example": "The staging server is full again. Who owns this?",
-   "exampleVi": "Server staging lại đầy rồi. Ai phụ trách việc này?",
-   "collocations": [
-    "own the process",
-    "ownership",
-    "take ownership of"
-   ]
-  },
-  {
-   "w": "Let's revisit it in a month",
-   "pos": "phrase",
-   "ipa": "/lets riːˈvɪzɪt ɪt ɪn ə ˈmʌnθ/",
-   "vi": "một tháng nữa mình xem lại",
-   "explain": "Hẹn xem lại kết quả hay quyết định sau một khoảng thời gian.",
-   "example": "The new rule might be too strict. Let's revisit it in a month.",
-   "exampleVi": "Quy định mới có thể hơi gắt. Một tháng nữa mình xem lại.",
-   "collocations": [
-    "revisit later",
-    "review it again",
-    "check back in"
+    "on-call rotation",
+    "be on call",
+    "on-call engineer"
    ]
   }
  ],

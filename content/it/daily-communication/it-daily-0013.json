@@ -133,129 +133,212 @@
  ],
  "vocab": [
   {
-   "w": "I wish I could, but",
-   "pos": "sentence pattern",
-   "ipa": "/aɪ ˈwɪʃ aɪ ˈkʊd bʌt/",
-   "vi": "mình cũng muốn lắm, nhưng…",
-   "explain": "Câu mở đầu nhẹ nhàng trước khi từ chối, cho thấy bạn thật sự muốn giúp.",
-   "example": "I wish I could, but I'm on call all weekend.",
-   "exampleVi": "Mình cũng muốn lắm, nhưng cả cuối tuần mình phải trực.",
+   "w": "favor",
+   "pos": "noun",
+   "ipa": "/ˈfeɪvər/",
+   "vi": "việc nhờ vả, giúp đỡ",
+   "explain": "Dùng trong \"quick favor\", \"do me a favor\" khi nhờ ai làm giúp việc gì; Anh-Anh viết \"favour\".",
+   "example": "Hey Khoa, quick favor.",
+   "exampleVi": "Khoa ơi, nhờ em chút.",
    "collocations": [
-    "I'd love to, but",
-    "unfortunately",
-    "I'm afraid I can't"
+    "ask a favor",
+    "do someone a favor",
+    "a quick favor"
    ]
   },
   {
-   "w": "I can't take that on right now",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈkænt ˌteɪk ˈðæt ɑːn ˌraɪt ˈnaʊ/",
-   "vi": "giờ mình không nhận thêm việc đó được",
-   "explain": "Take on là nhận thêm một việc; câu này từ chối rõ ràng mà không gay gắt.",
-   "example": "Sorry, I can't take that on right now. Maybe Tom has time?",
-   "exampleVi": "Xin lỗi, giờ mình không nhận việc đó được. Chắc Tom có thời gian?",
+   "w": "priority",
+   "pos": "noun",
+   "ipa": "/praɪˈɔːrəti/",
+   "vi": "mức ưu tiên",
+   "explain": "Hay đi với high/low; trong công việc dùng để cân nhắc việc nào làm trước.",
+   "example": "Still, it's for the director, so it's fairly high priority.",
+   "exampleVi": "Nhưng mà cái này cho giám đốc, nên cũng khá ưu tiên.",
    "collocations": [
-    "take on extra work",
-    "take on a task",
-    "have a full plate"
-   ]
-  },
-  {
-   "w": "How does it rank against",
-   "pos": "sentence pattern",
-   "ipa": "/ˈhaʊ dʌz ɪt ˈræŋk əˈɡenst/",
-   "vi": "nó xếp thế nào so với…?",
-   "explain": "Hỏi mức độ ưu tiên của một yêu cầu so với việc đang làm.",
-   "example": "How does it rank against the security fixes?",
-   "exampleVi": "Nó xếp thế nào so với mấy bản sửa lỗi bảo mật?",
-   "collocations": [
-    "rank higher than",
+    "high priority",
     "top priority",
-    "prioritize"
+    "set priorities"
    ]
   },
   {
-   "w": "Let me check with my lead",
-   "pos": "phrase",
-   "ipa": "/ˈlet mi ˈtʃek wɪð maɪ ˈliːd/",
-   "vi": "để mình hỏi lại lead",
-   "explain": "Cách lịch sự để chưa đồng ý ngay và để người có quyền quyết định.",
-   "example": "It sounds useful, but let me check with my lead first.",
-   "exampleVi": "Nghe có ích đó, nhưng để mình hỏi lại lead trước đã.",
+   "w": "rank",
+   "pos": "verb",
+   "ipa": "/ræŋk/",
+   "vi": "xếp hạng, xếp thứ tự (so với việc khác)",
+   "explain": "\"How does X rank against Y?\" là cách hỏi lịch sự để so mức ưu tiên giữa hai việc.",
+   "example": "How does it rank against the checkout work?",
+   "exampleVi": "Vậy nó xếp thế nào so với phần checkout?",
    "collocations": [
-    "check with someone",
-    "run it by my manager",
-    "get approval"
+    "rank against",
+    "rank higher",
+    "rank tasks by priority"
+   ]
+  },
+  {
+   "w": "export",
+   "pos": "verb",
+   "ipa": "/ɪkˈspɔːrt/",
+   "vi": "xuất (dữ liệu ra file)",
+   "explain": "Trong phần mềm là xuất dữ liệu ra định dạng khác; nghĩa thường gặp khác là xuất khẩu hàng hoá. Danh từ nhấn âm đầu: /ˈekspɔːrt/.",
+   "example": "What I can do is export the numbers to a spreadsheet.",
+   "exampleVi": "Việc em làm được là xuất số liệu ra một file bảng tính.",
+   "collocations": [
+    "export to CSV",
+    "export data",
+    "export a report"
+   ]
+  },
+  {
+   "w": "spreadsheet",
+   "pos": "noun",
+   "ipa": "/ˈspredʃiːt/",
+   "vi": "bảng tính (Excel, Google Sheets)",
+   "explain": "Chỉ file dạng bảng như Excel; người làm văn phòng dùng hằng ngày.",
+   "example": "A spreadsheet will do for Monday.",
+   "exampleVi": "Thứ Hai có bảng tính là được rồi.",
+   "collocations": [
+    "share a spreadsheet",
+    "update the spreadsheet",
+    "spreadsheet formula"
+   ]
+  },
+  {
+   "w": "deliver",
+   "pos": "verb",
+   "ipa": "/dɪˈlɪvər/",
+   "vi": "hoàn thành và bàn giao (đúng như đã hứa)",
+   "explain": "Trong công việc nghĩa là làm xong và giao kết quả; nghĩa gốc là giao hàng.",
+   "example": "But I don't want to promise something I can't deliver and then let you both down.",
+   "exampleVi": "Nhưng em không muốn hứa điều mình không làm được rồi làm cả hai người thất vọng.",
+   "collocations": [
+    "deliver on time",
+    "deliver results",
+    "deliver on a promise"
+   ]
+  },
+  {
+   "w": "straight",
+   "pos": "adjective",
+   "ipa": "/streɪt/",
+   "vi": "thẳng thắn, nói thật",
+   "explain": "\"Be straight with someone\" là nói thật, không vòng vo; nghĩa gốc là thẳng (đường thẳng).",
+   "example": "Thanks for being straight with me.",
+   "exampleVi": "Cảm ơn em đã nói thẳng với anh.",
+   "collocations": [
+    "be straight with someone",
+    "a straight answer",
+    "get straight to the point"
+   ]
+  },
+  {
+   "w": "take that on",
+   "pos": "phrasal verb",
+   "ipa": "/ˌteɪk ˈðæt ɑːn/",
+   "vi": "nhận thêm (một việc, trách nhiệm)",
+   "explain": "\"Take on\" = nhận làm thêm việc; câu \"I can't take that on\" là cách từ chối lịch sự khi đã quá tải.",
+   "example": "I can't take that on right now.",
+   "exampleVi": "Giờ em không nhận thêm được.",
+   "collocations": [
+    "take on more work",
+    "take on a project",
+    "take on responsibility"
+   ]
+  },
+  {
+   "w": "I wish I could",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˈwɪʃ aɪ ˈkʊd/",
+   "vi": "mình cũng muốn lắm (nhưng không được)",
+   "explain": "Mở đầu một lời từ chối mềm mỏng, thường theo sau là \"but...\" và lý do.",
+   "example": "I wish I could, but this sprint is completely full.",
+   "exampleVi": "Em cũng muốn giúp lắm, nhưng sprint này kín lịch rồi.",
+   "collocations": [
+    "I wish I could help",
+    "I wish I could, but...",
+    "I wish I had more time"
+   ]
+  },
+  {
+   "w": "in my experience",
+   "pos": "expression",
+   "ipa": "/ɪn maɪ ɪkˈspɪriəns/",
+   "vi": "theo kinh nghiệm của mình",
+   "explain": "Dùng để đưa ra nhận định dựa trên trải nghiệm bản thân, nghe khiêm tốn mà vẫn thuyết phục.",
+   "example": "But in my experience, small reports grow as soon as people start asking for filters.",
+   "exampleVi": "Nhưng theo kinh nghiệm của em, báo cáo nhỏ cỡ nào cũng phình ra ngay khi mọi người bắt đầu đòi thêm bộ lọc.",
+   "collocations": [
+    "in my experience",
+    "from experience",
+    "speaking from experience"
+   ]
+  },
+  {
+   "w": "Fair point",
+   "pos": "response",
+   "ipa": "/ˌfer ˈpɔɪnt/",
+   "vi": "cũng đúng, có lý",
+   "explain": "Đáp lại khi công nhận ý của người kia hợp lý, thường kèm \"but/still\" để nêu ý mình.",
+   "example": "Fair point.",
+   "exampleVi": "Cũng đúng.",
+   "collocations": [
+    "fair point",
+    "fair enough",
+    "good point"
    ]
   },
   {
    "w": "something else has to give",
-   "pos": "phrase",
+   "pos": "idiom",
    "ipa": "/ˈsʌmθɪŋ ˈels hæz tə ˈɡɪv/",
-   "vi": "phải bỏ bớt một việc khác",
-   "explain": "Ý nói nếu thêm việc mới thì một việc đã có phải dời hoặc bỏ.",
-   "example": "If you want the app in May, something else has to give.",
-   "exampleVi": "Nếu muốn có app vào tháng Năm thì phải bỏ bớt một việc khác.",
+   "vi": "phải bỏ bớt / lùi một việc khác",
+   "explain": "\"Something has to give\" = khi quá tải thì phải hy sinh một thứ; hay dùng khi bàn về khối lượng việc.",
+   "example": "If we add this, something else has to give, and that's her call.",
+   "exampleVi": "Nếu nhận thêm cái này thì phải bỏ bớt việc khác, mà chuyện đó là chị ấy quyết.",
    "collocations": [
-    "make a trade-off",
-    "drop a feature",
+    "something has to give",
     "something's got to give"
    ]
   },
   {
-   "w": "Can it wait until next sprint?",
-   "pos": "question",
-   "ipa": "/kæn ɪt ˈweɪt ənˌtɪl ˈnekst ˈsprɪnt/",
-   "vi": "để tới sprint sau được không?",
-   "explain": "Đề nghị dời yêu cầu sang chu kỳ làm việc tiếp theo.",
-   "example": "The new filter is nice, but can it wait until next sprint?",
-   "exampleVi": "Bộ lọc mới hay đó, nhưng để tới sprint sau được không?",
+   "w": "that's her call",
+   "pos": "expression",
+   "ipa": "/ðæts hɜːr ˈkɔːl/",
+   "vi": "việc đó do chị ấy quyết định",
+   "explain": "\"Call\" ở đây là quyết định; \"It's your call\" = bạn quyết đi.",
+   "example": "If we add this, something else has to give, and that's her call.",
+   "exampleVi": "Nếu nhận thêm cái này thì phải bỏ bớt việc khác, mà chuyện đó là chị ấy quyết.",
    "collocations": [
-    "push to next sprint",
-    "add it to the backlog",
-    "plan it for later"
-   ]
-  },
-  {
-   "w": "What I can do is",
-   "pos": "sentence pattern",
-   "ipa": "/ˈwʌt aɪ ˈkæn ˈduː ɪz/",
-   "vi": "điều mình làm được là…",
-   "explain": "Đưa ra một phương án nhỏ hơn thay vì chỉ nói không.",
-   "example": "I can't fix it today. What I can do is add a warning message.",
-   "exampleVi": "Hôm nay mình chưa sửa được. Điều mình làm được là thêm một thông báo cảnh báo.",
-   "collocations": [
-    "offer an alternative",
-    "meet halfway",
-    "a quick win"
-   ]
-  },
-  {
-   "w": "I don't want to promise something I can't deliver",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈdoʊnt ˈwɑːnt tə ˈprɑːmɪs ˈsʌmθɪŋ aɪ ˈkænt dɪˈlɪvər/",
-   "vi": "mình không muốn hứa điều mình không làm được",
-   "explain": "Câu giải thích vì sao bạn thận trọng, giúp người nghe tin bạn hơn.",
-   "example": "Two weeks is tight, and I don't want to promise something I can't deliver.",
-   "exampleVi": "Hai tuần là gấp, và mình không muốn hứa điều mình không làm được.",
-   "collocations": [
-    "overpromise",
-    "under-promise and over-deliver",
-    "keep a promise"
+    "it's your call",
+    "make the call",
+    "a tough call"
    ]
   },
   {
    "w": "hard deadline",
-   "pos": "noun phrase",
-   "ipa": "/ˈhɑːrd ˈdedlaɪn/",
-   "vi": "hạn chót không thể dời",
-   "explain": "Hạn chót cố định, trễ là có hậu quả thật.",
-   "example": "The tax report has a hard deadline at the end of March.",
-   "exampleVi": "Báo cáo thuế có hạn chót không dời được vào cuối tháng Ba.",
+   "pos": "collocation",
+   "ipa": "/ˌhɑːrd ˈdedlaɪn/",
+   "vi": "hạn chót cứng, không dời được",
+   "explain": "Trái nghĩa với \"soft deadline\" (hạn có thể linh động).",
+   "example": "But Monday is a hard deadline.",
+   "exampleVi": "Nhưng thứ Hai là hạn chót không dời được đâu.",
    "collocations": [
     "meet a deadline",
     "miss a deadline",
     "a tight deadline"
+   ]
+  },
+  {
+   "w": "let you both down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌlet juː ˈboʊθ ˈdaʊn/",
+   "vi": "làm cả hai người thất vọng",
+   "explain": "\"Let someone down\" = làm ai thất vọng vì không làm được điều họ mong đợi.",
+   "example": "But I don't want to promise something I can't deliver and then let you both down.",
+   "exampleVi": "Nhưng em không muốn hứa điều mình không làm được rồi làm cả hai người thất vọng.",
+   "collocations": [
+    "let someone down",
+    "don't let me down",
+    "feel let down"
    ]
   }
  ],

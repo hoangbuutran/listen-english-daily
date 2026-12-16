@@ -136,31 +136,31 @@
  ],
  "vocab": [
   {
-   "w": "synchronously",
-   "pos": "adverb",
-   "ipa": "/ˈsɪŋkrənəsli/",
-   "vi": "một cách đồng bộ",
-   "explain": "Bên gọi phải chờ bên kia trả lời xong mới làm tiếp.",
-   "example": "The report is generated synchronously, so the browser waits until it's ready.",
-   "exampleVi": "Báo cáo được tạo đồng bộ, nên trình duyệt phải chờ tới khi xong.",
+   "w": "outage",
+   "pos": "noun",
+   "ipa": "/ˈaʊtɪdʒ/",
+   "vi": "outage, sự cố ngừng dịch vụ",
+   "explain": "Khoảng thời gian một hệ thống không hoạt động; 'power outage' là mất điện.",
+   "example": "So, the question for today: why did a loyalty outage stop people from paying on Friday?",
+   "exampleVi": "Vậy câu hỏi hôm nay là: tại sao sự cố của loyalty lại khiến khách không thanh toán được hôm thứ Sáu?",
    "collocations": [
-    "call synchronously",
-    "run synchronously",
-    "respond synchronously"
+    "a service outage",
+    "a power outage",
+    "during the outage"
    ]
   },
   {
-   "w": "gone through",
-   "pos": "phrasal verb",
-   "ipa": "/ɡɑːn θruː/",
-   "vi": "đã được thực hiện thành công (giao dịch)",
-   "explain": "Một giao dịch như thanh toán đã được xử lý xong.",
-   "example": "The customer called because the payment had gone through but no email arrived.",
-   "exampleVi": "Khách gọi lên vì thanh toán đã thành công nhưng không nhận được email nào.",
+   "w": "synchronously",
+   "pos": "adverb",
+   "ipa": "/ˈsɪŋkrənəsli/",
+   "vi": "theo kiểu đồng bộ (gọi rồi chờ kết quả)",
+   "explain": "Bên gọi phải chờ bên kia trả lời mới làm tiếp; ngược lại là 'asynchronously' (async).",
+   "example": "Because checkout calls loyalty synchronously, after payment but inside the same request.",
+   "exampleVi": "Vì checkout gọi loyalty theo kiểu đồng bộ, sau bước thanh toán nhưng vẫn nằm trong cùng một request.",
    "collocations": [
-    "the payment has gone through",
-    "the order went through",
-    "the transfer has gone through"
+    "call synchronously",
+    "run asynchronously",
+    "a synchronous dependency"
    ]
   },
   {
@@ -168,83 +168,181 @@
    "pos": "adjective",
    "ipa": "/ˈfrædʒəl/",
    "vi": "mong manh, dễ hỏng",
-   "explain": "Dễ bị lỗi hoặc sụp khi một phần nhỏ gặp sự cố.",
-   "example": "The test suite is fragile because it depends on the system clock.",
-   "exampleVi": "Bộ test rất mong manh vì nó phụ thuộc vào đồng hồ hệ thống.",
+   "explain": "Chỉ hệ thống dễ sập vì phụ thuộc nhiều thứ; ghi trên thùng hàng nghĩa là dễ vỡ.",
+   "example": "How do we make checkout less fragile?",
+   "exampleVi": "Làm sao để checkout bớt mong manh như vậy?",
    "collocations": [
-    "a fragile system",
-    "fragile tests",
-    "make it less fragile"
+    "less fragile",
+    "a fragile test",
+    "fragile code"
    ]
   },
   {
-   "w": "fallback",
-   "pos": "noun",
-   "ipa": "/ˈfɑːlbæk/",
-   "vi": "phương án dự phòng",
-   "explain": "Cách xử lý thay thế khi thành phần chính không hoạt động.",
-   "example": "If the recommendation service is slow, the page shows best sellers as a fallback.",
-   "exampleVi": "Nếu service gợi ý chậm, trang sẽ hiện các sản phẩm bán chạy làm phương án dự phòng.",
+   "w": "publishes",
+   "pos": "verb",
+   "ipa": "/ˈpʌblɪʃɪz/",
+   "vi": "publish, phát (event lên message broker)",
+   "explain": "Gửi event lên Kafka hay queue cho các service khác nghe; nghĩa thường là xuất bản.",
+   "example": "Checkout publishes an OrderPlaced event to Kafka, and those services react whenever they're ready.",
+   "exampleVi": "Checkout publish một event OrderPlaced lên Kafka, rồi các service đó xử lý khi nào sẵn sàng.",
    "collocations": [
-    "a fallback response",
-    "fall back to",
-    "a sensible fallback"
+    "publish an event",
+    "publish and subscribe",
+    "publish a message"
    ]
   },
   {
-   "w": "let them through",
-   "pos": "phrasal verb",
-   "ipa": "/let ðem ˈθruː/",
-   "vi": "cho đi qua",
-   "explain": "Cho phép request hoặc giao dịch tiếp tục mà không chặn lại.",
-   "example": "The gateway checks every request and will only let them through if the token is valid.",
-   "exampleVi": "Gateway kiểm tra mọi request và chỉ cho đi qua nếu token hợp lệ.",
+   "w": "strict",
+   "pos": "adjective",
+   "ipa": "/strɪkt/",
+   "vi": "chặt chẽ, nghiêm ngặt",
+   "explain": "Chỉ giới hạn hay quy tắc không nới lỏng; 'strict mode' là chế độ kiểm tra chặt.",
+   "example": "Then that dependency still needs a strict timeout and a fallback.",
+   "exampleVi": "Vậy phụ thuộc đó vẫn cần timeout chặt và một phương án dự phòng.",
    "collocations": [
-    "let requests through",
-    "let it through",
-    "let them through unchecked"
-   ]
-  },
-  {
-   "w": "manual review",
-   "pos": "noun phrase",
-   "ipa": "/ˈmænjuəl rɪˈvjuː/",
-   "vi": "kiểm tra thủ công",
-   "explain": "Một người phải xem xét và quyết định, thay vì hệ thống tự động duyệt.",
-   "example": "Refunds above a certain amount go to manual review.",
-   "exampleVi": "Các khoản hoàn tiền trên một mức nhất định sẽ được kiểm tra thủ công.",
-   "collocations": [
-    "send for manual review",
-    "hold for manual review",
-    "a manual review queue"
-   ]
-  },
-  {
-   "w": "good catch",
-   "pos": "expression",
-   "ipa": "/ˌɡʊd ˈkætʃ/",
-   "vi": "phát hiện hay đấy, bắt lỗi chuẩn",
-   "explain": "Câu khen khi đồng nghiệp chỉ ra một lỗi hoặc rủi ro mà người khác bỏ sót.",
-   "example": "Good catch on the missing index; that query would have been slow in production.",
-   "exampleVi": "Bắt lỗi chuẩn vụ thiếu index đấy; query đó lên production chắc chắn chậm.",
-   "collocations": [
-    "good catch on",
-    "that's a good catch",
-    "nice catch"
+    "a strict timeout",
+    "strict rules",
+    "strict mode"
    ]
   },
   {
    "w": "outbox",
    "pos": "noun",
    "ipa": "/ˈaʊtbɑːks/",
-   "vi": "bảng outbox (lưu event chờ gửi)",
-   "explain": "Bảng lưu event trong cùng transaction với dữ liệu nghiệp vụ, để một tiến trình khác gửi đi sau.",
-   "example": "The relay reads new rows from the outbox every second and sends them to the broker.",
-   "exampleVi": "Relay đọc các dòng mới trong bảng outbox mỗi giây và gửi chúng lên broker.",
+   "vi": "outbox, bảng lưu event chờ gửi",
+   "explain": "Pattern ghi event vào bảng outbox cùng transaction với dữ liệu, rồi relay đọc và publish; tránh mất event khi crash.",
+   "example": "We'll write the event to an outbox table in the same transaction and let a relay publish it.",
+   "exampleVi": "Mình sẽ ghi event vào bảng outbox trong cùng transaction, rồi để một relay publish nó.",
    "collocations": [
-    "outbox table",
-    "outbox pattern",
-    "write to the outbox"
+    "the outbox pattern",
+    "an outbox table",
+    "an email outbox"
+   ]
+  },
+  {
+   "w": "credited",
+   "pos": "verb",
+   "ipa": "/ˈkredɪtɪd/",
+   "vi": "cộng (điểm, tiền) vào tài khoản",
+   "explain": "'credit' làm động từ là ghi có, cộng vào; ngược lại 'debit' là trừ.",
+   "example": "And consumers will see duplicates now and then, so loyalty has to ignore an order it has already credited.",
+   "exampleVi": "Và thỉnh thoảng consumer sẽ nhận trùng, nên loyalty phải bỏ qua những đơn nó đã cộng điểm rồi.",
+   "collocations": [
+    "credit points",
+    "credit an account",
+    "be credited with"
+   ]
+  },
+  {
+   "w": "gone through",
+   "pos": "phrasal verb",
+   "ipa": "/ɡɔːn θruː/",
+   "vi": "(giao dịch) đã thực hiện thành công",
+   "explain": "'go through' với thanh toán, đơn hàng nghĩa là được chấp nhận và xử lý xong; nghĩa khác là trải qua.",
+   "example": "And for some of those, the payment had already gone through.",
+   "exampleVi": "Mà có những đơn tiền đã bị trừ rồi.",
+   "collocations": [
+    "the payment went through",
+    "the order goes through",
+    "go through a hard time"
+   ]
+  },
+  {
+   "w": "That's painful",
+   "pos": "response",
+   "ipa": "/ðæts ˈpeɪnfəl/",
+   "vi": "đau thật, mệt thật",
+   "explain": "Phản ứng đồng cảm với một sự cố hay công việc tốn sức; nghĩa đen là gây đau.",
+   "example": "That's painful.",
+   "exampleVi": "Đau thật.",
+   "collocations": [
+    "that's painful",
+    "a painful process",
+    "that hurts"
+   ]
+  },
+  {
+   "w": "are we talking about",
+   "pos": "sentence pattern",
+   "ipa": "/ɑːr wiː ˈtɔːkɪŋ əˈbaʊt/",
+   "vi": "mình đang nói tới (mức) bao nhiêu",
+   "explain": "Mẫu 'How long/How much ... are we talking about?' để hỏi con số cụ thể.",
+   "example": "How long a delay are we talking about?",
+   "exampleVi": "Mình đang nói tới độ trễ khoảng bao lâu?",
+   "collocations": [
+    "how much are we talking about",
+    "how long are we talking",
+    "what are we talking about"
+   ]
+  },
+  {
+   "w": "let them through",
+   "pos": "phrasal verb",
+   "ipa": "/let ðem θruː/",
+   "vi": "cho đi qua",
+   "explain": "'let something through' là không chặn lại; ở đây là cho đơn hàng đi tiếp khi không kiểm tra được.",
+   "example": "If fraud screening is down, do we block orders or let them through?",
+   "exampleVi": "Nếu service kiểm tra gian lận sập, mình chặn đơn hay cho qua?",
+   "collocations": [
+    "let them through",
+    "block or allow",
+    "fail open"
+   ]
+  },
+  {
+   "w": "manual review",
+   "pos": "collocation",
+   "ipa": "/ˈmænjuəl rɪˈvjuː/",
+   "vi": "kiểm tra thủ công (do người làm)",
+   "explain": "Người thật xem xét thay cho hệ thống tự động; hay dùng trong chống gian lận, duyệt nội dung.",
+   "example": "Let small orders through, and hold anything above five hundred dollars for manual review.",
+   "exampleVi": "Cho các đơn nhỏ đi qua, còn đơn nào trên năm trăm đô thì giữ lại để kiểm tra thủ công.",
+   "collocations": [
+    "hold for manual review",
+    "a manual check",
+    "automated review"
+   ]
+  },
+  {
+   "w": "Good catch",
+   "pos": "response",
+   "ipa": "/ɡʊd kætʃ/",
+   "vi": "bắt lỗi hay đấy",
+   "explain": "Khen ai vừa phát hiện vấn đề người khác bỏ sót; rất hay dùng trong review và họp kỹ thuật.",
+   "example": "Good catch.",
+   "exampleVi": "Bắt lỗi hay đấy.",
+   "collocations": [
+    "good catch",
+    "nice catch",
+    "well spotted"
+   ]
+  },
+  {
+   "w": "now and then",
+   "pos": "expression",
+   "ipa": "/naʊ ənd ðen/",
+   "vi": "thỉnh thoảng",
+   "explain": "Nghĩa như 'sometimes', 'every now and then'; ở đây ý là trùng lặp hiếm nhưng vẫn xảy ra.",
+   "example": "And consumers will see duplicates now and then, so loyalty has to ignore an order it has already credited.",
+   "exampleVi": "Và thỉnh thoảng consumer sẽ nhận trùng, nên loyalty phải bỏ qua những đơn nó đã cộng điểm rồi.",
+   "collocations": [
+    "every now and then",
+    "from time to time",
+    "once in a while"
+   ]
+  },
+  {
+   "w": "aiming to",
+   "pos": "sentence pattern",
+   "ipa": "/ˈeɪmɪŋ tuː/",
+   "vi": "nhắm tới, đặt mục tiêu",
+   "explain": "'be aiming to + động từ' nói về mục tiêu kế hoạch, mềm hơn cam kết chắc chắn.",
+   "example": "Minh will draft the event schema this week, and we're aiming to release before the December sale.",
+   "exampleVi": "Tuần này Minh sẽ soạn schema cho event, và tụi mình nhắm release trước đợt sale tháng Mười Hai.",
+   "collocations": [
+    "aim to release",
+    "aim for Friday",
+    "our aim is"
    ]
   }
  ],

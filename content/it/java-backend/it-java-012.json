@@ -134,71 +134,73 @@
  ],
  "vocab": [
   {
-   "w": "go through",
-   "pos": "phrasal verb",
-   "ipa": "/ɡoʊ θruː/",
-   "vi": "xem lần lượt, rà qua",
-   "explain": "Xem xét từng mục một cách lần lượt, ví dụ các comment trong một PR.",
-   "example": "Let's go through the failing tests one by one after lunch.",
-   "exampleVi": "Sau bữa trưa mình xem lần lượt từng test bị fail nhé.",
+   "w": "anyway",
+   "pos": "adverb",
+   "ipa": "/ˈeniweɪ/",
+   "vi": "dù sao thì, đằng nào cũng",
+   "explain": "Đặt cuối câu để nói điều đó vẫn đúng bất kể chuyện khác; đầu câu còn dùng để chuyển chủ đề.",
+   "example": "The build is red anyway.",
+   "exampleVi": "Dù sao build cũng đang đỏ.",
    "collocations": [
-    "go through the comments",
-    "go through it together",
-    "go through the logs"
+    "anyway, let's move on",
+    "it's broken anyway",
+    "thanks anyway"
+   ]
+  },
+  {
+   "w": "primary",
+   "pos": "adjective",
+   "ipa": "/ˈpraɪmeri/",
+   "vi": "primary, được ưu tiên chọn (bean mặc định)",
+   "explain": "Trong Spring, @Primary đánh dấu bean được chọn khi có nhiều ứng viên; nghĩa thường là \"chính, chủ yếu\".",
+   "example": "So should I mark the email one as primary?",
+   "exampleVi": "Vậy em đánh dấu email sender là primary được không anh?",
+   "collocations": [
+    "primary bean",
+    "primary key",
+    "primary reason"
    ]
   },
   {
    "w": "qualifier",
    "pos": "noun",
    "ipa": "/ˈkwɑːlɪfaɪər/",
-   "vi": "qualifier, chỉ định bean cụ thể",
-   "explain": "Annotation giúp Spring chọn đúng bean khi có nhiều bean cùng kiểu.",
-   "example": "We added a qualifier so the report job uses the read replica data source.",
-   "exampleVi": "Tụi mình thêm qualifier để job báo cáo dùng data source của read replica.",
+   "vi": "qualifier (chỉ định rõ bean nào được inject)",
+   "explain": "@Qualifier giúp Spring chọn đúng bean khi có nhiều bean cùng kiểu; nghĩa thể thao là \"vòng loại\".",
+   "example": "But reminders really need SMS, so I'd put a qualifier on that parameter.",
+   "exampleVi": "Nhưng reminder thật sự cần SMS, nên anh sẽ đặt qualifier trên tham số đó.",
    "collocations": [
     "add a qualifier",
-    "qualifier on the parameter",
-    "qualifier name"
+    "qualifier annotation",
+    "World Cup qualifier"
    ]
   },
   {
-   "w": "constructor injection",
-   "pos": "noun phrase",
-   "ipa": "/kənˈstrʌktər ɪnˈdʒekʃən/",
-   "vi": "truyền dependency qua constructor",
-   "explain": "Cách truyền dependency vào class thông qua constructor, giúp field là final và dễ test.",
-   "example": "Constructor injection makes it obvious which collaborators a class needs.",
-   "exampleVi": "Constructor injection cho thấy rõ một class cần những thành phần nào.",
+   "w": "inject",
+   "pos": "verb",
+   "ipa": "/ɪnˈdʒekt/",
+   "vi": "inject (đưa dependency vào object)",
+   "explain": "Dev Việt hay nói \"inject\"; nghĩa y tế là \"tiêm\".",
+   "example": "I'm injecting it into a field with @Autowired.",
+   "exampleVi": "Em đang inject vào field bằng @Autowired mà.",
    "collocations": [
-    "switch to constructor injection",
-    "prefer constructor injection"
+    "inject a bean",
+    "inject into the constructor",
+    "SQL injection"
    ]
   },
   {
-   "w": "a style thing",
-   "pos": "noun phrase",
-   "ipa": "/ə ˈstaɪl θɪŋ/",
-   "vi": "chuyện phong cách, sở thích viết code",
-   "explain": "Một khác biệt chỉ thuộc về cách viết, không ảnh hưởng tới hành vi hay chất lượng.",
-   "example": "Tabs versus spaces is a style thing, so let the formatter decide.",
-   "exampleVi": "Tab hay space chỉ là chuyện phong cách, cứ để formatter quyết định.",
+   "w": "dependencies",
+   "pos": "noun",
+   "ipa": "/dɪˈpendənsiz/",
+   "vi": "dependency, các thành phần mà class cần để chạy",
+   "explain": "Số ít là \"dependency\"; trong build còn là thư viện mà dự án dùng.",
+   "example": "Nobody can create the service without its dependencies, and in a unit test you just pass in mocks.",
+   "exampleVi": "Không ai tạo được service mà thiếu dependency, còn trong unit test em chỉ cần truyền mock vào.",
    "collocations": [
-    "just a style thing",
-    "more than a style thing"
-   ]
-  },
-  {
-   "w": "pass in",
-   "pos": "phrasal verb",
-   "ipa": "/pæs ɪn/",
-   "vi": "truyền vào",
-   "explain": "Đưa một giá trị hoặc đối tượng vào hàm hay constructor.",
-   "example": "In the test, we pass in a fixed clock so the dates are predictable.",
-   "exampleVi": "Trong test, tụi mình truyền vào một clock cố định để ngày tháng dễ đoán trước.",
-   "collocations": [
-    "pass in a mock",
-    "pass in the config",
-    "pass it in"
+    "inject dependencies",
+    "too many dependencies",
+    "update dependencies"
    ]
   },
   {
@@ -206,41 +208,139 @@
    "pos": "verb",
    "ipa": "/swɑːp/",
    "vi": "thay thế, hoán đổi",
-   "explain": "Thay một thành phần bằng một thành phần khác mà không phải sửa nhiều code.",
-   "example": "Because the storage client is an interface, we can swap it for a fake in tests.",
-   "exampleVi": "Vì storage client là interface nên tụi mình có thể thay nó bằng bản giả khi test.",
+   "explain": "Đổi một thứ lấy thứ khác cùng chức năng, ví dụ thay implementation khi test.",
+   "example": "Nobody can swap it or tune its timeouts.",
+   "exampleVi": "Không ai thay được nó hay chỉnh timeout cho nó.",
    "collocations": [
     "swap it out",
     "swap the implementation",
-    "easy to swap"
+    "swap places"
+   ]
+  },
+  {
+   "w": "declare",
+   "pos": "verb",
+   "ipa": "/dɪˈkler/",
+   "vi": "khai báo",
+   "explain": "Trong code là khai báo biến, bean, method; nghĩa thường ngày là \"tuyên bố\".",
+   "example": "Declare it as a bean and inject it like everything else.",
+   "exampleVi": "Em khai báo nó thành bean rồi inject như mọi thứ khác.",
+   "collocations": [
+    "declare a bean",
+    "declare a variable",
+    "declare war"
+   ]
+  },
+  {
+   "w": "something like",
+   "pos": "sentence pattern",
+   "ipa": "/ˈsʌmθɪŋ laɪk/",
+   "vi": "đại loại là",
+   "explain": "Dùng khi thuật lại gần đúng một câu nói hoặc thông báo, không trích nguyên văn.",
+   "example": "Something like: expected a single matching bean, but found two.",
+   "exampleVi": "Đại loại là: cần một bean khớp duy nhất nhưng lại tìm thấy hai.",
+   "collocations": [
+    "something like that",
+    "it said something like",
+    "or something like that"
+   ]
+  },
+  {
+   "w": "constructor injection",
+   "pos": "collocation",
+   "ipa": "/kənˈstrʌktər ɪnˈdʒekʃən/",
+   "vi": "constructor injection (truyền dependency qua constructor)",
+   "explain": "Cách được Spring khuyên dùng vì field có thể final và dễ viết unit test; đối lập với field injection.",
+   "example": "Let's switch to constructor injection.",
+   "exampleVi": "Mình chuyển sang constructor injection nhé.",
+   "collocations": [
+    "use constructor injection",
+    "field injection",
+    "setter injection"
+   ]
+  },
+  {
+   "w": "a style thing",
+   "pos": "phrase",
+   "ipa": "/ə ˈstaɪl θɪŋ/",
+   "vi": "chuyện phong cách, sở thích viết",
+   "explain": "Mẫu \"a + danh từ + thing\" nghĩa là \"chuyện thuộc về…\": a style thing, a timing thing.",
+   "example": "Is that just a style thing?",
+   "exampleVi": "Cái đó chỉ là vấn đề style thôi phải không anh?",
+   "collocations": [
+    "just a style thing",
+    "a matter of style",
+    "coding style"
+   ]
+  },
+  {
+   "w": "pass in",
+   "pos": "phrasal verb",
+   "ipa": "/pæs ˈɪn/",
+   "vi": "truyền vào",
+   "explain": "Đưa giá trị hoặc object vào hàm hay constructor.",
+   "example": "Nobody can create the service without its dependencies, and in a unit test you just pass in mocks.",
+   "exampleVi": "Không ai tạo được service mà thiếu dependency, còn trong unit test em chỉ cần truyền mock vào.",
+   "collocations": [
+    "pass in mocks",
+    "pass in a parameter",
+    "pass it in"
+   ]
+  },
+  {
+   "w": "that explains",
+   "pos": "expression",
+   "ipa": "/ðæt ɪkˈspleɪnz/",
+   "vi": "vậy là hiểu vì sao",
+   "explain": "Dùng khi thông tin mới giúp giải thích một điều trước đó khó hiểu.",
+   "example": "Oh, that explains my test.",
+   "exampleVi": "À, vậy là hiểu vì sao test của em chậm.",
+   "collocations": [
+    "that explains it",
+    "that explains a lot",
+    "that would explain"
    ]
   },
   {
    "w": "does too much",
-   "pos": "verb phrase",
+   "pos": "phrase",
    "ipa": "/dʌz tuː ˈmʌtʃ/",
    "vi": "ôm quá nhiều việc",
-   "explain": "Nói về class hay method gánh quá nhiều trách nhiệm, nên khó đọc, khó test và khó thay đổi.",
-   "example": "If a service needs eight mocks in its unit test, it probably does too much.",
-   "exampleVi": "Nếu unit test của một service cần tới tám mock thì chắc service đó đang ôm quá nhiều việc.",
+   "explain": "Dạng gốc \"do too much\"; nói về class hay hàm có quá nhiều trách nhiệm, nên tách nhỏ.",
+   "example": "Five is often a sign the class does too much.",
+   "exampleVi": "Năm cái thường là dấu hiệu class đang ôm quá nhiều việc.",
    "collocations": [
     "a class that does too much",
-    "try to do too much",
-    "a sign it does too much"
+    "do one thing well",
+    "too many responsibilities"
    ]
   },
   {
    "w": "split out",
    "pos": "phrasal verb",
-   "ipa": "/splɪt aʊt/",
-   "vi": "tách ra",
-   "explain": "Tách một phần chức năng ra thành class, module hay service riêng.",
-   "example": "We should split out the export logic into its own class.",
-   "exampleVi": "Mình nên tách phần logic export ra thành một class riêng.",
+   "ipa": "/splɪt ˈaʊt/",
+   "vi": "tách ra (thành phần riêng)",
+   "explain": "Tách một phần ra khỏi khối lớn thành class, module hay service riêng.",
+   "example": "Split out the template rendering.",
+   "exampleVi": "Tách phần render template ra đi.",
    "collocations": [
     "split out a service",
-    "split it out into",
-    "split out the logic"
+    "split out the logic",
+    "split into two"
+   ]
+  },
+  {
+   "w": "fair point",
+   "pos": "response",
+   "ipa": "/ˌfer ˈpɔɪnt/",
+   "vi": "anh nói đúng, ý hợp lý",
+   "explain": "Câu đáp thừa nhận lý lẽ của người kia là có cơ sở.",
+   "example": "Fair point.",
+   "exampleVi": "Anh nói đúng.",
+   "collocations": [
+    "that's a fair point",
+    "good point",
+    "fair enough"
    ]
   }
  ],

@@ -123,55 +123,139 @@
  ],
  "vocab": [
   {
-   "w": "saved me a whole day",
-   "pos": "verb phrase",
-   "ipa": "/ˌseɪvd miː ə ˌhoʊl ˈdeɪ/",
-   "vi": "giúp mình tiết kiệm cả một ngày",
-   "explain": "\"save someone time / a day\" là giúp ai đó đỡ mất thời gian; \"a whole day\" nhấn mạnh là nhiều.",
-   "example": "That script saved me a whole day of copying data by hand.",
-   "exampleVi": "Cái script đó giúp mình đỡ cả một ngày copy dữ liệu bằng tay.",
+   "w": "documentation",
+   "pos": "noun",
+   "ipa": "/ˌdɑːkjəmenˈteɪʃən/",
+   "vi": "tài liệu (hướng dẫn sử dụng của thư viện, phần mềm)",
+   "explain": "Danh từ không đếm được; dân IT hay gọi tắt là 'docs'. Package không có documentation thường là dấu hiệu đáng ngờ.",
+   "example": "No documentation, and only one release, last week.",
+   "exampleVi": "Không có tài liệu, và chỉ có đúng một bản release, tuần trước.",
    "collocations": [
-    "save someone time",
-    "save me an hour",
-    "a real time-saver"
+    "read the documentation",
+    "API documentation",
+    "no documentation"
    ]
   },
   {
-   "w": "never heard of",
-   "pos": "phrase",
-   "ipa": "/ˈnevər hɜːrd əv/",
-   "vi": "chưa từng nghe đến",
-   "explain": "Hoàn toàn không biết đến một thứ gì đó.",
-   "example": "She suggested a database I'd never heard of.",
-   "exampleVi": "Cô ấy đề xuất một database mà tôi chưa từng nghe đến.",
+   "w": "release",
+   "pos": "noun",
+   "ipa": "/rɪˈliːs/",
+   "vi": "bản phát hành, release",
+   "explain": "Một phiên bản được công bố của phần mềm/thư viện; cũng là động từ 'release a new version'.",
+   "example": "No documentation, and only one release, last week.",
+   "exampleVi": "Không có tài liệu, và chỉ có đúng một bản release, tuần trước.",
    "collocations": [
-    "I've never heard of it",
-    "a tool I'd never heard of",
-    "never heard of that before"
+    "a new release",
+    "release notes",
+    "the latest release"
+   ]
+  },
+  {
+   "w": "invent",
+   "pos": "verb",
+   "ipa": "/ɪnˈvent/",
+   "vi": "bịa ra, tự nghĩ ra",
+   "explain": "Nghĩa gốc là 'phát minh'; ở đây là tạo ra thứ không có thật, giống 'make up'. Hiện tượng AI bịa tên package còn gọi là 'hallucination'.",
+   "example": "AI tools sometimes invent package names.",
+   "exampleVi": "Công cụ AI đôi khi tự bịa ra tên package.",
+   "collocations": [
+    "invent an excuse",
+    "invent package names",
+    "invent a story"
    ]
   },
   {
    "w": "malware",
    "pos": "noun",
    "ipa": "/ˈmælwer/",
-   "vi": "phần mềm độc hại",
-   "explain": "Phần mềm được tạo ra để gây hại, lấy cắp dữ liệu hoặc chiếm quyền máy tính.",
-   "example": "The fake browser extension contained malware.",
-   "exampleVi": "Tiện ích trình duyệt giả có chứa phần mềm độc hại.",
+   "vi": "mã độc, phần mềm độc hại",
+   "explain": "Danh từ không đếm được, gồm virus, trojan, ransomware…; không nói 'a malware'.",
+   "example": "Then attackers publish real packages with those names, full of malware.",
+   "exampleVi": "Rồi kẻ tấn công đăng package thật với đúng những cái tên đó, chứa đầy mã độc.",
    "collocations": [
     "full of malware",
-    "scan for malware",
-    "install malware"
+    "malware attack",
+    "scan for malware"
+   ]
+  },
+  {
+   "w": "well-known",
+   "pos": "adjective",
+   "ipa": "/ˌwelˈnoʊn/",
+   "vi": "nổi tiếng, có tiếng, được nhiều người biết",
+   "explain": "Đứng trước danh từ thì có gạch nối (a well-known library); dùng để nói thứ phổ biến, đáng tin hơn.",
+   "example": "The reports service already uses a well-known CSV library.",
+   "exampleVi": "Service báo cáo đang dùng một thư viện CSV có tiếng rồi.",
+   "collocations": [
+    "a well-known library",
+    "well-known brand",
+    "well known for"
+   ]
+  },
+  {
+   "w": "glue",
+   "pos": "verb",
+   "ipa": "/ɡluː/",
+   "vi": "ghép, dán (chuỗi) vào nhau",
+   "explain": "Nghĩa đen là dán bằng keo; ở đây là cách nói khẩu ngữ cho việc nối chuỗi thô (string concatenation) – nguyên nhân của SQL injection.",
+   "example": "It glues the customer's search text straight into the SQL string.",
+   "exampleVi": "Nó ghép thẳng chữ khách hàng gõ tìm kiếm vào chuỗi SQL.",
+   "collocations": [
+    "glue strings together",
+    "glue code",
+    "glue it into the query"
+   ]
+  },
+  {
+   "w": "trap",
+   "pos": "noun",
+   "ipa": "/træp/",
+   "vi": "cái bẫy, chỗ dễ mắc sai lầm",
+   "explain": "Ngoài nghĩa bẫy thật, dùng cho một sai lầm phổ biến mà người ta dễ rơi vào; 'fall into the trap of…'.",
+   "example": "That's the trap.",
+   "exampleVi": "Đó chính là cái bẫy.",
+   "collocations": [
+    "fall into the trap",
+    "a common trap",
+    "avoid the trap"
+   ]
+  },
+  {
+   "w": "started on",
+   "pos": "phrasal verb",
+   "ipa": "/ˈstɑːrtɪd ɑːn/",
+   "vi": "bắt tay vào (làm, xem) việc gì",
+   "explain": "Dùng khi bắt đầu xử lý một việc cụ thể trong danh sách việc; 'I've started on…' = mình đã bắt đầu làm…",
+   "example": "Tom, I've started on your pull request for the CSV export.",
+   "exampleVi": "Tom, mình bắt đầu xem pull request xuất file CSV của bạn rồi.",
+   "collocations": [
+    "start on a task",
+    "start on the review",
+    "get started on"
+   ]
+  },
+  {
+   "w": "never heard of",
+   "pos": "collocation",
+   "ipa": "/ˈnevər hɜːrd əv/",
+   "vi": "chưa từng nghe đến",
+   "explain": "'heard of' là biết đến sự tồn tại; khác 'heard from' (nhận tin từ ai).",
+   "example": "First, it adds a CSV package I've never heard of.",
+   "exampleVi": "Thứ nhất, nó thêm một package CSV mà mình chưa nghe bao giờ.",
+   "collocations": [
+    "I've never heard of it",
+    "heard of that tool",
+    "never heard of him"
    ]
   },
   {
    "w": "open to SQL injection",
-   "pos": "adjective phrase",
-   "ipa": "/ˌoʊpən tuː ˌes kjuː ˈel ɪnˈdʒekʃən/",
+   "pos": "collocation",
+   "ipa": "/ˌoʊpən tə ˌes kjuː ˈel ɪnˈdʒekʃən/",
    "vi": "dính lỗi SQL injection, dễ bị tấn công SQL injection",
-   "explain": "\"open to + kiểu tấn công\" nghĩa là có lỗ hổng cho kiểu tấn công đó.",
-   "example": "The old login form was open to SQL injection, so we rewrote the query.",
-   "exampleVi": "Form đăng nhập cũ dính lỗi SQL injection, nên tụi mình viết lại câu query.",
+   "explain": "'open to + một kiểu tấn công' = có lỗ hổng trước kiểu đó; tương tự 'vulnerable to'.",
+   "example": "They pass, but it's open to SQL injection.",
+   "exampleVi": "Test pass, nhưng nó dính lỗi SQL injection.",
    "collocations": [
     "open to attack",
     "vulnerable to SQL injection",
@@ -180,72 +264,72 @@
   },
   {
    "w": "parameterized queries",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/pəˈræmətəraɪzd ˈkwɪriz/",
-   "vi": "câu query có tham số",
-   "explain": "Câu SQL truyền dữ liệu qua tham số riêng thay vì nối chuỗi, giúp chống SQL injection.",
-   "example": "Our ORM uses parameterized queries by default.",
-   "exampleVi": "ORM của chúng tôi mặc định dùng câu query có tham số.",
+   "vi": "parameterized query, câu query có tham số",
+   "explain": "Kỹ thuật truyền dữ liệu người dùng qua tham số thay vì nối chuỗi, cách chuẩn để chống SQL injection; dân IT giữ nguyên tiếng Anh.",
+   "example": "Use parameterized queries.",
+   "exampleVi": "Bạn dùng parameterized query đi.",
    "collocations": [
     "use parameterized queries",
-    "switch to parameterized queries",
-    "parameterized queries prevent injection"
+    "prepared statements",
+    "bind parameters"
    ]
   },
   {
-   "w": "I should have caught that",
-   "pos": "sentence",
-   "ipa": "/aɪ ˌʃʊd əv ˈkɑːt ðæt/",
-   "vi": "Lẽ ra mình phải phát hiện ra",
-   "explain": "\"should have + V3\" để nhận lỗi về việc lẽ ra phải làm; \"catch a bug\" = phát hiện lỗi.",
-   "example": "The typo was in the title. I should have caught that before we sent it.",
-   "exampleVi": "Lỗi chính tả nằm ngay ở tiêu đề. Lẽ ra mình phải phát hiện trước khi gửi.",
+   "w": "should have caught",
+   "pos": "sentence pattern",
+   "ipa": "/ʃʊd əv ˈkɑːt/",
+   "vi": "lẽ ra phải phát hiện ra",
+   "explain": "'should have + V3' diễn tả việc lẽ ra nên làm trong quá khứ nhưng đã không làm, thường để nhận lỗi; 'catch' ở đây là phát hiện lỗi.",
+   "example": "I should have caught that.",
+   "exampleVi": "Lẽ ra mình phải phát hiện ra.",
    "collocations": [
     "catch a bug",
-    "catch it early",
-    "I should have checked"
+    "I should have checked",
+    "should have known"
    ]
   },
   {
-   "w": "Did you mean to do that?",
-   "pos": "question",
-   "ipa": "/dɪd juː ˈmiːn tə ˈduː ðæt/",
-   "vi": "Bạn cố ý làm vậy à?",
-   "explain": "Câu hỏi lịch sự khi thấy một thay đổi lạ trong code, không đổ lỗi mà hỏi xem có chủ ý không.",
-   "example": "You removed the retry logic. Did you mean to do that?",
-   "exampleVi": "Bạn bỏ phần retry đi rồi. Bạn cố ý làm vậy à?",
+   "w": "mean to",
+   "pos": "sentence pattern",
+   "ipa": "/ˈmiːn tuː/",
+   "vi": "cố ý, định (làm gì)",
+   "explain": "'Did you mean to…?' là cách hỏi lịch sự xem việc đó có cố ý không, tránh nghe như buộc tội; 'I didn't mean to' = mình không cố ý.",
+   "example": "Did you mean to do that?",
+   "exampleVi": "Bạn cố ý xóa à?",
    "collocations": [
+    "Did you mean to…?",
     "I didn't mean to",
-    "mean to do something",
-    "Was that on purpose?"
+    "meant to tell you"
    ]
   },
   {
-   "w": "fix the code, not the test",
-   "pos": "phrase",
-   "ipa": "/ˈfɪks ðə ˈkoʊd ˌnɑːt ðə ˈtest/",
-   "vi": "sửa code, chứ đừng sửa test",
-   "explain": "Nguyên tắc khi test fail vì đúng lỗi: phải sửa code cho đúng, không được sửa hoặc xóa test cho xanh.",
-   "example": "If the test is right and it fails, fix the code, not the test.",
-   "exampleVi": "Nếu test đúng mà vẫn fail thì sửa code, chứ đừng sửa test.",
+   "w": "put the test back",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpʊt ðə ˈtest ˈbæk/",
+   "vi": "trả test về chỗ cũ, khôi phục lại test",
+   "explain": "'put something back' = đặt/trả về chỗ cũ; trong code là khôi phục thứ đã bị xóa.",
+   "example": "Put the test back and fix the code, not the test.",
+   "exampleVi": "Bạn trả test về chỗ cũ và sửa code, chứ đừng sửa test.",
    "collocations": [
-    "a failing test",
-    "delete a test",
-    "make the test pass"
+    "put it back",
+    "put the file back",
+    "bring the test back"
    ]
   },
   {
-   "w": "That happens a lot",
-   "pos": "sentence",
-   "ipa": "/ðæt ˈhæpənz ə ˈlɑːt/",
-   "vi": "Chuyện đó hay xảy ra lắm",
-   "explain": "Câu trấn an rằng lỗi này phổ biến, không phải chỉ mình người kia gặp.",
-   "example": "My build failed on the first try. — Don't worry, that happens a lot.",
-   "exampleVi": "Build của mình fail ngay lần đầu. — Đừng lo, chuyện đó hay xảy ra lắm.",
+   "w": "Fair enough",
+   "pos": "response",
+   "ipa": "/ˌfer ɪˈnʌf/",
+   "vi": "cũng đúng, hợp lý",
+   "explain": "Câu đáp khi chấp nhận ý kiến/lời phê bình của người khác là có lý, giọng thân mật.",
+   "example": "Fair enough.",
+   "exampleVi": "Cũng đúng.",
    "collocations": [
-    "It happens",
-    "That happens to everyone",
-    "a common mistake"
+    "That's fair",
+    "Fair point",
+    "Fair enough, I'll fix it"
    ]
   }
  ],

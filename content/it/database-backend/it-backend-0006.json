@@ -126,97 +126,83 @@
  ],
  "vocab": [
   {
-   "w": "expired",
-   "pos": "verb (past participle)",
-   "ipa": "/ɪkˈspaɪərd/",
-   "vi": "đã hết hạn",
-   "explain": "Đã quá thời gian cho phép nên không còn hiệu lực.",
-   "example": "Your session has expired, so please log in again.",
-   "exampleVi": "Phiên đăng nhập của bạn đã hết hạn, vui lòng đăng nhập lại.",
+   "w": "bundle",
+   "pos": "noun",
+   "ipa": "/ˈbʌndəl/",
+   "vi": "gói combo (nhiều sản phẩm bán chung)",
+   "explain": "Trong bán hàng là combo nhiều món giá ưu đãi; trong lập trình còn là gói file JS sau khi build.",
+   "example": "Khoa, marketing changed the price of the summer bundle two hours ago, but the product page still shows the old one.",
+   "exampleVi": "Khoa ơi, marketing đổi giá gói combo mùa hè từ hai tiếng trước, mà trang sản phẩm vẫn hiện giá cũ.",
    "collocations": [
-    "has expired",
-    "an expired key",
-    "expired tokens"
+    "product bundle",
+    "bundle deal",
+    "JS bundle"
    ]
   },
   {
-   "w": "wipes out",
-   "pos": "phrasal verb",
-   "ipa": "/waɪps ˈaʊt/",
-   "vi": "xóa sạch, xóa mất",
-   "explain": "Làm mất hoàn toàn một thứ gì đó.",
-   "example": "Restoring the old backup wipes out all changes from today.",
-   "exampleVi": "Khôi phục bản backup cũ sẽ xóa sạch mọi thay đổi của hôm nay.",
+   "w": "expire",
+   "pos": "verb",
+   "ipa": "/ɪkˈspaɪər/",
+   "vi": "hết hạn",
+   "explain": "Dùng cho cache key, token, mật khẩu, hộ chiếu…; danh từ là \"expiry\" hoặc \"expiration\".",
+   "example": "They should have expired by now.",
+   "exampleVi": "Lẽ ra giờ chúng phải hết hạn rồi chứ.",
    "collocations": [
-    "wipe out the data",
-    "wipe out the cache",
-    "completely wiped out"
+    "the token expired",
+    "expire after an hour",
+    "expiry date"
    ]
   },
   {
-   "w": "warm-up job",
-   "pos": "noun phrase",
-   "ipa": "/ˈwɔːrm ʌp dʒɑːb/",
-   "vi": "job làm nóng cache",
-   "explain": "Tác vụ chạy trước để nạp sẵn dữ liệu vào cache, giúp người dùng không phải chờ.",
-   "example": "The warm-up job loads the most popular products before the sale starts.",
-   "exampleVi": "Job warm-up nạp sẵn các sản phẩm phổ biến nhất trước khi đợt sale bắt đầu.",
+   "w": "expiry",
+   "pos": "noun",
+   "ipa": "/ɪkˈspaɪəri/",
+   "vi": "thời hạn, thời điểm hết hạn",
+   "explain": "Người Mỹ hay nói \"expiration\", \"expiry\" phổ biến hơn trong tiếng Anh-Anh nhưng dev đều hiểu.",
+   "example": "Hmm, the TTL command returns minus one, so it has no expiry at all.",
+   "exampleVi": "Ừm, lệnh TTL trả về âm một, tức là nó hoàn toàn không có thời hạn.",
    "collocations": [
-    "run a warm-up job",
-    "a nightly warm-up job",
-    "cache warm-up"
+    "set an expiry",
+    "no expiry",
+    "expiry time"
    ]
   },
   {
-   "w": "safety net",
-   "pos": "noun phrase",
-   "ipa": "/ˈseɪfti net/",
-   "vi": "lưới an toàn, phương án dự phòng",
-   "explain": "Thứ bảo vệ mình khi cách chính không hoạt động.",
-   "example": "Automated backups are our safety net if something goes wrong.",
-   "exampleVi": "Backup tự động là lưới an toàn của tụi mình nếu có gì trục trặc.",
+   "w": "overwriting",
+   "pos": "verb",
+   "ipa": "/ˌoʊvərˈraɪtɪŋ/",
+   "vi": "ghi đè",
+   "explain": "\"Overwrite\" là ghi dữ liệu mới thay thế dữ liệu cũ ở cùng chỗ; dễ làm mất thông tin kèm theo.",
+   "example": "Overwriting a key clears its TTL unless you pass the expiry again.",
+   "exampleVi": "Ghi đè một key sẽ xóa TTL của nó, trừ khi mình truyền lại thời hạn.",
    "collocations": [
-    "act as a safety net",
-    "a safety net for",
-    "without a safety net"
+    "overwrite a file",
+    "overwrite the value",
+    "accidentally overwrite"
    ]
   },
   {
    "w": "bypass",
    "pos": "verb",
    "ipa": "/ˈbaɪpæs/",
-   "vi": "đi vòng qua, bỏ qua",
-   "explain": "Đi đường khác để không phải qua một bước hoặc cơ chế thông thường.",
-   "example": "Admin scripts should never bypass the validation rules.",
-   "exampleVi": "Script của admin không bao giờ được bỏ qua các quy tắc kiểm tra dữ liệu.",
+   "vi": "đi vòng qua, bỏ qua (luồng thông thường)",
+   "explain": "Không đi qua bước kiểm tra hay code thông thường; danh từ \"bypass\" còn là đường tránh.",
+   "example": "Bulk imports, for example, sometimes bypass the normal update code, and the TTL catches those.",
+   "exampleVi": "Ví dụ như import hàng loạt đôi khi đi vòng qua code cập nhật thông thường, và TTL sẽ hứng giúp mấy trường hợp đó.",
    "collocations": [
     "bypass the cache",
-    "bypass a check",
-    "bypass the normal flow"
-   ]
-  },
-  {
-   "w": "good catch",
-   "pos": "expression",
-   "ipa": "/ɡʊd ˈkætʃ/",
-   "vi": "phát hiện hay đấy, tinh mắt đấy",
-   "explain": "Câu khen khi ai đó phát hiện ra một vấn đề người khác bỏ sót.",
-   "example": "Good catch! That variable is never reset after the loop.",
-   "exampleVi": "Tinh mắt đấy! Biến đó không bao giờ được reset sau vòng lặp.",
-   "collocations": [
-    "good catch on that",
-    "that's a good catch",
-    "nice catch"
+    "bypass security",
+    "bypass a check"
    ]
   },
   {
    "w": "jitter",
    "pos": "noun",
    "ipa": "/ˈdʒɪtər/",
-   "vi": "độ lệch ngẫu nhiên",
-   "explain": "Một khoảng thời gian ngẫu nhiên thêm vào để các tác vụ không xảy ra cùng một lúc.",
-   "example": "Adding jitter to the retry delay stops all clients from retrying together.",
-   "exampleVi": "Thêm jitter vào thời gian chờ retry giúp các client không retry cùng một lúc.",
+   "vi": "jitter, độ lệch ngẫu nhiên thêm vào",
+   "explain": "Cộng một khoảng ngẫu nhiên vào TTL hay thời gian retry để các key/request không dồn cùng lúc.",
+   "example": "I'll add a random jitter of a few minutes to each TTL.",
+   "exampleVi": "Em sẽ cộng thêm một khoảng jitter ngẫu nhiên vài phút vào mỗi TTL.",
    "collocations": [
     "add jitter",
     "random jitter",
@@ -227,42 +213,140 @@
    "w": "flush",
    "pos": "verb",
    "ipa": "/flʌʃ/",
-   "vi": "xóa sạch (cache), đẩy ra",
-   "explain": "Xóa toàn bộ hoặc một phần dữ liệu trong cache.",
-   "example": "After the deploy, we flush the CDN so users get the new files.",
-   "exampleVi": "Sau khi deploy, tụi mình xóa cache CDN để người dùng nhận file mới.",
+   "vi": "flush, xóa sạch (cache)",
+   "explain": "Xóa hết dữ liệu trong cache hoặc đẩy buffer ra; nghĩa đời thường là xả nước.",
+   "example": "For now, can you flush the product keys, so customers see the new price straight away?",
+   "exampleVi": "Trước mắt, em xóa hết các key sản phẩm được không, để khách thấy giá mới ngay?",
    "collocations": [
     "flush the cache",
-    "flush the keys",
-    "flush the buffer"
-   ]
-  },
-  {
-   "w": "straight away",
-   "pos": "adverb",
-   "ipa": "/ˌstreɪt əˈweɪ/",
-   "vi": "ngay lập tức",
-   "explain": "Làm ngay, không chậm trễ.",
-   "example": "If the build breaks, please fix it straight away.",
-   "exampleVi": "Nếu build bị hỏng, bạn sửa ngay lập tức nhé.",
-   "collocations": [
-    "start straight away",
-    "reply straight away",
-    "notice straight away"
+    "flush the buffer",
+    "flush all keys"
    ]
   },
   {
    "w": "untouched",
    "pos": "adjective",
    "ipa": "/ʌnˈtʌtʃt/",
-   "vi": "không bị động tới, giữ nguyên",
-   "explain": "Không bị thay đổi hay ảnh hưởng gì.",
-   "example": "The script only updates new records and leaves old ones untouched.",
-   "exampleVi": "Script chỉ cập nhật bản ghi mới và giữ nguyên các bản ghi cũ.",
+   "vi": "không bị ảnh hưởng, giữ nguyên",
+   "explain": "Dùng khi muốn nói một phần hệ thống không bị đụng tới khi thay đổi phần khác.",
+   "example": "I'll only delete keys with the product prefix, not the whole cache, so user sessions stay untouched.",
+   "exampleVi": "Em chỉ xóa các key có tiền tố product, không xóa cả cache, để session của người dùng không bị ảnh hưởng.",
    "collocations": [
-    "leave untouched",
     "stay untouched",
-    "remain untouched"
+    "leave it untouched",
+    "untouched data"
+   ]
+  },
+  {
+   "w": "Any idea why?",
+   "pos": "expression",
+   "ipa": "/ˌeni aɪˈdiːə ˈwaɪ/",
+   "vi": "Có biết tại sao không?",
+   "explain": "Câu hỏi ngắn, tự nhiên khi nhờ đồng nghiệp đoán nguyên nhân một lỗi.",
+   "example": "Any idea why?",
+   "exampleVi": "Em có biết tại sao không?",
+   "collocations": [
+    "any idea why?",
+    "any idea what happened?",
+    "no idea"
+   ]
+  },
+  {
+   "w": "wipes out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌwaɪps ˈaʊt/",
+   "vi": "xóa sạch, xóa mất",
+   "explain": "\"Wipe out\" là xóa hoàn toàn; đời thường còn nghĩa là kiệt sức (I'm wiped out).",
+   "example": "And a plain SET wipes out the existing timeout?",
+   "exampleVi": "Và một lệnh SET thường sẽ xóa mất thời hạn đang có à?",
+   "collocations": [
+    "wipe out the data",
+    "wipe out the cache",
+    "be wiped out"
+   ]
+  },
+  {
+   "w": "that explains it",
+   "pos": "response",
+   "ipa": "/ˌðæt ɪkˈspleɪnz ɪt/",
+   "vi": "vậy là rõ rồi",
+   "explain": "Nói khi vừa hiểu ra nguyên nhân của một chuyện khó hiểu.",
+   "example": "OK, that explains it.",
+   "exampleVi": "Được, vậy là rõ.",
+   "collocations": [
+    "that explains it",
+    "that makes sense",
+    "now I see"
+   ]
+  },
+  {
+   "w": "safety net",
+   "pos": "collocation",
+   "ipa": "/ˈseɪfti net/",
+   "vi": "lưới an toàn, phương án dự phòng",
+   "explain": "Cơ chế bắt những trường hợp cơ chế chính bỏ sót; nghĩa đen là lưới hứng người ngã.",
+   "example": "So the TTL just becomes a safety net, in case we miss an update somewhere?",
+   "exampleVi": "Vậy TTL chỉ còn là lưới an toàn, phòng khi mình bỏ sót một lần cập nhật ở đâu đó?",
+   "collocations": [
+    "act as a safety net",
+    "a safety net for",
+    "fallback"
+   ]
+  },
+  {
+   "w": "in case",
+   "pos": "sentence pattern",
+   "ipa": "/ɪn ˈkeɪs/",
+   "vi": "phòng khi, đề phòng",
+   "explain": "\"In case + mệnh đề\" là chuẩn bị trước cho điều có thể xảy ra, không phải \"nếu\".",
+   "example": "So the TTL just becomes a safety net, in case we miss an update somewhere?",
+   "exampleVi": "Vậy TTL chỉ còn là lưới an toàn, phòng khi mình bỏ sót một lần cập nhật ở đâu đó?",
+   "collocations": [
+    "just in case",
+    "in case of fire",
+    "in case it fails"
+   ]
+  },
+  {
+   "w": "Good catch",
+   "pos": "response",
+   "ipa": "/ˌɡʊd ˈkætʃ/",
+   "vi": "Phát hiện hay đấy / tinh ý thật",
+   "explain": "Khen người khác vừa chỉ ra một lỗi hay rủi ro mình chưa thấy, rất hay dùng khi review code.",
+   "example": "Good catch.",
+   "exampleVi": "Chị tinh thật.",
+   "collocations": [
+    "good catch",
+    "nice catch",
+    "well spotted"
+   ]
+  },
+  {
+   "w": "straight away",
+   "pos": "phrase",
+   "ipa": "/ˌstreɪt əˈweɪ/",
+   "vi": "ngay lập tức",
+   "explain": "Đồng nghĩa \"right away\", \"immediately\"; giọng thân mật.",
+   "example": "For now, can you flush the product keys, so customers see the new price straight away?",
+   "exampleVi": "Trước mắt, em xóa hết các key sản phẩm được không, để khách thấy giá mới ngay?",
+   "collocations": [
+    "straight away",
+    "right away",
+    "start straight away"
+   ]
+  },
+  {
+   "w": "Already on it",
+   "pos": "response",
+   "ipa": "/ɔːlˌredi ˈɑːn ɪt/",
+   "vi": "Em đang làm rồi",
+   "explain": "Trả lời ngắn khi được giao việc mà mình đã bắt tay làm sẵn; rất tự nhiên ở chỗ làm.",
+   "example": "Already on it.",
+   "exampleVi": "Em đang làm đây ạ.",
+   "collocations": [
+    "already on it",
+    "I'm on it",
+    "on it"
    ]
   }
  ],

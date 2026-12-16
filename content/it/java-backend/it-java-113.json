@@ -135,42 +135,157 @@
  ],
  "vocab": [
   {
+   "w": "charged",
+   "pos": "verb (past)",
+   "ipa": "/tʃɑːrdʒd/",
+   "vi": "bị trừ tiền, bị tính tiền",
+   "explain": "\"Charge\" ở đây là thu tiền khách (qua thẻ); còn có nghĩa sạc pin hoặc buộc tội. Danh từ \"a charge\" là một lần trừ tiền.",
+   "example": "Finance says about three thousand customers were charged twice on Sunday.",
+   "exampleVi": "Bên tài chính nói khoảng ba nghìn khách bị trừ tiền hai lần vào Chủ nhật.",
+   "collocations": [
+    "charged twice",
+    "charge a card",
+    "a second charge"
+   ]
+  },
+  {
+   "w": "trigger",
+   "pos": "noun",
+   "ipa": "/ˈtrɪɡər/",
+   "vi": "trigger, cơ chế kích hoạt chạy job",
+   "explain": "Trong scheduler là thứ quyết định khi nào job chạy; cũng là động từ \"kích hoạt, gây ra\".",
+   "example": "It's an hourly trigger, and inside it checks whether LocalDateTime.now() is in hour two.",
+   "exampleVi": "Đó là trigger chạy mỗi giờ, bên trong kiểm tra xem LocalDateTime.now() có đang ở giờ thứ hai không.",
+   "collocations": [
+    "hourly trigger",
+    "trigger a job",
+    "trigger an alert"
+   ]
+  },
+  {
+   "w": "explicitly",
+   "pos": "adverb",
+   "ipa": "/ɪkˈsplɪsɪtli/",
+   "vi": "một cách rõ ràng, tường minh",
+   "explain": "Trong code nghĩa là ghi rõ ra thay vì dựa vào giá trị mặc định ngầm định (implicitly).",
+   "example": "Work with Instant, and schedule it with a cron in UTC, with the zone written explicitly in the annotation.",
+   "exampleVi": "Dùng Instant, và lên lịch bằng cron theo UTC, ghi rõ zone ngay trong annotation.",
+   "collocations": [
+    "set it explicitly",
+    "explicitly state",
+    "written explicitly"
+   ]
+  },
+  {
+   "w": "idempotent",
+   "pos": "adjective",
+   "ipa": "/ˌaɪdəmˈpoʊtənt/",
+   "vi": "idempotent, làm lại nhiều lần vẫn cho cùng kết quả",
+   "explain": "Với thanh toán: chạy lại không được trừ tiền lần nữa. Thuật ngữ giữ nguyên tiếng Anh.",
+   "example": "The root cause was really that a charge wasn't idempotent.",
+   "exampleVi": "Nguyên nhân gốc thật ra là việc trừ tiền không idempotent.",
+   "collocations": [
+    "idempotent charge",
+    "idempotency key",
+    "make it idempotent"
+   ]
+  },
+  {
+   "w": "exposed",
+   "pos": "verb (past)",
+   "ipa": "/ɪkˈspoʊzd/",
+   "vi": "làm lộ ra",
+   "explain": "Dùng khi một sự kiện làm lộ lỗi vốn có sẵn từ trước; còn nghĩa \"để lộ\" dữ liệu, cổng mạng (expose a port).",
+   "example": "The time zone just exposed it.",
+   "exampleVi": "Time zone chỉ làm nó lộ ra thôi.",
+   "collocations": [
+    "expose a bug",
+    "expose a weakness",
+    "expose an API"
+   ]
+  },
+  {
+   "w": "guard",
+   "pos": "noun",
+   "ipa": "/ɡɑːrd/",
+   "vi": "chốt chặn, cơ chế bảo vệ",
+   "explain": "Trong code là điều kiện/ràng buộc ngăn tình huống xấu; nghĩa thường là \"người bảo vệ\".",
+   "example": "I'd put both in the postmortem: the hidden time zone change, and the missing guard.",
+   "exampleVi": "Em sẽ ghi cả hai vào postmortem: việc đổi time zone không ai biết, và chốt chặn bị thiếu.",
+   "collocations": [
+    "a missing guard",
+    "guard clause",
+    "guard against"
+   ]
+  },
+  {
+   "w": "refunding",
+   "pos": "verb",
+   "ipa": "/rɪˈfʌndɪŋ/",
+   "vi": "hoàn tiền",
+   "explain": "Động từ \"refund\" nhấn âm sau; danh từ \"a refund\" nhấn âm đầu /ˈriːfʌnd/.",
+   "example": "Finance is refunding the second charges today.",
+   "exampleVi": "Hôm nay tài chính sẽ hoàn lại lần trừ tiền thứ hai.",
+   "collocations": [
+    "refund a customer",
+    "issue a refund",
+    "full refund"
+   ]
+  },
+  {
+   "w": "affected",
+   "pos": "adjective",
+   "ipa": "/əˈfektɪd/",
+   "vi": "bị ảnh hưởng",
+   "explain": "Rất hay dùng khi báo cáo sự cố: affected users, affected orders.",
+   "example": "I've sent them the list of affected subscriptions.",
+   "exampleVi": "Em đã gửi họ danh sách các subscription bị ảnh hưởng.",
+   "collocations": [
+    "affected customers",
+    "affected by the outage",
+    "the affected rows"
+   ]
+  },
+  {
    "w": "here's what happened",
    "pos": "sentence pattern",
    "ipa": "/hɪrz wʌt ˈhæpənd/",
    "vi": "chuyện là thế này",
-   "explain": "Câu mở đầu khi kể lại một sự cố theo trình tự.",
-   "example": "Here's what happened: the certificate expired at midnight and nobody got an alert.",
-   "exampleVi": "Chuyện là thế này: chứng chỉ hết hạn lúc nửa đêm mà không ai nhận được cảnh báo.",
+   "explain": "Câu mở đầu khi kể lại một sự cố theo thứ tự; nghe rõ ràng, chủ động.",
+   "example": "Here's what happened.",
+   "exampleVi": "Chuyện là thế này ạ.",
    "collocations": [
     "here's what happened",
-    "let me explain what happened"
+    "here's the thing",
+    "let me walk you through it"
    ]
   },
   {
    "w": "the clocks went back",
    "pos": "expression",
    "ipa": "/ðə klɑːks went bæk/",
-   "vi": "đồng hồ lùi lại một giờ (hết giờ mùa hè)",
-   "explain": "Thời điểm kết thúc giờ mùa hè, khi một giờ đồng hồ trên thực tế lặp lại hai lần.",
-   "example": "Our backups ran twice the night the clocks went back.",
-   "exampleVi": "Backup của tụi mình chạy hai lần vào đêm đồng hồ lùi lại.",
+   "vi": "lùi đồng hồ (hết giờ mùa hè)",
+   "explain": "Nói về ngày đổi giờ mùa thu; ngược lại mùa xuân là \"the clocks go forward\".",
+   "example": "Oh, Sunday was when the clocks went back.",
+   "exampleVi": "À, Chủ nhật là hôm lùi đồng hồ.",
    "collocations": [
     "the clocks go back",
-    "the clocks go forward"
+    "the clocks go forward",
+    "change the clocks"
    ]
   },
   {
    "w": "daylight saving",
-   "pos": "noun phrase",
-   "ipa": "/ˌdeɪlaɪt ˈseɪvɪŋ/",
-   "vi": "giờ mùa hè",
-   "explain": "Việc vặn đồng hồ nhanh thêm một giờ vào mùa hè ở một số nước.",
-   "example": "Arizona doesn't use daylight saving, so its offset stays the same all year.",
-   "exampleVi": "Arizona không dùng giờ mùa hè, nên độ lệch múi giờ giữ nguyên cả năm.",
+   "pos": "collocation",
+   "ipa": "/ˈdeɪlaɪt ˈseɪvɪŋ/",
+   "vi": "giờ mùa hè (DST)",
+   "explain": "Viết đầy đủ là \"daylight saving time\" (DST); là nguồn lỗi kinh điển khi lập lịch theo giờ địa phương.",
+   "example": "UTC doesn't have daylight saving.",
+   "exampleVi": "UTC đâu có giờ mùa hè.",
    "collocations": [
     "daylight saving time",
-    "DST change"
+    "DST change",
+    "daylight saving bug"
    ]
   },
   {
@@ -178,25 +293,27 @@
    "pos": "sentence pattern",
    "ipa": "/ɪt tɜːrnz aʊt/",
    "vi": "hóa ra là",
-   "explain": "Giới thiệu một sự thật bất ngờ vừa được phát hiện.",
-   "example": "It turns out the timeout was set in seconds, not milliseconds.",
-   "exampleVi": "Hóa ra timeout được đặt theo giây chứ không phải mili giây.",
+   "explain": "Dùng khi đưa ra sự thật mới phát hiện, thường trái với điều mình tưởng.",
+   "example": "It turns out the container time zone changed in September, when we moved to the new base image.",
+   "exampleVi": "Hóa ra time zone của container đã đổi từ tháng Chín, lúc mình chuyển sang base image mới.",
    "collocations": [
     "it turns out that",
-    "as it turns out"
+    "as it turns out",
+    "turned out to be"
    ]
   },
   {
    "w": "that would explain it",
-   "pos": "expression",
+   "pos": "response",
    "ipa": "/ðæt wʊd ɪkˈspleɪn ɪt/",
    "vi": "vậy thì giải thích được rồi",
-   "explain": "Phản ứng khi một thông tin mới làm rõ nguyên nhân của vấn đề.",
-   "example": "The disk was full? That would explain it.",
-   "exampleVi": "Ổ đĩa bị đầy à? Vậy thì giải thích được rồi.",
+   "explain": "Câu đáp khi thông tin mới làm sáng tỏ một hiện tượng khó hiểu.",
+   "example": "That would explain it.",
+   "exampleVi": "Vậy thì giải thích được rồi.",
    "collocations": [
-    "that would explain it",
-    "that explains a lot"
+    "that explains it",
+    "that would explain why",
+    "makes sense now"
    ]
   },
   {
@@ -204,12 +321,27 @@
    "pos": "sentence pattern",
    "ipa": "/ˈwʊdənt ɪt bi ˈbetər tuː/",
    "vi": "chẳng phải sẽ tốt hơn nếu",
-   "explain": "Cách đề xuất một phương án khác một cách lịch sự, dưới dạng câu hỏi.",
-   "example": "Wouldn't it be better to cache the token instead of requesting a new one each time?",
-   "exampleVi": "Chẳng phải cache token sẽ tốt hơn là mỗi lần lại xin token mới sao?",
+   "explain": "Cách đề xuất phương án khác một cách lịch sự, dưới dạng câu hỏi.",
+   "example": "Wouldn't it be better to just set the container back to UTC?",
+   "exampleVi": "Chỉnh container về lại UTC chẳng phải tốt hơn sao?",
    "collocations": [
-    "wouldn't it be better to wait",
-    "wouldn't it be easier to"
+    "wouldn't it be easier to",
+    "would it be better if",
+    "why not just"
+   ]
+  },
+  {
+   "w": "fair point",
+   "pos": "response",
+   "ipa": "/fer pɔɪnt/",
+   "vi": "có lý",
+   "explain": "Thừa nhận lập luận của người kia đúng, sau đó thường chuyển sang câu hỏi hoặc ý tiếp theo.",
+   "example": "Fair point.",
+   "exampleVi": "Có lý.",
+   "collocations": [
+    "fair point",
+    "good point",
+    "that's fair"
    ]
   },
   {
@@ -217,38 +349,13 @@
    "pos": "sentence pattern",
    "ipa": "/ðə ruːt kɔːz wəz/",
    "vi": "nguyên nhân gốc là",
-   "explain": "Nêu nguyên nhân sâu xa của sự cố, không chỉ triệu chứng.",
-   "example": "The root cause was a missing index, not the new release.",
-   "exampleVi": "Nguyên nhân gốc là thiếu index, chứ không phải bản release mới.",
+   "explain": "Dùng trong phân tích sự cố (RCA, postmortem) để phân biệt nguyên nhân gốc với yếu tố kích hoạt.",
+   "example": "The root cause was really that a charge wasn't idempotent.",
+   "exampleVi": "Nguyên nhân gốc thật ra là việc trừ tiền không idempotent.",
    "collocations": [
+    "root cause analysis",
     "find the root cause",
-    "root cause analysis"
-   ]
-  },
-  {
-   "w": "let's not do that again",
-   "pos": "expression",
-   "ipa": "/lets nɑːt duː ðæt əˈɡen/",
-   "vi": "đừng để chuyện này lặp lại",
-   "explain": "Cách nói nhẹ nhàng, có chút hài hước, để nhấn mạnh cần phòng tránh một sai lầm.",
-   "example": "We lost a day of logs last week, so let's not do that again.",
-   "exampleVi": "Tuần trước mình mất cả ngày log, nên đừng để chuyện đó lặp lại nhé.",
-   "collocations": [
-    "let's not do that again",
-    "never again"
-   ]
-  },
-  {
-   "w": "postmortem",
-   "pos": "noun",
-   "ipa": "/ˌpoʊstˈmɔːrtəm/",
-   "vi": "buổi/bản phân tích sau sự cố",
-   "explain": "Tài liệu hoặc cuộc họp xem lại sự cố để rút kinh nghiệm, không đổ lỗi.",
-   "example": "The postmortem lists three actions, each with an owner.",
-   "exampleVi": "Bản postmortem liệt kê ba hành động, mỗi cái có một người phụ trách.",
-   "collocations": [
-    "write a postmortem",
-    "a blameless postmortem"
+    "the trigger was"
    ]
   }
  ],

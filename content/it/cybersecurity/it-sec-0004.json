@@ -127,66 +127,52 @@
    "w": "flag",
    "pos": "verb",
    "ipa": "/flæɡ/",
-   "vi": "đánh dấu, cảnh báo",
-   "explain": "Tự động đánh dấu một thứ có vấn đề để người khác chú ý.",
-   "example": "The linter flagged three unused variables in my code.",
-   "exampleVi": "Linter đánh dấu ba biến không dùng trong code của tôi.",
+   "vi": "phát hiện và đánh dấu cảnh báo",
+   "explain": "Dùng khi công cụ hoặc người đánh dấu một thứ đáng ngờ để xem lại; 'flag an issue' cũng là nêu vấn đề trong họp.",
+   "example": "Secret scanning just flagged an AWS access key in the payments SDK repo.",
+   "exampleVi": "Secret scanning vừa phát hiện một AWS access key trong repo SDK thanh toán.",
    "collocations": [
-    "flag a problem",
-    "flag something as suspicious",
-    "get flagged"
+    "flag an issue",
+    "get flagged",
+    "flag it for review"
    ]
   },
   {
    "w": "hard-code",
    "pos": "verb",
    "ipa": "/ˌhɑːrdˈkoʊd/",
-   "vi": "viết cứng (giá trị) vào code",
-   "explain": "Viết thẳng một giá trị như mật khẩu, key hay URL vào mã nguồn thay vì đọc từ cấu hình.",
-   "example": "Never hard-code passwords in your scripts.",
-   "exampleVi": "Đừng bao giờ viết cứng mật khẩu vào script.",
+   "vi": "hard-code, viết cứng (giá trị) vào code",
+   "explain": "Ghi thẳng giá trị như key, mật khẩu, URL vào source code thay vì đọc từ cấu hình; thường bị xem là thói quen xấu.",
+   "example": "I was testing the upload feature locally and hard-coded the key.",
+   "exampleVi": "Em đang test chức năng upload ở máy local và hard-code key vào.",
    "collocations": [
+    "hard-coded password",
     "hard-code a value",
-    "a hard-coded key",
     "avoid hard-coding"
    ]
   },
   {
-   "w": "by mistake",
-   "pos": "phrase",
-   "ipa": "/baɪ mɪˈsteɪk/",
-   "vi": "do sơ ý, nhầm",
-   "explain": "Làm một việc không cố ý.",
-   "example": "I deleted the staging branch by mistake.",
-   "exampleVi": "Tôi lỡ tay xóa nhánh staging.",
+   "w": "leaked",
+   "pos": "adjective",
+   "ipa": "/liːkt/",
+   "vi": "bị lộ, bị rò rỉ",
+   "explain": "Dùng cho key, mật khẩu, dữ liệu bị lộ ra ngoài; danh từ 'a leak', 'a data leak'.",
+   "example": "Leaked keys sometimes get used within minutes.",
+   "exampleVi": "Key bị lộ đôi khi bị dùng chỉ trong vài phút.",
    "collocations": [
-    "do something by mistake",
-    "delete by mistake",
-    "commit by mistake"
-   ]
-  },
-  {
-   "w": "It happens.",
-   "pos": "expression",
-   "ipa": "/ɪt ˈhæpənz/",
-   "vi": "Chuyện thường thôi.",
-   "explain": "Câu nói để trấn an người khác rằng lỗi đó ai cũng có thể mắc.",
-   "example": "You broke the build? Don't worry, it happens.",
-   "exampleVi": "Bạn làm hỏng build à? Đừng lo, chuyện thường thôi.",
-   "collocations": [
-    "it happens to everyone",
-    "these things happen",
-    "it happens sometimes"
+    "leaked credentials",
+    "a data leak",
+    "leak a secret"
    ]
   },
   {
    "w": "revoke",
    "pos": "verb",
    "ipa": "/rɪˈvoʊk/",
-   "vi": "thu hồi",
-   "explain": "Hủy hiệu lực của một quyền, token hay key để nó không còn dùng được.",
-   "example": "We revoked the old tokens after the employee left.",
-   "exampleVi": "Chúng tôi thu hồi các token cũ sau khi nhân viên đó nghỉ việc.",
+   "vi": "thu hồi, revoke (key, quyền, token)",
+   "explain": "Làm cho key/quyền mất hiệu lực vĩnh viễn; khác 'delete the file' vì file xóa rồi key vẫn còn dùng được.",
+   "example": "So step one is revoking that key, right now.",
+   "exampleVi": "Nên bước một là thu hồi key đó, ngay bây giờ.",
    "collocations": [
     "revoke a key",
     "revoke access",
@@ -194,59 +180,171 @@
    ]
   },
   {
-   "w": "at runtime",
-   "pos": "phrase",
-   "ipa": "/æt ˈrʌntaɪm/",
-   "vi": "lúc chương trình đang chạy",
-   "explain": "Vào thời điểm ứng dụng chạy, chứ không phải lúc viết code hay build.",
-   "example": "The app loads its settings at runtime from environment variables.",
-   "exampleVi": "Ứng dụng nạp cấu hình lúc chạy từ biến môi trường.",
+   "w": "deactivated",
+   "pos": "adjective",
+   "ipa": "/diˈæktɪveɪtɪd/",
+   "vi": "đã bị vô hiệu hóa",
+   "explain": "Tắt tạm thời, có thể bật lại; trái nghĩa 'activated'. Khác 'deleted' là xóa hẳn.",
+   "example": "The key is deactivated.",
+   "exampleVi": "Key đã bị vô hiệu hóa rồi.",
    "collocations": [
-    "load at runtime",
-    "fail at runtime",
-    "read a secret at runtime"
+    "deactivate an account",
+    "deactivated user",
+    "reactivate"
+   ]
+  },
+  {
+   "w": "urgent",
+   "pos": "adjective",
+   "ipa": "/ˈɜːrdʒənt/",
+   "vi": "gấp, khẩn cấp",
+   "explain": "Dùng khi việc cần làm ngay; 'less urgent' = không còn gấp như trước.",
+   "example": "Once the key is dead, it's less urgent.",
+   "exampleVi": "Một khi key đã chết thì không còn gấp nữa.",
+   "collocations": [
+    "urgent request",
+    "not urgent",
+    "urgently need"
+   ]
+  },
+  {
+   "w": "rewrite",
+   "pos": "verb",
+   "ipa": "/ˌriːˈraɪt/",
+   "vi": "viết lại (lịch sử Git)",
+   "explain": "'rewrite history' trong Git là thay đổi các commit cũ, làm đổi commit hash; nghĩa thường là viết lại văn bản/code.",
+   "example": "But it's a public repo, so we'll still rewrite the history with git filter-repo and force push.",
+   "exampleVi": "Nhưng đây là repo công khai, nên mình vẫn sẽ viết lại lịch sử bằng git filter-repo rồi force push.",
+   "collocations": [
+    "rewrite history",
+    "rewrite the code",
+    "a full rewrite"
+   ]
+  },
+  {
+   "w": "blameless",
+   "pos": "adjective",
+   "ipa": "/ˈbleɪmləs/",
+   "vi": "không đổ lỗi (cho cá nhân)",
+   "explain": "'blameless post-mortem' tập trung tìm nguyên nhân hệ thống và cách phòng tránh, không trách người gây lỗi.",
+   "example": "You'll write a short blameless post-mortem, and we'll add a pre-commit hook that blocks secrets before they're even committed.",
+   "exampleVi": "Em viết một bản post-mortem ngắn, không đổ lỗi cho ai, rồi mình sẽ thêm pre-commit hook để chặn secret ngay từ lúc commit.",
+   "collocations": [
+    "blameless post-mortem",
+    "blameless culture",
+    "blame someone"
+   ]
+  },
+  {
+   "w": "must have committed",
+   "pos": "sentence pattern",
+   "ipa": "/ˌmʌst əv kəˈmɪtɪd/",
+   "vi": "chắc là đã lỡ commit",
+   "explain": "'must have + V3' diễn tả suy đoán chắc chắn về việc đã xảy ra; hay dùng khi tự đoán nguyên nhân lỗi của mình.",
+   "example": "I must have committed the config file by mistake.",
+   "exampleVi": "Chắc em lỡ commit luôn file config rồi.",
+   "collocations": [
+    "must have forgotten",
+    "must have missed it",
+    "must have been"
+   ]
+  },
+  {
+   "w": "by mistake",
+   "pos": "collocation",
+   "ipa": "/baɪ mɪˈsteɪk/",
+   "vi": "do sơ ý, nhầm",
+   "explain": "Diễn tả việc làm không cố ý; đồng nghĩa 'accidentally', trái nghĩa 'on purpose'.",
+   "example": "I must have committed the config file by mistake.",
+   "exampleVi": "Chắc em lỡ commit luôn file config rồi.",
+   "collocations": [
+    "delete it by mistake",
+    "by accident",
+    "on purpose"
+   ]
+  },
+  {
+   "w": "It happens",
+   "pos": "response",
+   "ipa": "/ɪt ˈhæpənz/",
+   "vi": "chuyện đó vẫn xảy ra mà",
+   "explain": "Câu trấn an khi đồng nghiệp mắc lỗi, ý nói lỗi này bình thường, đừng quá lo.",
+   "example": "It happens.",
+   "exampleVi": "Chuyện đó vẫn xảy ra mà.",
+   "collocations": [
+    "It happens to everyone",
+    "These things happen",
+    "No big deal"
+   ]
+  },
+  {
+   "w": "at runtime",
+   "pos": "collocation",
+   "ipa": "/æt ˈrʌntaɪm/",
+   "vi": "lúc runtime, lúc chương trình đang chạy",
+   "explain": "Đối lập với 'at build time' hay 'at compile time'; secret nên được đọc lúc runtime thay vì nằm trong code.",
+   "example": "Yes, but put it in Secrets Manager and have the service read it at runtime.",
+   "exampleVi": "Có, nhưng em để nó trong Secrets Manager và cho service đọc lúc runtime.",
+   "collocations": [
+    "at runtime",
+    "runtime error",
+    "at build time"
+   ]
+  },
+  {
+   "w": "go through",
+   "pos": "phrasal verb",
+   "ipa": "/ˌɡoʊ ˈθruː/",
+   "vi": "rà soát, xem kỹ lần lượt",
+   "explain": "'go through logs/documents' = đọc kỹ từng phần; nghĩa khác: trải qua (khó khăn).",
+   "example": "So far I only see calls from our office IP, but I'll go through the last two hours properly.",
+   "exampleVi": "Tới giờ anh chỉ thấy các lệnh gọi từ IP văn phòng mình, nhưng anh sẽ rà kỹ hai tiếng vừa rồi.",
+   "collocations": [
+    "go through the logs",
+    "go through the code",
+    "go through a hard time"
    ]
   },
   {
    "w": "force push",
-   "pos": "verb",
-   "ipa": "/ˈfɔːrs pʊʃ/",
-   "vi": "push đè (git push --force)",
-   "explain": "Đẩy code lên và ghi đè lịch sử trên remote, dùng khi đã viết lại lịch sử commit.",
-   "example": "Please don't force push to the main branch.",
-   "exampleVi": "Làm ơn đừng push đè lên nhánh main.",
+   "pos": "collocation",
+   "ipa": "/ˈfɔːrs ˌpʊʃ/",
+   "vi": "force push, push đè lên lịch sử trên remote",
+   "explain": "Lệnh 'git push --force' ghi đè nhánh trên server; cần báo trước vì ảnh hưởng người đã clone.",
+   "example": "But it's a public repo, so we'll still rewrite the history with git filter-repo and force push.",
+   "exampleVi": "Nhưng đây là repo công khai, nên mình vẫn sẽ viết lại lịch sử bằng git filter-repo rồi force push.",
    "collocations": [
-    "force push a branch",
     "force push to main",
-    "after a force push"
+    "git push --force",
+    "force-with-lease"
    ]
   },
   {
-   "w": "blameless post-mortem",
-   "pos": "noun phrase",
-   "ipa": "/ˈbleɪmləs ˌpoʊstˈmɔːrtəm/",
-   "vi": "báo cáo sau sự cố không đổ lỗi",
-   "explain": "Bản phân tích sau sự cố tập trung vào nguyên nhân và cách phòng tránh, không tìm người để trách.",
-   "example": "Our blameless post-mortem showed that the alert was too quiet.",
-   "exampleVi": "Bản phân tích sự cố không đổ lỗi cho thấy cảnh báo quá khó nhận ra.",
+   "w": "Don't be",
+   "pos": "response",
+   "ipa": "/ˈdoʊnt bi/",
+   "vi": "đừng thế, đừng (xin lỗi/lo)",
+   "explain": "Câu đáp ngắn khi người khác nói 'I'm sorry' hay 'I feel terrible', ý là không cần cảm thấy vậy.",
+   "example": "Don't be.",
+   "exampleVi": "Đừng thế.",
    "collocations": [
-    "write a blameless post-mortem",
-    "a blameless culture",
-    "share the post-mortem"
+    "Don't be sorry",
+    "No need to apologize",
+    "Don't worry about it"
    ]
   },
   {
    "w": "pre-commit hook",
-   "pos": "noun phrase",
-   "ipa": "/ˌpriː kəˈmɪt hʊk/",
-   "vi": "hook chạy trước khi commit",
-   "explain": "Script tự chạy trước mỗi lần commit để kiểm tra code, ví dụ chặn secret.",
-   "example": "The pre-commit hook runs the formatter on every file you change.",
-   "exampleVi": "Pre-commit hook chạy công cụ format trên mọi file bạn sửa.",
+   "pos": "collocation",
+   "ipa": "/ˌpriː kəˈmɪt ˌhʊk/",
+   "vi": "pre-commit hook (script tự chạy trước khi commit)",
+   "explain": "Script Git chạy tự động trước mỗi commit để kiểm tra (secret, format, lint) và chặn nếu không đạt.",
+   "example": "You'll write a short blameless post-mortem, and we'll add a pre-commit hook that blocks secrets before they're even committed.",
+   "exampleVi": "Em viết một bản post-mortem ngắn, không đổ lỗi cho ai, rồi mình sẽ thêm pre-commit hook để chặn secret ngay từ lúc commit.",
    "collocations": [
-    "install a pre-commit hook",
-    "the pre-commit hook fails",
-    "skip the pre-commit hook"
+    "add a pre-commit hook",
+    "git hooks",
+    "secret scanning"
    ]
   }
  ],

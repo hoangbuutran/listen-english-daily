@@ -132,31 +132,31 @@
  ],
  "vocab": [
   {
-   "w": "Sorry, I didn't catch that",
-   "pos": "phrase",
-   "ipa": "/ˈsɑːri aɪ ˈdɪdənt kætʃ ðæt/",
-   "vi": "xin lỗi, tôi nghe không rõ",
-   "explain": "Catch ở đây là nghe kịp, nghe rõ; câu này lịch sự hơn What?",
-   "example": "Sorry, I didn't catch that. The music is very loud.",
-   "exampleVi": "Xin lỗi, mình nghe không rõ. Nhạc to quá.",
+   "w": "course",
+   "pos": "noun",
+   "ipa": "/kɔːrs/",
+   "vi": "khóa học",
+   "explain": "Chuỗi buổi học về một chủ đề; \"course\" còn là món trong bữa ăn (main course).",
+   "example": "I'd like to sign up for your evening speaking course.",
+   "exampleVi": "Tôi muốn đăng ký khóa luyện nói buổi tối.",
    "collocations": [
-    "catch your name",
-    "didn't catch the last part",
-    "hear clearly"
+    "a speaking course",
+    "an online course",
+    "take a course"
    ]
   },
   {
-   "w": "Could you spell that, please?",
-   "pos": "question",
-   "ipa": "/kʊd juː spel ðæt pliːz/",
-   "vi": "bạn đánh vần giúp được không?",
-   "explain": "Nhờ người khác đánh vần từng chữ cái của tên hay từ.",
-   "example": "Your street name is new to me. Could you spell that, please?",
-   "exampleVi": "Tên đường của anh lạ quá. Anh đánh vần giúp tôi được không?",
+   "w": "spell",
+   "pos": "verb",
+   "ipa": "/spel/",
+   "vi": "đánh vần",
+   "explain": "Đọc từng chữ cái của một từ/tên; hay dùng khi nghe tên lạ qua điện thoại.",
+   "example": "Could you spell that, please?",
+   "exampleVi": "Anh đánh vần giúp tôi được không?",
    "collocations": [
     "spell your name",
-    "spell it out",
-    "how do you spell"
+    "how do you spell it?",
+    "spell it out"
    ]
   },
   {
@@ -164,9 +164,9 @@
    "pos": "noun",
    "ipa": "/ˈfæməli neɪm/",
    "vi": "họ",
-   "explain": "Phần họ trong tên người, giống last name hay surname.",
-   "example": "Please write your family name in capital letters.",
-   "exampleVi": "Vui lòng viết họ bằng chữ in hoa.",
+   "explain": "Đồng nghĩa \"last name\", \"surname\"; \"first name\" là tên gọi.",
+   "example": "And your family name?",
+   "exampleVi": "Còn họ của anh?",
    "collocations": [
     "first name",
     "last name",
@@ -174,87 +174,171 @@
    ]
   },
   {
-   "w": "Was that B or V",
-   "pos": "question",
-   "ipa": "/wʌz ðæt biː ɔːr viː/",
-   "vi": "là B hay V?",
-   "explain": "Hỏi lại khi hai chữ cái nghe gần giống nhau qua điện thoại.",
-   "example": "Sorry, was that B or V? The line isn't very clear.",
-   "exampleVi": "Xin lỗi, là B hay V vậy? Đường dây không rõ lắm.",
+   "w": "letters",
+   "pos": "noun",
+   "ipa": "/ˈletərz/",
+   "vi": "chữ cái",
+   "explain": "Ở đây là chữ cái trong bảng chữ cái; \"letter\" còn có nghĩa là lá thư.",
+   "example": "Just two letters, V, U.",
+   "exampleVi": "Chỉ hai chữ cái, V, U.",
    "collocations": [
-    "M or N",
-    "like Victor",
-    "letter by letter"
+    "capital letters",
+    "two letters",
+    "the letter V"
    ]
   },
   {
-   "w": "Let me repeat that back",
-   "pos": "phrase",
-   "ipa": "/let miː rɪˈpiːt ðæt bæk/",
-   "vi": "để tôi đọc lại nhé",
-   "explain": "Đọc lại thông tin vừa nghe để người kia xác nhận.",
-   "example": "Let me repeat that back: two coffees and one tea.",
-   "exampleVi": "Để tôi đọc lại nhé: hai cà phê và một trà.",
+   "w": "address",
+   "pos": "noun",
+   "ipa": "/ˈædres/",
+   "vi": "địa chỉ",
+   "explain": "Dùng cho cả nhà ở và email; danh từ nhấn âm đầu trong tiếng Mỹ.",
+   "example": "And your email address?",
+   "exampleVi": "Còn địa chỉ email của anh?",
    "collocations": [
-    "repeat back",
-    "read it back",
-    "repeat the number"
+    "email address",
+    "home address",
+    "your address"
    ]
   },
   {
-   "w": "Is that right?",
-   "pos": "question",
-   "ipa": "/ɪz ðæt raɪt/",
-   "vi": "đúng chưa?",
-   "explain": "Hỏi xác nhận sau khi đọc lại thông tin.",
-   "example": "Your phone number ends in four six. Is that right?",
-   "exampleVi": "Số điện thoại của anh kết thúc bằng bốn sáu. Đúng chưa?",
+   "w": "details",
+   "pos": "noun",
+   "ipa": "/ˈdiːteɪlz/",
+   "vi": "thông tin chi tiết",
+   "explain": "Thường ở số nhiều khi nói về thông tin cụ thể (giờ, địa điểm, giá).",
+   "example": "I'll email you the details today.",
+   "exampleVi": "Hôm nay tôi sẽ gửi email chi tiết cho anh.",
    "collocations": [
-    "is that correct",
-    "that's right",
-    "exactly"
+    "more details",
+    "contact details",
+    "send the details"
    ]
   },
   {
-   "w": "can you say that again",
-   "pos": "question",
-   "ipa": "/kən juː seɪ ðæt əˈɡen/",
-   "vi": "bạn nói lại được không?",
-   "explain": "Nhờ người khác nhắc lại khi mình nghe chưa rõ.",
-   "example": "Sorry, can you say that again a bit slower?",
-   "exampleVi": "Xin lỗi, bạn nói lại chậm hơn chút được không?",
+   "w": "email",
+   "pos": "verb",
+   "ipa": "/ˈiːmeɪl/",
+   "vi": "gửi email",
+   "explain": "\"Email\" dùng được như động từ: email someone something.",
+   "example": "I'll email you the details today.",
+   "exampleVi": "Hôm nay tôi sẽ gửi email chi tiết cho anh.",
    "collocations": [
-    "say it again",
-    "say that slowly",
-    "repeat that"
+    "email me",
+    "email you the link",
+    "email the team"
    ]
   },
   {
    "w": "sign up for",
    "pos": "phrasal verb",
    "ipa": "/saɪn ˈʌp fɔːr/",
-   "vi": "đăng ký",
-   "explain": "Ghi tên tham gia một khóa học, câu lạc bộ hay dịch vụ.",
-   "example": "I want to sign up for a yoga class.",
-   "exampleVi": "Mình muốn đăng ký một lớp yoga.",
+   "vi": "đăng ký (khóa học, dịch vụ)",
+   "explain": "Đăng ký tham gia lớp học, câu lạc bộ, tài khoản; thân mật hơn \"register for\".",
+   "example": "I'd like to sign up for your evening speaking course.",
+   "exampleVi": "Tôi muốn đăng ký khóa luyện nói buổi tối.",
    "collocations": [
-    "sign up for a course",
+    "sign up for a class",
     "sign up online",
-    "sign up now"
+    "sign up for a newsletter"
+   ]
+  },
+  {
+   "w": "Can I have your",
+   "pos": "sentence pattern",
+   "ipa": "/kən aɪ hæv jʊr/",
+   "vi": "cho tôi xin ... của anh/chị",
+   "explain": "Cách lịch sự để xin thông tin (tên, số điện thoại, email).",
+   "example": "Can I have your first name, please?",
+   "exampleVi": "Anh cho tôi xin tên được không?",
+   "collocations": [
+    "can I have your name?",
+    "can I have your number?",
+    "can I have your email?"
+   ]
+  },
+  {
+   "w": "I didn't catch that",
+   "pos": "expression",
+   "ipa": "/aɪ ˈdɪdənt kætʃ ðæt/",
+   "vi": "tôi nghe không rõ",
+   "explain": "\"Catch\" ở đây là nghe kịp/nghe rõ; dùng khi muốn người kia nói lại.",
+   "example": "Sorry, I didn't catch that.",
+   "exampleVi": "Xin lỗi, tôi nghe không rõ.",
+   "collocations": [
+    "I didn't catch your name",
+    "sorry, I missed that",
+    "could you repeat that?"
+   ]
+  },
+  {
+   "w": "Could you spell that, please?",
+   "pos": "sentence pattern",
+   "ipa": "/kʊd juː ˈspel ðæt pliːz/",
+   "vi": "đánh vần giúp tôi được không?",
+   "explain": "Câu lịch sự rất hay dùng qua điện thoại khi nghe tên hoặc email lạ.",
+   "example": "Could you spell that, please?",
+   "exampleVi": "Anh đánh vần giúp tôi được không?",
+   "collocations": [
+    "how do you spell that?",
+    "can you spell it?",
+    "spell your last name"
+   ]
+  },
+  {
+   "w": "like Victor",
+   "pos": "expression",
+   "ipa": "/laɪk ˈvɪktər/",
+   "vi": "(chữ V) như trong Victor",
+   "explain": "Cách nói rõ một chữ cái bằng một từ quen thuộc để tránh nghe nhầm (B và V).",
+   "example": "V, like Victor.",
+   "exampleVi": "V như trong Victor.",
+   "collocations": [
+    "B as in boy",
+    "V for Victor",
+    "S like Sam"
+   ]
+  },
+  {
+   "w": "repeat that back",
+   "pos": "phrasal verb",
+   "ipa": "/rɪˈpiːt ðæt ˈbæk/",
+   "vi": "đọc lại (để xác nhận)",
+   "explain": "Đọc lại thông tin vừa nghe để người kia xác nhận đúng sai.",
+   "example": "Let me repeat that back.",
+   "exampleVi": "Để tôi đọc lại nhé.",
+   "collocations": [
+    "repeat it back to me",
+    "let me read that back",
+    "repeat after me"
+   ]
+  },
+  {
+   "w": "can you say that again",
+   "pos": "sentence pattern",
+   "ipa": "/kən juː ˈseɪ ðæt əˈɡen/",
+   "vi": "nói lại được không",
+   "explain": "Nhờ người kia nhắc lại khi chưa nghe rõ; thêm \"Sorry\" cho lịch sự.",
+   "example": "Sorry, can you say that again?",
+   "exampleVi": "Xin lỗi, chị nói lại được không?",
+   "collocations": [
+    "say that again",
+    "come again?",
+    "pardon?"
    ]
   },
   {
    "w": "Thanks for your help",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/θæŋks fər jʊr help/",
    "vi": "cảm ơn đã giúp",
-   "explain": "Lời cảm ơn ngắn gọn ở cuối cuộc gọi hoặc cuộc nói chuyện.",
-   "example": "Thanks for your help with my bags.",
-   "exampleVi": "Cảm ơn bạn đã giúp mình xách túi.",
+   "explain": "Lời cảm ơn khi kết thúc cuộc gọi hoặc sau khi được giúp đỡ.",
+   "example": "Thanks for your help.",
+   "exampleVi": "Cảm ơn chị đã giúp.",
    "collocations": [
     "thank you for your help",
-    "thanks a lot",
-    "I appreciate it"
+    "thanks for everything",
+    "thanks a lot"
    ]
   }
  ],

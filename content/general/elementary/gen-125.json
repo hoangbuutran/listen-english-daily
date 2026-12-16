@@ -128,129 +128,213 @@
  ],
  "vocab": [
   {
-   "w": "Has the gate changed?",
-   "pos": "question",
-   "ipa": "/hæz ðə ɡeɪt tʃeɪndʒd/",
-   "vi": "cổng có đổi không?",
-   "explain": "Thì hiện tại hoàn thành dùng để hỏi về một thay đổi vừa xảy ra.",
-   "example": "Has the gate changed? The screen says something different.",
-   "exampleVi": "Cổng có đổi không? Màn hình ghi khác rồi.",
+   "w": "delayed",
+   "pos": "adjective",
+   "ipa": "/dɪˈleɪd/",
+   "vi": "bị trễ, bị hoãn",
+   "explain": "Dùng với chuyến bay, tàu, xe: The flight is delayed; khác \"cancelled\" (bị hủy).",
+   "example": "My flight to Tokyo is delayed.",
+   "exampleVi": "Chuyến bay đi Tokyo của tôi bị trễ.",
    "collocations": [
-    "gate change",
-    "boarding gate",
-    "go to gate ten"
+    "delayed by an hour",
+    "a delayed flight",
+    "badly delayed"
    ]
   },
   {
-   "w": "How long is the delay?",
-   "pos": "question",
-   "ipa": "/haʊ lɔːŋ ɪz ðə dɪˈleɪ/",
-   "vi": "trễ bao lâu?",
-   "explain": "Hỏi chuyến bay, tàu hay xe bị chậm bao lâu.",
-   "example": "The train isn't here yet. How long is the delay?",
-   "exampleVi": "Tàu chưa tới. Trễ bao lâu vậy?",
+   "w": "gate",
+   "pos": "noun",
+   "ipa": "/ɡeɪt/",
+   "vi": "cổng (lên máy bay)",
+   "explain": "Ở sân bay, \"gate\" là cổng ra máy bay, thường có số: gate 22.",
+   "example": "Has the gate changed?",
+   "exampleVi": "Cổng có đổi không ạ?",
+   "collocations": [
+    "gate twenty-two",
+    "gate change",
+    "at the gate"
+   ]
+  },
+  {
+   "w": "boarding pass",
+   "pos": "noun",
+   "ipa": "/ˈbɔːrdɪŋ pæs/",
+   "vi": "thẻ lên máy bay",
+   "explain": "Giấy hoặc mã điện tử ghi ghế, cổng, giờ lên máy bay; khác \"passport\" (hộ chiếu).",
+   "example": "Let me see your boarding pass.",
+   "exampleVi": "Cho tôi xem thẻ lên máy bay của anh.",
+   "collocations": [
+    "show your boarding pass",
+    "a mobile boarding pass",
+    "print a boarding pass"
+   ]
+  },
+  {
+   "w": "delay",
+   "pos": "noun",
+   "ipa": "/dɪˈleɪ/",
+   "vi": "sự chậm trễ",
+   "explain": "Danh từ của \"delayed\"; hỏi \"How long is the delay?\" để biết trễ bao lâu.",
+   "example": "How long is the delay?",
+   "exampleVi": "Trễ bao lâu vậy chị?",
    "collocations": [
     "a long delay",
-    "a short delay",
-    "delayed by an hour"
+    "a ninety-minute delay",
+    "sorry for the delay"
+   ]
+  },
+  {
+   "w": "boarding",
+   "pos": "noun",
+   "ipa": "/ˈbɔːrdɪŋ/",
+   "vi": "việc lên máy bay",
+   "explain": "\"Boarding starts at...\" = bắt đầu cho khách lên máy bay lúc...",
+   "example": "Boarding starts at four fifteen.",
+   "exampleVi": "Bốn giờ mười lăm bắt đầu lên máy bay.",
+   "collocations": [
+    "boarding time",
+    "boarding starts",
+    "now boarding"
+   ]
+  },
+  {
+   "w": "food court",
+   "pos": "noun",
+   "ipa": "/ˈfuːd kɔːrt/",
+   "vi": "khu ăn uống",
+   "explain": "Khu có nhiều quầy ăn chung chỗ ngồi, hay có ở sân bay, trung tâm thương mại.",
+   "example": "There's a food court next to gate twenty.",
+   "exampleVi": "Có khu ăn uống ngay cạnh cổng hai mươi.",
+   "collocations": [
+    "at the food court",
+    "a big food court",
+    "food court on level 3"
+   ]
+  },
+  {
+   "w": "staff",
+   "pos": "noun",
+   "ipa": "/stæf/",
+   "vi": "nhân viên",
+   "explain": "Danh từ tập hợp chỉ nhân viên nói chung; một người là \"a staff member\".",
+   "example": "I only found out from the staff.",
+   "exampleVi": "Tôi chỉ biết nhờ hỏi nhân viên.",
+   "collocations": [
+    "airport staff",
+    "ask the staff",
+    "staff member"
+   ]
+  },
+  {
+   "w": "up to date",
+   "pos": "collocation",
+   "ipa": "/ˌʌp tə ˈdeɪt/",
+   "vi": "mới cập nhật, đúng hiện tại",
+   "explain": "Thông tin đang được cập nhật mới nhất; trái nghĩa \"out of date\".",
+   "example": "The board is up to date.",
+   "exampleVi": "Bảng thông báo mới cập nhật đấy.",
+   "collocations": [
+    "keep up to date",
+    "up-to-date information",
+    "stay up to date"
    ]
   },
   {
    "w": "Do I have time to",
    "pos": "sentence pattern",
-   "ipa": "/duː aɪ hæv taɪm tuː/",
+   "ipa": "/duː aɪ hæv ˈtaɪm tuː/",
    "vi": "tôi có kịp ... không?",
-   "explain": "Hỏi mình có đủ thời gian làm việc gì đó không; sau to là động từ.",
-   "example": "Do I have time to buy a coffee before the bus leaves?",
-   "exampleVi": "Tôi có kịp mua ly cà phê trước khi xe chạy không?",
+   "explain": "Hỏi xem còn đủ thời gian làm gì trước khi việc khác diễn ra.",
+   "example": "Do I have time to get something to eat?",
+   "exampleVi": "Tôi có kịp đi ăn chút gì không?",
    "collocations": [
-    "have time to eat",
-    "no time to",
-    "plenty of time"
+    "do I have time to shop?",
+    "I don't have time to",
+    "we still have time to"
    ]
   },
   {
-   "w": "Is that right?",
-   "pos": "question",
-   "ipa": "/ɪz ðæt raɪt/",
-   "vi": "đúng không?",
-   "explain": "Hỏi lại khi thông tin nghe được khác với điều mình biết.",
-   "example": "You start work at seven? Is that right?",
-   "exampleVi": "Bạn bắt đầu làm lúc bảy giờ á? Đúng không?",
+   "w": "Plenty of time",
+   "pos": "expression",
+   "ipa": "/ˈplenti əv taɪm/",
+   "vi": "thừa thời gian",
+   "explain": "\"Plenty of\" = nhiều, dư thừa; dùng với danh từ đếm được và không đếm được.",
+   "example": "Plenty of time.",
+   "exampleVi": "Thừa thời gian.",
    "collocations": [
-    "is that correct",
-    "that's right",
-    "are you sure"
+    "plenty of time",
+    "plenty of room",
+    "plenty of food"
    ]
   },
   {
-   "w": "Thank you for your help",
-   "pos": "phrase",
-   "ipa": "/θæŋk juː fər jʊr help/",
-   "vi": "cảm ơn đã giúp đỡ",
-   "explain": "Lời cảm ơn lịch sự với nhân viên hoặc người lạ đã giúp mình.",
-   "example": "Thank you for your help. I found the station easily.",
-   "exampleVi": "Cảm ơn bạn đã giúp. Mình tìm thấy ga dễ dàng rồi.",
-   "collocations": [
-    "thanks for your help",
-    "thank you so much",
-    "I appreciate it"
-   ]
-  },
-  {
-   "w": "is this the line for",
+   "w": "Is this the line for",
    "pos": "sentence pattern",
    "ipa": "/ɪz ðɪs ðə laɪn fɔːr/",
    "vi": "đây có phải hàng cho ... không?",
-   "explain": "Line (Anh-Mỹ) là hàng người xếp; tiếng Anh-Anh hay nói queue.",
-   "example": "Excuse me, is this the line for tickets?",
-   "exampleVi": "Xin lỗi, đây có phải hàng mua vé không?",
+   "explain": "\"Line\" (Mỹ) = hàng người xếp; người Anh nói \"queue\".",
+   "example": "Sorry, is this the line for the Tokyo flight?",
+   "exampleVi": "Xin lỗi, đây có phải hàng cho chuyến đi Tokyo không?",
    "collocations": [
     "wait in line",
     "stand in line",
-    "the line for security"
+    "the line for check-in"
    ]
   },
   {
-   "w": "Let's go together",
-   "pos": "phrase",
-   "ipa": "/lets ɡoʊ təˈɡeðər/",
-   "vi": "mình đi cùng nhau đi",
-   "explain": "Rủ người khác đi cùng khi đi chung một hướng.",
-   "example": "You're going to the library too? Let's go together.",
-   "exampleVi": "Bạn cũng đến thư viện à? Mình đi cùng nhau đi.",
+   "w": "Me neither",
+   "pos": "response",
+   "ipa": "/miː ˈniːðər/",
+   "vi": "tôi cũng không",
+   "explain": "Đồng ý với một câu phủ định; với câu khẳng định thì nói \"Me too\".",
+   "example": "Me neither.",
+   "exampleVi": "Tôi cũng vậy.",
    "collocations": [
-    "go together",
-    "walk together",
-    "come with me"
+    "me neither",
+    "neither do I",
+    "me too"
+   ]
+  },
+  {
+   "w": "found out",
+   "pos": "phrasal verb",
+   "ipa": "/faʊnd ˈaʊt/",
+   "vi": "biết được, phát hiện ra",
+   "explain": "Quá khứ của \"find out\": biết được thông tin mình chưa biết.",
+   "example": "I only found out from the staff.",
+   "exampleVi": "Tôi chỉ biết nhờ hỏi nhân viên.",
+   "collocations": [
+    "find out about",
+    "find out why",
+    "find out from someone"
+   ]
+  },
+  {
+   "w": "I'm going that way",
+   "pos": "expression",
+   "ipa": "/aɪm ˈɡoʊɪŋ ðæt weɪ/",
+   "vi": "tôi cũng đi hướng đó",
+   "explain": "Câu tự nhiên để đề nghị đi cùng hoặc dẫn đường.",
+   "example": "I'm going that way.",
+   "exampleVi": "Tôi cũng đi hướng đó.",
+   "collocations": [
+    "going this way",
+    "the other way",
+    "which way?"
    ]
   },
   {
    "w": "Sorry to bother you",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˈsɑːri tə ˈbɑːðər juː/",
    "vi": "xin lỗi đã làm phiền",
-   "explain": "Câu lịch sự khi nhờ vả hoặc làm mất thời gian của người khác.",
-   "example": "Sorry to bother you, but could you take our photo?",
-   "exampleVi": "Xin lỗi làm phiền, bạn chụp giúp bọn mình tấm ảnh được không?",
+   "explain": "Lịch sự khi nhờ vả hoặc làm phiền người lạ.",
+   "example": "Sorry to bother you.",
+   "exampleVi": "Xin lỗi đã làm phiền anh.",
    "collocations": [
-    "bother someone",
+    "sorry to bother you, but...",
     "don't want to bother you",
     "no bother"
-   ]
-  },
-  {
-   "w": "No worries",
-   "pos": "phrase",
-   "ipa": "/noʊ ˈwɜːriz/",
-   "vi": "không sao đâu",
-   "explain": "Đáp lại thân thiện khi người khác xin lỗi hoặc ngại làm phiền mình.",
-   "example": "Sorry for the late reply. — No worries.",
-   "exampleVi": "Xin lỗi trả lời muộn nhé. — Không sao đâu.",
-   "collocations": [
-    "no worries at all",
-    "no problem",
-    "it's fine"
    ]
   }
  ],

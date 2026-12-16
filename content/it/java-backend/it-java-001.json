@@ -128,125 +128,213 @@
  ],
  "vocab": [
   {
-   "w": "holds a reference",
-   "pos": "verb phrase",
-   "ipa": "/hoʊldz ə ˈrefərəns/",
-   "vi": "giữ tham chiếu tới (object)",
-   "explain": "Khi một biến, list hay map còn trỏ tới object thì object đó chưa thể bị GC thu hồi.",
-   "example": "The static map holds a reference to every session, so none of them are ever collected.",
-   "exampleVi": "Static map giữ reference tới mọi session, nên không session nào bị thu hồi cả.",
+   "w": "crash",
+   "pos": "verb",
+   "ipa": "/kræʃ/",
+   "vi": "bị crash, sập (chương trình dừng đột ngột)",
+   "explain": "Dùng khi ứng dụng hoặc job dừng hẳn vì lỗi; dạng danh từ \"a crash\" cũng rất hay gặp.",
+   "example": "The invoice export crashed after twenty minutes with OutOfMemoryError, Java heap space.",
+   "exampleVi": "Job export hóa đơn bị crash sau hai mươi phút với lỗi OutOfMemoryError, Java heap space.",
    "collocations": [
-    "hold a reference to",
-    "drop the reference",
-    "a strong reference"
+    "crash on startup",
+    "crash with an error",
+    "the app keeps crashing"
    ]
   },
   {
-   "w": "persistence context",
-   "pos": "noun phrase",
-   "ipa": "/pərˈsɪstəns ˈkɑːntekst/",
-   "vi": "persistence context (vùng quản lý entity của JPA)",
-   "explain": "Nơi JPA/Hibernate giữ mọi entity đã load trong một transaction để theo dõi thay đổi.",
-   "example": "Loading too many entities in one transaction makes the persistence context huge.",
-   "exampleVi": "Load quá nhiều entity trong một transaction làm persistence context phình rất to.",
+   "w": "heap",
+   "pos": "noun",
+   "ipa": "/hiːp/",
+   "vi": "heap (vùng bộ nhớ chứa object của JVM)",
+   "explain": "Dev Việt giữ nguyên từ \"heap\"; nghĩa thường ngày là \"một đống\", ví dụ \"a heap of clothes\".",
+   "example": "The pod only has a two gig heap.",
+   "exampleVi": "Pod chỉ có heap hai gig thôi.",
    "collocations": [
-    "clear the persistence context",
-    "managed by the persistence context"
+    "heap size",
+    "heap space",
+    "raise the heap"
+   ]
+  },
+  {
+   "w": "entity",
+   "pos": "noun",
+   "ipa": "/ˈentəti/",
+   "vi": "entity (object ánh xạ một dòng trong database)",
+   "explain": "Trong JPA/Hibernate, entity là class gắn với bảng; ngoài IT nghĩa là \"thực thể\", \"tổ chức\".",
+   "example": "But each entity is a full object with strings, line items and BigDecimals.",
+   "exampleVi": "Nhưng mỗi entity là một object đầy đủ, có string, line item và BigDecimal.",
+   "collocations": [
+    "JPA entity",
+    "entity manager",
+    "load an entity"
+   ]
+  },
+  {
+   "w": "reference",
+   "pos": "noun",
+   "ipa": "/ˈrefərəns/",
+   "vi": "reference, tham chiếu (biến trỏ tới object)",
+   "explain": "Còn reference tới object thì GC không thu hồi được; nghĩa thường ngày là \"sự tham khảo\" hoặc \"thư giới thiệu\".",
+   "example": "But your list holds a reference to every invoice, and the persistence context keeps them too.",
+   "exampleVi": "Nhưng list của em vẫn giữ reference tới từng hóa đơn, và persistence context cũng giữ chúng nữa.",
+   "collocations": [
+    "hold a reference",
+    "strong reference",
+    "null reference"
    ]
   },
   {
    "w": "reachable",
    "pos": "adjective",
    "ipa": "/ˈriːtʃəbəl/",
-   "vi": "còn tới được (còn được tham chiếu)",
-   "explain": "Object còn đi tới được từ một GC root như thread đang chạy hay static field, nên chưa bị dọn.",
-   "example": "As long as the cache entry is reachable, the garbage collector will keep it.",
-   "exampleVi": "Chừng nào entry trong cache còn reachable thì GC vẫn giữ nó lại.",
+   "vi": "reachable, còn truy cập được (vẫn có đường tham chiếu tới)",
+   "explain": "Object reachable thì chưa phải rác; nghĩa thường ngày là \"liên lạc được\", ví dụ \"I'm reachable by phone\".",
+   "example": "So the objects are still reachable, even though my code is finished with them.",
+   "exampleVi": "Vậy là các object vẫn còn reachable, dù code của em đã xong việc với chúng.",
    "collocations": [
     "still reachable",
-    "no longer reachable",
-    "reachable from a GC root"
+    "unreachable object",
+    "reachable by phone"
+   ]
+  },
+  {
+   "w": "stream",
+   "pos": "verb",
+   "ipa": "/striːm/",
+   "vi": "stream, ghi/đẩy dữ liệu liên tục từng phần",
+   "explain": "Xử lý dữ liệu theo dòng chảy thay vì gom hết vào bộ nhớ; cũng dùng cho phát video, nhạc trực tuyến.",
+   "example": "And I'll stream each chunk straight to the output file, so the whole export never sits in memory either.",
+   "exampleVi": "Em cũng sẽ ghi từng đợt thẳng ra file output, để cả bản export không bao giờ nằm trọn trong bộ nhớ.",
+   "collocations": [
+    "stream the results",
+    "stream to a file",
+    "stream data"
+   ]
+  },
+  {
+   "w": "rerun",
+   "pos": "verb",
+   "ipa": "/ˌriːˈrʌn/",
+   "vi": "chạy lại (job, test)",
+   "explain": "Tiền tố re- nghĩa là \"làm lại\"; cũng dùng làm danh từ: \"a rerun of the job\".",
+   "example": "Rerun it on staging with the same heap and keep an eye on it.",
+   "exampleVi": "Chạy lại trên staging với đúng heap đó và để mắt tới nó nhé.",
+   "collocations": [
+    "rerun the tests",
+    "rerun the job",
+    "rerun it on staging"
+   ]
+  },
+  {
+   "w": "go through",
+   "pos": "phrasal verb",
+   "ipa": "/ɡoʊ ˈθruː/",
+   "vi": "đi qua lần lượt, xem xét từng cái",
+   "explain": "Dùng khi rà soát danh sách, comment, tài liệu; còn có nghĩa \"trải qua\" (go through a hard time).",
+   "example": "Before we go through them, did you see last night's staging run?",
+   "exampleVi": "Trước khi đi qua từng cái, em xem kết quả chạy trên staging tối qua chưa?",
+   "collocations": [
+    "go through the comments",
+    "go through the list",
+    "go through the code"
+   ]
+  },
+  {
+   "w": "in practice",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈpræktɪs/",
+   "vi": "trên thực tế",
+   "explain": "Dùng để đối lập giữa lý thuyết và thực tế; trang trọng vừa phải, rất hay dùng khi giải thích.",
+   "example": "In practice, that's several gigabytes.",
+   "exampleVi": "Thực tế là mấy gigabyte đấy.",
+   "collocations": [
+    "in theory and in practice",
+    "put into practice",
+    "in practice, it works"
    ]
   },
   {
    "w": "push back on",
    "pos": "phrasal verb",
    "ipa": "/pʊʃ ˈbæk ɑːn/",
-   "vi": "phản đối, không đồng ý (một đề xuất)",
-   "explain": "Lịch sự bày tỏ là mình không đồng ý với một ý kiến hay yêu cầu.",
-   "example": "Our lead had to push back on the plan to skip load testing.",
-   "exampleVi": "Lead của bọn mình đã phải phản đối kế hoạch bỏ qua load test.",
+   "vi": "phản đối, không đồng ý (với một đề xuất)",
+   "explain": "Cách nói lịch sự nhưng dứt khoát trong công việc khi muốn phản biện ý kiến hoặc deadline.",
+   "example": "I'd push back on that.",
+   "exampleVi": "Chị không đồng ý cách đó.",
    "collocations": [
     "push back on a deadline",
-    "push back on a request",
-    "push back hard"
+    "push back on the idea",
+    "get pushback"
+   ]
+  },
+  {
+   "w": "fair enough",
+   "pos": "response",
+   "ipa": "/ˌfer ɪˈnʌf/",
+   "vi": "cũng đúng, hợp lý",
+   "explain": "Câu đáp khi chấp nhận lý lẽ của người kia, dù có thể trước đó mình nghĩ khác.",
+   "example": "Fair enough.",
+   "exampleVi": "Cũng đúng ạ.",
+   "collocations": [
+    "fair enough, let's do it",
+    "that's fair",
+    "fair point"
    ]
   },
   {
    "w": "in chunks",
    "pos": "phrase",
-   "ipa": "/ɪn tʃʌŋks/",
-   "vi": "theo từng phần, theo từng đợt",
-   "explain": "Chia một lượng dữ liệu lớn thành nhiều phần nhỏ để xử lý lần lượt.",
-   "example": "We migrate the old records in chunks so the database never gets overloaded.",
-   "exampleVi": "Bọn mình migrate dữ liệu cũ theo từng đợt để database không bao giờ bị quá tải.",
+   "ipa": "/ɪn ˈtʃʌŋks/",
+   "vi": "theo từng phần, từng đợt",
+   "explain": "Chia việc hoặc dữ liệu lớn thành phần nhỏ để xử lý; \"chunk\" là một khối, một mẩu.",
+   "example": "So the fix is to process them in chunks instead of all at once?",
+   "exampleVi": "Vậy cách sửa là xử lý theo từng đợt thay vì một lần hết?",
    "collocations": [
-    "process data in chunks",
-    "read it in chunks",
+    "process in chunks",
+    "read in chunks",
     "chunk size"
-   ]
-  },
-  {
-   "w": "keyset paging",
-   "pos": "noun phrase",
-   "ipa": "/ˈkiːset ˈpeɪdʒɪŋ/",
-   "vi": "phân trang theo khóa (keyset)",
-   "explain": "Lấy trang tiếp theo bằng điều kiện như ID lớn hơn giá trị cuối cùng, thay vì dùng offset.",
-   "example": "Keyset paging keeps the last pages just as fast as the first ones.",
-   "exampleVi": "Keyset paging giúp các trang cuối nhanh y như các trang đầu.",
-   "collocations": [
-    "switch to keyset paging",
-    "keyset paging on the ID column"
    ]
   },
   {
    "w": "good catch",
    "pos": "expression",
-   "ipa": "/ɡʊd kætʃ/",
-   "vi": "phát hiện hay đấy",
-   "explain": "Câu khen khi ai đó chỉ ra một lỗi hoặc vấn đề mà người khác bỏ sót.",
-   "example": "Good catch on the missing null check, that would have broken the import.",
-   "exampleVi": "Phát hiện hay đấy, thiếu check null là cái import đó hỏng rồi.",
+   "ipa": "/ˌɡʊd ˈkætʃ/",
+   "vi": "phát hiện hay đấy, để ý tốt đấy",
+   "explain": "Lời khen khi ai đó phát hiện ra lỗi hoặc vấn đề người khác bỏ sót, rất hay gặp trong code review.",
+   "example": "Good catch.",
+   "exampleVi": "Em để ý tốt đấy.",
    "collocations": [
-    "good catch on",
-    "that's a good catch"
+    "good catch on the bug",
+    "nice catch",
+    "thanks for catching that"
    ]
   },
   {
    "w": "keep an eye on",
-   "pos": "phrasal verb",
+   "pos": "idiom",
    "ipa": "/kiːp ən ˈaɪ ɑːn/",
-   "vi": "theo dõi, để mắt tới",
-   "explain": "Chú ý quan sát một thứ trong một khoảng thời gian để phát hiện vấn đề.",
-   "example": "Keep an eye on the error rate for an hour after the deploy.",
-   "exampleVi": "Để mắt tới tỉ lệ lỗi trong một tiếng sau khi deploy nhé.",
+   "vi": "để mắt tới, theo dõi",
+   "explain": "Dùng khi cần quan sát một thứ trong thời gian tới để kịp phát hiện vấn đề.",
+   "example": "Rerun it on staging with the same heap and keep an eye on it.",
+   "exampleVi": "Chạy lại trên staging với đúng heap đó và để mắt tới nó nhé.",
    "collocations": [
-    "keep an eye on the metrics",
+    "keep an eye on the logs",
+    "keep an eye on memory",
     "keep a close eye on"
    ]
   },
   {
-   "w": "sawtooth",
-   "pos": "noun",
-   "ipa": "/ˈsɑːtuːθ/",
-   "vi": "hình răng cưa (trên biểu đồ)",
-   "explain": "Biểu đồ heap đi lên khi cấp phát rồi rơi xuống sau mỗi lần GC, lặp lại đều đặn.",
-   "example": "A healthy service shows a steady sawtooth pattern in its heap graph.",
-   "exampleVi": "Một service khỏe mạnh có biểu đồ heap hình răng cưa đều đặn.",
+   "w": "will do",
+   "pos": "response",
+   "ipa": "/ˈwɪl duː/",
+   "vi": "dạ, em sẽ làm",
+   "explain": "Câu đáp ngắn, thân mật khi nhận một yêu cầu, nghĩa là \"tôi sẽ làm việc đó\".",
+   "example": "Will do.",
+   "exampleVi": "Dạ.",
    "collocations": [
-    "sawtooth pattern",
-    "a flat sawtooth",
-    "a rising sawtooth"
+    "will do, thanks",
+    "sure, will do",
+    "okay, will do"
    ]
   }
  ],

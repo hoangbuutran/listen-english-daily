@@ -102,113 +102,190 @@
  ],
  "vocab": [
   {
-   "w": "Who is this",
-   "pos": "phrase",
-   "ipa": "/ˈhuː ɪz ðɪs/",
-   "vi": "Đây là ai vậy",
-   "explain": "Câu hỏi khi chỉ vào một người trong ảnh hoặc khi được giới thiệu.",
-   "example": "Who is this girl in the photo? Your cousin?",
-   "exampleVi": "Cô gái trong ảnh này là ai vậy? Em họ bạn à?",
+   "w": "photo",
+   "pos": "noun",
+   "ipa": "/ˈfoʊtoʊ/",
+   "vi": "bức ảnh",
+   "explain": "Dạng ngắn của \"photograph\"; nói \"a photo of + ai/cái gì\".",
+   "example": "This is a photo of my family.",
+   "exampleVi": "Đây là ảnh gia đình mình.",
    "collocations": [
-    "Who is this?",
-    "Who is that?",
-    "Who are they?"
+    "take a photo",
+    "a photo of my family",
+    "a family photo"
+   ]
+  },
+  {
+   "w": "kind",
+   "pos": "adjective",
+   "ipa": "/kaɪnd/",
+   "vi": "tốt bụng, hiền",
+   "explain": "Tính từ chỉ người tử tế; danh từ \"kind\" lại có nghĩa là \"loại\" (what kind of…).",
+   "example": "They look very kind.",
+   "exampleVi": "Họ trông rất tốt bụng.",
+   "collocations": [
+    "very kind",
+    "kind to someone",
+    "a kind person"
+   ]
+  },
+  {
+   "w": "younger",
+   "pos": "adjective",
+   "ipa": "/ˈjʌŋɡər/",
+   "vi": "nhỏ tuổi hơn",
+   "explain": "So sánh hơn của \"young\"; \"younger sister\" là em gái, \"older sister\" là chị gái.",
+   "example": "No, she's younger.",
+   "exampleVi": "Không, em ấy nhỏ tuổi hơn.",
+   "collocations": [
+    "younger sister",
+    "younger brother",
+    "younger than me"
+   ]
+  },
+  {
+   "w": "still",
+   "pos": "adverb",
+   "ipa": "/stɪl/",
+   "vi": "vẫn, vẫn còn",
+   "explain": "Diễn tả việc tiếp tục đến hiện tại; đứng trước động từ thường, sau \"be\".",
+   "example": "She's still in high school.",
+   "exampleVi": "Em ấy vẫn đang học cấp ba.",
+   "collocations": [
+    "still in school",
+    "still busy",
+    "still here"
+   ]
+  },
+  {
+   "w": "both",
+   "pos": "determiner",
+   "ipa": "/boʊθ/",
+   "vi": "cả hai",
+   "explain": "Chỉ hai người/vật cùng lúc; \"they're both…\" hoặc \"both of them…\".",
+   "example": "They're both older, and they're married now.",
+   "exampleVi": "Cả hai đều lớn hơn mình, và giờ đã lập gia đình rồi.",
+   "collocations": [
+    "both of them",
+    "both sisters",
+    "we both"
+   ]
+  },
+  {
+   "w": "married",
+   "pos": "adjective",
+   "ipa": "/ˈmærid/",
+   "vi": "đã kết hôn, đã lập gia đình",
+   "explain": "Dùng \"be married\" để nói tình trạng; \"get married\" là hành động cưới.",
+   "example": "They're both older, and they're married now.",
+   "exampleVi": "Cả hai đều lớn hơn mình, và giờ đã lập gia đình rồi.",
+   "collocations": [
+    "get married",
+    "be married to someone",
+    "a married couple"
    ]
   },
   {
    "w": "They look very kind",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/ðeɪ ˈlʊk ˈveri ˈkaɪnd/",
-   "vi": "Họ trông rất tốt bụng",
-   "explain": "Dùng 'look + tính từ' để nhận xét vẻ ngoài của ai đó.",
-   "example": "Have you met your new neighbors? They look very kind.",
-   "exampleVi": "Bạn gặp hàng xóm mới chưa? Họ trông rất tốt bụng.",
+   "vi": "họ trông rất tốt bụng",
+   "explain": "Mẫu \"look + tính từ\" để nói ấn tượng bên ngoài: look happy, look tired.",
+   "example": "They look very kind.",
+   "exampleVi": "Họ trông rất tốt bụng.",
    "collocations": [
-    "look very kind",
     "look happy",
+    "look young",
     "look tired"
    ]
   },
   {
-   "w": "Do you have any brothers or sisters?",
-   "pos": "phrase",
-   "ipa": "/də juː hæv ˈeni ˈbrʌðərz ɔːr ˈsɪstərz/",
-   "vi": "Bạn có anh chị em không?",
-   "explain": "Câu hỏi tự nhiên về anh chị em ruột khi mới làm quen.",
-   "example": "I'm an only child. Do you have any brothers or sisters?",
-   "exampleVi": "Mình là con một. Bạn có anh chị em không?",
+   "w": "brothers or sisters",
+   "pos": "collocation",
+   "ipa": "/ˈbrʌðərz ɔːr ˈsɪstərz/",
+   "vi": "anh chị em",
+   "explain": "Tiếng Anh không có một từ chung thông dụng như \"anh chị em\", nên hay hỏi \"brothers or sisters\".",
+   "example": "Do you have any brothers or sisters?",
+   "exampleVi": "Bạn có anh chị em không?",
    "collocations": [
     "any brothers or sisters",
-    "an only child",
-    "brothers and sisters"
+    "one brother and one sister"
    ]
   },
   {
    "w": "older than you",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/ˈoʊldər ðən juː/",
    "vi": "lớn tuổi hơn bạn",
-   "explain": "So sánh tuổi tác: older/younger than + người.",
-   "example": "Is your cousin older than you? He looks so young!",
-   "exampleVi": "Anh họ bạn lớn tuổi hơn bạn à? Trông anh ấy trẻ quá!",
+   "explain": "Mẫu so sánh \"tính từ-er + than\" để so tuổi.",
+   "example": "Is your sister older than you?",
+   "exampleVi": "Cô ấy lớn tuổi hơn bạn à?",
    "collocations": [
-    "older than you",
-    "younger than me",
-    "two years older"
+    "younger than you",
+    "older than me"
    ]
   },
   {
-   "w": "still in high school",
-   "pos": "phrase",
-   "ipa": "/stɪl ɪn ˈhaɪ ˌskuːl/",
-   "vi": "vẫn đang học cấp ba",
-   "explain": "'still' nhấn mạnh việc vẫn đang tiếp diễn; 'in high school' là đang học cấp ba.",
-   "example": "My brother is still in high school, but he's very tall.",
-   "exampleVi": "Em trai mình vẫn đang học cấp ba, nhưng cao lắm.",
+   "w": "How old",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ ˈoʊld/",
+   "vi": "bao nhiêu tuổi",
+   "explain": "Hỏi tuổi; trả lời \"She's fifteen\" hoặc \"She's fifteen years old\".",
+   "example": "How old is Lily?",
+   "exampleVi": "Lily mấy tuổi rồi?",
    "collocations": [
-    "still in high school",
-    "in college",
-    "still at work"
+    "How old are you?",
+    "years old"
    ]
   },
   {
-   "w": "Lucky you",
-   "pos": "phrase",
+   "w": "high school",
+   "pos": "collocation",
+   "ipa": "/ˈhaɪ skuːl/",
+   "vi": "trường cấp ba",
+   "explain": "Nói \"in high school\" để chỉ đang học cấp ba (không cần \"the\").",
+   "example": "She's still in high school.",
+   "exampleVi": "Em ấy vẫn đang học cấp ba.",
+   "collocations": [
+    "in high school",
+    "a high school student"
+   ]
+  },
+  {
+   "w": "Lucky you!",
+   "pos": "expression",
    "ipa": "/ˈlʌki ˈjuː/",
-   "vi": "Bạn sướng thật",
-   "explain": "Câu phản ứng thân mật khi người kia có điều gì tốt mà mình muốn có.",
-   "example": "You have the day off? Lucky you!",
-   "exampleVi": "Bạn được nghỉ hôm nay à? Sướng thật!",
+   "vi": "bạn sướng thật!",
+   "explain": "Câu cảm thán thân mật khi thấy người khác có điều may mắn, đôi khi hơi ghen tị vui.",
+   "example": "Lucky you!",
+   "exampleVi": "Bạn sướng thật!",
    "collocations": [
-    "Lucky you!",
-    "You're so lucky",
+    "You're lucky!",
     "lucky me"
    ]
   },
   {
    "w": "tell me what to do",
    "pos": "phrase",
-   "ipa": "/ˈtel miː ˌwʌt tə ˈduː/",
+   "ipa": "/ˈtel mi ˌwʌt tə ˈduː/",
    "vi": "bảo mình phải làm gì",
-   "explain": "Diễn tả việc ai đó hay ra lệnh, chỉ bảo mình.",
-   "example": "I'm an adult. Please don't tell me what to do!",
-   "exampleVi": "Mình lớn rồi. Đừng bảo mình phải làm gì nữa!",
+   "explain": "Thường mang ý hơi phàn nàn vì bị người khác chỉ bảo, ra lệnh.",
+   "example": "They still tell me what to do.",
+   "exampleVi": "Hai chị vẫn hay bảo mình phải làm gì.",
    "collocations": [
-    "tell me what to do",
-    "tell you what to do",
-    "don't tell me what to do"
+    "don't tell me what to do",
+    "tell me what to say"
    ]
   },
   {
    "w": "here they are",
-   "pos": "phrase",
-   "ipa": "/ˈhɪr ðeɪ ˌɑːr/",
-   "vi": "đây rồi",
-   "explain": "Câu nói khi tìm thấy hoặc đưa ra nhiều thứ/nhiều người.",
-   "example": "Where are my glasses? Oh, here they are!",
-   "exampleVi": "Kính của mình đâu rồi? À, đây rồi!",
+   "pos": "expression",
+   "ipa": "/ˈhɪr ðeɪ ɑːr/",
+   "vi": "đây rồi, họ đây này",
+   "explain": "Dùng khi đưa ra hoặc chỉ cho ai thấy thứ họ đang tìm; số ít là \"here it is\".",
+   "example": "Look, here they are.",
+   "exampleVi": "Nhìn này, hai chị mình đây.",
    "collocations": [
-    "here they are",
     "here it is",
     "here you are"
    ]

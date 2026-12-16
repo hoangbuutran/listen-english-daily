@@ -139,129 +139,227 @@
  ],
  "vocab": [
   {
-   "w": "I see where you're coming from",
-   "pos": "sentence pattern",
-   "ipa": "/aɪ ˈsiː wer jʊr ˈkʌmɪŋ frʌm/",
-   "vi": "mình hiểu ý bạn, mình hiểu vì sao bạn nghĩ vậy",
-   "explain": "Câu thể hiện mình hiểu lý do của người kia trước khi đưa ra ý khác.",
-   "example": "I see where you're coming from, but a full rewrite is too risky right now.",
-   "exampleVi": "Mình hiểu ý bạn, nhưng viết lại toàn bộ lúc này rủi ro quá.",
+   "w": "crash",
+   "pos": "noun",
+   "ipa": "/kræʃ/",
+   "vi": "sự cố app bị văng (crash)",
+   "explain": "Ứng dụng đột ngột tắt vì lỗi; cũng là động từ \"the app crashed\". Nghĩa gốc là va chạm, đâm xe.",
+   "example": "But four thousand Android users got a crash on the cart screen.",
+   "exampleVi": "Nhưng bốn nghìn người dùng Android bị crash ở màn hình giỏ hàng.",
    "collocations": [
-    "I can see where you're coming from",
-    "I understand your point",
-    "I get where you're coming from"
+    "app crash",
+    "crash report",
+    "crash on startup"
    ]
   },
   {
-   "w": "That's not really how I see it",
-   "pos": "sentence pattern",
-   "ipa": "/ðæts nɑːt ˈriːəli haʊ aɪ ˈsiː ɪt/",
-   "vi": "mình không nghĩ vậy lắm",
-   "explain": "Cách bất đồng nhẹ nhàng, không gay gắt.",
-   "example": "You think the deadline caused it? That's not really how I see it.",
-   "exampleVi": "Bạn nghĩ do deadline à? Mình không nghĩ vậy lắm.",
+   "w": "parser",
+   "pos": "noun",
+   "ipa": "/ˈpɑːrsər/",
+   "vi": "bộ phân tích dữ liệu (parser)",
+   "explain": "Đoạn code đọc chuỗi JSON, XML... và chuyển thành đối tượng; động từ là \"parse\".",
+   "example": "Our parser expected a number and got a string.",
+   "exampleVi": "Parser bên mình chờ một số mà lại nhận về một chuỗi.",
    "collocations": [
-    "the way I see it",
-    "I see it differently",
-    "from where I'm standing"
+    "JSON parser",
+    "parse the response",
+    "parsing error"
+   ]
+  },
+  {
+   "w": "exact",
+   "pos": "adjective",
+   "ipa": "/ɪɡˈzækt/",
+   "vi": "chính xác tuyệt đối",
+   "explain": "Không sai lệch chút nào; với tiền tệ, số thực dễ làm mất độ chính xác nên hay lưu dạng chuỗi hoặc số nguyên.",
+   "example": "We switched it to a string to keep the decimals exact.",
+   "exampleVi": "Bọn mình đổi sang chuỗi để giữ phần thập phân chính xác.",
+   "collocations": [
+    "keep it exact",
+    "the exact value",
+    "exactly"
+   ]
+  },
+  {
+   "w": "spec",
+   "pos": "noun",
+   "ipa": "/spek/",
+   "vi": "bản đặc tả (spec)",
+   "explain": "Viết tắt của \"specification\": tài liệu mô tả API hay yêu cầu kỹ thuật.",
+   "example": "And to be fair, the change was in the OpenAPI spec.",
+   "exampleVi": "Mà công bằng mà nói, thay đổi đó có ghi trong OpenAPI spec.",
+   "collocations": [
+    "OpenAPI spec",
+    "spec first",
+    "update the spec"
+   ]
+  },
+  {
+   "w": "broker",
+   "pos": "noun",
+   "ipa": "/ˈbroʊkər/",
+   "vi": "broker (máy chủ trung gian lưu trữ)",
+   "explain": "Thành phần trung gian lưu và phân phối dữ liệu, như Pact Broker hay Kafka broker; nghĩa gốc là người môi giới.",
+   "example": "That file goes to a broker, and your build checks it against the real service.",
+   "exampleVi": "File đó được đưa lên broker, và build bên bạn kiểm tra nó với service thật.",
+   "collocations": [
+    "Pact Broker",
+    "message broker",
+    "Kafka broker"
+   ]
+  },
+  {
+   "w": "effort",
+   "pos": "noun",
+   "ipa": "/ˈefərt/",
+   "vi": "công sức, công",
+   "explain": "Thời gian và sức lao động cần bỏ ra; \"worth the effort\" là đáng công.",
+   "example": "My worry is the effort.",
+   "exampleVi": "Mình lo là tốn công.",
+   "collocations": [
+    "worth the effort",
+    "a lot of effort",
+    "estimate the effort"
+   ]
+  },
+  {
+   "w": "wire",
+   "pos": "verb",
+   "ipa": "/waɪər/",
+   "vi": "gắn, nối vào",
+   "explain": "Kết nối một thành phần vào hệ thống (pipeline, dependency); nghĩa gốc là đi dây điện, còn có nghĩa chuyển tiền.",
+   "example": "I'll wire the verification into our pipeline this sprint.",
+   "exampleVi": "Sprint này mình sẽ gắn bước verify vào pipeline bên mình.",
+   "collocations": [
+    "wire it into the pipeline",
+    "wire up",
+    "wire money"
+   ]
+  },
+  {
+   "w": "noisy",
+   "pos": "adjective",
+   "ipa": "/ˈnɔɪzi/",
+   "vi": "báo lỗi nhiều, gây nhiễu",
+   "explain": "Với test hay alert là báo quá nhiều, kể cả lỗi không đáng; nghĩa gốc là ồn ào.",
+   "example": "Let's touch base next week and see how noisy it is.",
+   "exampleVi": "Tuần sau mình trao đổi lại xem nó có báo lỗi nhiều quá không nhé.",
+   "collocations": [
+    "noisy alerts",
+    "a noisy test",
+    "too noisy"
+   ]
+  },
+  {
+   "w": "feel bad about",
+   "pos": "phrase",
+   "ipa": "/fiːl bæd əˈbaʊt/",
+   "vi": "áy náy về",
+   "explain": "Cảm thấy có lỗi hay tiếc về chuyện mình gây ra.",
+   "example": "I still feel bad about that one.",
+   "exampleVi": "Mình vẫn còn áy náy vụ đó.",
+   "collocations": [
+    "don't feel bad",
+    "feel bad for someone",
+    "feel terrible about"
+   ]
+  },
+  {
+   "w": "it happens",
+   "pos": "response",
+   "ipa": "/ɪt ˈhæpənz/",
+   "vi": "chuyện thường thôi",
+   "explain": "Câu an ủi khi ai đó mắc lỗi, ý là ai cũng có lúc như vậy.",
+   "example": "It happens.",
+   "exampleVi": "Chuyện thường thôi.",
+   "collocations": [
+    "these things happen",
+    "no worries",
+    "don't worry about it"
+   ]
+  },
+  {
+   "w": "to be fair",
+   "pos": "phrase",
+   "ipa": "/tə bi fer/",
+   "vi": "công bằng mà nói",
+   "explain": "Dùng khi nêu một điểm bênh vực mình hoặc người khác sau lời phê bình.",
+   "example": "And to be fair, the change was in the OpenAPI spec.",
+   "exampleVi": "Mà công bằng mà nói, thay đổi đó có ghi trong OpenAPI spec.",
+   "collocations": [
+    "to be fair to them",
+    "in fairness",
+    "to be honest"
    ]
   },
   {
    "w": "breaking change",
-   "pos": "noun phrase",
-   "ipa": "/ˈbreɪkɪŋ ˌtʃeɪndʒ/",
-   "vi": "thay đổi gây vỡ tương thích",
-   "explain": "Thay đổi làm cho bên đang dùng API hoặc thư viện bị lỗi nếu không sửa theo.",
-   "example": "Removing that endpoint is a breaking change, so it needs a new version.",
-   "exampleVi": "Xóa endpoint đó là thay đổi gây vỡ tương thích, nên cần một version mới.",
+   "pos": "collocation",
+   "ipa": "/ˈbreɪkɪŋ tʃeɪndʒ/",
+   "vi": "breaking change (thay đổi phá vỡ tương thích)",
+   "explain": "Thay đổi khiến client cũ không còn chạy đúng, như đổi kiểu dữ liệu hay đổi tên field.",
+   "example": "A breaking change is a breaking change.",
+   "exampleVi": "Breaking change thì vẫn là breaking change mà.",
    "collocations": [
     "introduce a breaking change",
-    "avoid breaking changes",
-    "flag a breaking change"
+    "non-breaking change",
+    "backward compatible"
    ]
   },
   {
-   "w": "depend on",
-   "pos": "phrasal verb",
-   "ipa": "/dɪˈpend ɑːn/",
-   "vi": "phụ thuộc vào",
-   "explain": "Cần một thứ để hoạt động được.",
-   "example": "Three services depend on this library, so test it carefully.",
-   "exampleVi": "Có ba service phụ thuộc vào thư viện này, nên test kỹ nhé.",
+   "w": "I see where you're coming from",
+   "pos": "response",
+   "ipa": "/aɪ siː wer jʊr ˈkʌmɪŋ frʌm/",
+   "vi": "mình hiểu ý bạn",
+   "explain": "Tỏ ra hiểu lý do và góc nhìn của người khác trước khi nêu ý kiến khác.",
+   "example": "I see where you're coming from.",
+   "exampleVi": "Mình hiểu ý bạn.",
    "collocations": [
-    "depend heavily on",
-    "depend directly on",
-    "nobody depends on it"
+    "I see your point",
+    "I get that",
+    "I understand, but"
    ]
   },
   {
-   "w": "What would that look like",
-   "pos": "question",
-   "ipa": "/wʌt wʊd ðæt ˈlʊk laɪk/",
-   "vi": "cụ thể thì sẽ trông thế nào?",
-   "explain": "Câu hỏi để người kia mô tả cụ thể một ý tưởng sẽ được áp dụng ra sao.",
-   "example": "You want shorter sprints? What would that look like for the QA team?",
-   "exampleVi": "Bạn muốn sprint ngắn hơn à? Vậy với team QA thì cụ thể sẽ thế nào?",
+   "w": "that's not really how I see it",
+   "pos": "expression",
+   "ipa": "/ðæts nɑːt ˈriːli haʊ aɪ siː ɪt/",
+   "vi": "mình không nghĩ vậy lắm",
+   "explain": "Cách bày tỏ bất đồng nhẹ nhàng, không gay gắt.",
+   "example": "That's not really how I see it.",
+   "exampleVi": "Mình không nghĩ vậy lắm.",
    "collocations": [
-    "what would it look like in practice",
-    "what does that look like",
-    "look like day to day"
+    "I see it differently",
+    "I'm not sure I agree",
+    "from my perspective"
    ]
   },
   {
-   "w": "Let's try it on one endpoint",
-   "pos": "sentence pattern",
-   "ipa": "/lets ˈtraɪ ɪt ɑːn wʌn ˈendpɔɪnt/",
-   "vi": "mình thử trên một endpoint trước",
-   "explain": "Đề xuất thử nghiệm nhỏ trước khi áp dụng rộng.",
-   "example": "Rate limiting sounds good, but let's try it on one endpoint before we roll it out.",
-   "exampleVi": "Rate limiting nghe ổn đấy, nhưng mình thử trên một endpoint trước rồi hẵng áp dụng rộng.",
+   "w": "day to day",
+   "pos": "phrase",
+   "ipa": "/deɪ tə deɪ/",
+   "vi": "hằng ngày",
+   "explain": "Trong công việc thường nhật; khi đứng trước danh từ viết có gạch nối: \"day-to-day work\".",
+   "example": "What would that look like for us, day to day?",
+   "exampleVi": "Áp dụng hằng ngày thì sẽ trông thế nào?",
    "collocations": [
-    "try it on a small scale",
-    "run a pilot",
-    "start small"
-   ]
-  },
-  {
-   "w": "Can we agree on",
-   "pos": "sentence pattern",
-   "ipa": "/kæn wi əˈɡriː ɑːn/",
-   "vi": "mình thống nhất là... nhé?",
-   "explain": "Mẫu câu để chốt một điểm chung trong cuộc thảo luận.",
-   "example": "Can we agree on one naming style for all new tables?",
-   "exampleVi": "Mình thống nhất một kiểu đặt tên cho mọi bảng mới nhé?",
-   "collocations": [
-    "agree on a plan",
-    "agree on the scope",
-    "agree on a deadline"
-   ]
-  },
-  {
-   "w": "That works for me",
-   "pos": "sentence pattern",
-   "ipa": "/ðæt wɜːrks fər mi/",
-   "vi": "vậy được, mình đồng ý",
-   "explain": "Câu ngắn để đồng ý với một đề xuất.",
-   "example": "Moving the demo to Friday? That works for me.",
-   "exampleVi": "Dời buổi demo sang thứ Sáu à? Vậy được.",
-   "collocations": [
-    "works for me",
-    "if that works for you",
-    "that should work"
+    "day-to-day work",
+    "on a daily basis",
+    "day-to-day tasks"
    ]
   },
   {
    "w": "touch base",
-   "pos": "phrasal verb",
-   "ipa": "/ˌtʌtʃ ˈbeɪs/",
-   "vi": "trao đổi lại, liên lạc lại",
-   "explain": "Gặp hoặc nói chuyện ngắn để cập nhật tình hình.",
-   "example": "I'll touch base with the designers after lunch.",
-   "exampleVi": "Mình sẽ trao đổi lại với bên thiết kế sau bữa trưa.",
+   "pos": "idiom",
+   "ipa": "/tʌtʃ beɪs/",
+   "vi": "trao đổi lại nhanh",
+   "explain": "Liên lạc ngắn để cập nhật tình hình; cách nói công sở thân mật.",
+   "example": "Let's touch base next week and see how noisy it is.",
+   "exampleVi": "Tuần sau mình trao đổi lại xem nó có báo lỗi nhiều quá không nhé.",
    "collocations": [
-    "touch base next week",
-    "touch base with someone",
-    "touch base briefly"
+    "touch base with",
+    "let's touch base later",
+    "check in"
    ]
   }
  ],

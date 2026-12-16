@@ -97,129 +97,179 @@
  ],
  "vocab": [
   {
-   "w": "What day is it today?",
-   "pos": "phrase",
-   "ipa": "/ˌwʌt ˈdeɪ ɪz ɪt təˈdeɪ/",
+   "w": "date",
+   "pos": "noun",
+   "ipa": "/deɪt/",
+   "vi": "ngày (trong tháng)",
+   "explain": "Ở đây chỉ ngày tháng trên lịch; \"date\" còn có nghĩa là buổi hẹn hò.",
+   "example": "What's the date today?",
+   "exampleVi": "Hôm nay là ngày bao nhiêu?",
+   "collocations": [
+    "the date today",
+    "a date of birth",
+    "save the date"
+   ]
+  },
+  {
+   "w": "weekend",
+   "pos": "noun",
+   "ipa": "/ˈwiːkend/",
+   "vi": "cuối tuần",
+   "explain": "Người Mỹ nói \"on the weekend\", người Anh nói \"at the weekend\".",
+   "example": "So the weekend starts tomorrow.",
+   "exampleVi": "Vậy là ngày mai bắt đầu cuối tuần.",
+   "collocations": [
+    "this weekend",
+    "on the weekend",
+    "a long weekend"
+   ]
+  },
+  {
+   "w": "plans",
+   "pos": "noun",
+   "ipa": "/plænz/",
+   "vi": "kế hoạch, dự định",
+   "explain": "Thường ở số nhiều khi hỏi lịch hẹn: \"Do you have plans?\" (có hẹn gì chưa).",
+   "example": "Do you have plans?",
+   "exampleVi": "Bạn có kế hoạch gì không?",
+   "collocations": [
+    "make plans",
+    "weekend plans",
+    "have plans"
+   ]
+  },
+  {
+   "w": "beach",
+   "pos": "noun",
+   "ipa": "/biːtʃ/",
+   "vi": "bãi biển",
+   "explain": "\"Go to the beach\" là đi biển; chú ý nguyên âm dài /iː/.",
+   "example": "We're going to the beach for the day.",
+   "exampleVi": "Tụi mình sẽ đi biển cả ngày.",
+   "collocations": [
+    "go to the beach",
+    "on the beach",
+    "a beach trip"
+   ]
+  },
+  {
+   "w": "rest",
+   "pos": "verb",
+   "ipa": "/rest/",
+   "vi": "nghỉ ngơi",
+   "explain": "Động từ nghỉ cho lại sức; danh từ \"the rest\" lại có nghĩa là \"phần còn lại\".",
+   "example": "I need to rest.",
+   "exampleVi": "Mình cần nghỉ ngơi.",
+   "collocations": [
+    "need to rest",
+    "get some rest",
+    "rest at home"
+   ]
+  },
+  {
+   "w": "dinner",
+   "pos": "noun",
+   "ipa": "/ˈdɪnər/",
+   "vi": "bữa tối",
+   "explain": "\"Have dinner\" là ăn tối; \"a small dinner\" là một bữa tối nhỏ mời bạn bè.",
+   "example": "I'm having a small dinner.",
+   "exampleVi": "Mình tổ chức một bữa tối nhỏ.",
+   "collocations": [
+    "have dinner",
+    "a small dinner",
+    "dinner party"
+   ]
+  },
+  {
+   "w": "What day is it today",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt ˈdeɪ ɪz ɪt təˈdeɪ/",
    "vi": "Hôm nay là thứ mấy?",
-   "explain": "Hỏi thứ trong tuần (khác với hỏi ngày tháng).",
-   "example": "I'm so tired. What day is it today? Thursday?",
-   "exampleVi": "Mình mệt quá. Hôm nay thứ mấy rồi? Thứ Năm à?",
+   "explain": "Hỏi thứ trong tuần; để hỏi ngày tháng dùng \"What's the date today?\".",
+   "example": "What day is it today, Peter?",
+   "exampleVi": "Hôm nay là thứ mấy, Peter?",
    "collocations": [
-    "What day is it today?",
-    "It's Monday",
-    "on Fridays"
+    "It's Friday",
+    "What's the date today?"
    ]
   },
   {
-   "w": "What's the date today?",
+   "w": "the twelfth of June",
    "pos": "phrase",
-   "ipa": "/ˌwʌts ðə ˈdeɪt təˈdeɪ/",
-   "vi": "Hôm nay là ngày bao nhiêu?",
-   "explain": "Hỏi ngày tháng, thường để ghi giấy tờ hoặc nhớ lịch.",
-   "example": "I need to sign this. What's the date today?",
-   "exampleVi": "Mình cần ký cái này. Hôm nay ngày bao nhiêu nhỉ?",
+   "ipa": "/ðə ˈtwelfθ əv ˈdʒuːn/",
+   "vi": "ngày mười hai tháng Sáu",
+   "explain": "Đọc ngày bằng số thứ tự; người Mỹ hay nói \"June twelfth\".",
+   "example": "It's the twelfth of June.",
+   "exampleVi": "Hôm nay là ngày mười hai tháng Sáu.",
    "collocations": [
-    "What's the date today?",
-    "the twelfth of June",
-    "today's date"
-   ]
-  },
-  {
-   "w": "Do you have plans?",
-   "pos": "phrase",
-   "ipa": "/də juː hæv ˈplænz/",
-   "vi": "Bạn có kế hoạch gì không?",
-   "explain": "Câu hỏi về dự định, thường trước khi rủ ai đó đi chơi.",
-   "example": "Do you have plans tonight? Let's get dinner.",
-   "exampleVi": "Tối nay bạn có kế hoạch gì không? Đi ăn tối đi.",
-   "collocations": [
-    "Do you have plans?",
-    "plans for the weekend",
-    "make plans"
+    "June twelfth",
+    "the first of May"
    ]
   },
   {
    "w": "I'm meeting my friends",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/aɪm ˈmiːtɪŋ maɪ ˈfrendz/",
    "vi": "mình sẽ gặp bạn bè",
-   "explain": "Dùng thì hiện tại tiếp diễn để nói về kế hoạch đã hẹn trước.",
-   "example": "Not tonight, sorry. I'm meeting my friends at the mall.",
-   "exampleVi": "Tối nay không được, xin lỗi. Mình hẹn gặp bạn bè ở trung tâm thương mại.",
+   "explain": "Thì hiện tại tiếp diễn dùng cho kế hoạch đã sắp xếp trong tương lai gần.",
+   "example": "On Saturday, I'm meeting my friends.",
+   "exampleVi": "Vào thứ Bảy, mình sẽ gặp bạn bè.",
    "collocations": [
-    "I'm meeting my friends",
-    "meet up with friends",
-    "I'm seeing a friend"
+    "I'm staying at home",
+    "I'm having a dinner"
    ]
   },
   {
-   "w": "for the day",
-   "pos": "phrase",
-   "ipa": "/fɔːr ðə ˈdeɪ/",
-   "vi": "trong một ngày, cả ngày",
-   "explain": "Đi đâu đó và về trong ngày, không ở lại qua đêm.",
-   "example": "We're driving to the mountains for the day.",
-   "exampleVi": "Tụi mình lái xe lên núi chơi trong ngày.",
+   "w": "staying at home",
+   "pos": "collocation",
+   "ipa": "/ˈsteɪɪŋ ət ˈhoʊm/",
+   "vi": "ở nhà",
+   "explain": "\"Stay at home\" là ở nhà, không đi đâu; người Mỹ cũng hay nói \"stay home\".",
+   "example": "I'm staying at home.",
+   "exampleVi": "Mình sẽ ở nhà.",
    "collocations": [
-    "go somewhere for the day",
-    "for the weekend",
-    "a day trip"
-   ]
-  },
-  {
-   "w": "I need to rest",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈniːd tə ˈrest/",
-   "vi": "Mình cần nghỉ ngơi",
-   "explain": "Nói rằng mình mệt và cần thời gian nghỉ.",
-   "example": "I worked all week. I need to rest this weekend.",
-   "exampleVi": "Mình làm cả tuần rồi. Cuối tuần này mình cần nghỉ ngơi.",
-   "collocations": [
-    "I need to rest",
-    "get some rest",
-    "take a rest"
+    "stay home",
+    "stay in",
+    "stay at a hotel"
    ]
   },
   {
    "w": "by the way",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˌbaɪ ðə ˈweɪ/",
    "vi": "nhân tiện, à mà",
-   "explain": "Dùng để chuyển sang chủ đề mới hoặc nhắc thêm điều gì.",
-   "example": "By the way, did you call your mom?",
-   "exampleVi": "À mà, bạn gọi cho mẹ chưa?",
+   "explain": "Dùng để chuyển sang một chuyện khác vừa nhớ ra; viết tắt khi nhắn tin là BTW.",
+   "example": "Oh, by the way, my birthday is June twentieth.",
+   "exampleVi": "À, nhân tiện, sinh nhật mình là ngày hai mươi tháng Sáu.",
    "collocations": [
-    "Oh, by the way",
-    "by the way, …",
-    "BTW"
+    "oh, by the way",
+    "by the way, did you know"
    ]
   },
   {
    "w": "I'd love to come",
-   "pos": "phrase",
+   "pos": "response",
    "ipa": "/aɪd ˈlʌv tə ˈkʌm/",
-   "vi": "Mình rất muốn đến",
-   "explain": "Câu nhận lời mời một cách vui vẻ, lịch sự.",
-   "example": "A picnic on Sunday? I'd love to come!",
-   "exampleVi": "Đi dã ngoại Chủ nhật à? Mình rất muốn đi!",
+   "vi": "mình rất muốn đến",
+   "explain": "Cách nhận lời mời nhiệt tình và lịch sự; \"I'd love to\" cũng đủ.",
+   "example": "I'd love to come!",
+   "exampleVi": "Mình rất muốn đến!",
    "collocations": [
-    "I'd love to come",
-    "I'd love to!",
-    "Thanks for inviting me"
+    "I'd love to",
+    "I'd love to, but…"
    ]
   },
   {
    "w": "Have a great weekend",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/hæv ə ˈɡreɪt ˈwiːkend/",
-   "vi": "Cuối tuần vui vẻ",
-   "explain": "Lời chúc chia tay vào thứ Sáu hoặc trước cuối tuần.",
-   "example": "See you next week. Have a great weekend!",
-   "exampleVi": "Tuần sau gặp nhé. Cuối tuần vui vẻ!",
+   "vi": "cuối tuần vui vẻ",
+   "explain": "Lời chúc khi chia tay vào thứ Sáu, rất phổ biến ở trường và chỗ làm.",
+   "example": "Have a great weekend, Peter.",
+   "exampleVi": "Cuối tuần vui vẻ nha, Peter.",
    "collocations": [
-    "Have a great weekend!",
-    "Have a good one",
-    "You too!"
+    "have a nice weekend",
+    "enjoy your weekend"
    ]
   }
  ],

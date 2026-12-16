@@ -32,7 +32,7 @@ Có **443 bài, khoảng 11,8 giờ audio, 8.112 câu, audio tổng 255 MB**.
 | IT: 8 chủ đề (software-development, daily-communication, devops-cloud, job-interview, database-backend, cybersecurity, product-business, ai-technology) | 63 | 13–20 | Kokoro |
 | IT: java-backend (`it-java-001…130`) | 130 | 16–22 | Kokoro |
 
-- **Từ vựng:** mọi bài có đủ trường (w, pos, ipa, vi, explain, example, exampleVi, collocations), kể cả 60 bài cũ.
+- **Từ vựng (làm lại toàn bộ 443 bài, 2026-12-16/17):** mỗi bài 13–16 mục, gồm 5–8 từ đơn và 6–10 cụm từ. Đủ trường w, pos, ipa, vi, explain, example, exampleVi, collocations. `example` trích nguyên văn từ hội thoại của chính bài. Quy tắc nằm trong `tools/pipeline/WRITING_GUIDE.md` và được `tools/lint.py` kiểm.
 - **Đợt 4 (2026-12-16):** nâng cấp 96 bài cũ (giữ id), thêm 123 bài (gen-101…170, it-java-101…130, 23 bài IT chủ đề).
 - **Đợt 5 (2026-12-16):** thêm 20 bài General gen-171…190 (5 bài mỗi level), không sửa bài cũ. Kế hoạch và review ở `build_cache/audit/`, `build_cache/reviews/` (chỉ local).
 - **Giọng Edge (`edge:en-US-*`):** chỉ dùng cho 60 bài General cũ, id dạng `N-NN`.

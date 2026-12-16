@@ -102,41 +102,139 @@
  ],
  "vocab": [
   {
-   "w": "to be honest",
-   "pos": "phrase",
-   "ipa": "/tə biː ˈɑːnɪst/",
-   "vi": "thật lòng mà nói",
-   "explain": "Dùng khi nói thật cảm xúc hay ý kiến của mình, thường hơi ngại.",
-   "example": "To be honest, I didn't enjoy the movie very much.",
-   "exampleVi": "Thật lòng mà nói, mình không thích bộ phim đó lắm.",
+   "w": "nervous",
+   "pos": "adjective",
+   "ipa": "/ˈnɜːrvəs/",
+   "vi": "lo lắng, hồi hộp",
+   "explain": "Diễn tả cảm giác hồi hộp trước việc mới hay quan trọng; không mang nghĩa 'thần kinh'.",
+   "example": "I'm a bit nervous, to be honest.",
+   "exampleVi": "Thật lòng thì tôi hơi lo.",
    "collocations": [
-    "to be honest with you",
+    "a bit nervous",
+    "nervous about",
+    "feel nervous"
+   ]
+  },
+  {
+   "w": "set up",
+   "pos": "phrasal verb",
+   "ipa": "/set ˈʌp/",
+   "vi": "được cài đặt, chuẩn bị sẵn",
+   "explain": "Với máy móc nghĩa là cài đặt, thiết lập; nghĩa khác: thành lập (công ty), sắp xếp (cuộc họp).",
+   "example": "Your laptop is already set up, and here's your security badge.",
+   "exampleVi": "Máy tính xách tay đã được cài đặt sẵn, và đây là thẻ ra vào của anh.",
+   "collocations": [
+    "set up a laptop",
+    "set up a meeting",
+    "set up an account"
+   ]
+  },
+  {
+   "w": "badge",
+   "pos": "noun",
+   "ipa": "/bædʒ/",
+   "vi": "thẻ ra vào, thẻ nhân viên",
+   "explain": "Thẻ đeo hoặc quẹt để vào tòa nhà công ty; nghĩa khác là huy hiệu.",
+   "example": "Do I need the badge to get into the building?",
+   "exampleVi": "Tôi cần thẻ này để vào tòa nhà à?",
+   "collocations": [
+    "security badge",
+    "ID badge",
+    "name badge"
+   ]
+  },
+  {
+   "w": "tap",
+   "pos": "verb",
+   "ipa": "/tæp/",
+   "vi": "chạm, quẹt (thẻ)",
+   "explain": "Chạm nhẹ thẻ hoặc ngón tay vào máy đọc, màn hình; cũng dùng cho thanh toán không tiếp xúc.",
+   "example": "Yes, you tap it at the main entrance and in the elevator.",
+   "exampleVi": "Đúng, anh quẹt thẻ ở cửa chính và trong thang máy.",
+   "collocations": [
+    "tap your card",
+    "tap the screen",
+    "tap to pay"
+   ]
+  },
+  {
+   "w": "entrance",
+   "pos": "noun",
+   "ipa": "/ˈentrəns/",
+   "vi": "lối vào, cửa",
+   "explain": "Chỗ đi vào tòa nhà; đối nghĩa là 'exit'.",
+   "example": "Yes, you tap it at the main entrance and in the elevator.",
+   "exampleVi": "Đúng, anh quẹt thẻ ở cửa chính và trong thang máy.",
+   "collocations": [
+    "main entrance",
+    "side entrance",
+    "at the entrance"
+   ]
+  },
+  {
+   "w": "report",
+   "pos": "verb",
+   "ipa": "/rɪˈpɔːrt/",
+   "vi": "báo (cho ai biết)",
+   "explain": "Báo chính thức việc mất mát, sự cố cho người có trách nhiệm; danh từ là bản báo cáo.",
+   "example": "If you lose it, report it to me straight away.",
+   "exampleVi": "Nếu làm mất thì báo tôi ngay nhé.",
+   "collocations": [
+    "report a problem",
+    "report it to",
+    "report a lost card"
+   ]
+  },
+  {
+   "w": "paperwork",
+   "pos": "noun",
+   "ipa": "/ˈpeɪpərwɜːrk/",
+   "vi": "giấy tờ, thủ tục giấy tờ",
+   "explain": "Danh từ không đếm được chỉ các giấy tờ phải điền, ký (không nói 'a paperwork').",
+   "example": "Just some paperwork and a short online safety course.",
+   "exampleVi": "Chỉ một ít giấy tờ và một khóa học an toàn ngắn trên mạng.",
+   "collocations": [
+    "do the paperwork",
+    "fill in paperwork",
+    "a lot of paperwork"
+   ]
+  },
+  {
+   "w": "to be honest",
+   "pos": "expression",
+   "ipa": "/tə bi ˈɑːnɪst/",
+   "vi": "thật lòng mà nói",
+   "explain": "Thêm vào đầu hoặc cuối câu khi nói thật cảm xúc hay ý kiến của mình.",
+   "example": "I'm a bit nervous, to be honest.",
+   "exampleVi": "Thật lòng thì tôi hơi lo.",
+   "collocations": [
     "honestly",
-    "to tell the truth"
+    "to tell the truth",
+    "to be fair"
    ]
   },
   {
    "w": "show you around",
    "pos": "phrasal verb",
    "ipa": "/ʃoʊ juː əˈraʊnd/",
-   "vi": "dẫn bạn đi tham quan",
-   "explain": "Dẫn ai đó đi xem một nơi họ chưa quen.",
-   "example": "When you visit, I'll show you around my neighborhood.",
-   "exampleVi": "Khi bạn đến chơi, mình sẽ dẫn bạn đi một vòng khu mình ở.",
+   "vi": "dẫn anh/chị đi tham quan",
+   "explain": "Dẫn người mới đi xem một nơi (văn phòng, nhà, thành phố).",
+   "example": "Let me show you around.",
+   "exampleVi": "Để tôi dẫn anh đi tham quan.",
    "collocations": [
     "show someone around the office",
-    "show you around town",
-    "give you a tour"
+    "give someone a tour",
+    "let me show you"
    ]
   },
   {
    "w": "show you the ropes",
    "pos": "idiom",
-   "ipa": "/ˈʃoʊ juː ðə ˈroʊps/",
+   "ipa": "/ʃoʊ juː ðə ˈroʊps/",
    "vi": "chỉ cho bạn cách làm việc",
-   "explain": "Hướng dẫn người mới những việc cơ bản của công việc.",
-   "example": "Don't worry about the new software. Kim will show you the ropes.",
-   "exampleVi": "Đừng lo về phần mềm mới. Kim sẽ chỉ cho bạn cách dùng.",
+   "explain": "Thành ngữ: hướng dẫn người mới những việc cơ bản; 'learn the ropes' là học việc.",
+   "example": "Priya will train you this week, and she'll show you the ropes.",
+   "exampleVi": "Priya sẽ hướng dẫn anh tuần này, và cô ấy sẽ chỉ anh cách làm việc.",
    "collocations": [
     "learn the ropes",
     "know the ropes",
@@ -145,72 +243,72 @@
   },
   {
    "w": "Good to know",
-   "pos": "expression",
+   "pos": "response",
    "ipa": "/ˈɡʊd tə ˌnoʊ/",
    "vi": "biết vậy thì tốt",
-   "explain": "Phản hồi ngắn khi nhận được thông tin hữu ích.",
-   "example": "\"The printer on this floor is broken.\" \"Good to know. I'll use the one upstairs.\"",
-   "exampleVi": "\"Máy in tầng này hỏng rồi.\" \"Biết vậy thì tốt. Mình sẽ dùng máy ở tầng trên.\"",
+   "explain": "Đáp lại ngắn gọn khi nhận được thông tin hữu ích.",
+   "example": "Good to know.",
+   "exampleVi": "Biết vậy thì tốt.",
    "collocations": [
     "that's good to know",
-    "nice to know",
-    "good to hear"
+    "thanks for letting me know",
+    "noted"
    ]
   },
   {
    "w": "You're welcome to join us",
    "pos": "expression",
    "ipa": "/jʊr ˈwelkəm tə dʒɔɪn ʌs/",
-   "vi": "bạn cứ đi cùng chúng tôi nhé",
-   "explain": "Lời mời thân thiện, cho thấy người kia được chào đón.",
-   "example": "We're going hiking on Sunday. You're welcome to join us if you're free.",
-   "exampleVi": "Chủ nhật tụi mình đi leo núi. Nếu rảnh thì bạn cứ đi cùng nhé.",
+   "vi": "anh/chị cứ đi cùng chúng tôi nhé",
+   "explain": "Lời mời thân thiện, không ép buộc; 'be welcome to + V' là cứ tự nhiên làm gì.",
+   "example": "You're welcome to join us today.",
+   "exampleVi": "Hôm nay anh cứ đi cùng nhé.",
    "collocations": [
     "you're welcome to stay",
-    "feel free to join us",
-    "you're welcome to come along"
+    "feel free to join",
+    "join us for lunch"
+   ]
+  },
+  {
+   "w": "I'd love to",
+   "pos": "response",
+   "ipa": "/aɪd ˈlʌv tuː/",
+   "vi": "rất sẵn lòng",
+   "explain": "Nhận lời mời một cách nhiệt tình; từ chối lịch sự: 'I'd love to, but...'.",
+   "example": "I'd love to.",
+   "exampleVi": "Rất sẵn lòng.",
+   "collocations": [
+    "I'd love to, but",
+    "sounds great",
+    "count me in"
    ]
   },
   {
    "w": "Take your time",
    "pos": "expression",
-   "ipa": "/ˌteɪk jʊr ˈtaɪm/",
+   "ipa": "/teɪk jʊr ˈtaɪm/",
    "vi": "cứ thong thả",
-   "explain": "Bảo người khác không cần vội.",
-   "example": "Take your time with the form. We don't need it until Friday.",
-   "exampleVi": "Cứ thong thả điền mẫu đơn. Đến thứ Sáu chúng tôi mới cần.",
+   "explain": "Nói khi muốn người khác không cần vội; hay đi với 'there's no rush'.",
+   "example": "Take your time, there's no rush.",
+   "exampleVi": "Cứ thong thả, không gấp đâu.",
    "collocations": [
-    "take your time, there's no rush",
+    "there's no rush",
     "no hurry",
-    "whenever you're ready"
+    "take your time with it"
    ]
   },
   {
    "w": "just down the hall",
    "pos": "phrase",
-   "ipa": "/ˌdʒʌst ˌdaʊn ðə ˈhɔːl/",
+   "ipa": "/dʒʌst daʊn ðə ˈhɔːl/",
    "vi": "ngay cuối hành lang",
-   "explain": "Chỉ một chỗ rất gần, đi dọc hành lang là tới.",
-   "example": "The restroom is just down the hall, on the left.",
-   "exampleVi": "Nhà vệ sinh ở ngay cuối hành lang, bên trái.",
+   "explain": "Chỉ đường trong tòa nhà: ở gần, đi dọc hành lang là tới.",
+   "example": "If you have any questions, my office is just down the hall.",
+   "exampleVi": "Nếu có thắc mắc gì, phòng tôi ở ngay cuối hành lang.",
    "collocations": [
-    "just around the corner",
-    "down the hall on the right",
-    "just down the street"
-   ]
-  },
-  {
-   "w": "I'd love to",
-   "pos": "expression",
-   "ipa": "/aɪd ˈlʌv tuː/",
-   "vi": "rất sẵn lòng",
-   "explain": "Cách nhận lời mời một cách nhiệt tình.",
-   "example": "\"Do you want to come to dinner on Saturday?\" \"I'd love to!\"",
-   "exampleVi": "\"Thứ Bảy bạn đến ăn tối không?\" \"Rất sẵn lòng!\"",
-   "collocations": [
-    "I'd love to, but…",
-    "I'd love that",
-    "sure, why not"
+    "down the street",
+    "around the corner",
+    "at the end of the hall"
    ]
   }
  ],

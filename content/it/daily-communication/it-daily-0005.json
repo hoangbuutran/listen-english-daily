@@ -128,59 +128,31 @@
  ],
  "vocab": [
   {
-   "w": "sorry to bother you",
-   "pos": "phrase",
-   "ipa": "/ˈsɑːri tə ˈbɑːðər juː/",
-   "vi": "xin lỗi đã làm phiền",
-   "explain": "Câu mở đầu lịch sự khi bạn muốn nhờ ai đó đang bận.",
-   "example": "Sorry to bother you, but the build is failing again.",
-   "exampleVi": "Xin lỗi làm phiền bạn, nhưng build lại bị lỗi nữa rồi.",
+   "w": "error",
+   "pos": "noun",
+   "ipa": "/ˈerər/",
+   "vi": "lỗi",
+   "explain": "Dùng cho lỗi báo ra từ chương trình, API; 'return an error' = trả về lỗi, 'error message' = thông báo lỗi.",
+   "example": "The API keeps returning an error.",
+   "exampleVi": "API cứ trả về lỗi hoài.",
    "collocations": [
-    "sorry to bother you, but…",
-    "sorry to bother you again",
-    "I hate to bother you"
+    "return an error",
+    "error message",
+    "get an error"
    ]
   },
   {
-   "w": "Do you have a minute?",
-   "pos": "question",
-   "ipa": "/duː juː ˌhæv ə ˈmɪnɪt/",
-   "vi": "Bạn rảnh một chút không?",
-   "explain": "Câu hỏi lịch sự trước khi nhờ ai đó giúp hoặc hỏi chuyện.",
-   "example": "Hi Anna, do you have a minute? I have a quick question.",
-   "exampleVi": "Chào Anna, bạn rảnh một chút không? Mình có câu hỏi nhanh.",
+   "w": "token",
+   "pos": "noun",
+   "ipa": "/ˈtoʊkən/",
+   "vi": "token (mã để xác thực khi gọi API)",
+   "explain": "Chuỗi mã chứng minh bạn được phép gọi API; token sai hoặc hết hạn thường gây lỗi 401.",
+   "example": "That usually means your token is wrong or too old.",
+   "exampleVi": "Lỗi đó thường là do token của bạn bị sai hoặc cũ quá rồi.",
    "collocations": [
-    "Have you got a minute?",
-    "Do you have a sec?",
-    "Is now a good time?"
-   ]
-  },
-  {
-   "w": "What's up?",
-   "pos": "phrase",
-   "ipa": "/wʌts ˈʌp/",
-   "vi": "có chuyện gì vậy?",
-   "explain": "Cách hỏi thân mật khi ai đó gọi hoặc nhắn tin cho bạn.",
-   "example": "Hey Tom, what's up? You look worried.",
-   "exampleVi": "Này Tom, có chuyện gì vậy? Trông bạn lo lắng quá.",
-   "collocations": [
-    "Hey, what's up?",
-    "So, what's up?",
-    "What's up with the server?"
-   ]
-  },
-  {
-   "w": "I'm stuck on",
-   "pos": "sentence pattern",
-   "ipa": "/aɪm ˈstʌk ɑːn/",
-   "vi": "Mình đang bị kẹt ở…",
-   "explain": "Cách nói mình không làm tiếp được một phần việc nào đó và cần giúp.",
-   "example": "I'm stuck on this test. It fails, and I don't know why.",
-   "exampleVi": "Mình đang kẹt ở test này. Nó fail mà mình không biết tại sao.",
-   "collocations": [
-    "get stuck",
-    "stuck on a bug",
-    "I'm stuck with…"
+    "access token",
+    "a new token",
+    "the token expired"
    ]
   },
   {
@@ -188,69 +160,181 @@
    "pos": "verb",
    "ipa": "/ɪkˈspaɪər/",
    "vi": "hết hạn",
-   "explain": "Không còn dùng được nữa sau một khoảng thời gian nhất định.",
-   "example": "Your password will expire in three days, so please change it.",
-   "exampleVi": "Mật khẩu của bạn sẽ hết hạn sau ba ngày, nên hãy đổi nó nhé.",
+   "explain": "Dùng cho token, mật khẩu, thẻ; 'expire after + thời gian'. Danh từ 'expiry'.",
+   "example": "Ah, those tokens expire after seven days.",
+   "exampleVi": "À, mấy token đó hết hạn sau bảy ngày.",
    "collocations": [
-    "expire after a week",
-    "the link has expired",
-    "expire soon"
+    "expire after seven days",
+    "expired token",
+    "seven-day expiry"
    ]
   },
   {
-   "w": "Got it.",
-   "pos": "phrase",
-   "ipa": "/ˈɡɑːt ɪt/",
-   "vi": "hiểu rồi",
-   "explain": "Cách nói ngắn, tự nhiên để cho biết bạn đã hiểu.",
-   "example": "Got it. I'll send you the file after lunch.",
-   "exampleVi": "Hiểu rồi. Mình sẽ gửi bạn file sau bữa trưa.",
+   "w": "create",
+   "pos": "verb",
+   "ipa": "/kriˈeɪt/",
+   "vi": "tạo (mới)",
+   "explain": "Dùng cho tạo tài khoản, file, token…; trang trọng hơn 'make'.",
+   "example": "Log in to staging and create one on the settings page.",
+   "exampleVi": "Bạn đăng nhập vào staging rồi tạo token mới ở trang settings.",
    "collocations": [
-    "OK, got it",
-    "Got it, thanks",
-    "I think I've got it"
+    "create a token",
+    "create an account",
+    "create a new file"
+   ]
+  },
+  {
+   "w": "post",
+   "pos": "verb",
+   "ipa": "/poʊst/",
+   "vi": "đăng (lên kênh chat, diễn đàn)",
+   "explain": "'post in a channel' = đăng tin trong kênh chat chung; danh từ 'a post'.",
+   "example": "Next time, you can post in the team channel too.",
+   "exampleVi": "Lần sau bạn cũng có thể đăng lên channel của team nữa.",
+   "collocations": [
+    "post in the channel",
+    "post a question",
+    "post an update"
+   ]
+  },
+  {
+   "w": "directly",
+   "pos": "adverb",
+   "ipa": "/dəˈrektli/",
+   "vi": "trực tiếp, riêng (không qua kênh chung)",
+   "explain": "'message someone directly' = nhắn riêng (DM); nghĩa chung là trực tiếp, thẳng.",
+   "example": "Is it a problem to message you directly?",
+   "exampleVi": "Nhắn riêng cho bạn có sao không?",
+   "collocations": [
+    "message directly",
+    "talk to him directly",
+    "direct message"
+   ]
+  },
+  {
+   "w": "reply",
+   "pos": "verb",
+   "ipa": "/rɪˈplaɪ/",
+   "vi": "trả lời",
+   "explain": "'reply to a message' = trả lời tin nhắn; 'reply in a thread' = trả lời trong luồng để kênh gọn.",
+   "example": "And please reply in a thread to keep the channel clean.",
+   "exampleVi": "Với lại nhớ trả lời trong thread để channel gọn gàng nha.",
+   "collocations": [
+    "reply in a thread",
+    "reply to an email",
+    "reply all"
+   ]
+  },
+  {
+   "w": "sorry to bother you",
+   "pos": "expression",
+   "ipa": "/ˌsɑːri tə ˈbɑːðər juː/",
+   "vi": "xin lỗi làm phiền bạn",
+   "explain": "Câu mở đầu lịch sự khi nhờ ai giúp lúc họ đang bận.",
+   "example": "Hi Jake, sorry to bother you.",
+   "exampleVi": "Chào Jake, xin lỗi làm phiền bạn.",
+   "collocations": [
+    "Sorry to bother you",
+    "Sorry to interrupt",
+    "I hope I'm not bothering you"
+   ]
+  },
+  {
+   "w": "Do you have a minute?",
+   "pos": "sentence pattern",
+   "ipa": "/duː juː ˌhæv ə ˈmɪnɪt/",
+   "vi": "bạn rảnh một chút không?",
+   "explain": "Câu hỏi lịch sự trước khi nhờ việc ngắn; thân mật hơn là 'Got a sec?'.",
+   "example": "Do you have a minute?",
+   "exampleVi": "Bạn rảnh một chút không?",
+   "collocations": [
+    "Do you have a sec?",
+    "Got a minute?",
+    "Are you free now?"
+   ]
+  },
+  {
+   "w": "What's up?",
+   "pos": "response",
+   "ipa": "/ˌwʌts ˈʌp/",
+   "vi": "có chuyện gì vậy?",
+   "explain": "Câu hỏi thân mật khi ai đó gọi mình; cũng là lời chào kiểu 'Khỏe không?'.",
+   "example": "What's up?",
+   "exampleVi": "Có chuyện gì vậy?",
+   "collocations": [
+    "What's up?",
+    "What's going on?",
+    "What's the problem?"
+   ]
+  },
+  {
+   "w": "I'm stuck on",
+   "pos": "sentence pattern",
+   "ipa": "/aɪm ˈstʌk ɑːn/",
+   "vi": "mình đang bị kẹt ở…",
+   "explain": "Mẫu câu báo đang gặp khó, không làm tiếp được; 'stuck on + việc/chỗ'.",
+   "example": "I'm stuck on the profile page.",
+   "exampleVi": "Mình đang bị kẹt ở trang profile.",
+   "collocations": [
+    "stuck on a bug",
+    "I'm stuck",
+    "get unstuck"
+   ]
+  },
+  {
+   "w": "Log in to",
+   "pos": "phrasal verb",
+   "ipa": "/ˌlɔːɡ ˈɪn tuː/",
+   "vi": "đăng nhập vào",
+   "explain": "Động từ viết rời 'log in', danh từ viết liền 'login'; trái nghĩa 'log out'.",
+   "example": "Log in to staging and create one on the settings page.",
+   "exampleVi": "Bạn đăng nhập vào staging rồi tạo token mới ở trang settings.",
+   "collocations": [
+    "log in to the system",
+    "log out",
+    "login page"
    ]
   },
   {
    "w": "Not at all",
-   "pos": "expression",
+   "pos": "response",
    "ipa": "/ˌnɑːt ət ˈɔːl/",
-   "vi": "Không sao đâu / Không hề",
-   "explain": "Câu trả lời lịch sự khi ai đó hỏi mình có phiền không.",
-   "example": "Do you mind if I sit here? — Not at all.",
-   "exampleVi": "Mình ngồi đây có phiền bạn không? — Không sao đâu.",
+   "vi": "không sao đâu, không hề",
+   "explain": "Câu đáp khi người khác hỏi có làm phiền/có sao không; cũng dùng để đáp lời cảm ơn.",
+   "example": "Not at all.",
+   "exampleVi": "Không sao đâu.",
    "collocations": [
-    "Not at all, go ahead",
-    "No problem at all",
-    "Not a problem"
+    "Not at all",
+    "No problem",
+    "Of course not"
    ]
   },
   {
-   "w": "reply in a thread",
-   "pos": "verb phrase",
-   "ipa": "/rɪˈplaɪ ɪn ə ˈθred/",
-   "vi": "trả lời trong thread",
-   "explain": "Trên Slack hoặc Teams, trả lời ngay dưới tin nhắn gốc để cuộc trao đổi không làm rối kênh chung.",
-   "example": "Please reply in a thread, so we can find the answer later.",
-   "exampleVi": "Mọi người trả lời trong thread nhé, để sau này dễ tìm câu trả lời.",
+   "w": "Good idea",
+   "pos": "response",
+   "ipa": "/ˌɡʊd aɪˈdiːə/",
+   "vi": "ý hay đó",
+   "explain": "Câu đáp đồng ý với một đề xuất của người khác.",
+   "example": "Good idea.",
+   "exampleVi": "Ý hay đó.",
    "collocations": [
-    "start a thread",
-    "reply in the channel",
-    "follow a thread"
+    "That's a good idea",
+    "Great idea",
+    "Good thinking"
    ]
   },
   {
-   "w": "keep the channel clean",
-   "pos": "verb phrase",
-   "ipa": "/ˌkiːp ðə ˈtʃænəl ˈkliːn/",
-   "vi": "giữ channel gọn gàng",
-   "explain": "Ý nói không để quá nhiều tin nhắn lẻ tẻ trong kênh chung, để ai cũng dễ theo dõi.",
-   "example": "We use threads to keep the channel clean.",
-   "exampleVi": "Tụi mình dùng thread để giữ channel gọn gàng.",
+   "w": "Will do",
+   "pos": "response",
+   "ipa": "/ˌwɪl ˈduː/",
+   "vi": "ok, mình sẽ làm",
+   "explain": "Câu đáp ngắn khi nhận lời làm theo một lời nhắc/yêu cầu; rất phổ biến trong chat công việc.",
+   "example": "Will do.",
+   "exampleVi": "OK, mình nhớ rồi.",
    "collocations": [
-    "keep it short",
-    "a busy channel",
-    "keep things tidy"
+    "Will do",
+    "Sure thing",
+    "I'll do that"
    ]
   }
  ],

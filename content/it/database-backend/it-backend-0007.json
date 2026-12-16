@@ -128,115 +128,185 @@
  ],
  "vocab": [
   {
-   "w": "in your own words",
-   "pos": "phrase",
-   "ipa": "/ɪn jʊr oʊn wɜːrdz/",
-   "vi": "bằng lời của chính bạn",
-   "explain": "Tự diễn đạt lại ý của mình thay vì đọc từ tài liệu.",
-   "example": "Can you explain the bug in your own words, without the stack trace?",
-   "exampleVi": "Bạn giải thích lỗi bằng lời của mình được không, đừng đọc stack trace?",
+   "w": "boundaries",
+   "pos": "noun",
+   "ipa": "/ˈbaʊndəriz/",
+   "vi": "ranh giới (giữa các phần của hệ thống)",
+   "explain": "Trong kiến trúc phần mềm là đường chia trách nhiệm giữa các module/service; đời thường còn là giới hạn cá nhân.",
+   "example": "I'm against splitting the system before we know where the boundaries are.",
+   "exampleVi": "Tôi phản đối việc tách hệ thống khi chưa biết ranh giới nằm ở đâu.",
    "collocations": [
-    "explain in your own words",
-    "describe it in your own words",
-    "put it in your own words"
+    "service boundaries",
+    "draw the boundaries",
+    "clear boundaries"
    ]
   },
   {
-   "w": "distributed monolith",
-   "pos": "noun phrase",
-   "ipa": "/dɪˈstrɪbjuːtɪd ˈmɑːnəlɪθ/",
-   "vi": "monolith phân tán",
-   "explain": "Hệ thống bị chia thành nhiều service nhưng vẫn phụ thuộc chặt vào nhau, nên mang nhược điểm của cả hai kiểu.",
-   "example": "If every release needs all ten services deployed together, you have a distributed monolith.",
-   "exampleVi": "Nếu lần release nào cũng phải deploy cả mười service cùng lúc thì bạn đang có một monolith phân tán.",
+   "w": "negotiation",
+   "pos": "noun",
+   "ipa": "/nɪˌɡoʊʃiˈeɪʃən/",
+   "vi": "cuộc thương lượng, mặc cả",
+   "explain": "Ở đây dùng hài hước: mỗi lần release phải giành nhau thứ tự merge như đàm phán.",
+   "example": "Four teams share one codebase, and every release turns into a negotiation over who gets to merge first.",
+   "exampleVi": "Bốn team dùng chung một codebase, và lần release nào cũng thành một cuộc mặc cả xem ai được merge trước.",
    "collocations": [
-    "end up with a distributed monolith",
-    "avoid a distributed monolith",
-    "turn into a distributed monolith"
+    "salary negotiation",
+    "a negotiation over",
+    "open to negotiation"
    ]
   },
   {
-   "w": "at a price",
-   "pos": "phrase",
-   "ipa": "/æt ə praɪs/",
-   "vi": "phải trả giá",
-   "explain": "Đạt được điều gì đó nhưng kèm theo chi phí hoặc bất lợi.",
-   "example": "Strong consistency comes at a price: higher latency.",
-   "exampleVi": "Tính nhất quán mạnh phải trả giá bằng độ trễ cao hơn.",
+   "w": "ownership",
+   "pos": "noun",
+   "ipa": "/ˈoʊnərʃɪp/",
+   "vi": "quyền sở hữu, trách nhiệm (với một phần code)",
+   "explain": "Ở chỗ làm, \"ownership\" là ai chịu trách nhiệm chính; \"take ownership\" là chủ động nhận trách nhiệm.",
+   "example": "Agreed, but that's mostly a deployment and ownership problem.",
+   "exampleVi": "Đồng ý, nhưng đó chủ yếu là vấn đề về deploy và quyền sở hữu code.",
    "collocations": [
-    "come at a price",
-    "at a high price",
-    "at a price we can afford"
+    "take ownership",
+    "code ownership",
+    "clear ownership"
    ]
   },
   {
-   "w": "time out",
-   "pos": "phrasal verb",
-   "ipa": "/taɪm ˈaʊt/",
-   "vi": "hết thời gian chờ, bị timeout",
-   "explain": "Dừng lại vì chờ phản hồi quá lâu.",
-   "example": "Requests to the payment provider sometimes time out after thirty seconds.",
-   "exampleVi": "Request gửi tới bên cung cấp thanh toán đôi khi bị timeout sau ba mươi giây.",
+   "w": "concrete",
+   "pos": "adjective",
+   "ipa": "/ˈkɑːnkriːt/",
+   "vi": "cụ thể, rõ ràng",
+   "explain": "Trái với \"vague\" (chung chung); danh từ \"concrete\" là bê tông.",
+   "example": "I'll have to explain this to the board, so give me something concrete.",
+   "exampleVi": "Tôi sẽ phải giải thích với hội đồng quản trị, nên anh cho tôi vài điểm cụ thể.",
    "collocations": [
-    "a request times out",
-    "time out after",
-    "the connection timed out"
+    "concrete example",
+    "something concrete",
+    "concrete plan"
    ]
   },
   {
-   "w": "put up with",
-   "pos": "phrasal verb",
-   "ipa": "/pʊt ˈʌp wɪð/",
-   "vi": "chịu đựng",
-   "explain": "Chấp nhận một điều khó chịu mà không phàn nàn.",
-   "example": "We put up with slow builds for months before fixing the cache.",
-   "exampleVi": "Chúng tôi chịu đựng build chậm suốt mấy tháng rồi mới sửa cache.",
+   "w": "overhead",
+   "pos": "noun",
+   "ipa": "/ˈoʊvərhed/",
+   "vi": "chi phí phụ, gánh nặng vận hành",
+   "explain": "Công sức hoặc tài nguyên tốn thêm không trực tiếp tạo ra giá trị; trong tài chính là chi phí chung.",
+   "example": "With twelve engineers, that overhead would eat most of our time.",
+   "exampleVi": "Với mười hai kỹ sư, phần chi phí phụ đó sẽ ngốn gần hết thời gian.",
    "collocations": [
-    "put up with slow builds",
-    "put up with the noise",
-    "can't put up with it anymore"
-   ]
-  },
-  {
-   "w": "modular monolith",
-   "pos": "noun phrase",
-   "ipa": "/ˈmɑːdʒələr ˈmɑːnəlɪθ/",
-   "vi": "monolith dạng module",
-   "explain": "Một ứng dụng triển khai như một khối nhưng bên trong chia thành các module có ranh giới rõ ràng.",
-   "example": "A modular monolith is easier to split later than a tangled one.",
-   "exampleVi": "Một monolith dạng module dễ tách ra sau này hơn một monolith rối rắm.",
-   "collocations": [
-    "build a modular monolith",
-    "start with a modular monolith",
-    "a well-structured modular monolith"
+    "operational overhead",
+    "add overhead",
+    "performance overhead"
    ]
   },
   {
    "w": "enforce",
    "pos": "verb",
    "ipa": "/ɪnˈfɔːrs/",
-   "vi": "bắt buộc tuân thủ, thực thi",
-   "explain": "Làm cho một quy tắc được tuân theo, thường bằng công cụ tự động.",
-   "example": "We use a linter to enforce the naming rules.",
-   "exampleVi": "Chúng tôi dùng linter để bắt buộc tuân thủ quy tắc đặt tên.",
+   "vi": "bắt buộc tuân thủ, thực thi (quy tắc)",
+   "explain": "Dùng khi có cơ chế đảm bảo quy tắc được giữ, như test, lint, luật.",
+   "example": "How do you enforce that?",
+   "exampleVi": "Anh bắt buộc điều đó bằng cách nào?",
    "collocations": [
     "enforce a rule",
     "enforce boundaries",
-    "strictly enforce"
+    "strictly enforced"
+   ]
+  },
+  {
+   "w": "asynchronous",
+   "pos": "adjective",
+   "ipa": "/eɪˈsɪŋkrənəs/",
+   "vi": "bất đồng bộ",
+   "explain": "Xử lý không cần chờ kết quả ngay, thường qua queue; viết tắt \"async\".",
+   "example": "It's mostly asynchronous, it spikes at dinner time, and it barely touches the rest of the data.",
+   "exampleVi": "Nó chủ yếu chạy bất đồng bộ, tải tăng vọt vào giờ ăn tối, và gần như không đụng tới dữ liệu khác.",
+   "collocations": [
+    "asynchronous processing",
+    "async call",
+    "asynchronous communication"
+   ]
+  },
+  {
+   "w": "pilot",
+   "pos": "noun",
+   "ipa": "/ˈpaɪlət/",
+   "vi": "dự án thử nghiệm",
+   "explain": "Làm thử ở quy mô nhỏ trước khi áp dụng rộng; nghĩa thường là phi công.",
+   "example": "That makes it a low-risk pilot.",
+   "exampleVi": "Thế nên nó là một dự án thử nghiệm ít rủi ro.",
+   "collocations": [
+    "pilot project",
+    "run a pilot",
+    "low-risk pilot"
+   ]
+  },
+  {
+   "w": "in your own words",
+   "pos": "phrase",
+   "ipa": "/ɪn jʊr ˌoʊn ˈwɜːrdz/",
+   "vi": "theo cách anh tự nói",
+   "explain": "Yêu cầu ai đó tự diễn đạt thay vì đọc tài liệu; hay gặp trong họp và phỏng vấn.",
+   "example": "James, I've read your doc, but I want to hear it in your own words.",
+   "exampleVi": "James, tôi đọc tài liệu của anh rồi, nhưng tôi muốn nghe anh tự nói.",
+   "collocations": [
+    "in your own words",
+    "explain in your own words",
+    "put it in your own words"
+   ]
+  },
+  {
+   "w": "end up with",
+   "pos": "phrasal verb",
+   "ipa": "/ˌend ˈʌp wɪð/",
+   "vi": "rốt cuộc lại có (kết quả không mong muốn)",
+   "explain": "Nói về kết quả cuối cùng, thường là ngoài ý muốn.",
+   "example": "Get those wrong, and we end up with a distributed monolith.",
+   "exampleVi": "Xác định sai thì mình sẽ thành một cái monolith phân tán.",
+   "collocations": [
+    "end up with a mess",
+    "end up doing",
+    "end up in production"
+   ]
+  },
+  {
+   "w": "at a price",
+   "pos": "idiom",
+   "ipa": "/æt ə ˈpraɪs/",
+   "vi": "phải trả giá (đắt)",
+   "explain": "Có được nhưng tốn kém hoặc có hệ quả xấu kèm theo.",
+   "example": "Microservices would solve it, but at a price we're not ready to pay yet.",
+   "exampleVi": "Microservices sẽ giải quyết được, nhưng với cái giá mà mình chưa sẵn sàng trả.",
+   "collocations": [
+    "at a price",
+    "come at a cost",
+    "pay the price"
+   ]
+  },
+  {
+   "w": "put up with",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpʊt ˈʌp wɪð/",
+   "vi": "chịu đựng",
+   "explain": "Chấp nhận một điều khó chịu mà không phàn nàn; khẩu ngữ, rất thông dụng.",
+   "example": "I can't just tell everyone to put up with the merge queue.",
+   "exampleVi": "Tôi không thể cứ bảo mọi người chịu đựng hàng đợi merge mãi được.",
+   "collocations": [
+    "put up with noise",
+    "put up with delays",
+    "can't put up with"
    ]
   },
   {
    "w": "reach into",
    "pos": "phrasal verb",
-   "ipa": "/riːtʃ ˈɪntuː/",
-   "vi": "thò tay vào, truy cập thẳng vào",
-   "explain": "Ở đây: một phần code truy cập trực tiếp vào dữ liệu của phần khác thay vì qua interface.",
-   "example": "The billing code shouldn't reach into the user module's database.",
-   "exampleVi": "Code tính tiền không nên truy cập thẳng vào database của module người dùng.",
+   "ipa": "/ˈriːtʃ ˈɪntuː/",
+   "vi": "truy cập thẳng vào (phần của module khác)",
+   "explain": "Trong kiến trúc là đụng trực tiếp vào dữ liệu nội bộ của module khác, bỏ qua interface.",
+   "example": "If the ordering module tries to reach into the payments tables directly, the build fails.",
+   "exampleVi": "Nếu module đặt hàng cố truy cập thẳng vào các bảng của thanh toán thì build sẽ fail.",
    "collocations": [
     "reach into another module",
     "reach into the database",
-    "reach into internals"
+    "reach into your pocket"
    ]
   },
   {
@@ -244,27 +314,41 @@
    "pos": "phrase",
    "ipa": "/ˌend tə ˈend/",
    "vi": "từ đầu đến cuối, toàn bộ",
-   "explain": "Chịu trách nhiệm hoặc bao quát toàn bộ quy trình, không chỉ một phần.",
-   "example": "Our team owns the checkout flow end to end, from the UI to the database.",
-   "exampleVi": "Team chúng tôi phụ trách luồng thanh toán từ đầu đến cuối, từ giao diện đến database.",
+   "explain": "Chịu trách nhiệm trọn vẹn từ code tới vận hành; \"end-to-end test\" là test toàn luồng.",
+   "example": "When a module has a clear reason to live on its own: different scaling needs, a different release cycle, or a team that owns it end to end.",
+   "exampleVi": "Khi một module có lý do rõ ràng để đứng riêng: nhu cầu scale khác, chu kỳ release khác, hoặc có một team chịu trách nhiệm toàn bộ từ đầu đến cuối.",
    "collocations": [
-    "own something end to end",
-    "end-to-end tests",
-    "test it end to end"
+    "own it end to end",
+    "end-to-end test",
+    "end-to-end encryption"
+   ]
+  },
+  {
+   "w": "take down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌteɪk ˈdaʊn/",
+   "vi": "làm sập (hệ thống)",
+   "explain": "Làm một dịch vụ ngừng hoạt động; cũng có nghĩa là ghi chép lại hoặc gỡ bài đăng.",
+   "example": "We learn the operational side on something that won't take down ordering if it goes wrong.",
+   "exampleVi": "Mình học phần vận hành trên một thứ mà nếu có trục trặc cũng không làm sập chức năng đặt hàng.",
+   "collocations": [
+    "take down the site",
+    "take down production",
+    "take down notes"
    ]
   },
   {
    "w": "hold up",
    "pos": "phrasal verb",
-   "ipa": "/hoʊld ˈʌp/",
+   "ipa": "/ˌhoʊld ˈʌp/",
    "vi": "đứng vững, vẫn đúng",
-   "explain": "Vẫn hoạt động tốt hoặc vẫn đúng khi bị thử thách.",
-   "example": "Let's see whether the design can hold up under real traffic.",
-   "exampleVi": "Hãy xem thiết kế này có trụ được với traffic thật không.",
+   "explain": "Một thiết kế hay lập luận vẫn đúng khi bị thử thách; \"hold up\" còn có nghĩa là làm chậm trễ.",
+   "example": "And if the boundaries hold up after six months, we'll have real evidence before we pull out the next one.",
+   "exampleVi": "Và nếu sau sáu tháng các ranh giới vẫn đứng vững, mình sẽ có bằng chứng thật trước khi tách service tiếp theo.",
    "collocations": [
     "hold up under load",
     "the argument holds up",
-    "hold up well"
+    "be held up in traffic"
    ]
   }
  ],

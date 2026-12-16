@@ -135,123 +135,227 @@
  ],
  "vocab": [
   {
-   "w": "flying blind",
-   "pos": "idiom",
-   "ipa": "/ˈflaɪɪŋ blaɪnd/",
-   "vi": "làm việc mà không có thông tin, mò mẫm",
-   "explain": "Phải đưa ra quyết định hoặc xử lý sự cố khi không có dữ liệu hay công cụ để nhìn thấy chuyện gì đang xảy ra.",
-   "example": "Without metrics on the new cluster, we were flying blind for the first week.",
-   "exampleVi": "Không có metric trên cluster mới, tụi mình mò mẫm suốt tuần đầu.",
-   "collocations": [
-    "be flying blind",
-    "stop flying blind"
-   ]
-  },
-  {
-   "w": "bottleneck",
+   "w": "provider",
    "pos": "noun",
-   "ipa": "/ˈbɑːtəlnek/",
-   "vi": "điểm nghẽn",
-   "explain": "Phần chậm nhất trong một hệ thống, quyết định tốc độ của cả luồng xử lý.",
-   "example": "The database turned out to be the bottleneck, not the application code.",
-   "exampleVi": "Hóa ra điểm nghẽn là database chứ không phải code ứng dụng.",
+   "ipa": "/prəˈvaɪdər/",
+   "vi": "bên cung cấp (dịch vụ)",
+   "explain": "Công ty cung cấp dịch vụ như thanh toán, cloud, SMS; \"payment provider\" là cổng thanh toán.",
+   "example": "My guess is the payment provider.",
+   "exampleVi": "Mình đoán là bên cung cấp thanh toán.",
    "collocations": [
-    "the real bottleneck",
-    "remove a bottleneck",
-    "become a bottleneck"
+    "payment provider",
+    "cloud provider",
+    "switch providers"
    ]
   },
   {
-   "w": "where does the time go",
-   "pos": "sentence pattern",
-   "ipa": "/wer dʌz ðə taɪm ɡoʊ/",
-   "vi": "thời gian bị tiêu tốn ở đâu",
-   "explain": "Câu hỏi tự nhiên khi một tác vụ chậm mà từng phần nhìn riêng đều có vẻ nhanh.",
-   "example": "Each query takes ten milliseconds, so where does the time go in this endpoint?",
-   "exampleVi": "Mỗi câu query mất mười mili giây, vậy endpoint này tốn thời gian ở đâu?",
+   "w": "tracing",
+   "pos": "noun",
+   "ipa": "/ˈtreɪsɪŋ/",
+   "vi": "tracing (theo dấu request qua nhiều service)",
+   "explain": "Ghi lại đường đi và thời gian của một request qua các service; \"distributed tracing\" là tracing phân tán.",
+   "example": "That's what tracing is for.",
+   "exampleVi": "Tracing sinh ra là để làm việc đó.",
    "collocations": [
-    "where does all the time go",
-    "see where the time goes"
+    "distributed tracing",
+    "enable tracing",
+    "a trace ID"
    ]
   },
   {
-   "w": "push back on",
-   "pos": "phrasal verb",
-   "ipa": "/pʊʃ bæk ɑːn/",
-   "vi": "phản biện, không đồng ý",
-   "explain": "Lịch sự bày tỏ sự không đồng ý với một đề xuất và đưa ra lý do.",
-   "example": "I'd push back on the deadline; two days isn't enough for proper testing.",
-   "exampleVi": "Mình muốn phản biện về deadline; hai ngày không đủ để test cho đàng hoàng.",
+   "w": "span",
+   "pos": "noun",
+   "ipa": "/spæn/",
+   "vi": "span (một đoạn công việc trong trace)",
+   "explain": "Đơn vị trong tracing, ghi một thao tác với thời gian bắt đầu và kết thúc; nghĩa thường là khoảng, nhịp.",
+   "example": "The OpenTelemetry Java agent creates spans for HTTP calls, JDBC and the Kafka client, with no code changes.",
+   "exampleVi": "Java agent của OpenTelemetry tự tạo span cho các lời gọi HTTP, JDBC và Kafka client, không cần sửa code.",
    "collocations": [
-    "push back on a proposal",
-    "push back a little",
-    "get push-back"
+    "parent span",
+    "child spans",
+    "attention span"
    ]
   },
   {
-   "w": "trace context",
-   "pos": "noun phrase",
-   "ipa": "/treɪs ˈkɑːntekst/",
-   "vi": "ngữ cảnh trace (trace ID, span ID)",
-   "explain": "Thông tin nhận diện một trace, được truyền từ service này sang service khác để nối các span lại với nhau.",
-   "example": "The trace context was lost because the thread pool didn't propagate it.",
-   "exampleVi": "Trace context bị mất vì thread pool không truyền nó đi.",
+   "w": "context",
+   "pos": "noun",
+   "ipa": "/ˈkɑːntekst/",
+   "vi": "ngữ cảnh, context",
+   "explain": "Thông tin đi kèm để nối các phần lại với nhau, ví dụ trace ID; nghĩa chung là bối cảnh.",
+   "example": "And it carries the trace context across Kafka, through the message headers?",
+   "exampleVi": "Và nó mang trace context qua Kafka, qua header của message à?",
    "collocations": [
-    "propagate the trace context",
-    "inject the trace context"
+    "trace context",
+    "propagate context",
+    "out of context"
+   ]
+  },
+  {
+   "w": "roughly",
+   "pos": "adverb",
+   "ipa": "/ˈrʌfli/",
+   "vi": "khoảng, xấp xỉ",
+   "explain": "Dùng khi đưa con số ước lượng; tương tự \"about\", \"approximately\".",
+   "example": "Debug logs on five services would roughly triple our logging bill, and request bodies can contain card data.",
+   "exampleVi": "Bật debug log trên năm service thì tiền log tăng gần gấp ba, mà request body còn có thể chứa dữ liệu thẻ.",
+   "collocations": [
+    "roughly speaking",
+    "roughly double",
+    "roughly the same"
+   ]
+  },
+  {
+   "w": "triple",
+   "pos": "verb",
+   "ipa": "/ˈtrɪpəl/",
+   "vi": "tăng gấp ba",
+   "explain": "Tương tự \"double\" là gấp đôi; cũng là tính từ \"gấp ba\".",
+   "example": "Debug logs on five services would roughly triple our logging bill, and request bodies can contain card data.",
+   "exampleVi": "Bật debug log trên năm service thì tiền log tăng gần gấp ba, mà request body còn có thể chứa dữ liệu thẻ.",
+   "collocations": [
+    "triple the cost",
+    "double or triple",
+    "triple-check"
    ]
   },
   {
    "w": "sampling",
    "pos": "noun",
    "ipa": "/ˈsæmplɪŋ/",
-   "vi": "lấy mẫu (chỉ giữ một phần trace)",
-   "explain": "Chỉ lưu một phần dữ liệu thay vì tất cả để giảm chi phí lưu trữ.",
-   "example": "With tail sampling, the decision is made after the whole trace has finished.",
-   "exampleVi": "Với tail sampling, quyết định giữ hay bỏ được đưa ra sau khi cả trace kết thúc.",
+   "vi": "sampling (chỉ giữ lại một phần dữ liệu)",
+   "explain": "Lấy mẫu một tỉ lệ trace hay log để giảm chi phí; \"tail sampling\" là quyết định giữ sau khi trace kết thúc.",
+   "example": "It might be worth sampling in the collector instead: keep every error, everything over two seconds, and five percent of the rest.",
+   "exampleVi": "Có lẽ nên sampling ở collector thay vào đó: giữ mọi lỗi, mọi trace trên hai giây, và năm phần trăm phần còn lại.",
    "collocations": [
     "tail sampling",
-    "head sampling",
-    "a sampling rate"
+    "sampling rate",
+    "head sampling"
+   ]
+  },
+  {
+   "w": "wider",
+   "pos": "adjective",
+   "ipa": "/ˈwaɪdər/",
+   "vi": "rộng hơn",
+   "explain": "\"Go wider\" là mở rộng phạm vi áp dụng; so sánh hơn của \"wide\".",
+   "example": "Just the checkout path this week, and we look at the cost before we go any wider.",
+   "exampleVi": "Tuần này chỉ làm luồng checkout, xem chi phí rồi mới mở rộng.",
+   "collocations": [
+    "go wider",
+    "a wider rollout",
+    "the wider team"
+   ]
+  },
+  {
+   "w": "on their own",
+   "pos": "phrase",
+   "ipa": "/ɑːn ðer oʊn/",
+   "vi": "xét riêng từng cái",
+   "explain": "Một mình, tách riêng ra; cũng có nghĩa là tự làm không cần giúp.",
+   "example": "Gateway, cart, pricing and payment all look fine on their own.",
+   "exampleVi": "Gateway, cart, pricing với payment, xét riêng từng cái thì đều ổn.",
+   "collocations": [
+    "on its own",
+    "on my own",
+    "by themselves"
+   ]
+  },
+  {
+   "w": "where does the time go",
+   "pos": "sentence pattern",
+   "ipa": "/wer dʌz ðə taɪm ɡoʊ/",
+   "vi": "thời gian đi đâu hết",
+   "explain": "Câu hỏi khi phân tích hiệu năng: thời gian xử lý bị tiêu tốn ở đâu.",
+   "example": "Then where does the time go?",
+   "exampleVi": "Vậy thời gian đi đâu hết?",
+   "collocations": [
+    "where is the time spent?",
+    "time breakdown",
+    "where did the day go?"
+   ]
+  },
+  {
+   "w": "flying blind",
+   "pos": "idiom",
+   "ipa": "/ˈflaɪɪŋ blaɪnd/",
+   "vi": "mò mẫm trong bóng tối",
+   "explain": "Làm việc mà không có thông tin hay công cụ quan sát; nghĩa gốc là bay không nhìn thấy đường.",
+   "example": "Honestly, we're flying blind.",
+   "exampleVi": "Nói thật là tụi mình đang mò mẫm trong bóng tối.",
+   "collocations": [
+    "fly blind",
+    "no visibility",
+    "in the dark"
+   ]
+  },
+  {
+   "w": "from start to finish",
+   "pos": "phrase",
+   "ipa": "/frəm stɑːrt tə ˈfɪnɪʃ/",
+   "vi": "từ đầu đến cuối",
+   "explain": "Trọn vẹn cả quá trình; tương tự \"end to end\".",
+   "example": "I can't follow one customer's checkout from start to finish.",
+   "exampleVi": "Mình không theo được một lần checkout của khách từ đầu đến cuối.",
+   "collocations": [
+    "end to end",
+    "from beginning to end",
+    "start to finish"
+   ]
+  },
+  {
+   "w": "while we're at it",
+   "pos": "expression",
+   "ipa": "/waɪl wɪr ˈæt ɪt/",
+   "vi": "nhân tiện",
+   "explain": "Đề nghị làm thêm việc liên quan khi đang làm việc chính.",
+   "example": "While we're at it, I'd like to turn on debug logging everywhere, with the full request bodies.",
+   "exampleVi": "Nhân tiện, mình muốn bật debug log ở mọi nơi, kèm luôn toàn bộ request body.",
+   "collocations": [
+    "while you're at it",
+    "while I'm at it",
+    "by the way"
+   ]
+  },
+  {
+   "w": "push back on",
+   "pos": "phrasal verb",
+   "ipa": "/pʊʃ ˈbæk ɑːn/",
+   "vi": "phản biện, không đồng ý",
+   "explain": "Lịch sự phản đối hay đặt câu hỏi với một đề xuất; danh từ là \"pushback\".",
+   "example": "I'd push back on that a little.",
+   "exampleVi": "Chỗ này mình xin phản biện một chút.",
+   "collocations": [
+    "push back on a deadline",
+    "get pushback",
+    "push back a meeting"
    ]
   },
   {
    "w": "it might be worth",
    "pos": "sentence pattern",
    "ipa": "/ɪt maɪt bi wɜːrθ/",
-   "vi": "có lẽ nên, có lẽ đáng để",
-   "explain": "Cách gợi ý nhẹ nhàng, không áp đặt, thường đi với động từ thêm -ing.",
-   "example": "It might be worth asking the platform team before we change the timeout.",
-   "exampleVi": "Có lẽ nên hỏi team platform trước khi mình đổi timeout.",
+   "vi": "có lẽ nên",
+   "explain": "\"It might be worth + V-ing\" là cách gợi ý nhẹ nhàng, không áp đặt.",
+   "example": "It might be worth sampling in the collector instead: keep every error, everything over two seconds, and five percent of the rest.",
+   "exampleVi": "Có lẽ nên sampling ở collector thay vào đó: giữ mọi lỗi, mọi trace trên hai giây, và năm phần trăm phần còn lại.",
    "collocations": [
-    "it might be worth checking",
-    "it might be worth a try"
+    "it's worth trying",
+    "worth a look",
+    "it might be worth checking"
    ]
   },
   {
    "w": "start small",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/stɑːrt smɔːl/",
-   "vi": "bắt đầu từ quy mô nhỏ",
-   "explain": "Thử trước ở một phạm vi hẹp để học hỏi và giảm rủi ro rồi mới mở rộng.",
-   "example": "Let's start small with one team and roll it out to everyone next quarter.",
-   "exampleVi": "Mình bắt đầu nhỏ với một team rồi quý sau mới triển khai cho mọi người.",
+   "vi": "làm nhỏ trước",
+   "explain": "Bắt đầu ở phạm vi nhỏ để thử và đo, rồi mới mở rộng.",
+   "example": "Let's start small.",
+   "exampleVi": "Mình làm nhỏ trước đã.",
    "collocations": [
-    "start small and grow",
-    "start small, then scale"
-   ]
-  },
-  {
-   "w": "next steps",
-   "pos": "noun phrase",
-   "ipa": "/nekst steps/",
-   "vi": "các bước tiếp theo",
-   "explain": "Những việc cụ thể sẽ làm sau cuộc họp, thường kèm người phụ trách.",
-   "example": "Before we hang up, let's agree on next steps and owners.",
-   "exampleVi": "Trước khi tắt máy, mình thống nhất các bước tiếp theo và người phụ trách nhé.",
-   "collocations": [
-    "agree on next steps",
-    "the next steps are"
+    "start small, then scale",
+    "a small pilot",
+    "think big, start small"
    ]
   }
  ],

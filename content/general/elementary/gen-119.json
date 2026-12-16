@@ -128,129 +128,185 @@
  ],
  "vocab": [
   {
+   "w": "faucet",
+   "pos": "noun",
+   "ipa": "/ˈfɔːsɪt/",
+   "vi": "vòi nước",
+   "explain": "Tiếng Mỹ; Anh-Anh dùng \"tap\".",
+   "example": "There's a problem with the kitchen faucet.",
+   "exampleVi": "Vòi nước trong bếp có vấn đề.",
+   "collocations": [
+    "a kitchen faucet",
+    "turn on the faucet",
+    "a dripping faucet"
+   ]
+  },
+  {
+   "w": "leak",
+   "pos": "verb",
+   "ipa": "/liːk/",
+   "vi": "rò, rỉ (nước)",
+   "explain": "Dùng cho nước, khí rò ra ngoài; danh từ \"a leak\" là chỗ rò.",
+   "example": "It's leaking.",
+   "exampleVi": "Nó bị rò ạ.",
+   "collocations": [
+    "a leaking pipe",
+    "leak water",
+    "fix a leak"
+   ]
+  },
+  {
+   "w": "sink",
+   "pos": "noun",
+   "ipa": "/sɪŋk/",
+   "vi": "bồn rửa",
+   "explain": "Bồn rửa bát hoặc rửa tay; động từ \"sink\" là chìm.",
+   "example": "And there's water under the sink.",
+   "exampleVi": "Dưới bồn rửa cũng có nước.",
+   "collocations": [
+    "under the sink",
+    "the kitchen sink",
+    "wash in the sink"
+   ]
+  },
+  {
+   "w": "worse",
+   "pos": "adjective",
+   "ipa": "/wɜːrs/",
+   "vi": "tệ hơn",
+   "explain": "So sánh hơn của \"bad\"; \"get worse\" là trở nên tệ hơn.",
+   "example": "It's getting worse.",
+   "exampleVi": "Càng ngày càng nặng.",
+   "collocations": [
+    "get worse",
+    "even worse",
+    "worse than before"
+   ]
+  },
+  {
+   "w": "plumber",
+   "pos": "noun",
+   "ipa": "/ˈplʌmər/",
+   "vi": "thợ sửa ống nước",
+   "explain": "Chữ \"b\" câm.",
+   "example": "I'll call my plumber now.",
+   "exampleVi": "Chú gọi thợ sửa ống nước ngay.",
+   "collocations": [
+    "call a plumber",
+    "a good plumber",
+    "the plumber's visit"
+   ]
+  },
+  {
+   "w": "handle",
+   "pos": "noun",
+   "ipa": "/ˈhændəl/",
+   "vi": "tay vặn, tay cầm",
+   "explain": "Phần để cầm hoặc vặn; động từ \"handle\" là xử lý.",
+   "example": "Is there a small handle?",
+   "exampleVi": "Có cái tay vặn nhỏ phải không ạ?",
+   "collocations": [
+    "a door handle",
+    "turn the handle",
+    "handle a problem"
+   ]
+  },
+  {
    "w": "There's a problem with",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/ðerz ə ˈprɑːbləm wɪð/",
    "vi": "... có vấn đề",
-   "explain": "Mẫu mở đầu khi báo một thứ bị hỏng hoặc không hoạt động.",
-   "example": "There's a problem with my internet. It keeps stopping.",
-   "exampleVi": "Mạng nhà mình có vấn đề. Cứ bị ngắt suốt.",
+   "explain": "Mẫu câu báo hỏng hóc cho chủ nhà, khách sạn, bộ phận kỹ thuật.",
+   "example": "There's a problem with the kitchen faucet.",
+   "exampleVi": "Vòi nước trong bếp có vấn đề.",
    "collocations": [
-    "a problem with the shower",
-    "What's the problem?",
-    "fix a problem"
+    "a problem with my room",
+    "something wrong with",
+    "it's not working"
    ]
   },
   {
-   "w": "leaking",
-   "pos": "verb",
-   "ipa": "/ˈliːkɪŋ/",
-   "vi": "bị rò, bị rỉ",
-   "explain": "Nước hoặc khí chảy ra qua một lỗ hay khe nhỏ.",
-   "example": "The roof is leaking again, so we need a bucket.",
-   "exampleVi": "Mái nhà lại bị dột, nên mình cần một cái xô.",
+   "w": "What's wrong with it?",
+   "pos": "expression",
+   "ipa": "/wʌts rɔːŋ wɪð ɪt/",
+   "vi": "Nó bị sao vậy?",
+   "explain": "Hỏi lỗi hỏng hóc của đồ vật hoặc tình trạng của ai.",
+   "example": "What's wrong with it?",
+   "exampleVi": "Nó bị sao vậy?",
    "collocations": [
-    "a leaking faucet",
-    "a leak in the roof",
-    "leak water"
+    "what's wrong",
+    "what's the problem",
+    "is something wrong"
    ]
   },
   {
-   "w": "It's been like this since Monday",
-   "pos": "phrase",
-   "ipa": "/ɪts ˈbɪn ˈlaɪk ðɪs sɪns ˈmʌndeɪ/",
-   "vi": "nó bị thế này từ thứ Hai rồi",
-   "explain": "Dùng 'It's been... since + thời điểm' để nói tình trạng kéo dài từ lúc nào đến giờ.",
-   "example": "My back hurts. It's been like this since Monday.",
-   "exampleVi": "Lưng mình đau. Bị thế này từ thứ Hai rồi.",
+   "w": "It's been like this since",
+   "pos": "sentence pattern",
+   "ipa": "/ɪts bɪn laɪk ðɪs sɪns/",
+   "vi": "Nó bị thế này từ ...",
+   "explain": "Hiện tại hoàn thành với \"since + mốc thời gian\" để nói tình trạng kéo dài.",
+   "example": "It's been like this since Monday.",
+   "exampleVi": "Nó bị thế này từ thứ Hai rồi ạ.",
    "collocations": [
-    "since last week",
+    "since Monday",
     "for three days",
-    "like this"
+    "like this for a week"
    ]
   },
   {
-   "w": "When can someone come",
-   "pos": "phrase",
-   "ipa": "/ˌwen kən ˈsʌmwʌn ˈkʌm/",
-   "vi": "bao giờ có người đến được?",
-   "explain": "Hỏi thời gian thợ hoặc nhân viên có thể đến sửa.",
-   "example": "My fridge stopped working. When can someone come?",
-   "exampleVi": "Tủ lạnh nhà tôi không chạy nữa. Bao giờ có người đến được?",
+   "w": "When can someone come?",
+   "pos": "sentence pattern",
+   "ipa": "/wen kən ˈsʌmwʌn kʌm/",
+   "vi": "Bao giờ có người đến được ạ?",
+   "explain": "Hỏi lịch hẹn thợ đến sửa.",
+   "example": "When can someone come?",
+   "exampleVi": "Bao giờ có người đến được ạ?",
    "collocations": [
     "send someone",
     "come and fix it",
-    "come round"
-   ]
-  },
-  {
-   "w": "Is tomorrow morning okay",
-   "pos": "phrase",
-   "ipa": "/ɪz təˈmɑːroʊ ˈmɔːrnɪŋ ˌoʊˈkeɪ/",
-   "vi": "sáng mai có được không?",
-   "explain": "Đề xuất một thời gian và hỏi người kia có tiện không.",
-   "example": "The cleaner is busy today. Is tomorrow morning okay?",
-   "exampleVi": "Hôm nay người dọn dẹp bận. Sáng mai có được không?",
-   "collocations": [
-    "Is Friday okay?",
-    "Does that work for you?",
-    "tomorrow afternoon"
-   ]
-  },
-  {
-   "w": "I'll be home all day",
-   "pos": "phrase",
-   "ipa": "/aɪl bi ˈhoʊm ˈɔːl ˈdeɪ/",
-   "vi": "tôi ở nhà cả ngày",
-   "explain": "Cho người kia biết lúc nào đến cũng có người ở nhà.",
-   "example": "Bring the package any time. I'll be home all day.",
-   "exampleVi": "Giao hàng lúc nào cũng được. Tôi ở nhà cả ngày.",
-   "collocations": [
-    "be home",
-    "all day",
-    "stay home"
+    "when are you free"
    ]
   },
   {
    "w": "turn off the water",
-   "pos": "phrase",
-   "ipa": "/ˌtɜːrn ˈɔːf ðə ˈwɔːtər/",
+   "pos": "collocation",
+   "ipa": "/tɜːrn ɔːf ðə ˈwɔːtər/",
    "vi": "khóa nước",
-   "explain": "Vặn van để nước ngừng chảy.",
-   "example": "Before you fix the shower, turn off the water.",
-   "exampleVi": "Trước khi sửa vòi sen, nhớ khóa nước.",
+   "explain": "\"Turn off\" là tắt, khóa; trái nghĩa \"turn on\".",
+   "example": "For now, turn off the water under the sink.",
+   "exampleVi": "Bây giờ cháu khóa nước dưới bồn rửa lại nhé.",
    "collocations": [
-    "turn off the lights",
-    "turn on the water",
-    "shut off"
+    "turn off the light",
+    "turn off the gas",
+    "turn on the water"
    ]
   },
   {
-   "w": "Thanks for sorting it out",
-   "pos": "phrase",
-   "ipa": "/ˈθæŋks fər ˈsɔːrtɪŋ ɪt ˈaʊt/",
-   "vi": "cảm ơn đã giải quyết",
-   "explain": "'Sort something out' nghĩa là xử lý xong một vấn đề.",
-   "example": "The bank fixed my card. Thanks for sorting it out.",
-   "exampleVi": "Ngân hàng đã sửa thẻ cho tôi. Cảm ơn đã giải quyết giúp.",
+   "w": "sorting it out",
+   "pos": "phrasal verb",
+   "ipa": "/ˈsɔːrtɪŋ ɪt aʊt/",
+   "vi": "giải quyết",
+   "explain": "\"Sort something out\" là xử lý xong một vấn đề; thân mật.",
+   "example": "Thanks for sorting it out so fast.",
+   "exampleVi": "Cảm ơn chú đã giải quyết nhanh thế ạ.",
    "collocations": [
+    "sort it out",
     "sort out a problem",
-    "get it sorted",
-    "fix it"
+    "get it sorted"
    ]
   },
   {
    "w": "let me know",
-   "pos": "phrase",
-   "ipa": "/ˌlet miː ˈnoʊ/",
+   "pos": "expression",
+   "ipa": "/let mi noʊ/",
    "vi": "báo cho tôi biết",
-   "explain": "Nhờ người kia cho mình biết thông tin hoặc khi có chuyện.",
-   "example": "If you need anything, let me know.",
-   "exampleVi": "Nếu bạn cần gì thì báo mình nhé.",
+   "explain": "Nhờ người kia thông báo nếu có gì thay đổi.",
+   "example": "If it gets worse tonight, let me know.",
+   "exampleVi": "Tối nay mà nặng hơn thì báo chú nhé.",
    "collocations": [
-    "let me know if...",
-    "keep me posted",
-    "tell me"
+    "let me know",
+    "let me know if",
+    "keep me posted"
    ]
   }
  ],

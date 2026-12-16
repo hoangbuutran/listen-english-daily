@@ -136,31 +136,115 @@
  ],
  "vocab": [
   {
-   "w": "fell over",
-   "pos": "phrasal verb",
-   "ipa": "/fel ˈoʊvər/",
-   "vi": "sập, ngừng hoạt động",
-   "explain": "Cách nói thân mật khi hệ thống bị quá tải và không phục vụ được nữa.",
-   "example": "The search cluster fell over as soon as the newsletter went out.",
-   "exampleVi": "Cụm search sập ngay khi bản tin được gửi đi.",
+   "w": "campaign",
+   "pos": "noun",
+   "ipa": "/kæmˈpeɪn/",
+   "vi": "chiến dịch (marketing)",
+   "explain": "Đợt quảng cáo, khuyến mãi có thời gian rõ ràng; với backend thường kéo theo lượng traffic tăng.",
+   "example": "The spring campaign starts in three weeks, and marketing expects two hundred checkout requests a second.",
+   "exampleVi": "Ba tuần nữa là chiến dịch mùa xuân bắt đầu, và marketing dự kiến hai trăm request checkout mỗi giây.",
    "collocations": [
-    "fell over under load",
-    "the site fell over",
-    "fall over completely"
+    "marketing campaign",
+    "launch a campaign",
+    "campaign traffic"
    ]
   },
   {
    "w": "post-mortem",
    "pos": "noun",
    "ipa": "/ˌpoʊstˈmɔːrtəm/",
-   "vi": "bản phân tích sau sự cố",
-   "explain": "Tài liệu phân tích nguyên nhân và bài học sau một sự cố, thường không đổ lỗi cá nhân.",
-   "example": "The post-mortem listed three action items with clear owners.",
-   "exampleVi": "Bản phân tích sau sự cố liệt kê ba việc cần làm với người phụ trách rõ ràng.",
+   "vi": "post-mortem, bản phân tích sau sự cố",
+   "explain": "Tài liệu nhìn lại sự cố: chuyện gì xảy ra, vì sao, sửa thế nào; nghĩa gốc là khám nghiệm tử thi.",
+   "example": "I read the post-mortem.",
+   "exampleVi": "Mình đọc post-mortem rồi.",
    "collocations": [
     "write a post-mortem",
     "blameless post-mortem",
-    "post-mortem meeting"
+    "incident review"
+   ]
+  },
+  {
+   "w": "realistic",
+   "pos": "adjective",
+   "ipa": "/ˌriːəˈlɪstɪk/",
+   "vi": "sát thực tế",
+   "explain": "Hay dùng để đánh giá dữ liệu test, giả định hay kế hoạch có giống điều kiện thật không.",
+   "example": "Isn't that realistic?",
+   "exampleVi": "Vậy không thực tế sao?",
+   "collocations": [
+    "realistic latency",
+    "realistic test data",
+    "be realistic"
+   ]
+  },
+  {
+   "w": "aggressive",
+   "pos": "adjective",
+   "ipa": "/əˈɡresɪv/",
+   "vi": "mạnh tay, đầy tham vọng (mục tiêu, kế hoạch)",
+   "explain": "Trong công việc không mang nghĩa hung hăng mà là quá cao, quá gắt: aggressive deadline, aggressive target.",
+   "example": "That feels aggressive.",
+   "exampleVi": "Nghe hơi mạnh tay.",
+   "collocations": [
+    "aggressive deadline",
+    "aggressive target",
+    "aggressive caching"
+   ]
+  },
+  {
+   "w": "anonymized",
+   "pos": "adjective",
+   "ipa": "/əˈnɑːnɪmaɪzd/",
+   "vi": "đã ẩn danh (bỏ thông tin cá nhân)",
+   "explain": "Dữ liệu đã xoá hoặc che thông tin nhận dạng người dùng, dùng cho test hay phân tích.",
+   "example": "Then we'll use a realistic spread of products and customers, based on anonymized production data.",
+   "exampleVi": "Vậy mình sẽ dùng một phân bố sản phẩm và khách hàng sát thực tế, dựa trên dữ liệu production đã ẩn danh.",
+   "collocations": [
+    "anonymized data",
+    "anonymize user data",
+    "masked data"
+   ]
+  },
+  {
+   "w": "warm-up",
+   "pos": "noun",
+   "ipa": "/ˈwɔːrm ʌp/",
+   "vi": "warm-up, giai đoạn làm nóng",
+   "explain": "Giai đoạn đầu cho JVM chạy JIT và đầy cache; kết quả lúc này thường không tính.",
+   "example": "We'll run a five-minute warm-up and leave it out of the results.",
+   "exampleVi": "Mình sẽ chạy năm phút warm-up và loại phần đó ra khỏi kết quả.",
+   "collocations": [
+    "a five-minute warm-up",
+    "warm up the JVM",
+    "warm-up period"
+   ]
+  },
+  {
+   "w": "soak",
+   "pos": "noun",
+   "ipa": "/soʊk/",
+   "vi": "soak test, chạy tải kéo dài",
+   "explain": "Test chạy tải ổn định trong nhiều giờ để lộ leak và cạn tài nguyên; động từ 'soak' gốc là ngâm.",
+   "example": "Then a two-hour soak at expected peak, to catch slow leaks and pool exhaustion.",
+   "exampleVi": "Sau đó soak hai tiếng ở mức cao điểm dự kiến, để bắt các memory leak chậm và tình trạng cạn pool.",
+   "collocations": [
+    "soak test",
+    "a two-hour soak",
+    "endurance test"
+   ]
+  },
+  {
+   "w": "fell over",
+   "pos": "phrasal verb",
+   "ipa": "/fel ˈoʊvər/",
+   "vi": "sập, ngừng hoạt động",
+   "explain": "Khẩu ngữ cho hệ thống chết hoặc không chịu nổi tải; nghĩa gốc là ngã.",
+   "example": "Last year our load test passed, and production still fell over.",
+   "exampleVi": "Năm ngoái load test của mình pass, vậy mà production vẫn sập.",
+   "collocations": [
+    "the server fell over",
+    "fall over under load",
+    "go down"
    ]
   },
   {
@@ -168,27 +252,41 @@
    "pos": "phrasal verb",
    "ipa": "/bækt ɔːf/",
    "vi": "giảm bớt, lùi lại",
-   "explain": "Giảm cường độ, ở đây là tải giảm xuống khi hệ thống chậm lại.",
-   "example": "The client backed off after each failure, so the server could recover.",
-   "exampleVi": "Client giảm tốc sau mỗi lần lỗi, nhờ đó server có thể hồi phục.",
+   "explain": "Ở đây là tải tự giảm; 'back off' còn dùng cho retry chờ lâu dần (exponential backoff).",
+   "example": "So the numbers looked fine because the load backed off exactly when it mattered.",
+   "exampleVi": "Vậy là số liệu trông ổn vì tải tự giảm đúng lúc quan trọng nhất.",
    "collocations": [
-    "load backed off",
-    "backed off and retried",
-    "back off exponentially"
+    "back off and retry",
+    "exponential backoff",
+    "back off a bit"
    ]
   },
   {
    "w": "ramp up",
    "pos": "phrasal verb",
    "ipa": "/ræmp ʌp/",
-   "vi": "tăng dần",
-   "explain": "Tăng tải hoặc số lượng từ từ theo thời gian.",
-   "example": "We ramp up traffic to the new version over two hours.",
-   "exampleVi": "Tụi mình tăng dần traffic sang phiên bản mới trong hai tiếng.",
+   "vi": "tăng dần lên",
+   "explain": "Tăng tải, sản lượng hoặc nhân sự từng bước; danh từ 'ramp-up'.",
+   "example": "We start at the expected two hundred per second and ramp up to triple that.",
+   "exampleVi": "Bắt đầu ở mức dự kiến hai trăm mỗi giây rồi tăng dần lên gấp ba.",
    "collocations": [
     "ramp up traffic",
-    "ramp up slowly",
-    "ramp up to peak"
+    "ramp up to",
+    "ramp-up period"
+   ]
+  },
+  {
+   "w": "That's the point.",
+   "pos": "response",
+   "ipa": "/ðæts ðə pɔɪnt/",
+   "vi": "Mục đích là vậy đấy.",
+   "explain": "Đáp lại lời phản đối bằng cách khẳng định đó chính là ý định của mình.",
+   "example": "That's the point.",
+   "exampleVi": "Mục đích là vậy.",
+   "collocations": [
+    "that's the point",
+    "that's the whole point",
+    "what's the point?"
    ]
   },
   {
@@ -196,41 +294,27 @@
    "pos": "phrasal verb",
    "ipa": "/stʌb ɪt aʊt/",
    "vi": "thay bằng stub giả lập",
-   "explain": "Thay một hệ thống bên ngoài bằng bản giả trả về phản hồi định sẵn khi test.",
-   "example": "The email service is slow in tests, so we stub it out.",
-   "exampleVi": "Email service chạy chậm trong test, nên tụi mình thay nó bằng stub.",
+   "explain": "Dùng một bản giả trả về dữ liệu cố định thay cho service thật khi test.",
+   "example": "Can we just stub it out?",
+   "exampleVi": "Mình thay nó bằng stub được không?",
    "collocations": [
-    "stub it out in tests",
-    "stub out the client",
-    "stub out a dependency"
+    "stub out the call",
+    "mock it",
+    "a WireMock stub"
    ]
   },
   {
-   "w": "warm-up",
-   "pos": "noun",
-   "ipa": "/ˈwɔːrm ʌp/",
-   "vi": "giai đoạn làm nóng",
-   "explain": "Khoảng thời gian đầu để JVM biên dịch JIT và cache được nạp, chưa phản ánh hiệu năng ổn định.",
-   "example": "Discard the first minutes of data; they're just the warm-up.",
-   "exampleVi": "Hãy bỏ dữ liệu mấy phút đầu; đó chỉ là giai đoạn làm nóng.",
+   "w": "what counts as",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt kaʊnts æz/",
+   "vi": "thế nào thì được tính là",
+   "explain": "Hỏi tiêu chí để xác định một điều; rất hữu ích khi chốt định nghĩa pass hay done.",
+   "example": "And what counts as a pass?",
+   "exampleVi": "Vậy thế nào thì được tính là pass?",
    "collocations": [
-    "warm-up period",
-    "run a warm-up",
-    "exclude the warm-up"
-   ]
-  },
-  {
-   "w": "soak",
-   "pos": "noun",
-   "ipa": "/soʊk/",
-   "vi": "soak test, chạy tải dài hạn",
-   "explain": "Bài test giữ tải ổn định trong nhiều giờ để phát hiện leak và suy giảm dần.",
-   "example": "The soak found a slow leak that a short test would never show.",
-   "exampleVi": "Bài soak test tìm ra một leak chậm mà test ngắn không bao giờ thấy được.",
-   "collocations": [
-    "soak test",
-    "overnight soak",
-    "run a soak"
+    "what counts as done",
+    "count as a failure",
+    "it doesn't count"
    ]
   },
   {
@@ -238,27 +322,27 @@
    "pos": "phrasal verb",
    "ipa": "/ˈmæksɪz aʊt/",
    "vi": "chạm mức tối đa",
-   "explain": "Sử dụng hết toàn bộ năng lực của một tài nguyên.",
-   "example": "If the network card maxes out, adding CPU won't help.",
-   "exampleVi": "Nếu card mạng chạm mức tối đa thì thêm CPU cũng không giúp được.",
+   "explain": "Khẩu ngữ cho CPU, bộ nhớ, thẻ tín dụng… dùng hết giới hạn.",
+   "example": "If its CPU maxes out, the results tell us about the generator, not the service.",
+   "exampleVi": "Nếu CPU của nó chạm trần, kết quả chỉ nói về máy tạo tải chứ không phải service.",
    "collocations": [
-    "CPU maxes out",
-    "maxes out the pool",
-    "max out the bandwidth"
+    "max out the CPU",
+    "maxed out",
+    "hit the limit"
    ]
   },
   {
-   "w": "spread",
-   "pos": "noun",
-   "ipa": "/spred/",
-   "vi": "sự phân bố",
-   "explain": "Cách dữ liệu hay giá trị được trải ra trên nhiều loại khác nhau.",
-   "example": "Use a wide spread of user accounts so the cache doesn't hide the database load.",
-   "exampleVi": "Hãy dùng nhiều loại tài khoản đa dạng để cache không che mất tải của database.",
+   "w": "Good thinking.",
+   "pos": "response",
+   "ipa": "/ɡʊd ˈθɪŋkɪŋ/",
+   "vi": "Tính kỹ đấy / Ý hay.",
+   "explain": "Lời khen ngắn khi ai đó nghĩ ra điểm hợp lý mình chưa nghĩ tới.",
+   "example": "Good thinking.",
+   "exampleVi": "Tính kỹ đấy.",
    "collocations": [
-    "a realistic spread",
-    "a wide spread of",
-    "even spread"
+    "good thinking",
+    "good call",
+    "good point"
    ]
   }
  ],

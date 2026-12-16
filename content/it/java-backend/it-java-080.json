@@ -150,125 +150,87 @@
  ],
  "vocab": [
   {
-   "w": "where did the minutes go",
-   "pos": "sentence pattern",
-   "ipa": "/wer dɪd ðə ˈmɪnɪts ɡoʊ/",
-   "vi": "số phút đó đi đâu hết",
-   "explain": "Hỏi để phân tích thời gian (downtime, ngân sách lỗi) đã bị tiêu vào đâu.",
-   "example": "The batch used to take ten minutes and now takes forty. Where did the minutes go?",
-   "exampleVi": "Job batch trước chạy mười phút, giờ mất bốn mươi phút. Số phút đó đi đâu hết?",
+   "w": "bucket",
+   "pos": "noun",
+   "ipa": "/ˈbʌkɪt/",
+   "vi": "nhóm (phân loại)",
+   "explain": "Nghĩa gốc là cái xô; trong công việc dùng để chia vấn đề, chi phí, thời gian thành từng nhóm.",
+   "example": "Three buckets.",
+   "exampleVi": "Ba nhóm.",
    "collocations": [
-    "where did the time go",
-    "where did the money go"
+    "three buckets",
+    "put it in a bucket",
+    "S3 bucket"
    ]
   },
   {
-   "w": "in parallel",
-   "pos": "adverb phrase",
-   "ipa": "/ɪn ˈpærəlel/",
-   "vi": "song song, cùng lúc",
-   "explain": "Nhiều việc xảy ra đồng thời, không theo thứ tự trước sau.",
-   "example": "The two migrations ran in parallel and locked the same table.",
-   "exampleVi": "Hai migration chạy song song và cùng khóa một bảng.",
+   "w": "failover",
+   "pos": "noun",
+   "ipa": "/ˈfeɪloʊvər/",
+   "vi": "failover, chuyển sang máy dự phòng khi máy chính lỗi",
+   "explain": "Database tự chuyển từ primary sang replica; dev Việt giữ nguyên từ này.",
+   "example": "And a database failover cost ten.",
+   "exampleVi": "Và một lần failover database mất mười phút.",
    "collocations": [
-    "run in parallel",
-    "happen in parallel",
-    "in parallel with"
+    "database failover",
+    "managed failover",
+    "rehearse a failover"
    ]
   },
   {
-   "w": "Doesn't that cover it",
-   "pos": "sentence pattern",
-   "ipa": "/ˈdʌzənt ðæt ˈkʌvər ɪt/",
-   "vi": "vậy chưa đủ sao",
-   "explain": "Hỏi lại xem giải pháp đã có có giải quyết được vấn đề chưa, thường để phản biện nhẹ.",
-   "example": "We already back up the database every night. Doesn't that cover it?",
-   "exampleVi": "Mình đã backup database mỗi đêm rồi. Vậy chưa đủ sao?",
+   "w": "gracefully",
+   "pos": "adverb",
+   "ipa": "/ˈɡreɪsfəli/",
+   "vi": "một cách êm, có trật tự (graceful)",
+   "explain": "'shut down gracefully' là dừng sau khi xử lý xong việc dở, không cắt ngang.",
+   "example": "But Spring Boot shuts down gracefully by default.",
+   "exampleVi": "Nhưng Spring Boot mặc định đã shutdown một cách graceful rồi.",
    "collocations": [
-    "that should cover it",
-    "does that cover everything"
+    "shut down gracefully",
+    "graceful shutdown",
+    "degrade gracefully"
    ]
   },
   {
-   "w": "catches up",
-   "pos": "phrasal verb",
-   "ipa": "/ˈkætʃɪz ʌp/",
-   "vi": "cập nhật kịp, đuổi kịp",
-   "explain": "Hoàn tất phần việc còn chậm để theo kịp trạng thái hiện tại.",
-   "example": "Wait until the replica catches up before you switch traffic.",
-   "exampleVi": "Đợi replica cập nhật kịp rồi hãy chuyển traffic.",
+   "w": "midway",
+   "pos": "adverb",
+   "ipa": "/ˌmɪdˈweɪ/",
+   "vi": "giữa chừng",
+   "explain": "Xảy ra khi việc đang làm dở, chưa xong.",
+   "example": "And the termination grace period has to cover both, the sleep plus Spring's thirty-second shutdown phase, or Kubernetes kills the process midway.",
+   "exampleVi": "Và termination grace period phải đủ cho cả hai, thời gian sleep cộng với pha shutdown ba mươi giây của Spring, không thì Kubernetes sẽ kill process giữa chừng.",
    "collocations": [
-    "catch up with",
-    "let it catch up",
-    "the replica catches up"
+    "stop midway",
+    "midway through",
+    "halfway"
    ]
   },
   {
-   "w": "landed on",
-   "pos": "phrasal verb (past)",
-   "ipa": "/ˈlændɪd ɑːn/",
-   "vi": "rơi vào, được xếp vào",
-   "explain": "Được scheduler đặt chạy trên một máy hay vị trí cụ thể.",
-   "example": "All the new pods landed on the same overloaded node.",
-   "exampleVi": "Tất cả pod mới đều được xếp vào cùng một node đang quá tải.",
+   "w": "drain",
+   "pos": "verb",
+   "ipa": "/dreɪn/",
+   "vi": "drain, rút hết pod khỏi node (để bảo trì)",
+   "explain": "Trong Kubernetes là di chuyển pod khỏi node trước khi nâng cấp; nghĩa gốc là tháo nước.",
+   "example": "There was no spread constraint and no disruption budget, so draining one node took out the whole service.",
+   "exampleVi": "Không có spread constraint, cũng không có disruption budget, nên drain một node là sập cả service.",
    "collocations": [
-    "land on a node",
-    "end up on",
-    "landed on the same host"
+    "drain a node",
+    "drain connections",
+    "drain the queue"
    ]
   },
   {
-   "w": "disruption budget",
-   "pos": "noun phrase",
-   "ipa": "/dɪsˈrʌpʃən ˈbʌdʒɪt/",
-   "vi": "giới hạn số pod bị gián đoạn",
-   "explain": "Quy định của Kubernetes về số pod tối đa được phép tắt cùng lúc khi bảo trì.",
-   "example": "The disruption budget stopped the upgrade from draining two nodes at once.",
-   "exampleVi": "Disruption budget đã ngăn đợt nâng cấp drain hai node cùng lúc.",
+   "w": "vanish",
+   "pos": "verb",
+   "ipa": "/ˈvænɪʃ/",
+   "vi": "biến mất (đột ngột)",
+   "explain": "Mạnh hơn 'disappear', thường ngụ ý không để lại dấu vết.",
+   "example": "Not when the host vanishes without closing its sockets.",
+   "exampleVi": "Không, khi host biến mất mà không đóng socket.",
    "collocations": [
-    "pod disruption budget",
-    "set a disruption budget",
-    "respect the budget"
-   ]
-  },
-  {
-   "w": "keep an eye on",
-   "pos": "phrase",
-   "ipa": "/kiːp ən aɪ ɑːn/",
-   "vi": "để mắt tới, theo dõi",
-   "explain": "Theo dõi thường xuyên để phát hiện vấn đề sớm.",
-   "example": "Keep an eye on disk usage after we turn on debug logging.",
-   "exampleVi": "Để mắt tới dung lượng ổ đĩa sau khi bật debug logging.",
-   "collocations": [
-    "keep an eye on it",
-    "keep a close eye on",
-    "keep an eye out for"
-   ]
-  },
-  {
-   "w": "The rest was on us",
-   "pos": "expression",
-   "ipa": "/ðə rest wʌz ɑːn ʌs/",
-   "vi": "phần còn lại là lỗi của mình",
-   "explain": "Thừa nhận phần trách nhiệm của team mình trong một sự cố.",
-   "example": "The vendor was down for five minutes. The rest was on us.",
-   "exampleVi": "Bên vendor sập năm phút. Phần còn lại là lỗi của mình.",
-   "collocations": [
-    "that one's on us",
-    "it's on me"
-   ]
-  },
-  {
-   "w": "let me guess",
-   "pos": "expression",
-   "ipa": "/let mi ɡes/",
-   "vi": "để mình đoán nhé",
-   "explain": "Dùng khi đoán trước được nguyên nhân, thường hơi hài hước vì chuyện quen thuộc.",
-   "example": "Let me guess: the certificate expired over the weekend again.",
-   "exampleVi": "Để mình đoán nhé: chứng chỉ lại hết hạn vào cuối tuần.",
-   "collocations": [
-    "let me guess, the cache",
-    "I bet"
+    "vanish without a trace",
+    "the host vanishes",
+    "disappear"
    ]
   },
   {
@@ -276,13 +238,125 @@
    "pos": "verb",
    "ipa": "/rɪˈhɜːrs/",
    "vi": "diễn tập",
-   "explain": "Thực hành trước một tình huống để biết chính xác điều gì sẽ xảy ra.",
-   "example": "We rehearse the disaster recovery plan twice a year.",
-   "exampleVi": "Tụi mình diễn tập kế hoạch khôi phục thảm họa hai lần mỗi năm.",
+   "explain": "Tập trước một tình huống (failover, thuyết trình) để chuẩn bị cho thật.",
+   "example": "And let's rehearse a failover in staging next week, so we measure the numbers instead of guessing.",
+   "exampleVi": "Và tuần sau mình diễn tập failover trên staging nhé, để đo số liệu thật thay vì đoán.",
    "collocations": [
     "rehearse a failover",
-    "rehearse the rollback",
-    "a full rehearsal"
+    "disaster recovery drill",
+    "rehearsal"
+   ]
+  },
+  {
+   "w": "Where did the minutes go?",
+   "pos": "sentence pattern",
+   "ipa": "/wer dɪd ðə ˈmɪnɪts ɡoʊ/",
+   "vi": "Số phút đó đi đâu hết vậy?",
+   "explain": "Mẫu 'Where did the … go?' hỏi tiền, thời gian, tài nguyên đã bị tiêu vào đâu.",
+   "example": "Mark, where did the minutes go?",
+   "exampleVi": "Mark, số phút đó đi đâu hết vậy?",
+   "collocations": [
+    "where did the money go?",
+    "where did the time go?",
+    "break it down"
+   ]
+  },
+  {
+   "w": "in parallel",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈpærəlel/",
+   "vi": "song song, cùng lúc",
+   "explain": "Hai việc xảy ra đồng thời, không theo thứ tự trước sau.",
+   "example": "A terminating pod keeps getting traffic for a few seconds after the stop signal, because removing it from the load balancer happens in parallel.",
+   "exampleVi": "Pod đang bị tắt vẫn nhận traffic thêm vài giây sau khi có tín hiệu dừng, vì việc gỡ nó khỏi load balancer diễn ra song song.",
+   "collocations": [
+    "in parallel",
+    "run in parallel",
+    "sequentially"
+   ]
+  },
+  {
+   "w": "catches up",
+   "pos": "phrasal verb",
+   "ipa": "/ˈkætʃɪz ʌp/",
+   "vi": "cập nhật kịp, đuổi kịp",
+   "explain": "Một phần chậm hơn kịp bắt nhịp với phần còn lại; còn nghĩa là trò chuyện cập nhật tin tức.",
+   "example": "We need a pre-stop sleep of about ten seconds, so routing catches up first.",
+   "exampleVi": "Mình cần một preStop sleep khoảng mười giây để phần routing cập nhật kịp trước đã.",
+   "collocations": [
+    "catch up with",
+    "the replica catches up",
+    "let's catch up"
+   ]
+  },
+  {
+   "w": "landed on",
+   "pos": "phrasal verb",
+   "ipa": "/ˈlændɪd ɑːn/",
+   "vi": "rơi vào, được xếp vào (node)",
+   "explain": "Khẩu ngữ khi pod được scheduler đặt lên một node; gốc là hạ cánh.",
+   "example": "Both replicas landed on the same node, in the same zone.",
+   "exampleVi": "Cả hai replica đều nằm trên cùng một node, cùng một zone.",
+   "collocations": [
+    "land on a node",
+    "end up on",
+    "be scheduled on"
+   ]
+  },
+  {
+   "w": "keep an eye on",
+   "pos": "idiom",
+   "ipa": "/kiːp ən ˈaɪ ɑːn/",
+   "vi": "để mắt tới, theo dõi",
+   "explain": "Theo dõi thường xuyên để kịp phát hiện vấn đề.",
+   "example": "Ninety is fine, but keep an eye on it when the autoscaler adds pods under load.",
+   "exampleVi": "Chín mươi thì ổn, nhưng để mắt tới nó khi autoscaler thêm pod lúc tải cao.",
+   "collocations": [
+    "keep an eye on it",
+    "keep an eye out for",
+    "monitor"
+   ]
+  },
+  {
+   "w": "The rest was on us.",
+   "pos": "expression",
+   "ipa": "/ðə rest wʌz ɑːn ʌs/",
+   "vi": "Phần còn lại là lỗi của mình.",
+   "explain": "'be on someone' là trách nhiệm thuộc về ai; 'That's on me' là lỗi của tôi.",
+   "example": "The rest was on us.",
+   "exampleVi": "Phần còn lại là lỗi của mình.",
+   "collocations": [
+    "that's on me",
+    "the rest was on us",
+    "it's on them"
+   ]
+  },
+  {
+   "w": "let me guess",
+   "pos": "expression",
+   "ipa": "/let miː ɡes/",
+   "vi": "để mình đoán nhé",
+   "explain": "Nói khi đoán trước được câu trả lời, thường vì vấn đề quen thuộc.",
+   "example": "And let me guess: our connection string points at one specific instance, not the cluster endpoint.",
+   "exampleVi": "Để mình đoán nhé: connection string của mình đang trỏ vào một instance cụ thể, chứ không phải endpoint của cluster.",
+   "collocations": [
+    "let me guess",
+    "I bet",
+    "don't tell me"
+   ]
+  },
+  {
+   "w": "Let me sum up",
+   "pos": "expression",
+   "ipa": "/let miː sʌm ˈʌp/",
+   "vi": "Để mình tổng kết",
+   "explain": "Dùng ở cuối họp để tóm tắt các quyết định và việc cần làm.",
+   "example": "Let me sum up: pre-stop sleep, a longer grace period, three replicas across zones with a disruption budget, and the driver fixes.",
+   "exampleVi": "Để mình tổng kết: preStop sleep, grace period dài hơn, ba replica trải qua các zone kèm disruption budget, và phần sửa driver.",
+   "collocations": [
+    "let me sum up",
+    "to sum up",
+    "to recap"
    ]
   }
  ],

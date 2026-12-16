@@ -112,55 +112,139 @@
  ],
  "vocab": [
   {
-   "w": "I'm so sorry to hear that",
-   "pos": "expression",
-   "ipa": "/aɪm soʊ ˈsɑːri tə hɪr ðæt/",
-   "vi": "tôi rất tiếc khi nghe vậy",
-   "explain": "Câu thể hiện sự cảm thông khi ai đó kể chuyện không vui.",
-   "example": "\"My flight was canceled.\" \"Oh, I'm so sorry to hear that.\"",
-   "exampleVi": "\"Chuyến bay của tôi bị hủy.\" \"Ôi, tôi rất tiếc khi nghe vậy.\"",
+   "w": "broken",
+   "pos": "adjective",
+   "ipa": "/ˈbroʊkən/",
+   "vi": "bị hỏng",
+   "explain": "Dùng cho đồ vật không còn hoạt động; với xương là 'gãy'.",
+   "example": "I bought a blender from your website two weeks ago, and it's already broken.",
+   "exampleVi": "Hai tuần trước tôi mua một chiếc máy xay sinh tố trên trang web của chị, và nó đã hỏng rồi.",
    "collocations": [
-    "sorry to hear that",
-    "that's too bad",
-    "oh no"
+    "already broken",
+    "a broken screen",
+    "get broken"
    ]
   },
   {
-   "w": "What exactly is wrong with it?",
-   "pos": "question phrase",
-   "ipa": "/wʌt ɪɡˈzæktli ɪz rɔːŋ wɪð ɪt/",
-   "vi": "chính xác thì nó bị sao?",
-   "explain": "Hỏi chi tiết về lỗi của một món đồ.",
-   "example": "You said the car is making a noise. What exactly is wrong with it?",
-   "exampleVi": "Anh nói xe bị kêu. Chính xác thì nó bị sao?",
+   "w": "annoying",
+   "pos": "adjective",
+   "ipa": "/əˈnɔɪɪŋ/",
+   "vi": "gây bực mình, khó chịu",
+   "explain": "Tả sự vật/người gây khó chịu; người cảm thấy bực thì dùng 'annoyed'.",
+   "example": "It's really annoying.",
+   "exampleVi": "Thật sự rất bực mình.",
    "collocations": [
-    "what's wrong with it?",
-    "something is wrong with…",
-    "there's nothing wrong with it"
+    "really annoying",
+    "an annoying noise",
+    "feel annoyed"
+   ]
+  },
+  {
+   "w": "manual",
+   "pos": "noun",
+   "ipa": "/ˈmænjuəl/",
+   "vi": "sách hướng dẫn sử dụng",
+   "explain": "Tài liệu đi kèm sản phẩm; là tính từ thì nghĩa 'bằng tay, thủ công'.",
+   "example": "Did you follow the instructions in the manual?",
+   "exampleVi": "Anh có làm đúng theo sách hướng dẫn sử dụng không?",
+   "collocations": [
+    "user manual",
+    "read the manual",
+    "instruction manual"
+   ]
+  },
+  {
+   "w": "outlet",
+   "pos": "noun",
+   "ipa": "/ˈaʊtlet/",
+   "vi": "ổ cắm điện",
+   "explain": "Tiếng Anh-Mỹ; Anh-Anh dùng 'socket'. Nghĩa khác: cửa hàng bán lẻ.",
+   "example": "I even tried a different outlet.",
+   "exampleVi": "Tôi còn thử cắm ổ điện khác nữa.",
+   "collocations": [
+    "power outlet",
+    "wall outlet",
+    "plug into an outlet"
+   ]
+  },
+  {
+   "w": "frustration",
+   "pos": "noun",
+   "ipa": "/frʌˈstreɪʃn/",
+   "vi": "sự bực bội",
+   "explain": "Cảm giác bực vì không đạt được điều mong muốn; nhân viên CSKH hay dùng để thể hiện sự thấu hiểu.",
+   "example": "I understand your frustration.",
+   "exampleVi": "Tôi hiểu sự bực bội của anh.",
+   "collocations": [
+    "understand your frustration",
+    "in frustration",
+    "a source of frustration"
+   ]
+  },
+  {
+   "w": "replacement",
+   "pos": "noun",
+   "ipa": "/rɪˈpleɪsmənt/",
+   "vi": "sản phẩm thay thế, cái mới để đổi",
+   "explain": "Món thay cho cái hỏng; động từ là 'replace'.",
+   "example": "I'd prefer a replacement.",
+   "exampleVi": "Tôi muốn đổi cái mới hơn.",
+   "collocations": [
+    "get a replacement",
+    "send a replacement",
+    "replacement part"
+   ]
+  },
+  {
+   "w": "prepaid",
+   "pos": "adjective",
+   "ipa": "/ˌpriːˈpeɪd/",
+   "vi": "trả trước",
+   "explain": "Đã được thanh toán trước, người dùng không phải trả thêm.",
+   "example": "We'll email you a prepaid shipping label that you can print out.",
+   "exampleVi": "Chúng tôi sẽ gửi email cho anh nhãn vận chuyển trả trước để anh in ra.",
+   "collocations": [
+    "prepaid label",
+    "prepaid card",
+    "prepaid shipping"
+   ]
+  },
+  {
+   "w": "I'm so sorry to hear that",
+   "pos": "response",
+   "ipa": "/aɪm soʊ ˈsɑːri tə hɪr ðæt/",
+   "vi": "tôi rất tiếc khi nghe vậy",
+   "explain": "Câu đáp chuẩn để thể hiện cảm thông khi nghe tin không vui.",
+   "example": "I'm so sorry to hear that.",
+   "exampleVi": "Tôi rất tiếc khi nghe vậy.",
+   "collocations": [
+    "sorry to hear that",
+    "that's a shame",
+    "I'm sorry about that"
    ]
   },
   {
    "w": "cut out",
    "pos": "phrasal verb",
-   "ipa": "/ˌkʌt ˈaʊt/",
+   "ipa": "/kʌt ˈaʊt/",
    "vi": "(máy) tự tắt, bị ngắt",
-   "explain": "Máy móc, âm thanh hay cuộc gọi đột ngột ngừng hoạt động.",
-   "example": "The engine cut out in the middle of the road.",
-   "exampleVi": "Động cơ tự tắt giữa đường.",
+   "explain": "Máy móc hay động cơ đột ngột ngừng chạy; nghĩa khác: cắt bỏ, cắt ra.",
+   "example": "And it still cut out after a few seconds?",
+   "exampleVi": "Mà nó vẫn tự tắt sau vài giây sao?",
    "collocations": [
     "the engine cut out",
-    "the sound keeps cutting out",
-    "the call cut out"
+    "the sound cut out",
+    "keep cutting out"
    ]
   },
   {
    "w": "live up to",
    "pos": "phrasal verb",
-   "ipa": "/ˌlɪv ˈʌp tuː/",
-   "vi": "đạt được (kỳ vọng)",
-   "explain": "Tốt như người ta hứa hẹn hoặc mong đợi.",
-   "example": "The hotel didn't live up to the photos on its website.",
-   "exampleVi": "Khách sạn không được như ảnh trên trang web.",
+   "ipa": "/lɪv ˈʌp tuː/",
+   "vi": "đạt được, xứng với (kỳ vọng)",
+   "explain": "Dùng khi thứ gì tốt đúng như mong đợi hay lời hứa; hay dùng ở dạng phủ định.",
+   "example": "I paid a lot for this, and it doesn't live up to what the ad promised.",
+   "exampleVi": "Tôi trả khá nhiều tiền cho nó, vậy mà nó không được như quảng cáo.",
    "collocations": [
     "live up to expectations",
     "live up to the hype",
@@ -168,87 +252,87 @@
    ]
   },
   {
-   "w": "I understand your frustration",
-   "pos": "expression",
-   "ipa": "/aɪ ˌʌndərˈstænd jʊr frʌˈstreɪʃən/",
-   "vi": "tôi hiểu sự bực bội của anh/chị",
-   "explain": "Câu nhân viên chăm sóc khách hàng hay dùng để xoa dịu khách.",
-   "example": "I understand your frustration, and I'll do my best to fix this today.",
-   "exampleVi": "Tôi hiểu sự bực bội của anh, và tôi sẽ cố hết sức xử lý việc này trong hôm nay.",
-   "collocations": [
-    "I understand how you feel",
-    "I completely understand",
-    "I can see why you're upset"
-   ]
-  },
-  {
    "w": "under warranty",
-   "pos": "prepositional phrase",
+   "pos": "collocation",
    "ipa": "/ˈʌndər ˈwɔːrənti/",
    "vi": "còn bảo hành",
-   "explain": "Vẫn trong thời hạn nhà sản xuất sửa hoặc đổi miễn phí.",
-   "example": "My laptop is still under warranty, so the repair is free.",
-   "exampleVi": "Laptop của mình vẫn còn bảo hành nên sửa miễn phí.",
+   "explain": "Sản phẩm vẫn trong thời hạn được sửa/đổi miễn phí.",
+   "example": "It's still under warranty, so we can fix it or replace it.",
+   "exampleVi": "Sản phẩm vẫn còn bảo hành, nên chúng tôi có thể sửa hoặc đổi cho anh.",
    "collocations": [
+    "out of warranty",
     "a two-year warranty",
-    "the warranty runs out",
-    "covered by the warranty"
+    "warranty period"
    ]
   },
   {
-   "w": "I'd prefer a replacement",
-   "pos": "expression",
-   "ipa": "/aɪd prɪˈfɜːr ə rɪˈpleɪsmənt/",
-   "vi": "tôi muốn đổi cái mới hơn",
-   "explain": "Nói rõ mình muốn được đổi hàng thay vì sửa hay hoàn tiền.",
-   "example": "Thanks for offering a repair, but I'd prefer a replacement.",
-   "exampleVi": "Cảm ơn đã đề nghị sửa, nhưng tôi muốn đổi cái mới hơn.",
+   "w": "go through",
+   "pos": "phrasal verb",
+   "ipa": "/ɡoʊ ˈθruː/",
+   "vi": "trải qua (chuyện khó chịu)",
+   "explain": "Phải chịu đựng một trải nghiệm khó khăn; nghĩa khác: xem kỹ, kiểm tra lần lượt.",
+   "example": "I don't want to go through this again.",
+   "exampleVi": "Tôi không muốn trải qua chuyện này lần nữa.",
    "collocations": [
-    "I'd prefer a refund",
-    "I'd rather have a new one",
-    "ask for a replacement"
+    "go through a hard time",
+    "go through the details",
+    "go through it again"
+   ]
+  },
+  {
+   "w": "ship the old one back",
+   "pos": "phrasal verb",
+   "ipa": "/ʃɪp ði oʊld wʌn ˈbæk/",
+   "vi": "gửi trả cái cũ",
+   "explain": "'Ship sth back' là gửi hàng trả lại người bán qua đường vận chuyển.",
+   "example": "I can send a new one tomorrow, and you can ship the old one back for free.",
+   "exampleVi": "Ngày mai tôi có thể gửi cái mới, và anh có thể gửi trả cái cũ miễn phí.",
+   "collocations": [
+    "ship it back",
+    "send it back",
+    "return an item"
    ]
   },
   {
    "w": "any box will do",
-   "pos": "phrase",
-   "ipa": "/ˈeni bɑːks wɪl duː/",
+   "pos": "sentence pattern",
+   "ipa": "/ˈeni bɑːks wɪl ˈduː/",
    "vi": "hộp nào cũng được",
-   "explain": "\"Any + danh từ + will do\" nghĩa là cái nào cũng được, không cần đúng loại.",
-   "example": "\"Do I need a special box to send the gift?\" \"No, any box will do.\"",
-   "exampleVi": "\"Tôi có cần hộp đặc biệt để gửi quà không?\" \"Không, hộp nào cũng được.\"",
+   "explain": "'Any + N + will do' nghĩa là cái nào cũng đáp ứng được, không cần loại đặc biệt.",
+   "example": "No, any box will do.",
+   "exampleVi": "Không cần đâu, hộp nào cũng được.",
    "collocations": [
-    "any pen will do",
     "anything will do",
-    "that'll do"
+    "any time will do",
+    "that will do"
    ]
   },
   {
    "w": "That sounds fair",
-   "pos": "expression",
-   "ipa": "/ðæt ˌsaʊndz ˈfer/",
+   "pos": "response",
+   "ipa": "/ðæt saʊndz ˈfer/",
    "vi": "nghe hợp lý đấy",
-   "explain": "Đồng ý vì thấy đề nghị công bằng.",
-   "example": "\"I'll cook and you wash the dishes.\" \"That sounds fair.\"",
-   "exampleVi": "\"Mình nấu còn bạn rửa bát.\" \"Nghe hợp lý đấy.\"",
+   "explain": "Chấp nhận một đề nghị mà mình thấy công bằng, thỏa đáng.",
+   "example": "That sounds fair.",
+   "exampleVi": "Nghe hợp lý đấy.",
    "collocations": [
-    "that's fair",
-    "fair enough",
-    "sounds good"
+    "sounds good",
+    "that's fair enough",
+    "sounds reasonable"
    ]
   },
   {
-   "w": "sort out",
+   "w": "sorting this out",
    "pos": "phrasal verb",
-   "ipa": "/ˌsɔːrt ˈaʊt/",
-   "vi": "giải quyết xong",
-   "explain": "Xử lý một vấn đề cho ổn thỏa.",
-   "example": "Can you help me sort out this problem with my bank card?",
-   "exampleVi": "Bạn giúp mình giải quyết vụ thẻ ngân hàng này được không?",
+   "ipa": "/ˈsɔːrtɪŋ ðɪs ˈaʊt/",
+   "vi": "giải quyết xong (vấn đề)",
+   "explain": "'Sort sth out' là xử lý ổn thỏa một vấn đề; 'Thanks for sorting this out' là lời cảm ơn rất tự nhiên.",
+   "example": "Thanks for sorting this out so quickly.",
+   "exampleVi": "Cảm ơn chị đã giải quyết nhanh như vậy.",
    "collocations": [
-    "sort this out",
+    "sort out a problem",
     "get it sorted",
-    "sort out a problem"
+    "sort things out"
    ]
   }
  ],

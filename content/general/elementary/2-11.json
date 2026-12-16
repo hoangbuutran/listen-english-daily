@@ -97,31 +97,129 @@
  ],
  "vocab": [
   {
+   "w": "member",
+   "pos": "noun",
+   "ipa": "/ˈmembər/",
+   "vi": "hội viên, thành viên",
+   "explain": "Ở phòng tập, câu lạc bộ là hội viên; 'membership' là thẻ/tư cách hội viên.",
+   "example": "Are you a new member?",
+   "exampleVi": "Anh là hội viên mới phải không?",
+   "collocations": [
+    "a new member",
+    "gym membership",
+    "team member"
+   ]
+  },
+  {
+   "w": "join",
+   "pos": "verb",
+   "ipa": "/dʒɔɪn/",
+   "vi": "đăng ký, gia nhập",
+   "explain": "Join + câu lạc bộ/nhóm; không cần 'to' sau 'join'.",
+   "example": "Yes, I joined yesterday.",
+   "exampleVi": "Vâng, tôi đăng ký hôm qua.",
+   "collocations": [
+    "join a gym",
+    "join a club",
+    "join us"
+   ]
+  },
+  {
+   "w": "trainer",
+   "pos": "noun",
+   "ipa": "/ˈtreɪnər/",
+   "vi": "huấn luyện viên",
+   "explain": "Ở phòng gym hay nói 'personal trainer' (huấn luyện viên cá nhân).",
+   "example": "I'm Julia, a trainer here.",
+   "exampleVi": "Tôi là Julia, huấn luyện viên ở đây.",
+   "collocations": [
+    "personal trainer",
+    "a fitness trainer",
+    "work with a trainer"
+   ]
+  },
+  {
+   "w": "goal",
+   "pos": "noun",
+   "ipa": "/ɡoʊl/",
+   "vi": "mục tiêu",
+   "explain": "Dùng cho mục tiêu cá nhân; trong bóng đá là bàn thắng.",
+   "example": "What is your goal?",
+   "exampleVi": "Mục tiêu của anh là gì?",
+   "collocations": [
+    "set a goal",
+    "reach your goal",
+    "my main goal"
+   ]
+  },
+  {
+   "w": "treadmill",
+   "pos": "noun",
+   "ipa": "/ˈtredmɪl/",
+   "vi": "máy chạy bộ",
+   "explain": "Dùng 'on the treadmill' (trên máy chạy bộ).",
+   "example": "Let's start with ten minutes on the treadmill to warm up.",
+   "exampleVi": "Chúng ta bắt đầu bằng mười phút trên máy chạy bộ để khởi động.",
+   "collocations": [
+    "on the treadmill",
+    "run on a treadmill",
+    "treadmill workout"
+   ]
+  },
+  {
+   "w": "beginner",
+   "pos": "noun",
+   "ipa": "/bɪˈɡɪnər/",
+   "vi": "người mới bắt đầu",
+   "explain": "Dùng cho người mới học hoặc mới tập; trình độ 'beginner level'.",
+   "example": "Three times a week is enough for a beginner.",
+   "exampleVi": "Ba lần một tuần là đủ cho người mới bắt đầu.",
+   "collocations": [
+    "a complete beginner",
+    "for beginners",
+    "beginner level"
+   ]
+  },
+  {
+   "w": "stretch",
+   "pos": "verb",
+   "ipa": "/stretʃ/",
+   "vi": "giãn cơ",
+   "explain": "Kéo giãn cơ trước hoặc sau khi tập; danh từ 'a stretch'.",
+   "example": "Don't forget to drink water and stretch at the end.",
+   "exampleVi": "Đừng quên uống nước và giãn cơ ở cuối buổi tập.",
+   "collocations": [
+    "stretch your legs",
+    "stretch after a workout",
+    "do some stretches"
+   ]
+  },
+  {
    "w": "lose some weight",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/ˌluːz səm ˈweɪt/",
    "vi": "giảm cân",
-   "explain": "Làm cho cơ thể nhẹ cân hơn; cũng nói \"lose weight\".",
-   "example": "The doctor told him to lose some weight.",
-   "exampleVi": "Bác sĩ bảo anh ấy nên giảm cân.",
+   "explain": "'Lose weight' là giảm cân, 'gain/put on weight' là tăng cân.",
+   "example": "I want to lose some weight and get stronger.",
+   "exampleVi": "Tôi muốn giảm cân và khỏe hơn.",
    "collocations": [
     "lose weight",
-    "put on weight",
-    "gain weight"
+    "gain weight",
+    "put on weight"
    ]
   },
   {
    "w": "get stronger",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/ˌɡet ˈstrɔːŋɡər/",
    "vi": "khỏe hơn",
-   "explain": "\"get\" + so sánh hơn = trở nên ... hơn.",
-   "example": "Swimming helps you get stronger.",
-   "exampleVi": "Bơi giúp bạn khỏe hơn.",
+   "explain": "'Get + tính từ so sánh' để nói sự thay đổi dần: get stronger, get better.",
+   "example": "I want to lose some weight and get stronger.",
+   "exampleVi": "Tôi muốn giảm cân và khỏe hơn.",
    "collocations": [
-    "get stronger",
+    "get fitter",
     "get better",
-    "get fitter"
+    "get healthier"
    ]
   },
   {
@@ -129,97 +227,83 @@
    "pos": "phrasal verb",
    "ipa": "/ˌwɔːrm ˈʌp/",
    "vi": "khởi động",
-   "explain": "Tập nhẹ trước khi vận động mạnh để tránh chấn thương.",
-   "example": "Always warm up before you run.",
-   "exampleVi": "Luôn khởi động trước khi chạy.",
+   "explain": "Khởi động trước khi tập; danh từ 'warm-up'.",
+   "example": "Let's start with ten minutes on the treadmill to warm up.",
+   "exampleVi": "Chúng ta bắt đầu bằng mười phút trên máy chạy bộ để khởi động.",
    "collocations": [
-    "warm up",
+    "a warm-up",
     "cool down",
-    "a warm-up"
+    "warm up before running"
    ]
   },
   {
    "w": "How often should I",
-   "pos": "question phrase",
+   "pos": "sentence pattern",
    "ipa": "/haʊ ˈɔːfən ʃʊd aɪ/",
    "vi": "tôi nên ... bao lâu một lần",
-   "explain": "Hỏi tần suất nên làm một việc.",
-   "example": "How often should I water this plant?",
-   "exampleVi": "Cây này bao lâu tưới một lần?",
+   "explain": "'How often' hỏi tần suất; trả lời bằng 'three times a week'.",
+   "example": "How often should I come to the gym?",
+   "exampleVi": "Tôi nên đến phòng tập bao nhiêu lần một tuần?",
    "collocations": [
-    "How often...?",
-    "How often do you...?",
+    "How often do you",
+    "three times a week",
     "once a week"
    ]
   },
   {
-   "w": "three times a week",
-   "pos": "adverb phrase",
-   "ipa": "/ˌθriː taɪmz ə ˈwiːk/",
-   "vi": "ba lần một tuần",
-   "explain": "Nói số lần làm gì trong một tuần.",
-   "example": "I go swimming three times a week.",
-   "exampleVi": "Mình đi bơi ba lần một tuần.",
+   "w": "That works",
+   "pos": "response",
+   "ipa": "/ðæt ˈwɜːrks/",
+   "vi": "được đấy, ổn đấy",
+   "explain": "Câu đồng ý ngắn khi lịch hoặc đề xuất phù hợp với mình.",
+   "example": "That works.",
+   "exampleVi": "Được đấy.",
    "collocations": [
-    "once a week",
-    "twice a week",
-    "every day"
+    "That works for me",
+    "Works for me",
+    "That doesn't work"
    ]
   },
   {
-   "w": "after work",
-   "pos": "prepositional phrase",
-   "ipa": "/ˌæftər ˈwɜːrk/",
-   "vi": "sau giờ làm",
-   "explain": "Khoảng thời gian sau khi tan làm.",
-   "example": "Do you want to get a drink after work?",
-   "exampleVi": "Bạn có muốn đi uống gì sau giờ làm không?",
+   "w": "lift some light weights",
+   "pos": "collocation",
+   "ipa": "/ˌlɪft səm ˌlaɪt ˈweɪts/",
+   "vi": "nâng tạ nhẹ",
+   "explain": "'Weights' (số nhiều) là quả tạ; 'lift weights' là tập tạ.",
+   "example": "Then we'll lift some light weights.",
+   "exampleVi": "Sau đó chúng ta sẽ nâng tạ nhẹ.",
    "collocations": [
-    "after work",
-    "before work",
-    "after school"
-   ]
-  },
-  {
-   "w": "harder than I thought",
-   "pos": "phrase",
-   "ipa": "/ˈhɑːrdər ðæn aɪ ˈθɔːt/",
-   "vi": "khó hơn mình nghĩ",
-   "explain": "Nói điều gì khó hơn mình tưởng.",
-   "example": "Learning to drive was harder than I thought.",
-   "exampleVi": "Học lái xe khó hơn mình nghĩ.",
-   "collocations": [
-    "harder than I thought",
-    "easier than I thought",
-    "than I expected"
+    "lift weights",
+    "heavy weights",
+    "light weights"
    ]
   },
   {
    "w": "You're doing great",
    "pos": "expression",
    "ipa": "/jʊr ˌduːɪŋ ˈɡreɪt/",
-   "vi": "anh/chị làm tốt lắm",
-   "explain": "Câu động viên khi ai đó đang cố gắng.",
-   "example": "Keep going, you're doing great!",
-   "exampleVi": "Cố lên, bạn làm tốt lắm!",
+   "vi": "anh làm tốt lắm",
+   "explain": "Lời động viên khi ai đó đang làm việc gì; tương tự 'Keep it up'.",
+   "example": "You're doing great.",
+   "exampleVi": "Anh làm tốt lắm.",
    "collocations": [
-    "You're doing great!",
-    "Keep going!",
-    "Well done!"
+    "Keep it up",
+    "Good job",
+    "You did great"
    ]
   },
   {
-   "w": "Don't forget to",
-   "pos": "phrase",
-   "ipa": "/doʊnt fərˈɡet tə/",
-   "vi": "đừng quên...",
-   "explain": "Nhắc ai đó làm một việc.",
-   "example": "Don't forget to lock the door when you leave.",
-   "exampleVi": "Ra ngoài đừng quên khóa cửa nhé.",
+   "w": "workout plan",
+   "pos": "collocation",
+   "ipa": "/ˈwɜːrkaʊt plæn/",
+   "vi": "kế hoạch tập luyện",
+   "explain": "'Workout' là buổi tập; động từ là 'work out'.",
+   "example": "Can you write a workout plan for me?",
+   "exampleVi": "Chị viết giúp tôi một kế hoạch tập luyện được không?",
    "collocations": [
-    "Don't forget to...",
-    "Remember to...",
-    "I almost forgot."
+    "a workout plan",
+    "a good workout",
+    "work out"
    ]
   }
  ],

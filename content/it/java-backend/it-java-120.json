@@ -137,55 +137,153 @@
  ],
  "vocab": [
   {
-   "w": "quick question about",
-   "pos": "sentence pattern",
-   "ipa": "/ˌkwɪk ˈkwestʃən əˌbaʊt/",
-   "vi": "hỏi nhanh về...",
-   "explain": "Cách mở đầu thân mật khi muốn hỏi ngắn một việc.",
-   "example": "Quick question about tomorrow's demo: are we using the staging data?",
-   "exampleVi": "Hỏi nhanh về buổi demo ngày mai: mình dùng dữ liệu staging hả?",
+   "w": "boundary",
+   "pos": "noun",
+   "ipa": "/ˈbaʊndəri/",
+   "vi": "ranh giới",
+   "explain": "Trong kiến trúc là giới hạn giữa các module/service; \"cross a boundary\" là vượt qua ranh giới đó.",
+   "example": "You said I'm crossing a module boundary?",
+   "exampleVi": "Bạn bảo mình đang vượt ranh giới module à?",
    "collocations": [
-    "quick question for you",
-    "just a quick question",
-    "a quick one"
+    "module boundary",
+    "cross a boundary",
+    "set boundaries"
    ]
   },
   {
-   "w": "module boundary",
-   "pos": "noun phrase",
-   "ipa": "/ˈmɑːdʒuːl ˌbaʊndəri/",
-   "vi": "ranh giới module",
-   "explain": "Giới hạn giữa các module; code bên ngoài chỉ được dùng phần module đó công khai.",
-   "example": "The new rule stops anyone from crossing a module boundary by accident.",
-   "exampleVi": "Quy tắc mới ngăn mọi người vô tình vượt ranh giới module.",
+   "w": "injects",
+   "pos": "verb",
+   "ipa": "/ɪnˈdʒekts/",
+   "vi": "inject, tiêm phụ thuộc vào class",
+   "explain": "Trong Spring là dependency injection: framework đưa bean vào class; nghĩa đen là \"tiêm\".",
+   "example": "ShipmentService injects the InvoiceRepository from the billing module.",
+   "exampleVi": "ShipmentService inject InvoiceRepository của module billing.",
    "collocations": [
-    "cross a module boundary",
-    "respect module boundaries",
-    "clear module boundaries"
+    "inject a dependency",
+    "inject a bean",
+    "constructor injection"
+   ]
+  },
+  {
+   "w": "internal",
+   "pos": "adjective",
+   "ipa": "/ɪnˈtɜːrnəl/",
+   "vi": "nội bộ",
+   "explain": "Phần bên trong không công khai cho module khác dùng; \"internals\" (danh từ) là chi tiết bên trong.",
+   "example": "But that repository sits in billing's internal package.",
+   "exampleVi": "Nhưng repository đó nằm trong package internal của billing.",
+   "collocations": [
+    "internal package",
+    "internal API",
+    "internal use only"
+   ]
+  },
+  {
+   "w": "exposes",
+   "pos": "verb",
+   "ipa": "/ɪkˈspoʊzɪz/",
+   "vi": "công khai, mở ra cho bên ngoài dùng",
+   "explain": "Trong API là cho phép bên ngoài truy cập một chức năng; còn nghĩa \"làm lộ\" lỗi, dữ liệu.",
+   "example": "Billing decides what it exposes, and everything else stays private.",
+   "exampleVi": "Billing tự quyết định nó công khai cái gì, còn lại là private hết.",
+   "collocations": [
+    "expose an API",
+    "expose an endpoint",
+    "expose data"
+   ]
+  },
+  {
+   "w": "underneath",
+   "pos": "adverb",
+   "ipa": "/ˌʌndərˈniːθ/",
+   "vi": "ở bên dưới",
+   "explain": "Chỉ lớp cài đặt bên dưới một interface; cũng là giới từ \"bên dưới cái gì\".",
+   "example": "And billing implements it with the same repository underneath?",
+   "exampleVi": "Và billing implement nó bằng chính repository đó ở bên dưới?",
+   "collocations": [
+    "underneath it all",
+    "the layer underneath",
+    "what's underneath"
+   ]
+  },
+  {
+   "w": "runtime",
+   "pos": "noun",
+   "ipa": "/ˈrʌntaɪm/",
+   "vi": "runtime, lúc chương trình đang chạy",
+   "explain": "Đối lập với \"compile time\"; \"at runtime\" là khi ứng dụng đang chạy thật.",
+   "example": "If shipping listens for that event, it doesn't need billing at runtime.",
+   "exampleVi": "Nếu shipping lắng nghe event đó thì lúc chạy nó không cần tới billing.",
+   "collocations": [
+    "at runtime",
+    "runtime error",
+    "runtime dependency"
+   ]
+  },
+  {
+   "w": "cycle",
+   "pos": "noun",
+   "ipa": "/ˈsaɪkəl/",
+   "vi": "vòng, chu trình (phụ thuộc vòng tròn)",
+   "explain": "\"Depend on each other in a cycle\" là A cần B, B lại cần A; còn nghĩa \"chu kỳ\" (release cycle).",
+   "example": "It fails if any module reaches into another module's internals, or if the modules depend on each other in a cycle.",
+   "exampleVi": "Nó sẽ fail nếu có module nào thò vào phần internal của module khác, hoặc nếu các module phụ thuộc vòng tròn vào nhau.",
+   "collocations": [
+    "dependency cycle",
+    "release cycle",
+    "break the cycle"
+   ]
+  },
+  {
+   "w": "quick question about",
+   "pos": "sentence pattern",
+   "ipa": "/kwɪk ˈkwestʃən əˈbaʊt/",
+   "vi": "hỏi nhanh về",
+   "explain": "Mở đầu thân mật khi nhắn hoặc hỏi đồng nghiệp, báo trước là không tốn nhiều thời gian.",
+   "example": "Hey Anna, quick question about your comment on my shipping PR.",
+   "exampleVi": "Chào Anna, mình hỏi nhanh về comment của bạn trên PR shipping của mình.",
+   "collocations": [
+    "quick question",
+    "got a minute",
+    "can I ask you something"
    ]
   },
   {
    "w": "I went with this because",
    "pos": "sentence pattern",
-   "ipa": "/aɪ ˈwent wɪð ðɪs bɪˌkɔːz/",
-   "vi": "mình chọn cách này vì...",
-   "explain": "Mẫu câu để giải thích lý do của một quyết định trong code review.",
-   "example": "I went with this because the library is already in our project.",
-   "exampleVi": "Mình chọn cách này vì thư viện đó đã có sẵn trong project.",
+   "ipa": "/aɪ went wɪð ðɪs bɪˈkɔːz/",
+   "vi": "mình làm vậy vì",
+   "explain": "Giải thích lý do chọn một cách làm khi được hỏi trong review.",
+   "example": "I went with this because I only need one thing: whether the order has been paid.",
+   "exampleVi": "Mình làm vậy vì mình chỉ cần đúng một thứ: đơn hàng đã được thanh toán chưa.",
    "collocations": [
-    "go with an option",
-    "I chose this approach because",
-    "the reason I did it this way"
+    "I went with this because",
+    "the reason I chose",
+    "I opted for"
+   ]
+  },
+  {
+   "w": "I get that",
+   "pos": "response",
+   "ipa": "/aɪ ɡet ðæt/",
+   "vi": "mình hiểu",
+   "explain": "Thể hiện đã hiểu lý do của người kia trước khi đưa ra ý khác, thường kèm \"But...\".",
+   "example": "I get that.",
+   "exampleVi": "Mình hiểu.",
+   "collocations": [
+    "I get that, but",
+    "I understand",
+    "fair enough"
    ]
   },
   {
    "w": "track down",
    "pos": "phrasal verb",
-   "ipa": "/ˌtræk ˈdaʊn/",
-   "vi": "lần ra, tìm ra",
-   "explain": "Tìm ra nguyên nhân hoặc vị trí của một thứ sau một quá trình tìm kiếm.",
-   "example": "It took us all morning to track down the missing config value.",
-   "exampleVi": "Bọn mình mất cả buổi sáng mới lần ra giá trị cấu hình bị thiếu.",
+   "ipa": "/træk daʊn/",
+   "vi": "truy ra, tìm ra",
+   "explain": "Tìm ra nguyên nhân hay vị trí sau một quá trình mất công; dùng nhiều khi debug.",
+   "example": "It took two days to track down.",
+   "exampleVi": "Mất hai ngày mới tìm ra.",
    "collocations": [
     "track down a bug",
     "track down the cause",
@@ -193,71 +291,57 @@
    ]
   },
   {
-   "w": "Could you walk me through",
-   "pos": "question",
-   "ipa": "/kʊd ju ˌwɔːk mi ˈθruː/",
-   "vi": "bạn giải thích từng bước cho mình được không?",
-   "explain": "Câu nhờ người khác giải thích chi tiết, từng bước.",
-   "example": "Could you walk me through the release process before Friday?",
-   "exampleVi": "Trước thứ Sáu bạn hướng dẫn mình từng bước quy trình release được không?",
+   "w": "walk me through",
+   "pos": "phrasal verb",
+   "ipa": "/wɔːk mi θruː/",
+   "vi": "nói tôi nghe từng bước",
+   "explain": "Nhờ ai giải thích chi tiết từng bước một quy trình hay cách làm.",
+   "example": "Could you walk me through how it should look instead?",
+   "exampleVi": "Bạn nói mình nghe cụ thể nên làm thế nào được không?",
    "collocations": [
-    "walk someone through",
     "walk me through it",
-    "a quick walkthrough"
+    "walk you through",
+    "step by step"
    ]
   },
   {
    "w": "reaches into",
    "pos": "phrasal verb",
-   "ipa": "/ˈriːtʃɪz ˌɪntuː/",
-   "vi": "thò vào, can thiệp vào (phần bên trong)",
-   "explain": "Dùng trực tiếp phần bên trong của một thành phần khác mà lẽ ra không được đụng tới.",
-   "example": "This test reaches into private fields, so it breaks after every refactor.",
-   "exampleVi": "Test này thò vào các field private, nên cứ refactor là hỏng.",
+   "ipa": "/ˈriːtʃɪz ˈɪntuː/",
+   "vi": "thò vào, can thiệp vào",
+   "explain": "Ẩn dụ cho việc code truy cập trực tiếp phần bên trong của module khác thay vì qua API.",
+   "example": "It fails if any module reaches into another module's internals, or if the modules depend on each other in a cycle.",
+   "exampleVi": "Nó sẽ fail nếu có module nào thò vào phần internal của module khác, hoặc nếu các module phụ thuộc vòng tròn vào nhau.",
    "collocations": [
     "reach into internals",
-    "reach into another module",
-    "reach into the database"
-   ]
-  },
-  {
-   "w": "Let's add a test so it doesn't happen again",
-   "pos": "sentence pattern",
-   "ipa": "/lets ˈæd ə ˈtest soʊ ɪt ˈdʌzənt ˈhæpən əˌɡen/",
-   "vi": "mình thêm một test để chuyện này không lặp lại",
-   "explain": "Đề nghị biến một lỗi đã gặp thành một bài test tự động.",
-   "example": "The date parsing broke twice this year. Let's add a test so it doesn't happen again.",
-   "exampleVi": "Năm nay phần parse ngày đã hỏng hai lần. Mình thêm một test để chuyện này không lặp lại nhé.",
-   "collocations": [
-    "add a regression test",
-    "write a test for it",
-    "catch it in CI"
+    "reach across",
+    "bypass the API"
    ]
   },
   {
    "w": "I'll push a fix",
    "pos": "sentence pattern",
-   "ipa": "/aɪl ˌpʊʃ ə ˈfɪks/",
+   "ipa": "/aɪl pʊʃ ə fɪks/",
    "vi": "mình sẽ push bản sửa",
-   "explain": "Câu hứa sẽ đẩy code sửa lỗi lên nhánh.",
-   "example": "Thanks for spotting the typo. I'll push a fix in ten minutes.",
-   "exampleVi": "Cảm ơn bạn đã phát hiện lỗi chính tả. Mười phút nữa mình push bản sửa.",
+   "explain": "Cách nói quen thuộc khi hứa đẩy code sửa lỗi lên repo.",
+   "example": "I'll push a fix with the interface and the test this afternoon.",
+   "exampleVi": "Chiều nay mình sẽ push bản sửa có interface và test.",
    "collocations": [
     "push a fix",
-    "ship a fix",
-    "a quick fix"
+    "push a commit",
+    "ship a fix"
    ]
   },
   {
-   "w": "No worries",
+   "w": "no worries",
    "pos": "response",
-   "ipa": "/ˌnoʊ ˈwɜːriz/",
+   "ipa": "/noʊ ˈwɜːriz/",
    "vi": "không sao đâu",
-   "explain": "Câu đáp thân mật khi ai đó xin lỗi hoặc cảm ơn.",
-   "example": "Sorry I'm late. No worries, we haven't started yet.",
-   "exampleVi": "Xin lỗi mình đến muộn. Không sao, bọn mình chưa bắt đầu mà.",
+   "explain": "Đáp lại lời xin lỗi hoặc cảm ơn một cách thân thiện.",
+   "example": "No worries.",
+   "exampleVi": "Không sao đâu.",
    "collocations": [
-    "no worries at all",
+    "no worries",
     "no problem",
     "don't worry about it"
    ]

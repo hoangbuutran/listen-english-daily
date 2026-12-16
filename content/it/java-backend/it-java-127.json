@@ -128,129 +128,227 @@
  ],
  "vocab": [
   {
-   "w": "How did it get this bad?",
-   "pos": "phrase",
-   "ipa": "/ˈhaʊ dɪd ɪt ɡet ˈðɪs ˈbæd/",
-   "vi": "sao lại tệ đến mức này?",
-   "explain": "Hỏi vì sao một vấn đề nhỏ lại tích tụ thành nghiêm trọng như vậy.",
-   "example": "Two hundred open bugs? How did it get this bad?",
-   "exampleVi": "Hai trăm bug chưa xử lý? Sao lại tệ đến mức này?",
+   "w": "coupon",
+   "pos": "noun",
+   "ipa": "/ˈkuːpɑːn/",
+   "vi": "mã giảm giá, phiếu giảm giá",
+   "explain": "Người Mỹ đọc /ˈkuːpɑːn/ hoặc /ˈkjuːpɑːn/; trên web thường là \"coupon code\".",
+   "example": "I found out why the coupon bug came back.",
+   "exampleVi": "Em tìm ra vì sao bug coupon quay lại rồi.",
    "collocations": [
-    "get this bad",
-    "let it get worse",
-    "get out of hand"
+    "coupon code",
+    "apply a coupon",
+    "coupon bug"
    ]
   },
   {
-   "w": "switched off",
-   "pos": "phrasal verb",
-   "ipa": "/ˌswɪtʃt ˈɔːf/",
-   "vi": "tắt",
-   "explain": "Tắt một tính năng, thiết bị hay cài đặt.",
-   "example": "We switched off the new search after users started complaining.",
-   "exampleVi": "Tụi mình đã tắt tính năng tìm kiếm mới sau khi người dùng bắt đầu phàn nàn.",
+   "w": "flag",
+   "pos": "noun",
+   "ipa": "/flæɡ/",
+   "vi": "flag, cờ bật/tắt tính năng",
+   "explain": "\"Feature flag\" cho phép bật tắt tính năng không cần deploy lại; nghĩa thường là \"lá cờ\", động từ \"flag\" là \"đánh dấu\".",
+   "example": "Someone switched off a flag called new checkout two by mistake.",
+   "exampleVi": "Có người lỡ tay tắt một flag tên là new checkout two.",
    "collocations": [
-    "switch something off",
-    "switch on",
-    "switch off by mistake"
+    "feature flag",
+    "flip a flag",
+    "flag it"
    ]
   },
   {
-   "w": "Who owns this one?",
-   "pos": "phrase",
-   "ipa": "/ˈhuː ˈoʊnz ðɪs ˈwʌn/",
-   "vi": "cái này ai phụ trách?",
-   "explain": "Hỏi người hay nhóm chịu trách nhiệm cho một thành phần.",
-   "example": "This cron job keeps failing. Who owns this one?",
-   "exampleVi": "Cron job này cứ lỗi hoài. Cái này ai phụ trách?",
+   "w": "removed",
+   "pos": "verb (past)",
+   "ipa": "/rɪˈmuːvd/",
+   "vi": "gỡ bỏ, xóa",
+   "explain": "Lấy đi khỏi code hoặc hệ thống; trang trọng hơn \"take out\".",
+   "example": "Nobody removed it.",
+   "exampleVi": "Không ai gỡ nó cả.",
+   "collocations": [
+    "remove a flag",
+    "remove dead code",
+    "get removed"
+   ]
+  },
+  {
+   "w": "counted",
+   "pos": "verb (past)",
+   "ipa": "/ˈkaʊntɪd/",
+   "vi": "đếm",
+   "explain": "\"Count\" là đếm số lượng; còn nghĩa \"có giá trị, được tính\" (every vote counts).",
+   "example": "I counted forty flags in the config, and most are always on.",
+   "exampleVi": "Em đếm được bốn mươi flag trong config, phần lớn lúc nào cũng bật.",
+   "collocations": [
+    "count the flags",
+    "count on",
+    "it counts"
+   ]
+  },
+  {
+   "w": "suddenly",
+   "pos": "adverb",
+   "ipa": "/ˈsʌdənli/",
+   "vi": "tự nhiên, đột ngột",
+   "explain": "Diễn tả điều xảy ra bất ngờ, không báo trước.",
+   "example": "When the flag went off, we were suddenly running checkout code from last year.",
+   "exampleVi": "Khi flag bị tắt, tự nhiên mình chạy lại code checkout từ năm ngoái.",
+   "collocations": [
+    "suddenly stop",
+    "all of a sudden",
+    "suddenly fail"
+   ]
+  },
+  {
+   "w": "owns",
+   "pos": "verb",
+   "ipa": "/oʊnz/",
+   "vi": "phụ trách, chịu trách nhiệm",
+   "explain": "Trong công việc, \"own\" một phần là chịu trách nhiệm chính về nó; nghĩa gốc là \"sở hữu\".",
+   "example": "Do we know who owns each flag?",
+   "exampleVi": "Mình có biết ai phụ trách từng flag không?",
    "collocations": [
     "own a service",
-    "the owner of",
+    "who owns this",
     "take ownership"
+   ]
+  },
+  {
+   "w": "expiration",
+   "pos": "noun",
+   "ipa": "/ˌekspəˈreɪʃən/",
+   "vi": "sự hết hạn",
+   "explain": "Cách nói kiểu Mỹ; người Anh hay dùng \"expiry\". \"Expiration date\" là ngày hết hạn.",
+   "example": "Every new flag gets an owner and an expiration date.",
+   "exampleVi": "Flag mới nào cũng phải có người phụ trách và ngày hết hạn.",
+   "collocations": [
+    "expiration date",
+    "past its expiration",
+    "token expiration"
+   ]
+  },
+  {
+   "w": "cleanup",
+   "pos": "noun",
+   "ipa": "/ˈkliːnʌp/",
+   "vi": "việc dọn dẹp",
+   "explain": "Danh từ viết liền; động từ tách rời \"clean up\".",
+   "example": "The cleanup comes first.",
+   "exampleVi": "Dọn dẹp trước đã.",
+   "collocations": [
+    "code cleanup",
+    "cleanup task",
+    "do a cleanup"
+   ]
+  },
+  {
+   "w": "found out",
+   "pos": "phrasal verb",
+   "ipa": "/faʊnd aʊt/",
+   "vi": "tìm ra, phát hiện ra",
+   "explain": "\"Find out\" là biết được thông tin sau khi tìm hiểu; khác \"find\" là tìm thấy vật.",
+   "example": "I found out why the coupon bug came back.",
+   "exampleVi": "Em tìm ra vì sao bug coupon quay lại rồi.",
+   "collocations": [
+    "find out why",
+    "find out more",
+    "found out that"
+   ]
+  },
+  {
+   "w": "by mistake",
+   "pos": "expression",
+   "ipa": "/baɪ mɪˈsteɪk/",
+   "vi": "lỡ tay, do nhầm",
+   "explain": "Làm điều gì không cố ý; tương đương \"accidentally\".",
+   "example": "Someone switched off a flag called new checkout two by mistake.",
+   "exampleVi": "Có người lỡ tay tắt một flag tên là new checkout two.",
+   "collocations": [
+    "by mistake",
+    "by accident",
+    "make a mistake"
+   ]
+  },
+  {
+   "w": "went live",
+   "pos": "collocation",
+   "ipa": "/went laɪv/",
+   "vi": "lên production, chính thức chạy",
+   "explain": "\"Go live\" là đưa tính năng/hệ thống vào hoạt động thật cho người dùng.",
+   "example": "That went live a year ago.",
+   "exampleVi": "Cái đó lên production cả năm rồi mà.",
+   "collocations": [
+    "go live",
+    "go-live date",
+    "went live last week"
+   ]
+  },
+  {
+   "w": "how did it get this bad",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ dɪd ɪt ɡet ðɪs bæd/",
+   "vi": "sao lại tệ đến mức này",
+   "explain": "Hỏi nguyên nhân khiến tình trạng xấu đi tới mức hiện tại.",
+   "example": "How did it get this bad?",
+   "exampleVi": "Sao lại tệ đến mức này?",
+   "collocations": [
+    "how did it get this bad",
+    "get out of hand",
+    "pile up"
    ]
   },
   {
    "w": "let's not boil the ocean",
    "pos": "idiom",
-   "ipa": "/lets ˈnɑːt ˈbɔɪl ði ˈoʊʃn/",
+   "ipa": "/lets nɑːt bɔɪl ði ˈoʊʃən/",
    "vi": "đừng ôm đồm quá",
-   "explain": "Đừng cố giải quyết mọi thứ cùng lúc, hãy chọn phạm vi vừa phải.",
-   "example": "We can't fix every report, so let's not boil the ocean.",
-   "exampleVi": "Mình không sửa hết mọi báo cáo được, nên đừng ôm đồm quá.",
+   "explain": "\"Boil the ocean\" là cố làm một việc quá lớn, không khả thi; dùng nhiều nơi công sở.",
+   "example": "No, let's not boil the ocean.",
+   "exampleVi": "Không, đừng ôm đồm quá.",
    "collocations": [
     "boil the ocean",
-    "start small",
-    "keep the scope small"
+    "bite off more than you can chew",
+    "start small"
    ]
   },
   {
    "w": "dead code",
-   "pos": "noun phrase",
-   "ipa": "/ˈded ˈkoʊd/",
-   "vi": "code chết, không bao giờ chạy tới",
-   "explain": "Đoạn code còn trong dự án nhưng không còn được dùng.",
-   "example": "The linter found a lot of dead code after the migration.",
-   "exampleVi": "Sau đợt migrate, linter tìm ra rất nhiều code chết.",
+   "pos": "collocation",
+   "ipa": "/ded koʊd/",
+   "vi": "code chết",
+   "explain": "Code không bao giờ được chạy nữa nhưng vẫn nằm trong repo; nên xóa.",
+   "example": "For the old ones, delete the flag and the dead code path together.",
+   "exampleVi": "Với mấy cái cũ, xóa flag cùng với nhánh code chết luôn.",
    "collocations": [
-    "remove dead code",
     "dead code path",
+    "remove dead code",
     "unused code"
    ]
   },
   {
-   "w": "expiration date",
-   "pos": "noun phrase",
-   "ipa": "/ˌekspəˈreɪʃn ˌdeɪt/",
-   "vi": "ngày hết hạn",
-   "explain": "Ngày mà một thứ hết hiệu lực hoặc cần được xem xét lại.",
-   "example": "Every temporary access rule has an expiration date.",
-   "exampleVi": "Mỗi quy tắc truy cập tạm thời đều có ngày hết hạn.",
+   "w": "by default",
+   "pos": "expression",
+   "ipa": "/baɪ dɪˈfɔːlt/",
+   "vi": "mặc định",
+   "explain": "Giá trị dùng khi không ai cấu hình khác.",
+   "example": "Let's go with ninety days by default.",
+   "exampleVi": "Mình chốt mặc định chín mươi ngày.",
    "collocations": [
-    "set an expiration date",
-    "past its expiration date",
-    "expiration reminder"
+    "by default",
+    "default value",
+    "on by default"
    ]
   },
   {
-   "w": "Let's go with",
-   "pos": "phrase",
-   "ipa": "/lets ˈɡoʊ wɪð/",
-   "vi": "mình chốt ...",
-   "explain": "Chốt một lựa chọn cụ thể.",
-   "example": "Both names are fine. Let's go with the shorter one.",
-   "exampleVi": "Hai tên đều được. Mình chốt tên ngắn hơn.",
-   "collocations": [
-    "let's go with that",
-    "go with option A",
-    "I'd go with"
-   ]
-  },
-  {
-   "w": "Can it wait until next sprint?",
-   "pos": "phrase",
-   "ipa": "/kən ɪt ˈweɪt ənˌtɪl ˈnekst ˈsprɪnt/",
-   "vi": "để sprint sau được không?",
-   "explain": "Hỏi xem một việc có thể hoãn sang sprint sau không.",
-   "example": "The new chart is nice to have. Can it wait until next sprint?",
-   "exampleVi": "Biểu đồ mới có thì tốt. Để sprint sau được không?",
+   "w": "can it wait until next sprint",
+   "pos": "sentence pattern",
+   "ipa": "/kæn ɪt weɪt ənˈtɪl nekst sprɪnt/",
+   "vi": "để sprint sau được không",
+   "explain": "Cách lịch sự đề nghị hoãn một việc để ưu tiên việc khác.",
+   "example": "Can it wait until next sprint, though?",
+   "exampleVi": "Nhưng để sprint sau được không?",
    "collocations": [
     "can it wait",
     "push it to next sprint",
-    "not urgent"
-   ]
-  },
-  {
-   "w": "I'll make a list",
-   "pos": "phrase",
-   "ipa": "/aɪl ˈmeɪk ə ˈlɪst/",
-   "vi": "tôi sẽ lập danh sách",
-   "explain": "Hứa sẽ tổng hợp các mục cần làm hay cần kiểm tra.",
-   "example": "Before the move, I'll make a list of everything we need.",
-   "exampleVi": "Trước khi chuyển, mình sẽ lập danh sách mọi thứ cần có.",
-   "collocations": [
-    "make a list of",
-    "a short list",
-    "check the list"
+    "not a priority now"
    ]
   }
  ],

@@ -142,28 +142,42 @@
    "w": "finding",
    "pos": "noun",
    "ipa": "/ˈfaɪndɪŋ/",
-   "vi": "lỗi/phát hiện trong báo cáo kiểm thử",
-   "explain": "Một vấn đề được ghi lại trong báo cáo audit hay pentest, thường kèm mức độ nghiêm trọng.",
-   "example": "The audit had one critical finding about exposed admin credentials.",
-   "exampleVi": "Đợt audit có một phát hiện nghiêm trọng về thông tin đăng nhập admin bị lộ.",
+   "vi": "finding, lỗi/phát hiện trong báo cáo kiểm thử",
+   "explain": "Mỗi vấn đề được ghi trong báo cáo pentest hay audit, kèm mức độ (high, medium, low).",
+   "example": "Two high findings, and both are about access control.",
+   "exampleVi": "Có hai lỗi mức cao, và cả hai đều liên quan tới phân quyền.",
    "collocations": [
     "a high finding",
-    "close a finding",
-    "address the findings"
+    "audit findings",
+    "close a finding"
+   ]
+  },
+  {
+   "w": "approve",
+   "pos": "verb",
+   "ipa": "/əˈpruːv/",
+   "vi": "duyệt, phê duyệt",
+   "explain": "Đồng ý chính thức cho một yêu cầu (refund, PR, đơn nghỉ phép); danh từ 'approval'.",
+   "example": "The tester signed in as the manager of store twelve and approved a refund for store forty.",
+   "exampleVi": "Người test đăng nhập bằng tài khoản manager của cửa hàng số mười hai, rồi duyệt refund cho cửa hàng số bốn mươi.",
+   "collocations": [
+    "approve a refund",
+    "approve a PR",
+    "need approval"
    ]
   },
   {
    "w": "happily",
    "pos": "adverb",
-   "ipa": "/ˈhæpəli/",
-   "vi": "vui vẻ, không chút do dự (mỉa mai)",
-   "explain": "Trong IT hay dùng để nói hệ thống chấp nhận một thứ lẽ ra phải từ chối.",
-   "example": "The parser happily accepts dates like February thirty-first.",
-   "exampleVi": "Parser vui vẻ chấp nhận cả những ngày như ba mươi mốt tháng Hai.",
+   "ipa": "/ˈhæpɪli/",
+   "vi": "vui vẻ (chấp nhận), không chút phản đối",
+   "explain": "Dùng mỉa mai cho hệ thống chấp nhận thứ lẽ ra phải từ chối.",
+   "example": "The API happily accepted it.",
+   "exampleVi": "API vui vẻ chấp nhận luôn.",
    "collocations": [
     "happily accept",
-    "happily return",
-    "happily ignore"
+    "happily ignore",
+    "silently accept"
    ]
   },
   {
@@ -171,51 +185,135 @@
    "pos": "noun",
    "ipa": "/skoʊp/",
    "vi": "phạm vi",
-   "explain": "Giới hạn mà một quyền hay một vai trò được áp dụng.",
-   "example": "A team lead's approval scope covers only their own team's expenses.",
-   "exampleVi": "Phạm vi duyệt của team lead chỉ bao gồm chi phí của team họ.",
+   "explain": "Phạm vi áp dụng của quyền, tính năng hay dự án; 'out of scope' là ngoài phạm vi.",
+   "example": "It checks the role, not the scope of the role.",
+   "exampleVi": "Nó kiểm tra role, chứ không kiểm tra phạm vi của role đó.",
    "collocations": [
-    "the scope of a role",
+    "scope of the role",
     "out of scope",
-    "limit the scope"
+    "narrow the scope"
+   ]
+  },
+  {
+   "w": "weird",
+   "pos": "adjective",
+   "ipa": "/wɪrd/",
+   "vi": "lạ, kỳ quặc",
+   "explain": "Khẩu ngữ khi thấy điều gì đó không như mong đợi, rất hay dùng khi debug.",
+   "example": "That's weird.",
+   "exampleVi": "Lạ nhỉ.",
+   "collocations": [
+    "that's weird",
+    "weird behavior",
+    "a weird bug"
+   ]
+  },
+  {
+   "w": "reorder",
+   "pos": "verb",
+   "ipa": "/riˈɔːrdər/",
+   "vi": "đổi thứ tự, sắp xếp lại",
+   "explain": "Thay đổi thứ tự các phần tử, dòng code hay rule; cũng là danh từ.",
+   "example": "Reorder it, but also end the chain with any request, deny all.",
+   "exampleVi": "Đổi thứ tự, nhưng cũng kết thúc chuỗi rule bằng anyRequest denyAll.",
+   "collocations": [
+    "reorder the rules",
+    "a one-line reorder",
+    "change the order"
+   ]
+  },
+  {
+   "w": "explicitly",
+   "pos": "adverb",
+   "ipa": "/ɪkˈsplɪsɪtli/",
+   "vi": "rõ ràng, tường minh",
+   "explain": "Khai báo trực tiếp, không để mặc định hay ngầm định; trái nghĩa 'implicitly'.",
+   "example": "It will if we forget them, so permit the health endpoint and the error path explicitly.",
+   "exampleVi": "Sẽ hỏng nếu mình quên, nên phải permit rõ ràng endpoint health và đường dẫn error.",
+   "collocations": [
+    "explicitly permit",
+    "explicitly declare",
+    "implicitly"
+   ]
+  },
+  {
+   "w": "just came in",
+   "pos": "phrase",
+   "ipa": "/dʒʌst keɪm ɪn/",
+   "vi": "vừa mới về, vừa nhận được",
+   "explain": "'come in' dùng cho báo cáo, email, đơn hàng, kết quả mới tới.",
+   "example": "Mike, the pentest report for the refunds service just came in.",
+   "exampleVi": "Mike, report pentest của service refund vừa về.",
+   "collocations": [
+    "the report just came in",
+    "results came in",
+    "orders coming in"
+   ]
+  },
+  {
+   "w": "Have you got twenty minutes?",
+   "pos": "sentence pattern",
+   "ipa": "/hæv juː ˈɡɑːt ˈtwenti ˈmɪnɪts/",
+   "vi": "Em có hai mươi phút không?",
+   "explain": "Cách lịch sự hỏi người khác có rảnh để trao đổi; Anh-Mỹ hay nói 'Do you have…'.",
+   "example": "Have you got twenty minutes?",
+   "exampleVi": "Em có hai mươi phút không?",
+   "collocations": [
+    "have you got a minute?",
+    "do you have time?",
+    "got a sec?"
    ]
   },
   {
    "w": "by hand",
-   "pos": "adverb phrase",
-   "ipa": "/baɪ hænd/",
-   "vi": "làm thủ công",
-   "explain": "Tự viết hoặc làm từng chỗ một thay vì dùng một cơ chế chung hay tự động.",
-   "example": "We used to edit the config files by hand on every server.",
-   "exampleVi": "Trước đây tụi mình sửa file config thủ công trên từng server.",
+   "pos": "phrase",
+   "ipa": "/baɪ ˈhænd/",
+   "vi": "viết tay, làm thủ công",
+   "explain": "Làm từng chỗ bằng tay thay vì dùng cơ chế chung hay công cụ tự động.",
+   "example": "Yes, but not by hand in each controller.",
+   "exampleVi": "Đúng, nhưng đừng viết tay trong từng controller.",
    "collocations": [
-    "do it by hand",
-    "write by hand",
-    "check by hand"
+    "by hand",
+    "do it manually",
+    "automate it"
+   ]
+  },
+  {
+   "w": "by the time",
+   "pos": "sentence pattern",
+   "ipa": "/baɪ ðə taɪm/",
+   "vi": "tới lúc mà",
+   "explain": "Mẫu 'by the time + mệnh đề' chỉ việc khác đã xảy ra trước thời điểm đó.",
+   "example": "Post-authorize runs after the method body, so the refund would already be approved by the time it says no.",
+   "exampleVi": "PostAuthorize chạy sau khi thân method đã chạy xong, nên tới lúc nó từ chối thì refund đã được duyệt rồi.",
+   "collocations": [
+    "by the time it",
+    "by the time we notice",
+    "already … by the time"
    ]
   },
   {
    "w": "the first match wins",
-   "pos": "phrase",
-   "ipa": "/ðə fɝːst mætʃ wɪnz/",
-   "vi": "quy tắc khớp đầu tiên được áp dụng",
-   "explain": "Khi nhiều rule được kiểm tra theo thứ tự, rule đầu tiên khớp sẽ quyết định kết quả.",
-   "example": "In our routing table the first match wins, so put specific routes on top.",
-   "exampleVi": "Trong bảng routing của tụi mình rule khớp đầu tiên được áp dụng, nên đặt route cụ thể lên trên.",
+   "pos": "expression",
+   "ipa": "/ðə ˈfɜːrst mætʃ wɪnz/",
+   "vi": "rule nào khớp trước thì được áp dụng",
+   "explain": "Quy tắc thường gặp trong security config, routing, firewall: thứ tự rất quan trọng.",
+   "example": "Rules are checked in order, and the first match wins.",
+   "exampleVi": "Các rule được kiểm tra theo thứ tự, và rule nào khớp trước thì thắng.",
    "collocations": [
-    "the first match wins",
-    "first matching rule",
-    "order of matchers"
+    "checked in order",
+    "first match wins",
+    "order matters"
    ]
   },
   {
    "w": "closed by default",
-   "pos": "adjective phrase",
+   "pos": "collocation",
    "ipa": "/kloʊzd baɪ dɪˈfɔːlt/",
    "vi": "mặc định bị chặn",
-   "explain": "Nguyên tắc deny by default: thứ gì chưa được cho phép rõ ràng thì bị từ chối.",
-   "example": "Our firewall is closed by default, and each port needs an approved ticket.",
-   "exampleVi": "Firewall của tụi mình mặc định chặn hết, mỗi port cần một ticket được duyệt.",
+   "explain": "Nguyên tắc 'deny by default': thứ chưa được cho phép rõ ràng thì bị từ chối.",
+   "example": "Then a new endpoint that nobody wrote a rule for is closed by default.",
+   "exampleVi": "Như vậy endpoint mới mà chưa ai viết rule thì mặc định bị chặn.",
    "collocations": [
     "closed by default",
     "deny by default",
@@ -223,45 +321,31 @@
    ]
   },
   {
-   "w": "explicitly",
-   "pos": "adverb",
-   "ipa": "/ɪkˈsplɪsɪtli/",
-   "vi": "một cách rõ ràng",
-   "explain": "Nói hoặc khai báo rõ ràng, không dựa vào giá trị mặc định.",
-   "example": "Set the time zone explicitly instead of relying on the server default.",
-   "exampleVi": "Hãy đặt múi giờ một cách rõ ràng thay vì dựa vào mặc định của server.",
-   "collocations": [
-    "explicitly allow",
-    "explicitly configure",
-    "state explicitly"
-   ]
-  },
-  {
    "w": "happy path",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈhæpi pæθ/",
-   "vi": "luồng chạy bình thường, không lỗi",
-   "explain": "Kịch bản mọi thứ đều đúng như mong đợi, không có lỗi hay đầu vào xấu.",
-   "example": "The demo only covered the happy path, so nobody saw the timeout bug.",
-   "exampleVi": "Buổi demo chỉ chạy luồng suôn sẻ, nên không ai thấy bug timeout.",
+   "vi": "happy path, luồng chạy bình thường không lỗi",
+   "explain": "Kịch bản mọi thứ đều đúng; test chỉ happy path sẽ bỏ sót lỗi phân quyền.",
+   "example": "Test the denials, not just the happy path.",
+   "exampleVi": "Test cả các trường hợp bị từ chối, chứ không chỉ happy path.",
    "collocations": [
     "test the happy path",
-    "beyond the happy path",
-    "happy path only"
+    "edge cases",
+    "unhappy path"
    ]
   },
   {
-   "w": "retest",
-   "pos": "noun",
-   "ipa": "/ˈriːtest/",
-   "vi": "đợt kiểm thử lại",
-   "explain": "Lần kiểm tra lại sau khi đã sửa lỗi, để xác nhận lỗi đã được đóng.",
-   "example": "We booked a retest with the security vendor for next Monday.",
-   "exampleVi": "Tụi mình đã đặt lịch kiểm thử lại với bên bảo mật vào thứ Hai tới.",
+   "w": "request a retest",
+   "pos": "collocation",
+   "ipa": "/rɪˈkwest ə ˈriːtest/",
+   "vi": "yêu cầu test lại",
+   "explain": "Sau khi sửa lỗi pentest, cần bên kiểm thử xác nhận lại để đóng finding.",
+   "example": "Yes, request a retest for both findings.",
+   "exampleVi": "Ừ, yêu cầu test lại cả hai lỗi.",
    "collocations": [
     "request a retest",
-    "pass the retest",
-    "schedule a retest"
+    "schedule a retest",
+    "close the findings"
    ]
   }
  ],

@@ -140,56 +140,171 @@
  ],
  "vocab": [
   {
-   "w": "load it all into memory",
-   "pos": "verb phrase",
-   "ipa": "/loʊd ɪt ɔːl ˈɪntu ˈmeməri/",
-   "vi": "nạp toàn bộ vào bộ nhớ",
-   "explain": "Đọc hết dữ liệu vào RAM cùng lúc thay vì xử lý từng phần.",
-   "example": "The report is fine for small shops, but we can't load it all into memory for big ones.",
-   "exampleVi": "Báo cáo này ổn với cửa hàng nhỏ, nhưng với cửa hàng lớn thì không thể nạp hết vào bộ nhớ.",
+   "w": "export",
+   "pos": "noun",
+   "ipa": "/ˈekspɔːrt/",
+   "vi": "export, việc xuất dữ liệu ra file",
+   "explain": "Trong phần mềm là xuất dữ liệu (CSV, Excel); nghĩa kinh tế là \"hàng xuất khẩu\". Động từ nhấn âm sau: /ɪkˈspɔːrt/.",
+   "example": "Sarah, the export pod ran out of memory again.",
+   "exampleVi": "Chị Sarah, pod export lại hết bộ nhớ rồi.",
    "collocations": [
-    "load everything into memory",
-    "fit in memory"
+    "data export",
+    "export job",
+    "export to CSV"
    ]
   },
   {
    "w": "stream",
    "pos": "verb",
    "ipa": "/striːm/",
-   "vi": "truyền dần từng phần",
-   "explain": "Gửi hoặc xử lý dữ liệu liên tục theo từng phần nhỏ, không đợi có đủ toàn bộ.",
-   "example": "We stream the log file to the client instead of building it in memory.",
-   "exampleVi": "Tụi mình stream file log về client thay vì dựng nó trong bộ nhớ.",
+   "vi": "stream, truyền dần từng phần thay vì nạp hết",
+   "explain": "Động từ trong lập trình: xử lý và gửi dữ liệu theo dòng chảy; thường ngày là phát trực tiếp video, nhạc.",
+   "example": "So if we stream the rows straight into the response, memory stays flat, however big the year is.",
+   "exampleVi": "Vậy nếu mình stream từng dòng thẳng vào response thì bộ nhớ sẽ giữ nguyên, năm đó lớn cỡ nào cũng vậy.",
    "collocations": [
     "stream the rows",
-    "stream the response",
-    "a streaming download"
+    "stream a file",
+    "stream data"
+   ]
+  },
+  {
+   "w": "callback",
+   "pos": "noun",
+   "ipa": "/ˈkɔːlbæk/",
+   "vi": "callback, hàm được gọi lại khi có sự kiện",
+   "explain": "Giữ nguyên tiếng Anh; ở đây là hàm chạy cho mỗi dòng dữ liệu. Ngoài IT, \"callback\" là cuộc gọi lại hoặc lần gọi phỏng vấn vòng hai.",
+   "example": "Then a row callback writes each line to the output stream as it arrives.",
+   "exampleVi": "Rồi một row callback ghi từng dòng ra output stream ngay khi nó tới.",
+   "collocations": [
+    "row callback",
+    "register a callback",
+    "callback function"
+   ]
+  },
+  {
+   "w": "flush",
+   "pos": "verb",
+   "ipa": "/flʌʃ/",
+   "vi": "flush, đẩy dữ liệu trong bộ đệm ra ngoài",
+   "explain": "Động từ kỹ thuật cho buffer, cache, log; nghĩa thường là \"giật nước\" hoặc \"đỏ mặt\".",
+   "example": "And flush every few thousand rows, so the browser sees data coming in.",
+   "exampleVi": "Và cứ vài nghìn dòng thì flush một lần, để trình duyệt thấy dữ liệu đang về.",
+   "collocations": [
+    "flush the buffer",
+    "flush the cache",
+    "flush to disk"
+   ]
+  },
+  {
+   "w": "presigned",
+   "pos": "adjective",
+   "ipa": "/ˌpriːˈsaɪnd/",
+   "vi": "presigned, đã ký sẵn và có thời hạn",
+   "explain": "Dùng trong \"presigned URL/link\" của S3: link cho phép tải file không cần đăng nhập, hết hạn sau một thời gian.",
+   "example": "Yes, and then send finance a presigned link.",
+   "exampleVi": "Đúng, rồi gửi cho tài chính một presigned link.",
+   "collocations": [
+    "presigned link",
+    "presigned URL",
+    "generate a presigned URL"
+   ]
+  },
+  {
+   "w": "valid",
+   "pos": "adjective",
+   "ipa": "/ˈvælɪd/",
+   "vi": "còn hiệu lực",
+   "explain": "Dùng cho link, vé, mật khẩu, giấy tờ còn dùng được; còn có nghĩa \"hợp lý\" như \"a valid point\".",
+   "example": "How long can a presigned link stay valid?",
+   "exampleVi": "Presigned link có hiệu lực được bao lâu ạ?",
+   "collocations": [
+    "stay valid",
+    "valid for a day",
+    "a valid point"
+   ]
+  },
+  {
+   "w": "credentials",
+   "pos": "noun (plural)",
+   "ipa": "/krəˈdenʃəlz/",
+   "vi": "credential, thông tin xác thực (key, token)",
+   "explain": "Trong IT là thông tin đăng nhập/khóa truy cập; nghĩa chung là bằng cấp, trình độ chứng minh năng lực.",
+   "example": "Off the top of my head, seven days at most, and less with temporary credentials.",
+   "exampleVi": "Chị nhớ nhanh thì tối đa bảy ngày, còn dùng credential tạm thời thì ngắn hơn.",
+   "collocations": [
+    "temporary credentials",
+    "leak credentials",
+    "rotate credentials"
+   ]
+  },
+  {
+   "w": "maintain",
+   "pos": "verb",
+   "ipa": "/meɪnˈteɪn/",
+   "vi": "bảo trì, duy trì",
+   "explain": "Với code là sửa lỗi, cập nhật lâu dài; còn có nghĩa \"khẳng định\" (maintain that...).",
+   "example": "That's more code to maintain than one simple endpoint.",
+   "exampleVi": "Thế thì phải bảo trì nhiều code hơn một endpoint đơn giản.",
+   "collocations": [
+    "maintain the code",
+    "hard to maintain",
+    "maintain a library"
+   ]
+  },
+  {
+   "w": "ran out of memory",
+   "pos": "collocation",
+   "ipa": "/ræn aʊt əv ˈmeməri/",
+   "vi": "hết bộ nhớ",
+   "explain": "\"Run out of\" là dùng hết sạch; với app là lỗi OOM. Cũng dùng đời thường: run out of time, run out of money.",
+   "example": "Sarah, the export pod ran out of memory again.",
+   "exampleVi": "Chị Sarah, pod export lại hết bộ nhớ rồi.",
+   "collocations": [
+    "run out of memory",
+    "run out of time",
+    "run out of disk space"
+   ]
+  },
+  {
+   "w": "load it all into memory",
+   "pos": "collocation",
+   "ipa": "/loʊd ɪt ɔːl ˈɪntuː ˈmeməri/",
+   "vi": "nạp hết vào bộ nhớ",
+   "explain": "Cách nói về việc đọc toàn bộ dữ liệu lên RAM cùng lúc, thường là cách làm không an toàn với dữ liệu lớn.",
+   "example": "Let's not load it all into memory.",
+   "exampleVi": "Mình đừng nạp hết vào bộ nhớ.",
+   "collocations": [
+    "load into memory",
+    "keep in memory",
+    "hold everything in memory"
    ]
   },
   {
    "w": "fetch size",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/fetʃ saɪz/",
-   "vi": "số dòng lấy mỗi lần từ database",
-   "explain": "Số dòng JDBC driver lấy về trong một lượt khi đọc kết quả bằng cursor.",
-   "example": "A fetch size of five hundred kept the heap small during the migration.",
-   "exampleVi": "Fetch size năm trăm giúp heap nhỏ trong suốt đợt migration.",
+   "vi": "fetch size, số dòng lấy về mỗi lần từ database",
+   "explain": "Cấu hình JDBC; đặt fetch size giúp driver lấy dữ liệu theo từng đợt thay vì một lần hết.",
+   "example": "You need a fetch size, say a thousand rows, and autocommit off, so in practice a read-only transaction.",
+   "exampleVi": "Em cần đặt fetch size, ví dụ một nghìn dòng, và tắt autocommit, tức là trên thực tế chạy trong một transaction read-only.",
    "collocations": [
     "set the fetch size",
-    "a fetch size of"
+    "batch size",
+    "page size"
    ]
   },
   {
    "w": "that makes sense",
-   "pos": "expression",
+   "pos": "response",
    "ipa": "/ðæt meɪks sens/",
    "vi": "vậy là hợp lý",
-   "explain": "Cho thấy mình đã hiểu và đồng ý với lời giải thích.",
-   "example": "Oh, the cache expires first, so that makes sense.",
-   "exampleVi": "À, cache hết hạn trước, vậy thì hợp lý rồi.",
+   "explain": "Câu đáp khi đã hiểu và đồng ý với lời giải thích; rất hay dùng trong họp và review.",
+   "example": "That makes sense.",
+   "exampleVi": "Vậy là hợp lý.",
    "collocations": [
     "that makes sense",
-    "makes a lot of sense"
+    "makes sense to me",
+    "it doesn't make sense"
    ]
   },
   {
@@ -197,64 +312,55 @@
    "pos": "sentence pattern",
    "ipa": "/ɪt dɪˈpendz ɑːn/",
    "vi": "còn tùy vào",
-   "explain": "Câu trả lời thay đổi theo một yếu tố cụ thể.",
-   "example": "It depends on how many users are online at the same time.",
-   "exampleVi": "Còn tùy vào việc có bao nhiêu người dùng online cùng lúc.",
+   "explain": "Dùng khi câu trả lời thay đổi theo điều kiện; theo sau là danh từ hoặc mệnh đề \"whether/how...\".",
+   "example": "It depends on the date range.",
+   "exampleVi": "Còn tùy khoảng thời gian.",
    "collocations": [
     "it depends on the size",
-    "it depends on the use case"
-   ]
-  },
-  {
-   "w": "presigned link",
-   "pos": "noun phrase",
-   "ipa": "/ˌpriːˈsaɪnd lɪŋk/",
-   "vi": "đường link ký sẵn, có thời hạn",
-   "explain": "Link tải file trên S3 đã được ký bằng quyền của người tạo, chỉ dùng được trong một thời gian nhất định.",
-   "example": "The presigned link expired before the customer opened the email.",
-   "exampleVi": "Presigned link đã hết hạn trước khi khách mở email.",
-   "collocations": [
-    "generate a presigned link",
-    "a presigned URL"
+    "depends on whether",
+    "that depends"
    ]
   },
   {
    "w": "off the top of my head",
    "pos": "idiom",
    "ipa": "/ɔːf ðə tɑːp əv maɪ hed/",
-   "vi": "nói nhanh theo trí nhớ, chưa kiểm tra",
-   "explain": "Đưa ra thông tin ngay lập tức mà không tra cứu, nên có thể chưa chính xác hoàn toàn.",
-   "example": "Off the top of my head, the limit is around ten requests per second.",
-   "exampleVi": "Mình nhớ nhanh thì giới hạn khoảng mười request mỗi giây.",
+   "vi": "nói nhanh theo trí nhớ, chưa kiểm tra lại",
+   "explain": "Báo cho người nghe rằng thông tin có thể chưa chính xác tuyệt đối vì mình chưa tra cứu.",
+   "example": "Off the top of my head, seven days at most, and less with temporary credentials.",
+   "exampleVi": "Chị nhớ nhanh thì tối đa bảy ngày, còn dùng credential tạm thời thì ngắn hơn.",
    "collocations": [
     "off the top of my head",
-    "I can't say off the top of my head"
+    "I'd have to check",
+    "if I remember correctly"
    ]
   },
   {
-   "w": "trade-off",
-   "pos": "noun",
-   "ipa": "/ˈtreɪd ɔːf/",
-   "vi": "sự đánh đổi",
-   "explain": "Chọn một phương án nghĩa là chấp nhận một nhược điểm để có một ưu điểm.",
-   "example": "Async exports are more robust; the trade-off is a second code path.",
-   "exampleVi": "Export bất đồng bộ chắc chắn hơn; đánh đổi lại là thêm một luồng code.",
+   "w": "it's a trade-off",
+   "pos": "expression",
+   "ipa": "/ɪts ə ˈtreɪd ɔːf/",
+   "vi": "đó là sự đánh đổi",
+   "explain": "Dùng khi mỗi lựa chọn đều có lợi và hại; hay xuất hiện khi bàn thiết kế hệ thống.",
+   "example": "It's a trade-off.",
+   "exampleVi": "Đó là sự đánh đổi.",
    "collocations": [
-    "it's a trade-off",
-    "a reasonable trade-off"
+    "a trade-off between",
+    "make a trade-off",
+    "worth the trade-off"
    ]
   },
   {
-   "w": "let's go with",
-   "pos": "sentence pattern",
-   "ipa": "/lets ɡoʊ wɪð/",
-   "vi": "mình chọn ... nhé",
-   "explain": "Chốt một phương án sau khi bàn bạc.",
-   "example": "Let's go with daily backups and review it after a month.",
-   "exampleVi": "Mình chọn backup hằng ngày và xem lại sau một tháng.",
+   "w": "times out",
+   "pos": "phrasal verb",
+   "ipa": "/taɪmz aʊt/",
+   "vi": "bị timeout, quá thời gian chờ",
+   "explain": "Động từ \"time out\": request bị cắt vì chờ quá lâu; danh từ viết liền \"timeout\".",
+   "example": "One path is simpler, but then it either times out or the user stares at a spinner for twenty minutes.",
+   "exampleVi": "Một luồng thì đơn giản hơn, nhưng hoặc là bị timeout, hoặc là người dùng ngồi nhìn vòng xoay hai mươi phút.",
    "collocations": [
-    "let's go with that",
-    "go with plan B"
+    "the request times out",
+    "time out after 60 seconds",
+    "connection timeout"
    ]
   }
  ],

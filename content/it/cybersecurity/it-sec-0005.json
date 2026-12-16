@@ -128,45 +128,45 @@
  ],
  "vocab": [
   {
-   "w": "I need to report something",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈniːd tə rɪˈpɔːrt ˈsʌmθɪŋ/",
-   "vi": "tôi cần báo một chuyện",
-   "explain": "Câu mở đầu lịch sự khi gọi bộ phận hỗ trợ hay quản lý để báo một sự cố.",
-   "example": "Hi, I need to report something: my badge stopped working this morning.",
-   "exampleVi": "Chào anh, tôi cần báo một chuyện: thẻ ra vào của tôi không dùng được từ sáng nay.",
+   "w": "realize",
+   "pos": "verb",
+   "ipa": "/ˈriːəlaɪz/",
+   "vi": "nhận ra",
+   "explain": "Diễn tả việc bỗng hiểu/biết ra điều gì; không phải 'thực hiện'. 'I only realized when…' = đến lúc… mới nhận ra.",
+   "example": "I only realized when I got to the office and my bag felt too light.",
+   "exampleVi": "Đến lúc lên tới văn phòng thấy túi nhẹ hều tôi mới nhận ra.",
    "collocations": [
-    "report an incident",
-    "report a problem",
-    "report it right away"
+    "realize a mistake",
+    "I didn't realize",
+    "suddenly realized"
    ]
   },
   {
-   "w": "I only realized when",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈoʊnli ˈriːəlaɪzd wen/",
-   "vi": "đến lúc ... tôi mới nhận ra",
-   "explain": "Dùng để kể rằng mình nhận ra vấn đề muộn, vào một thời điểm cụ thể.",
-   "example": "I only realized when I checked my bank app that the payment had failed.",
-   "exampleVi": "Đến lúc mở app ngân hàng tôi mới nhận ra là thanh toán bị lỗi.",
+   "w": "lid",
+   "pos": "noun",
+   "ipa": "/lɪd/",
+   "vi": "nắp (laptop), màn hình gập",
+   "explain": "'the lid' của laptop là phần màn hình gập xuống; 'close the lid' = gập máy lại. Nghĩa chung là cái nắp.",
+   "example": "Was the lid closed when you got out of the car?",
+   "exampleVi": "Lúc chị xuống xe thì laptop có đang gập lại không?",
    "collocations": [
-    "only realized later",
-    "realize too late",
-    "didn't realize until"
+    "close the lid",
+    "open the lid",
+    "the lid of a box"
    ]
   },
   {
-   "w": "What should I do first?",
-   "pos": "phrase",
-   "ipa": "/wʌt ʃʊd aɪ duː ˈfɜːrst/",
-   "vi": "tôi nên làm gì trước?",
-   "explain": "Câu hỏi ngắn để xin hướng dẫn ưu tiên khi gặp sự cố.",
-   "example": "The server is down and my manager is away. What should I do first?",
-   "exampleVi": "Server sập mà quản lý lại đi vắng. Tôi nên làm gì trước?",
+   "w": "meanwhile",
+   "pos": "adverb",
+   "ipa": "/ˈmiːnwaɪl/",
+   "vi": "trong lúc đó",
+   "explain": "Dùng để nói một việc khác diễn ra song song trong khi chờ việc kia; hay đứng đầu câu.",
+   "example": "Meanwhile, I'll look up your device.",
+   "exampleVi": "Trong lúc đó tôi sẽ tra máy của chị.",
    "collocations": [
-    "what to do first",
-    "the first step",
-    "do it first"
+    "in the meantime",
+    "meanwhile, I'll…",
+    "at the same time"
    ]
   },
   {
@@ -174,97 +174,181 @@
    "pos": "adjective",
    "ipa": "/ɪnˈkrɪptɪd/",
    "vi": "được mã hóa",
-   "explain": "Dữ liệu đã được mã hóa, người không có khóa hoặc mật khẩu thì không đọc được.",
-   "example": "Make sure the backup drive is encrypted before you take it home.",
-   "exampleVi": "Nhớ đảm bảo ổ backup đã được mã hóa trước khi mang về nhà.",
+   "explain": "Dữ liệu mã hóa chỉ đọc được khi có khóa/mật khẩu; danh từ 'encryption', trái nghĩa 'unencrypted'.",
+   "example": "Was it encrypted, do you know?",
+   "exampleVi": "Chị có biết máy có được mã hóa không?",
    "collocations": [
-    "encrypted disk",
-    "fully encrypted",
-    "encrypted at rest"
+    "encrypted data",
+    "full disk encryption",
+    "encrypt a file"
    ]
   },
   {
-   "w": "lock it remotely",
-   "pos": "phrase",
-   "ipa": "/ˈlɑːk ɪt rɪˈmoʊtli/",
-   "vi": "khóa máy từ xa",
-   "explain": "Khóa thiết bị qua hệ thống quản lý mà không cần cầm máy trong tay.",
-   "example": "If you lose your phone, the admin can lock it remotely in a few seconds.",
-   "exampleVi": "Nếu bạn làm mất điện thoại, admin có thể khóa máy từ xa trong vài giây.",
+   "w": "wipe",
+   "pos": "verb",
+   "ipa": "/waɪp/",
+   "vi": "xóa sạch (dữ liệu trên máy)",
+   "explain": "Trong IT là xóa toàn bộ dữ liệu, đưa máy về trạng thái trống; nghĩa thường là lau chùi.",
+   "example": "But will you have to wipe it?",
+   "exampleVi": "Nhưng anh có phải xóa sạch máy không?",
    "collocations": [
-    "remote lock",
-    "wipe it remotely",
-    "manage devices remotely"
+    "wipe a laptop",
+    "remote wipe",
+    "wipe the table"
+   ]
+  },
+  {
+   "w": "remotely",
+   "pos": "adverb",
+   "ipa": "/rɪˈmoʊtli/",
+   "vi": "từ xa",
+   "explain": "Làm việc gì mà không cần có mặt cạnh thiết bị; 'work remotely' = làm việc từ xa.",
+   "example": "No, I'll lock it remotely, and that doesn't erase anything.",
+   "exampleVi": "Không, tôi sẽ khóa máy từ xa, mà khóa thì không xóa gì cả.",
+   "collocations": [
+    "lock it remotely",
+    "work remotely",
+    "remote access"
+   ]
+  },
+  {
+   "w": "erase",
+   "pos": "verb",
+   "ipa": "/ɪˈreɪs/",
+   "vi": "xóa (dữ liệu)",
+   "explain": "Gần nghĩa 'delete' nhưng hay dùng cho xóa toàn bộ, không phục hồi được.",
+   "example": "No, I'll lock it remotely, and that doesn't erase anything.",
+   "exampleVi": "Không, tôi sẽ khóa máy từ xa, mà khóa thì không xóa gì cả.",
+   "collocations": [
+    "erase data",
+    "erase everything",
+    "erase a disk"
    ]
   },
   {
    "w": "rotate",
    "pos": "verb",
    "ipa": "/ˈroʊteɪt/",
-   "vi": "đổi (mật khẩu, token, khóa) định kỳ hoặc khi bị lộ",
-   "explain": "Thay một thông tin bí mật bằng cái mới và vô hiệu hóa cái cũ.",
-   "example": "We rotate the API keys every ninety days.",
-   "exampleVi": "Chúng tôi đổi API key chín mươi ngày một lần.",
+   "vi": "đổi (token, khóa, mật khẩu) sang cái mới",
+   "explain": "Trong bảo mật, 'rotate a key/token' là thay bằng cái mới và vô hiệu cái cũ; nghĩa thường là xoay.",
+   "example": "And please rotate your access tokens today.",
+   "exampleVi": "Và chị nhớ đổi các access token ngay hôm nay nhé.",
    "collocations": [
-    "rotate a token",
-    "rotate credentials",
-    "rotate keys regularly"
+    "rotate keys",
+    "rotate passwords",
+    "key rotation"
+   ]
+  },
+  {
+   "w": "straight away",
+   "pos": "collocation",
+   "ipa": "/ˌstreɪt əˈweɪ/",
+   "vi": "ngay lập tức",
+   "explain": "Đồng nghĩa 'right away', 'immediately'; đứng cuối câu.",
+   "example": "Okay, thanks for calling straight away.",
+   "exampleVi": "Được rồi, cảm ơn chị đã gọi ngay.",
+   "collocations": [
+    "call straight away",
+    "start straight away",
+    "right away"
+   ]
+  },
+  {
+   "w": "got out of",
+   "pos": "phrasal verb",
+   "ipa": "/ˌɡɑːt ˈaʊt əv/",
+   "vi": "xuống (xe), ra khỏi",
+   "explain": "'get out of a car/taxi' = xuống xe; với xe buýt, tàu thì dùng 'get off'.",
+   "example": "Was the lid closed when you got out of the car?",
+   "exampleVi": "Lúc chị xuống xe thì laptop có đang gập lại không?",
+   "collocations": [
+    "get out of the car",
+    "get off the bus",
+    "get into a taxi"
+   ]
+  },
+  {
+   "w": "reach the driver",
+   "pos": "collocation",
+   "ipa": "/ˌriːtʃ ðə ˈdraɪvər/",
+   "vi": "liên lạc được với tài xế",
+   "explain": "'reach someone' = liên lạc được với ai (qua điện thoại, tin nhắn); nghĩa khác là với tới, đến nơi.",
+   "example": "First, try to reach the driver.",
+   "exampleVi": "Trước hết chị thử liên lạc với tài xế.",
+   "collocations": [
+    "reach someone by phone",
+    "can't reach him",
+    "get hold of someone"
+   ]
+  },
+  {
+   "w": "That's a relief",
+   "pos": "response",
+   "ipa": "/ðæts ə rɪˈliːf/",
+   "vi": "vậy thì yên tâm rồi, nhẹ cả người",
+   "explain": "Câu đáp khi nghe tin tốt làm mình bớt lo; 'relief' = sự nhẹ nhõm.",
+   "example": "That's a relief.",
+   "exampleVi": "Vậy thì yên tâm rồi.",
+   "collocations": [
+    "What a relief",
+    "I'm relieved",
+    "a big relief"
+   ]
+  },
+  {
+   "w": "signing you out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌsaɪnɪŋ juː ˈaʊt/",
+   "vi": "đăng xuất bạn (khỏi tài khoản)",
+   "explain": "'sign someone out (everywhere)' = kết thúc mọi phiên đăng nhập; đồng nghĩa 'log out', trái nghĩa 'sign in'.",
+   "example": "I'm also signing you out everywhere.",
+   "exampleVi": "Tôi cũng sẽ đăng xuất chị khỏi mọi nơi.",
+   "collocations": [
+    "sign out",
+    "sign in",
+    "log out everywhere"
    ]
   },
   {
    "w": "Better safe than sorry",
    "pos": "idiom",
-   "ipa": "/ˈbetər ˈseɪf ðən ˈsɑːri/",
+   "ipa": "/ˌbetər ˌseɪf ðən ˈsɑːri/",
    "vi": "cẩn tắc vô áy náy",
-   "explain": "Thà cẩn thận hơi thừa còn hơn để xảy ra chuyện rồi hối hận.",
-   "example": "I'll bring an umbrella anyway. Better safe than sorry.",
-   "exampleVi": "Tôi vẫn mang ô theo. Cẩn tắc vô áy náy.",
+   "explain": "Thành ngữ khuyên nên phòng ngừa dù có thể không cần, còn hơn sau này hối hận.",
+   "example": "Better safe than sorry.",
+   "exampleVi": "Cẩn tắc vô áy náy.",
    "collocations": [
-    "better safe than sorry, so...",
     "just to be safe",
-    "play it safe"
+    "to be on the safe side",
+    "just in case"
    ]
   },
   {
-   "w": "Who's the right person to talk to",
-   "pos": "phrase",
-   "ipa": "/huːz ðə ˈraɪt ˈpɜːrsən tə ˈtɔːk tuː/",
-   "vi": "tôi nên nói chuyện với ai",
-   "explain": "Câu hỏi lịch sự để tìm đúng người phụ trách một việc.",
-   "example": "Who's the right person to talk to about a refund?",
-   "exampleVi": "Muốn hỏi về hoàn tiền thì tôi nên nói chuyện với ai?",
+   "w": "the right person to talk to",
+   "pos": "sentence pattern",
+   "ipa": "/ðə ˌraɪt ˈpɜːrsən tə ˈtɔːk tuː/",
+   "vi": "đúng người cần nói chuyện",
+   "explain": "Mẫu 'Who's the right person to + V?' dùng để hỏi nên liên hệ ai về một việc trong công ty.",
+   "example": "Who's the right person to talk to about that?",
+   "exampleVi": "Chuyện đó thì tôi nên nói với ai?",
    "collocations": [
     "the right person to ask",
-    "talk to the right team",
+    "Who should I talk to?",
     "point me to the right person"
    ]
   },
   {
-   "w": "Thanks for telling us so quickly",
-   "pos": "phrase",
-   "ipa": "/ˈθæŋks fər ˈtelɪŋ ʌs ˈsoʊ ˈkwɪkli/",
-   "vi": "cảm ơn bạn đã báo nhanh như vậy",
-   "explain": "Lời cảm ơn khi ai đó báo sự cố sớm, khuyến khích họ tiếp tục làm vậy.",
-   "example": "Thanks for telling us so quickly; we fixed the typo before the email went out.",
-   "exampleVi": "Cảm ơn bạn đã báo nhanh như vậy, tụi mình sửa được lỗi chính tả trước khi gửi email.",
+   "w": "keep you posted",
+   "pos": "expression",
+   "ipa": "/ˌkiːp juː ˈpoʊstɪd/",
+   "vi": "cập nhật tình hình cho bạn",
+   "explain": "Câu hứa sẽ báo tin tiếp khi có diễn biến mới; rất hay dùng trong công việc.",
+   "example": "I'll keep you posted on the ticket as well.",
+   "exampleVi": "Tôi cũng sẽ cập nhật cho chị qua ticket.",
    "collocations": [
-    "thanks for letting us know",
-    "tell someone right away",
-    "report it quickly"
-   ]
-  },
-  {
-   "w": "I'll keep you posted",
-   "pos": "phrase",
-   "ipa": "/aɪl ˈkiːp juː ˈpoʊstɪd/",
-   "vi": "tôi sẽ cập nhật cho bạn",
-   "explain": "Hứa sẽ báo tin mới cho người kia khi có tiến triển.",
-   "example": "The vendor hasn't answered yet, but I'll keep you posted.",
-   "exampleVi": "Bên nhà cung cấp chưa trả lời, nhưng tôi sẽ cập nhật cho anh.",
-   "collocations": [
-    "keep me posted",
-    "keep everyone posted",
-    "keep someone in the loop"
+    "I'll keep you posted",
+    "keep me updated",
+    "keep me in the loop"
    ]
   }
  ],

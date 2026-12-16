@@ -97,31 +97,101 @@
  ],
  "vocab": [
   {
-   "w": "ready to order",
-   "pos": "phrase",
-   "ipa": "/ˈredi tə ˈɔːrdər/",
-   "vi": "sẵn sàng gọi món",
-   "explain": "Phục vụ dùng trong câu \"Are you ready to order?\" để hỏi khách đã chọn món xong chưa.",
-   "example": "Sorry, we're not ready to order yet. Can we have five more minutes?",
-   "exampleVi": "Xin lỗi, chúng tôi chưa gọi món được. Cho thêm năm phút nhé?",
+   "w": "order",
+   "pos": "verb",
+   "ipa": "/ˈɔːrdər/",
+   "vi": "gọi món",
+   "explain": "Ở nhà hàng, 'order' là gọi món; danh từ 'order' cũng có nghĩa là đơn hàng hoặc mệnh lệnh.",
+   "example": "Are you ready to order?",
+   "exampleVi": "Quý khách đã sẵn sàng gọi món chưa?",
    "collocations": [
-    "Are you ready to order?",
-    "not ready to order yet",
-    "ready to go"
+    "order food",
+    "ready to order",
+    "take your order"
    ]
   },
   {
-   "w": "What do you recommend",
-   "pos": "question phrase",
-   "ipa": "/wʌt duː juː ˌrekəˈmend/",
-   "vi": "anh/chị gợi ý món gì",
-   "explain": "Hỏi phục vụ hoặc người quen nên chọn gì khi mình chưa biết chọn.",
-   "example": "I've never been to this café before. What do you recommend?",
-   "exampleVi": "Mình chưa đến quán này bao giờ. Bạn gợi ý món gì?",
+   "w": "recommend",
+   "pos": "verb",
+   "ipa": "/ˌrekəˈmend/",
+   "vi": "gợi ý, giới thiệu (món nên chọn)",
+   "explain": "Dùng khi hỏi ý kiến người khác nên chọn gì; sau 'recommend' thường là danh từ hoặc V-ing.",
+   "example": "What do you recommend?",
+   "exampleVi": "Chị có gợi ý món nào không?",
    "collocations": [
-    "What do you recommend?",
-    "I recommend the...",
-    "highly recommend"
+    "recommend a dish",
+    "highly recommend",
+    "recommend a hotel"
+   ]
+  },
+  {
+   "w": "grilled",
+   "pos": "adjective",
+   "ipa": "/ɡrɪld/",
+   "vi": "nướng (trên vỉ, lửa)",
+   "explain": "Dùng cho món nướng trên vỉ hoặc lửa trực tiếp; khác 'baked' là nướng trong lò.",
+   "example": "The grilled chicken is very popular.",
+   "exampleVi": "Gà nướng rất được ưa chuộng.",
+   "collocations": [
+    "grilled chicken",
+    "grilled fish",
+    "grilled vegetables"
+   ]
+  },
+  {
+   "w": "popular",
+   "pos": "adjective",
+   "ipa": "/ˈpɑːpjələr/",
+   "vi": "được ưa chuộng, được nhiều người gọi",
+   "explain": "Chỉ thứ nhiều người thích hoặc chọn; ở nhà hàng hay nói 'very popular' để gợi ý món.",
+   "example": "The grilled chicken is very popular.",
+   "exampleVi": "Gà nướng rất được ưa chuộng.",
+   "collocations": [
+    "very popular",
+    "a popular dish",
+    "popular with tourists"
+   ]
+  },
+  {
+   "w": "starter",
+   "pos": "noun",
+   "ipa": "/ˈstɑːrtər/",
+   "vi": "món khai vị",
+   "explain": "Món ăn đầu bữa; tiếng Mỹ cũng hay dùng 'appetizer' với cùng nghĩa.",
+   "example": "Would you like a starter?",
+   "exampleVi": "Quý khách có muốn gọi món khai vị không?",
+   "collocations": [
+    "order a starter",
+    "a light starter",
+    "starter and main course"
+   ]
+  },
+  {
+   "w": "hungry",
+   "pos": "adjective",
+   "ipa": "/ˈhʌŋɡri/",
+   "vi": "đói",
+   "explain": "Hay đi với 'very', 'a bit', 'not very' để nói mức độ đói.",
+   "example": "I'm not very hungry today.",
+   "exampleVi": "Hôm nay tôi không đói lắm.",
+   "collocations": [
+    "very hungry",
+    "feel hungry",
+    "get hungry"
+   ]
+  },
+  {
+   "w": "bill",
+   "pos": "noun",
+   "ipa": "/bɪl/",
+   "vi": "hóa đơn (tính tiền)",
+   "explain": "Ở nhà hàng, 'the bill' là hóa đơn thanh toán; tiếng Mỹ cũng hay nói 'the check'.",
+   "example": "Oh, could you bring the bill with the food?",
+   "exampleVi": "À, chị mang hóa đơn ra cùng món ăn được không?",
+   "collocations": [
+    "bring the bill",
+    "pay the bill",
+    "ask for the bill"
    ]
   },
   {
@@ -129,69 +199,83 @@
    "pos": "phrasal verb",
    "ipa": "/ˈkʌmz wɪð/",
    "vi": "đi kèm với",
-   "explain": "Nói một món ăn hoặc sản phẩm có kèm theo thứ gì.",
-   "example": "The burger comes with fries and a small salad.",
-   "exampleVi": "Bánh burger đi kèm khoai tây chiên và một ít salad.",
+   "explain": "Dùng để nói món ăn hoặc sản phẩm có kèm thứ gì; chủ ngữ số ít thì dùng 'comes with'.",
+   "example": "It comes with rice and vegetables.",
+   "exampleVi": "Món này đi kèm cơm và rau.",
    "collocations": [
     "comes with rice",
-    "comes with a drink",
-    "What does it come with?"
+    "comes with a salad",
+    "come with a drink"
    ]
   },
   {
    "w": "That sounds good",
-   "pos": "expression",
+   "pos": "response",
    "ipa": "/ðæt saʊndz ˈɡʊd/",
-   "vi": "nghe được đấy",
-   "explain": "Câu đáp đồng ý, tỏ ra thích khi nghe một gợi ý.",
-   "example": "Pizza tonight? That sounds good to me.",
-   "exampleVi": "Tối nay ăn pizza à? Nghe được đấy.",
+   "vi": "nghe được đấy, nghe ngon đấy",
+   "explain": "Câu đáp tự nhiên khi đồng ý với một gợi ý; có thể thay 'good' bằng 'great', 'nice'.",
+   "example": "That sounds good.",
+   "exampleVi": "Nghe ngon đấy.",
    "collocations": [
-    "That sounds good.",
-    "sounds good to me",
-    "sounds great"
+    "That sounds great",
+    "Sounds good",
+    "That sounds nice"
    ]
   },
   {
    "w": "I'll have",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/aɪl ˈhæv/",
    "vi": "cho tôi (món...)",
-   "explain": "Cách gọi món tự nhiên ở nhà hàng, quán cà phê: \"I'll have the...\".",
-   "example": "I'll have a small coffee and a muffin, please.",
-   "exampleVi": "Cho tôi một cà phê nhỏ và một bánh muffin.",
+   "explain": "Mẫu câu gọi món lịch sự và rất tự nhiên: I'll have + món + please.",
+   "example": "I'll have the chicken, please.",
+   "exampleVi": "Cho tôi món gà nhé.",
    "collocations": [
-    "I'll have the fish",
+    "I'll have the soup",
     "I'll have the same",
     "I'll have a coffee"
    ]
   },
   {
-   "w": "No onions, though",
-   "pos": "phrase",
-   "ipa": "/ˌnoʊ ˈʌnjənz ðoʊ/",
-   "vi": "nhưng đừng cho hành",
-   "explain": "Mẫu \"No ..., though\" để dặn bỏ một thứ khi gọi món; \"though\" cuối câu nghĩa là \"nhưng mà\".",
-   "example": "A cheese sandwich, please. No onions, though.",
-   "exampleVi": "Cho tôi một bánh mì kẹp phô mai. Nhưng đừng cho hành nhé.",
+   "w": "Would you like something to drink?",
+   "pos": "sentence pattern",
+   "ipa": "/wʊd juː ˌlaɪk ˈsʌmθɪŋ tə ˈdrɪŋk/",
+   "vi": "quý khách muốn uống gì không?",
+   "explain": "Câu hỏi lịch sự của nhân viên phục vụ; 'Would you like…?' dùng để mời hoặc hỏi ý muốn.",
+   "example": "Would you like something to drink?",
+   "exampleVi": "Quý khách muốn uống gì không ạ?",
    "collocations": [
-    "No ice, though",
-    "no sugar",
-    "without onions"
+    "Would you like a starter?",
+    "something to eat",
+    "Would you like some water?"
    ]
   },
   {
-   "w": "something to drink",
-   "pos": "noun phrase",
-   "ipa": "/ˈsʌmθɪŋ tə ˈdrɪŋk/",
-   "vi": "đồ uống, gì đó để uống",
-   "explain": "Hay dùng trong câu mời: \"Would you like something to drink?\"",
-   "example": "Can I get you something to drink while you wait?",
-   "exampleVi": "Tôi lấy gì cho anh uống trong lúc chờ nhé?",
+   "w": "a glass of",
+   "pos": "collocation",
+   "ipa": "/ə ˈɡlæs əv/",
+   "vi": "một ly, một cốc",
+   "explain": "Dùng để gọi đồ uống theo ly: a glass of + juice/water/wine.",
+   "example": "A glass of orange juice, please.",
+   "exampleVi": "Cho tôi một ly nước cam.",
    "collocations": [
-    "something to drink",
-    "something to eat",
-    "Would you like something to drink?"
+    "a glass of water",
+    "a glass of wine",
+    "a cup of coffee"
+   ]
+  },
+  {
+   "w": "Can I have",
+   "pos": "sentence pattern",
+   "ipa": "/kən aɪ ˈhæv/",
+   "vi": "cho tôi... được không",
+   "explain": "Mẫu câu xin hoặc gọi thứ gì đó một cách lịch sự trong nhà hàng, cửa hàng.",
+   "example": "And can I have some water too?",
+   "exampleVi": "Và cho tôi thêm ít nước lọc được không?",
+   "collocations": [
+    "Can I have the menu?",
+    "Can I have some water?",
+    "Can I have the bill?"
    ]
   },
   {
@@ -199,27 +283,27 @@
    "pos": "expression",
    "ipa": "/ɪnˈdʒɔɪ jər ˈmiːl/",
    "vi": "chúc ngon miệng",
-   "explain": "Câu chúc lịch sự khi mang món ăn ra cho khách.",
-   "example": "Here's your pasta. Enjoy your meal!",
-   "exampleVi": "Mì Ý của anh đây. Chúc ngon miệng!",
+   "explain": "Câu nhân viên hoặc chủ nhà nói khi mang đồ ăn ra.",
+   "example": "Enjoy your meal!",
+   "exampleVi": "Chúc quý khách ngon miệng!",
    "collocations": [
-    "Enjoy your meal!",
+    "Enjoy your food",
     "Enjoy!",
-    "Enjoy your food"
+    "Bon appétit"
    ]
   },
   {
-   "w": "bring the bill",
-   "pos": "verb phrase",
-   "ipa": "/ˌbrɪŋ ðə ˈbɪl/",
-   "vi": "mang hóa đơn ra",
-   "explain": "Nhờ phục vụ mang hóa đơn để thanh toán.",
-   "example": "We're finished. Could you bring the bill, please?",
-   "exampleVi": "Chúng tôi ăn xong rồi. Chị mang hóa đơn ra giúp nhé?",
+   "w": "Good luck with",
+   "pos": "expression",
+   "ipa": "/ɡʊd ˈlʌk wɪð/",
+   "vi": "chúc ... thuận lợi, chúc may mắn với ...",
+   "explain": "Good luck with + việc sắp làm (meeting, exam, interview).",
+   "example": "Good luck with your meeting!",
+   "exampleVi": "Chúc quý khách họp thuận lợi!",
    "collocations": [
-    "Could you bring the bill?",
-    "ask for the bill",
-    "The bill, please."
+    "good luck with your exam",
+    "good luck with the interview",
+    "best of luck"
    ]
   }
  ],

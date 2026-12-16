@@ -132,45 +132,31 @@
  ],
  "vocab": [
   {
-   "w": "got hammered",
-   "pos": "verb phrase",
-   "ipa": "/ɡɑːt ˈhæmərd/",
-   "vi": "bị dội tải dữ dội",
-   "explain": "Một hệ thống phải nhận số lượng request lớn bất thường trong thời gian ngắn.",
-   "example": "The login service got hammered when the mobile app retried every second.",
-   "exampleVi": "Service đăng nhập bị dội tải dữ dội khi app mobile retry mỗi giây.",
+   "w": "carries",
+   "pos": "verb",
+   "ipa": "/ˈkæriz/",
+   "vi": "mang (dữ liệu), chứa trong payload",
+   "explain": "Dùng cho message, event, request: 'the event carries the ID' là event có chứa ID.",
+   "example": "Each event carries a version number per customer.",
+   "exampleVi": "Mỗi event mang một số version theo từng customer.",
    "collocations": [
-    "got hammered by requests",
-    "get hammered at peak",
-    "the database got hammered"
+    "carry a payload",
+    "carry the customer ID",
+    "carry metadata"
    ]
   },
   {
-   "w": "go stale",
-   "pos": "verb phrase",
-   "ipa": "/ɡoʊ ˈsteɪl/",
-   "vi": "bị cũ, không còn cập nhật",
-   "explain": "Dữ liệu sao chép không còn khớp với bản gốc vì không được cập nhật kịp.",
-   "example": "Local copies of reference data go stale unless someone refreshes them.",
-   "exampleVi": "Bản sao cục bộ của dữ liệu tham chiếu sẽ bị cũ nếu không ai làm mới chúng.",
+   "w": "evolve",
+   "pos": "verb",
+   "ipa": "/ɪˈvɑːlv/",
+   "vi": "thay đổi, phát triển dần (schema, API)",
+   "explain": "Trong thiết kế API/event, 'evolve a schema' là sửa đổi theo thời gian mà không phá consumer cũ.",
+   "example": "But bigger events are harder to evolve, aren't they?",
+   "exampleVi": "Nhưng event càng to thì càng khó thay đổi về sau, phải không?",
    "collocations": [
-    "data can go stale",
-    "a stale cache",
-    "stale reads"
-   ]
-  },
-  {
-   "w": "out of order",
-   "pos": "adverb phrase",
-   "ipa": "/ˌaʊt əv ˈɔːrdər/",
-   "vi": "sai thứ tự",
-   "explain": "Các sự kiện tới nơi không theo đúng thứ tự chúng đã xảy ra.",
-   "example": "Retries can make status updates arrive out of order.",
-   "exampleVi": "Retry có thể khiến các cập nhật trạng thái tới sai thứ tự.",
-   "collocations": [
-    "arrive out of order",
-    "process events out of order",
-    "out-of-order delivery"
+    "evolve a schema",
+    "evolve over time",
+    "schema evolution"
    ]
   },
   {
@@ -178,81 +164,194 @@
    "pos": "adjective",
    "ipa": "/ˌbækwərd kəmˈpætəbəl/",
    "vi": "tương thích ngược",
-   "explain": "Thay đổi mà các phiên bản cũ của bên dùng vẫn đọc được, không bị lỗi.",
-   "example": "Adding an optional field is a backward-compatible change for most clients.",
-   "exampleVi": "Thêm một field tùy chọn là thay đổi tương thích ngược với hầu hết client.",
+   "explain": "Thay đổi mới mà consumer/phiên bản cũ vẫn chạy được; trái nghĩa là 'breaking change'.",
+   "example": "We'll register the schema and only allow backward-compatible changes: new optional fields, never renamed or removed ones.",
+   "exampleVi": "Bên mình sẽ đăng ký schema và chỉ cho phép thay đổi tương thích ngược: thêm field tùy chọn, không bao giờ đổi tên hay xóa field.",
    "collocations": [
     "backward-compatible change",
     "stay backward-compatible",
-    "backward-compatible schema"
+    "forward-compatible"
    ]
   },
   {
-   "w": "dressed up as",
-   "pos": "phrasal verb",
-   "ipa": "/drest ˈʌp əz/",
-   "vi": "đội lốt, ngụy trang thành",
-   "explain": "Trông giống một thứ nhưng thực chất là thứ khác.",
-   "example": "That so-called helper library is a framework dressed up as a few utilities.",
-   "exampleVi": "Cái gọi là thư viện helper đó thật ra là một framework đội lốt vài tiện ích.",
+   "w": "coupling",
+   "pos": "noun",
+   "ipa": "/ˈkʌplɪŋ/",
+   "vi": "sự phụ thuộc (giữa các service)",
+   "explain": "Mức độ một thành phần phải biết về thành phần khác; 'loose coupling' là điều nên hướng tới.",
+   "example": "If it's a command, it's hidden coupling between your service and the email service.",
+   "exampleVi": "Còn nếu là command thì đó là sự phụ thuộc ngầm giữa service của bạn và service email.",
    "collocations": [
-    "a command dressed up as an event",
-    "dressed up as a feature"
+    "hidden coupling",
+    "loose coupling",
+    "tight coupling"
    ]
   },
   {
-   "w": "hidden coupling",
-   "pos": "noun phrase",
-   "ipa": "/ˌhɪdən ˈkʌplɪŋ/",
-   "vi": "sự phụ thuộc ngầm",
-   "explain": "Hai thành phần phụ thuộc nhau mà không thể hiện rõ trong thiết kế, nên dễ gây lỗi bất ngờ.",
-   "example": "Sharing one database table created hidden coupling between the two teams.",
-   "exampleVi": "Dùng chung một bảng database đã tạo ra sự phụ thuộc ngầm giữa hai team.",
+   "w": "onboarding",
+   "pos": "noun",
+   "ipa": "/ˈɑːnbɔːrdɪŋ/",
+   "vi": "việc đưa (consumer, người mới) vào dùng",
+   "explain": "Thường nói về nhân viên mới; ở đây là thêm consumer mới vào hệ thống.",
+   "example": "That would make onboarding new consumers much easier as well.",
+   "exampleVi": "Như vậy việc thêm consumer mới cũng dễ hơn nhiều.",
    "collocations": [
-    "introduce hidden coupling",
-    "remove hidden coupling",
-    "a source of hidden coupling"
-   ]
-  },
-  {
-   "w": "compacted topic",
-   "pos": "noun phrase",
-   "ipa": "/kəmˈpæktɪd ˈtɑːpɪk/",
-   "vi": "compacted topic (topic chỉ giữ giá trị mới nhất theo key)",
-   "explain": "Topic Kafka được dọn dẹp để chỉ giữ lại bản ghi mới nhất cho mỗi key.",
-   "example": "New services rebuild their product cache by reading the compacted topic from the start.",
-   "exampleVi": "Các service mới dựng lại cache sản phẩm bằng cách đọc compacted topic từ đầu.",
-   "collocations": [
-    "read a compacted topic",
-    "publish to a compacted topic",
-    "compacted topic per entity"
+    "onboarding new consumers",
+    "onboarding process",
+    "onboard a new team"
    ]
   },
   {
    "w": "retire",
    "pos": "verb",
    "ipa": "/rɪˈtaɪər/",
-   "vi": "cho ngừng sử dụng, khai tử",
-   "explain": "Chính thức ngừng hỗ trợ và gỡ bỏ một hệ thống, API hay định dạng cũ.",
-   "example": "We'll retire the old endpoint once traffic drops to zero.",
-   "exampleVi": "Tụi mình sẽ khai tử endpoint cũ khi traffic về không.",
+   "vi": "cho ngừng dùng, khai tử (hệ thống, định dạng cũ)",
+   "explain": "Nghĩa thường là 'nghỉ hưu'; trong IT là chính thức bỏ một API, service hay format.",
+   "example": "Once all five teams have migrated, we'll retire the old ones.",
+   "exampleVi": "Khi cả năm team đã chuyển xong thì bỏ hẳn định dạng cũ.",
    "collocations": [
-    "retire an API",
-    "retire the old format",
-    "plan to retire"
+    "retire the old API",
+    "retire a service",
+    "deprecate and retire"
+   ]
+  },
+  {
+   "w": "callback",
+   "pos": "noun",
+   "ipa": "/ˈkɔːlbæk/",
+   "vi": "lời gọi ngược (gọi lại service nguồn)",
+   "explain": "Ở đây là consumer nhận event rồi gọi ngược API của bên phát; trong code còn là hàm được truyền vào để gọi lại.",
+   "example": "I'll remove our callback once the address is in the event, and set up a lag alert on our consumer.",
+   "exampleVi": "Khi địa chỉ đã có trong event, mình sẽ bỏ lời gọi ngược, và cài cảnh báo lag cho consumer bên mình.",
+   "collocations": [
+    "remove the callback",
+    "callback pattern",
+    "callback function"
+   ]
+  },
+  {
+   "w": "got hammered",
+   "pos": "idiom",
+   "ipa": "/ˌɡɑːt ˈhæmərd/",
+   "vi": "bị dội tải dữ dội",
+   "explain": "Cách nói thân mật khi hệ thống nhận lượng request quá lớn; 'hammer' nghĩa gốc là cái búa.",
+   "example": "Marketing imported two million profile updates, and our customer API got hammered with ten million calls in an hour.",
+   "exampleVi": "Marketing import hai triệu bản cập nhật hồ sơ, và customer API của bên mình bị dội mười triệu lời gọi chỉ trong một tiếng.",
+   "collocations": [
+    "get hammered with requests",
+    "hammer the database",
+    "hammer the API"
+   ]
+  },
+  {
+   "w": "find out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌfaɪnd ˈaʊt/",
+   "vi": "tìm hiểu xem, biết được",
+   "explain": "Dùng khi đi hỏi/tra để biết một thông tin chưa biết.",
+   "example": "Shipping receives a CustomerUpdated event, and then calls your API to find out what changed.",
+   "exampleVi": "Shipping nhận event CustomerUpdated, rồi gọi API của bạn để xem cái gì đã thay đổi.",
+   "collocations": [
+    "find out what changed",
+    "find out why",
+    "find out more"
+   ]
+  },
+  {
+   "w": "go stale",
+   "pos": "collocation",
+   "ipa": "/ˌɡoʊ ˈsteɪl/",
+   "vi": "bị cũ, không còn cập nhật",
+   "explain": "'Stale' nghĩa gốc là bánh mì bị cũ; với dữ liệu, cache, bản sao là không còn đúng với nguồn.",
+   "example": "But then our copy can go stale, can't it?",
+   "exampleVi": "Nhưng như thế bản sao bên mình có thể bị cũ, đúng không?",
+   "collocations": [
+    "stale data",
+    "stale cache",
+    "go stale quickly"
+   ]
+  },
+  {
+   "w": "out of order",
+   "pos": "phrase",
+   "ipa": "/ˌaʊt əv ˈɔːrdər/",
+   "vi": "sai thứ tự",
+   "explain": "Trong hệ thống message là đến/xử lý không theo thứ tự; nghĩa thường ngày khác là 'hỏng' (máy bán hàng out of order).",
+   "example": "And what if we process events out of order?",
+   "exampleVi": "Mà nếu bên mình xử lý event sai thứ tự thì sao?",
+   "collocations": [
+    "arrive out of order",
+    "process out of order",
+    "in order"
+   ]
+  },
+  {
+   "w": "dressed up as",
+   "pos": "idiom",
+   "ipa": "/ˌdrest ˈʌp əz/",
+   "vi": "đội lốt, ngụy trang thành",
+   "explain": "Nghĩa gốc là hóa trang thành ai; dùng để chê một thứ trông như X nhưng thực chất là Y.",
+   "example": "It's a command dressed up as an event.",
+   "exampleVi": "Đó là một command đội lốt event.",
+   "collocations": [
+    "dressed up as a feature",
+    "a hack dressed up as a fix",
+    "dress up as"
+   ]
+  },
+  {
+   "w": "left over from",
+   "pos": "phrase",
+   "ipa": "/ˌleft ˈoʊvər frəm/",
+   "vi": "còn sót lại từ",
+   "explain": "Dùng cho code, cấu hình còn sót từ trước; 'leftover' (danh từ) cũng là đồ ăn thừa.",
+   "example": "It's left over from an old shortcut.",
+   "exampleVi": "Nó còn sót lại từ một lối tắt ngày xưa.",
+   "collocations": [
+    "left over from a migration",
+    "leftover code",
+    "leftover config"
+   ]
+  },
+  {
+   "w": "in parallel",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈpærəlel/",
+   "vi": "song song, cùng lúc",
+   "explain": "Ở đây là chạy hai định dạng cùng lúc trong thời gian chuyển đổi; cũng dùng cho việc chạy song song nhiều task.",
+   "example": "We'll publish both formats in parallel from next sprint.",
+   "exampleVi": "Từ sprint sau bên mình sẽ publish song song cả hai định dạng.",
+   "collocations": [
+    "run in parallel",
+    "in parallel with",
+    "parallel run"
+   ]
+  },
+  {
+   "w": "Sounds like a plan",
+   "pos": "response",
+   "ipa": "/ˌsaʊndz laɪk ə ˈplæn/",
+   "vi": "Nghe ổn đấy, cứ thế mà làm",
+   "explain": "Câu đáp thân mật để đồng ý với kế hoạch người kia vừa nêu.",
+   "example": "Sounds like a plan.",
+   "exampleVi": "Nghe ổn đấy.",
+   "collocations": [
+    "sounds good",
+    "that works for me",
+    "let's do it"
    ]
   },
   {
    "w": "write it up",
    "pos": "phrasal verb",
    "ipa": "/ˌraɪt ɪt ˈʌp/",
-   "vi": "viết lại thành tài liệu",
-   "explain": "Ghi lại một quyết định hay bài học thành văn bản để người khác đọc.",
-   "example": "Nice debugging session; can you write it up for the wiki?",
-   "exampleVi": "Buổi debug hay đấy; bạn viết lại thành tài liệu cho wiki được không?",
+   "vi": "viết lại thành tài liệu, viết thành bài tổng kết",
+   "explain": "'Write up' là ghi lại đầy đủ một sự cố, quyết định để chia sẻ; danh từ là 'a write-up'.",
+   "example": "Let's write it up for the architecture channel, so other teams don't copy the callback pattern.",
+   "exampleVi": "Mình viết lại chuyện này gửi lên kênh architecture nhé, để các team khác không bắt chước kiểu gọi ngược đó.",
    "collocations": [
-    "write it up properly",
-    "write up a postmortem",
+    "write up the incident",
+    "a short write-up",
     "write up the decision"
    ]
   }

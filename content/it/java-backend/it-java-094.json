@@ -129,55 +129,59 @@
  ],
  "vocab": [
   {
-   "w": "walk through",
-   "pos": "phrasal verb",
-   "ipa": "/wɑːk θruː/",
-   "vi": "cùng xem lại từng bước",
-   "explain": "Giải thích hoặc xem xét một thứ lần lượt từng phần với người khác.",
-   "example": "Can you walk through the deployment steps with the new hire?",
-   "exampleVi": "Bạn có thể đi qua từng bước deploy với bạn mới vào không?",
+   "w": "campaign",
+   "pos": "noun",
+   "ipa": "/kæmˈpeɪn/",
+   "vi": "chiến dịch (marketing)",
+   "explain": "Một đợt gửi quảng cáo hay thông báo có mục tiêu chung; cũng dùng cho chiến dịch tranh cử.",
+   "example": "Marketing wants to send a push campaign to two million users next month.",
+   "exampleVi": "Marketing muốn gửi một chiến dịch push tới hai triệu người dùng vào tháng sau.",
    "collocations": [
-    "walk through the design",
-    "walk someone through"
+    "push campaign",
+    "marketing campaign",
+    "launch a campaign"
    ]
   },
   {
-   "w": "moving parts",
-   "pos": "noun phrase",
-   "ipa": "/ˈmuːvɪŋ pɑːrts/",
-   "vi": "các thành phần phải vận hành",
-   "explain": "Những thành phần trong hệ thống có thể hỏng hoặc cần bảo trì; càng nhiều thì càng phức tạp.",
-   "example": "Adding a cache means more moving parts to monitor at night.",
-   "exampleVi": "Thêm cache nghĩa là có thêm thành phần phải theo dõi vào ban đêm.",
+   "w": "delay",
+   "pos": "verb",
+   "ipa": "/dɪˈleɪ/",
+   "vi": "làm trễ, bị trễ",
+   "explain": "\"Be delayed by + thời gian\" là bị trễ bao lâu; danh từ \"delay\" là sự chậm trễ.",
+   "example": "Last time, login codes were delayed by twenty minutes.",
+   "exampleVi": "Lần trước, mã đăng nhập bị trễ tận hai mươi phút.",
    "collocations": [
-    "fewer moving parts",
-    "a lot of moving parts"
+    "be delayed by",
+    "a short delay",
+    "without delay"
    ]
   },
   {
-   "w": "rate limiter",
-   "pos": "noun phrase",
-   "ipa": "/reɪt ˈlɪmɪtər/",
-   "vi": "rate limiter, bộ giới hạn tốc độ",
-   "explain": "Thành phần giới hạn số request hoặc message được gửi trong một khoảng thời gian.",
-   "example": "The rate limiter keeps our crawler from overloading partner sites.",
-   "exampleVi": "Rate limiter giúp crawler của tụi mình không làm quá tải trang của đối tác.",
+   "w": "priority",
+   "pos": "noun",
+   "ipa": "/praɪˈɔːrəti/",
+   "vi": "độ ưu tiên",
+   "explain": "Mức độ quan trọng để xử lý trước; \"high-priority\" là ưu tiên cao.",
+   "example": "So my first change is separate topics by priority.",
+   "exampleVi": "Nên thay đổi đầu tiên của em là tách topic theo độ ưu tiên.",
    "collocations": [
-    "add a rate limiter",
-    "per-client rate limiter"
+    "high priority",
+    "by priority",
+    "top priority"
    ]
   },
   {
-   "w": "dead-letter topic",
-   "pos": "noun phrase",
-   "ipa": "/ˌded ˈletər ˈtɑːpɪk/",
-   "vi": "dead-letter topic, nơi chứa message lỗi",
-   "explain": "Topic chứa những message đã thất bại sau mọi lần thử, để người xem xét sau.",
-   "example": "Someone checks the dead-letter topic every morning and replays the messages that can be fixed.",
-   "exampleVi": "Mỗi sáng có người kiểm tra dead-letter topic và chạy lại những message sửa được.",
+   "w": "reorder",
+   "pos": "verb",
+   "ipa": "/riˈɔːrdər/",
+   "vi": "sắp xếp lại thứ tự",
+   "explain": "Tiền tố \"re-\" nghĩa là làm lại; nghĩa khác của \"reorder\" là đặt hàng lại.",
+   "example": "Kafka doesn't reorder messages inside a partition.",
+   "exampleVi": "Kafka không sắp xếp lại message bên trong một partition.",
    "collocations": [
-    "send to the dead-letter topic",
-    "replay from the dead-letter topic"
+    "reorder messages",
+    "reorder the list",
+    "reorder stock"
    ]
   },
   {
@@ -185,78 +189,167 @@
    "pos": "verb",
    "ipa": "/ˌoʊvərˈteɪk/",
    "vi": "vượt lên trước",
-   "explain": "Đi tới trước một thứ vốn xuất phát sớm hơn; ở đây là message mới được xử lý trước message cũ.",
-   "example": "If updates can overtake each other, the final status might be wrong.",
-   "exampleVi": "Nếu các cập nhật có thể vượt lên trước nhau, trạng thái cuối cùng có thể bị sai.",
+   "explain": "Nghĩa gốc là vượt xe trên đường; ở đây là message sau được xử lý trước message cũ.",
+   "example": "Once a message goes to a retry topic, newer messages can overtake it.",
+   "exampleVi": "Một khi message đã sang retry topic, những message mới hơn có thể vượt lên trước nó.",
    "collocations": [
-    "overtake older messages",
-    "overtake each other"
+    "overtake a car",
+    "be overtaken by",
+    "overtake competitors"
    ]
   },
   {
-   "w": "rebalance",
-   "pos": "noun",
-   "ipa": "/ˌriːˈbæləns/",
-   "vi": "rebalance, phân chia lại partition",
-   "explain": "Khi Kafka chia lại partition cho các consumer trong group, ví dụ lúc có consumer mới tham gia hoặc rời đi.",
-   "example": "Every deploy triggered a rebalance, and processing paused for a few seconds.",
-   "exampleVi": "Mỗi lần deploy lại gây ra rebalance, và việc xử lý dừng vài giây.",
+   "w": "expire",
+   "pos": "verb",
+   "ipa": "/ɪkˈspaɪər/",
+   "vi": "hết hạn",
+   "explain": "Dùng cho mã, token, hợp đồng, thẻ hết hiệu lực; danh từ là \"expiry\" hoặc \"expiration\".",
+   "example": "And a login code that arrives ten minutes late is useless anyway, so critical messages expire quickly and are dropped instead of retried for hours.",
+   "exampleVi": "Còn mã đăng nhập tới trễ mười phút thì cũng vô dụng, nên message critical sẽ hết hạn nhanh và bị bỏ đi, chứ không retry hàng giờ.",
    "collocations": [
-    "trigger a rebalance",
-    "consumer rebalance",
-    "during a rebalance"
+    "expire quickly",
+    "an expired token",
+    "expiry date"
+   ]
+  },
+  {
+   "w": "unsubscribe",
+   "pos": "verb",
+   "ipa": "/ˌʌnsəbˈskraɪb/",
+   "vi": "hủy đăng ký nhận tin",
+   "explain": "Ngừng nhận email, thông báo hay bản tin; ngược với \"subscribe\".",
+   "example": "We filter when we fan out the campaign, and check again just before sending, because people unsubscribe in between.",
+   "exampleVi": "Mình lọc lúc fan out chiến dịch, và kiểm tra lại ngay trước khi gửi, vì người dùng có thể hủy đăng ký trong khoảng giữa.",
+   "collocations": [
+    "unsubscribe from emails",
+    "an unsubscribe link",
+    "subscribe to"
+   ]
+  },
+  {
+   "w": "deduplication",
+   "pos": "noun",
+   "ipa": "/diːˌduːplɪˈkeɪʃən/",
+   "vi": "chống trùng lặp (dedup)",
+   "explain": "Loại bỏ bản ghi hay message trùng; dev thường nói tắt \"dedup\".",
+   "example": "So: separate topics by priority, rate limiters per vendor, retry topics with a dead-letter topic, and deduplication by notification ID.",
+   "exampleVi": "Vậy chốt: tách topic theo độ ưu tiên, rate limiter cho từng vendor, retry topic kèm dead-letter topic, và chống trùng theo notification ID.",
+   "collocations": [
+    "deduplication by ID",
+    "dedup the messages",
+    "remove duplicates"
+   ]
+  },
+  {
+   "w": "walk through",
+   "pos": "phrasal verb",
+   "ipa": "/wɔːk ˈθruː/",
+   "vi": "cùng xem lại từng phần",
+   "explain": "Đi qua lần lượt từng bước của một thiết kế hay quy trình để cùng hiểu; danh từ là \"walkthrough\".",
+   "example": "Khoa, before tomorrow's design review, let's walk through the notification service.",
+   "exampleVi": "Khoa, trước buổi design review ngày mai, mình cùng xem lại notification service nhé.",
+   "collocations": [
+    "walk through the design",
+    "walk me through it",
+    "a code walkthrough"
+   ]
+  },
+  {
+   "w": "moving parts",
+   "pos": "idiom",
+   "ipa": "/ˈmuːvɪŋ pɑːrts/",
+   "vi": "các thành phần cần vận hành",
+   "explain": "Số bộ phận trong một hệ thống; \"fewer moving parts\" là đơn giản hơn, ít chỗ hỏng hơn.",
+   "example": "Fewer moving parts.",
+   "exampleVi": "Như vậy ít thành phần hơn.",
+   "collocations": [
+    "fewer moving parts",
+    "a lot of moving parts",
+    "keep it simple"
+   ]
+  },
+  {
+   "w": "fair enough",
+   "pos": "response",
+   "ipa": "/fer ɪˈnʌf/",
+   "vi": "cũng đúng, hợp lý",
+   "explain": "Chấp nhận lý lẽ của người khác, thường để chuyển sang ý tiếp theo.",
+   "example": "Fair enough.",
+   "exampleVi": "Cũng đúng.",
+   "collocations": [
+    "that's fair enough",
+    "fair point",
+    "makes sense"
+   ]
+  },
+  {
+   "w": "rate limiter",
+   "pos": "collocation",
+   "ipa": "/reɪt ˈlɪmɪtər/",
+   "vi": "rate limiter (bộ giới hạn tốc độ gọi)",
+   "explain": "Thành phần giới hạn số request mỗi giây để không vượt quota hoặc làm quá tải bên kia.",
+   "example": "Each channel sender gets a rate limiter set just below the vendor's limit, shared across all instances.",
+   "exampleVi": "Mỗi bên gửi theo kênh có một rate limiter đặt thấp hơn giới hạn của vendor một chút, dùng chung cho mọi instance.",
+   "collocations": [
+    "rate limiting",
+    "hit the rate limit",
+    "a shared rate limiter"
+   ]
+  },
+  {
+   "w": "dead-letter topic",
+   "pos": "collocation",
+   "ipa": "/ded ˈletər ˈtɑːpɪk/",
+   "vi": "dead-letter topic (nơi chứa message lỗi)",
+   "explain": "Topic chứa các message đã thử lại nhiều lần vẫn lỗi, để người xem xét sau; còn gọi là DLT hoặc DLQ.",
+   "example": "A failed message moves to a retry topic with a growing delay, and after four attempts lands in a dead-letter topic.",
+   "exampleVi": "Message lỗi được chuyển sang retry topic với độ trễ tăng dần, và sau bốn lần thử thì nó vào dead-letter topic.",
+   "collocations": [
+    "dead-letter queue",
+    "retry topic",
+    "replay from the DLT"
+   ]
+  },
+  {
+   "w": "good thinking",
+   "pos": "response",
+   "ipa": "/ɡʊd ˈθɪŋkɪŋ/",
+   "vi": "nghĩ kỹ đấy, ý hay",
+   "explain": "Lời khen ngắn khi ai đó đưa ra giải pháp chu đáo.",
+   "example": "Good thinking.",
+   "exampleVi": "Nghĩ kỹ đấy.",
+   "collocations": [
+    "good idea",
+    "smart move",
+    "nice one"
    ]
   },
   {
    "w": "fan out",
    "pos": "phrasal verb",
-   "ipa": "/fæn aʊt/",
-   "vi": "phân phát ra nhiều nơi",
-   "explain": "Tách một yêu cầu hoặc sự kiện thành nhiều message gửi tới nhiều người hay nhiều service.",
-   "example": "When a post goes viral, we fan out the update to millions of followers.",
-   "exampleVi": "Khi một bài đăng lan truyền mạnh, tụi mình phân phát cập nhật tới hàng triệu người theo dõi.",
+   "ipa": "/fæn ˈaʊt/",
+   "vi": "fan out, tỏa ra gửi tới nhiều nơi",
+   "explain": "Một thông điệp được nhân ra gửi tới rất nhiều người nhận hoặc consumer; danh từ là \"fan-out\".",
+   "example": "We filter when we fan out the campaign, and check again just before sending, because people unsubscribe in between.",
+   "exampleVi": "Mình lọc lúc fan out chiến dịch, và kiểm tra lại ngay trước khi gửi, vì người dùng có thể hủy đăng ký trong khoảng giữa.",
    "collocations": [
     "fan out messages",
-    "fan out to subscribers"
-   ]
-  },
-  {
-   "w": "quiet hours",
-   "pos": "noun phrase",
-   "ipa": "/ˈkwaɪət ˈaʊərz/",
-   "vi": "khung giờ yên lặng, không làm phiền",
-   "explain": "Khoảng thời gian người dùng không muốn nhận thông báo, thường là ban đêm.",
-   "example": "Quiet hours run from ten at night to seven in the morning by default.",
-   "exampleVi": "Khung giờ yên lặng mặc định từ mười giờ tối tới bảy giờ sáng.",
-   "collocations": [
-    "respect quiet hours",
-    "set quiet hours"
-   ]
-  },
-  {
-   "w": "in between",
-   "pos": "adverb",
-   "ipa": "/ɪn bɪˈtwiːn/",
-   "vi": "trong khoảng giữa",
-   "explain": "Trong khoảng thời gian giữa hai sự việc.",
-   "example": "We read the price, then save the order, and the price might change in between.",
-   "exampleVi": "Tụi mình đọc giá, rồi lưu order, và giá có thể thay đổi trong khoảng giữa đó.",
-   "collocations": [
-    "change in between",
-    "happen in between"
+    "fan-out pattern",
+    "fan in"
    ]
   },
   {
    "w": "critical path",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈkrɪtɪkəl pæθ/",
    "vi": "luồng quan trọng nhất",
-   "explain": "Phần của hệ thống hay quy trình mà nếu chậm hoặc hỏng thì ảnh hưởng trực tiếp tới người dùng.",
-   "example": "Keep heavy logging off the critical path, or checkout will slow down.",
-   "exampleVi": "Đừng đặt logging nặng trên luồng quan trọng, nếu không checkout sẽ chậm lại.",
+   "explain": "Luồng xử lý mà chậm hay lỗi sẽ ảnh hưởng trực tiếp tới người dùng; trong quản lý dự án là chuỗi việc quyết định tiến độ.",
+   "example": "I'll also add a dashboard for the critical path, so we see login code latency before users start complaining.",
+   "exampleVi": "Em sẽ thêm một dashboard cho luồng critical, để mình thấy độ trễ của mã đăng nhập trước khi người dùng bắt đầu phàn nàn.",
    "collocations": [
     "on the critical path",
-    "off the critical path"
+    "off the critical path",
+    "critical path analysis"
    ]
   }
  ],

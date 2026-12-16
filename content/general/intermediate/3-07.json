@@ -102,41 +102,139 @@
  ],
  "vocab": [
   {
-   "w": "could use a hand",
-   "pos": "expression",
-   "ipa": "/kʊd ˌjuːz ə ˈhænd/",
-   "vi": "cần người giúp một tay",
-   "explain": "Cách nhờ giúp nhẹ nhàng, thân thiện.",
-   "example": "These boxes are heavy. I could use a hand.",
-   "exampleVi": "Mấy thùng này nặng quá. Mình cần người giúp một tay.",
+   "w": "spreadsheet",
+   "pos": "noun",
+   "ipa": "/ˈspredʃiːt/",
+   "vi": "bảng tính (như Excel)",
+   "explain": "Tệp gồm hàng và cột để tính toán số liệu.",
+   "example": "I'm stuck on this spreadsheet and I could use a hand.",
+   "exampleVi": "Tôi bị kẹt với bảng tính này và cần người giúp một tay.",
    "collocations": [
-    "give someone a hand",
-    "need a hand",
-    "lend a hand"
+    "open a spreadsheet",
+    "update the spreadsheet",
+    "spreadsheet formula"
    ]
   },
   {
-   "w": "I'm stuck on",
-   "pos": "phrase",
-   "ipa": "/aɪm ˈstʌk ɑːn/",
-   "vi": "tôi đang bí ở",
-   "explain": "Nói mình bị mắc ở một chỗ, không làm tiếp được.",
-   "example": "I'm stuck on question five. Can you explain it?",
-   "exampleVi": "Mình bí ở câu năm. Bạn giải thích được không?",
+   "w": "totals",
+   "pos": "noun",
+   "ipa": "/ˈtoʊtlz/",
+   "vi": "các con số tổng",
+   "explain": "Kết quả cộng dồn của một cột hoặc nhóm số liệu.",
+   "example": "The totals don't add up.",
+   "exampleVi": "Các tổng số không khớp.",
    "collocations": [
-    "get stuck",
-    "stuck on a problem",
-    "stuck in traffic"
+    "the grand total",
+    "in total",
+    "a total of"
+   ]
+  },
+  {
+   "w": "formula",
+   "pos": "noun",
+   "ipa": "/ˈfɔːrmjələ/",
+   "vi": "công thức",
+   "explain": "Trong bảng tính là phép tính tự động; số nhiều 'formulas' hoặc 'formulae'.",
+   "example": "You're missing a formula in this column.",
+   "exampleVi": "Cột này của chị thiếu một công thức.",
+   "collocations": [
+    "enter a formula",
+    "copy the formula",
+    "a simple formula"
+   ]
+  },
+  {
+   "w": "column",
+   "pos": "noun",
+   "ipa": "/ˈkɑːləm/",
+   "vi": "cột",
+   "explain": "Cột dọc trong bảng; hàng ngang là 'row'. Chữ 'n' cuối không đọc.",
+   "example": "You're missing a formula in this column.",
+   "exampleVi": "Cột này của chị thiếu một công thức.",
+   "collocations": [
+    "column A",
+    "rows and columns",
+    "add a column"
+   ]
+  },
+  {
+   "w": "drag",
+   "pos": "verb",
+   "ipa": "/dræɡ/",
+   "vi": "kéo (bằng chuột)",
+   "explain": "Giữ chuột và kéo để di chuyển hay sao chép; nghĩa khác: lê, kéo lê vật nặng.",
+   "example": "If you drag it down to the end, it should fix everything.",
+   "exampleVi": "Nếu chị kéo xuống tận cuối thì sẽ ổn hết.",
+   "collocations": [
+    "drag and drop",
+    "drag it down",
+    "drag the file"
+   ]
+  },
+  {
+   "w": "crowded",
+   "pos": "adjective",
+   "ipa": "/ˈkraʊdɪd/",
+   "vi": "(trang chiếu) quá dày, chật chội",
+   "explain": "Nghĩa gốc là đông người; ở đây tả slide nhồi quá nhiều nội dung.",
+   "example": "They're too crowded.",
+   "exampleVi": "Chúng quá dày chữ.",
+   "collocations": [
+    "a crowded slide",
+    "a crowded room",
+    "too crowded"
+   ]
+  },
+  {
+   "w": "squeeze",
+   "pos": "verb",
+   "ipa": "/skwiːz/",
+   "vi": "nhồi, ép vào",
+   "explain": "Cố đưa nhiều thứ vào chỗ hẹp; nghĩa gốc là vắt, bóp.",
+   "example": "I tried to squeeze all the sales figures onto three slides.",
+   "exampleVi": "Tôi cố nhồi hết số liệu bán hàng vào ba trang.",
+   "collocations": [
+    "squeeze in",
+    "squeeze into",
+    "squeeze a lemon"
+   ]
+  },
+  {
+   "w": "do you have a minute",
+   "pos": "expression",
+   "ipa": "/duː juː hæv ə ˈmɪnɪt/",
+   "vi": "anh/chị rảnh một chút không",
+   "explain": "Câu mở đầu lịch sự khi muốn nhờ hoặc hỏi đồng nghiệp.",
+   "example": "Hey, Jake, do you have a minute?",
+   "exampleVi": "Này Jake, anh rảnh một chút không?",
+   "collocations": [
+    "got a minute?",
+    "do you have a sec?",
+    "have you got a moment?"
+   ]
+  },
+  {
+   "w": "could use a hand",
+   "pos": "expression",
+   "ipa": "/kʊd juːz ə ˈhænd/",
+   "vi": "cần người giúp một tay",
+   "explain": "Cách nhờ giúp nhẹ nhàng; 'could use + N' nghĩa là rất cần thứ gì.",
+   "example": "I'm stuck on this spreadsheet and I could use a hand.",
+   "exampleVi": "Tôi bị kẹt với bảng tính này và cần người giúp một tay.",
+   "collocations": [
+    "give someone a hand",
+    "need a hand",
+    "could use some help"
    ]
   },
   {
    "w": "don't add up",
    "pos": "phrasal verb",
-   "ipa": "/ˌdoʊnt æd ˈʌp/",
-   "vi": "không khớp",
-   "explain": "(Số liệu) cộng lại không đúng; (câu chuyện) nghe không hợp lý.",
-   "example": "The numbers on this bill don't add up. Can you check it?",
-   "exampleVi": "Mấy con số trên hóa đơn này không khớp. Anh kiểm tra lại được không?",
+   "ipa": "/doʊnt æd ˈʌp/",
+   "vi": "(con số) không khớp",
+   "explain": "Số liệu cộng lại không ra đúng kết quả; nghĩa bóng: chuyện gì đó nghe vô lý.",
+   "example": "The totals don't add up.",
+   "exampleVi": "Các tổng số không khớp.",
    "collocations": [
     "the numbers don't add up",
     "it doesn't add up",
@@ -148,23 +246,23 @@
    "pos": "phrasal verb",
    "ipa": "/ˈfɪɡjər aʊt/",
    "vi": "tìm ra, hiểu ra",
-   "explain": "Suy nghĩ để hiểu hoặc giải quyết được vấn đề.",
-   "example": "I can't figure out how to turn on this new TV.",
-   "exampleVi": "Mình không biết làm sao để bật cái TV mới này.",
+   "explain": "Suy nghĩ để tìm nguyên nhân hay lời giải.",
+   "example": "I've checked the numbers twice, but I can't figure out what's wrong.",
+   "exampleVi": "Tôi đã kiểm tra hai lần nhưng không tìm ra lỗi ở đâu.",
    "collocations": [
-    "figure out the answer",
-    "figure out what's wrong",
+    "figure out why",
+    "figure out a way",
     "figure it out"
    ]
   },
   {
    "w": "Let me take a look",
    "pos": "expression",
-   "ipa": "/ˌlet mi ˌteɪk ə ˈlʊk/",
+   "ipa": "/let mi teɪk ə ˈlʊk/",
    "vi": "để tôi xem nào",
-   "explain": "Đề nghị xem giúp một vấn đề.",
-   "example": "Your bike is making a strange noise? Let me take a look.",
-   "exampleVi": "Xe đạp của bạn kêu lạ à? Để mình xem nào.",
+   "explain": "Đề nghị xem giúp một vấn đề, rất hay dùng ở văn phòng.",
+   "example": "Let me take a look.",
+   "exampleVi": "Để tôi xem.",
    "collocations": [
     "take a quick look",
     "have a look",
@@ -172,59 +270,59 @@
    ]
   },
   {
-   "w": "do the trick",
+   "w": "did the trick",
    "pos": "idiom",
-   "ipa": "/ˌduː ðə ˈtrɪk/",
-   "vi": "có tác dụng",
-   "explain": "Giải quyết được vấn đề, đúng thứ đang cần.",
-   "example": "A cup of hot tea should do the trick.",
-   "exampleVi": "Một tách trà nóng chắc sẽ có tác dụng.",
+   "ipa": "/dɪd ðə ˈtrɪk/",
+   "vi": "có tác dụng, giải quyết được",
+   "explain": "Một cách làm đơn giản mà hiệu quả; 'That should do the trick'.",
+   "example": "Oh, that did the trick!",
+   "exampleVi": "Ôi, được rồi!",
    "collocations": [
-    "that did the trick",
-    "should do the trick",
-    "might do the trick"
+    "do the trick",
+    "that should do the trick",
+    "it worked"
    ]
   },
   {
    "w": "You're a lifesaver",
    "pos": "expression",
    "ipa": "/jʊr ə ˈlaɪfseɪvər/",
-   "vi": "bạn đúng là cứu tinh",
-   "explain": "Lời cảm ơn mạnh khi ai đó giúp mình đúng lúc.",
-   "example": "You brought an extra charger? You're a lifesaver!",
-   "exampleVi": "Bạn mang thêm sạc à? Bạn đúng là cứu tinh!",
+   "vi": "anh/chị đúng là cứu tinh",
+   "explain": "Lời cảm ơn thân mật, hơi cường điệu khi ai giúp mình đúng lúc.",
+   "example": "You're a lifesaver.",
+   "exampleVi": "Anh đúng là cứu tinh.",
    "collocations": [
-    "a real lifesaver",
     "you saved me",
-    "thanks a million"
+    "thanks a million",
+    "you saved the day"
    ]
   },
   {
    "w": "look over",
    "pos": "phrasal verb",
    "ipa": "/lʊk ˈoʊvər/",
-   "vi": "xem qua, kiểm tra",
-   "explain": "Đọc nhanh một lượt để kiểm tra lỗi.",
-   "example": "Could you look over my email before I send it?",
-   "exampleVi": "Bạn xem qua email của mình trước khi mình gửi được không?",
+   "vi": "xem qua, kiểm tra lại",
+   "explain": "Đọc qua để góp ý hoặc tìm lỗi, nhanh hơn 'go through'.",
+   "example": "I need someone to look over my presentation.",
+   "exampleVi": "Tôi cần người xem lại bài thuyết trình của tôi.",
    "collocations": [
     "look over a report",
     "look it over",
-    "go over"
+    "look over the figures"
    ]
   },
   {
    "w": "I owe you one",
-   "pos": "expression",
-   "ipa": "/aɪ ˈoʊ juː ˌwʌn/",
-   "vi": "tôi nợ bạn một lần",
-   "explain": "Cảm ơn và hứa sẽ giúp lại người kia sau này.",
-   "example": "Thanks for picking me up from the airport. I owe you one.",
-   "exampleVi": "Cảm ơn bạn đã đón mình ở sân bay. Mình nợ bạn một lần.",
+   "pos": "response",
+   "ipa": "/aɪ ˈoʊ juː wʌn/",
+   "vi": "tôi nợ anh/chị một lần",
+   "explain": "Cảm ơn thân mật, ngụ ý sẽ giúp lại lần sau.",
+   "example": "I owe you one.",
+   "exampleVi": "Tôi nợ anh một lần.",
    "collocations": [
-    "I owe you a coffee",
-    "owe someone a favor",
-    "we're even"
+    "I owe you",
+    "I'll return the favor",
+    "you owe me"
    ]
   }
  ],

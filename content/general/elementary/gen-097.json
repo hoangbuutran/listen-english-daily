@@ -122,17 +122,17 @@
  ],
  "vocab": [
   {
-   "w": "strange noise",
-   "pos": "noun phrase",
-   "ipa": "/streɪndʒ nɔɪz/",
-   "vi": "tiếng động lạ",
-   "explain": "Âm thanh khác thường, thường cho thấy máy móc có vấn đề.",
-   "example": "My car makes a strange noise when I turn left.",
-   "exampleVi": "Xe mình kêu một tiếng lạ mỗi khi rẽ trái.",
+   "w": "strange",
+   "pos": "adjective",
+   "ipa": "/streɪndʒ/",
+   "vi": "lạ, kỳ lạ",
+   "explain": "Khác thường; \"stranger\" (danh từ) là người lạ.",
+   "example": "The air conditioner in our room is making a strange noise.",
+   "exampleVi": "Máy lạnh trong phòng chúng tôi kêu một tiếng lạ lắm.",
    "collocations": [
-    "make a strange noise",
-    "hear a strange noise",
-    "a loud noise"
+    "a strange noise",
+    "strange smell",
+    "feel strange"
    ]
   },
   {
@@ -140,125 +140,181 @@
    "pos": "noun",
    "ipa": "/tekˈnɪʃən/",
    "vi": "thợ kỹ thuật",
-   "explain": "Người có chuyên môn sửa chữa, bảo trì máy móc, thiết bị.",
-   "example": "A technician is coming to fix the internet this afternoon.",
-   "exampleVi": "Chiều nay có thợ kỹ thuật đến sửa mạng.",
+   "explain": "Người sửa chữa, bảo trì máy móc.",
+   "example": "I'll ask our technician to check it.",
+   "exampleVi": "Tôi sẽ nhờ thợ kỹ thuật lên kiểm tra.",
    "collocations": [
     "call a technician",
-    "send a technician",
-    "a repair technician"
+    "a repair technician",
+    "IT technician"
+   ]
+  },
+  {
+   "w": "mistakes",
+   "pos": "noun",
+   "ipa": "/mɪˈsteɪks/",
+   "vi": "lỗi sai",
+   "explain": "\"Make a mistake\" là mắc lỗi (không nói \"do a mistake\").",
+   "example": "But I still make a lot of mistakes.",
+   "exampleVi": "Nhưng tôi vẫn còn sai nhiều lắm.",
+   "collocations": [
+    "make mistakes",
+    "a small mistake",
+    "by mistake"
    ]
   },
   {
    "w": "notice",
    "pos": "verb",
    "ipa": "/ˈnoʊtɪs/",
-   "vi": "để ý, nhận thấy",
-   "explain": "Nhìn thấy hoặc nghe thấy một điều gì đó.",
-   "example": "Did you notice the mistake on the menu?",
-   "exampleVi": "Bạn có để ý lỗi sai trên thực đơn không?",
+   "vi": "để ý thấy",
+   "explain": "Nhận ra điều gì bằng mắt hoặc tai.",
+   "example": "I didn't notice any.",
+   "exampleVi": "Tôi có thấy lỗi nào đâu.",
    "collocations": [
     "notice a mistake",
     "didn't notice",
-    "notice something different"
+    "notice that"
    ]
   },
   {
-   "w": "study abroad",
-   "pos": "phrase",
-   "ipa": "/ˈstʌdi əˈbrɔːd/",
-   "vi": "du học",
-   "explain": "Đi sang nước khác để học.",
-   "example": "Many students want to study abroad in Australia.",
-   "exampleVi": "Nhiều sinh viên muốn đi du học Úc.",
+   "w": "abroad",
+   "pos": "adverb",
+   "ipa": "/əˈbrɔːd/",
+   "vi": "ở nước ngoài",
+   "explain": "Là trạng từ, không dùng \"to\": go abroad, study abroad.",
+   "example": "Did you study abroad?",
+   "exampleVi": "Cô từng du học à?",
    "collocations": [
     "study abroad",
-    "go abroad",
+    "travel abroad",
     "live abroad"
    ]
   },
   {
-   "w": "mostly",
-   "pos": "adverb",
-   "ipa": "/ˈmoʊstli/",
-   "vi": "chủ yếu, phần lớn",
-   "explain": "Phần lớn, đa số nhưng không phải tất cả.",
-   "example": "The guests at the party were mostly students.",
-   "exampleVi": "Khách dự tiệc chủ yếu là sinh viên.",
+   "w": "natural",
+   "pos": "adjective",
+   "ipa": "/ˈnætʃərəl/",
+   "vi": "tự nhiên",
+   "explain": "\"Sound natural\" là nói nghe tự nhiên như người bản xứ.",
+   "example": "You sound very natural.",
+   "exampleVi": "Cô nói nghe rất tự nhiên.",
    "collocations": [
-    "mostly from",
-    "mostly at home",
-    "mostly young people"
+    "sound natural",
+    "natural English",
+    "a natural speaker"
+   ]
+  },
+  {
+   "w": "correct",
+   "pos": "verb",
+   "ipa": "/kəˈrekt/",
+   "vi": "sửa (lỗi)",
+   "explain": "Động từ là sửa lỗi; tính từ là \"đúng\".",
+   "example": "If you hear a mistake, please correct me.",
+   "exampleVi": "Nếu anh nghe tôi nói sai, anh sửa giúp tôi nhé.",
+   "collocations": [
+    "correct me",
+    "correct a mistake",
+    "correct answer"
+   ]
+  },
+  {
+   "w": "making a strange noise",
+   "pos": "collocation",
+   "ipa": "/ˈmeɪkɪŋ ə streɪndʒ nɔɪz/",
+   "vi": "kêu tiếng lạ",
+   "explain": "Máy móc \"make a noise\" là phát ra tiếng kêu.",
+   "example": "The air conditioner in our room is making a strange noise.",
+   "exampleVi": "Máy lạnh trong phòng chúng tôi kêu một tiếng lạ lắm.",
+   "collocations": [
+    "make a noise",
+    "a loud noise",
+    "a strange sound"
+   ]
+  },
+  {
+   "w": "By the way",
+   "pos": "expression",
+   "ipa": "/baɪ ðə weɪ/",
+   "vi": "Mà này, nhân tiện",
+   "explain": "Dùng để chuyển sang chủ đề khác trong câu chuyện.",
+   "example": "By the way, your English is really good.",
+   "exampleVi": "Mà này, tiếng Anh của cô giỏi thật đấy.",
+   "collocations": [
+    "by the way",
+    "BTW",
+    "speaking of which"
    ]
   },
   {
    "w": "That explains it",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ðæt ɪkˈspleɪnz ɪt/",
-   "vi": "thảo nào",
-   "explain": "Nói khi bạn vừa hiểu ra lý do của một chuyện.",
-   "example": "He didn't sleep last night? That explains it.",
-   "exampleVi": "Tối qua anh ấy không ngủ à? Thảo nào.",
+   "vi": "Thảo nào",
+   "explain": "Nói khi vừa hiểu ra lý do của điều mình thấy.",
+   "example": "That explains it.",
+   "exampleVi": "Thảo nào.",
    "collocations": [
     "that explains it",
-    "that explains a lot",
-    "now I understand"
+    "that makes sense",
+    "no wonder"
    ]
   },
   {
    "w": "You're too kind",
-   "pos": "phrase",
-   "ipa": "/jʊr tuː ˈkaɪnd/",
-   "vi": "bạn quá khen",
-   "explain": "Câu đáp lại lịch sự, khiêm tốn khi được khen.",
-   "example": "Your cooking is amazing! — Oh, you're too kind.",
-   "exampleVi": "Bạn nấu ngon tuyệt! — Ôi, bạn quá khen.",
+   "pos": "response",
+   "ipa": "/jʊr tuː kaɪnd/",
+   "vi": "Anh quá khen",
+   "explain": "Đáp lại lời khen một cách khiêm tốn, lịch sự.",
+   "example": "You're too kind.",
+   "exampleVi": "Anh quá khen.",
    "collocations": [
     "you're too kind",
-    "that's very kind of you",
-    "thank you for saying that"
+    "thank you",
+    "that's very kind of you"
    ]
   },
   {
    "w": "ask you a favor",
-   "pos": "phrase",
+   "pos": "collocation",
    "ipa": "/æsk juː ə ˈfeɪvər/",
    "vi": "nhờ bạn một việc",
-   "explain": "Nhờ ai đó giúp mình một việc.",
-   "example": "Can I ask you a favor? Could you feed my cat this weekend?",
-   "exampleVi": "Mình nhờ bạn một việc được không? Cuối tuần này bạn cho mèo nhà mình ăn giúp nhé?",
+   "explain": "\"Can I ask you a favor?\" là câu mở đầu lịch sự khi nhờ vả.",
+   "example": "Can I ask you a favor, though?",
+   "exampleVi": "Nhưng tôi nhờ anh một chuyện được không?",
    "collocations": [
-    "ask someone a favor",
+    "ask a favor",
     "do me a favor",
     "a big favor"
    ]
   },
   {
-   "w": "correct me",
-   "pos": "phrase",
-   "ipa": "/kəˈrekt miː/",
-   "vi": "sửa lỗi cho tôi",
-   "explain": "Correct: chỉ ra lỗi sai và nói cách đúng.",
-   "example": "Please correct me if my email has any mistakes.",
-   "exampleVi": "Nếu email của mình có lỗi thì bạn sửa giúp nhé.",
-   "collocations": [
-    "correct me if I'm wrong",
-    "correct a mistake",
-    "correct someone's English"
-   ]
-  },
-  {
    "w": "listen to",
-   "pos": "phrasal verb",
+   "pos": "collocation",
    "ipa": "/ˈlɪsən tuː/",
-   "vi": "nghe (cái gì, ai)",
-   "explain": "Sau listen luôn cần to trước người hoặc vật được nghe.",
-   "example": "I listen to the news on my way to work.",
-   "exampleVi": "Mình nghe tin tức trên đường đi làm.",
+   "vi": "lắng nghe, nghe",
+   "explain": "\"Listen\" luôn cần \"to\" trước tân ngữ; \"listen them\" là sai (lỗi chính trong bài).",
+   "example": "We say, listen to them.",
+   "exampleVi": "Phải nói là “listen to them”.",
    "collocations": [
     "listen to music",
     "listen to me",
-    "listen to a podcast"
+    "listen carefully"
+   ]
+  },
+  {
+   "w": "I always forget",
+   "pos": "phrase",
+   "ipa": "/aɪ ˈɔːlweɪz fərˈɡet/",
+   "vi": "tôi toàn quên",
+   "explain": "\"Always\" với hiện tại đơn diễn tả thói quen hay lặp lại.",
+   "example": "I always forget that little word.",
+   "exampleVi": "Tôi toàn quên mất chữ nhỏ đó.",
+   "collocations": [
+    "I keep forgetting",
+    "I never remember",
+    "don't forget"
    ]
   }
  ],

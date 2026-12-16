@@ -126,59 +126,157 @@
  ],
  "vocab": [
   {
-   "w": "stack trace",
-   "pos": "noun phrase",
-   "ipa": "/stæk treɪs/",
-   "vi": "stack trace (dấu vết các lời gọi hàm)",
-   "explain": "Danh sách các method đang được gọi tại thời điểm xảy ra exception, giúp lần ra chỗ lỗi.",
-   "example": "Paste the full stack trace into the ticket, not just the first line.",
-   "exampleVi": "Dán nguyên stack trace vào ticket nhé, đừng chỉ dán dòng đầu.",
+   "w": "endpoint",
+   "pos": "noun",
+   "ipa": "/ˈendpɔɪnt/",
+   "vi": "endpoint (một địa chỉ API cụ thể)",
+   "explain": "Dev Việt giữ nguyên từ \"endpoint\"; mỗi endpoint là một URL + method mà client gọi tới.",
+   "example": "The breadcrumb endpoint has been returning five hundreds since this morning's import.",
+   "exampleVi": "Endpoint breadcrumb trả về lỗi năm trăm từ sau đợt import sáng nay.",
    "collocations": [
-    "print the stack trace",
-    "read the stack trace",
-    "a long stack trace"
+    "REST endpoint",
+    "call an endpoint",
+    "health check endpoint"
    ]
   },
   {
    "w": "recursive",
    "pos": "adjective",
-   "ipa": "/rɪˈkɝːsɪv/",
-   "vi": "đệ quy",
-   "explain": "Một hàm tự gọi lại chính nó để xử lý phần nhỏ hơn của bài toán.",
-   "example": "The recursive version is shorter, but the loop is safer for deep trees.",
-   "exampleVi": "Bản đệ quy ngắn hơn, nhưng dùng vòng lặp thì an toàn hơn với cây sâu.",
+   "ipa": "/rɪˈkɜːrsɪv/",
+   "vi": "đệ quy (hàm tự gọi lại chính nó)",
+   "explain": "Hay đi với \"call\", \"function\"; đệ quy quá sâu dễ gây StackOverflowError.",
+   "example": "That sounds like the recursive call that walks up to the parent category.",
+   "exampleVi": "Nghe giống cái hàm đệ quy đi ngược lên category cha.",
    "collocations": [
     "recursive call",
     "recursive function",
-    "make it non-recursive"
+    "recursive query"
    ]
   },
   {
    "w": "frame",
    "pos": "noun",
    "ipa": "/freɪm/",
-   "vi": "frame (khung ngăn xếp)",
-   "explain": "Vùng nhớ trên stack dành cho một lần gọi method, chứa biến cục bộ và kết quả trung gian.",
-   "example": "Every method call adds a frame, and returning from the method removes it.",
-   "exampleVi": "Mỗi lần gọi method sẽ thêm một frame, và khi method return thì frame đó bị gỡ đi.",
+   "vi": "frame (khung trên stack cho một lần gọi hàm)",
+   "explain": "Mỗi lần gọi method tạo một stack frame chứa biến cục bộ; nghĩa thường ngày là \"khung\" (ảnh, cửa).",
+   "example": "So every call pushes a new frame with its local variables, and eventually the stack runs out?",
+   "exampleVi": "Vậy mỗi lần gọi là đẩy thêm một frame chứa biến cục bộ, rồi tới lúc stack hết chỗ ạ?",
    "collocations": [
     "stack frame",
     "push a frame",
-    "pop a frame"
+    "picture frame"
+   ]
+  },
+  {
+   "w": "redeploy",
+   "pos": "verb",
+   "ipa": "/ˌriːdɪˈplɔɪ/",
+   "vi": "deploy lại",
+   "explain": "Triển khai lại ứng dụng sau khi đổi cấu hình hoặc code; tiền tố re- nghĩa là \"lại\".",
+   "example": "We could set -Xss4m and redeploy.",
+   "exampleVi": "Mình set -Xss4m rồi deploy lại.",
+   "collocations": [
+    "redeploy the service",
+    "redeploy to production",
+    "a quick redeploy"
+   ]
+  },
+  {
+   "w": "loop",
+   "pos": "noun",
+   "ipa": "/luːp/",
+   "vi": "vòng lặp (dữ liệu trỏ vòng tròn)",
+   "explain": "Trong ngữ cảnh này là dữ liệu tạo thành vòng; trong code, \"loop\" cũng là vòng lặp for/while.",
+   "example": "Check whether the import created a loop, like a category that ends up as its own grandparent.",
+   "exampleVi": "Em kiểm tra xem đợt import có tạo ra vòng lặp không, kiểu một category cuối cùng lại thành ông của chính nó.",
+   "collocations": [
+    "infinite loop",
+    "a plain loop",
+    "create a loop"
+   ]
+  },
+  {
+   "w": "cycle",
+   "pos": "noun",
+   "ipa": "/ˈsaɪkəl/",
+   "vi": "chu trình, vòng lặp (trong cấu trúc cây/đồ thị)",
+   "explain": "Thuật ngữ đồ thị: cây hợp lệ thì không được có cycle; nghĩa thường ngày là \"chu kỳ\".",
+   "example": "It shouldn't accept a cycle in the first place.",
+   "exampleVi": "Lẽ ra ngay từ đầu nó không được chấp nhận vòng lặp.",
+   "collocations": [
+    "detect a cycle",
+    "dependency cycle",
+    "release cycle"
+   ]
+  },
+  {
+   "w": "hotfix",
+   "pos": "noun",
+   "ipa": "/ˈhɑːtfɪks/",
+   "vi": "hotfix (bản vá khẩn cấp)",
+   "explain": "Bản sửa lỗi nhỏ đưa lên production gấp, không chờ đợt release thường.",
+   "example": "Can the hotfix go out before lunch?",
+   "exampleVi": "Hotfix có kịp lên trước giờ ăn trưa không em?",
+   "collocations": [
+    "ship a hotfix",
+    "hotfix branch",
+    "deploy a hotfix"
+   ]
+  },
+  {
+   "w": "I'm on it",
+   "pos": "response",
+   "ipa": "/aɪm ˈɑːn ɪt/",
+   "vi": "em đang xử lý rồi",
+   "explain": "Câu đáp nhanh để báo mình đã nhận việc và đang làm, rất hay dùng khi có sự cố.",
+   "example": "Yes, I'm on it.",
+   "exampleVi": "Dạ, em đang xử lý.",
+   "collocations": [
+    "I'm on it now",
+    "I'll get on it",
+    "someone's on it"
+   ]
+  },
+  {
+   "w": "stack trace",
+   "pos": "collocation",
+   "ipa": "/ˈstæk treɪs/",
+   "vi": "stack trace (chuỗi lời gọi hàm lúc xảy ra lỗi)",
+   "explain": "Giữ nguyên tiếng Anh; đọc stack trace từ trên xuống để tìm chỗ phát sinh lỗi.",
+   "example": "The logs show StackOverflowError, and the stack trace is the same method repeated hundreds of times.",
+   "exampleVi": "Log báo StackOverflowError, mà stack trace toàn là một method lặp đi lặp lại hàng trăm lần.",
+   "collocations": [
+    "read the stack trace",
+    "full stack trace",
+    "paste the stack trace"
+   ]
+  },
+  {
+   "w": "that's my guess too",
+   "pos": "response",
+   "ipa": "/ðæts maɪ ˈɡes tuː/",
+   "vi": "em cũng đoán vậy",
+   "explain": "Đồng ý với phỏng đoán của người khác nhưng vẫn ngầm thừa nhận chưa chắc chắn.",
+   "example": "That's my guess too.",
+   "exampleVi": "Em cũng đoán vậy.",
+   "collocations": [
+    "my best guess",
+    "just a guess",
+    "I'd guess so"
    ]
   },
   {
    "w": "runs out",
    "pos": "phrasal verb",
-   "ipa": "/rʌnz aʊt/",
-   "vi": "cạn, hết",
-   "explain": "Dùng hết một tài nguyên như bộ nhớ, thời gian hay dung lượng.",
-   "example": "If the disk runs out of space, the database stops accepting writes.",
-   "exampleVi": "Nếu ổ đĩa hết chỗ, database sẽ ngừng nhận ghi.",
+   "ipa": "/rʌnz ˈaʊt/",
+   "vi": "cạn, hết (chỗ, bộ nhớ, thời gian)",
+   "explain": "Dạng gốc \"run out\"; hay đi với \"of\": run out of memory, run out of time.",
+   "example": "So every call pushes a new frame with its local variables, and eventually the stack runs out?",
+   "exampleVi": "Vậy mỗi lần gọi là đẩy thêm một frame chứa biến cục bộ, rồi tới lúc stack hết chỗ ạ?",
    "collocations": [
     "run out of memory",
     "run out of time",
-    "run out of connections"
+    "run out of space"
    ]
   },
   {
@@ -186,54 +284,55 @@
    "pos": "phrase",
    "ipa": "/baɪ dɪˈfɔːlt/",
    "vi": "theo mặc định",
-   "explain": "Giá trị hoặc hành vi được dùng khi mình không cấu hình gì khác.",
-   "example": "Spring Boot uses HikariCP as the connection pool by default.",
-   "exampleVi": "Spring Boot mặc định dùng HikariCP làm connection pool.",
+   "explain": "Chỉ giá trị hoặc hành vi có sẵn khi không cấu hình gì thêm.",
+   "example": "Each request thread gets about one megabyte of stack by default on our Linux images.",
+   "exampleVi": "Trên image Linux của mình, mặc định mỗi request thread có khoảng một megabyte stack.",
    "collocations": [
     "enabled by default",
-    "off by default",
-    "change the default"
+    "by default, it uses",
+    "default value"
    ]
   },
   {
-   "w": "depth limit",
-   "pos": "noun phrase",
-   "ipa": "/depθ ˈlɪmɪt/",
-   "vi": "giới hạn độ sâu",
-   "explain": "Số cấp tối đa cho phép khi duyệt cây hoặc đồ thị, để tránh chạy mãi.",
-   "example": "The crawler has a depth limit of three, so it never wanders too far.",
-   "exampleVi": "Crawler có giới hạn độ sâu là ba, nên không bao giờ đi quá xa.",
+   "w": "ends up",
+   "pos": "phrasal verb",
+   "ipa": "/endz ˈʌp/",
+   "vi": "cuối cùng lại thành, rốt cuộc là",
+   "explain": "Dạng gốc \"end up\"; nói về kết quả cuối, thường ngoài dự tính: end up as, end up doing.",
+   "example": "Check whether the import created a loop, like a category that ends up as its own grandparent.",
+   "exampleVi": "Em kiểm tra xem đợt import có tạo ra vòng lặp không, kiểu một category cuối cùng lại thành ông của chính nó.",
    "collocations": [
-    "set a depth limit",
-    "hit the depth limit",
-    "maximum depth"
+    "end up as",
+    "end up in production",
+    "end up doing it"
    ]
   },
   {
    "w": "in the first place",
-   "pos": "phrase",
-   "ipa": "/ɪn ðə fɝːst pleɪs/",
+   "pos": "idiom",
+   "ipa": "/ɪn ðə ˈfɜːrst ˌpleɪs/",
    "vi": "ngay từ đầu",
-   "explain": "Nhấn mạnh rằng việc gì đó lẽ ra không nên xảy ra từ lúc bắt đầu.",
-   "example": "We should never have stored plain passwords in the first place.",
-   "exampleVi": "Lẽ ra ngay từ đầu mình không bao giờ nên lưu mật khẩu dạng thô.",
+   "explain": "Nhấn mạnh lẽ ra phải đúng ngay từ lúc bắt đầu, thường khi bàn về nguyên nhân gốc.",
+   "example": "It shouldn't accept a cycle in the first place.",
+   "exampleVi": "Lẽ ra ngay từ đầu nó không được chấp nhận vòng lặp.",
    "collocations": [
-    "why did we do it in the first place",
-    "shouldn't happen in the first place"
+    "why did it fail in the first place",
+    "never in the first place",
+    "avoid it in the first place"
    ]
   },
   {
-   "w": "hotfix",
-   "pos": "noun",
-   "ipa": "/ˈhɑːtfɪks/",
-   "vi": "bản vá khẩn cấp",
-   "explain": "Bản sửa lỗi nhỏ, deploy nhanh lên production ngoài lịch release thường.",
-   "example": "The hotfix went out at noon, and the errors stopped right away.",
-   "exampleVi": "Hotfix lên lúc trưa, và lỗi dừng ngay lập tức.",
+   "w": "by hand",
+   "pos": "phrase",
+   "ipa": "/baɪ ˈhænd/",
+   "vi": "bằng tay, thủ công",
+   "explain": "Làm thủ công thay vì bằng script hay công cụ tự động.",
+   "example": "Add a validation step there, and fix the two bad rows by hand today.",
+   "exampleVi": "Thêm bước validate ở đó, còn hôm nay sửa tay hai dòng lỗi kia.",
    "collocations": [
-    "ship a hotfix",
-    "hotfix branch",
-    "roll out a hotfix"
+    "fix it by hand",
+    "edit by hand",
+    "done by hand"
    ]
   }
  ],

@@ -153,123 +153,213 @@
  ],
  "vocab": [
   {
-   "w": "rollback-only",
+   "w": "unexpected",
    "pos": "adjective",
-   "ipa": "/ˈroʊlbæk ˈoʊnli/",
-   "vi": "chỉ được rollback",
-   "explain": "Trạng thái của transaction đã bị đánh dấu là không thể commit, cuối cùng chắc chắn sẽ rollback.",
-   "example": "Once the shared transaction is rollback-only, no later step can save it.",
-   "exampleVi": "Khi transaction dùng chung đã là rollback-only thì không bước nào sau đó cứu được nữa.",
+   "ipa": "/ˌʌnɪkˈspektɪd/",
+   "vi": "không mong đợi, bất ngờ",
+   "explain": "Thứ xảy ra ngoài dự tính; trong Spring, UnexpectedRollbackException báo transaction bị rollback ngoài ý muốn.",
+   "example": "An unexpected rollback exception: transaction silently rolled back because it has been marked as rollback-only.",
+   "exampleVi": "Một UnexpectedRollbackException: transaction bị âm thầm rollback vì đã bị đánh dấu rollback-only.",
    "collocations": [
-    "marked as rollback-only",
-    "set rollback-only"
+    "unexpected error",
+    "unexpected result",
+    "unexpectedly slow"
    ]
   },
   {
-   "w": "walk me through",
-   "pos": "phrasal verb",
-   "ipa": "/wɔːk miː θruː/",
-   "vi": "giải thích từng bước cho tôi",
-   "explain": "Nhờ ai đó giải thích chi tiết, lần lượt từng bước.",
-   "example": "Can you walk me through how the retry works when the broker is down?",
-   "exampleVi": "Bạn giải thích từng bước cho mình cách retry hoạt động khi broker sập được không?",
+   "w": "supplier",
+   "pos": "noun",
+   "ipa": "/səˈplaɪər/",
+   "vi": "nhà cung cấp",
+   "explain": "Bên cung cấp hàng hóa hoặc dịch vụ; trong Java, Supplier còn là một functional interface.",
+   "example": "Five hundred lines from a supplier.",
+   "exampleVi": "Năm trăm dòng từ một nhà cung cấp.",
    "collocations": [
-    "walk me through the code",
-    "walk me through the flow"
+    "a supplier file",
+    "main supplier",
+    "supplier portal"
+   ]
+  },
+  {
+   "w": "duplicate",
+   "pos": "adjective",
+   "ipa": "/ˈduːplɪkət/",
+   "vi": "bị trùng",
+   "explain": "Tính từ đọc /-kət/; động từ \"duplicate\" (nhân bản) đọc /-keɪt/.",
+   "example": "Three of them have duplicate product codes.",
+   "exampleVi": "Có ba dòng bị trùng mã sản phẩm.",
+   "collocations": [
+    "duplicate codes",
+    "duplicate key",
+    "duplicate entry"
    ]
   },
   {
    "w": "replay",
    "pos": "verb",
    "ipa": "/ˌriːˈpleɪ/",
-   "vi": "chạy lại, phát lại",
-   "explain": "Chạy lại cùng một input hay request để tái hiện lỗi.",
-   "example": "We replayed yesterday's traffic against the new build to check for regressions.",
-   "exampleVi": "Tụi mình chạy lại traffic hôm qua trên bản build mới để kiểm tra lỗi hồi quy.",
+   "vi": "chạy lại (dữ liệu, request cũ)",
+   "explain": "Đưa lại đúng input cũ vào hệ thống để tái hiện lỗi; nghĩa thường là \"phát lại\" video.",
+   "example": "Turn on debug logging for the JPA transaction manager on staging and replay the file.",
+   "exampleVi": "Bật debug log cho JPA transaction manager trên staging rồi chạy lại file đó.",
    "collocations": [
-    "replay the request",
     "replay the file",
-    "replay traffic"
+    "replay events",
+    "replay a request"
    ]
   },
   {
-   "w": "participating in",
-   "pos": "verb phrase",
-   "ipa": "/pɑːrˈtɪsɪpeɪtɪŋ ɪn/",
-   "vi": "tham gia vào",
-   "explain": "Ở đây là method dùng chung transaction đang có thay vì mở transaction mới.",
-   "example": "The log shows the repository call participating in the service's transaction.",
-   "exampleVi": "Log cho thấy lời gọi repository đang tham gia vào transaction của service.",
+   "w": "undo",
+   "pos": "verb",
+   "ipa": "/ʌnˈduː/",
+   "vi": "hoàn tác, xóa bỏ (một thay đổi)",
+   "explain": "Đưa về trạng thái trước; quen thuộc qua lệnh Undo (Ctrl+Z).",
+   "example": "So catching it doesn't undo the mark.",
+   "exampleVi": "Vậy bắt exception không xóa được dấu đó.",
    "collocations": [
-    "participating in an existing transaction",
-    "participating in the call"
+    "undo the change",
+    "undo a commit",
+    "can't be undone"
    ]
   },
   {
-   "w": "doing you a favor",
-   "pos": "idiom",
-   "ipa": "/ˈduːɪŋ juː ə ˈfeɪvər/",
-   "vi": "đang giúp bạn đấy",
-   "explain": "Nói rằng một điều tưởng là phiền phức thật ra lại có ích cho bạn.",
-   "example": "That failing test is doing you a favor; it found the bug before production did.",
-   "exampleVi": "Cái test fail đó đang giúp bạn đấy, nó tìm ra bug trước khi production gặp.",
+   "w": "switchable",
+   "pos": "adjective",
+   "ipa": "/ˈswɪtʃəbəl/",
+   "vi": "bật tắt được, chuyển đổi được",
+   "explain": "Có thể thay đổi trạng thái khi đang chạy, không cần deploy lại.",
+   "example": "And let's keep that logger switchable at runtime through the actuator loggers endpoint.",
+   "exampleVi": "Và mình nên để logger đó bật tắt được lúc runtime qua endpoint loggers của actuator.",
    "collocations": [
-    "it's doing you a favor",
-    "doing us a favor"
-   ]
-  },
-  {
-   "w": "run dry",
-   "pos": "verb phrase",
-   "ipa": "/rʌn draɪ/",
-   "vi": "cạn kiệt",
-   "explain": "Hết sạch tài nguyên, ví dụ connection pool không còn connection nào.",
-   "example": "Under heavy load, the thread pool can run dry in two minutes.",
-   "exampleVi": "Khi tải nặng, thread pool có thể cạn kiệt trong hai phút.",
-   "collocations": [
-    "the pool runs dry",
-    "run dry under load"
-   ]
-  },
-  {
-   "w": "chunk",
-   "pos": "noun",
-   "ipa": "/tʃʌŋk/",
-   "vi": "chunk, một khối dữ liệu",
-   "explain": "Một phần dữ liệu được xử lý cùng nhau, ví dụ năm mươi dòng mỗi lần.",
-   "example": "The job processes the file in chunks of one thousand records.",
-   "exampleVi": "Job xử lý file theo từng chunk một nghìn bản ghi.",
-   "collocations": [
-    "in chunks",
-    "chunk size",
-    "process a chunk"
-   ]
-  },
-  {
-   "w": "line by line",
-   "pos": "adverb phrase",
-   "ipa": "/ˌlaɪn baɪ ˈlaɪn/",
-   "vi": "từng dòng một",
-   "explain": "Xử lý hoặc kiểm tra lần lượt từng dòng.",
-   "example": "We compared the two config files line by line to find the difference.",
-   "exampleVi": "Tụi mình so sánh hai file config từng dòng một để tìm chỗ khác nhau.",
-   "collocations": [
-    "go through it line by line",
-    "process line by line"
+    "switchable at runtime",
+    "feature switch",
+    "switch on"
    ]
   },
   {
    "w": "postmortem",
    "pos": "noun",
    "ipa": "/ˌpoʊstˈmɔːrtəm/",
-   "vi": "buổi phân tích sau sự cố",
-   "explain": "Buổi rà soát sau sự cố để tìm nguyên nhân gốc và hành động khắc phục, không đổ lỗi cá nhân.",
-   "example": "The postmortem showed that the alert threshold was far too high.",
-   "exampleVi": "Buổi phân tích sau sự cố cho thấy ngưỡng alert đặt quá cao.",
+   "vi": "postmortem, buổi phân tích sau sự cố",
+   "explain": "Buổi hoặc tài liệu xem lại sự cố để tìm nguyên nhân và cách phòng tránh, không đổ lỗi; nghĩa y khoa là \"khám nghiệm tử thi\".",
+   "example": "I'll write it up for the postmortem, implement the chunked import, and add a test with a file that has duplicate codes.",
+   "exampleVi": "Em sẽ viết lại cho buổi postmortem, làm phần import theo chunk, và thêm test với một file có mã trùng.",
    "collocations": [
     "write a postmortem",
     "blameless postmortem",
-    "postmortem action items"
+    "postmortem meeting"
+   ]
+  },
+  {
+   "w": "walk me through",
+   "pos": "phrasal verb",
+   "ipa": "/ˈwɔːk miː ˌθruː/",
+   "vi": "giải thích từng bước cho tôi",
+   "explain": "Nhờ ai đó trình bày lần lượt từng bước của code, quy trình hay kế hoạch.",
+   "example": "Walk me through the code.",
+   "exampleVi": "Em giải thích từng bước code cho chị.",
+   "collocations": [
+    "walk me through the code",
+    "walk you through it",
+    "a walkthrough"
+   ]
+  },
+  {
+   "w": "let's prove it",
+   "pos": "expression",
+   "ipa": "/lets ˈpruːv ɪt/",
+   "vi": "mình chứng minh đi",
+   "explain": "Đề nghị kiểm chứng bằng log hoặc thử nghiệm thay vì tranh luận phỏng đoán.",
+   "example": "Let's prove it.",
+   "exampleVi": "Mình chứng minh đi.",
+   "collocations": [
+    "prove it",
+    "prove me wrong",
+    "let's verify"
+   ]
+  },
+  {
+   "w": "there it is",
+   "pos": "expression",
+   "ipa": "/ˈðer ɪt ɪz/",
+   "vi": "đó, nó đây rồi",
+   "explain": "Nói khi vừa thấy đúng thứ mình đang tìm, ví dụ dòng log chứng minh nguyên nhân.",
+   "example": "There it is.",
+   "exampleVi": "Đó.",
+   "collocations": [
+    "there you go",
+    "here it is",
+    "found it"
+   ]
+  },
+  {
+   "w": "doing you a favor",
+   "pos": "idiom",
+   "ipa": "/ˈduːɪŋ juː ə ˈfeɪvər/",
+   "vi": "đang giúp em đấy",
+   "explain": "Dạng gốc \"do somebody a favor\"; nghĩa là điều tưởng gây phiền nhưng thật ra có lợi. Anh-Anh viết \"favour\".",
+   "example": "It's actually doing you a favor.",
+   "exampleVi": "Thật ra nó đang giúp em đấy.",
+   "collocations": [
+    "do me a favor",
+    "ask a favor",
+    "return the favor"
+   ]
+  },
+  {
+   "w": "on its own",
+   "pos": "phrase",
+   "ipa": "/ɑːn ɪts ˈoʊn/",
+   "vi": "tự nó, riêng lẻ",
+   "explain": "Chỉ một thứ hoạt động độc lập, không phụ thuộc phần khác; \"on my own\" là tự mình.",
+   "example": "Then each line commits on its own.",
+   "exampleVi": "Khi đó mỗi dòng tự commit riêng.",
+   "collocations": [
+    "on its own",
+    "on my own",
+    "by itself"
+   ]
+  },
+  {
+   "w": "run dry",
+   "pos": "phrasal verb",
+   "ipa": "/rʌn ˈdraɪ/",
+   "vi": "cạn kiệt",
+   "explain": "Nghĩa gốc là sông, giếng cạn nước; trong IT dùng cho pool hết connection hay thread.",
+   "example": "With several big uploads in parallel, that's how pools run dry.",
+   "exampleVi": "Vài file lớn upload song song là pool cạn ngay.",
+   "collocations": [
+    "the pool runs dry",
+    "money ran dry",
+    "run out"
+   ]
+  },
+  {
+   "w": "line by line",
+   "pos": "phrase",
+   "ipa": "/ˌlaɪn baɪ ˈlaɪn/",
+   "vi": "từng dòng một",
+   "explain": "Mẫu \"X by X\" chỉ làm lần lượt từng đơn vị: step by step, one by one.",
+   "example": "Retry that chunk line by line, so only the bad lines are rejected.",
+   "exampleVi": "Chạy lại chunk đó theo từng dòng, để chỉ những dòng lỗi bị loại.",
+   "collocations": [
+    "line by line",
+    "step by step",
+    "one by one"
+   ]
+  },
+  {
+   "w": "write it up",
+   "pos": "phrasal verb",
+   "ipa": "/raɪt ɪt ˈʌp/",
+   "vi": "viết lại thành tài liệu",
+   "explain": "Dạng gốc \"write up\"; soạn bản tổng kết, báo cáo từ những gì đã tìm hiểu.",
+   "example": "I'll write it up for the postmortem, implement the chunked import, and add a test with a file that has duplicate codes.",
+   "exampleVi": "Em sẽ viết lại cho buổi postmortem, làm phần import theo chunk, và thêm test với một file có mã trùng.",
+   "collocations": [
+    "write up the findings",
+    "a write-up",
+    "write it down"
    ]
   }
  ],

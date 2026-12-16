@@ -138,129 +138,227 @@
  ],
  "vocab": [
   {
-   "w": "I had to read it three times",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈhæd tə ˈriːd ɪt ˈθriː ˈtaɪmz/",
-   "vi": "tôi phải đọc tới ba lần",
-   "explain": "Cách nói nhẹ nhàng rằng một đoạn code hay văn bản khó hiểu.",
-   "example": "The error message was so long that I had to read it three times.",
-   "exampleVi": "Thông báo lỗi dài tới mức mình phải đọc tới ba lần.",
+   "w": "statement",
+   "pos": "noun",
+   "ipa": "/ˈsteɪtmənt/",
+   "vi": "câu lệnh",
+   "explain": "Trong lập trình là một lệnh hoàn chỉnh; nghĩa thường là \"lời tuyên bố\" hoặc \"sao kê\" (bank statement).",
+   "example": "It does everything in a single statement.",
+   "exampleVi": "Nó làm hết mọi thứ chỉ trong một câu lệnh.",
    "collocations": [
-    "read it twice",
+    "a single statement",
+    "if statement",
+    "SQL statement"
+   ]
+  },
+  {
+   "w": "clever",
+   "pos": "adjective",
+   "ipa": "/ˈklevər/",
+   "vi": "thông minh, khéo",
+   "explain": "Với code, \"clever\" đôi khi mang ý chê nhẹ: khéo nhưng khó đọc.",
+   "example": "It's clever, I'll give you that.",
+   "exampleVi": "Công nhận là thông minh.",
+   "collocations": [
+    "a clever trick",
+    "too clever",
+    "clever code"
+   ]
+  },
+  {
+   "w": "nested",
+   "pos": "adjective",
+   "ipa": "/ˈnestɪd/",
+   "vi": "lồng nhau",
+   "explain": "Cấu trúc nằm bên trong cấu trúc khác: nested loops, nested maps.",
+   "example": "So it's a map inside a map, with nested collectors, and a lambda in the middle that skips refunds.",
+   "exampleVi": "Vậy là một map lồng trong map, với các collector lồng nhau, và một lambda ở giữa để bỏ qua các khoản hoàn tiền.",
+   "collocations": [
+    "nested loops",
+    "deeply nested",
+    "nested collectors"
+   ]
+  },
+  {
+   "w": "imagine",
+   "pos": "verb",
+   "ipa": "/ɪˈmædʒɪn/",
+   "vi": "tưởng tượng",
+   "explain": "Dùng để đặt người nghe vào một tình huống giả định, thường theo sau là V-ing.",
+   "example": "Imagine someone fixing a bug here at two in the morning.",
+   "exampleVi": "Thử tưởng tượng ai đó phải sửa bug ở đây lúc hai giờ sáng.",
+   "collocations": [
+    "imagine someone doing",
+    "just imagine",
+    "I can't imagine"
+   ]
+  },
+  {
+   "w": "readability",
+   "pos": "noun",
+   "ipa": "/ˌriːdəˈbɪləti/",
+   "vi": "tính dễ đọc",
+   "explain": "Tiêu chí quan trọng khi review code; tính từ \"readable\".",
+   "example": "It's more about readability than streams versus loops.",
+   "exampleVi": "Vấn đề là dễ đọc hay không, chứ không phải stream hay vòng lặp.",
+   "collocations": [
+    "improve readability",
+    "code readability",
+    "readable code"
+   ]
+  },
+  {
+   "w": "clue",
+   "pos": "noun",
+   "ipa": "/kluː/",
+   "vi": "manh mối",
+   "explain": "Dấu hiệu giúp hiểu hoặc đoán ra điều gì; \"I have no clue\" là tôi không biết gì cả.",
+   "example": "Right now the only clue is the method name.",
+   "exampleVi": "Hiện giờ manh mối duy nhất là tên method.",
+   "collocations": [
+    "the only clue",
+    "a clue about",
+    "no clue"
+   ]
+  },
+  {
+   "w": "one-liner",
+   "pos": "noun",
+   "ipa": "/ˌwʌn ˈlaɪnər/",
+   "vi": "one-liner, đoạn code viết gọn trong một dòng",
+   "explain": "Trong lập trình là code gói gọn một dòng; ngoài đời là câu nói đùa ngắn gọn.",
+   "example": "Keep your one-liner in the PR description, though.",
+   "exampleVi": "Nhưng cứ giữ cái one-liner của bạn trong phần mô tả PR.",
+   "collocations": [
+    "a clever one-liner",
+    "write a one-liner",
+    "one-line fix"
+   ]
+  },
+  {
+   "w": "neat",
+   "pos": "adjective",
+   "ipa": "/niːt/",
+   "vi": "hay, khéo, gọn",
+   "explain": "Khen một mẹo hay giải pháp gọn gàng, thông minh; nghĩa gốc là \"ngăn nắp\".",
+   "example": "It's a neat trick, just not for this method.",
+   "exampleVi": "Mẹo đó hay, chỉ là không hợp với method này.",
+   "collocations": [
+    "a neat trick",
+    "neat and tidy",
+    "pretty neat"
+   ]
+  },
+  {
+   "w": "I had to read it three times",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ hæd tə riːd ɪt θriː taɪmz/",
+   "vi": "mình phải đọc tới ba lần",
+   "explain": "Cách nói khéo trong review rằng đoạn code khó hiểu.",
+   "example": "I had to read it three times.",
+   "exampleVi": "Mình phải đọc tới ba lần.",
+   "collocations": [
+    "I had to read it twice",
     "hard to follow",
-    "read it again"
+    "took me a while"
    ]
   },
   {
    "w": "I'll give you that",
-   "pos": "phrase",
-   "ipa": "/aɪl ˈɡɪv juː ˈðæt/",
-   "vi": "công nhận điều đó",
-   "explain": "Thừa nhận một điểm tốt của người khác trước khi phản biện.",
-   "example": "It's fast, I'll give you that, but it uses a lot of memory.",
-   "exampleVi": "Công nhận là nó nhanh, nhưng tốn bộ nhớ lắm.",
+   "pos": "expression",
+   "ipa": "/aɪl ɡɪv juː ðæt/",
+   "vi": "cái đó tôi công nhận",
+   "explain": "Thừa nhận một điểm đúng của người kia, thường trước khi phản biện.",
+   "example": "It's clever, I'll give you that.",
+   "exampleVi": "Công nhận là thông minh.",
    "collocations": [
+    "I'll give you that",
     "I'll grant you that",
-    "to be fair",
-    "admittedly"
+    "fair point"
    ]
   },
   {
-   "w": "No offense, but",
-   "pos": "phrase",
-   "ipa": "/ˈnoʊ əˈfens bʌt/",
+   "w": "no offense, but",
+   "pos": "sentence pattern",
+   "ipa": "/noʊ əˈfens bʌt/",
    "vi": "không có ý gì đâu, nhưng",
-   "explain": "Mở đầu một lời góp ý thẳng thắn mà không muốn làm người kia phật lòng.",
-   "example": "No offense, but this name doesn't tell me anything.",
-   "exampleVi": "Không có ý gì đâu, nhưng cái tên này chẳng nói lên được gì.",
+   "explain": "Rào đón trước một nhận xét có thể làm người kia phật lòng.",
+   "example": "No offense, but I still don't know exactly what it returns.",
+   "exampleVi": "Không có ý gì đâu, nhưng mình vẫn chưa biết chính xác nó trả về cái gì.",
    "collocations": [
-    "no offense meant",
+    "no offense, but",
     "none taken",
-    "take offense"
+    "don't take it personally"
    ]
   },
   {
-   "w": "I see your point, but",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈsiː jʊr ˈpɔɪnt bʌt/",
-   "vi": "tôi hiểu ý bạn, nhưng",
-   "explain": "Công nhận ý người kia rồi nêu quan điểm khác.",
-   "example": "I see your point, but we promised the client a date.",
-   "exampleVi": "Mình hiểu ý bạn, nhưng mình đã hứa ngày với khách rồi.",
+   "w": "adds up",
+   "pos": "phrasal verb",
+   "ipa": "/ædz ʌp/",
+   "vi": "cộng lại",
+   "explain": "\"Add up\" là cộng tổng; nghĩa bóng \"nghe hợp lý\" (it doesn't add up).",
+   "example": "It groups orders by customer, then by month, and adds up the totals for each group.",
+   "exampleVi": "Nó nhóm đơn hàng theo khách hàng, rồi theo tháng, và cộng tổng tiền cho từng nhóm.",
    "collocations": [
-    "see your point",
-    "I get your point",
-    "point taken"
+    "add up the totals",
+    "it adds up",
+    "doesn't add up"
    ]
   },
   {
-   "w": "It's more about readability",
-   "pos": "phrase",
-   "ipa": "/ɪts ˈmɔːr əˌbaʊt ˌriːdəˈbɪləti/",
-   "vi": "vấn đề là dễ đọc hay không",
-   "explain": "Làm rõ mối quan tâm chính là code có dễ đọc không.",
-   "example": "It's not about speed; it's more about readability.",
-   "exampleVi": "Không phải chuyện tốc độ, vấn đề là dễ đọc hay không.",
+   "w": "it's more about",
+   "pos": "sentence pattern",
+   "ipa": "/ɪts mɔːr əˈbaʊt/",
+   "vi": "vấn đề là ở chỗ",
+   "explain": "Làm rõ trọng tâm thật sự của vấn đề: \"It's more about X than Y\".",
+   "example": "It's more about readability than streams versus loops.",
+   "exampleVi": "Vấn đề là dễ đọc hay không, chứ không phải stream hay vòng lặp.",
    "collocations": [
-    "improve readability",
-    "hurt readability",
-    "for readability"
+    "it's more about X than Y",
+    "it's not about",
+    "the point is"
    ]
   },
   {
    "w": "out of date",
-   "pos": "adjective",
-   "ipa": "/ˌaʊt əv ˈdeɪt/",
-   "vi": "lỗi thời, không còn đúng",
-   "explain": "Không còn chính xác so với hiện tại.",
-   "example": "The setup guide is out of date, so follow the README instead.",
-   "exampleVi": "Hướng dẫn cài đặt đã lỗi thời, bạn làm theo README nhé.",
+   "pos": "collocation",
+   "ipa": "/aʊt əv deɪt/",
+   "vi": "lỗi thời, cũ",
+   "explain": "Thông tin hoặc tài liệu không còn đúng với hiện tại; ngược lại \"up to date\".",
+   "example": "A comment helps, but comments get out of date.",
+   "exampleVi": "Comment thì có ích, nhưng comment hay bị lỗi thời.",
    "collocations": [
     "get out of date",
     "out-of-date docs",
-    "keep up to date"
+    "up to date"
    ]
   },
   {
-   "w": "Happy to change it if you feel strongly",
+   "w": "along with",
    "pos": "phrase",
-   "ipa": "/ˈhæpi tə ˈtʃeɪndʒ ɪt ɪf juː ˈfiːl ˈstrɔːŋli/",
-   "vi": "nếu bạn thấy thật sự cần thì tôi sửa",
-   "explain": "Cho thấy mình sẵn sàng nghe theo người review nếu họ rất muốn.",
-   "example": "I like the current layout, but happy to change it if you feel strongly.",
-   "exampleVi": "Mình thích bố cục hiện tại, nhưng nếu bạn thấy thật sự cần thì mình sửa.",
+   "ipa": "/əˈlɔːŋ wɪð/",
+   "vi": "cùng với",
+   "explain": "Diễn tả hai thứ đi kèm, thay đổi cùng nhau.",
+   "example": "Names tend to change along with the code.",
+   "exampleVi": "Còn tên thì thường thay đổi theo code.",
    "collocations": [
-    "feel strongly about",
-    "I don't feel strongly",
-    "either way is fine"
+    "along with the code",
+    "along with that",
+    "together with"
    ]
   },
   {
    "w": "end up",
    "pos": "phrasal verb",
-   "ipa": "/ˌend ˈʌp/",
-   "vi": "rốt cuộc lại, cuối cùng phải",
-   "explain": "Cuối cùng rơi vào một tình huống, thường không định trước.",
-   "example": "We always end up fixing it on Friday evening.",
-   "exampleVi": "Rốt cuộc lần nào tụi mình cũng phải sửa vào tối thứ sáu.",
+   "ipa": "/end ʌp/",
+   "vi": "rốt cuộc phải, cuối cùng lại",
+   "explain": "Diễn tả kết quả không định trước, theo sau là V-ing hoặc danh từ.",
+   "example": "This report breaks every quarter, and we always end up debugging this method.",
+   "exampleVi": "Báo cáo này quý nào cũng lỗi, và lần nào tụi mình cũng phải debug đúng method này.",
    "collocations": [
     "end up doing",
     "end up with",
     "end up in"
-   ]
-  },
-  {
-   "w": "Let's go with the simpler version",
-   "pos": "phrase",
-   "ipa": "/lets ˈɡoʊ wɪð ðə ˈsɪmplər ˈvɜːrʒn/",
-   "vi": "mình chốt bản đơn giản hơn",
-   "explain": "Chốt chọn phương án dễ hiểu, dễ bảo trì hơn.",
-   "example": "Both work, so let's go with the simpler version.",
-   "exampleVi": "Cả hai đều chạy được, nên mình chốt bản đơn giản hơn.",
-   "collocations": [
-    "keep it simple",
-    "the simpler option",
-    "go with it"
    ]
   }
  ],

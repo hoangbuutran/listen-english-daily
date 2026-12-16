@@ -122,66 +122,122 @@
    "w": "flaky",
    "pos": "adjective",
    "ipa": "/ˈfleɪki/",
-   "vi": "chập chờn, lúc được lúc không",
-   "explain": "Nói về test hay hệ thống khi lúc pass lúc fail dù code không đổi.",
-   "example": "The login test is flaky, so it fails about once a week.",
-   "exampleVi": "Test đăng nhập bị chập chờn, khoảng mỗi tuần nó fail một lần.",
+   "vi": "flaky, chập chờn (lúc pass lúc fail)",
+   "explain": "Test flaky cho kết quả không ổn định dù code không đổi; với người là thất thường, hay hủy hẹn.",
+   "example": "Last month we almost ignored a real failure, because we thought it was the flaky test again.",
+   "exampleVi": "Tháng trước tụi mình suýt bỏ qua một lỗi thật, vì tưởng lại là cái test chập chờn đó.",
    "collocations": [
-    "a flaky test",
+    "flaky test",
     "flaky network",
-    "flaky behaviour"
+    "fix a flaky test"
+   ]
+  },
+  {
+   "w": "re-run",
+   "pos": "verb",
+   "ipa": "/ˌriːˈrʌn/",
+   "vi": "chạy lại (pipeline, test)",
+   "explain": "Bấm chạy lại job CI; lạm dụng re-run làm mọi người mất niềm tin vào build đỏ.",
+   "example": "I just clicked re-run and it passed.",
+   "exampleVi": "Mình vừa bấm re-run thì nó pass.",
+   "collocations": [
+    "re-run the job",
+    "re-run the pipeline",
+    "re-run failed tests"
+   ]
+  },
+  {
+   "w": "Technically",
+   "pos": "adverb",
+   "ipa": "/ˈteknɪkli/",
+   "vi": "về lý thuyết, về mặt quy định",
+   "explain": "\"Technically yes, but…\" là đồng ý về hình thức nhưng chỉ ra vấn đề thực tế.",
+   "example": "Technically yes, but that's the problem.",
+   "exampleVi": "Về lý thì được, nhưng đó mới là vấn đề.",
+   "collocations": [
+    "technically yes, but",
+    "technically correct",
+    "technically possible"
+   ]
+  },
+  {
+   "w": "trusts",
+   "pos": "verb",
+   "ipa": "/trʌsts/",
+   "vi": "tin, tin tưởng",
+   "explain": "\"Trust\" vừa là động từ vừa là danh từ; ở đây là không còn tin kết quả build.",
+   "example": "Everyone just re-runs it, so nobody trusts a red build anymore.",
+   "exampleVi": "Ai cũng chỉ re-run, nên chẳng ai còn tin vào một build đỏ nữa.",
+   "collocations": [
+    "trust the tests",
+    "lose trust",
+    "trust the results"
+   ]
+  },
+  {
+   "w": "suite",
+   "pos": "noun",
+   "ipa": "/swiːt/",
+   "vi": "bộ (test)",
+   "explain": "Đọc giống \"sweet\"; \"test suite\" là toàn bộ tập test, còn \"suite\" ở khách sạn là phòng hạng sang.",
+   "example": "But when I run the whole suite, it fails maybe one time in five.",
+   "exampleVi": "Nhưng khi chạy cả bộ test thì khoảng năm lần nó fail một lần.",
+   "collocations": [
+    "test suite",
+    "run the whole suite",
+    "suite of tools"
+   ]
+  },
+  {
+   "w": "poll",
+   "pos": "verb",
+   "ipa": "/poʊl/",
+   "vi": "poll, kiểm tra lặp lại định kỳ",
+   "explain": "Hỏi trạng thái liên tục cho đến khi xong hoặc hết timeout; danh từ \"poll\" là cuộc thăm dò ý kiến.",
+   "example": "Better to poll: check the status every hundred milliseconds, with a ten-second timeout.",
+   "exampleVi": "Tốt hơn là poll: kiểm tra trạng thái mỗi một trăm mili giây, với timeout mười giây.",
+   "collocations": [
+    "poll the status",
+    "polling interval",
+    "poll for changes"
+   ]
+  },
+  {
+   "w": "quarantine",
+   "pos": "verb",
+   "ipa": "/ˈkwɔːrəntiːn/",
+   "vi": "cách ly (test)",
+   "explain": "Tạm tách test hay hỏng ra khỏi luồng chặn merge, nhưng vẫn theo dõi để sửa.",
+   "example": "Let's quarantine it.",
+   "exampleVi": "Mình cách ly nó đi.",
+   "collocations": [
+    "quarantine a test",
+    "in quarantine",
+    "quarantined tests"
    ]
   },
   {
    "w": "Let me guess",
    "pos": "expression",
-   "ipa": "/ˌlet miː ˈɡes/",
+   "ipa": "/ˌlet mi ˈɡes/",
    "vi": "Để mình đoán nhé",
-   "explain": "Câu mở đầu khi bạn đoán được chuyện người kia sắp nói, thường vì nó đã xảy ra nhiều lần.",
-   "example": "Let me guess. The VPN is down again?",
-   "exampleVi": "Để mình đoán nhé. VPN lại sập nữa à?",
+   "explain": "Nói trước khi đoán, thường khi vấn đề đã quá quen thuộc.",
+   "example": "Let me guess.",
+   "exampleVi": "Để mình đoán nhé.",
    "collocations": [
-    "Let me guess, you forgot?",
-    "Take a guess",
-    "my best guess"
-   ]
-  },
-  {
-   "w": "re-run",
-   "pos": "verb / noun",
-   "ipa": "/ˌriːˈrʌn/",
-   "vi": "chạy lại",
-   "explain": "Chạy lại một job hay một bộ test thêm lần nữa.",
-   "example": "If the deploy job times out, just re-run it from the pipeline page.",
-   "exampleVi": "Nếu job deploy bị timeout thì bạn cứ chạy lại nó từ trang pipeline.",
-   "collocations": [
-    "re-run the job",
-    "re-run failed tests",
-    "click re-run"
-   ]
-  },
-  {
-   "w": "Technically yes, but",
-   "pos": "sentence pattern",
-   "ipa": "/ˈteknɪkli ˌjes bʌt/",
-   "vi": "Về lý thì được, nhưng…",
-   "explain": "Dùng khi điều gì đúng hoặc được phép về mặt kỹ thuật, nhưng làm vậy không tốt.",
-   "example": "Can I push straight to main? — Technically yes, but please open a pull request.",
-   "exampleVi": "Mình push thẳng lên main được không? — Về lý thì được, nhưng mở pull request giúp nhé.",
-   "collocations": [
-    "technically possible",
-    "Technically, it works",
-    "in theory"
+    "let me guess",
+    "let me check",
+    "I bet"
    ]
   },
   {
    "w": "on its own",
    "pos": "phrase",
    "ipa": "/ɑːn ɪts ˈoʊn/",
-   "vi": "riêng lẻ, một mình",
-   "explain": "Nói về việc chạy hoặc làm một thứ tách riêng, không cùng những thứ khác.",
-   "example": "The service works fine on its own, but it fails with the others.",
-   "exampleVi": "Service chạy riêng thì ổn, nhưng chạy chung với mấy cái kia thì lỗi.",
+   "vi": "riêng lẻ, một mình nó",
+   "explain": "Chạy một test riêng, không cùng các test khác; cũng có nghĩa là tự động.",
+   "example": "Never when I run it on its own.",
+   "exampleVi": "Chạy riêng thì không bao giờ.",
    "collocations": [
     "run it on its own",
     "on my own",
@@ -189,73 +245,73 @@
    ]
   },
   {
+   "w": "depends on",
+   "pos": "phrasal verb",
+   "ipa": "/dɪˈpendz ɑːn/",
+   "vi": "phụ thuộc vào",
+   "explain": "Test tốt không được phụ thuộc vào thứ tự hay dữ liệu của test khác.",
+   "example": "Then it probably depends on other tests.",
+   "exampleVi": "Vậy chắc nó phụ thuộc vào các test khác.",
+   "collocations": [
+    "depend on",
+    "it depends on",
+    "depend on each other"
+   ]
+  },
+  {
    "w": "clean up",
    "pos": "phrasal verb",
-   "ipa": "/kliːn ˈʌp/",
-   "vi": "dọn dẹp",
-   "explain": "Xóa dữ liệu hoặc tài nguyên tạm sau khi dùng xong.",
-   "example": "Remember to clean up the test users after the demo.",
-   "exampleVi": "Nhớ dọn dẹp các user test sau buổi demo nhé.",
+   "ipa": "/ˌkliːn ˈʌp/",
+   "vi": "dọn dẹp (dữ liệu sau khi chạy)",
+   "explain": "Xóa dữ liệu tạm sau test; danh từ viết liền \"cleanup\".",
+   "example": "Each test should create its own data and clean up afterwards.",
+   "exampleVi": "Mỗi test nên tự tạo dữ liệu riêng và dọn dẹp sau khi chạy xong.",
    "collocations": [
     "clean up afterwards",
-    "clean up the data",
-    "a clean-up step"
+    "clean up the code",
+    "cleanup step"
    ]
   },
   {
    "w": "a classic cause",
-   "pos": "noun phrase",
-   "ipa": "/ə ˌklæsɪk ˈkɔːz/",
+   "pos": "collocation",
+   "ipa": "/ə ˈklæsɪk ˈkɔːz/",
    "vi": "nguyên nhân kinh điển",
-   "explain": "\"classic\" ở đây nghĩa là rất điển hình, ai làm lâu cũng gặp.",
-   "example": "Time zones are a classic cause of date bugs.",
-   "exampleVi": "Múi giờ là nguyên nhân kinh điển của các bug về ngày tháng.",
+   "explain": "\"Classic\" ở đây là điển hình, ai cũng từng gặp.",
+   "example": "Fixed sleeps are a classic cause.",
+   "exampleVi": "Sleep cố định là nguyên nhân kinh điển.",
    "collocations": [
     "a classic mistake",
-    "a common cause",
-    "the root cause"
-   ]
-  },
-  {
-   "w": "quarantine",
-   "pos": "verb",
-   "ipa": "/ˈkwɔːrəntiːn/",
-   "vi": "cách ly",
-   "explain": "Tách một test không ổn định ra khỏi bộ chính để nó không chặn công việc của mọi người.",
-   "example": "We quarantine any test that fails twice without a code change.",
-   "exampleVi": "Tụi mình cách ly mọi test fail hai lần mà code không hề thay đổi.",
-   "collocations": [
-    "quarantine a test",
-    "a quarantine job",
-    "move into quarantine"
+    "a classic example",
+    "classic cause"
    ]
   },
   {
    "w": "block merges",
-   "pos": "verb phrase",
-   "ipa": "/blɑːk ˈmɜːrdʒɪz/",
-   "vi": "chặn việc merge",
-   "explain": "Không cho phép merge code khi một kiểm tra bắt buộc chưa pass.",
-   "example": "A failing security scan should block merges to the main branch.",
-   "exampleVi": "Một lần quét bảo mật bị fail nên chặn việc merge vào branch chính.",
+   "pos": "collocation",
+   "ipa": "/ˌblɑːk ˈmɜːrdʒɪz/",
+   "vi": "chặn merge",
+   "explain": "Job bắt buộc phải pass thì mới được merge pull request.",
+   "example": "We move it to a job that doesn't block merges, and open a ticket so we don't forget it.",
+   "exampleVi": "Chuyển nó sang một job riêng không chặn merge, rồi mở một ticket để khỏi quên.",
    "collocations": [
-    "block merges until",
-    "a check that blocks merges",
-    "stop blocking merges"
+    "block the merge",
+    "blocking check",
+    "required check"
    ]
   },
   {
    "w": "keep track of",
-   "pos": "phrasal verb",
+   "pos": "phrase",
    "ipa": "/ˌkiːp ˈtræk əv/",
    "vi": "theo dõi, nắm được",
-   "explain": "Theo dõi liên tục để biết tình hình của nhiều thứ, không để quên hay lẫn.",
-   "example": "We use a spreadsheet to keep track of all our API keys.",
-   "exampleVi": "Tụi mình dùng một bảng tính để theo dõi tất cả API key.",
+   "explain": "Liên tục ghi nhận để không bỏ sót; trái nghĩa \"lose track of\".",
+   "example": "Should we keep track of which other tests are flaky, too?",
+   "exampleVi": "Mình có nên theo dõi xem những test nào khác cũng chập chờn không?",
    "collocations": [
     "keep track of time",
-    "lose track of",
-    "hard to keep track of"
+    "keep track of changes",
+    "lose track of"
    ]
   }
  ],

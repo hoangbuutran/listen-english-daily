@@ -123,59 +123,45 @@
  ],
  "vocab": [
   {
-   "w": "I'm just looking",
-   "pos": "phrase",
-   "ipa": "/aɪm dʒʌst ˈlʊkɪŋ/",
-   "vi": "tôi chỉ xem thôi",
-   "explain": "Câu lịch sự để nói với người bán rằng mình chưa cần giúp, chỉ đang xem hàng.",
-   "example": "When the shop assistant came over, I smiled and said, \"I'm just looking.\"",
-   "exampleVi": "Khi nhân viên bán hàng đi tới, mình mỉm cười nói: \"Tôi chỉ xem thôi.\"",
+   "w": "amazing",
+   "pos": "adjective",
+   "ipa": "/əˈmeɪzɪŋ/",
+   "vi": "tuyệt vời",
+   "explain": "Khen mạnh hơn \"good/nice\"; người bán hay dùng để quảng cáo.",
+   "example": "And the camera is amazing.",
+   "exampleVi": "Mà camera thì tuyệt vời luôn.",
    "collocations": [
-    "I'm just looking, thanks",
-    "just looking around",
-    "I'm only looking"
+    "amazing camera",
+    "an amazing price",
+    "look amazing"
    ]
   },
   {
-   "w": "out of my budget",
-   "pos": "phrase",
-   "ipa": "/aʊt əv maɪ ˈbʌdʒɪt/",
-   "vi": "vượt quá ngân sách của tôi",
-   "explain": "Cách nói nhẹ nhàng rằng món đồ quá đắt so với số tiền mình định chi.",
-   "example": "That apartment is lovely, but it's out of my budget.",
-   "exampleVi": "Căn hộ đó đẹp, nhưng vượt quá khả năng chi trả của mình.",
+   "w": "budget",
+   "pos": "noun",
+   "ipa": "/ˈbʌdʒɪt/",
+   "vi": "ngân sách, túi tiền",
+   "explain": "Số tiền mình định tiêu; \"on a budget\" = đang tiết kiệm.",
+   "example": "Hmm, it's a bit out of my budget.",
+   "exampleVi": "Hừm, hơi quá túi tiền của tôi.",
    "collocations": [
-    "a bit out of my budget",
-    "within my budget",
-    "on a tight budget"
+    "on a budget",
+    "within budget",
+    "a tight budget"
    ]
   },
   {
-   "w": "monthly plan",
-   "pos": "noun phrase",
-   "ipa": "/ˈmʌnθli ˌplæn/",
-   "vi": "gói trả hàng tháng",
-   "explain": "Hình thức trả tiền từng tháng thay vì trả hết một lần.",
-   "example": "The gym has a monthly plan for students.",
-   "exampleVi": "Phòng gym có gói trả theo tháng cho sinh viên.",
+   "w": "monthly",
+   "pos": "adjective",
+   "ipa": "/ˈmʌnθli/",
+   "vi": "hàng tháng",
+   "explain": "Xảy ra mỗi tháng một lần (monthly plan, monthly bill).",
+   "example": "We have a monthly plan.",
+   "exampleVi": "Bên tôi có gói trả góp hàng tháng.",
    "collocations": [
     "a monthly plan",
-    "pay monthly",
-    "a monthly fee"
-   ]
-  },
-  {
-   "w": "I'll think about it",
-   "pos": "phrase",
-   "ipa": "/aɪl ˈθɪŋk əˌbaʊt ɪt/",
-   "vi": "để tôi suy nghĩ thêm",
-   "explain": "Câu trả lời lịch sự khi chưa muốn quyết định hoặc muốn từ chối khéo.",
-   "example": "Thanks for the offer. I'll think about it and call you tomorrow.",
-   "exampleVi": "Cảm ơn lời đề nghị. Để tôi suy nghĩ rồi mai gọi lại cho anh.",
-   "collocations": [
-    "I'll think about it",
-    "let me think about it",
-    "think it over"
+    "monthly payment",
+    "monthly fee"
    ]
   },
   {
@@ -183,69 +169,167 @@
    "pos": "noun",
    "ipa": "/ˈwɔːrənti/",
    "vi": "bảo hành",
-   "explain": "Lời cam kết sửa hoặc đổi sản phẩm miễn phí nếu nó hỏng trong một thời gian nhất định.",
-   "example": "My laptop is still under warranty, so the repair is free.",
-   "exampleVi": "Laptop của mình vẫn còn bảo hành nên sửa miễn phí.",
+   "explain": "Cam kết sửa/đổi hàng hỏng trong một thời gian; \"under warranty\" = còn bảo hành.",
+   "example": "Then can I tell you about our warranty?",
+   "exampleVi": "Vậy để tôi giới thiệu gói bảo hành nhé?",
    "collocations": [
-    "under warranty",
     "a two-year warranty",
-    "extend the warranty"
+    "under warranty",
+    "extended warranty"
+   ]
+  },
+  {
+   "w": "covers",
+   "pos": "verb",
+   "ipa": "/ˈkʌvərz/",
+   "vi": "bảo đảm, bao gồm",
+   "explain": "Ở đây là bảo hành/bảo hiểm chi trả trong một thời gian; nghĩa gốc là che phủ.",
+   "example": "It covers two years.",
+   "exampleVi": "Bảo hành hai năm ạ.",
+   "collocations": [
+    "cover the cost",
+    "cover two years",
+    "does it cover"
+   ]
+  },
+  {
+   "w": "case",
+   "pos": "noun",
+   "ipa": "/keɪs/",
+   "vi": "ốp lưng, vỏ bảo vệ",
+   "explain": "\"Phone case\" = ốp điện thoại; \"case\" còn có nghĩa \"trường hợp\" (in case).",
+   "example": "I really just came in for a phone case.",
+   "exampleVi": "Thật ra tôi chỉ vào mua một cái ốp lưng.",
+   "collocations": [
+    "phone case",
+    "a laptop case",
+    "glasses case"
+   ]
+  },
+  {
+   "w": "headphones",
+   "pos": "noun",
+   "ipa": "/ˈhedfoʊnz/",
+   "vi": "tai nghe (loại chụp tai)",
+   "explain": "Luôn ở số nhiều; loại nhét tai gọi là \"earbuds\".",
+   "example": "Headphones are on sale this week.",
+   "exampleVi": "Tuần này tai nghe đang giảm giá.",
+   "collocations": [
+    "wireless headphones",
+    "a pair of headphones",
+    "put on headphones"
+   ]
+  },
+  {
+   "w": "I'm just looking, thanks",
+   "pos": "response",
+   "ipa": "/aɪm dʒʌst ˈlʊkɪŋ θæŋks/",
+   "vi": "tôi chỉ xem thôi, cảm ơn",
+   "explain": "Cách lịch sự từ chối nhân viên mời chào khi mới vào cửa hàng.",
+   "example": "I'm just looking, thanks.",
+   "exampleVi": "Tôi chỉ xem thôi, cảm ơn anh.",
+   "collocations": [
+    "just browsing",
+    "just looking around",
+    "I'm fine, thanks"
+   ]
+  },
+  {
+   "w": "came out",
+   "pos": "phrasal verb",
+   "ipa": "/keɪm ˈaʊt/",
+   "vi": "ra mắt, được phát hành",
+   "explain": "Quá khứ của \"come out\": sản phẩm, phim, sách mới ra thị trường.",
+   "example": "It just came out.",
+   "exampleVi": "Mới ra mắt đấy ạ.",
+   "collocations": [
+    "come out next month",
+    "just came out",
+    "when does it come out?"
+   ]
+  },
+  {
+   "w": "out of my budget",
+   "pos": "expression",
+   "ipa": "/aʊt əv maɪ ˈbʌdʒɪt/",
+   "vi": "quá túi tiền của tôi",
+   "explain": "Từ chối khéo vì giá cao hơn số tiền mình định chi.",
+   "example": "Hmm, it's a bit out of my budget.",
+   "exampleVi": "Hừm, hơi quá túi tiền của tôi.",
+   "collocations": [
+    "over budget",
+    "out of my price range",
+    "too expensive for me"
+   ]
+  },
+  {
+   "w": "I'll think about it",
+   "pos": "expression",
+   "ipa": "/aɪl ˈθɪŋk əˈbaʊt ɪt/",
+   "vi": "để tôi suy nghĩ thêm",
+   "explain": "Từ chối nhẹ nhàng, chưa quyết định mua ngay.",
+   "example": "I'll think about it.",
+   "exampleVi": "Để tôi suy nghĩ thêm.",
+   "collocations": [
+    "let me think about it",
+    "think it over",
+    "I'll get back to you"
    ]
   },
   {
    "w": "I'm not interested",
-   "pos": "phrase",
+   "pos": "response",
    "ipa": "/aɪm nɑːt ˈɪntrəstɪd/",
    "vi": "tôi không có nhu cầu",
-   "explain": "Câu từ chối rõ ràng nhưng vẫn lịch sự, thường thêm \"thanks\" ở cuối.",
-   "example": "Someone called to sell me insurance, but I said I'm not interested.",
-   "exampleVi": "Có người gọi mời mua bảo hiểm, nhưng mình nói là không có nhu cầu.",
+   "explain": "Từ chối rõ ràng; thêm \"thanks\" để lịch sự hơn.",
+   "example": "I'm not interested, thanks.",
+   "exampleVi": "Tôi không có nhu cầu, cảm ơn anh.",
    "collocations": [
-    "I'm not interested, thanks",
+    "not interested",
     "not really interested",
-    "not interested at the moment"
+    "no, thank you"
    ]
   },
   {
    "w": "on sale",
-   "pos": "phrase",
+   "pos": "collocation",
    "ipa": "/ɑːn ˈseɪl/",
    "vi": "đang giảm giá",
-   "explain": "Được bán với giá thấp hơn bình thường trong một thời gian.",
-   "example": "These jackets are on sale until Sunday.",
-   "exampleVi": "Mấy cái áo khoác này giảm giá tới Chủ nhật.",
+   "explain": "Ở Mỹ \"on sale\" thường là giảm giá; \"for sale\" là đang được rao bán.",
+   "example": "Headphones are on sale this week.",
+   "exampleVi": "Tuần này tai nghe đang giảm giá.",
    "collocations": [
-    "on sale this week",
-    "half price",
+    "on sale now",
+    "for sale",
     "a big sale"
    ]
   },
   {
    "w": "Maybe another time",
-   "pos": "phrase",
-   "ipa": "/ˈmeɪbi əˌnʌðər ˈtaɪm/",
+   "pos": "response",
+   "ipa": "/ˈmeɪbi əˈnʌðər taɪm/",
    "vi": "để lần khác nhé",
-   "explain": "Cách từ chối nhẹ nhàng, để ngỏ khả năng sau này.",
-   "example": "Coffee now? Maybe another time. I have to go home.",
-   "exampleVi": "Đi cà phê bây giờ á? Để lần khác nhé. Mình phải về nhà.",
+   "explain": "Từ chối lịch sự mà không làm mất lòng người mời.",
+   "example": "Maybe another time.",
+   "exampleVi": "Để lần khác nhé.",
    "collocations": [
-    "maybe another time",
-    "some other time",
-    "next time, maybe"
+    "maybe next time",
+    "another time",
+    "some other time"
    ]
   },
   {
-   "w": "Just this, please",
-   "pos": "phrase",
-   "ipa": "/dʒʌst ˈðɪs pliːz/",
-   "vi": "lấy cái này thôi",
-   "explain": "Câu nói ở quầy tính tiền để cho biết mình chỉ mua món này, không mua thêm.",
-   "example": "\"Do you need a bag?\" \"No. Just this, please.\"",
-   "exampleVi": "\"Chị có cần túi không?\" \"Không. Lấy cái này thôi.\"",
+   "w": "Cash or card?",
+   "pos": "expression",
+   "ipa": "/kæʃ ɔːr kɑːrd/",
+   "vi": "tiền mặt hay thẻ?",
+   "explain": "Câu nhân viên thu ngân hỏi cách thanh toán; trả lời \"Card, please\".",
+   "example": "Cash or card?",
+   "exampleVi": "Chị trả tiền mặt hay thẻ?",
    "collocations": [
-    "just this, please",
-    "that's all, thanks",
-    "only this one"
+    "pay by card",
+    "pay in cash",
+    "card, please"
    ]
   }
  ],

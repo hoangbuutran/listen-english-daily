@@ -136,129 +136,227 @@
  ],
  "vocab": [
   {
-   "w": "cold start",
-   "pos": "noun",
-   "ipa": "/ˈkoʊld ˈstɑːrt/",
-   "vi": "cold start, khởi động nguội",
-   "explain": "Lần khởi động đầu tiên của một instance mới, thường chậm hơn bình thường.",
-   "example": "Cold starts are the main complaint about our serverless API.",
-   "exampleVi": "Cold start là lời phàn nàn chính về API serverless của tụi mình.",
+   "w": "definitely",
+   "pos": "adverb",
+   "ipa": "/ˈdefɪnətli/",
+   "vi": "chắc chắn",
+   "explain": "Nhấn mạnh sự chắc chắn; hay bị viết sai thành \"definately\".",
+   "example": "Customers definitely notice that.",
+   "exampleVi": "Khách chắc chắn thấy rồi.",
    "collocations": [
-    "reduce cold starts",
-    "a cold start penalty",
-    "cold start time"
+    "definitely not",
+    "I'd definitely",
+    "definitely worth it"
    ]
   },
   {
-   "w": "What's the catch?",
-   "pos": "phrase",
-   "ipa": "/wʌts ðə ˈkætʃ/",
-   "vi": "cái giá phải trả là gì?",
-   "explain": "Hỏi điểm bất lợi ẩn sau một thứ nghe có vẻ quá tốt.",
-   "example": "A free plan with unlimited storage? What's the catch?",
-   "exampleVi": "Gói miễn phí mà lưu trữ không giới hạn? Cái giá phải trả là gì?",
+   "w": "native",
+   "pos": "adjective",
+   "ipa": "/ˈneɪtɪv/",
+   "vi": "native, biên dịch thẳng ra mã máy",
+   "explain": "\"Native image\" chạy không cần JVM; nghĩa thường là \"bản địa, bản ngữ\" (native speaker).",
+   "example": "I'd like to try a GraalVM native image.",
+   "exampleVi": "Mình muốn thử GraalVM native image.",
    "collocations": [
+    "native image",
+    "native build",
+    "native speaker"
+   ]
+  },
+  {
+   "w": "reflection",
+   "pos": "noun",
+   "ipa": "/rɪˈflekʃən/",
+   "vi": "reflection, cơ chế truy cập class lúc chạy",
+   "explain": "Java reflection đọc/gọi class, method theo tên lúc runtime, gây khó cho native image; nghĩa thường là \"sự phản chiếu, suy ngẫm\".",
+   "example": "Have you thought about reflection?",
+   "exampleVi": "Bạn đã tính tới chuyện reflection chưa?",
+   "collocations": [
+    "Java reflection",
+    "reflection hints",
+    "use reflection"
+   ]
+  },
+  {
+   "w": "risky",
+   "pos": "adjective",
+   "ipa": "/ˈrɪski/",
+   "vi": "rủi ro",
+   "explain": "Có khả năng gây lỗi hoặc hậu quả xấu; danh từ \"risk\".",
+   "example": "The risky part is our own code, like the mapper that loads classes by name.",
+   "exampleVi": "Chỗ rủi ro là code của mình, như cái mapper load class theo tên.",
+   "collocations": [
+    "the risky part",
+    "a risky change",
+    "too risky"
+   ]
+  },
+  {
+   "w": "throughput",
+   "pos": "noun",
+   "ipa": "/ˈθruːpʊt/",
+   "vi": "throughput, lượng xử lý trong một đơn vị thời gian",
+   "explain": "Số request/giao dịch xử lý được mỗi giây; khác với latency (độ trễ của từng request).",
+   "example": "Peak throughput can be lower without the JIT, but this function handles short bursts, not hours of heavy load.",
+   "exampleVi": "Throughput lúc cao điểm có thể thấp hơn vì không có JIT, nhưng function này chỉ chịu tải từng đợt ngắn, không phải tải nặng hàng giờ liền.",
+   "collocations": [
+    "peak throughput",
+    "high throughput",
+    "throughput and latency"
+   ]
+  },
+  {
+   "w": "bursts",
+   "pos": "noun (plural)",
+   "ipa": "/bɜːrsts/",
+   "vi": "đợt (tải) ngắn và dồn dập",
+   "explain": "\"Burst\" là một đợt tăng đột ngột trong thời gian ngắn; \"bursty traffic\" là lưu lượng lên xuống thất thường.",
+   "example": "Peak throughput can be lower without the JIT, but this function handles short bursts, not hours of heavy load.",
+   "exampleVi": "Throughput lúc cao điểm có thể thấp hơn vì không có JIT, nhưng function này chỉ chịu tải từng đợt ngắn, không phải tải nặng hàng giờ liền.",
+   "collocations": [
+    "short bursts",
+    "a burst of traffic",
+    "burst capacity"
+   ]
+  },
+  {
+   "w": "flexibility",
+   "pos": "noun",
+   "ipa": "/ˌfleksəˈbɪləti/",
+   "vi": "sự linh hoạt",
+   "explain": "Khả năng thay đổi, cấu hình dễ dàng; tính từ \"flexible\".",
+   "example": "So it's a trade-off: much faster startup and less memory, against slower builds and less flexibility.",
+   "exampleVi": "Vậy là đánh đổi: khởi động nhanh hơn nhiều và ít bộ nhớ hơn, đổi lại build chậm hơn và kém linh hoạt hơn.",
+   "collocations": [
+    "less flexibility",
+    "more flexibility",
+    "flexible"
+   ]
+  },
+  {
+   "w": "stable",
+   "pos": "adjective",
+   "ipa": "/ˈsteɪbəl/",
+   "vi": "ổn định",
+   "explain": "Build, hệ thống chạy đều không hỏng vặt; danh từ \"stability\".",
+   "example": "If the numbers are good and the build stays stable, we'll plan the rest.",
+   "exampleVi": "Nếu số liệu tốt và build ổn định thì mình lên kế hoạch cho phần còn lại.",
+   "collocations": [
+    "stay stable",
+    "a stable release",
+    "stable build"
+   ]
+  },
+  {
+   "w": "cold starts",
+   "pos": "collocation",
+   "ipa": "/koʊld stɑːrts/",
+   "vi": "cold start, lần khởi động nguội",
+   "explain": "Độ trễ khi một instance mới khởi động từ đầu; vấn đề lớn với serverless và Java.",
+   "example": "The cold starts on the pricing function are getting worse.",
+   "exampleVi": "Cold start của pricing function ngày càng tệ.",
+   "collocations": [
+    "cold start latency",
+    "warm start",
+    "reduce cold starts"
+   ]
+  },
+  {
+   "w": "what's the catch",
+   "pos": "sentence pattern",
+   "ipa": "/wʌts ðə kætʃ/",
+   "vi": "cái giá phải trả là gì",
+   "explain": "\"Catch\" là điểm bất lợi ẩn sau một thứ nghe có vẻ quá tốt.",
+   "example": "What's the catch?",
+   "exampleVi": "Vậy cái giá phải trả là gì?",
+   "collocations": [
+    "what's the catch",
     "there's a catch",
-    "the catch is",
-    "no catch"
+    "the downside is"
    ]
   },
   {
    "w": "I'm not convinced",
-   "pos": "phrase",
-   "ipa": "/aɪm ˈnɑːt kənˈvɪnst/",
+   "pos": "expression",
+   "ipa": "/aɪm nɑːt kənˈvɪnst/",
    "vi": "tôi chưa thấy thuyết phục",
-   "explain": "Lịch sự nói rằng mình còn nghi ngờ một đề xuất.",
-   "example": "I'm not convinced we need a second database.",
-   "exampleVi": "Mình chưa thấy thuyết phục là mình cần thêm database thứ hai.",
+   "explain": "Bày tỏ nghi ngờ lịch sự, mở đường cho phản biện.",
+   "example": "I'm not convinced.",
+   "exampleVi": "Mình chưa thấy thuyết phục.",
    "collocations": [
+    "I'm not convinced",
     "not fully convinced",
-    "convince someone",
-    "a convincing argument"
+    "convince me"
    ]
   },
   {
-   "w": "Have you thought about",
-   "pos": "phrase",
-   "ipa": "/hæv juː ˈθɔːt əˌbaʊt/",
-   "vi": "bạn đã tính tới ... chưa?",
-   "explain": "Gợi ý một vấn đề người kia có thể đã bỏ sót.",
-   "example": "Have you thought about what happens when the token expires?",
-   "exampleVi": "Bạn đã tính tới chuyện gì xảy ra khi token hết hạn chưa?",
+   "w": "test one thing and ship another",
+   "pos": "idiom",
+   "ipa": "/test wʌn θɪŋ ænd ʃɪp əˈnʌðər/",
+   "vi": "test một đằng, ship một nẻo",
+   "explain": "Cảnh báo việc thứ được kiểm thử khác với thứ chạy thật trên production.",
+   "example": "Then we'd test one thing and ship another.",
+   "exampleVi": "Vậy là mình test một đằng, ship một nẻo.",
    "collocations": [
-    "have you considered",
-    "think about",
-    "thought it through"
+    "test what you ship",
+    "ship it",
+    "production parity"
    ]
   },
   {
    "w": "at build time",
-   "pos": "phrase",
-   "ipa": "/æt ˈbɪld ˌtaɪm/",
+   "pos": "collocation",
+   "ipa": "/æt bɪld taɪm/",
    "vi": "lúc build",
-   "explain": "Xảy ra trong quá trình biên dịch, đóng gói, không phải lúc ứng dụng chạy.",
-   "example": "The version number is set at build time, not at runtime.",
-   "exampleVi": "Số phiên bản được gán lúc build, không phải lúc chạy.",
+   "explain": "Đối lập với \"at runtime\"; những gì quyết định lúc build không đổi được khi chạy.",
+   "example": "The set of beans is fixed at build time, so we'd need one image per region, or move that choice into plain code.",
+   "exampleVi": "Tập bean bị cố định từ lúc build, nên mình sẽ cần mỗi region một image, hoặc chuyển phần lựa chọn đó vào code thường.",
    "collocations": [
+    "at build time",
     "at runtime",
-    "build-time checks",
-    "fixed at build time"
+    "build-time configuration"
    ]
   },
   {
-   "w": "It's a trade-off",
-   "pos": "phrase",
-   "ipa": "/ɪts ə ˈtreɪd ɔːf/",
-   "vi": "đó là sự đánh đổi",
-   "explain": "Nói rằng được cái này thì phải chịu mất cái khác.",
-   "example": "More caching means faster pages but staler data. It's a trade-off.",
-   "exampleVi": "Cache nhiều thì trang nhanh hơn nhưng dữ liệu cũ hơn. Đó là sự đánh đổi.",
+   "w": "more work than I expected",
+   "pos": "sentence pattern",
+   "ipa": "/mɔːr wɜːrk ðən aɪ ɪkˈspektɪd/",
+   "vi": "nhiều việc hơn tôi nghĩ",
+   "explain": "Mẫu so sánh \"more ... than I expected\" để bày tỏ điều vượt dự tính.",
+   "example": "That's more work than I expected.",
+   "exampleVi": "Vậy là nhiều việc hơn mình nghĩ.",
    "collocations": [
-    "make a trade-off",
-    "weigh the trade-offs",
-    "the trade-off between"
+    "more than I expected",
+    "harder than expected",
+    "less than we thought"
    ]
   },
   {
-   "w": "Fair enough",
+   "w": "apart from",
    "pos": "phrase",
-   "ipa": "/ˌfer ɪˈnʌf/",
-   "vi": "được thôi, cũng hợp lý",
-   "explain": "Chấp nhận lý lẽ của người khác.",
-   "example": "Fair enough, we'll keep the old client until the end of the month.",
-   "exampleVi": "Được thôi, mình giữ client cũ tới cuối tháng.",
+   "ipa": "/əˈpɑːrt frəm/",
+   "vi": "ngoài... ra",
+   "explain": "Giới từ ghép nghĩa \"ngoài ra\" hoặc \"trừ\"; tương đương \"aside from\".",
+   "example": "What do we get for it, apart from startup?",
+   "exampleVi": "Ngoài khởi động nhanh thì mình được gì nữa?",
    "collocations": [
-    "that's fair",
-    "fair point",
-    "fair enough, but"
+    "apart from that",
+    "apart from startup",
+    "aside from"
    ]
   },
   {
-   "w": "Let's try it on one service first",
-   "pos": "phrase",
-   "ipa": "/lets ˈtraɪ ɪt ɑːn ˈwʌn ˈsɜːrvɪs ˈfɜːrst/",
-   "vi": "mình thử trên một service trước",
-   "explain": "Đề nghị thử nghiệm ở phạm vi nhỏ trước khi áp dụng rộng.",
-   "example": "The new logging library looks good. Let's try it on one service first.",
-   "exampleVi": "Thư viện logging mới trông ổn đấy. Mình thử trên một service trước.",
+   "w": "every other week",
+   "pos": "expression",
+   "ipa": "/ˈevri ˈʌðər wiːk/",
+   "vi": "cứ hai tuần một lần",
+   "explain": "\"Every other\" là cách một: every other day (cách ngày).",
+   "example": "If it's every other week, that's a cost too.",
+   "exampleVi": "Nếu cứ hai tuần hỏng một lần thì đó cũng là chi phí.",
    "collocations": [
-    "try it out",
-    "a small trial",
-    "start with one team"
-   ]
-  },
-  {
-   "w": "Let's revisit it after the test",
-   "pos": "phrase",
-   "ipa": "/lets riːˈvɪzɪt ɪt ˈæftər ðə ˈtest/",
-   "vi": "mình xem lại sau đợt thử",
-   "explain": "Hoãn quyết định cho tới khi có kết quả thử nghiệm.",
-   "example": "We can't decide on pricing yet. Let's revisit it after the test.",
-   "exampleVi": "Mình chưa quyết được giá đâu. Để sau đợt thử rồi xem lại.",
-   "collocations": [
-    "revisit a decision",
-    "come back to it",
-    "after the trial"
+    "every other day",
+    "every other week",
+    "every two weeks"
    ]
   }
  ],

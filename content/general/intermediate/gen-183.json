@@ -122,16 +122,114 @@
  ],
  "vocab": [
   {
+   "w": "wallet",
+   "pos": "noun",
+   "ipa": "/ˈwɑːlɪt/",
+   "vi": "cái ví (đựng tiền)",
+   "explain": "Ví nhỏ đựng tiền, thẻ; ví cầm tay của phụ nữ ở Mỹ thường gọi là 'purse'.",
+   "example": "Someone left a wallet on this bench.",
+   "exampleVi": "Ai để quên cái ví trên ghế này.",
+   "collocations": [
+    "lose your wallet",
+    "a leather wallet",
+    "find a wallet"
+   ]
+  },
+  {
+   "w": "bench",
+   "pos": "noun",
+   "ipa": "/bentʃ/",
+   "vi": "ghế dài (công viên)",
+   "explain": "Ghế dài nhiều người ngồi, thường ở công viên, sân bóng.",
+   "example": "Someone left a wallet on this bench.",
+   "exampleVi": "Ai để quên cái ví trên ghế này.",
+   "collocations": [
+    "a park bench",
+    "sit on a bench",
+    "on the bench"
+   ]
+  },
+  {
+   "w": "cash",
+   "pos": "noun",
+   "ipa": "/kæʃ/",
+   "vi": "tiền mặt",
+   "explain": "Tiền giấy và tiền xu, không đếm được; 'pay in cash' là trả tiền mặt.",
+   "example": "A driver's license, a few cards, and about two hundred dollars in cash.",
+   "exampleVi": "Bằng lái xe, mấy cái thẻ, với khoảng hai trăm đô tiền mặt.",
+   "collocations": [
+    "in cash",
+    "pay cash",
+    "cash only"
+   ]
+  },
+  {
+   "w": "owner",
+   "pos": "noun",
+   "ipa": "/ˈoʊnər/",
+   "vi": "chủ (của món đồ)",
+   "explain": "Người sở hữu một thứ gì; động từ là 'own'.",
+   "example": "But the owner might not think of calling the police for days.",
+   "exampleVi": "Nhưng có khi mấy ngày sau người ta mới nghĩ tới chuyện gọi cảnh sát.",
+   "collocations": [
+    "the rightful owner",
+    "the owner of",
+    "car owner"
+   ]
+  },
+  {
+   "w": "mailbox",
+   "pos": "noun",
+   "ipa": "/ˈmeɪlbɑːks/",
+   "vi": "hộp thư",
+   "explain": "Hộp gửi thư ở nơi công cộng hoặc trước nhà; Anh-Anh là 'postbox'.",
+   "example": "And some people would just keep the cash and drop the wallet in a mailbox.",
+   "exampleVi": "Mà có người còn giữ luôn tiền rồi bỏ cái ví vào hộp thư nữa kìa.",
+   "collocations": [
+    "check the mailbox",
+    "drop it in a mailbox",
+    "email inbox"
+   ]
+  },
+  {
+   "w": "business card",
+   "pos": "noun",
+   "ipa": "/ˈbɪznəs kɑːrd/",
+   "vi": "danh thiếp",
+   "explain": "Thẻ nhỏ ghi tên, chức vụ, số liên lạc; người Việt hay gọi 'card visit'.",
+   "example": "Look, there's a business card in here, too.",
+   "exampleVi": "Nhìn nè, trong này còn có danh thiếp.",
+   "collocations": [
+    "exchange business cards",
+    "hand out business cards",
+    "a business card holder"
+   ]
+  },
+  {
+   "w": "rent",
+   "pos": "noun",
+   "ipa": "/rent/",
+   "vi": "tiền thuê nhà",
+   "explain": "Tiền trả hằng tháng để thuê nhà, phòng; cũng là động từ 'thuê'.",
+   "example": "And I'd feel terrible if he missed his rent because we were lazy.",
+   "exampleVi": "Với lại mình sẽ áy náy lắm nếu ông ấy trễ tiền nhà chỉ vì tụi mình lười.",
+   "collocations": [
+    "pay the rent",
+    "the rent is due",
+    "rent an apartment"
+   ]
+  },
+  {
    "w": "What would you do?",
-   "pos": "question",
+   "pos": "expression",
    "ipa": "/wʌt wʊd juː duː/",
-   "vi": "nếu là bạn thì bạn sẽ làm gì?",
-   "explain": "Hỏi ý kiến người khác trong một tình huống khó quyết định.",
-   "example": "My boss asked me to work on my birthday. What would you do?",
-   "exampleVi": "Sếp bảo mình làm vào ngày sinh nhật. Nếu là bạn thì bạn làm gì?",
+   "vi": "Bạn sẽ làm gì?",
+   "explain": "Hỏi ý kiến người khác về một tình huống giả định hoặc khó xử.",
+   "example": "What would you do?",
+   "exampleVi": "Bạn sẽ làm gì?",
    "collocations": [
     "what would you do if",
-    "if I were you",
+    "if you were me",
     "what should I do"
    ]
   },
@@ -139,84 +237,70 @@
    "w": "hand it in",
    "pos": "phrasal verb",
    "ipa": "/hænd ɪt ɪn/",
-   "vi": "nộp, giao lại",
-   "explain": "Đưa một thứ cho người có trách nhiệm (cảnh sát, giáo viên, quầy đồ thất lạc…).",
-   "example": "If you find a phone on the train, hand it in at the ticket office.",
-   "exampleVi": "Nếu bạn nhặt được điện thoại trên tàu thì nộp ở phòng vé nhé.",
+   "vi": "nộp lại, giao nộp",
+   "explain": "Giao đồ nhặt được cho cảnh sát, quầy thất lạc; cũng dùng cho nộp bài tập.",
+   "example": "We hand it in, and that's it.",
+   "exampleVi": "Mình nộp ở đó là xong.",
    "collocations": [
+    "hand in a lost wallet",
     "hand in your homework",
-    "hand something in to the police",
-    "turn in"
+    "turn it in"
    ]
   },
   {
-   "w": "It's not worth it",
-   "pos": "phrase",
+   "w": "It's not worth it.",
+   "pos": "expression",
    "ipa": "/ɪts nɑːt wɜːrθ ɪt/",
-   "vi": "không đáng đâu",
-   "explain": "Nói việc gì đó không đáng để làm vì cái giá hoặc rủi ro quá lớn.",
-   "example": "Don't argue with him over five dollars. It's not worth it.",
-   "exampleVi": "Đừng cãi với anh ta vì năm đô. Không đáng đâu.",
+   "vi": "Đâu có đáng.",
+   "explain": "Cái được không bằng cái mất; khuyên không nên làm.",
+   "example": "It's not worth it.",
+   "exampleVi": "Đâu đáng.",
    "collocations": [
-    "not worth the trouble",
     "worth it",
-    "not worth the risk"
+    "not worth the risk",
+    "worth a try"
    ]
   },
   {
    "w": "track him down",
    "pos": "phrasal verb",
    "ipa": "/træk hɪm daʊn/",
-   "vi": "tìm ra anh ấy/ông ấy",
-   "explain": "track somebody down: tìm ra một người sau khi dò hỏi, tìm kiếm.",
-   "example": "The courier lost my uncle's new address, but he managed to track him down at work.",
-   "exampleVi": "Người giao hàng làm mất địa chỉ mới của chú mình, nhưng vẫn tìm ra được chú ở chỗ làm.",
+   "vi": "đi tìm ra ông ấy",
+   "explain": "'Track down' là tìm được người hoặc vật sau khi lần theo manh mối.",
+   "example": "So you want to track him down yourself?",
+   "exampleVi": "Vậy bạn muốn tự đi tìm ông ấy à?",
    "collocations": [
-    "track someone down",
     "track down the owner",
-    "find out where"
+    "track down a copy",
+    "find someone"
    ]
   },
   {
-   "w": "Put yourself in his shoes",
+   "w": "Put yourself in his shoes.",
    "pos": "idiom",
-   "ipa": "/pʊt jərˈself ɪn hɪz ʃuːz/",
-   "vi": "đặt mình vào vị trí của anh ấy",
-   "explain": "Thử nghĩ xem người khác cảm thấy thế nào trong hoàn cảnh của họ.",
-   "example": "Before you get angry at the waiter, put yourself in his shoes. He's alone tonight.",
-   "exampleVi": "Trước khi nổi giận với anh phục vụ, thử đặt mình vào vị trí anh ấy. Tối nay anh ấy làm một mình.",
+   "ipa": "/pʊt jʊrˈself ɪn hɪz ʃuːz/",
+   "vi": "Thử đặt mình vào vị trí ông ấy xem.",
+   "explain": "Tưởng tượng mình ở hoàn cảnh của người khác để hiểu cảm giác của họ.",
+   "example": "Put yourself in his shoes.",
+   "exampleVi": "Thử đặt mình vào vị trí ông ấy xem.",
    "collocations": [
-    "put yourself in my shoes",
     "in someone's shoes",
+    "if I were in your shoes",
     "see it from their side"
    ]
   },
   {
-   "w": "upside down",
-   "pos": "adverb",
-   "ipa": "/ˌʌpsaɪd ˈdaʊn/",
-   "vi": "lộn ngược, lục tung",
-   "explain": "turn a place upside down: lục tung mọi thứ khi tìm đồ.",
-   "example": "I turned my room upside down looking for my keys.",
-   "exampleVi": "Mình lục tung cả phòng để tìm chìa khóa.",
+   "w": "turning his whole house upside down",
+   "pos": "idiom",
+   "ipa": "/ˈtɜːrnɪŋ hɪz hoʊl haʊs ˌʌpsaɪd ˈdaʊn/",
+   "vi": "lục tung cả nhà lên",
+   "explain": "'Turn a place upside down' là lục soát khắp nơi để tìm đồ.",
+   "example": "He's probably turning his whole house upside down right now.",
+   "exampleVi": "Chắc giờ ông ấy đang lục tung cả nhà lên.",
    "collocations": [
     "turn the house upside down",
-    "hold it upside down",
-    "inside out"
-   ]
-  },
-  {
-   "w": "I'd feel terrible if",
-   "pos": "sentence starter",
-   "ipa": "/aɪd fiːl ˈterəbəl ɪf/",
-   "vi": "tôi sẽ áy náy lắm nếu",
-   "explain": "Nói mình sẽ rất áy náy hoặc buồn nếu điều gì đó xảy ra.",
-   "example": "I'd feel terrible if you missed your flight because of me.",
-   "exampleVi": "Mình sẽ áy náy lắm nếu bạn lỡ chuyến bay vì mình.",
-   "collocations": [
-    "I feel terrible about",
-    "I'd hate it if",
-    "I'd feel bad if"
+    "upside down",
+    "search everywhere"
    ]
   },
   {
@@ -224,27 +308,27 @@
    "pos": "response",
    "ipa": "/juːv ɡɑːt ə pɔɪnt/",
    "vi": "bạn nói cũng có lý",
-   "explain": "Thừa nhận ý kiến của người kia là đúng hoặc hợp lý.",
-   "example": "You've got a point. It's cheaper to cook at home.",
-   "exampleVi": "Bạn nói cũng có lý. Nấu ở nhà thì rẻ hơn.",
+   "explain": "Thừa nhận lý lẽ của người kia là đúng, thường sau khi tranh luận.",
+   "example": "Okay, you've got a point.",
+   "exampleVi": "Thôi được, bạn nói cũng có lý.",
    "collocations": [
-    "that's a good point",
+    "good point",
     "fair point",
-    "I take your point"
+    "I see your point"
    ]
   },
   {
    "w": "it's the right thing to do",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ɪts ðə raɪt θɪŋ tə duː/",
    "vi": "đó là việc nên làm",
-   "explain": "Nói một hành động là đúng về mặt đạo đức, dù có thể phiền.",
-   "example": "Telling her the truth will be hard, but it's the right thing to do.",
-   "exampleVi": "Nói thật với cô ấy sẽ khó, nhưng đó là việc nên làm.",
+   "explain": "Nói về lựa chọn đúng đắn về mặt đạo đức.",
+   "example": "Either way, it's the right thing to do.",
+   "exampleVi": "Đằng nào thì đó cũng là việc nên làm.",
    "collocations": [
     "do the right thing",
-    "the wrong thing to do",
-    "the decent thing"
+    "the right thing to do",
+    "either way"
    ]
   }
  ],

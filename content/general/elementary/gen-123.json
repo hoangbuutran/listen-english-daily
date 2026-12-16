@@ -123,45 +123,129 @@
  ],
  "vocab": [
   {
-   "w": "Where do you want to eat?",
-   "pos": "question",
-   "ipa": "/wer duː juː wɑːnt tə iːt/",
-   "vi": "bạn muốn ăn ở đâu?",
-   "explain": "Câu hỏi quen thuộc khi rủ nhau đi ăn; nói nhanh nghe như wanna.",
-   "example": "It's my treat tonight. Where do you want to eat?",
-   "exampleVi": "Tối nay mình mời. Bạn muốn ăn ở đâu?",
+   "w": "almost",
+   "pos": "adverb",
+   "ipa": "/ˈɔːlmoʊst/",
+   "vi": "gần, sắp",
+   "explain": "Đứng trước số, giờ hoặc tính từ để nói \"gần như\" nhưng chưa tới.",
+   "example": "It's almost twelve.",
+   "exampleVi": "Gần mười hai giờ rồi.",
    "collocations": [
-    "where should we eat",
-    "what do you want to eat",
-    "grab lunch"
+    "almost ready",
+    "almost done",
+    "almost every day"
+   ]
+  },
+  {
+   "w": "hungry",
+   "pos": "adjective",
+   "ipa": "/ˈhʌŋɡri/",
+   "vi": "đói",
+   "explain": "Tính từ đi với \"be/feel/get\": I'm hungry, I'm getting hungry.",
+   "example": "I'm just hungry.",
+   "exampleVi": "Mình chỉ đói thôi.",
+   "collocations": [
+    "really hungry",
+    "get hungry",
+    "feel hungry"
+   ]
+  },
+  {
+   "w": "heavy",
+   "pos": "adjective",
+   "ipa": "/ˈhevi/",
+   "vi": "nặng bụng, khó tiêu",
+   "explain": "Nói về món ăn nhiều dầu mỡ, no lâu; nghĩa thường là \"nặng\" (vật). Trái nghĩa: light.",
+   "example": "Too heavy for lunch.",
+   "exampleVi": "Nặng bụng quá.",
+   "collocations": [
+    "a heavy meal",
+    "heavy food",
+    "too heavy for lunch"
+   ]
+  },
+  {
+   "w": "sleepy",
+   "pos": "adjective",
+   "ipa": "/ˈsliːpi/",
+   "vi": "buồn ngủ",
+   "explain": "Cảm giác muốn ngủ; khác \"tired\" (mệt) và \"asleep\" (đang ngủ).",
+   "example": "I'll be sleepy all afternoon.",
+   "exampleVi": "Mình sẽ buồn ngủ cả buổi chiều mất.",
+   "collocations": [
+    "feel sleepy",
+    "get sleepy",
+    "sleepy after lunch"
+   ]
+  },
+  {
+   "w": "corner",
+   "pos": "noun",
+   "ipa": "/ˈkɔːrnər/",
+   "vi": "góc đường",
+   "explain": "\"On the corner\" = ở góc đường; \"in the corner\" = trong góc phòng.",
+   "example": "Why don't we try the new salad place on the corner?",
+   "exampleVi": "Hay mình thử quán salad mới mở ở góc đường đi?",
+   "collocations": [
+    "on the corner",
+    "around the corner",
+    "at the corner of"
+   ]
+  },
+  {
+   "w": "huge",
+   "pos": "adjective",
+   "ipa": "/hjuːdʒ/",
+   "vi": "rất to",
+   "explain": "Mạnh hơn \"big\"; khi nói phần ăn là rất nhiều, ăn rất no.",
+   "example": "My friend says they're huge.",
+   "exampleVi": "Bạn mình bảo phần ăn to lắm.",
+   "collocations": [
+    "a huge portion",
+    "huge plates",
+    "a huge help"
+   ]
+  },
+  {
+   "w": "expensive",
+   "pos": "adjective",
+   "ipa": "/ɪkˈspensɪv/",
+   "vi": "đắt",
+   "explain": "Trái nghĩa: cheap; hỏi giá ở quán: Is it expensive?",
+   "example": "Is it expensive, though?",
+   "exampleVi": "Nhưng có đắt không?",
+   "collocations": [
+    "too expensive",
+    "a bit expensive",
+    "not expensive"
    ]
   },
   {
    "w": "I'm easy",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/aɪm ˈiːzi/",
    "vi": "mình sao cũng được",
-   "explain": "Nói khi bạn không có ý kiến riêng và chọn gì cũng được.",
-   "example": "Do you want tea or coffee? — I'm easy.",
-   "exampleVi": "Bạn muốn trà hay cà phê? — Mình sao cũng được.",
+   "explain": "Thân mật, nghĩa là mình không kén chọn, ai chọn gì cũng được.",
+   "example": "I'm easy.",
+   "exampleVi": "Mình sao cũng được.",
    "collocations": [
-    "I don't mind",
-    "up to you",
+    "I'm easy, you choose",
+    "I'm easy either way",
     "either is fine"
    ]
   },
   {
    "w": "Anything's fine",
-   "pos": "phrase",
+   "pos": "response",
    "ipa": "/ˈeniθɪŋz faɪn/",
    "vi": "gì cũng được",
-   "explain": "Cách nói mình không kén chọn, cái gì cũng chấp nhận.",
-   "example": "What movie should we watch? — Anything's fine, just not horror.",
-   "exampleVi": "Mình xem phim gì? — Gì cũng được, miễn không phải phim kinh dị.",
+   "explain": "Đáp khi được hỏi chọn món/chỗ; dùng nhiều quá dễ khiến người khác khó quyết định.",
+   "example": "Anything's fine.",
+   "exampleVi": "Gì cũng được hết.",
    "collocations": [
-    "anything is okay",
-    "whatever you like",
-    "anywhere is fine"
+    "anything is fine with me",
+    "anywhere's fine",
+    "whatever's fine"
    ]
   },
   {
@@ -169,69 +253,83 @@
    "pos": "sentence pattern",
    "ipa": "/haʊ əˈbaʊt/",
    "vi": "... thì sao?",
-   "explain": "Dùng để đưa ra gợi ý; sau How about là danh từ hoặc động từ thêm -ing.",
-   "example": "How about meeting at the station at six?",
-   "exampleVi": "Sáu giờ gặp ở ga thì sao?",
+   "explain": "Gợi ý một lựa chọn: How about + danh từ/V-ing.",
+   "example": "How about the noodle place next door?",
+   "exampleVi": "Quán mì bên cạnh thì sao?",
    "collocations": [
-    "how about tomorrow",
-    "how about going out",
-    "what about"
+    "how about pizza?",
+    "how about going now?",
+    "how about you?"
    ]
   },
   {
-   "w": "I had that yesterday",
-   "pos": "sentence",
-   "ipa": "/aɪ hæd ðæt ˈjestərdeɪ/",
-   "vi": "hôm qua mình ăn món đó rồi",
-   "explain": "Lý do tự nhiên để từ chối một món ăn mà không làm người gợi ý phật lòng.",
-   "example": "Burgers again? I had that yesterday.",
-   "exampleVi": "Lại burger à? Hôm qua mình ăn rồi.",
+   "w": "next door",
+   "pos": "collocation",
+   "ipa": "/ˌnekst ˈdɔːr/",
+   "vi": "ngay bên cạnh",
+   "explain": "Chỉ nhà/quán sát bên; \"the place next door\" = quán kế bên.",
+   "example": "How about the noodle place next door?",
+   "exampleVi": "Quán mì bên cạnh thì sao?",
    "collocations": [
-    "had pizza for lunch",
-    "have that every day",
-    "something different"
+    "the café next door",
+    "live next door",
+    "next-door neighbor"
    ]
   },
   {
-   "w": "Why don't we try",
+   "w": "Why don't we",
    "pos": "sentence pattern",
-   "ipa": "/waɪ doʊnt wiː traɪ/",
-   "vi": "hay mình thử ... đi?",
-   "explain": "Gợi ý nhẹ nhàng cho cả nhóm cùng làm một việc mới.",
-   "example": "Why don't we try the new Korean place tonight?",
-   "exampleVi": "Tối nay mình thử quán Hàn mới mở đi?",
+   "ipa": "/waɪ doʊnt wiː/",
+   "vi": "hay mình ... đi",
+   "explain": "Đề nghị lịch sự, thân thiện: Why don't we + động từ nguyên mẫu.",
+   "example": "Why don't we try the new salad place on the corner?",
+   "exampleVi": "Hay mình thử quán salad mới mở ở góc đường đi?",
    "collocations": [
-    "why don't we go",
-    "why don't we ask",
-    "let's try"
+    "why don't we go now?",
+    "why don't we try it?",
+    "why don't we order?"
    ]
   },
   {
-   "w": "let's go with that",
-   "pos": "phrase",
-   "ipa": "/lets ɡoʊ wɪð ðæt/",
-   "vi": "chốt cái đó nhé",
-   "explain": "Nói khi cả nhóm quyết định chọn một phương án.",
-   "example": "The blue design looks best. Let's go with that.",
-   "exampleVi": "Mẫu màu xanh đẹp nhất. Chốt mẫu đó nhé.",
+   "w": "about the same as",
+   "pos": "sentence pattern",
+   "ipa": "/əˈbaʊt ðə seɪm æz/",
+   "vi": "gần như bằng, ngang với",
+   "explain": "So sánh ngang bằng xấp xỉ; \"the same as\" = giống/bằng.",
+   "example": "About the same as the noodles.",
+   "exampleVi": "Giá cũng ngang quán mì thôi.",
    "collocations": [
-    "go with the cheaper one",
-    "let's go for it",
-    "decide on"
+    "about the same price",
+    "the same as before",
+    "about the same size"
+   ]
+  },
+  {
+   "w": "go with",
+   "pos": "phrasal verb",
+   "ipa": "/ɡoʊ wɪð/",
+   "vi": "chọn, chốt",
+   "explain": "Khi quyết định chọn một phương án: let's go with that / I'll go with the chicken.",
+   "example": "Fine, let's go with that.",
+   "exampleVi": "Được, vậy chốt quán đó nhé.",
+   "collocations": [
+    "go with the chicken",
+    "go with option A",
+    "let's go with that"
    ]
   },
   {
    "w": "before it gets busy",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/bɪˈfɔːr ɪt ɡets ˈbɪzi/",
    "vi": "trước khi đông người",
-   "explain": "Get + tính từ diễn tả sự thay đổi; busy ở đây là đông khách.",
-   "example": "Let's go to the gym early, before it gets busy.",
-   "exampleVi": "Mình đi tập sớm đi, trước khi phòng tập đông.",
+   "explain": "\"Busy\" khi nói về quán, đường = đông người; \"get busy\" = trở nên đông.",
+   "example": "Let's go now, before it gets busy.",
+   "exampleVi": "Đi luôn đi, kẻo lát đông người.",
    "collocations": [
-    "get crowded",
-    "get dark",
-    "get cold"
+    "get busy",
+    "a busy place",
+    "before it gets dark"
    ]
   }
  ],

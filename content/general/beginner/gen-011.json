@@ -112,30 +112,16 @@
  ],
  "vocab": [
   {
-   "w": "a mess",
-   "pos": "noun phrase",
-   "ipa": "/ə mes/",
-   "vi": "bừa bộn, lộn xộn",
-   "explain": "Dùng để nói một nơi rất bừa, đồ đạc vứt lung tung.",
-   "example": "The kitchen was a mess after the party.",
-   "exampleVi": "Sau bữa tiệc, căn bếp bừa bộn kinh khủng.",
+   "w": "mess",
+   "pos": "noun",
+   "ipa": "/mes/",
+   "vi": "sự bừa bộn, lộn xộn",
+   "explain": "Hay dùng trong câu: Your room is a mess = phòng bừa bộn quá.",
+   "example": "Ben, your room is a mess.",
+   "exampleVi": "Ben, phòng con bừa bộn quá.",
    "collocations": [
     "a mess",
-    "a total mess",
-    "make a mess"
-   ]
-  },
-  {
-   "w": "clean it up",
-   "pos": "phrasal verb",
-   "ipa": "/kliːn ɪt ʌp/",
-   "vi": "dọn dẹp cho sạch",
-   "explain": "Dọn và làm sạch một nơi hoặc một thứ bị bẩn, bừa.",
-   "example": "You spilled the juice, so please clean it up.",
-   "exampleVi": "Con làm đổ nước trái cây rồi, lau sạch đi nhé.",
-   "collocations": [
-    "clean it up",
-    "clean up your room",
+    "make a mess",
     "clean up the mess"
    ]
   },
@@ -144,97 +130,181 @@
    "pos": "adverb",
    "ipa": "/ˈleɪtər/",
    "vi": "sau, lát nữa",
-   "explain": "Vào một lúc sau thời điểm bây giờ.",
-   "example": "I'm busy now. Can I call you later?",
-   "exampleVi": "Giờ mình đang bận. Lát mình gọi lại được không?",
+   "explain": "Đứng cuối câu: do it later; See you later = hẹn gặp lại.",
+   "example": "Can I do it later?",
+   "exampleVi": "Con làm sau được không mẹ?",
    "collocations": [
     "do it later",
     "see you later",
-    "a bit later"
+    "two hours later"
    ]
   },
   {
-   "w": "almost over",
-   "pos": "phrase",
-   "ipa": "/ˈɔːlmoʊst ˈoʊvər/",
-   "vi": "sắp xong, sắp kết thúc",
-   "explain": "Điều gì đó gần kết thúc rồi.",
-   "example": "Don't leave yet. The show is almost over.",
-   "exampleVi": "Đừng về vội. Chương trình sắp hết rồi.",
+   "w": "almost",
+   "pos": "adverb",
+   "ipa": "/ˈɔːlmoʊst/",
+   "vi": "gần như, sắp",
+   "explain": "Almost over = sắp xong; almost đứng trước tính từ, động từ hoặc số lượng.",
+   "example": "This game is almost over.",
+   "exampleVi": "Ván này sắp xong rồi.",
    "collocations": [
     "almost over",
-    "the game is over",
-    "it's all over"
+    "almost ready",
+    "almost every day"
    ]
   },
   {
-   "w": "I promise",
-   "pos": "expression",
-   "ipa": "/aɪ ˈprɑːmɪs/",
-   "vi": "Con hứa, tôi hứa",
-   "explain": "Câu cam đoan với người khác là mình chắc chắn sẽ làm.",
-   "example": "I'll be home by nine, I promise.",
-   "exampleVi": "Con sẽ về nhà trước chín giờ, con hứa.",
+   "w": "promise",
+   "pos": "verb",
+   "ipa": "/ˈprɑːmɪs/",
+   "vi": "hứa",
+   "explain": "I promise đứng một mình để cam đoan; cũng là danh từ: keep a promise.",
+   "example": "I promise.",
+   "exampleVi": "Con hứa đấy.",
    "collocations": [
-    "I promise",
-    "make a promise",
+    "I promise.",
+    "promise to help",
     "keep a promise"
+   ]
+  },
+  {
+   "w": "everything",
+   "pos": "pronoun",
+   "ipa": "/ˈevriθɪŋ/",
+   "vi": "mọi thứ, tất cả",
+   "explain": "Đi với động từ số ít: Everything is ready.",
+   "example": "But then you clean everything.",
+   "exampleVi": "Nhưng sau đó con phải dọn hết.",
+   "collocations": [
+    "clean everything",
+    "everything is fine",
+    "thanks for everything"
+   ]
+  },
+  {
+   "w": "win",
+   "pos": "verb",
+   "ipa": "/wɪn/",
+   "vi": "thắng",
+   "explain": "Win dùng với trận/giải (win a game); thắng ai đó thì dùng beat someone.",
+   "example": "But Mom, I'm winning now!",
+   "exampleVi": "Nhưng mẹ ơi, con đang thắng mà!",
+   "collocations": [
+    "win a game",
+    "win a prize",
+    "I'm winning!"
+   ]
+  },
+  {
+   "w": "choice",
+   "pos": "noun",
+   "ipa": "/tʃɔɪs/",
+   "vi": "sự lựa chọn",
+   "explain": "Your choice = tùy con/bạn chọn; make a choice = lựa chọn.",
+   "example": "Your choice.",
+   "exampleVi": "Con chọn đi.",
+   "collocations": [
+    "your choice",
+    "make a choice",
+    "a good choice"
+   ]
+  },
+  {
+   "w": "clean it up",
+   "pos": "phrasal verb",
+   "ipa": "/kliːn ɪt ˈʌp/",
+   "vi": "dọn sạch, dọn dẹp",
+   "explain": "Clean up nhấn mạnh dọn cho gọn sạch hết; đại từ đứng giữa: clean it up.",
+   "example": "Please clean it up.",
+   "exampleVi": "Dọn đi con.",
+   "collocations": [
+    "clean up your room",
+    "clean it up",
+    "clean up the mess"
+   ]
+  },
+  {
+   "w": "How much longer?",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ mʌtʃ ˈlɔːŋɡər/",
+   "vi": "Còn bao lâu nữa?",
+   "explain": "Hỏi thời gian còn lại khi đang chờ.",
+   "example": "How much longer?",
+   "exampleVi": "Còn bao lâu nữa?",
+   "collocations": [
+    "How much longer do we wait?",
+    "How much longer will it take?",
+    "How long?"
    ]
   },
   {
    "w": "put your clothes away",
    "pos": "phrasal verb",
-   "ipa": "/pʊt jər kloʊðz əˈweɪ/",
+   "ipa": "/pʊt jʊr ˈkloʊðz əˈweɪ/",
    "vi": "cất quần áo vào chỗ",
-   "explain": "Put something away là cất đồ về đúng chỗ của nó.",
-   "example": "Put your clothes away before you go to bed.",
-   "exampleVi": "Cất quần áo vào chỗ rồi hãy đi ngủ.",
+   "explain": "Put something away = cất đồ vào đúng chỗ của nó.",
+   "example": "And put your clothes away.",
+   "exampleVi": "Rồi cất quần áo vào nữa.",
    "collocations": [
-    "put away the dishes",
-    "put your toys away",
-    "put your clothes away"
+    "put away your toys",
+    "put it away",
+    "put the books away"
    ]
   },
   {
-   "w": "Time's up",
+   "w": "Time's up.",
    "pos": "expression",
-   "ipa": "/taɪmz ʌp/",
-   "vi": "Hết giờ",
-   "explain": "Nói khi thời gian cho phép đã kết thúc.",
-   "example": "Time's up! Please put your pens down.",
-   "exampleVi": "Hết giờ! Các em đặt bút xuống nhé.",
+   "ipa": "/taɪmz ˈʌp/",
+   "vi": "Hết giờ rồi.",
+   "explain": "Dùng khi thời gian cho phép đã hết (thi cử, trò chơi, chờ đợi).",
+   "example": "Time's up.",
+   "exampleVi": "Hết giờ.",
    "collocations": [
-    "time's up",
-    "your time is up",
-    "almost time"
+    "Time's up!",
+    "Your time is up.",
+    "Okay, time's up."
    ]
   },
   {
-   "w": "Your choice",
-   "pos": "expression",
-   "ipa": "/jɔːr tʃɔɪs/",
-   "vi": "Tùy con chọn, tùy bạn",
-   "explain": "Nói khi để người khác tự quyết định.",
-   "example": "Pizza or pasta tonight? Your choice.",
-   "exampleVi": "Tối nay ăn pizza hay mì Ý? Tùy bạn chọn.",
+   "w": "Five more minutes?",
+   "pos": "sentence pattern",
+   "ipa": "/faɪv mɔːr ˈmɪnɪts/",
+   "vi": "Thêm năm phút nữa nhé?",
+   "explain": "Số + more + danh từ = thêm bao nhiêu nữa; câu xin thêm thời gian rất hay gặp.",
+   "example": "Five more minutes?",
+   "exampleVi": "Thêm năm phút nữa nhé?",
    "collocations": [
-    "your choice",
-    "make a choice",
-    "it's up to you"
+    "five more minutes",
+    "one more time",
+    "two more days"
    ]
   },
   {
    "w": "turn it off",
    "pos": "phrasal verb",
-   "ipa": "/tɜːrn ɪt ɔːf/",
-   "vi": "tắt (máy, đèn…)",
-   "explain": "Tắt một thiết bị như tivi, máy chơi game, đèn.",
-   "example": "The TV is too loud. Please turn it off.",
-   "exampleVi": "Tivi to quá. Tắt đi con.",
+   "ipa": "/tɜːrn ɪt ˈɔːf/",
+   "vi": "tắt (máy, đèn, TV…)",
+   "explain": "Ngược lại là turn it on (bật).",
+   "example": "I'll turn it off now.",
+   "exampleVi": "Con tắt đây.",
    "collocations": [
-    "turn it off",
+    "turn off the TV",
     "turn off the light",
-    "turn on"
+    "turn it on"
+   ]
+  },
+  {
+   "w": "You're the best.",
+   "pos": "expression",
+   "ipa": "/jʊr ðə ˈbest/",
+   "vi": "Bạn/mẹ là nhất, tuyệt nhất.",
+   "explain": "Câu khen thân mật để cảm ơn người đã giúp mình.",
+   "example": "You're the best.",
+   "exampleVi": "Mẹ là nhất.",
+   "collocations": [
+    "You're the best!",
+    "Thanks, you're the best.",
+    "the best mom"
    ]
   }
  ],

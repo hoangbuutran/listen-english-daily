@@ -138,129 +138,199 @@
  ],
  "vocab": [
   {
-   "w": "in a row",
-   "pos": "phrase",
-   "ipa": "/ɪn ə roʊ/",
-   "vi": "liên tiếp",
-   "explain": "Xảy ra nhiều lần liền nhau, không bị ngắt quãng.",
-   "example": "The nightly backup has failed three nights in a row.",
-   "exampleVi": "Bản backup hằng đêm đã fail ba đêm liên tiếp.",
+   "w": "terminate",
+   "pos": "verb",
+   "ipa": "/ˈtɜːrmɪneɪt/",
+   "vi": "dừng, kết thúc (tiến trình)",
+   "explain": "Trang trọng hơn 'stop'; 'terminated' trong log nghĩa là tiến trình đã bị dừng.",
+   "example": "Surefire says the forked VM terminated without properly saying goodbye.",
+   "exampleVi": "Surefire báo là forked VM bị dừng mà không chào tạm biệt đàng hoàng.",
    "collocations": [
-    "three times in a row",
-    "two days in a row",
-    "fail in a row"
+    "process terminated",
+    "terminate a pod",
+    "termination"
    ]
   },
   {
-   "w": "smells like",
-   "pos": "verb phrase",
-   "ipa": "/smelz laɪk/",
-   "vi": "nghe có vẻ là, có mùi của",
-   "explain": "Cách nói thân mật khi các dấu hiệu gợi ý về một nguyên nhân nào đó.",
-   "example": "Timeouts only at peak hours? That smells like pool exhaustion.",
-   "exampleVi": "Chỉ timeout vào giờ cao điểm à? Nghe có mùi cạn connection pool.",
+   "w": "victim",
+   "pos": "noun",
+   "ipa": "/ˈvɪktɪm/",
+   "vi": "nạn nhân",
+   "explain": "Nghĩa bóng: test hay tiến trình bị ảnh hưởng dù không phải nguyên nhân.",
+   "example": "A random victim in the middle of the run.",
+   "exampleVi": "Nạn nhân ngẫu nhiên, ở giữa lần chạy.",
    "collocations": [
-    "that smells like",
-    "smells like a race condition",
-    "something smells off"
-   ]
-  },
-  {
-   "w": "side by side",
-   "pos": "phrase",
-   "ipa": "/saɪd baɪ saɪd/",
-   "vi": "song song, cạnh nhau",
-   "explain": "Chạy hoặc đặt cùng lúc bên cạnh nhau.",
-   "example": "We ran the old and new versions side by side for a week and compared results.",
-   "exampleVi": "Tụi mình chạy bản cũ và bản mới song song một tuần rồi so sánh kết quả.",
-   "collocations": [
-    "run side by side",
-    "side by side comparison",
-    "live side by side"
-   ]
-  },
-  {
-   "w": "out-of-memory killer",
-   "pos": "noun phrase",
-   "ipa": "/ˌaʊt əv ˈmeməri ˈkɪlər/",
-   "vi": "cơ chế OOM killer của Linux",
-   "explain": "Cơ chế của kernel Linux tự kill một tiến trình khi máy hết RAM, không báo trước cho ứng dụng.",
-   "example": "The out-of-memory killer chose the database process, which took the whole site down.",
-   "exampleVi": "OOM killer đã chọn tiến trình database, làm sập cả website.",
-   "collocations": [
-    "killed by the out-of-memory killer",
-    "trigger the out-of-memory killer",
-    "OOM killer logs"
-   ]
-  },
-  {
-   "w": "hits the ceiling",
-   "pos": "verb phrase",
-   "ipa": "/hɪts ðə ˈsiːlɪŋ/",
-   "vi": "chạm trần, đạt giới hạn",
-   "explain": "Đạt tới mức tối đa cho phép và không thể tăng thêm.",
-   "example": "CPU hits the ceiling every time the report job starts.",
-   "exampleVi": "CPU chạm trần mỗi khi job báo cáo bắt đầu chạy.",
-   "collocations": [
-    "memory hits the ceiling",
-    "hit the ceiling",
-    "close to the ceiling"
+    "a random victim",
+    "victim of",
+    "innocent bystander"
    ]
   },
   {
    "w": "revert",
    "pos": "verb",
-   "ipa": "/rɪˈvɝːt/",
-   "vi": "hoàn tác commit",
-   "explain": "Tạo một commit mới để hủy tác dụng của một thay đổi trước đó.",
-   "example": "Let's revert the config change and investigate on a branch.",
-   "exampleVi": "Mình revert thay đổi config rồi điều tra trên một nhánh riêng.",
+   "ipa": "/rɪˈvɜːrt/",
+   "vi": "revert, hoàn tác (commit, thay đổi)",
+   "explain": "Tạo commit đảo ngược thay đổi trước đó; dev Việt hay nói 'revert'.",
+   "example": "Should I just revert Peter's change?",
+   "exampleVi": "Vậy mình revert thay đổi của Peter luôn nhé?",
    "collocations": [
-    "revert a commit",
-    "revert the change",
-    "revert and retry"
+    "revert a change",
+    "revert the commit",
+    "roll back"
    ]
   },
   {
    "w": "unblock",
    "pos": "verb",
    "ipa": "/ʌnˈblɑːk/",
-   "vi": "gỡ chặn, giúp người khác làm tiếp",
-   "explain": "Xử lý một vấn đề đang khiến người khác hoặc quy trình không thể tiếp tục.",
-   "example": "Can you review my fix first? It will unblock the release.",
-   "exampleVi": "Bạn review bản fix của mình trước được không? Nó sẽ gỡ chặn cho bản release.",
+   "vi": "gỡ chặn (để người khác làm tiếp)",
+   "explain": "Gỡ trở ngại để team tiếp tục làm việc, ví dụ làm main xanh lại.",
+   "example": "Revert it now to unblock main.",
+   "exampleVi": "Revert ngay để gỡ chặn cho main.",
    "collocations": [
     "unblock main",
     "unblock the team",
-    "unblock the release"
+    "be blocked"
    ]
   },
   {
-   "w": "giving up on",
-   "pos": "phrasal verb",
-   "ipa": "/ˈɡɪvɪŋ ʌp ɑːn/",
-   "vi": "từ bỏ",
-   "explain": "Ngừng cố gắng với một ý tưởng hay giải pháp.",
-   "example": "We're not giving up on caching, we just need a shorter time to live.",
-   "exampleVi": "Tụi mình không từ bỏ cache đâu, chỉ cần thời gian sống ngắn hơn thôi.",
+   "w": "tune",
+   "pos": "verb",
+   "ipa": "/tuːn/",
+   "vi": "tinh chỉnh",
+   "explain": "Chỉnh thông số để đạt hiệu năng tốt; 'performance tuning'.",
+   "example": "Then let's tune it properly instead of giving up on parallel forks.",
+   "exampleVi": "Sau đó mình tinh chỉnh cho đúng, chứ đừng bỏ hẳn việc chạy fork song song.",
    "collocations": [
-    "give up on an idea",
-    "not giving up on",
-    "gave up on it"
+    "tune it properly",
+    "performance tuning",
+    "fine-tune"
    ]
   },
   {
    "w": "headroom",
    "pos": "noun",
    "ipa": "/ˈhedruːm/",
-   "vi": "dư địa, khoảng trống tài nguyên",
-   "explain": "Phần tài nguyên còn dư so với mức sử dụng hiện tại, để chịu được lúc tải tăng.",
-   "example": "We keep thirty percent CPU headroom for traffic spikes.",
-   "exampleVi": "Tụi mình giữ ba mươi phần trăm CPU dư địa cho những lúc traffic tăng đột biến.",
+   "vi": "dư địa, khoảng trống tài nguyên còn lại",
+   "explain": "Phần tài nguyên còn trống trước khi chạm giới hạn; nghĩa gốc là khoảng trống trên đầu.",
+   "example": "Measure peak memory, and only go higher if there's headroom.",
+   "exampleVi": "Đo memory lúc cao điểm, chỉ tăng thêm nếu còn dư địa.",
    "collocations": [
     "enough headroom",
-    "leave some headroom",
-    "memory headroom"
+    "leave headroom",
+    "capacity"
+   ]
+  },
+  {
+   "w": "in a row",
+   "pos": "phrase",
+   "ipa": "/ɪn ə ˈroʊ/",
+   "vi": "liên tiếp",
+   "explain": "Nhiều lần nối tiếp nhau không gián đoạn.",
+   "example": "Three builds in a row, all failing in the billing service tests.",
+   "exampleVi": "Ba build liên tiếp, đều fail ở phần test của billing service.",
+   "collocations": [
+    "three in a row",
+    "in a row",
+    "consecutive"
+   ]
+  },
+  {
+   "w": "Let's assume",
+   "pos": "sentence pattern",
+   "ipa": "/lets əˈsuːm/",
+   "vi": "Cứ giả sử là",
+   "explain": "Đặt giả thuyết để thu hẹp nguyên nhân khi debug.",
+   "example": "Then let's assume it was killed.",
+   "exampleVi": "Vậy cứ giả sử là nó bị kill.",
+   "collocations": [
+    "let's assume",
+    "assuming that",
+    "suppose"
+   ]
+  },
+  {
+   "w": "That smells like",
+   "pos": "sentence pattern",
+   "ipa": "/ðæt smelz laɪk/",
+   "vi": "Nghe có mùi giống là",
+   "explain": "Khẩu ngữ khi đoán nguyên nhân dựa trên dấu hiệu; 'code smell' là dấu hiệu code có vấn đề.",
+   "example": "That smells like memory.",
+   "exampleVi": "Nghe mùi giống chuyện memory.",
+   "collocations": [
+    "smells like a race condition",
+    "code smell",
+    "sounds like"
+   ]
+  },
+  {
+   "w": "speed things up",
+   "pos": "phrasal verb",
+   "ipa": "/spiːd θɪŋz ˈʌp/",
+   "vi": "làm cho nhanh hơn",
+   "explain": "Tăng tốc một quá trình; trái nghĩa 'slow things down'.",
+   "example": "Hmm, Peter merged a change yesterday to speed things up.",
+   "exampleVi": "Ừm, hôm qua Peter có merge một thay đổi để chạy nhanh hơn.",
+   "collocations": [
+    "speed things up",
+    "speed up the build",
+    "slow down"
+   ]
+  },
+  {
+   "w": "There it is.",
+   "pos": "expression",
+   "ipa": "/ðer ɪt ɪz/",
+   "vi": "Đó, ra rồi.",
+   "explain": "Nói khi vừa tìm ra nguyên nhân.",
+   "example": "There it is.",
+   "exampleVi": "Đó, ra rồi.",
+   "collocations": [
+    "there it is",
+    "found it",
+    "that's the culprit"
+   ]
+  },
+  {
+   "w": "hits the ceiling",
+   "pos": "idiom",
+   "ipa": "/hɪts ðə ˈsiːlɪŋ/",
+   "vi": "chạm trần, đạt giới hạn",
+   "explain": "Tài nguyên dùng hết mức tối đa; 'hit the ceiling' cũng có nghĩa là nổi giận.",
+   "example": "Memory hits the ceiling a few seconds before every failure.",
+   "exampleVi": "Memory chạm trần vài giây trước mỗi lần fail.",
+   "collocations": [
+    "hit the ceiling",
+    "hit the limit",
+    "max out"
+   ]
+  },
+  {
+   "w": "giving up on",
+   "pos": "phrasal verb",
+   "ipa": "/ˈɡɪvɪŋ ˈʌp ɑːn/",
+   "vi": "từ bỏ (ý tưởng, cách làm)",
+   "explain": "Bỏ hẳn một hướng đi vì gặp khó.",
+   "example": "Then let's tune it properly instead of giving up on parallel forks.",
+   "exampleVi": "Sau đó mình tinh chỉnh cho đúng, chứ đừng bỏ hẳn việc chạy fork song song.",
+   "collocations": [
+    "give up on",
+    "don't give up",
+    "abandon"
+   ]
+  },
+  {
+   "w": "post a short note",
+   "pos": "collocation",
+   "ipa": "/poʊst ə ʃɔːrt noʊt/",
+   "vi": "đăng một ghi chú ngắn",
+   "explain": "Thông báo ngắn cho team trên kênh chat sau sự cố.",
+   "example": "And post a short note in the team channel.",
+   "exampleVi": "Và đăng một ghi chú ngắn lên channel của team nhé.",
+   "collocations": [
+    "post a note",
+    "post in the channel",
+    "give a heads-up"
    ]
   }
  ],

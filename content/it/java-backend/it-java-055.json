@@ -136,124 +136,227 @@
  ],
  "vocab": [
   {
+   "w": "remind",
+   "pos": "verb",
+   "ipa": "/rɪˈmaɪnd/",
+   "vi": "nhắc lại (cho ai nhớ)",
+   "explain": "'Remind me what/when…' là nhờ người kia nhắc lại thông tin; 'remind someone to do' là nhắc ai làm gì.",
+   "example": "Remind me what happened on Monday, so I review it against the real problem.",
+   "exampleVi": "Em nhắc lại chuyện hôm thứ Hai đi, để chị review dựa trên đúng vấn đề thật.",
+   "collocations": [
+    "remind me what",
+    "remind someone to",
+    "a quick reminder"
+   ]
+  },
+  {
    "w": "deserialize",
    "pos": "verb",
    "ipa": "/ˌdiːˈsɪriəlaɪz/",
-   "vi": "giải tuần tự hóa, chuyển byte thành đối tượng",
-   "explain": "Chuyển dữ liệu dạng byte hoặc chuỗi nhận được thành đối tượng Java.",
-   "example": "The consumer failed to deserialize the date because of a missing time zone.",
-   "exampleVi": "Consumer không deserialize được ngày tháng vì thiếu múi giờ.",
+   "vi": "deserialize, chuyển bytes/JSON thành object",
+   "explain": "Ngược với serialize; lỗi deserialize xảy ra khi dữ liệu không đúng định dạng mong đợi.",
+   "example": "Our consumer couldn't deserialize them, and one partition was stuck for forty minutes.",
+   "exampleVi": "Consumer của mình không deserialize được, và một partition bị kẹt suốt bốn mươi phút.",
    "collocations": [
-    "deserialize a message",
-    "fail to deserialize",
-    "deserialize into an object"
+    "deserialize JSON",
+    "deserialization exception",
+    "serialize an object"
    ]
   },
   {
-   "w": "over and over",
-   "pos": "adverb phrase",
-   "ipa": "/ˈoʊvər ənd ˈoʊvər/",
-   "vi": "lặp đi lặp lại",
-   "explain": "Một việc xảy ra nhiều lần liên tục, thường là không mong muốn.",
-   "example": "The job crashed over and over because of the same corrupted file.",
-   "exampleVi": "Job cứ crash đi crash lại vì cùng một file bị hỏng.",
-   "collocations": [
-    "fail over and over",
-    "retry over and over"
-   ]
-  },
-  {
-   "w": "poison pill",
-   "pos": "noun phrase",
-   "ipa": "/ˈpɔɪzən pɪl/",
-   "vi": "message độc, message luôn gây lỗi",
-   "explain": "Một message không bao giờ xử lý được và làm kẹt consumer nếu cứ đọc lại nó.",
-   "example": "One poison pill with an empty ID stopped the whole order pipeline.",
-   "exampleVi": "Một message độc có ID rỗng đã làm dừng cả pipeline đơn hàng.",
-   "collocations": [
-    "a poison pill message",
-    "handle a poison pill",
-    "skip the poison pill"
-   ]
-  },
-  {
-   "w": "dead letter topic",
-   "pos": "noun phrase",
-   "ipa": "/ded ˈletər ˈtɑːpɪk/",
-   "vi": "topic chứa message xử lý thất bại",
-   "explain": "Topic riêng để chứa các message không xử lý được, giúp consumer chính tiếp tục chạy.",
-   "example": "We check the dead letter topic every morning and replay what we can fix.",
-   "exampleVi": "Sáng nào tụi mình cũng kiểm tra dead letter topic và replay những gì sửa được.",
-   "collocations": [
-    "send to a dead letter topic",
-    "monitor the dead letter topic"
-   ]
-  },
-  {
-   "w": "straight away",
-   "pos": "adverb",
-   "ipa": "/streɪt əˈweɪ/",
-   "vi": "ngay lập tức",
-   "explain": "Làm việc gì đó ngay, không chờ đợi.",
-   "example": "If the token is invalid, the gateway rejects the request straight away.",
-   "exampleVi": "Nếu token không hợp lệ, gateway từ chối request ngay lập tức.",
-   "collocations": [
-    "fail straight away",
-    "start straight away"
-   ]
-  },
-  {
-   "w": "lands",
+   "w": "wrap",
    "pos": "verb",
-   "ipa": "/lændz/",
-   "vi": "rơi vào, đến nơi",
-   "explain": "Cách nói thân mật khi một message hay yêu cầu đi tới một chỗ nào đó.",
-   "example": "Every order that lands in the review queue needs a human decision.",
-   "exampleVi": "Mọi đơn hàng rơi vào hàng đợi review đều cần người quyết định.",
+   "ipa": "/ræp/",
+   "vi": "bọc (một component bên trong component khác)",
+   "explain": "Trong code là bọc một đối tượng để thêm hành vi, như wrapper hay decorator; nghĩa thường là gói quà.",
+   "example": "So in the PR, you wrap the JSON deserializer in the error handling deserializer, and failed records go to a dead letter topic.",
+   "exampleVi": "Vậy trong PR em bọc JSON deserializer bằng error handling deserializer, và record lỗi sẽ được đẩy sang dead letter topic.",
    "collocations": [
-    "lands in the queue",
-    "land on a partition",
-    "land in production"
+    "wrap the exception",
+    "wrap it in a try block",
+    "wrapper class"
    ]
   },
   {
-   "w": "digging",
+   "w": "headers",
    "pos": "noun",
-   "ipa": "/ˈdɪɡɪŋ/",
-   "vi": "việc lục tìm, đào bới thông tin",
-   "explain": "Công sức tìm kiếm trong log, code hoặc dữ liệu để hiểu nguyên nhân.",
-   "example": "After some digging, we found the config was loaded from the wrong profile.",
-   "exampleVi": "Sau một hồi lục tìm, tụi mình phát hiện config được nạp từ sai profile.",
+   "ipa": "/ˈhedərz/",
+   "vi": "header (metadata đi kèm message)",
+   "explain": "Phần thông tin phụ của message hoặc HTTP request, không nằm trong body.",
+   "example": "You get those from the headers; the recoverer adds the exception and the offset.",
+   "exampleVi": "Mấy cái đó em lấy từ header, recoverer có thêm exception và offset gốc.",
    "collocations": [
-    "some digging",
-    "save a lot of digging",
-    "do some digging"
+    "message headers",
+    "HTTP headers",
+    "read the header"
    ]
   },
   {
    "w": "republishes",
    "pos": "verb",
    "ipa": "/ˌriːˈpʌblɪʃɪz/",
-   "vi": "publish lại",
-   "explain": "Gửi lại một message đã có vào topic để được xử lý thêm lần nữa.",
-   "example": "The tool republishes failed events once the downstream bug is fixed.",
-   "exampleVi": "Tool này publish lại các event lỗi khi bug phía sau đã được sửa.",
+   "vi": "publish lại (message về topic)",
+   "explain": "Tiền tố re- là làm lại; dùng khi đưa message từ dead letter topic trở về topic chính.",
+   "example": "Not a midnight script, but a small admin endpoint that republishes selected records to the main topic.",
+   "exampleVi": "Không phải script viết vội lúc nửa đêm, mà là một admin endpoint nhỏ để publish lại các record được chọn về topic chính.",
    "collocations": [
-    "republish a message",
-    "republish to the main topic"
+    "republish the record",
+    "republish to the main topic",
+    "republish events"
    ]
   },
   {
    "w": "additive",
    "pos": "adjective",
    "ipa": "/ˈædətɪv/",
-   "vi": "mang tính cộng dồn",
-   "explain": "Mỗi thay đổi chỉ cộng thêm vào kết quả, nên thứ tự áp dụng không quan trọng lắm.",
-   "example": "Counter updates are additive, so we can apply them in any order.",
-   "exampleVi": "Cập nhật bộ đếm là kiểu cộng dồn, nên áp dụng theo thứ tự nào cũng được.",
+   "vi": "kiểu cộng dồn",
+   "explain": "Các thay đổi chỉ cộng thêm nên thứ tự áp dụng ít quan trọng; còn nghĩa 'chất phụ gia' khi là danh từ.",
+   "example": "Points events are additive, so order matters less here, but the handler should still check the event ID so a replay never counts points twice.",
+   "exampleVi": "Event điểm thưởng là kiểu cộng dồn nên thứ tự ở đây ít quan trọng hơn, nhưng handler vẫn phải kiểm tra event ID để replay không bao giờ cộng điểm hai lần.",
    "collocations": [
     "additive change",
-    "additive updates"
+    "additive events",
+    "additive only"
+   ]
+  },
+  {
+   "w": "validate",
+   "pos": "verb",
+   "ipa": "/ˈvælɪdeɪt/",
+   "vi": "kiểm tra tính hợp lệ",
+   "explain": "Kiểm tra dữ liệu có đúng định dạng, quy tắc không trước khi dùng hoặc gửi đi.",
+   "example": "And ask the partner team to validate the schema on their side.",
+   "exampleVi": "Và nhờ team đối tác kiểm tra schema phía họ.",
+   "collocations": [
+    "validate the schema",
+    "validate input",
+    "validation error"
+   ]
+  },
+  {
+   "w": "over and over",
+   "pos": "idiom",
+   "ipa": "/ˌoʊvər ənd ˈoʊvər/",
+   "vi": "lặp đi lặp lại",
+   "explain": "Nhấn mạnh việc xảy ra liên tục nhiều lần, thường mang ý tiêu cực.",
+   "example": "Stuck because the same record failed over and over?",
+   "exampleVi": "Kẹt vì cùng một record cứ lỗi đi lỗi lại hả em?",
+   "collocations": [
+    "fail over and over",
+    "again and again",
+    "repeat over and over"
+   ]
+  },
+  {
+   "w": "poison pill",
+   "pos": "collocation",
+   "ipa": "/ˌpɔɪzən ˈpɪl/",
+   "vi": "poison pill, message độc làm consumer kẹt",
+   "explain": "Message không bao giờ xử lý được, khiến consumer thử lại mãi và chặn các message phía sau.",
+   "example": "Yes, a classic poison pill.",
+   "exampleVi": "Dạ, đúng kiểu poison pill.",
+   "collocations": [
+    "poison pill message",
+    "handle poison pills",
+    "skip the poison pill"
+   ]
+  },
+  {
+   "w": "dead letter topic",
+   "pos": "collocation",
+   "ipa": "/ˌded ˈletər ˌtɑːpɪk/",
+   "vi": "dead letter topic, topic chứa message lỗi",
+   "explain": "Nơi đẩy các message không xử lý được để xem xét sau; trong queue gọi là dead letter queue (DLQ).",
+   "example": "So in the PR, you wrap the JSON deserializer in the error handling deserializer, and failed records go to a dead letter topic.",
+   "exampleVi": "Vậy trong PR em bọc JSON deserializer bằng error handling deserializer, và record lỗi sẽ được đẩy sang dead letter topic.",
+   "collocations": [
+    "dead letter queue",
+    "send to the DLT",
+    "monitor the dead letter topic"
+   ]
+  },
+  {
+   "w": "straight away",
+   "pos": "phrase",
+   "ipa": "/ˌstreɪt əˈweɪ/",
+   "vi": "ngay lập tức",
+   "explain": "Đồng nghĩa 'right away', 'immediately'.",
+   "example": "The default error handler sees a deserialization exception, doesn't retry it because it can never succeed, and the recoverer publishes it straight away.",
+   "exampleVi": "Default error handler thấy deserialization exception thì không retry vì đằng nào cũng không thành công, và recoverer publish nó đi ngay lập tức.",
+   "collocations": [
+    "start straight away",
+    "fix it straight away",
+    "right away"
+   ]
+  },
+  {
+   "w": "I missed that",
+   "pos": "response",
+   "ipa": "/aɪ ˈmɪst ðæt/",
+   "vi": "mình sót chỗ đó",
+   "explain": "Thừa nhận ngắn gọn khi reviewer chỉ ra điều mình bỏ qua; tự nhiên và chuyên nghiệp.",
+   "example": "Oh, I missed that.",
+   "exampleVi": "Ồ, em sót chỗ đó.",
+   "collocations": [
+    "good catch, I missed that",
+    "I overlooked that",
+    "easy to miss"
+   ]
+  },
+  {
+   "w": "lands there",
+   "pos": "phrase",
+   "ipa": "/ˈlændz ðer/",
+   "vi": "rơi vào đó, được đẩy vào đó",
+   "explain": "'Land' nghĩa gốc là hạ cánh; trong IT là dữ liệu, message tới một nơi nào đó.",
+   "example": "I can add an alert whenever anything lands there, and post to the team channel with the original topic and offset.",
+   "exampleVi": "Em có thể thêm alert mỗi khi có gì rơi vào đó, và đăng lên kênh của team kèm topic và offset gốc.",
+   "collocations": [
+    "land in the DLT",
+    "land on a partition",
+    "land in production"
+   ]
+  },
+  {
+   "w": "saves a lot of digging",
+   "pos": "expression",
+   "ipa": "/ˌseɪvz ə ˌlɑːt əv ˈdɪɡɪŋ/",
+   "vi": "đỡ phải lục tìm rất nhiều",
+   "explain": "'Digging' (đào bới) chỉ việc lục log, điều tra; 'save someone time/effort' là giúp đỡ tốn công.",
+   "example": "It saves a lot of digging.",
+   "exampleVi": "Đỡ phải lục tìm rất nhiều.",
+   "collocations": [
+    "dig into the logs",
+    "save a lot of time",
+    "do some digging"
+   ]
+  },
+  {
+   "w": "on their side",
+   "pos": "phrase",
+   "ipa": "/ɑːn ðer ˈsaɪd/",
+   "vi": "ở phía họ",
+   "explain": "Chỉ trách nhiệm hoặc phần việc thuộc team, hệ thống kia; 'on our side' là phía mình.",
+   "example": "And ask the partner team to validate the schema on their side.",
+   "exampleVi": "Và nhờ team đối tác kiểm tra schema phía họ.",
+   "collocations": [
+    "on our side",
+    "fix it on their side",
+    "on the client side"
+   ]
+  },
+  {
+   "w": "push the fixes",
+   "pos": "collocation",
+   "ipa": "/ˌpʊʃ ðə ˈfɪksɪz/",
+   "vi": "push bản sửa (lên repo)",
+   "explain": "'Push' là đẩy commit lên remote; dùng khi trả lời review: 'I'll push the fixes'.",
+   "example": "I'll push the fixes this afternoon.",
+   "exampleVi": "Chiều nay em push bản sửa.",
+   "collocations": [
+    "push a fix",
+    "push the changes",
+    "push to the branch"
    ]
   }
  ],

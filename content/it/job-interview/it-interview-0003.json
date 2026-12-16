@@ -134,58 +134,58 @@
  ],
  "vocab": [
   {
+   "w": "booking",
+   "pos": "noun",
+   "ipa": "/ˈbʊkɪŋ/",
+   "vi": "việc đặt (phòng, vé)",
+   "explain": "\"Booking website\" là trang đặt phòng; động từ \"book\" là đặt trước.",
+   "example": "A booking website for a hotel chain.",
+   "exampleVi": "Một website đặt phòng cho một chuỗi khách sạn.",
+   "collocations": [
+    "booking website",
+    "make a booking",
+    "booking confirmation"
+   ]
+  },
+  {
+   "w": "performance",
+   "pos": "noun",
+   "ipa": "/pərˈfɔːrməns/",
+   "vi": "hiệu năng",
+   "explain": "Trong phần mềm là tốc độ, độ mượt; với người là hiệu suất làm việc hoặc buổi biểu diễn.",
+   "example": "Let's start with performance.",
+   "exampleVi": "Mình bắt đầu với hiệu năng nhé.",
+   "collocations": [
+    "web performance",
+    "improve performance",
+    "performance issue"
+   ]
+  },
+  {
    "w": "threshold",
    "pos": "noun",
    "ipa": "/ˈθreʃhoʊld/",
    "vi": "ngưỡng",
-   "explain": "Mức giới hạn mà vượt qua hay chưa tới thì kết quả được đánh giá khác đi.",
-   "example": "We get an alert when CPU usage goes above the threshold.",
-   "exampleVi": "Chúng tôi nhận cảnh báo khi mức dùng CPU vượt ngưỡng.",
+   "explain": "Mức giới hạn để đánh giá tốt/xấu hoặc kích hoạt cảnh báo; nghĩa gốc là ngưỡng cửa.",
+   "example": "LCP on mobile dropped from about four seconds to under two point five, which is the threshold for good.",
+   "exampleVi": "LCP trên điện thoại giảm từ khoảng bốn giây xuống dưới hai phẩy năm giây, đó là ngưỡng được tính là tốt.",
    "collocations": [
-    "a threshold for",
-    "go above the threshold",
+    "alert threshold",
+    "above the threshold",
     "set a threshold"
-   ]
-  },
-  {
-   "w": "responsive images",
-   "pos": "noun phrase",
-   "ipa": "/rɪˈspɑːnsɪv ˈɪmɪdʒɪz/",
-   "vi": "ảnh responsive (đổi theo màn hình)",
-   "explain": "Ảnh có nhiều kích thước để trình duyệt chọn bản phù hợp với màn hình.",
-   "example": "Responsive images save a lot of data on mobile.",
-   "exampleVi": "Ảnh responsive giúp tiết kiệm nhiều dữ liệu trên điện thoại.",
-   "collocations": [
-    "use responsive images",
-    "serve responsive images",
-    "responsive images with srcset"
-   ]
-  },
-  {
-   "w": "lazy-loaded",
-   "pos": "adjective",
-   "ipa": "/ˈleɪzi ˌloʊdɪd/",
-   "vi": "được tải trễ (khi cần mới tải)",
-   "explain": "Chỉ được tải khi người dùng sắp cuộn tới, không tải ngay khi mở trang.",
-   "example": "The comments section is lazy-loaded to make the article open faster.",
-   "exampleVi": "Phần bình luận được tải trễ để bài viết mở nhanh hơn.",
-   "collocations": [
-    "lazy-loaded images",
-    "a lazy-loaded module",
-    "lazy-loaded on scroll"
    ]
   },
   {
    "w": "keystroke",
    "pos": "noun",
    "ipa": "/ˈkiːstroʊk/",
-   "vi": "lần gõ phím",
-   "explain": "Mỗi lần nhấn một phím trên bàn phím.",
-   "example": "The editor saves your work after every keystroke.",
-   "exampleVi": "Trình soạn thảo lưu bài của bạn sau mỗi lần gõ phím.",
+   "vi": "một lần gõ phím",
+   "explain": "\"On every keystroke\" là mỗi lần người dùng gõ một ký tự.",
+   "example": "Now, the search box calls an API on every keystroke.",
+   "exampleVi": "Giờ ô tìm kiếm gọi API mỗi lần gõ phím.",
    "collocations": [
     "on every keystroke",
-    "a single keystroke",
+    "keystroke logging",
     "save keystrokes"
    ]
   },
@@ -193,84 +193,168 @@
    "w": "debounce",
    "pos": "verb",
    "ipa": "/diːˈbaʊns/",
-   "vi": "chống gọi dồn (đợi người dùng ngừng thao tác)",
-   "explain": "Trì hoãn một hành động cho đến khi người dùng ngừng thao tác một khoảng thời gian ngắn.",
-   "example": "We debounce the resize event so the layout isn't recalculated hundreds of times.",
-   "exampleVi": "Chúng tôi debounce sự kiện resize để layout không bị tính lại hàng trăm lần.",
+   "vi": "debounce, chờ người dùng ngừng thao tác rồi mới xử lý",
+   "explain": "Kỹ thuật gộp nhiều sự kiện liên tiếp thành một lần gọi; khác \"throttle\" là giới hạn tần suất.",
+   "example": "I'd debounce the input, so we only call the API when the user stops typing for a moment.",
+   "exampleVi": "Tôi sẽ debounce ô nhập, để chỉ gọi API khi người dùng ngừng gõ một chút.",
    "collocations": [
     "debounce the input",
-    "debounce a function",
-    "debounce by three hundred milliseconds"
+    "debounce and throttle",
+    "debounce delay"
    ]
   },
   {
-   "w": "keyboard focus",
-   "pos": "noun phrase",
-   "ipa": "/ˈkiːbɔːrd ˈfoʊkəs/",
-   "vi": "tiêu điểm bàn phím",
-   "explain": "Trạng thái một phần tử đang được chọn để nhận thao tác từ bàn phím, ví dụ khi nhấn Tab.",
-   "example": "After the dialog closes, move keyboard focus back to the button.",
-   "exampleVi": "Sau khi hộp thoại đóng, hãy đưa tiêu điểm bàn phím về lại nút bấm.",
+   "w": "accessibility",
+   "pos": "noun",
+   "ipa": "/əkˌsesəˈbɪləti/",
+   "vi": "accessibility, khả năng tiếp cận cho người khuyết tật",
+   "explain": "Thiết kế để người khiếm thị, người dùng bàn phím… đều dùng được; viết tắt a11y.",
+   "example": "Let's talk about accessibility.",
+   "exampleVi": "Nói về accessibility nhé.",
    "collocations": [
-    "get keyboard focus",
-    "move keyboard focus",
-    "lose keyboard focus"
-   ]
-  },
-  {
-   "w": "screen reader",
-   "pos": "noun phrase",
-   "ipa": "/ˈskriːn ˌriːdər/",
-   "vi": "trình đọc màn hình",
-   "explain": "Phần mềm đọc to nội dung trên màn hình cho người khiếm thị.",
-   "example": "Test the form with a screen reader before release.",
-   "exampleVi": "Hãy thử form bằng trình đọc màn hình trước khi release.",
-   "collocations": [
-    "screen reader users",
-    "test with a screen reader",
-    "announced by the screen reader"
+    "web accessibility",
+    "accessibility issues",
+    "improve accessibility"
    ]
   },
   {
    "w": "decorative",
    "pos": "adjective",
    "ipa": "/ˈdekərətɪv/",
-   "vi": "để trang trí",
-   "explain": "Chỉ dùng cho đẹp, không mang thông tin.",
-   "example": "Decorative icons don't need a text description.",
-   "exampleVi": "Biểu tượng trang trí không cần mô tả bằng chữ.",
+   "vi": "(dùng để) trang trí",
+   "explain": "Ảnh trang trí không mang thông tin nên để alt rỗng.",
+   "example": "Decorative ones get an empty alt, so screen readers skip them.",
+   "exampleVi": "Ảnh trang trí thì để alt rỗng, để trình đọc màn hình bỏ qua.",
    "collocations": [
-    "decorative images",
+    "decorative image",
     "purely decorative",
-    "a decorative border"
+    "decorative icon"
+   ]
+  },
+  {
+   "w": "distant",
+   "pos": "adjective",
+   "ipa": "/ˈdɪstənt/",
+   "vi": "ở xa nhau (trong cây component)",
+   "explain": "Component cách xa nhau trong cây, nên truyền props sẽ rất vòng vèo.",
+   "example": "Only when many distant components need it, like the logged-in user or the cart.",
+   "exampleVi": "Chỉ khi nhiều component ở xa nhau cùng cần nó, như user đang đăng nhập hay giỏ hàng.",
+   "collocations": [
+    "distant components",
+    "distant future",
+    "distant relative"
+   ]
+  },
+  {
+   "w": "at the moment",
+   "pos": "phrase",
+   "ipa": "/æt ðə ˈmoʊmənt/",
+   "vi": "hiện tại, lúc này",
+   "explain": "Đồng nghĩa \"currently\", \"right now\"; rất hay dùng trong giao tiếp.",
+   "example": "What are you building at the moment?",
+   "exampleVi": "Hiện anh đang xây dựng sản phẩm gì?",
+   "collocations": [
+    "at the moment",
+    "right now",
+    "currently"
+   ]
+  },
+  {
+   "w": "Where would you look first?",
+   "pos": "sentence pattern",
+   "ipa": "/ˌwer wʊd juː ˌlʊk ˈfɜːrst/",
+   "vi": "Anh sẽ xem chỗ nào trước?",
+   "explain": "Câu hỏi phỏng vấn kiểm tra cách tiếp cận debug; nên trả lời bằng công cụ đo trước.",
+   "example": "Where would you look first?",
+   "exampleVi": "Anh sẽ xem chỗ nào trước?",
+   "collocations": [
+    "where would you start?",
+    "what would you check first?",
+    "look into"
+   ]
+  },
+  {
+   "w": "lazy-loaded",
+   "pos": "collocation",
+   "ipa": "/ˌleɪzi ˈloʊdɪd/",
+   "vi": "lazy-load, chỉ tải khi sắp cần hiển thị",
+   "explain": "Ảnh hoặc module chỉ được tải khi người dùng cuộn tới, giúp trang mở nhanh hơn.",
+   "example": "Images further down the page are lazy-loaded.",
+   "exampleVi": "Ảnh ở phía dưới trang thì được lazy-load.",
+   "collocations": [
+    "lazy-load images",
+    "lazy loading",
+    "load on demand"
+   ]
+  },
+  {
+   "w": "make a real difference",
+   "pos": "collocation",
+   "ipa": "/ˌmeɪk ə ˌriːəl ˈdɪfərəns/",
+   "vi": "cải thiện rõ rệt",
+   "explain": "\"Make a difference\" là tạo ra thay đổi đáng kể, tích cực.",
+   "example": "Did it make a real difference?",
+   "exampleVi": "Có cải thiện rõ không?",
+   "collocations": [
+    "make a difference",
+    "make a big difference",
+    "make no difference"
+   ]
+  },
+  {
+   "w": "Any concerns?",
+   "pos": "expression",
+   "ipa": "/ˌeni kənˈsɜːrnz/",
+   "vi": "Có vấn đề/lo ngại gì không?",
+   "explain": "Câu hỏi ngắn để người kia chỉ ra rủi ro; \"concern\" là mối lo ngại.",
+   "example": "Any concerns?",
+   "exampleVi": "Anh thấy có vấn đề gì không?",
+   "collocations": [
+    "any concerns?",
+    "raise a concern",
+    "my main concern"
+   ]
+  },
+  {
+   "w": "screen readers",
+   "pos": "collocation",
+   "ipa": "/ˈskriːn ˌriːdərz/",
+   "vi": "trình đọc màn hình",
+   "explain": "Phần mềm đọc to nội dung cho người khiếm thị; dựa vào HTML đúng ngữ nghĩa.",
+   "example": "A div can't get keyboard focus, and screen readers don't announce it as a button.",
+   "exampleVi": "Thẻ div không nhận được keyboard focus, và trình đọc màn hình không đọc nó là một nút.",
+   "collocations": [
+    "screen reader users",
+    "test with a screen reader",
+    "keyboard focus"
    ]
   },
   {
    "w": "take-home task",
-   "pos": "noun phrase",
-   "ipa": "/ˈteɪk hoʊm tæsk/",
-   "vi": "bài làm ở nhà",
-   "explain": "Bài tập lập trình ứng viên làm ở nhà trong vài ngày, sau buổi phỏng vấn.",
-   "example": "The take-home task should take about three hours.",
-   "exampleVi": "Bài làm ở nhà này mất khoảng ba tiếng.",
+   "pos": "collocation",
+   "ipa": "/ˈteɪk hoʊm ˌtæsk/",
+   "vi": "bài làm ở nhà (trong quy trình tuyển dụng)",
+   "explain": "Bài tập ứng viên làm tại nhà rồi nộp lại, thường sau vòng phỏng vấn đầu.",
+   "example": "The next step is a short take-home task.",
+   "exampleVi": "Bước tiếp theo là một bài làm ở nhà ngắn.",
    "collocations": [
-    "send a take-home task",
-    "finish the take-home task",
-    "review a take-home task"
+    "take-home task",
+    "coding challenge",
+    "submit the task"
    ]
   },
   {
    "w": "looking forward to",
    "pos": "phrase",
-   "ipa": "/ˈlʊkɪŋ ˈfɔːrwərd tə/",
+   "ipa": "/ˌlʊkɪŋ ˈfɔːrwərd tuː/",
    "vi": "mong chờ",
-   "explain": "Háo hức chờ đợi một việc sắp xảy ra.",
-   "example": "I'm looking forward to working with your team.",
-   "exampleVi": "Tôi rất mong được làm việc với team của bạn.",
+   "explain": "Sau \"to\" dùng danh từ hoặc V-ing: \"looking forward to hearing from you\".",
+   "example": "I'm looking forward to it.",
+   "exampleVi": "Tôi rất mong được làm bài.",
    "collocations": [
-    "looking forward to it",
-    "looking forward to hearing from you",
-    "really looking forward to"
+    "look forward to it",
+    "look forward to hearing from you",
+    "looking forward to working with you"
    ]
   }
  ],

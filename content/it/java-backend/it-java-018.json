@@ -139,68 +139,199 @@
  ],
  "vocab": [
   {
+   "w": "scan",
+   "pos": "noun",
+   "ipa": "/skæn/",
+   "vi": "scan, lượt quét (bảo mật)",
+   "explain": "Chạy công cụ tự động tìm lỗ hổng hay endpoint bị lộ; cũng là động từ \"scan\" (quét, đọc lướt).",
+   "example": "Sam, before the Spring Boot three upgrade goes out, I ran a quick scan on the staging back office.",
+   "exampleVi": "Sam, trước khi bản nâng cấp Spring Boot 3 được release, mình đã chạy scan nhanh trên back office ở staging.",
+   "collocations": [
+    "security scan",
+    "run a scan",
+    "vulnerability scan"
+   ]
+  },
+  {
+   "w": "odd",
+   "pos": "adjective",
+   "ipa": "/ɑːd/",
+   "vi": "lạ, kỳ quặc",
+   "explain": "Nhẹ nhàng hơn \"strange\", hay dùng trong câu \"That's odd.\"; \"odd number\" lại là số lẻ.",
+   "example": "That's odd.",
+   "exampleVi": "Lạ nhỉ.",
+   "collocations": [
+    "that's odd",
+    "an odd bug",
+    "odd number"
+   ]
+  },
+  {
+   "w": "identical",
+   "pos": "adjective",
+   "ipa": "/aɪˈdentɪkəl/",
+   "vi": "giống hệt",
+   "explain": "Mạnh hơn \"the same\", nhấn mạnh không khác chút nào; \"identical twins\" là sinh đôi cùng trứng.",
+   "example": "The rules should be identical.",
+   "exampleVi": "Các rule lẽ ra phải y hệt.",
+   "collocations": [
+    "identical rules",
+    "identical to",
+    "almost identical"
+   ]
+  },
+  {
+   "w": "flip",
+   "pos": "verb",
+   "ipa": "/flɪp/",
+   "vi": "đảo ngược (mặc định, logic)",
+   "explain": "Nghĩa gốc là lật (đồng xu, bánh); \"flip the default\" là đổi mặc định sang hướng ngược lại.",
+   "example": "I'd flip the default: end with deny all, and list every allowed path explicitly.",
+   "exampleVi": "Mình sẽ đảo mặc định lại: kết thúc bằng deny all, và liệt kê rõ từng đường dẫn được phép.",
+   "collocations": [
+    "flip the default",
+    "flip a flag",
+    "flip a coin"
+   ]
+  },
+  {
+   "w": "stateless",
+   "pos": "adjective",
+   "ipa": "/ˈsteɪtləs/",
+   "vi": "stateless, không lưu trạng thái phiên",
+   "explain": "Mỗi request tự mang đủ thông tin xác thực, server không giữ session; đối lập là \"stateful\".",
+   "example": "The partner API is stateless; it sends an API key header on every request.",
+   "exampleVi": "Partner API là stateless, mỗi request đều gửi header API key.",
+   "collocations": [
+    "stateless API",
+    "stateless service",
+    "stateful session"
+   ]
+  },
+  {
+   "w": "globally",
+   "pos": "adverb",
+   "ipa": "/ˈɡloʊbəli/",
+   "vi": "trên toàn bộ (hệ thống)",
+   "explain": "Trong cấu hình là áp dụng cho mọi nơi; đời thường là \"trên toàn cầu\".",
+   "example": "Turning it off globally would expose the browser side to forged requests.",
+   "exampleVi": "Tắt toàn bộ sẽ khiến phía trình duyệt bị lộ trước các request giả mạo.",
+   "collocations": [
+    "disable globally",
+    "global setting",
+    "globally unique"
+   ]
+  },
+  {
+   "w": "promote",
+   "pos": "verb",
+   "ipa": "/prəˈmoʊt/",
+   "vi": "promote, đưa (bản build) lên môi trường cao hơn",
+   "explain": "Đưa cùng một bản build từ staging lên production; nghĩa thường là \"thăng chức\" hoặc \"quảng bá\".",
+   "example": "Send me the PR, and I'll rerun the scan before we promote it to production.",
+   "exampleVi": "Gửi PR cho mình, mình sẽ chạy lại scan trước khi đưa lên production.",
+   "collocations": [
+    "promote to production",
+    "promote a build",
+    "get promoted"
+   ]
+  },
+  {
    "w": "goes out",
    "pos": "phrasal verb",
-   "ipa": "/ɡoʊz aʊt/",
+   "ipa": "/ɡoʊz ˈaʊt/",
    "vi": "được phát hành, được release",
-   "explain": "Một bản cập nhật hay tính năng được đưa tới người dùng.",
-   "example": "The new pricing page goes out to all users on Monday.",
-   "exampleVi": "Trang giá mới sẽ được phát hành cho tất cả người dùng vào thứ Hai.",
+   "explain": "Dạng gốc \"go out\"; dùng cho bản release, email, thông báo được gửi đi.",
+   "example": "Sam, before the Spring Boot three upgrade goes out, I ran a quick scan on the staging back office.",
+   "exampleVi": "Sam, trước khi bản nâng cấp Spring Boot 3 được release, mình đã chạy scan nhanh trên back office ở staging.",
    "collocations": [
-    "before it goes out",
-    "the release goes out"
+    "the release goes out",
+    "the email went out",
+    "go out tonight"
+   ]
+  },
+  {
+   "w": "go ahead",
+   "pos": "response",
+   "ipa": "/ˌɡoʊ əˈhed/",
+   "vi": "bạn nói đi, cứ làm đi",
+   "explain": "Mời người kia tiếp tục nói hoặc cho phép họ làm gì đó.",
+   "example": "Go ahead.",
+   "exampleVi": "Bạn nói đi.",
+   "collocations": [
+    "go ahead and merge",
+    "go ahead with the plan",
+    "get the go-ahead"
+   ]
+  },
+  {
+   "w": "share your screen",
+   "pos": "collocation",
+   "ipa": "/ˈʃer jʊr ˈskriːn/",
+   "vi": "share màn hình",
+   "explain": "Câu rất thường gặp trong họp online khi cần xem code hay tài liệu cùng nhau.",
+   "example": "Can you share your screen?",
+   "exampleVi": "Bạn share màn hình được không?",
+   "collocations": [
+    "share my screen",
+    "screen sharing",
+    "stop sharing"
    ]
   },
   {
    "w": "falls through",
    "pos": "phrasal verb",
-   "ipa": "/fɔːlz θruː/",
-   "vi": "rơi xuống (nhánh mặc định)",
-   "explain": "Không khớp với điều kiện nào phía trên nên đi tiếp xuống quy tắc hoặc nhánh cuối cùng.",
-   "example": "Any status code we don't handle falls through to the generic error handler.",
-   "exampleVi": "Mã trạng thái nào mình không xử lý sẽ rơi xuống error handler chung.",
+   "ipa": "/fɔːlz ˈθruː/",
+   "vi": "rơi xuống (nhánh hay rule phía sau)",
+   "explain": "Dạng gốc \"fall through\"; trong code là đi tiếp xuống nhánh dưới; đời thường \"the plan fell through\" là kế hoạch đổ bể.",
+   "example": "Anything that isn't under the API path falls through to it.",
+   "exampleVi": "Bất cứ gì không nằm dưới đường dẫn API đều rơi xuống rule đó.",
    "collocations": [
-    "falls through to the default",
-    "falls through the rules"
-   ]
-  },
-  {
-   "w": "catch-all",
-   "pos": "noun",
-   "ipa": "/ˈkætʃ ɔːl/",
-   "vi": "quy tắc bắt tất cả",
-   "explain": "Quy tắc hoặc nhánh xử lý mọi trường hợp còn lại không khớp với quy tắc cụ thể nào.",
-   "example": "The catch-all route sends unknown paths to a not-found page.",
-   "exampleVi": "Route bắt tất cả đưa các đường dẫn lạ về trang không tìm thấy.",
-   "collocations": [
-    "a catch-all rule",
-    "the catch-all handler"
+    "fall through to the default",
+    "switch fall-through",
+    "the deal fell through"
    ]
   },
   {
    "w": "the first match wins",
-   "pos": "phrase",
-   "ipa": "/ðə ˈfɝːst mætʃ wɪnz/",
-   "vi": "quy tắc khớp đầu tiên được áp dụng",
-   "explain": "Khi kiểm tra lần lượt nhiều quy tắc, quy tắc đầu tiên khớp sẽ quyết định kết quả.",
-   "example": "In our routing table the first match wins, so put specific routes at the top.",
-   "exampleVi": "Trong bảng routing của mình, quy tắc khớp đầu tiên được áp dụng, nên hãy đặt route cụ thể lên đầu.",
+   "pos": "expression",
+   "ipa": "/ðə ˈfɜːrst ˈmætʃ wɪnz/",
+   "vi": "rule khớp đầu tiên được áp dụng",
+   "explain": "Cách nói ngắn về quy tắc xét lần lượt: gặp điều kiện khớp đầu tiên là dừng.",
+   "example": "Rules are checked top to bottom, and the first match wins.",
+   "exampleVi": "Rule được kiểm tra từ trên xuống, và rule khớp đầu tiên sẽ thắng.",
    "collocations": [
-    "because the first match wins",
-    "where the first match wins"
+    "first match wins",
+    "top to bottom",
+    "order matters"
+   ]
+  },
+  {
+   "w": "that's the point",
+   "pos": "expression",
+   "ipa": "/ðæts ðə ˈpɔɪnt/",
+   "vi": "đó chính là mục đích",
+   "explain": "Nhấn mạnh điều người kia lo ngại thật ra là điều mình muốn có.",
+   "example": "That's the point.",
+   "exampleVi": "Đó chính là mục đích.",
+   "collocations": [
+    "that's the whole point",
+    "miss the point",
+    "what's the point"
    ]
   },
   {
    "w": "by accident",
-   "pos": "adverb phrase",
+   "pos": "phrase",
    "ipa": "/baɪ ˈæksɪdənt/",
-   "vi": "một cách vô tình",
-   "explain": "Xảy ra mà không ai có ý định hay quyết định như vậy.",
-   "example": "The debug flag was enabled in production by accident.",
-   "exampleVi": "Cờ debug bị bật trên production một cách vô tình.",
+   "vi": "vô tình",
+   "explain": "Xảy ra không có chủ đích; đối lập với \"on purpose\" hoặc \"by design\".",
+   "example": "A new endpoint stays closed until someone decides who can call it, instead of being open by accident.",
+   "exampleVi": "Endpoint mới sẽ bị đóng cho tới khi có người quyết định ai được gọi nó, thay vì vô tình bị mở.",
    "collocations": [
     "open by accident",
-    "exposed by accident"
+    "by accident or on purpose",
+    "accidentally"
    ]
   },
   {
@@ -208,53 +339,13 @@
    "pos": "phrasal verb",
    "ipa": "/ˈkæri ðæt ˈoʊvər/",
    "vi": "chuyển phần đó sang",
-   "explain": "Mang một thiết lập hay phần việc từ phiên bản cũ sang phiên bản mới.",
-   "example": "The old pipeline had a cache step, but we forgot to carry that over.",
-   "exampleVi": "Pipeline cũ có bước cache, nhưng tụi mình quên chuyển phần đó sang.",
+   "explain": "Dạng gốc \"carry over\"; mang cấu hình, công việc từ chỗ cũ sang chỗ mới hoặc từ kỳ này sang kỳ sau.",
+   "example": "The old config disabled it inside the adapter, and I didn't carry that over.",
+   "exampleVi": "Config cũ tắt nó trong adapter, mà mình lại không chuyển phần đó sang.",
    "collocations": [
-    "carry that over to",
-    "carry the settings over"
-   ]
-  },
-  {
-   "w": "stateless",
-   "pos": "adjective",
-   "ipa": "/ˈsteɪtləs/",
-   "vi": "không lưu trạng thái phiên",
-   "explain": "Server không giữ session; mỗi request tự mang đủ thông tin để xác thực.",
-   "example": "Because the service is stateless, we can add pods without sticky sessions.",
-   "exampleVi": "Vì service không lưu trạng thái nên mình có thể thêm pod mà không cần sticky session.",
-   "collocations": [
-    "a stateless API",
-    "keep it stateless",
-    "stateless authentication"
-   ]
-  },
-  {
-   "w": "forged requests",
-   "pos": "noun phrase",
-   "ipa": "/fɔːrdʒd rɪˈkwests/",
-   "vi": "request giả mạo",
-   "explain": "Request do trang độc hại khiến trình duyệt của người dùng gửi đi mà họ không biết.",
-   "example": "CSRF tokens stop forged requests coming from other websites.",
-   "exampleVi": "CSRF token ngăn các request giả mạo đến từ trang web khác.",
-   "collocations": [
-    "block forged requests",
-    "protect against forged requests"
-   ]
-  },
-  {
-   "w": "promote",
-   "pos": "verb",
-   "ipa": "/prəˈmoʊt/",
-   "vi": "đưa lên môi trường cao hơn",
-   "explain": "Chuyển một bản build đã kiểm tra từ staging lên production.",
-   "example": "We only promote a build after the smoke tests pass on staging.",
-   "exampleVi": "Tụi mình chỉ đưa một bản build lên khi smoke test trên staging đã pass.",
-   "collocations": [
-    "promote to production",
-    "promote a build",
-    "promote the release"
+    "carry over the config",
+    "carry over to next sprint",
+    "carried over"
    ]
   }
  ],

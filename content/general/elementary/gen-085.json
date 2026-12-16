@@ -112,31 +112,45 @@
  ],
  "vocab": [
   {
-   "w": "sleeting",
+   "w": "sleet",
    "pos": "verb",
-   "ipa": "/ˈsliːtɪŋ/",
-   "vi": "mưa tuyết",
-   "explain": "Khi mưa và tuyết rơi cùng lúc, nửa nước nửa băng.",
-   "example": "It was sleeting all night, and this morning the roads were like ice.",
-   "exampleVi": "Mưa tuyết suốt đêm, sáng nay đường trơn như băng.",
+   "ipa": "/sliːt/",
+   "vi": "mưa tuyết (mưa lẫn tuyết)",
+   "explain": "Dùng như động từ thời tiết giống \"rain\", \"snow\": It's sleeting; cũng là danh từ \"sleet\".",
+   "example": "It's sleeting.",
+   "exampleVi": "Trời đang mưa tuyết đấy.",
    "collocations": [
-    "It's sleeting.",
-    "heavy sleet",
-    "sleet and snow"
+    "it's sleeting",
+    "rain and sleet",
+    "heavy sleet"
    ]
   },
   {
    "w": "freezing",
    "pos": "adjective",
    "ipa": "/ˈfriːzɪŋ/",
-   "vi": "lạnh cóng, rét buốt",
-   "explain": "Rất, rất lạnh.",
-   "example": "Close the window, please. It's freezing in here.",
-   "exampleVi": "Đóng cửa sổ giúp mình với. Trong này lạnh cóng.",
+   "vi": "lạnh cóng",
+   "explain": "Mạnh hơn \"cold\"; nói thân mật \"I'm freezing\" là \"lạnh chết đi được\".",
+   "example": "And it's freezing.",
+   "exampleVi": "Mà lạnh cóng luôn.",
    "collocations": [
     "freezing cold",
-    "It's freezing.",
-    "below freezing"
+    "freezing weather",
+    "I'm freezing"
+   ]
+  },
+  {
+   "w": "raincoat",
+   "pos": "noun",
+   "ipa": "/ˈreɪnkoʊt/",
+   "vi": "áo mưa",
+   "explain": "Áo khoác chống nước; khác \"umbrella\" là ô.",
+   "example": "I'll wear my raincoat.",
+   "exampleVi": "Con mặc áo mưa là được.",
+   "collocations": [
+    "wear a raincoat",
+    "put on a raincoat",
+    "a waterproof raincoat"
    ]
   },
   {
@@ -144,13 +158,13 @@
    "pos": "adjective",
    "ipa": "/ˈaɪsi/",
    "vi": "đóng băng, trơn vì băng",
-   "explain": "Có lớp băng trên mặt, rất dễ trượt ngã.",
-   "example": "Drive slowly. The bridge is icy this morning.",
-   "exampleVi": "Lái chậm thôi. Sáng nay cây cầu bị đóng băng.",
+   "explain": "Dùng cho đường, mặt đất có băng, rất trơn.",
+   "example": "The roads are icy, Sam.",
+   "exampleVi": "Đường đóng băng rồi, Sam.",
    "collocations": [
     "icy roads",
-    "icy wind",
-    "an icy path"
+    "icy weather",
+    "icy wind"
    ]
   },
   {
@@ -158,13 +172,13 @@
    "pos": "adjective",
    "ipa": "/ˈdeɪndʒərəs/",
    "vi": "nguy hiểm",
-   "explain": "Có thể làm người ta bị thương.",
-   "example": "It's dangerous to swim here because the water is very deep.",
-   "exampleVi": "Bơi ở đây nguy hiểm vì nước rất sâu.",
+   "explain": "\"Too dangerous\" là quá nguy hiểm để làm việc gì.",
+   "example": "It's too dangerous on a bike.",
+   "exampleVi": "Đi xe đạp nguy hiểm lắm.",
    "collocations": [
     "too dangerous",
     "a dangerous road",
-    "dangerous for children"
+    "dangerous to drive"
    ]
   },
   {
@@ -172,83 +186,125 @@
    "pos": "adjective",
    "ipa": "/ˈkraʊdɪd/",
    "vi": "đông đúc, chật cứng",
-   "explain": "Có quá nhiều người ở một chỗ.",
-   "example": "The market is always crowded on Sunday mornings.",
-   "exampleVi": "Sáng Chủ nhật chợ lúc nào cũng đông nghẹt.",
+   "explain": "Dùng cho xe buýt, nơi chốn có quá nhiều người.",
+   "example": "But the bus is always so crowded on days like this.",
+   "exampleVi": "Nhưng mấy hôm như thế này xe buýt lúc nào cũng chật cứng.",
    "collocations": [
     "a crowded bus",
-    "very crowded",
-    "crowded with tourists"
-   ]
-  },
-  {
-   "w": "give you a lift",
-   "pos": "verb phrase",
-   "ipa": "/ɡɪv juː ə ˈlɪft/",
-   "vi": "cho bạn đi nhờ xe",
-   "explain": "Chở ai đó bằng xe của mình.",
-   "example": "It's late. Let me give you a lift to the station.",
-   "exampleVi": "Muộn rồi. Để mình chở bạn ra ga.",
-   "collocations": [
-    "give someone a lift",
-    "need a lift",
-    "get a lift home"
+    "crowded streets",
+    "too crowded"
    ]
   },
   {
    "w": "anyway",
    "pos": "adverb",
    "ipa": "/ˈeniweɪ/",
-   "vi": "đằng nào cũng, dù sao thì",
-   "explain": "Dùng khi nói một việc vẫn xảy ra dù có lý do khác hay không.",
-   "example": "I can buy the bread. I'm going to the shop anyway.",
-   "exampleVi": "Để mình mua bánh mì cho. Đằng nào mình cũng ra cửa hàng.",
+   "vi": "đằng nào cũng, dù sao",
+   "explain": "Cuối câu nghĩa là \"dù sao thì cũng vậy\"; đầu câu dùng để chuyển chủ đề.",
+   "example": "I'm going that way anyway.",
+   "exampleVi": "Đằng nào mẹ cũng đi đường đó.",
    "collocations": [
-    "going that way anyway",
-    "thanks anyway",
-    "do it anyway"
+    "I'm going anyway",
+    "anyway, ...",
+    "thanks anyway"
    ]
   },
   {
-   "w": "grab",
-   "pos": "verb",
-   "ipa": "/ɡræb/",
-   "vi": "cầm lấy, vớ lấy (nhanh)",
-   "explain": "Lấy nhanh một thứ, thường trước khi đi đâu đó.",
-   "example": "Grab a jacket. It's getting cold outside.",
-   "exampleVi": "Lấy áo khoác đi. Ngoài trời đang trở lạnh.",
+   "w": "It's not that bad",
+   "pos": "expression",
+   "ipa": "/ɪts nɑːt ðæt bæd/",
+   "vi": "Đâu đến nỗi tệ vậy",
+   "explain": "\"Not that + tính từ\" là không đến mức như vậy.",
+   "example": "It's not that bad.",
+   "exampleVi": "Đâu đến nỗi tệ vậy mẹ.",
    "collocations": [
-    "grab your keys",
-    "grab a coffee",
-    "grab a quick lunch"
+    "not that bad",
+    "not that cold",
+    "not too bad"
+   ]
+  },
+  {
+   "w": "on days like this",
+   "pos": "phrase",
+   "ipa": "/ɑːn deɪz laɪk ðɪs/",
+   "vi": "vào những hôm như thế này",
+   "explain": "Dùng để nói chuyện thường xảy ra trong hoàn cảnh tương tự.",
+   "example": "But the bus is always so crowded on days like this.",
+   "exampleVi": "Nhưng mấy hôm như thế này xe buýt lúc nào cũng chật cứng.",
+   "collocations": [
+    "on days like this",
+    "at times like this",
+    "on rainy days"
+   ]
+  },
+  {
+   "w": "give you a lift",
+   "pos": "collocation",
+   "ipa": "/ɡɪv juː ə lɪft/",
+   "vi": "chở bạn đi",
+   "explain": "\"Give someone a lift\" giống \"give someone a ride\", là chở ai bằng xe.",
+   "example": "I'll give you a lift.",
+   "exampleVi": "Mẹ chở con đi.",
+   "collocations": [
+    "give you a lift",
+    "need a lift",
+    "a lift to school"
+   ]
+  },
+  {
+   "w": "Grab your bag",
+   "pos": "expression",
+   "ipa": "/ɡræb jʊr bæɡ/",
+   "vi": "Lấy cặp đi",
+   "explain": "\"Grab\" thân mật, là lấy nhanh; hay dùng khi giục ai ra ngoài.",
+   "example": "Grab your bag and your gloves.",
+   "exampleVi": "Lấy cặp với găng tay đi con.",
+   "collocations": [
+    "grab your coat",
+    "grab a snack",
+    "grab your keys"
    ]
   },
   {
    "w": "bundle up",
    "pos": "phrasal verb",
    "ipa": "/ˌbʌndəl ˈʌp/",
-   "vi": "mặc thật ấm, quấn kín",
-   "explain": "Mặc nhiều lớp áo ấm khi trời lạnh.",
-   "example": "Bundle up before you go out. It's minus five today.",
-   "exampleVi": "Mặc thật ấm trước khi ra ngoài nhé. Hôm nay âm năm độ.",
+   "vi": "mặc thật ấm, mặc nhiều lớp",
+   "explain": "Dùng khi trời lạnh, mặc áo khoác, khăn, mũ kín người.",
+   "example": "It's wet and windy, so bundle up.",
+   "exampleVi": "Trời vừa ướt vừa gió, mặc thật ấm vào.",
    "collocations": [
     "bundle up warm",
     "bundle up the kids",
-    "all bundled up"
+    "wrap up warm"
    ]
   },
   {
    "w": "on the way",
    "pos": "phrase",
-   "ipa": "/ˌɑːn ðə ˈweɪ/",
+   "ipa": "/ɑːn ðə weɪ/",
    "vi": "trên đường đi",
-   "explain": "Trong lúc đang đi từ chỗ này đến chỗ khác.",
-   "example": "Can you buy some milk on the way home?",
-   "exampleVi": "Trên đường về bạn mua giúp ít sữa được không?",
+   "explain": "Ghé đâu đó khi đang đi tới nơi khác.",
+   "example": "Can we stop for hot chocolate on the way?",
+   "exampleVi": "Mình ghé mua sô-cô-la nóng trên đường đi được không mẹ?",
    "collocations": [
+    "stop on the way",
     "on the way home",
-    "on the way to work",
-    "stop on the way"
+    "on the way to school"
+   ]
+  },
+  {
+   "w": "Get in the car",
+   "pos": "expression",
+   "ipa": "/ɡet ɪn ðə kɑːr/",
+   "vi": "Lên xe đi",
+   "explain": "Dùng \"get in\" cho ô tô, taxi; \"get on\" cho xe buýt, tàu, xe đạp.",
+   "example": "Get in the car!",
+   "exampleVi": "Lên xe đi con!",
+   "collocations": [
+    "get in the car",
+    "get on the bus",
+    "get out of the car"
    ]
   }
  ],

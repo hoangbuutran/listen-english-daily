@@ -117,115 +117,227 @@
  ],
  "vocab": [
   {
-   "w": "stayed up late",
-   "pos": "phrasal verb (past)",
-   "ipa": "/steɪd ʌp leɪt/",
-   "vi": "thức khuya",
-   "explain": "Không đi ngủ đến tận khuya, thường vì phải làm việc hoặc học bài.",
-   "example": "We stayed up late watching the football match.",
-   "exampleVi": "Tụi mình thức khuya xem trận bóng đá.",
+   "w": "exhausted",
+   "pos": "adjective",
+   "ipa": "/ɪɡˈzɔːstɪd/",
+   "vi": "kiệt sức, mệt rã rời",
+   "explain": "Mạnh hơn tired nhiều; không dùng very exhausted mà nói completely exhausted.",
+   "example": "Tom, you look exhausted.",
+   "exampleVi": "Tom, trông bạn mệt rã rời luôn.",
    "collocations": [
-    "stay up late studying",
-    "stay up all night",
-    "stay up until midnight"
+    "look exhausted",
+    "completely exhausted",
+    "feel exhausted"
+   ]
+  },
+  {
+   "w": "biology",
+   "pos": "noun",
+   "ipa": "/baɪˈɑːlədʒi/",
+   "vi": "môn sinh học",
+   "explain": "Tên môn học không có mạo từ; biology exam = bài thi môn sinh.",
+   "example": "About three hours. I stayed up late studying for the biology exam.",
+   "exampleVi": "Được khoảng ba tiếng thôi. Mình thức khuya ôn thi môn sinh.",
+   "collocations": [
+    "biology exam",
+    "biology class",
+    "chemistry"
    ]
   },
   {
    "w": "cramming",
-   "pos": "verb (-ing)",
+   "pos": "verb",
    "ipa": "/ˈkræmɪŋ/",
-   "vi": "học nhồi, học dồn (trước kỳ thi)",
-   "explain": "Cố học thật nhiều trong thời gian rất ngắn ngay trước khi thi.",
-   "example": "She's cramming for her history test in the library.",
-   "exampleVi": "Cô ấy đang học dồn cho bài kiểm tra sử trong thư viện.",
+   "vi": "học nhồi, học gạo (sát ngày thi)",
+   "explain": "Cram for an exam = học dồn trong thời gian ngắn trước kỳ thi; mang ý không hiệu quả lắm.",
+   "example": "Why are you cramming now?",
+   "exampleVi": "Sao giờ bạn đã phải học nhồi vậy?",
    "collocations": [
     "cram for an exam",
     "last-minute cramming",
-    "cram all night"
+    "study hard"
+   ]
+  },
+  {
+   "w": "notes",
+   "pos": "noun",
+   "ipa": "/noʊts/",
+   "vi": "vở ghi, ghi chép bài",
+   "explain": "Take notes = ghi chép; my notes = phần ghi chép của tôi.",
+   "example": "I have all my notes.",
+   "exampleVi": "Mình có đủ vở ghi hết nè.",
+   "collocations": [
+    "take notes",
+    "class notes",
+    "share my notes"
+   ]
+  },
+  {
+   "w": "chapters",
+   "pos": "noun",
+   "ipa": "/ˈtʃæptərz/",
+   "vi": "chương (sách)",
+   "explain": "Một phần của sách giáo trình; chapter 3 = chương 3.",
+   "example": "Let's go over the chapters about cells first.",
+   "exampleVi": "Mình ôn lại mấy chương về tế bào trước đi.",
+   "collocations": [
+    "the first chapter",
+    "chapter three",
+    "read a chapter"
+   ]
+  },
+  {
+   "w": "flashcards",
+   "pos": "noun",
+   "ipa": "/ˈflæʃkɑːrdz/",
+   "vi": "thẻ ghi nhớ (flashcard)",
+   "explain": "Thẻ một mặt câu hỏi/từ, một mặt đáp án, dùng để tự kiểm tra.",
+   "example": "Look, I made some flashcards.",
+   "exampleVi": "Nè, mình có làm mấy cái thẻ ghi nhớ.",
+   "collocations": [
+    "make flashcards",
+    "study with flashcards",
+    "vocabulary flashcards"
+   ]
+  },
+  {
+   "w": "memory",
+   "pos": "noun",
+   "ipa": "/ˈmeməri/",
+   "vi": "trí nhớ",
+   "explain": "Khả năng ghi nhớ; số nhiều memories lại là 'kỷ niệm'.",
+   "example": "Sleep helps your memory, too.",
+   "exampleVi": "Ngủ đủ cũng giúp trí nhớ tốt hơn mà.",
+   "collocations": [
+    "a good memory",
+    "improve your memory",
+    "memories"
+   ]
+  },
+  {
+   "w": "stayed up late",
+   "pos": "phrasal verb",
+   "ipa": "/ˌsteɪd ʌp ˈleɪt/",
+   "vi": "thức khuya",
+   "explain": "Stay up = không đi ngủ; stay up late studying = thức khuya để học.",
+   "example": "About three hours. I stayed up late studying for the biology exam.",
+   "exampleVi": "Được khoảng ba tiếng thôi. Mình thức khuya ôn thi môn sinh.",
+   "collocations": [
+    "stay up late",
+    "stay up all night",
+    "go to bed early"
+   ]
+  },
+  {
+   "w": "isn't until",
+   "pos": "sentence pattern",
+   "ipa": "/ˈɪzənt ənˈtɪl/",
+   "vi": "mãi tới … mới (diễn ra)",
+   "explain": "Not … until + thời gian nhấn mạnh việc còn xa mới tới.",
+   "example": "But the exam isn't until Friday.",
+   "exampleVi": "Nhưng thứ Sáu mới thi mà.",
+   "collocations": [
+    "not until next week",
+    "The party isn't until eight",
+    "until then"
    ]
   },
   {
    "w": "fell behind",
-   "pos": "phrasal verb (past)",
-   "ipa": "/fel bɪˈhaɪnd/",
-   "vi": "bị tụt lại, bị chậm hơn",
-   "explain": "Không theo kịp tiến độ của lớp hoặc công việc.",
-   "example": "He fell behind with his homework after the trip.",
-   "exampleVi": "Cậu ấy bị chậm bài tập về nhà sau chuyến đi.",
+   "pos": "phrasal verb",
+   "ipa": "/ˌfel bɪˈhaɪnd/",
+   "vi": "bị tụt lại, bị chậm so với mọi người",
+   "explain": "Fall behind (with/in) = không theo kịp tiến độ học, công việc; quá khứ là fell.",
+   "example": "Because I fell behind.",
+   "exampleVi": "Vì mình bị tụt lại rồi.",
    "collocations": [
+    "fall behind in class",
     "fall behind with work",
-    "fall behind the class",
-    "fall behind schedule"
+    "catch up"
+   ]
+  },
+  {
+   "w": "That would help a lot",
+   "pos": "response",
+   "ipa": "/ðæt wʊd ˈhelp ə ˈlɑːt/",
+   "vi": "Vậy thì đỡ cho mình nhiều lắm",
+   "explain": "Cách nhận lời giúp đỡ một cách biết ơn; would làm câu mềm hơn.",
+   "example": "That would help a lot.",
+   "exampleVi": "Vậy thì đỡ cho mình nhiều lắm.",
+   "collocations": [
+    "That would be great",
+    "That helps a lot",
+    "a big help"
    ]
   },
   {
    "w": "go over",
    "pos": "phrasal verb",
-   "ipa": "/ɡoʊ ˈoʊvər/",
+   "ipa": "/ˌɡoʊ ˈoʊvər/",
    "vi": "ôn lại, xem lại",
-   "explain": "Đọc hoặc xem lại kỹ một thứ để hiểu và nhớ.",
-   "example": "Can we go over the answers before the test?",
-   "exampleVi": "Mình xem lại đáp án trước giờ kiểm tra được không?",
+   "explain": "Go over + tài liệu = xem lại kỹ để ôn hoặc kiểm tra; tương tự review.",
+   "example": "Let's go over the chapters about cells first.",
+   "exampleVi": "Mình ôn lại mấy chương về tế bào trước đi.",
    "collocations": [
     "go over your notes",
     "go over the plan",
-    "go over it again"
+    "review"
    ]
   },
   {
    "w": "test yourself",
-   "pos": "verb phrase",
-   "ipa": "/test jərˈself/",
-   "vi": "tự kiểm tra mình",
-   "explain": "Tự hỏi và trả lời để biết mình đã nhớ bài đến đâu.",
-   "example": "Cover the answers and test yourself on the new words.",
-   "exampleVi": "Che đáp án lại rồi tự kiểm tra mấy từ mới đi.",
+   "pos": "collocation",
+   "ipa": "/ˈtest jərˌself/",
+   "vi": "tự kiểm tra (kiến thức)",
+   "explain": "Cách học chủ động: tự hỏi, tự trả lời thay vì chỉ đọc lại.",
+   "example": "You need to test yourself.",
+   "exampleVi": "Bạn phải tự kiểm tra mình.",
    "collocations": [
-    "test yourself every day",
-    "test yourself with questions",
-    "test yourself before the exam"
-   ]
-  },
-  {
-   "w": "flashcards",
-   "pos": "noun (plural)",
-   "ipa": "/ˈflæʃkɑːrdz/",
-   "vi": "thẻ ghi nhớ",
-   "explain": "Những tấm thẻ nhỏ, một mặt ghi câu hỏi hoặc từ, mặt kia ghi đáp án.",
-   "example": "I use flashcards to learn ten new words a day.",
-   "exampleVi": "Mình dùng thẻ ghi nhớ để học mười từ mới mỗi ngày.",
-   "collocations": [
-    "make flashcards",
-    "study with flashcards",
-    "a set of flashcards"
+    "test yourself on",
+    "a practice test",
+    "quiz yourself"
    ]
   },
   {
    "w": "quiz me",
-   "pos": "verb phrase",
-   "ipa": "/kwɪz miː/",
+   "pos": "phrase",
+   "ipa": "/ˈkwɪz miː/",
    "vi": "hỏi bài mình đi",
-   "explain": "Nhờ người khác đặt câu hỏi để kiểm tra kiến thức của mình.",
-   "example": "Can you quiz me on the dates before class?",
-   "exampleVi": "Trước giờ học bạn hỏi bài mình mấy mốc năm được không?",
+   "explain": "Quiz là động từ: hỏi nhanh để kiểm tra kiến thức người khác.",
+   "example": "Okay, quiz me.",
+   "exampleVi": "Được, hỏi mình đi.",
    "collocations": [
-    "quiz someone on something",
-    "quiz each other",
-    "a quick quiz"
+    "quiz someone on",
+    "a pop quiz",
+    "test me"
    ]
   },
   {
    "w": "take a short break",
-   "pos": "verb phrase",
-   "ipa": "/teɪk ə ʃɔːrt breɪk/",
+   "pos": "collocation",
+   "ipa": "/ˌteɪk ə ʃɔːrt ˈbreɪk/",
    "vi": "nghỉ giải lao một chút",
-   "explain": "Tạm dừng việc đang làm trong ít phút để nghỉ ngơi.",
-   "example": "Let's take a short break and get some water.",
-   "exampleVi": "Mình nghỉ một chút rồi đi lấy nước uống nhé.",
+   "explain": "Đi với take, không dùng make; a coffee break = giờ nghỉ uống cà phê.",
+   "example": "Of course not. Let's study for an hour, take a short break, then do one more.",
+   "exampleVi": "Tất nhiên là không rồi. Mình học một tiếng, nghỉ giải lao một chút, rồi học thêm một tiếng nữa.",
    "collocations": [
     "take a break",
     "a coffee break",
-    "need a break"
+    "a five-minute break"
+   ]
+  },
+  {
+   "w": "Deal",
+   "pos": "response",
+   "ipa": "/diːl/",
+   "vi": "Chốt / Đồng ý",
+   "explain": "Nói khi đồng ý một thỏa thuận; dùng như câu hỏi Deal? để hỏi người kia có đồng ý không.",
+   "example": "Deal.",
+   "exampleVi": "Chốt.",
+   "collocations": [
+    "It's a deal",
+    "Deal?",
+    "Agreed"
    ]
   }
  ],

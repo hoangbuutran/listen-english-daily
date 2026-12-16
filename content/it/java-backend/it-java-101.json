@@ -137,27 +137,139 @@
  ],
  "vocab": [
   {
-   "w": "Here's where things stand",
-   "pos": "phrase",
-   "ipa": "/hɪrz wer ˈθɪŋz ˈstænd/",
-   "vi": "tình hình hiện tại là thế này",
-   "explain": "Câu mở đầu để tóm tắt tiến độ hay trạng thái hiện tại của một việc.",
-   "example": "Here's where things stand: the backend is done, and the UI needs one more week.",
-   "exampleVi": "Tình hình hiện tại là thế này: backend xong rồi, còn UI cần thêm một tuần.",
+   "w": "compile",
+   "pos": "verb",
+   "ipa": "/kəmˈpaɪl/",
+   "vi": "biên dịch (compile)",
+   "explain": "Dịch mã nguồn thành bytecode hay mã máy; \"it compiles\" nghĩa là không còn lỗi cú pháp, chưa chắc chạy đúng.",
+   "example": "It compiles, but forty-two tests fail.",
+   "exampleVi": "Compile được rồi, nhưng có bốn mươi hai test fail.",
    "collocations": [
-    "where things stand",
-    "stand at",
-    "a status update"
+    "compile error",
+    "it doesn't compile",
+    "compile time"
+   ]
+  },
+  {
+   "w": "strictly",
+   "pos": "adverb",
+   "ipa": "/ˈstrɪktli/",
+   "vi": "chặt chẽ hơn, nghiêm ngặt",
+   "explain": "Áp dụng quy tắc gắt gao, ít chấp nhận ngoại lệ; \"strictly speaking\" là nói cho chính xác.",
+   "example": "Nearly all of them are queries that Hibernate 6 parses more strictly than Hibernate 5 did.",
+   "exampleVi": "Gần như toàn bộ là các query mà Hibernate 6 parse chặt hơn Hibernate 5.",
+   "collocations": [
+    "strictly speaking",
+    "strictly enforced",
+    "strict mode"
+   ]
+  },
+  {
+   "w": "deal-breaker",
+   "pos": "noun",
+   "ipa": "/ˈdiːl ˌbreɪkər/",
+   "vi": "yếu tố khiến không thể làm tiếp",
+   "explain": "Một điều kiện đủ nghiêm trọng để hủy kế hoạch hay thỏa thuận.",
+   "example": "If they don't ship one soon, that's a deal-breaker for this quarter.",
+   "exampleVi": "Nếu họ không sớm ra bản đó thì quý này coi như không làm được.",
+   "collocations": [
+    "a real deal-breaker",
+    "not a deal-breaker",
+    "a must-have"
+   ]
+  },
+  {
+   "w": "workaround",
+   "pos": "noun",
+   "ipa": "/ˈwɜːrkəraʊnd/",
+   "vi": "cách lách tạm, giải pháp tạm",
+   "explain": "Cách vượt qua vấn đề mà không sửa tận gốc; động từ là \"work around\".",
+   "example": "Is there a workaround?",
+   "exampleVi": "Có cách nào lách không?",
+   "collocations": [
+    "a temporary workaround",
+    "find a workaround",
+    "work around the issue"
+   ]
+  },
+  {
+   "w": "patched",
+   "pos": "adjective",
+   "ipa": "/pætʃt/",
+   "vi": "đã bị vá, chỉnh sửa",
+   "explain": "Đã được sửa bằng bản vá; \"a patched jar\" là file jar bị can thiệp so với bản gốc.",
+   "example": "The Eclipse Transformer can rewrite the jar to jakarta, but I wouldn't want to depend on a patched jar for long.",
+   "exampleVi": "Eclipse Transformer có thể viết lại file jar sang jakarta, nhưng em không muốn phụ thuộc lâu dài vào một file jar bị chỉnh sửa.",
+   "collocations": [
+    "a security patch",
+    "patch a bug",
+    "a patched version"
+   ]
+  },
+  {
+   "w": "meanwhile",
+   "pos": "adverb",
+   "ipa": "/ˈmiːnwaɪl/",
+   "vi": "trong lúc chờ, trong khi đó",
+   "explain": "Chỉ việc làm song song trong thời gian chờ việc khác; tương tự \"in the meantime\".",
+   "example": "Meanwhile, let's not do it all in one go.",
+   "exampleVi": "Trong lúc chờ, mình đừng làm hết một lượt.",
+   "collocations": [
+    "meanwhile, ...",
+    "in the meantime",
+    "while we wait"
+   ]
+  },
+  {
+   "w": "canary",
+   "pos": "noun",
+   "ipa": "/kəˈneri/",
+   "vi": "canary release (thả thử cho một phần nhỏ)",
+   "explain": "Triển khai bản mới cho một phần nhỏ traffic trước để phát hiện lỗi sớm; nghĩa gốc là chim hoàng yến.",
+   "example": "For the final Boot 3 release, I'd do a canary: one pod out of eight for a full day, watching errors and slow queries.",
+   "exampleVi": "Với bản cuối lên Boot 3, em sẽ chạy canary: một pod trên tám pod trong trọn một ngày, theo dõi lỗi và query chậm.",
+   "collocations": [
+    "canary release",
+    "canary deployment",
+    "a canary pod"
+   ]
+  },
+  {
+   "w": "epic",
+   "pos": "noun",
+   "ipa": "/ˈepɪk/",
+   "vi": "epic (nhóm công việc lớn trong Jira)",
+   "explain": "Trong Agile là một hạng mục lớn gồm nhiều story/ticket; nghĩa gốc là sử thi, văn nói còn là \"tuyệt vời\".",
+   "example": "I'll write it up in the epic, with the next steps and the open risks.",
+   "exampleVi": "Em sẽ ghi lại hết vào epic, kèm các bước tiếp theo và những rủi ro còn bỏ ngỏ.",
+   "collocations": [
+    "create an epic",
+    "epic and stories",
+    "link it to the epic"
+   ]
+  },
+  {
+   "w": "here's where things stand",
+   "pos": "expression",
+   "ipa": "/hɪrz wer θɪŋz stænd/",
+   "vi": "tình hình hiện tại thế này",
+   "explain": "Câu mở đầu khi báo cáo tiến độ; \"where things stand\" là tình trạng hiện tại.",
+   "example": "Here's where things stand.",
+   "exampleVi": "Tình hình hiện tại thế này chị.",
+   "collocations": [
+    "where do things stand?",
+    "here's where we are",
+    "a quick status update"
    ]
   },
   {
    "w": "blast radius",
-   "pos": "noun phrase",
-   "ipa": "/ˈblæst ˌreɪdiəs/",
-   "vi": "phạm vi ảnh hưởng (khi có sự cố)",
-   "explain": "Mức độ lan rộng của thiệt hại nếu một thay đổi hay thành phần bị lỗi.",
-   "example": "Deploying to one region first keeps the blast radius small.",
-   "exampleVi": "Deploy một region trước giúp giữ phạm vi ảnh hưởng nhỏ.",
+   "pos": "idiom",
+   "ipa": "/blæst ˈreɪdiəs/",
+   "vi": "phạm vi ảnh hưởng (khi có lỗi)",
+   "explain": "Nghĩa gốc là bán kính vụ nổ; trong IT là bao nhiêu người dùng, hệ thống bị ảnh hưởng nếu thay đổi gặp lỗi.",
+   "example": "What's the blast radius if one of those slips through to production?",
+   "exampleVi": "Nếu một query trong số đó lọt lên production thì ảnh hưởng lan rộng tới đâu?",
    "collocations": [
     "limit the blast radius",
     "reduce the blast radius",
@@ -165,115 +277,87 @@
    ]
   },
   {
-   "w": "deal-breaker",
-   "pos": "noun",
-   "ipa": "/ˈdiːl ˌbreɪkər/",
-   "vi": "vấn đề khiến phải bỏ hoặc hoãn kế hoạch",
-   "explain": "Một vấn đề nghiêm trọng đến mức khiến mình phải bỏ hoặc hoãn kế hoạch.",
-   "example": "No single sign-on support is a deal-breaker for our enterprise customers.",
-   "exampleVi": "Không hỗ trợ single sign-on là lý do khiến khách hàng doanh nghiệp không chịu dùng.",
+   "w": "slips through",
+   "pos": "phrasal verb",
+   "ipa": "/slɪps ˈθruː/",
+   "vi": "lọt qua",
+   "explain": "\"Slip through\" là lọt qua khâu kiểm tra mà không bị phát hiện; \"slip through the cracks\" là bị bỏ sót.",
+   "example": "What's the blast radius if one of those slips through to production?",
+   "exampleVi": "Nếu một query trong số đó lọt lên production thì ảnh hưởng lan rộng tới đâu?",
    "collocations": [
-    "a real deal-breaker",
-    "that's a deal-breaker",
-    "not a deal-breaker"
+    "slip through the cracks",
+    "slip through testing",
+    "let a bug slip through"
    ]
   },
   {
-   "w": "let's not do it all in one go",
+   "w": "in one go",
    "pos": "phrase",
-   "ipa": "/lets ˈnɑːt duː ɪt ˈɔːl ɪn ˈwʌn ˈɡoʊ/",
-   "vi": "mình đừng làm hết một lượt",
-   "explain": "Đề nghị chia một việc lớn thành nhiều bước nhỏ để giảm rủi ro.",
-   "example": "It's a big data migration, so let's not do it all in one go.",
-   "exampleVi": "Đây là đợt migrate dữ liệu lớn, nên mình đừng làm hết một lượt.",
+   "ipa": "/ɪn wʌn ɡoʊ/",
+   "vi": "một lượt, một lần",
+   "explain": "Làm tất cả trong một lần thay vì chia nhỏ; \"let's not do it all in one go\" là khuyên làm từng bước.",
+   "example": "Meanwhile, let's not do it all in one go.",
+   "exampleVi": "Trong lúc chờ, mình đừng làm hết một lượt.",
    "collocations": [
-    "in one go",
-    "step by step",
-    "one piece at a time"
+    "all in one go",
+    "at one go",
+    "in a single step"
    ]
   },
   {
    "w": "stepping stone",
-   "pos": "noun phrase",
-   "ipa": "/ˈstepɪŋ ˌstoʊn/",
+   "pos": "idiom",
+   "ipa": "/ˈstepɪŋ stoʊn/",
    "vi": "bước đệm",
-   "explain": "Một bước trung gian giúp đi tới mục tiêu cuối dễ dàng hơn.",
-   "example": "The internal tool was a stepping stone to the public API.",
-   "exampleVi": "Tool nội bộ là bước đệm để tiến tới API công khai.",
+   "explain": "Một bước trung gian giúp đi tới mục tiêu lớn hơn; nghĩa gốc là hòn đá kê để bước qua suối.",
+   "example": "The migration guide suggests it as a stepping stone.",
+   "exampleVi": "Migration guide có gợi ý dùng nó làm bước đệm.",
    "collocations": [
     "a stepping stone to",
-    "serve as a stepping stone",
-    "an intermediate step"
+    "an intermediate step",
+    "a career stepping stone"
    ]
   },
   {
-   "w": "roll back",
-   "pos": "phrasal verb",
-   "ipa": "/ˌroʊl ˈbæk/",
-   "vi": "quay lại bản trước (rollback)",
-   "explain": "Trả hệ thống về phiên bản cũ khi bản mới có vấn đề.",
-   "example": "If error rates go up, we roll back within five minutes.",
-   "exampleVi": "Nếu tỉ lệ lỗi tăng, tụi mình rollback trong vòng năm phút.",
-   "collocations": [
-    "roll back a release",
-    "roll back quickly",
-    "easy to roll back"
-   ]
-  },
-  {
-   "w": "Let's go with",
+   "w": "on paper",
    "pos": "phrase",
-   "ipa": "/lets ˈɡoʊ wɪð/",
-   "vi": "mình chốt phương án ...",
-   "explain": "Dùng để chốt một lựa chọn sau khi đã bàn bạc.",
-   "example": "We've compared both libraries, so let's go with the smaller one.",
-   "exampleVi": "Mình so sánh cả hai thư viện rồi, vậy chốt dùng cái nhẹ hơn.",
+   "ipa": "/ɑːn ˈpeɪpər/",
+   "vi": "trên giấy tờ, về lý thuyết",
+   "explain": "Theo tính toán hay kế hoạch, chưa chắc đúng ngoài thực tế.",
+   "example": "Three small releases are slower on paper, but each one is easy to roll back.",
+   "exampleVi": "Ba bản release nhỏ thì trên giấy tờ chậm hơn, nhưng bản nào cũng dễ rollback.",
+   "collocations": [
+    "looks good on paper",
+    "in theory",
+    "in practice"
+   ]
+  },
+  {
+   "w": "let's go with that",
+   "pos": "expression",
+   "ipa": "/lets ɡoʊ wɪð ðæt/",
+   "vi": "mình chốt vậy nhé",
+   "explain": "Câu chốt lựa chọn sau khi bàn bạc; \"go with\" là chọn phương án nào.",
+   "example": "Let's go with that: Java 21 next sprint, Security 5.8 after that, and Boot 3 once the vendor answers.",
+   "exampleVi": "Mình chốt vậy nhé: sprint tới lên Java 21, sau đó Security 5.8, và Boot 3 khi bên vận chuyển trả lời.",
    "collocations": [
     "let's go with option B",
-    "go with the safer choice",
-    "I'd go with"
+    "I'd go with",
+    "go with the flow"
    ]
   },
   {
-   "w": "I'll write it up",
+   "w": "on track",
    "pos": "phrase",
-   "ipa": "/aɪl ˈraɪt ɪt ˈʌp/",
-   "vi": "tôi sẽ ghi lại thành văn bản",
-   "explain": "Hứa sẽ viết lại nội dung đã bàn thành tài liệu hoặc ticket.",
-   "example": "Good discussion. I'll write it up and share it with the team.",
-   "exampleVi": "Bàn hay đấy. Mình sẽ ghi lại thành văn bản rồi gửi cho team.",
+   "ipa": "/ɑːn træk/",
+   "vi": "đúng tiến độ",
+   "explain": "Công việc đang đi đúng kế hoạch; ngược lại là \"off track\" hoặc \"behind schedule\".",
+   "example": "For Friday's status update, I'll say it's on track, with one open risk: the shipping SDK.",
+   "exampleVi": "Trong buổi cập nhật tình hình thứ sáu, chị sẽ báo là đang đúng tiến độ, chỉ còn một rủi ro: SDK bên vận chuyển.",
    "collocations": [
-    "write up the notes",
-    "a short write-up",
-    "write it up in the ticket"
-   ]
-  },
-  {
-   "w": "next steps",
-   "pos": "noun phrase",
-   "ipa": "/ˈnekst ˈsteps/",
-   "vi": "các bước tiếp theo",
-   "explain": "Những việc cụ thể sẽ làm sau cuộc họp hay quyết định.",
-   "example": "Before we hang up, let's agree on the next steps and owners.",
-   "exampleVi": "Trước khi cúp máy, mình thống nhất các bước tiếp theo và người phụ trách nhé.",
-   "collocations": [
-    "agree on next steps",
-    "the next steps are",
-    "outline the next steps"
-   ]
-  },
-  {
-   "w": "it's on track",
-   "pos": "phrase",
-   "ipa": "/ɪts ˈɑːn ˈtræk/",
-   "vi": "đang đúng tiến độ",
-   "explain": "Nói rằng dự án đang tiến triển như kế hoạch.",
-   "example": "The launch? It's on track for the first week of March.",
-   "exampleVi": "Đợt ra mắt á? Đang đúng tiến độ cho tuần đầu tháng Ba.",
-   "collocations": [
-    "on track for",
     "stay on track",
-    "get back on track"
+    "back on track",
+    "off track"
    ]
   }
  ],

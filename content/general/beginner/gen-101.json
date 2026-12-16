@@ -117,129 +117,194 @@
  ],
  "vocab": [
   {
+   "w": "aunt",
+   "pos": "noun",
+   "ipa": "/ænt/",
+   "vi": "cô, dì, bác gái",
+   "explain": "Chỉ chị/em gái của bố mẹ hoặc vợ của chú bác; tiếng Anh không phân biệt bên nội, ngoại.",
+   "example": "My aunt is visiting this afternoon.",
+   "exampleVi": "Chiều nay dì mình đến chơi.",
+   "collocations": [
+    "my aunt",
+    "aunt and uncle",
+    "visit my aunt"
+   ]
+  },
+  {
+   "w": "instead",
+   "pos": "adverb",
+   "ipa": "/ɪnˈsted/",
+   "vi": "thay vào đó",
+   "explain": "Thường đứng cuối câu khi đề nghị phương án khác.",
+   "example": "Can we make it Sunday instead?",
+   "exampleVi": "Mình dời sang Chủ nhật được không?",
+   "collocations": [
+    "instead of",
+    "Sunday instead",
+    "do this instead"
+   ]
+  },
+  {
+   "w": "perfect",
+   "pos": "adjective",
+   "ipa": "/ˈpɜːrfɪkt/",
+   "vi": "vừa đẹp, quá hợp",
+   "explain": "Khi chốt giờ hẹn, \"perfect\" nghĩa là rất hợp, không cần đổi.",
+   "example": "I play football until two, so three is perfect.",
+   "exampleVi": "Mình đá bóng tới hai giờ, nên ba giờ là vừa đẹp.",
+   "collocations": [
+    "perfect for me",
+    "that's perfect",
+    "a perfect time"
+   ]
+  },
+  {
+   "w": "library",
+   "pos": "noun",
+   "ipa": "/ˈlaɪbreri/",
+   "vi": "thư viện",
+   "explain": "Nơi mượn sách; hiệu sách để mua là \"bookstore\".",
+   "example": "Sure, the one near the library.",
+   "exampleVi": "Ừ, quán gần thư viện ấy.",
+   "collocations": [
+    "near the library",
+    "the school library",
+    "library card"
+   ]
+  },
+  {
+   "w": "notes",
+   "pos": "noun (plural)",
+   "ipa": "/noʊts/",
+   "vi": "vở ghi, ghi chép",
+   "explain": "Những gì mình ghi lại khi học; \"take notes\" = ghi chép.",
+   "example": "I'll bring my notes for the history test.",
+   "exampleVi": "Mình sẽ mang vở ghi cho bài kiểm tra sử.",
+   "collocations": [
+    "take notes",
+    "class notes",
+    "bring my notes"
+   ]
+  },
+  {
+   "w": "chapter",
+   "pos": "noun",
+   "ipa": "/ˈtʃæptər/",
+   "vi": "chương (sách)",
+   "explain": "Một phần của cuốn sách hoặc giáo trình.",
+   "example": "I'm still lost on chapter four.",
+   "exampleVi": "Mình vẫn chưa hiểu chương bốn.",
+   "collocations": [
+    "chapter four",
+    "the next chapter",
+    "read a chapter"
+   ]
+  },
+  {
    "w": "Are we still on",
    "pos": "expression",
-   "ipa": "/ɑːr wiː stɪl ɑːn/",
-   "vi": "kế hoạch vẫn giữ nguyên chứ?",
-   "explain": "Câu hỏi để xác nhận buổi hẹn đã bàn trước đó vẫn diễn ra.",
-   "example": "Are we still on for dinner tonight?",
-   "exampleVi": "Tối nay mình vẫn đi ăn như hẹn chứ?",
+   "ipa": "/ɑːr wiː ˌstɪl ˈɑːn/",
+   "vi": "vẫn giữ hẹn chứ?",
+   "explain": "Câu thân mật để xác nhận kế hoạch đã hẹn vẫn diễn ra.",
+   "example": "Are we still on for today?",
+   "exampleVi": "Hôm nay vẫn học như hẹn chứ?",
    "collocations": [
-    "are we still on for...",
-    "still on for tonight",
-    "we're still on"
+    "are we still on for today?",
+    "are we still on for tonight?"
    ]
   },
   {
    "w": "something came up",
    "pos": "expression",
-   "ipa": "/ˈsʌmθɪŋ keɪm ʌp/",
+   "ipa": "/ˌsʌmθɪŋ keɪm ˈʌp/",
    "vi": "có việc đột xuất",
-   "explain": "Cách nói lịch sự khi phải huỷ hoặc dời hẹn mà không cần kể chi tiết.",
-   "example": "I can't come to the gym today. Something came up at work.",
-   "exampleVi": "Hôm nay mình không đi tập được. Ở chỗ làm có việc đột xuất.",
+   "explain": "Cách xin lỗi lịch sự khi hủy hẹn mà không cần kể chi tiết.",
+   "example": "Sorry, something came up.",
+   "exampleVi": "Xin lỗi nhé, mình có việc đột xuất.",
    "collocations": [
-    "something came up",
-    "something came up at home",
-    "if something comes up"
+    "something came up at work",
+    "sorry, something came up"
    ]
   },
   {
-   "w": "Sorry about that",
-   "pos": "expression",
-   "ipa": "/ˈsɑːri əˈbaʊt ðæt/",
-   "vi": "xin lỗi nhé (về chuyện đó)",
-   "explain": "Lời xin lỗi ngắn, nhẹ nhàng cho một chuyện nhỏ gây phiền.",
-   "example": "The printer is broken again. Sorry about that.",
-   "exampleVi": "Máy in lại hỏng rồi. Xin lỗi nhé.",
+   "w": "found out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌfaʊnd ˈaʊt/",
+   "vi": "biết được, phát hiện ra",
+   "explain": "Quá khứ của \"find out\": biết được một thông tin mới.",
+   "example": "I only found out this morning.",
+   "exampleVi": "Sáng nay mình mới biết.",
    "collocations": [
-    "sorry about that",
-    "really sorry about that",
-    "sorry about the mess"
+    "find out about",
+    "find out why",
+    "just found out"
+   ]
+  },
+  {
+   "w": "Family comes first",
+   "pos": "expression",
+   "ipa": "/ˈfæməli kʌmz ˈfɜːrst/",
+   "vi": "gia đình là trên hết",
+   "explain": "Câu thông cảm khi ai đó bận việc gia đình.",
+   "example": "Family comes first.",
+   "exampleVi": "Gia đình là trên hết mà.",
+   "collocations": [
+    "safety comes first",
+    "health comes first"
    ]
   },
   {
    "w": "make it Sunday",
-   "pos": "verb phrase",
-   "ipa": "/meɪk ɪt ˈsʌndeɪ/",
-   "vi": "dời sang / chốt là Chủ nhật",
-   "explain": "Make it + thời gian: chọn hoặc đổi thời gian cho một cuộc hẹn.",
-   "example": "Monday is busy for me. Can we make it Sunday?",
-   "exampleVi": "Thứ Hai mình bận. Mình chốt Chủ nhật được không?",
+   "pos": "phrase",
+   "ipa": "/ˌmeɪk ɪt ˈsʌndeɪ/",
+   "vi": "dời sang / chốt hôm Chủ nhật",
+   "explain": "\"Make it + thời gian\" dùng khi đặt hoặc đổi giờ hẹn.",
+   "example": "Can we make it Sunday instead?",
+   "exampleVi": "Mình dời sang Chủ nhật được không?",
    "collocations": [
-    "make it Sunday",
-    "make it four o'clock",
-    "make it next week"
+    "make it three o'clock",
+    "make it next week",
+    "let's make it Friday"
    ]
   },
   {
-   "w": "Does three o'clock work for you",
-   "pos": "expression",
-   "ipa": "/dʌz θriː əˈklɑːk wɜːrk fɔːr juː/",
-   "vi": "ba giờ có tiện cho bạn không?",
-   "explain": "Work for you nghĩa là phù hợp, tiện với lịch của người nghe.",
-   "example": "Does three o'clock work for you, or is it too early?",
-   "exampleVi": "Ba giờ có tiện cho bạn không, hay sớm quá?",
+   "w": "work for you",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwɜːrk fɔːr juː/",
+   "vi": "tiện cho bạn, hợp với bạn",
+   "explain": "Mẫu hỏi lịch hẹn: \"Does + thời gian + work for you?\"",
+   "example": "Does three o'clock work for you?",
+   "exampleVi": "Ba giờ có tiện cho bạn không?",
    "collocations": [
-    "does that work for you",
-    "works for me",
-    "doesn't work for me"
+    "does Monday work for you?",
+    "that works for me"
    ]
   },
   {
    "w": "work it out",
    "pos": "phrasal verb",
-   "ipa": "/wɜːrk ɪt aʊt/",
-   "vi": "tìm ra cách giải, hiểu ra",
-   "explain": "Suy nghĩ để hiểu hoặc giải quyết một vấn đề.",
-   "example": "This math problem is hard, but I can work it out.",
-   "exampleVi": "Bài toán này khó, nhưng mình giải ra được.",
+   "ipa": "/ˌwɜːrk ɪt ˈaʊt/",
+   "vi": "tìm ra cách hiểu, giải quyết",
+   "explain": "Cùng suy nghĩ để hiểu hoặc giải quyết một vấn đề.",
+   "example": "We can work it out together.",
+   "exampleVi": "Mình cùng nhau tìm hiểu nhé.",
    "collocations": [
     "work it out together",
     "work out the answer",
-    "work things out"
-   ]
-  },
-  {
-   "w": "No worries",
-   "pos": "expression",
-   "ipa": "/noʊ ˈwɜːriz/",
-   "vi": "không sao đâu",
-   "explain": "Câu đáp thân mật khi ai đó xin lỗi hoặc cảm ơn.",
-   "example": "You forgot my pen? No worries, I have another one.",
-   "exampleVi": "Bạn quên bút của mình à? Không sao, mình còn cây khác.",
-   "collocations": [
-    "no worries",
-    "no worries at all",
-    "no worries about it"
+    "we'll work it out"
    ]
   },
   {
    "w": "I'll let you know",
    "pos": "expression",
-   "ipa": "/aɪl let juː noʊ/",
+   "ipa": "/aɪl ˌlet juː ˈnoʊ/",
    "vi": "mình sẽ báo cho bạn",
-   "explain": "Hứa sẽ thông báo khi có tin hoặc thay đổi.",
-   "example": "I'm not sure about Friday yet. I'll let you know tomorrow.",
-   "exampleVi": "Mình chưa chắc thứ Sáu. Mai mình báo bạn nhé.",
+   "explain": "Hứa sẽ thông báo khi có tin; rất hay dùng cả trong công việc.",
+   "example": "If anything changes, I'll let you know.",
+   "exampleVi": "Có gì thay đổi mình sẽ báo bạn.",
    "collocations": [
-    "I'll let you know",
     "let me know",
-    "let you know soon"
-   ]
-  },
-  {
-   "w": "See you then",
-   "pos": "expression",
-   "ipa": "/siː juː ðen/",
-   "vi": "hẹn gặp lúc đó nhé",
-   "explain": "Câu chào kết thúc khi hai người đã chốt thời gian gặp.",
-   "example": "Okay, seven o'clock at the gate. See you then!",
-   "exampleVi": "Được, bảy giờ ở cổng nhé. Hẹn gặp lúc đó!",
-   "collocations": [
-    "see you then",
-    "see you soon",
-    "see you on Sunday"
+    "I'll let you know soon"
    ]
   }
  ],

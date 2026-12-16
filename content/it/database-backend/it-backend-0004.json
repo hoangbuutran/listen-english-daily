@@ -129,129 +129,213 @@
  ],
  "vocab": [
   {
+   "w": "clause",
+   "pos": "noun",
+   "ipa": "/klɔːz/",
+   "vi": "mệnh đề (WHERE, ON… trong câu SQL)",
+   "explain": "Trong SQL, \"clause\" là một phần của câu lệnh như WHERE clause, ON clause; trong văn bản pháp lý là điều khoản.",
+   "example": "Because the date filter is in the WHERE clause.",
+   "exampleVi": "Vì điều kiện lọc theo ngày đặt hàng nằm trong mệnh đề WHERE.",
+   "collocations": [
+    "WHERE clause",
+    "ON clause",
+    "GROUP BY clause"
+   ]
+  },
+  {
+   "w": "condition",
+   "pos": "noun",
+   "ipa": "/kənˈdɪʃən/",
+   "vi": "điều kiện (lọc)",
+   "explain": "Biểu thức quyết định dòng nào được giữ lại; nghĩa thường còn là tình trạng (in good condition).",
+   "example": "If I move the date condition into the ON clause, customers with no orders stay in the result.",
+   "exampleVi": "Nếu em chuyển điều kiện ngày vào mệnh đề ON, khách không có đơn sẽ vẫn nằm trong kết quả.",
+   "collocations": [
+    "join condition",
+    "add a condition",
+    "meet a condition"
+   ]
+  },
+  {
+   "w": "voucher",
+   "pos": "noun",
+   "ipa": "/ˈvaʊtʃər/",
+   "vi": "voucher, phiếu giảm giá / phiếu mua hàng",
+   "explain": "Phiếu có giá trị dùng để trả tiền hoặc giảm giá; người Việt cũng hay nói thẳng là voucher.",
+   "example": "Since last month, people can split a payment between a card and a voucher.",
+   "exampleVi": "Từ tháng trước, khách có thể chia thanh toán ra, một phần bằng thẻ và một phần bằng voucher.",
+   "collocations": [
+    "gift voucher",
+    "use a voucher",
+    "voucher code"
+   ]
+  },
+  {
+   "w": "multiplies",
+   "pos": "verb",
+   "ipa": "/ˈmʌltəplaɪz/",
+   "vi": "nhân lên (số dòng)",
+   "explain": "Dạng nguyên mẫu là \"multiply\"; ở đây nói phép join làm số dòng tăng gấp nhiều lần, gây cộng trùng.",
+   "example": "Ah, so the join multiplies the rows.",
+   "exampleVi": "À, vậy là phép join nhân số dòng lên.",
+   "collocations": [
+    "multiply the rows",
+    "multiply by two",
+    "the problem multiplies"
+   ]
+  },
+  {
+   "w": "subquery",
+   "pos": "noun",
+   "ipa": "/ˈsʌbˌkwɪri/",
+   "vi": "subquery, truy vấn con",
+   "explain": "Một câu SELECT nằm bên trong câu query khác, hay dùng để tính tổng trước rồi mới join.",
+   "example": "I'll add up the payments for each order in a subquery first, then join that.",
+   "exampleVi": "Em sẽ cộng tổng các khoản thanh toán của từng đơn trong một subquery trước, rồi mới join.",
+   "collocations": [
+    "write a subquery",
+    "correlated subquery",
+    "join a subquery"
+   ]
+  },
+  {
+   "w": "duplicate",
+   "pos": "noun",
+   "ipa": "/ˈduːplɪkət/",
+   "vi": "bản trùng, dòng bị trùng",
+   "explain": "Danh từ đọc /-kət/, động từ \"duplicate\" (nhân bản) đọc /-keɪt/; trong dữ liệu là dòng xuất hiện hai lần.",
+   "example": "One row per order, no duplicates.",
+   "exampleVi": "Mỗi đơn một dòng, không bị trùng.",
+   "collocations": [
+    "remove duplicates",
+    "duplicate rows",
+    "no duplicates"
+   ]
+  },
+  {
+   "w": "rerun",
+   "pos": "verb",
+   "ipa": "/ˌriːˈrʌn/",
+   "vi": "chạy lại",
+   "explain": "Chạy lại một báo cáo, job hay test; danh từ \"a rerun\" còn là phát lại chương trình TV.",
+   "example": "Can you rerun last month's numbers as well?",
+   "exampleVi": "Em chạy lại số liệu tháng trước luôn được không?",
+   "collocations": [
+    "rerun the report",
+    "rerun the tests",
+    "rerun a job"
+   ]
+  },
+  {
    "w": "looks off",
-   "pos": "verb phrase",
+   "pos": "expression",
    "ipa": "/lʊks ˈɔːf/",
-   "vi": "trông sai sai, có gì đó không ổn",
-   "explain": "Cách nói thân mật khi thấy số liệu hay kết quả có vẻ không đúng.",
-   "example": "The chart looks off, because sales can't be negative.",
-   "exampleVi": "Biểu đồ trông sai sai, vì doanh số không thể âm được.",
+   "vi": "có vẻ sai sai, không ổn",
+   "explain": "Cách nói thân mật khi thấy số liệu hay giao diện có gì đó không đúng mà chưa rõ lý do.",
+   "example": "Trang, the monthly customer report looks off.",
+   "exampleVi": "Trang ơi, báo cáo khách hàng hằng tháng có vẻ sai sai.",
    "collocations": [
     "something looks off",
     "the numbers look off",
-    "it looks a bit off"
+    "feel off"
+   ]
+  },
+  {
+   "w": "supposed to",
+   "pos": "sentence pattern",
+   "ipa": "/səˈpoʊst tuː/",
+   "vi": "lẽ ra phải, đáng lẽ",
+   "explain": "\"Be supposed to + động từ\" nói điều được kỳ vọng hoặc quy định, thường khi thực tế lại khác.",
+   "example": "But the report is supposed to show them with zero sales.",
+   "exampleVi": "Mà báo cáo lẽ ra vẫn phải hiện họ, với doanh số bằng 0.",
+   "collocations": [
+    "is supposed to work",
+    "was supposed to finish",
+    "not supposed to"
    ]
   },
   {
    "w": "filtered out",
-   "pos": "phrasal verb (past participle)",
+   "pos": "phrasal verb",
    "ipa": "/ˈfɪltərd aʊt/",
-   "vi": "bị lọc bỏ",
-   "explain": "Bị loại khỏi kết quả vì không thỏa điều kiện.",
-   "example": "Test accounts are filtered out before we calculate the totals.",
-   "exampleVi": "Các tài khoản test được lọc bỏ trước khi tụi mình tính tổng.",
+   "vi": "bị lọc mất, bị loại ra",
+   "explain": "\"Filter out\" là loại bỏ những thứ không thỏa điều kiện; dùng cả trong dữ liệu lẫn đời thường.",
+   "example": "Customers without orders have no date, so those rows get filtered out.",
+   "exampleVi": "Khách không có đơn thì ngày là null, nên các dòng đó bị lọc mất.",
    "collocations": [
+    "filter out noise",
     "get filtered out",
-    "filter out duplicates",
-    "filtered out by mistake"
+    "filter out spam"
    ]
   },
   {
    "w": "inner join",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈɪnər dʒɔɪn/",
-   "vi": "inner join (chỉ lấy các dòng khớp ở cả hai bảng)",
-   "explain": "Kiểu join chỉ trả về các dòng có dữ liệu khớp ở cả hai bảng.",
-   "example": "An inner join drops every product that has never been sold.",
-   "exampleVi": "Một inner join sẽ bỏ mất mọi sản phẩm chưa từng được bán.",
+   "vi": "inner join, phép join chỉ giữ dòng khớp ở cả hai bảng",
+   "explain": "Khác LEFT JOIN: dòng không có bản ghi tương ứng ở bảng kia sẽ bị bỏ.",
+   "example": "So the WHERE clause basically turns it back into an inner join?",
+   "exampleVi": "Vậy là mệnh đề WHERE về cơ bản biến nó trở lại thành inner join?",
    "collocations": [
-    "use an inner join",
-    "an inner join on user ID",
-    "switch to an inner join"
+    "inner join",
+    "left join",
+    "outer join"
    ]
   },
   {
    "w": "while you're at it",
    "pos": "expression",
    "ipa": "/waɪl jʊr ˈæt ɪt/",
-   "vi": "nhân tiện, tiện thể",
-   "explain": "Dùng khi nhờ ai làm thêm một việc liên quan trong lúc họ đang làm việc khác.",
-   "example": "While you're at it, could you also update the README?",
-   "exampleVi": "Nhân tiện, bạn cập nhật luôn file README được không?",
+   "vi": "nhân tiện (đang làm việc đó thì)",
+   "explain": "Dùng để nhờ thêm một việc liên quan khi người kia đang làm sẵn việc gì đó.",
+   "example": "While you're at it, there's a second problem.",
+   "exampleVi": "Nhân tiện thì còn vấn đề thứ hai.",
    "collocations": [
-    "while you're at it, could you...",
-    "and while I'm at it",
-    "fix it while you're at it"
+    "while you're at it",
+    "while I'm at it",
+    "since you're there"
    ]
   },
   {
-   "w": "multiplies",
-   "pos": "verb",
-   "ipa": "/ˈmʌltɪplaɪz/",
-   "vi": "nhân lên, làm tăng gấp nhiều lần",
-   "explain": "Làm số lượng tăng lên nhiều lần.",
-   "example": "Each extra retry multiplies the load on the payment service.",
-   "exampleVi": "Mỗi lần retry thêm lại nhân tải lên dịch vụ thanh toán.",
+   "w": "let me guess",
+   "pos": "expression",
+   "ipa": "/ˌlet mi ˈɡes/",
+   "vi": "để mình đoán nhé",
+   "explain": "Nói trước khi đưa ra phỏng đoán, thường khi đã đoán được nguyên nhân quen thuộc.",
+   "example": "Let me guess.",
+   "exampleVi": "Để em đoán nhé.",
    "collocations": [
-    "multiply the rows",
-    "multiply the cost",
-    "multiply by two"
+    "let me guess",
+    "let me check",
+    "let me think"
    ]
   },
   {
    "w": "add up",
    "pos": "phrasal verb",
-   "ipa": "/æd ˈʌp/",
-   "vi": "cộng lại",
-   "explain": "Cộng các con số lại với nhau để ra tổng.",
-   "example": "Can you add up the hours we spent on this bug?",
-   "exampleVi": "Bạn cộng lại số giờ tụi mình đã bỏ ra cho bug này được không?",
+   "ipa": "/ˌæd ˈʌp/",
+   "vi": "cộng tổng lại",
+   "explain": "\"Add up\" là cộng các số lại; \"it doesn't add up\" lại có nghĩa là không hợp lý.",
+   "example": "I'll add up the payments for each order in a subquery first, then join that.",
+   "exampleVi": "Em sẽ cộng tổng các khoản thanh toán của từng đơn trong một subquery trước, rồi mới join.",
    "collocations": [
     "add up the numbers",
-    "add up the costs",
+    "it adds up",
     "it doesn't add up"
    ]
   },
   {
-   "w": "subquery",
-   "pos": "noun",
-   "ipa": "/ˈsʌbkwɪri/",
-   "vi": "truy vấn con",
-   "explain": "Một câu query nằm bên trong một câu query khác.",
-   "example": "The subquery finds the latest login for each user.",
-   "exampleVi": "Subquery đó tìm lần đăng nhập gần nhất của từng người dùng.",
-   "collocations": [
-    "write a subquery",
-    "join a subquery",
-    "a correlated subquery"
-   ]
-  },
-  {
-   "w": "duplicates",
-   "pos": "noun (plural)",
-   "ipa": "/ˈduːplɪkəts/",
-   "vi": "các bản trùng lặp",
-   "explain": "Những dòng hoặc mục giống hệt nhau xuất hiện nhiều lần.",
-   "example": "The import created duplicates, so some users got two emails.",
-   "exampleVi": "Lần import đó tạo ra bản trùng, nên vài người dùng nhận hai email.",
-   "collocations": [
-    "remove duplicates",
-    "check for duplicates",
-    "no duplicates"
-   ]
-  },
-  {
    "w": "by hand",
-   "pos": "adverb phrase",
+   "pos": "collocation",
    "ipa": "/baɪ ˈhænd/",
-   "vi": "bằng tay, thủ công",
-   "explain": "Tự làm trực tiếp, không dùng công cụ tự động.",
-   "example": "We used to deploy by hand, but now the pipeline does it.",
-   "exampleVi": "Trước đây tụi mình deploy bằng tay, giờ thì pipeline làm việc đó.",
+   "vi": "làm tay, tính tay (không dùng máy)",
+   "explain": "Làm thủ công để đối chiếu; đồng nghĩa \"manually\".",
+   "example": "I'll check a few customers by hand, and add a test with a split payment and a customer with no orders.",
+   "exampleVi": "Em sẽ tự tính tay cho vài khách hàng, và thêm một test có đơn thanh toán làm hai phần và một khách không có đơn nào.",
    "collocations": [
     "check by hand",
     "do it by hand",
-    "calculated by hand"
+    "written by hand"
    ]
   }
  ],

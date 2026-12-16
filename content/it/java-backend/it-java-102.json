@@ -141,129 +141,227 @@
  ],
  "vocab": [
   {
-   "w": "bottleneck",
-   "pos": "noun",
-   "ipa": "/ˈbɑːtlnek/",
-   "vi": "nút thắt cổ chai",
-   "explain": "Chỗ chậm nhất trong hệ thống, giới hạn tốc độ của cả hệ thống.",
-   "example": "Adding more servers won't help if the database is the bottleneck.",
-   "exampleVi": "Thêm server cũng chẳng giúp gì nếu database là nút thắt cổ chai.",
-   "collocations": [
-    "the real bottleneck",
-    "remove a bottleneck",
-    "become a bottleneck"
-   ]
-  },
-  {
    "w": "throughput",
    "pos": "noun",
    "ipa": "/ˈθruːpʊt/",
-   "vi": "throughput, lượng xử lý trên một đơn vị thời gian",
-   "explain": "Số request hay tác vụ hệ thống xử lý được trong một khoảng thời gian.",
-   "example": "After the fix, throughput went from two hundred to five hundred requests per second.",
-   "exampleVi": "Sau khi sửa, throughput tăng từ hai trăm lên năm trăm request mỗi giây.",
+   "vi": "throughput (lượng xử lý trong một đơn vị thời gian)",
+   "explain": "Số request hay tác vụ hệ thống xử lý được mỗi giây; khác với latency là thời gian cho một request.",
+   "example": "Since we switched the reporting service to virtual threads on Monday, throughput has dropped by about thirty percent.",
+   "exampleVi": "Từ hôm thứ Hai chuyển reporting service sang virtual thread, throughput giảm khoảng ba mươi phần trăm.",
    "collocations": [
-    "increase throughput",
-    "throughput drops",
-    "peak throughput"
+    "high throughput",
+    "throughput dropped",
+    "throughput and latency"
+   ]
+  },
+  {
+   "w": "opposite",
+   "pos": "noun",
+   "ipa": "/ˈɑːpəzɪt/",
+   "vi": "điều ngược lại",
+   "explain": "\"The opposite of\" là trái ngược hẳn với; cũng là tính từ và giới từ \"đối diện\".",
+   "example": "That's the opposite of what we expected.",
+   "exampleVi": "Ngược hẳn với điều tụi mình kỳ vọng.",
+   "collocations": [
+    "the opposite of",
+    "exactly the opposite",
+    "the opposite effect"
+   ]
+  },
+  {
+   "w": "bottleneck",
+   "pos": "noun",
+   "ipa": "/ˈbɑːtəlnek/",
+   "vi": "nút thắt cổ chai",
+   "explain": "Thành phần chậm nhất giới hạn hiệu năng cả hệ thống; nghĩa gốc là cổ chai.",
+   "example": "I'm not sure that's the bottleneck.",
+   "exampleVi": "Mình không chắc đó là nút thắt.",
+   "collocations": [
+    "find the bottleneck",
+    "a performance bottleneck",
+    "remove a bottleneck"
+   ]
+  },
+  {
+   "w": "restart",
+   "pos": "verb",
+   "ipa": "/riˈstɑːrt/",
+   "vi": "khởi động lại",
+   "explain": "Tắt và chạy lại một tiến trình, pod hay máy; danh từ cũng là \"restart\".",
+   "example": "Let me restart one pod with pinned thread tracing turned on.",
+   "exampleVi": "Để mình restart một pod với chế độ trace pinned thread.",
+   "collocations": [
+    "restart the pod",
+    "a rolling restart",
+    "restart the service"
+   ]
+  },
+  {
+   "w": "wrap",
+   "pos": "verb",
+   "ipa": "/ræp/",
+   "vi": "bọc, bao quanh",
+   "explain": "Trong code là đặt một lời gọi vào trong khối khác (lock, try, transaction); \"wrapper\" là lớp bọc.",
+   "example": "Okay, it turns out the old report cache wraps every JDBC call in a synchronized block, so each query pins its carrier.",
+   "exampleVi": "Rồi, hóa ra cái report cache cũ bọc mọi lời gọi JDBC trong một khối synchronized, nên mỗi query đều ghim chặt carrier của nó.",
+   "collocations": [
+    "wrap in a try block",
+    "a wrapper class",
+    "wrap up"
+   ]
+  },
+  {
+   "w": "unmount",
+   "pos": "verb",
+   "ipa": "/ʌnˈmaʊnt/",
+   "vi": "unmount (nhả carrier thread)",
+   "explain": "Virtual thread tạm rời khỏi carrier thread khi chặn chờ, để carrier chạy thread khác; nghĩa thường là tháo ổ đĩa.",
+   "example": "On Java 21, a virtual thread can't unmount while it's holding a monitor, or even waiting for one.",
+   "exampleVi": "Trên Java 21, virtual thread không thể unmount khi đang giữ monitor, thậm chí cả khi đang chờ lấy monitor.",
+   "collocations": [
+    "mount and unmount",
+    "unmount a drive",
+    "unmount from the carrier"
+   ]
+  },
+  {
+   "w": "cheap",
+   "pos": "adjective",
+   "ipa": "/tʃiːp/",
+   "vi": "rẻ, tốn ít tài nguyên",
+   "explain": "Trong kỹ thuật là tốn ít bộ nhớ, CPU hay thời gian; với hàng hóa là rẻ tiền.",
+   "example": "Threads are cheap now, connections aren't.",
+   "exampleVi": "Giờ thread thì rẻ, còn connection thì không.",
+   "collocations": [
+    "cheap to create",
+    "cheap and fast",
+    "not cheap"
+   ]
+  },
+  {
+   "w": "lower",
+   "pos": "verb",
+   "ipa": "/ˈloʊər/",
+   "vi": "giảm, hạ xuống",
+   "explain": "Động từ \"lower\" là hạ giá trị (timeout, giá, giọng); ngược với \"raise\".",
+   "example": "Then let's lower Hikari's connection timeout from thirty seconds to five, so requests fail fast instead of queueing forever.",
+   "exampleVi": "Vậy mình giảm connection timeout của Hikari từ ba mươi giây xuống năm giây, để request fail nhanh thay vì xếp hàng mãi.",
+   "collocations": [
+    "lower the timeout",
+    "lower the price",
+    "lower your voice"
+   ]
+  },
+  {
+   "w": "my first guess",
+   "pos": "sentence pattern",
+   "ipa": "/maɪ fɜːrst ɡes/",
+   "vi": "mình đoán đầu tiên là",
+   "explain": "Đưa ra giả thuyết ban đầu một cách khiêm tốn, sẵn sàng bị sửa.",
+   "example": "My first guess is the database, since every report runs three or four heavy queries.",
+   "exampleVi": "Mình đoán đầu tiên là do database, vì báo cáo nào cũng chạy ba bốn query nặng.",
+   "collocations": [
+    "my best guess",
+    "at a guess",
+    "my gut feeling is"
+   ]
+  },
+  {
+   "w": "go ahead",
+   "pos": "response",
+   "ipa": "/ɡoʊ əˈhed/",
+   "vi": "cứ làm đi",
+   "explain": "Cho phép hoặc khuyến khích ai làm việc họ vừa đề nghị.",
+   "example": "Go ahead.",
+   "exampleVi": "Cứ làm đi.",
+   "collocations": [
+    "go ahead and merge",
+    "get the go-ahead",
+    "please go ahead"
+   ]
+  },
+  {
+   "w": "keep an eye on",
+   "pos": "idiom",
+   "ipa": "/kiːp ən aɪ ɑːn/",
+   "vi": "để mắt tới, theo dõi",
+   "explain": "Theo dõi thứ gì đó trong lúc chờ, để phát hiện vấn đề kịp thời.",
+   "example": "I'll keep an eye on the error rate while it restarts.",
+   "exampleVi": "Mình sẽ để mắt tới tỉ lệ lỗi trong lúc nó restart.",
+   "collocations": [
+    "keep an eye on the logs",
+    "keep an eye out for",
+    "watch closely"
    ]
   },
   {
    "w": "it turns out",
-   "pos": "phrase",
-   "ipa": "/ɪt ˈtɜːrnz ˈaʊt/",
+   "pos": "sentence pattern",
+   "ipa": "/ɪt tɜːrnz aʊt/",
    "vi": "hóa ra là",
-   "explain": "Dùng khi kể một điều mới phát hiện, thường khác với điều mình tưởng.",
-   "example": "It turns out the test was failing because of the time zone.",
-   "exampleVi": "Hóa ra test fail là do múi giờ.",
+   "explain": "Dẫn vào phát hiện bất ngờ sau khi kiểm tra; quá khứ là \"it turned out\".",
+   "example": "Okay, it turns out the old report cache wraps every JDBC call in a synchronized block, so each query pins its carrier.",
+   "exampleVi": "Rồi, hóa ra cái report cache cũ bọc mọi lời gọi JDBC trong một khối synchronized, nên mỗi query đều ghim chặt carrier của nó.",
    "collocations": [
-    "it turns out that",
+    "it turned out that",
     "as it turns out",
-    "turned out to be"
+    "turns out it was"
    ]
   },
   {
-   "w": "pin",
-   "pos": "verb",
-   "ipa": "/pɪn/",
-   "vi": "ghim chặt (virtual thread vào carrier thread)",
-   "explain": "Khi bị pin, virtual thread không rời được carrier thread trong lúc chờ, làm carrier bị chiếm.",
-   "example": "Long blocking calls inside synchronized blocks pin the carrier thread on Java 21.",
-   "exampleVi": "Trên Java 21, các lời gọi chặn lâu trong khối synchronized sẽ ghim chặt carrier thread.",
+   "w": "pretty much",
+   "pos": "response",
+   "ipa": "/ˈprɪti mʌtʃ/",
+   "vi": "gần như vậy",
+   "explain": "Đồng ý nhưng chừa chỗ cho chi tiết nhỏ khác; \"pretty much\" cũng có nghĩa là hầu như.",
+   "example": "Pretty much.",
+   "exampleVi": "Gần như vậy.",
    "collocations": [
-    "pin a carrier thread",
-    "get pinned",
-    "avoid pinning"
+    "pretty much done",
+    "pretty much the same",
+    "more or less"
    ]
   },
   {
-   "w": "Wouldn't that",
+   "w": "in the first place",
    "pos": "phrase",
-   "ipa": "/ˈwʊdnt ðæt/",
-   "vi": "chẳng phải làm vậy sẽ ... sao?",
-   "explain": "Cách phản biện nhẹ nhàng, nêu ra một hậu quả có thể xảy ra của đề xuất.",
-   "example": "Wouldn't that make the build even slower?",
-   "exampleVi": "Chẳng phải làm vậy sẽ khiến build còn chậm hơn sao?",
+   "ipa": "/ɪn ðə fɜːrst pleɪs/",
+   "vi": "ngay từ đầu",
+   "explain": "Hỏi về lý do gốc của một việc; khác với \"firstly\" (thứ nhất) khi liệt kê.",
+   "example": "Why is the lock around the query in the first place?",
+   "exampleVi": "Mà sao ngay từ đầu lock lại bọc quanh query?",
    "collocations": [
-    "wouldn't that break",
-    "wouldn't that mean",
-    "wouldn't it be simpler"
-   ]
-  },
-  {
-   "w": "That makes sense",
-   "pos": "phrase",
-   "ipa": "/ðæt ˈmeɪks ˈsens/",
-   "vi": "hợp lý đấy",
-   "explain": "Đồng ý vì thấy lời giải thích có lý.",
-   "example": "That makes sense. I'll change the default to false.",
-   "exampleVi": "Hợp lý đấy. Mình sẽ đổi giá trị mặc định thành false.",
-   "collocations": [
-    "makes sense to me",
-    "it makes sense to",
-    "doesn't make sense"
+    "why ... in the first place?",
+    "never should have in the first place",
+    "from the start"
    ]
   },
   {
    "w": "fail fast",
-   "pos": "verb phrase",
-   "ipa": "/ˌfeɪl ˈfæst/",
+   "pos": "collocation",
+   "ipa": "/feɪl fæst/",
    "vi": "fail nhanh, báo lỗi sớm",
-   "explain": "Báo lỗi ngay khi biết không làm được, thay vì để người dùng chờ lâu.",
-   "example": "The client should fail fast when the payment service is down.",
-   "exampleVi": "Client nên báo lỗi ngay khi payment service bị sập.",
+   "explain": "Nguyên tắc thiết kế: báo lỗi ngay thay vì chờ mãi hay chạy tiếp ở trạng thái sai.",
+   "example": "Then let's lower Hikari's connection timeout from thirty seconds to five, so requests fail fast instead of queueing forever.",
+   "exampleVi": "Vậy mình giảm connection timeout của Hikari từ ba mươi giây xuống năm giây, để request fail nhanh thay vì xếp hàng mãi.",
    "collocations": [
-    "fail fast instead of",
-    "fail-fast behavior",
-    "fail fast and retry"
+    "fail-fast design",
+    "fail fast, recover fast",
+    "fail early"
    ]
   },
   {
-   "w": "Let's measure before we change",
-   "pos": "phrase",
-   "ipa": "/lets ˈmeʒər bɪˈfɔːr wi ˈtʃeɪndʒ/",
-   "vi": "đo trước rồi hãy thay đổi",
-   "explain": "Nhắc cả nhóm dựa vào số liệu, không đổi cấu hình theo cảm tính.",
-   "example": "Let's measure before we change the cache size; it might not matter.",
-   "exampleVi": "Mình đo trước rồi hãy đổi kích thước cache, có khi nó chẳng ảnh hưởng gì.",
+   "w": "while I'm in there",
+   "pos": "expression",
+   "ipa": "/waɪl aɪm ɪn ðer/",
+   "vi": "tiện tay đang sửa chỗ đó",
+   "explain": "Đề nghị làm thêm việc khác khi đang chỉnh một phần code hay cấu hình; cẩn thận vì dễ gộp nhiều thay đổi.",
+   "example": "Should I raise the pool to fifty while I'm in there?",
+   "exampleVi": "Tiện tay mình tăng pool lên năm mươi luôn nhé?",
    "collocations": [
-    "measure first",
-    "measure the impact",
-    "before and after numbers"
-   ]
-  },
-  {
-   "w": "next steps",
-   "pos": "noun phrase",
-   "ipa": "/ˈnekst ˈsteps/",
-   "vi": "các bước tiếp theo",
-   "explain": "Những việc cụ thể sẽ làm sau khi đã thống nhất.",
-   "example": "The next steps are a design review and a small prototype.",
-   "exampleVi": "Các bước tiếp theo là review thiết kế và làm một prototype nhỏ.",
-   "collocations": [
-    "agree on next steps",
-    "clear next steps",
-    "list the next steps"
+    "while you're at it",
+    "while I'm at it",
+    "scope creep"
    ]
   }
  ],

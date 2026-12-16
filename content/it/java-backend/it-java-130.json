@@ -123,69 +123,69 @@
  ],
  "vocab": [
   {
-   "w": "It's not our fault, but it's our problem",
-   "pos": "sentence pattern",
-   "ipa": "/ɪts ˈnɑːt ˈaʊər fɔːlt bət ɪts ˈaʊər ˈprɑːbləm/",
-   "vi": "không phải lỗi của mình, nhưng là vấn đề của mình",
-   "explain": "Câu nhận trách nhiệm xử lý một vấn đề dù nguyên nhân đến từ bên ngoài.",
-   "example": "The supplier sent the wrong labels. It's not our fault, but it's our problem.",
-   "exampleVi": "Nhà cung cấp gửi sai nhãn. Không phải lỗi của mình, nhưng là vấn đề của mình.",
+   "w": "suite",
+   "pos": "noun",
+   "ipa": "/swiːt/",
+   "vi": "bộ (test)",
+   "explain": "\"Test suite\" là tập hợp các test chạy cùng nhau; đọc giống \"sweet\", khác \"suit\" /suːt/.",
+   "example": "Ben, the integration suite failed again.",
+   "exampleVi": "Ben, bộ integration test lại fail nữa rồi.",
    "collocations": [
-    "take ownership",
-    "not our fault",
-    "deal with it ourselves"
+    "test suite",
+    "integration suite",
+    "run the suite"
    ]
   },
   {
-   "w": "Can we live with it for now",
-   "pos": "question",
-   "ipa": "/kæn wi ˈlɪv wɪð ɪt fər ˈnaʊ/",
-   "vi": "trước mắt mình chịu được không?",
-   "explain": "Hỏi xem có thể tạm chấp nhận một vấn đề và xử lý sau không.",
-   "example": "The report is a bit slow. Can we live with it for now?",
-   "exampleVi": "Báo cáo hơi chậm. Trước mắt mình chịu được không?",
+   "w": "sandbox",
+   "pos": "noun",
+   "ipa": "/ˈsændbɑːks/",
+   "vi": "sandbox, môi trường thử nghiệm",
+   "explain": "Môi trường tách biệt để thử mà không ảnh hưởng hệ thống thật; nghĩa đen là \"hố cát cho trẻ chơi\".",
+   "example": "Same eleven tests, and they all call the shipping partner's sandbox.",
+   "exampleVi": "Vẫn mười một test đó, và tất cả đều gọi sang sandbox của đối tác vận chuyển.",
    "collocations": [
-    "live with it",
-    "learn to live with",
-    "live with the risk"
+    "partner sandbox",
+    "sandbox environment",
+    "test in a sandbox"
    ]
   },
   {
-   "w": "turned out to be",
-   "pos": "verb phrase",
-   "ipa": "/ˈtɜːrnd aʊt tə bi/",
-   "vi": "hóa ra là",
-   "explain": "Dùng khi sự thật được phát hiện khác với điều mình nghĩ ban đầu.",
-   "example": "The slow page turned out to be a missing index.",
-   "exampleVi": "Trang chậm hóa ra là do thiếu index.",
+   "w": "blocked",
+   "pos": "adjective",
+   "ipa": "/blɑːkt/",
+   "vi": "bị chặn, bị kẹt",
+   "explain": "Công việc không tiến được vì phụ thuộc thứ khác; trong stand-up hay nói \"I'm blocked on...\".",
+   "example": "Yes, and the release is blocked until it comes back.",
+   "exampleVi": "Đúng, và bản release bị chặn tới khi nó chạy lại.",
    "collocations": [
-    "it turned out that",
-    "turn out to be wrong",
-    "as it turned out"
+    "blocked on",
+    "a blocker",
+    "unblock someone"
    ]
   },
   {
-   "w": "What if we",
-   "pos": "sentence pattern",
-   "ipa": "/ˈwʌt ɪf wi/",
-   "vi": "hay là mình...",
-   "explain": "Mẫu câu để đưa ra một ý tưởng một cách nhẹ nhàng.",
-   "example": "What if we move the standup to ten?",
-   "exampleVi": "Hay là mình dời buổi standup sang mười giờ?",
+   "w": "stub",
+   "pos": "verb",
+   "ipa": "/stʌb/",
+   "vi": "stub, giả lập một API/dependency để test",
+   "explain": "Thay dịch vụ thật bằng bản giả trả về response cố định; danh từ \"a stub\".",
+   "example": "What if we stub their API instead?",
+   "exampleVi": "Hay là mình stub API của họ?",
    "collocations": [
-    "what if we tried",
-    "how about",
-    "why don't we"
+    "stub an API",
+    "stub files",
+    "mock and stub"
    ]
   },
   {
-   "w": "going stale",
-   "pos": "verb phrase",
-   "ipa": "/ˌɡoʊɪŋ ˈsteɪl/",
-   "vi": "bị cũ, lỗi thời",
-   "explain": "Dữ liệu hoặc tài liệu không còn đúng với thực tế vì không được cập nhật.",
-   "example": "Our setup guide keeps going stale because nobody owns it.",
-   "exampleVi": "Hướng dẫn cài đặt của mình cứ bị cũ vì không ai phụ trách.",
+   "w": "stale",
+   "pos": "adjective",
+   "ipa": "/steɪl/",
+   "vi": "cũ, lỗi thời (không còn khớp thực tế)",
+   "explain": "Dữ liệu, cache, stub không cập nhật nữa; nghĩa gốc là đồ ăn \"ôi, cũ\".",
+   "example": "My worry is the stubs going stale.",
+   "exampleVi": "Mình lo là stub bị cũ.",
    "collocations": [
     "go stale",
     "stale data",
@@ -193,59 +193,157 @@
    ]
   },
   {
-   "w": "weak spot",
-   "pos": "noun phrase",
-   "ipa": "/ˈwiːk ˌspɑːt/",
-   "vi": "điểm yếu",
-   "explain": "Phần dễ có vấn đề nhất của một kế hoạch hoặc hệ thống.",
-   "example": "Manual configuration is the weak spot in our deploy process.",
-   "exampleVi": "Cấu hình thủ công là điểm yếu trong quy trình deploy của mình.",
+   "w": "gate",
+   "pos": "noun",
+   "ipa": "/ɡeɪt/",
+   "vi": "cổng chặn",
+   "explain": "Trong CI/CD, \"quality gate\" là bước phải qua mới được release; nghĩa thường là \"cổng\".",
+   "example": "It's a warning, not a gate.",
+   "exampleVi": "Nó là cảnh báo, không phải cổng chặn.",
    "collocations": [
-    "find the weak spot",
-    "a weak spot in the plan",
-    "cover the weak spots"
+    "quality gate",
+    "release gate",
+    "gate the release"
    ]
   },
   {
-   "w": "Let's not block the release on this",
+   "w": "delay",
+   "pos": "verb",
+   "ipa": "/dɪˈleɪ/",
+   "vi": "làm chậm lại, trì hoãn",
+   "explain": "Ở đây là cố ý cho response trả về chậm để test timeout; cũng là danh từ \"sự chậm trễ\".",
+   "example": "WireMock can delay a response or reset the connection, so we can finally test our retry logic properly.",
+   "exampleVi": "WireMock có thể làm response chậm lại hoặc ngắt kết nối, nên cuối cùng mình cũng test được logic retry cho đàng hoàng.",
+   "collocations": [
+    "delay a response",
+    "without delay",
+    "a short delay"
+   ]
+  },
+  {
+   "w": "properly",
+   "pos": "adverb",
+   "ipa": "/ˈprɑːpərli/",
+   "vi": "đàng hoàng, đúng cách",
+   "explain": "Làm cho đúng và đủ, không làm qua loa.",
+   "example": "WireMock can delay a response or reset the connection, so we can finally test our retry logic properly.",
+   "exampleVi": "WireMock có thể làm response chậm lại hoặc ngắt kết nối, nên cuối cùng mình cũng test được logic retry cho đàng hoàng.",
+   "collocations": [
+    "test it properly",
+    "work properly",
+    "done properly"
+   ]
+  },
+  {
+   "w": "let me guess",
+   "pos": "expression",
+   "ipa": "/let mi ɡes/",
+   "vi": "để tôi đoán nhé",
+   "explain": "Nói khi mình đã đoán được câu trả lời, thường vì chuyện lặp lại nhiều lần.",
+   "example": "Let me guess.",
+   "exampleVi": "Để mình đoán nhé.",
+   "collocations": [
+    "let me guess",
+    "I bet",
+    "don't tell me"
+   ]
+  },
+  {
+   "w": "it's not our fault, but it's our problem",
+   "pos": "expression",
+   "ipa": "/ɪts nɑːt ˈaʊər fɔːlt bʌt ɪts ˈaʊər ˈprɑːbləm/",
+   "vi": "không phải lỗi của mình, nhưng lại là vấn đề của mình",
+   "explain": "Thái độ chủ động: dù lỗi ở bên khác, mình vẫn phải giải quyết hậu quả.",
+   "example": "It's not our fault, but it's our problem.",
+   "exampleVi": "Không phải lỗi của mình, nhưng lại là vấn đề của mình.",
+   "collocations": [
+    "not our fault",
+    "take ownership",
+    "deal with it"
+   ]
+  },
+  {
+   "w": "live with it",
+   "pos": "phrasal verb",
+   "ipa": "/lɪv wɪð ɪt/",
+   "vi": "chịu đựng, chấp nhận nó",
+   "explain": "Chấp nhận một tình trạng chưa tốt trong một thời gian.",
+   "example": "Can we live with it for now, and just rerun the tests when it's back up?",
+   "exampleVi": "Trước mắt mình chịu được không, cứ chạy lại test khi nó hoạt động lại?",
+   "collocations": [
+    "live with it for now",
+    "learn to live with",
+    "can't live with"
+   ]
+  },
+  {
+   "w": "turned out to be",
+   "pos": "phrasal verb",
+   "ipa": "/tɜːrnd aʊt tə bi/",
+   "vi": "hóa ra là",
+   "explain": "Kết quả thực tế khác với điều mình nghĩ lúc đầu.",
+   "example": "Last month a test we kept rerunning turned out to be an actual bug.",
+   "exampleVi": "Tháng trước có một test mình cứ chạy lại mãi, hóa ra là bug thật.",
+   "collocations": [
+    "turned out to be",
+    "it turns out",
+    "as it turned out"
+   ]
+  },
+  {
+   "w": "my worry is",
    "pos": "sentence pattern",
-   "ipa": "/lets ˈnɑːt ˈblɑːk ðə rɪˈliːs ɑːn ðɪs/",
-   "vi": "đừng để chuyện này chặn bản release",
-   "explain": "Đề nghị không để một vấn đề nhỏ làm trễ việc phát hành.",
-   "example": "The icon is slightly off, but let's not block the release on this.",
-   "exampleVi": "Cái icon hơi lệch, nhưng đừng để chuyện này chặn bản release.",
+   "ipa": "/maɪ ˈwɜːri ɪz/",
+   "vi": "tôi lo là",
+   "explain": "Nêu mối lo ngại một cách rõ ràng nhưng không gay gắt.",
+   "example": "My worry is the stubs going stale.",
+   "exampleVi": "Mình lo là stub bị cũ.",
+   "collocations": [
+    "my worry is",
+    "my concern is",
+    "what worries me"
+   ]
+  },
+  {
+   "w": "weak spot",
+   "pos": "collocation",
+   "ipa": "/wiːk spɑːt/",
+   "vi": "điểm yếu",
+   "explain": "Chỗ dễ hỏng hoặc dễ bị tấn công trong một hệ thống, kế hoạch.",
+   "example": "True, that's the weak spot.",
+   "exampleVi": "Đúng, đó là điểm yếu.",
+   "collocations": [
+    "weak spot",
+    "weak point",
+    "blind spot"
+   ]
+  },
+  {
+   "w": "block the release",
+   "pos": "collocation",
+   "ipa": "/blɑːk ðə rɪˈliːs/",
+   "vi": "chặn bản release",
+   "explain": "Ngăn việc phát hành vì một vấn đề; \"release blocker\" là lỗi đủ nghiêm trọng để chặn.",
+   "example": "Let's not block the release on this.",
+   "exampleVi": "Đừng để chuyện này chặn bản release.",
    "collocations": [
     "block the release",
-    "a release blocker",
-    "ship it anyway"
+    "release blocker",
+    "ship anyway"
    ]
   },
   {
-   "w": "Let's keep one real check",
-   "pos": "sentence pattern",
-   "ipa": "/lets ˌkiːp wʌn ˈriːəl ˈtʃek/",
-   "vi": "mình giữ lại một bước kiểm tra thật",
-   "explain": "Đề nghị vẫn giữ một kiểm tra với hệ thống thật bên cạnh các bản giả lập.",
-   "example": "Mocks are fine for most tests, but let's keep one real check against the bank.",
-   "exampleVi": "Mock thì ổn cho hầu hết test, nhưng mình giữ lại một bước kiểm tra thật với ngân hàng.",
+   "w": "deal",
+   "pos": "response",
+   "ipa": "/diːl/",
+   "vi": "chốt",
+   "explain": "Đồng ý dứt khoát với kế hoạch hoặc thỏa thuận; thân mật.",
+   "example": "Deal.",
+   "exampleVi": "Chốt.",
    "collocations": [
-    "a real check",
-    "check against the real thing",
-    "a smoke test"
-   ]
-  },
-  {
-   "w": "next steps",
-   "pos": "noun phrase",
-   "ipa": "/ˈnekst ˌsteps/",
-   "vi": "các bước tiếp theo",
-   "explain": "Những việc cụ thể sẽ làm sau khi thống nhất.",
-   "example": "I'll send the next steps to everyone after the call.",
-   "exampleVi": "Sau cuộc gọi mình sẽ gửi các bước tiếp theo cho mọi người.",
-   "collocations": [
-    "agree on next steps",
-    "clear next steps",
-    "the next steps are"
+    "deal",
+    "it's a deal",
+    "you've got a deal"
    ]
   }
  ],

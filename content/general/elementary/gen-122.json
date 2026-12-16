@@ -122,17 +122,129 @@
  ],
  "vocab": [
   {
-   "w": "Are you new here?",
-   "pos": "question",
-   "ipa": "/ɑːr juː nuː hɪr/",
-   "vi": "bạn mới đến à?",
-   "explain": "Câu mở lời thân thiện khi gặp một người lạ ở lớp học, chỗ làm hay câu lạc bộ.",
-   "example": "Are you new here? I can show you where the lockers are.",
-   "exampleVi": "Bạn mới đến à? Mình chỉ cho bạn chỗ tủ đồ nhé.",
+   "w": "terrible",
+   "pos": "adjective",
+   "ipa": "/ˈterəbəl/",
+   "vi": "tệ, xấu kinh khủng",
+   "explain": "Mạnh hơn \"bad\"; hay dùng để tự chê vui hoặc than phiền (terrible weather).",
+   "example": "My spring rolls looked terrible!",
+   "exampleVi": "Chả giò mình cuốn trông tệ ghê!",
    "collocations": [
-    "new in town",
-    "new to the job",
-    "first time here"
+    "look terrible",
+    "feel terrible",
+    "a terrible day"
+   ]
+  },
+  {
+   "w": "pretty",
+   "pos": "adverb",
+   "ipa": "/ˈprɪti/",
+   "vi": "khá",
+   "explain": "Trạng từ đứng trước tính từ/trạng từ để nói \"khá\" (pretty near, pretty good); khác tính từ \"pretty\" = xinh.",
+   "example": "Pretty near.",
+   "exampleVi": "Khá gần.",
+   "collocations": [
+    "pretty good",
+    "pretty busy",
+    "pretty close"
+   ]
+  },
+  {
+   "w": "behind",
+   "pos": "preposition",
+   "ipa": "/bɪˈhaɪnd/",
+   "vi": "phía sau",
+   "explain": "Dùng để chỉ vị trí, hay đi với địa điểm khi chỉ đường.",
+   "example": "On Lake Road, behind the big supermarket.",
+   "exampleVi": "Ở đường Lake, phía sau siêu thị lớn.",
+   "collocations": [
+    "behind the supermarket",
+    "right behind",
+    "behind the building"
+   ]
+  },
+  {
+   "w": "sometime",
+   "pos": "adverb",
+   "ipa": "/ˈsʌmtaɪm/",
+   "vi": "hôm nào đó, lúc nào đó",
+   "explain": "Chỉ một thời điểm chưa xác định trong tương lai; viết liền, khác \"some time\" (một khoảng thời gian).",
+   "example": "We should hang out sometime and try the food there.",
+   "exampleVi": "Hôm nào mình đi chơi rồi thử đồ ăn ở đó đi.",
+   "collocations": [
+    "sometime next week",
+    "call me sometime",
+    "let's meet sometime"
+   ]
+  },
+  {
+   "w": "evening",
+   "pos": "noun",
+   "ipa": "/ˈiːvnɪŋ/",
+   "vi": "buổi tối",
+   "explain": "Khoảng từ chiều muộn đến lúc đi ngủ; dùng \"on\" khi có ngày cụ thể: on Friday evening.",
+   "example": "Are you free on Friday evening?",
+   "exampleVi": "Tối thứ Sáu bạn rảnh không?",
+   "collocations": [
+    "on Friday evening",
+    "this evening",
+    "in the evening"
+   ]
+  },
+  {
+   "w": "perfect",
+   "pos": "adjective",
+   "ipa": "/ˈpɜːrfɪkt/",
+   "vi": "quá hợp, hoàn hảo",
+   "explain": "Khi hẹn lịch, \"perfect\" nghĩa là thời gian đó rất hợp với mình.",
+   "example": "Saturday's perfect.",
+   "exampleVi": "Thứ Bảy thì quá hợp.",
+   "collocations": [
+    "that's perfect",
+    "perfect timing",
+    "perfect for me"
+   ]
+  },
+  {
+   "w": "address",
+   "pos": "noun",
+   "ipa": "/ˈædres/",
+   "vi": "địa chỉ",
+   "explain": "Người Mỹ hay nhấn âm đầu /ˈædres/ cho danh từ; động từ \"address\" (giải quyết) nhấn âm sau.",
+   "example": "I'll send you the market's address later.",
+   "exampleVi": "Lát mình gửi bạn địa chỉ chợ.",
+   "collocations": [
+    "home address",
+    "email address",
+    "send the address"
+   ]
+  },
+  {
+   "w": "by the way",
+   "pos": "expression",
+   "ipa": "/baɪ ðə weɪ/",
+   "vi": "à, nhân tiện",
+   "explain": "Dùng để thêm thông tin hoặc chuyển chủ đề, ở đây là để tự giới thiệu tên.",
+   "example": "I'm Chris, by the way.",
+   "exampleVi": "À, mình là Chris.",
+   "collocations": [
+    "by the way, I'm...",
+    "oh, by the way",
+    "BTW"
+   ]
+  },
+  {
+   "w": "No way",
+   "pos": "expression",
+   "ipa": "/noʊ ˈweɪ/",
+   "vi": "thật hả, không thể nào",
+   "explain": "Thể hiện ngạc nhiên vui vẻ; cũng có thể là lời từ chối mạnh \"không đời nào\".",
+   "example": "No way!",
+   "exampleVi": "Thật hả!",
+   "collocations": [
+    "no way, really?",
+    "no way, me too",
+    "no way!"
    ]
   },
   {
@@ -140,27 +252,27 @@
    "pos": "phrasal verb",
    "ipa": "/hæŋ ˈaʊt/",
    "vi": "đi chơi, tụ tập",
-   "explain": "Dành thời gian thoải mái bên bạn bè, không cần làm gì đặc biệt.",
-   "example": "We should hang out sometime. Do you like board games?",
-   "exampleVi": "Hôm nào mình đi chơi đi. Bạn thích board game không?",
+   "explain": "Gặp nhau chơi thoải mái, không có kế hoạch cụ thể; rất thân mật.",
+   "example": "We should hang out sometime and try the food there.",
+   "exampleVi": "Hôm nào mình đi chơi rồi thử đồ ăn ở đó đi.",
    "collocations": [
-    "hang out sometime",
     "hang out with friends",
+    "hang out sometime",
     "hang out at the mall"
    ]
   },
   {
    "w": "That sounds fun",
-   "pos": "phrase",
+   "pos": "response",
    "ipa": "/ðæt saʊndz fʌn/",
    "vi": "nghe vui đấy",
-   "explain": "Câu đáp khi đồng ý hoặc hào hứng với một lời rủ.",
-   "example": "Let's go to the beach on Sunday. — That sounds fun!",
-   "exampleVi": "Chủ nhật đi biển đi. — Nghe vui đấy!",
+   "explain": "Đáp lại lời rủ rê để tỏ ra hứng thú; mẫu \"That sounds + tính từ\".",
+   "example": "That sounds fun.",
+   "exampleVi": "Nghe vui đấy.",
    "collocations": [
     "that sounds great",
-    "sounds like fun",
-    "that sounds nice"
+    "sounds good",
+    "that sounds like fun"
    ]
   },
   {
@@ -168,83 +280,55 @@
    "pos": "sentence pattern",
    "ipa": "/ɑːr juː friː ɑːn/",
    "vi": "bạn có rảnh vào ... không?",
-   "explain": "Mẫu câu hỏi lịch của ai đó; sau on là ngày (Friday, Monday morning...).",
-   "example": "Are you free on Sunday afternoon? I need help moving.",
-   "exampleVi": "Chiều chủ nhật bạn rảnh không? Mình cần người giúp chuyển nhà.",
+   "explain": "Mẫu câu hỏi lịch hẹn; dùng \"on\" với ngày, \"at\" với giờ, \"this\" với buổi gần (this weekend).",
+   "example": "Are you free on Friday evening?",
+   "exampleVi": "Tối thứ Sáu bạn rảnh không?",
    "collocations": [
-    "are you free tonight",
-    "are you free this weekend",
-    "free on Monday"
+    "are you free tomorrow?",
+    "are you free this weekend?",
+    "are you free at six?"
    ]
   },
   {
-   "w": "Can I take a rain check",
+   "w": "take a rain check",
    "pos": "idiom",
-   "ipa": "/kən aɪ teɪk ə ˈreɪn tʃek/",
-   "vi": "để dịp khác được không?",
-   "explain": "Cách lịch sự để từ chối lời mời lần này nhưng vẫn muốn đi vào lần sau.",
-   "example": "I'm so tired tonight. Can I take a rain check on dinner?",
-   "exampleVi": "Tối nay mình mệt quá. Bữa tối để dịp khác được không?",
+   "ipa": "/teɪk ə ˈreɪn tʃek/",
+   "vi": "hẹn dịp khác",
+   "explain": "Từ chối lời mời một cách lịch sự nhưng vẫn muốn đi vào lần sau.",
+   "example": "Can I take a rain check?",
+   "exampleVi": "Để dịp khác được không?",
    "collocations": [
-    "take a rain check on",
-    "give someone a rain check",
-    "maybe next time"
-   ]
-  },
-  {
-   "w": "What's your number?",
-   "pos": "question",
-   "ipa": "/wʌts jʊr ˈnʌmbər/",
-   "vi": "số điện thoại của bạn là gì?",
-   "explain": "Cách hỏi ngắn gọn để xin số điện thoại.",
-   "example": "What's your number? I'll text you the photos.",
-   "exampleVi": "Số bạn là gì? Mình nhắn ảnh cho bạn.",
-   "collocations": [
-    "phone number",
-    "give me your number",
-    "save your number"
-   ]
-  },
-  {
-   "w": "Are you on WhatsApp?",
-   "pos": "question",
-   "ipa": "/ɑːr juː ɑːn ˈwɑːtsæp/",
-   "vi": "bạn có dùng WhatsApp không?",
-   "explain": "Hỏi ai đó có dùng một ứng dụng nhắn tin hay mạng xã hội không; dùng giới từ on.",
-   "example": "Are you on WhatsApp? It's free to call.",
-   "exampleVi": "Bạn có dùng WhatsApp không? Gọi trên đó miễn phí.",
-   "collocations": [
-    "on Facebook",
-    "on Instagram",
-    "on social media"
+    "take a rain check on dinner",
+    "can I take a rain check?",
+    "give a rain check"
    ]
   },
   {
    "w": "let me add you",
-   "pos": "phrase",
-   "ipa": "/let miː æd juː/",
-   "vi": "để mình thêm bạn",
-   "explain": "Nói khi thêm ai vào danh bạ hoặc kết bạn trên ứng dụng.",
-   "example": "Let me add you to the family group chat.",
-   "exampleVi": "Để mình thêm bạn vào nhóm chat gia đình.",
+   "pos": "expression",
+   "ipa": "/let miː ˈæd juː/",
+   "vi": "để mình thêm bạn (vào danh bạ/app)",
+   "explain": "\"Add\" ở đây là thêm ai đó làm bạn trên ứng dụng nhắn tin hoặc mạng xã hội.",
+   "example": "Okay, let me add you.",
+   "exampleVi": "Được, để mình thêm bạn nhé.",
    "collocations": [
-    "add someone on Facebook",
-    "add you to the group",
-    "add a contact"
+    "add me on WhatsApp",
+    "add someone as a friend",
+    "add your number"
    ]
   },
   {
    "w": "See you around",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/siː juː əˈraʊnd/",
    "vi": "hẹn gặp lại nhé",
-   "explain": "Lời chào tạm biệt thân mật khi chắc sẽ còn gặp lại nhưng chưa hẹn giờ cụ thể.",
-   "example": "Nice talking to you. See you around!",
-   "exampleVi": "Nói chuyện vui ghê. Hẹn gặp lại nhé!",
+   "explain": "Lời chào thân mật khi không hẹn cụ thể; \"See you + ngày\" khi đã hẹn.",
+   "example": "See you around, Chris.",
+   "exampleVi": "Hẹn gặp lại nhé, Chris.",
    "collocations": [
+    "see you Saturday",
     "see you later",
-    "see you soon",
-    "catch you later"
+    "see you soon"
    ]
   }
  ],

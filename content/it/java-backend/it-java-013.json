@@ -136,125 +136,213 @@
  ],
  "vocab": [
   {
-   "w": "crash loop",
-   "pos": "noun phrase",
-   "ipa": "/ˈkræʃ luːp/",
-   "vi": "vòng lặp crash, khởi động lại liên tục",
-   "explain": "Tình trạng ứng dụng vừa khởi động đã bị dừng rồi lại được khởi động lại, lặp đi lặp lại.",
-   "example": "A missing environment variable put the whole deployment into a crash loop.",
-   "exampleVi": "Thiếu một biến môi trường làm cả deployment rơi vào crash loop.",
-   "collocations": [
-    "stuck in a crash loop",
-    "go into a crash loop"
-   ]
-  },
-  {
    "w": "warm-up",
    "pos": "noun",
    "ipa": "/ˈwɔːrm ʌp/",
-   "vi": "bước làm nóng, nạp sẵn dữ liệu",
-   "explain": "Bước chuẩn bị chạy trước, ví dụ nạp cache, để request đầu tiên không bị chậm.",
-   "example": "The cache warm-up now runs in the background after the service starts.",
-   "exampleVi": "Bước warm-up cache giờ chạy ngầm sau khi service khởi động.",
+   "vi": "warm-up, bước nạp sẵn dữ liệu lúc khởi động",
+   "explain": "Làm \"nóng\" cache trước khi nhận request; nghĩa thể thao là \"khởi động\" trước khi tập.",
+   "example": "Yeah, I added a warm-up that loads exchange rates from the rates provider.",
+   "exampleVi": "Có, mình thêm một bước warm-up để load tỷ giá từ bên cung cấp tỷ giá.",
    "collocations": [
     "cache warm-up",
-    "run a warm-up",
-    "warm-up phase"
+    "warm up the cache",
+    "a warm-up step"
    ]
   },
   {
-   "w": "mid-startup",
-   "pos": "adverb",
-   "ipa": "/ˌmɪd ˈstɑːrtʌp/",
-   "vi": "giữa lúc đang khởi động",
-   "explain": "Xảy ra khi ứng dụng mới khởi động được một nửa.",
-   "example": "The database failover happened mid-startup, so the migration never finished.",
-   "exampleVi": "Database failover xảy ra giữa lúc khởi động, nên migration không bao giờ chạy xong.",
+   "w": "initialization",
+   "pos": "noun",
+   "ipa": "/ɪˌnɪʃələˈzeɪʃən/",
+   "vi": "khởi tạo",
+   "explain": "Việc chuẩn bị trạng thái ban đầu cho object hay ứng dụng; động từ là \"initialize\".",
+   "example": "Isn't PostConstruct exactly where initialization belongs?",
+   "exampleVi": "Không phải PostConstruct chính là chỗ để khởi tạo sao?",
    "collocations": [
-    "killed mid-startup",
-    "fail mid-startup"
+    "lazy initialization",
+    "initialization order",
+    "initialize a bean"
    ]
   },
   {
-   "w": "refusing traffic",
-   "pos": "verb phrase",
-   "ipa": "/rɪˈfjuːzɪŋ ˈtræfɪk/",
-   "vi": "từ chối nhận traffic",
-   "explain": "Trạng thái readiness của Spring Boot khi ứng dụng còn sống nhưng chưa nhận request.",
-   "example": "During the cache rebuild, the instance reports that it is refusing traffic.",
-   "exampleVi": "Trong lúc dựng lại cache, instance báo rằng nó đang từ chối nhận traffic.",
+   "w": "remote",
+   "pos": "adjective",
+   "ipa": "/rɪˈmoʊt/",
+   "vi": "remote, từ xa (qua mạng)",
+   "explain": "\"Remote call\" là gọi sang hệ thống khác qua mạng, chậm và dễ lỗi hơn gọi nội bộ; \"remote work\" là làm việc từ xa.",
+   "example": "But a remote call there blocks the whole context, and the web server isn't even listening yet.",
+   "exampleVi": "Nhưng gọi remote ở đó sẽ chặn cả context, và web server thậm chí còn chưa lắng nghe request.",
    "collocations": [
-    "start refusing traffic",
-    "stop refusing traffic"
+    "remote call",
+    "remote service",
+    "work remote"
+   ]
+  },
+  {
+   "w": "readiness",
+   "pos": "noun",
+   "ipa": "/ˈredinəs/",
+   "vi": "readiness, trạng thái sẵn sàng nhận traffic",
+   "explain": "Trong Kubernetes, readiness quyết định pod có nhận request hay không; khác liveness (pod còn sống hay không).",
+   "example": "By then the context is refreshed and the app counts as live, but readiness stays at refusing traffic until the runner finishes.",
+   "exampleVi": "Lúc đó context đã refresh xong và app được tính là live, nhưng readiness vẫn ở trạng thái refusing traffic cho tới khi runner chạy xong.",
+   "collocations": [
+    "readiness probe",
+    "readiness check",
+    "liveness probe"
    ]
   },
   {
    "w": "rollout",
    "pos": "noun",
    "ipa": "/ˈroʊlaʊt/",
-   "vi": "đợt triển khai",
-   "explain": "Quá trình đưa phiên bản mới lên môi trường chạy thật, thường theo từng bước.",
-   "example": "We paused the rollout when the error rate went up on the first two pods.",
-   "exampleVi": "Tụi mình tạm dừng đợt triển khai khi tỷ lệ lỗi tăng ở hai pod đầu tiên.",
+   "vi": "rollout, đợt triển khai",
+   "explain": "Danh từ viết liền; động từ viết rời \"roll out\".",
+   "example": "After every rollout, a pod that hangs at startup would go unnoticed for three minutes.",
+   "exampleVi": "Sau mỗi lần rollout, pod nào bị treo lúc khởi động sẽ không ai phát hiện trong suốt ba phút.",
    "collocations": [
     "a gradual rollout",
-    "pause the rollout",
-    "during the rollout"
-   ]
-  },
-  {
-   "w": "hang",
-   "pos": "verb",
-   "ipa": "/hæŋ/",
-   "vi": "bị treo",
-   "explain": "Chương trình dừng phản hồi vì đang chờ một thứ không bao giờ trả về.",
-   "example": "Without a read timeout, the client can hang for minutes on a dead connection.",
-   "exampleVi": "Không có read timeout thì client có thể bị treo nhiều phút trên một kết nối đã chết.",
-   "collocations": [
-    "hang forever",
-    "the request hangs",
-    "hang on startup"
+    "rollout plan",
+    "roll out a change"
    ]
   },
   {
    "w": "snapshot",
    "pos": "noun",
    "ipa": "/ˈsnæpʃɑːt/",
-   "vi": "bản chụp dữ liệu tại một thời điểm",
-   "explain": "Bản sao dữ liệu được lưu lại tại một thời điểm, dùng để khôi phục hoặc dự phòng.",
-   "example": "If the config server is down, the service starts from the last saved snapshot.",
-   "exampleVi": "Nếu config server sập, service sẽ khởi động từ bản snapshot được lưu gần nhất.",
+   "vi": "snapshot, bản chụp dữ liệu tại một thời điểm",
+   "explain": "Bản sao trạng thái dữ liệu để dùng lại hoặc khôi phục; nghĩa gốc là \"ảnh chụp nhanh\".",
+   "example": "If it fails, load the last snapshot from Redis and log a warning.",
+   "exampleVi": "Nếu lỗi thì load snapshot gần nhất từ Redis và ghi log cảnh báo.",
    "collocations": [
     "the last snapshot",
     "take a snapshot",
-    "load a snapshot"
+    "snapshot version"
    ]
   },
   {
-   "w": "fail fast",
-   "pos": "verb phrase",
-   "ipa": "/ˌfeɪl ˈfæst/",
-   "vi": "báo lỗi sớm và dừng ngay",
-   "explain": "Nguyên tắc dừng ngay khi gặp lỗi nghiêm trọng thay vì tiếp tục chạy với trạng thái sai.",
-   "example": "The importer should fail fast when the file header is invalid.",
-   "exampleVi": "Bộ import nên dừng ngay khi header của file không hợp lệ.",
+   "w": "flush",
+   "pos": "verb",
+   "ipa": "/flʌʃ/",
+   "vi": "flush, đẩy hết dữ liệu đang đệm ra ngoài",
+   "explain": "Ghi dữ liệu trong buffer xuống đích (file, DB, broker); nghĩa đời thường là \"giật nước\" hay \"đỏ mặt\".",
+   "example": "I also flush buffered price events in a PreDestroy method.",
+   "exampleVi": "Mình còn flush các price event đang buffer trong một method PreDestroy.",
    "collocations": [
-    "fail fast on bad config",
-    "fail fast and alert"
+    "flush the buffer",
+    "flush to disk",
+    "flush the cache"
+   ]
+  },
+  {
+   "w": "crash loop",
+   "pos": "collocation",
+   "ipa": "/ˈkræʃ luːp/",
+   "vi": "crash loop, khởi động rồi crash liên tục",
+   "explain": "Trạng thái pod cứ khởi động lại rồi chết; trong Kubernetes hiện là CrashLoopBackOff.",
+   "example": "Mark, the new pricing service build is in a crash loop on staging.",
+   "exampleVi": "Mark, bản build mới của pricing service đang bị crash loop trên staging.",
+   "collocations": [
+    "stuck in a crash loop",
+    "CrashLoopBackOff",
+    "restart loop"
+   ]
+  },
+  {
+   "w": "there's your problem",
+   "pos": "expression",
+   "ipa": "/ðerz jʊr ˈprɑːbləm/",
+   "vi": "vấn đề nằm ở đó",
+   "explain": "Câu chỉ ra ngay nguyên nhân khi vừa nghe người kia mô tả.",
+   "example": "There's your problem.",
+   "exampleVi": "Vấn đề nằm ở đó.",
+   "collocations": [
+    "there's the problem",
+    "that's your issue",
+    "found the culprit"
+   ]
+  },
+  {
+   "w": "gives up",
+   "pos": "phrasal verb",
+   "ipa": "/ɡɪvz ˈʌp/",
+   "vi": "bỏ cuộc, thôi chờ",
+   "explain": "Dạng gốc \"give up\"; ở đây là probe ngừng chờ và coi như thất bại; đời thường còn là \"bỏ (thói quen)\".",
+   "example": "The liveness probe gives up after ninety seconds, so Kubernetes decides the pod is dead and kills it mid-startup.",
+   "exampleVi": "Liveness probe bỏ cuộc sau chín mươi giây, nên Kubernetes coi như pod đã chết và kill nó ngay giữa lúc đang khởi động.",
+   "collocations": [
+    "give up after three tries",
+    "don't give up",
+    "give up smoking"
+   ]
+  },
+  {
+   "w": "live, but not ready",
+   "pos": "expression",
+   "ipa": "/laɪv bət nɑːt ˈredi/",
+   "vi": "còn sống, nhưng chưa sẵn sàng",
+   "explain": "Tóm tắt khác biệt giữa liveness và readiness: process vẫn chạy nhưng chưa nên nhận request.",
+   "example": "Live, but not ready.",
+   "exampleVi": "Còn sống, nhưng chưa sẵn sàng.",
+   "collocations": [
+    "up but not ready",
+    "live and ready",
+    "not ready yet"
+   ]
+  },
+  {
+   "w": "go unnoticed",
+   "pos": "collocation",
+   "ipa": "/ɡoʊ ʌnˈnoʊtɪst/",
+   "vi": "không ai phát hiện, bị bỏ qua",
+   "explain": "Chỉ một vấn đề tồn tại mà không ai để ý tới.",
+   "example": "After every rollout, a pod that hangs at startup would go unnoticed for three minutes.",
+   "exampleVi": "Sau mỗi lần rollout, pod nào bị treo lúc khởi động sẽ không ai phát hiện trong suốt ba phút.",
+   "collocations": [
+    "go unnoticed for days",
+    "not go unnoticed",
+    "slip through unnoticed"
+   ]
+  },
+  {
+   "w": "I'd say yes",
+   "pos": "response",
+   "ipa": "/aɪd ˌseɪ ˈjes/",
+   "vi": "mình nghĩ là có",
+   "explain": "\"I'd say…\" là cách đưa ý kiến mềm mỏng, như \"theo mình thì…\".",
+   "example": "I'd say yes.",
+   "exampleVi": "Mình nghĩ là có.",
+   "collocations": [
+    "I'd say no",
+    "I'd say so",
+    "I'd say it depends"
+   ]
+  },
+  {
+   "w": "as long as",
+   "pos": "phrase",
+   "ipa": "/æz ˈlɔːŋ æz/",
+   "vi": "miễn là",
+   "explain": "Đặt trước điều kiện cần đúng để câu chính đúng.",
+   "example": "It's fine, as long as it finishes within the shutdown grace period.",
+   "exampleVi": "Ổn, miễn là nó xong trong khoảng grace period lúc shutdown.",
+   "collocations": [
+    "as long as it works",
+    "as long as you test it",
+    "so long as"
    ]
   },
   {
    "w": "grace period",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈɡreɪs ˌpɪriəd/",
-   "vi": "khoảng thời gian ân hạn",
-   "explain": "Khoảng thời gian cho phép ứng dụng hoàn tất công việc đang dở trước khi bị dừng hẳn.",
-   "example": "Kubernetes sends a kill signal when the grace period runs out.",
-   "exampleVi": "Kubernetes gửi tín hiệu kill khi hết khoảng thời gian ân hạn.",
+   "vi": "grace period, khoảng thời gian cho phép để kết thúc",
+   "explain": "Khi shutdown, Kubernetes chờ một khoảng thời gian rồi mới kill hẳn; ngoài IT là \"thời gian ân hạn\" khi trả nợ, gia hạn.",
+   "example": "It's fine, as long as it finishes within the shutdown grace period.",
+   "exampleVi": "Ổn, miễn là nó xong trong khoảng grace period lúc shutdown.",
    "collocations": [
     "shutdown grace period",
-    "within the grace period",
-    "extend the grace period"
+    "a 30-second grace period",
+    "grace period for payment"
    ]
   }
  ],

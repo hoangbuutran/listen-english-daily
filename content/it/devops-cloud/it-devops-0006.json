@@ -141,143 +141,213 @@
  ],
  "vocab": [
   {
-   "w": "around the clock",
-   "pos": "adverb phrase",
-   "ipa": "/əˈraʊnd ðə ˈklɑːk/",
-   "vi": "suốt ngày đêm, 24/7",
-   "explain": "Liên tục cả ngày lẫn đêm, không ngừng.",
-   "example": "The support team works around the clock during the launch.",
-   "exampleVi": "Team hỗ trợ làm việc suốt ngày đêm trong đợt ra mắt.",
-   "collocations": [
-    "work around the clock",
-    "run around the clock",
-    "around-the-clock monitoring"
-   ]
-  },
-  {
-   "w": "that's on us",
-   "pos": "expression",
-   "ipa": "/ðæts ˈɑːn ʌs/",
-   "vi": "đó là lỗi của chúng tôi",
-   "explain": "Cách nhận trách nhiệm một cách thẳng thắn.",
-   "example": "The release notes were wrong, and that's on us.",
-   "exampleVi": "Release note bị sai, và đó là lỗi của tụi mình.",
-   "collocations": [
-    "that's on me",
-    "that one's on us",
-    "that's on our team"
-   ]
-  },
-  {
-   "w": "auto-shutdown",
+   "w": "estimate",
    "pos": "noun",
-   "ipa": "/ˈɔːtoʊ ˌʃʌtdaʊn/",
-   "vi": "tự động tắt theo lịch",
-   "explain": "Tính năng tự tắt máy ảo vào một giờ cố định để tiết kiệm chi phí.",
-   "example": "We turned on auto-shutdown for every test machine.",
-   "exampleVi": "Tụi mình bật tự động tắt cho tất cả máy test.",
+   "ipa": "/ˈestɪmət/",
+   "vi": "dự toán, bản ước tính",
+   "explain": "Danh từ đọc /-mət/, động từ \"estimate\" đọc /-meɪt/.",
+   "example": "Our first full month on Azure came in about forty percent above the estimate.",
+   "exampleVi": "Tháng đầu tiên chạy trọn vẹn trên Azure, chi phí cao hơn dự toán khoảng bốn mươi phần trăm.",
    "collocations": [
-    "enable auto-shutdown",
-    "an auto-shutdown schedule",
-    "auto-shutdown at night"
+    "above the estimate",
+    "cost estimate",
+    "rough estimate"
    ]
   },
   {
    "w": "ingest",
    "pos": "verb",
    "ipa": "/ɪnˈdʒest/",
-   "vi": "nạp vào, tiếp nhận (dữ liệu)",
-   "explain": "Đưa dữ liệu vào một hệ thống để lưu trữ và phân tích.",
-   "example": "The platform can ingest millions of events per minute.",
-   "exampleVi": "Nền tảng này có thể tiếp nhận hàng triệu sự kiện mỗi phút.",
+   "vi": "ingest, nạp dữ liệu vào hệ thống",
+   "explain": "Dịch vụ log/analytics tính tiền theo lượng dữ liệu được nạp vào; nghĩa gốc là nuốt, ăn vào.",
+   "example": "We send every debug line to Log Analytics, and we pay for each gigabyte we ingest.",
+   "exampleVi": "Chúng ta gửi mọi dòng log debug lên Log Analytics, và phải trả tiền cho từng gigabyte được nạp vào.",
    "collocations": [
     "ingest data",
-    "ingest logs",
-    "ingestion cost"
+    "ingestion cost",
+    "log ingestion"
+   ]
+  },
+  {
+   "w": "tier",
+   "pos": "noun",
+   "ipa": "/tɪr/",
+   "vi": "tier, gói/cấp dịch vụ",
+   "explain": "Mức cấu hình hoặc giá của dịch vụ cloud; \"move down one tier\" là hạ xuống gói rẻ hơn.",
+   "example": "We could move down one tier.",
+   "exampleVi": "Chúng ta có thể hạ xuống một tier.",
+   "collocations": [
+    "pricing tier",
+    "free tier",
+    "move down a tier"
    ]
   },
   {
    "w": "forecast",
    "pos": "noun",
    "ipa": "/ˈfɔːrkæst/",
-   "vi": "dự báo",
-   "explain": "Ước tính về con số trong tương lai dựa trên dữ liệu hiện tại.",
-   "example": "The forecast shows we'll run out of storage in March.",
-   "exampleVi": "Dự báo cho thấy tụi mình sẽ hết dung lượng lưu trữ vào tháng Ba.",
+   "vi": "bản dự báo (chi phí)",
+   "explain": "Ước tính chi phí cuối kỳ dựa trên mức dùng hiện tại; cũng là dự báo thời tiết.",
+   "example": "Daniel, could you send me a new forecast once these changes are in place?",
+   "exampleVi": "Anh Daniel, khi những thay đổi này xong anh gửi tôi bản dự báo mới được không?",
    "collocations": [
-    "a cost forecast",
-    "a forecast alert",
-    "update the forecast"
+    "cost forecast",
+    "forecast alert",
+    "weather forecast"
+   ]
+  },
+  {
+   "w": "steady",
+   "pos": "adjective",
+   "ipa": "/ˈstedi/",
+   "vi": "ổn định, đều",
+   "explain": "Tải ổn định thì hợp để mua reservation; trái nghĩa \"spiky\".",
+   "example": "They run all the time, and the load is very steady.",
+   "exampleVi": "Chúng chạy liên tục, và tải rất ổn định.",
+   "collocations": [
+    "steady load",
+    "steady growth",
+    "hold steady"
    ]
   },
   {
    "w": "reservation",
    "pos": "noun",
    "ipa": "/ˌrezərˈveɪʃən/",
-   "vi": "gói đặt trước (cam kết dùng để được giảm giá)",
-   "explain": "Cam kết dùng một tài nguyên cloud trong một hoặc ba năm để được giá rẻ hơn.",
-   "example": "A reservation only makes sense for servers that run all the time.",
-   "exampleVi": "Reservation chỉ hợp lý với những server chạy liên tục.",
+   "vi": "reservation, gói cam kết dùng dài hạn để được giảm giá",
+   "explain": "Trên cloud là cam kết 1 hoặc 3 năm đổi lấy giá rẻ; đời thường là đặt chỗ (bàn, phòng).",
+   "example": "That's a good case for a reservation.",
+   "exampleVi": "Đó là trường hợp phù hợp để mua reservation.",
    "collocations": [
+    "reserved instance",
     "buy a reservation",
-    "a one-year reservation",
-    "reservation discount"
-   ]
-  },
-  {
-   "w": "pay-as-you-go",
-   "pos": "adjective / noun",
-   "ipa": "/ˌpeɪ əz juː ˈɡoʊ/",
-   "vi": "trả theo mức sử dụng",
-   "explain": "Hình thức trả tiền theo đúng lượng tài nguyên đã dùng, không cần cam kết trước.",
-   "example": "We stayed on pay-as-you-go while the traffic was still unpredictable.",
-   "exampleVi": "Tụi mình vẫn trả theo mức dùng khi traffic còn khó đoán.",
-   "collocations": [
-    "pay-as-you-go pricing",
-    "stay on pay-as-you-go",
-    "pay-as-you-go rates"
+    "make a reservation"
    ]
   },
   {
    "w": "sizable",
    "pos": "adjective",
    "ipa": "/ˈsaɪzəbəl/",
-   "vi": "khá lớn, đáng kể",
-   "explain": "Có kích thước hoặc giá trị lớn đáng chú ý.",
-   "example": "Caching the images made a sizable difference to page speed.",
-   "exampleVi": "Cache hình ảnh đã tạo ra khác biệt đáng kể cho tốc độ trang.",
+   "vi": "đáng kể, khá lớn",
+   "explain": "Trang trọng hơn \"big\"; hay đi với discount, amount, increase.",
+   "example": "A one-year commitment gets a sizable discount compared to pay-as-you-go.",
+   "exampleVi": "Cam kết một năm thì chúng ta được giảm giá đáng kể so với trả theo mức dùng.",
    "collocations": [
     "a sizable discount",
     "a sizable amount",
-    "a sizable difference"
+    "sizable increase"
+   ]
+  },
+  {
+   "w": "gone through",
+   "pos": "phrasal verb",
+   "ipa": "/ˌɡɔːn ˈθruː/",
+   "vi": "đã xem kỹ, rà soát",
+   "explain": "\"Go through\" là đọc/kiểm tra kỹ từng mục; cũng có nghĩa là trải qua (khó khăn).",
+   "example": "I've gone through the cost analysis.",
+   "exampleVi": "Tôi đã xem kỹ phần phân tích chi phí.",
+   "collocations": [
+    "go through the report",
+    "go through the logs",
+    "go through a hard time"
+   ]
+  },
+  {
+   "w": "around the clock",
+   "pos": "idiom",
+   "ipa": "/əˌraʊnd ðə ˈklɑːk/",
+   "vi": "suốt ngày đêm, 24/7",
+   "explain": "Chạy hoặc làm việc liên tục không nghỉ.",
+   "example": "They run around the clock, weekends included, but people only use them during office hours.",
+   "exampleVi": "Chúng chạy suốt ngày đêm, kể cả cuối tuần, nhưng mọi người chỉ dùng trong giờ hành chính.",
+   "collocations": [
+    "work around the clock",
+    "run around the clock",
+    "24/7"
+   ]
+  },
+  {
+   "w": "That's on us",
+   "pos": "expression",
+   "ipa": "/ˌðæts ˈɑːn ʌs/",
+   "vi": "Lỗi đó là của bọn tôi",
+   "explain": "Cách nhận trách nhiệm thẳng thắn, chuyên nghiệp; \"that's on me\" khi là lỗi của mình.",
+   "example": "That's on us, honestly.",
+   "exampleVi": "Thật lòng mà nói, lỗi đó là của team tôi.",
+   "collocations": [
+    "that's on me",
+    "that's on us",
+    "my bad"
+   ]
+  },
+  {
+   "w": "office hours",
+   "pos": "collocation",
+   "ipa": "/ˈɔːfɪs ˌaʊərz/",
+   "vi": "giờ hành chính",
+   "explain": "Giờ làm việc thông thường; ở trường đại học \"office hours\" là giờ giảng viên tiếp sinh viên.",
+   "example": "They run around the clock, weekends included, but people only use them during office hours.",
+   "exampleVi": "Chúng chạy suốt ngày đêm, kể cả cuối tuần, nhưng mọi người chỉ dùng trong giờ hành chính.",
+   "collocations": [
+    "during office hours",
+    "outside office hours",
+    "business hours"
+   ]
+  },
+  {
+   "w": "cuts their cost",
+   "pos": "collocation",
+   "ipa": "/ˌkʌts ðer ˈkɔːst/",
+   "vi": "cắt giảm chi phí",
+   "explain": "\"Cut costs / cut the cost by…\" là cụm rất phổ biến khi bàn chuyện ngân sách.",
+   "example": "That alone cuts their cost by more than half.",
+   "exampleVi": "Chỉ riêng việc đó đã cắt hơn một nửa chi phí của chúng.",
+   "collocations": [
+    "cut costs",
+    "cut the cost by half",
+    "cost savings"
+   ]
+  },
+  {
+   "w": "pay-as-you-go",
+   "pos": "collocation",
+   "ipa": "/ˌpeɪ əz jə ˈɡoʊ/",
+   "vi": "trả theo mức dùng thực tế",
+   "explain": "Mô hình tính tiền cloud mặc định: dùng bao nhiêu trả bấy nhiêu, không cam kết.",
+   "example": "A one-year commitment gets a sizable discount compared to pay-as-you-go.",
+   "exampleVi": "Cam kết một năm thì chúng ta được giảm giá đáng kể so với trả theo mức dùng.",
+   "collocations": [
+    "pay-as-you-go pricing",
+    "on-demand",
+    "prepaid"
    ]
   },
   {
    "w": "a bigger bet",
-   "pos": "noun phrase",
-   "ipa": "/ə ˈbɪɡər bet/",
-   "vi": "một canh bạc lớn hơn, rủi ro hơn",
-   "explain": "Một lựa chọn có thể mang lại nhiều lợi hơn nhưng cũng rủi ro hơn.",
-   "example": "Rewriting the whole app is a bigger bet than fixing the slow parts.",
-   "exampleVi": "Viết lại toàn bộ app là một canh bạc lớn hơn so với sửa những phần chậm.",
+   "pos": "idiom",
+   "ipa": "/ə ˌbɪɡər ˈbet/",
+   "vi": "rủi ro lớn hơn, đặt cược lớn hơn",
+   "explain": "\"Bet\" ở đây là quyết định có rủi ro; cam kết càng lâu càng khó đổi hướng.",
+   "example": "Three years saves more, but it's a bigger bet.",
+   "exampleVi": "Ba năm thì tiết kiệm hơn, nhưng rủi ro cũng lớn hơn.",
    "collocations": [
+    "a big bet",
     "a safe bet",
-    "a bigger bet on",
     "hedge your bets"
    ]
   },
   {
-   "w": "tag",
-   "pos": "verb",
-   "ipa": "/tæɡ/",
-   "vi": "gắn nhãn",
-   "explain": "Gắn thông tin như tên team hay môi trường vào tài nguyên để dễ quản lý và tính chi phí.",
-   "example": "Please tag the new storage account with the project name.",
-   "exampleVi": "Bạn gắn tag tên dự án cho storage account mới nhé.",
+   "w": "Will do",
+   "pos": "response",
+   "ipa": "/ˌwɪl ˈduː/",
+   "vi": "Vâng, tôi sẽ làm",
+   "explain": "Câu trả lời ngắn, thân thiện khi nhận lời làm một việc được nhờ.",
+   "example": "Will do.",
+   "exampleVi": "Vâng.",
    "collocations": [
-    "tag resources",
-    "tag by team",
-    "missing tags"
+    "will do",
+    "sure thing",
+    "on it"
    ]
   }
  ],

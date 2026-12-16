@@ -132,113 +132,220 @@
  ],
  "vocab": [
   {
-   "w": "can you pass me",
-   "pos": "expression",
-   "ipa": "/kæn juː pæs miː/",
-   "vi": "đưa giúp mình… được không?",
-   "explain": "Câu nhờ ai đó đưa đồ ở gần họ cho mình, rất hay dùng trong bếp và trên bàn ăn.",
-   "example": "Can you pass me the salt, please?",
-   "exampleVi": "Bạn đưa giúp mình lọ muối được không?",
+   "w": "toast",
+   "pos": "noun",
+   "ipa": "/toʊst/",
+   "vi": "bánh mì nướng",
+   "explain": "Danh từ không đếm được: \"a slice of toast\"; \"make a toast\" lại là nâng ly chúc mừng.",
+   "example": "I can only make toast!",
+   "exampleVi": "Mình chỉ biết làm bánh mì nướng thôi!",
    "collocations": [
-    "can you pass me the...",
+    "make toast",
+    "a slice of toast",
+    "toast and eggs"
+   ]
+  },
+  {
+   "w": "break",
+   "pos": "verb",
+   "ipa": "/breɪk/",
+   "vi": "đập (trứng)",
+   "explain": "Với trứng, \"break/crack an egg\" là đập trứng; nghĩa chung là làm vỡ.",
+   "example": "Break two eggs into this bowl.",
+   "exampleVi": "Đập hai quả trứng vào cái bát này.",
+   "collocations": [
+    "break an egg",
+    "crack an egg",
+    "break a glass"
+   ]
+  },
+  {
+   "w": "bowl",
+   "pos": "noun",
+   "ipa": "/boʊl/",
+   "vi": "cái bát, tô",
+   "explain": "Phát âm /boʊl/, khác \"ball\" /bɔːl/ (quả bóng).",
+   "example": "Break two eggs into this bowl.",
+   "exampleVi": "Đập hai quả trứng vào cái bát này.",
+   "collocations": [
+    "a bowl of rice",
+    "into this bowl",
+    "soup bowl"
+   ]
+  },
+  {
+   "w": "shell",
+   "pos": "noun",
+   "ipa": "/ʃel/",
+   "vi": "vỏ (trứng)",
+   "explain": "Vỏ cứng của trứng, ốc, sò.",
+   "example": "A bit of shell fell in.",
+   "exampleVi": "Có tí vỏ rơi vào rồi.",
+   "collocations": [
+    "egg shell",
+    "a bit of shell",
+    "sea shell"
+   ]
+  },
+  {
+   "w": "pan",
+   "pos": "noun",
+   "ipa": "/pæn/",
+   "vi": "cái chảo",
+   "explain": "\"Frying pan\" là chảo rán; nồi là \"pot\".",
+   "example": "Now some oil in the pan.",
+   "exampleVi": "Giờ cho ít dầu vào chảo.",
+   "collocations": [
+    "frying pan",
+    "in the pan",
+    "hot pan"
+   ]
+  },
+  {
+   "w": "stir",
+   "pos": "verb",
+   "ipa": "/stɜːr/",
+   "vi": "đảo, khuấy",
+   "explain": "Đảo thức ăn trong chảo hoặc khuấy đồ uống; \"stir-fry\" = xào.",
+   "example": "Do you want to stir?",
+   "exampleVi": "Bạn muốn đảo không?",
+   "collocations": [
+    "stir the rice",
+    "stir well",
+    "stir-fry"
+   ]
+  },
+  {
+   "w": "salty",
+   "pos": "adjective",
+   "ipa": "/ˈsɔːlti/",
+   "vi": "mặn",
+   "explain": "Các vị khác: sweet (ngọt), sour (chua), bitter (đắng), spicy (cay).",
+   "example": "It won't be too salty.",
+   "exampleVi": "Không mặn quá đâu.",
+   "collocations": [
+    "too salty",
+    "salty food",
+    "sweet and salty"
+   ]
+  },
+  {
+   "w": "taste",
+   "pos": "verb",
+   "ipa": "/teɪst/",
+   "vi": "nếm",
+   "explain": "Động từ: nếm thử; danh từ: vị (\"a nice taste\").",
+   "example": "Let's taste it.",
+   "exampleVi": "Nếm thử đi.",
+   "collocations": [
+    "taste it",
+    "taste good",
+    "have a taste"
+   ]
+  },
+  {
+   "w": "pass me",
+   "pos": "phrase",
+   "ipa": "/ˈpæs miː/",
+   "vi": "đưa giúp mình",
+   "explain": "\"Pass me + đồ vật\" = đưa giúp mình cái gì đó (ở gần người kia).",
+   "example": "First, can you pass me the eggs?",
+   "exampleVi": "Trước tiên, bạn đưa mình mấy quả trứng được không?",
+   "collocations": [
     "pass me the salt",
+    "can you pass me",
     "pass it to me"
    ]
   },
   {
    "w": "What's next",
    "pos": "expression",
-   "ipa": "/wʌts nekst/",
-   "vi": "tiếp theo là gì?",
-   "explain": "Hỏi bước tiếp theo khi đang làm theo hướng dẫn.",
-   "example": "I finished the first page. What's next?",
-   "exampleVi": "Mình xong trang đầu rồi. Tiếp theo là gì?",
+   "ipa": "/ˌwʌts ˈnekst/",
+   "vi": "tiếp theo làm gì?",
+   "explain": "Hỏi bước tiếp theo khi làm theo hướng dẫn.",
+   "example": "What's next?",
+   "exampleVi": "Tiếp theo làm gì?",
    "collocations": [
-    "what's next",
-    "next step",
-    "what do I do next"
+    "what's next?",
+    "what do I do next?"
+   ]
+  },
+  {
+   "w": "Take it out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌteɪk ɪt ˈaʊt/",
+   "vi": "lấy ra",
+   "explain": "\"Take out\" = lấy ra khỏi; còn có nghĩa mua mang về (takeout).",
+   "example": "Take it out with a spoon.",
+   "exampleVi": "Lấy thìa vớt ra là được.",
+   "collocations": [
+    "take it out of the bowl",
+    "take out the trash"
    ]
   },
   {
    "w": "Be careful, it's hot",
    "pos": "expression",
-   "ipa": "/biː ˈkerfəl ɪts hɑːt/",
+   "ipa": "/ˌbiː ˈkerfəl ɪts ˈhɑːt/",
    "vi": "cẩn thận, nóng đấy",
-   "explain": "Câu nhắc người khác khi đồ ăn, nồi chảo hay đồ uống đang nóng.",
-   "example": "Here's your soup. Be careful, it's hot.",
-   "exampleVi": "Súp của bạn đây. Cẩn thận, nóng đấy.",
+   "explain": "Lời nhắc quen thuộc trong bếp hoặc khi đưa đồ nóng.",
+   "example": "Be careful, it's hot.",
+   "exampleVi": "Cẩn thận, nóng đấy.",
    "collocations": [
     "be careful",
-    "it's hot",
-    "careful with the pan"
+    "watch out, it's hot"
    ]
   },
   {
    "w": "smells good",
-   "pos": "verb phrase",
-   "ipa": "/smelz ɡʊd/",
-   "vi": "thơm, có mùi ngon",
-   "explain": "Dùng khi khen mùi đồ ăn đang nấu.",
-   "example": "Something smells good in the kitchen.",
-   "exampleVi": "Có gì đó trong bếp thơm quá.",
+   "pos": "collocation",
+   "ipa": "/ˌsmelz ˈɡʊd/",
+   "vi": "thơm quá",
+   "explain": "\"Smell + tính từ\": smells good/bad; tương tự \"looks good, tastes good\".",
+   "example": "Wow, it smells good already.",
+   "exampleVi": "Chà, thơm rồi đấy.",
    "collocations": [
-    "it smells good",
-    "smells great",
-    "smells delicious"
-   ]
-  },
-  {
-   "w": "let me try",
-   "pos": "expression",
-   "ipa": "/let miː traɪ/",
-   "vi": "để mình thử",
-   "explain": "Nói khi muốn tự làm thử một việc.",
-   "example": "This box is hard to open. Let me try.",
-   "exampleVi": "Cái hộp này khó mở quá. Để mình thử.",
-   "collocations": [
-    "let me try",
-    "let me see",
-    "can I try"
+    "smells delicious",
+    "tastes good",
+    "looks good"
    ]
   },
   {
    "w": "a pinch of salt",
-   "pos": "noun phrase",
-   "ipa": "/ə pɪntʃ əv sɔːlt/",
+   "pos": "collocation",
+   "ipa": "/ə ˌpɪntʃ əv ˈsɔːlt/",
    "vi": "một nhúm muối",
-   "explain": "A pinch of... là lượng rất nhỏ, vừa kẹp giữa hai ngón tay.",
-   "example": "Add a pinch of salt to the soup.",
-   "exampleVi": "Cho một nhúm muối vào súp.",
+   "explain": "Lượng nhỏ kẹp giữa hai ngón tay, hay dùng trong công thức nấu ăn.",
+   "example": "Now add a pinch of salt.",
+   "exampleVi": "Giờ cho một nhúm muối.",
    "collocations": [
-    "a pinch of salt",
     "a pinch of sugar",
+    "add a pinch",
     "a pinch of pepper"
    ]
   },
   {
    "w": "Almost done",
    "pos": "expression",
-   "ipa": "/ˈɔːlmoʊst dʌn/",
+   "ipa": "/ˌɔːlmoʊst ˈdʌn/",
    "vi": "sắp xong rồi",
-   "explain": "Nói khi một việc gần hoàn thành.",
-   "example": "Wait a minute. I'm almost done.",
-   "exampleVi": "Đợi một phút. Mình sắp xong rồi.",
+   "explain": "Nói việc gần hoàn thành; \"done\" = xong.",
+   "example": "Almost done.",
+   "exampleVi": "Sắp xong rồi.",
    "collocations": [
-    "almost done",
-    "almost ready",
-    "nearly finished"
+    "I'm almost done",
+    "all done"
    ]
   },
   {
    "w": "Not bad at all",
    "pos": "expression",
-   "ipa": "/nɑːt bæd ət ɔːl/",
-   "vi": "không tệ chút nào, khá ngon",
-   "explain": "Lời khen tự nhiên, nghĩa là tốt hơn mình nghĩ.",
-   "example": "Your first cake? Not bad at all!",
-   "exampleVi": "Bánh đầu tiên của bạn à? Không tệ chút nào!",
+   "ipa": "/ˌnɑːt ˈbæd ət ˈɔːl/",
+   "vi": "không tệ chút nào",
+   "explain": "Lời khen nhẹ nhàng, ý là khá ngon, khá tốt.",
+   "example": "Not bad at all!",
+   "exampleVi": "Không tệ chút nào!",
    "collocations": [
-    "not bad at all",
     "not bad",
     "pretty good"
    ]

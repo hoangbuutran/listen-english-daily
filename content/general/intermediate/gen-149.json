@@ -127,141 +127,211 @@
  ],
  "vocab": [
   {
-   "w": "I was wondering if",
-   "pos": "sentence starter",
-   "ipa": "/aɪ wəz ˈwʌndərɪŋ ɪf/",
-   "vi": "không biết liệu … được không",
-   "explain": "Cách mở đầu rất lịch sự khi muốn xin phép hoặc nhờ vả.",
-   "example": "I was wondering if you could help me move on Saturday.",
-   "exampleVi": "Không biết thứ Bảy bạn giúp mình chuyển nhà được không.",
+   "w": "essay",
+   "pos": "noun",
+   "ipa": "/ˈeseɪ/",
+   "vi": "bài luận",
+   "explain": "Bài viết trình bày ý kiến, lập luận về một chủ đề, thường là bài tập ở trường.",
+   "example": "It's about the history essay that's due on Friday.",
+   "exampleVi": "Dạ, em muốn hỏi về bài luận sử nộp vào thứ Sáu.",
    "collocations": [
-    "I was wondering if I could",
-    "I was just wondering",
-    "I wonder if"
+    "write an essay",
+    "a history essay",
+    "essay question"
    ]
   },
   {
-   "w": "I'm sorry to hear that",
+   "w": "due",
+   "pos": "adjective",
+   "ipa": "/duː/",
+   "vi": "đến hạn (nộp)",
+   "explain": "'Due on/by + ngày' là hạn chót phải nộp, trả hoặc xảy ra.",
+   "example": "It's about the history essay that's due on Friday.",
+   "exampleVi": "Dạ, em muốn hỏi về bài luận sử nộp vào thứ Sáu.",
+   "collocations": [
+    "due on Friday",
+    "due date",
+    "the rent is due"
+   ]
+  },
+  {
+   "w": "draft",
+   "pos": "noun",
+   "ipa": "/dræft/",
+   "vi": "bản nháp",
+   "explain": "Phiên bản đầu, chưa hoàn chỉnh của bài viết; 'first draft', 'final draft'.",
+   "example": "I have a full draft, but the conclusion still needs work.",
+   "exampleVi": "Em có bản nháp đầy đủ, nhưng phần kết luận còn phải sửa.",
+   "collocations": [
+    "a first draft",
+    "a rough draft",
+    "final draft"
+   ]
+  },
+  {
+   "w": "conclusion",
+   "pos": "noun",
+   "ipa": "/kənˈkluːʒən/",
+   "vi": "phần kết luận",
+   "explain": "Đoạn cuối của bài viết tóm tắt ý chính; cũng có nghĩa 'kết luận rút ra'.",
+   "example": "I have a full draft, but the conclusion still needs work.",
+   "exampleVi": "Em có bản nháp đầy đủ, nhưng phần kết luận còn phải sửa.",
+   "collocations": [
+    "in conclusion",
+    "reach a conclusion",
+    "write the conclusion"
+   ]
+  },
+  {
+   "w": "references",
+   "pos": "noun",
+   "ipa": "/ˈrefərənsɪz/",
+   "vi": "tài liệu tham khảo",
+   "explain": "Danh sách nguồn đã trích dẫn trong bài; trong xin việc, 'references' là người giới thiệu.",
+   "example": "And the references?",
+   "exampleVi": "Còn phần tài liệu tham khảo?",
+   "collocations": [
+    "a list of references",
+    "check your references",
+    "job references"
+   ]
+  },
+  {
+   "w": "grade",
+   "pos": "noun",
+   "ipa": "/ɡreɪd/",
+   "vi": "điểm số",
+   "explain": "Điểm của bài làm hoặc môn học; 'grade' còn có nghĩa là lớp (ở Mỹ: fifth grade).",
+   "example": "Well, the rule is that late essays lose ten percent of the grade.",
+   "exampleVi": "Ừm, quy định là bài nộp trễ bị trừ mười phần trăm số điểm.",
+   "collocations": [
+    "a good grade",
+    "get a grade",
+    "lose marks"
+   ]
+  },
+  {
+   "w": "penalty",
+   "pos": "noun",
+   "ipa": "/ˈpenəlti/",
+   "vi": "sự trừ điểm, hình phạt",
+   "explain": "Hình phạt khi vi phạm quy định, như trừ điểm, phạt tiền; trong bóng đá là phạt đền.",
+   "example": "Monday at nine is fine, with no penalty.",
+   "exampleVi": "Chín giờ sáng thứ Hai nộp cũng được, không bị trừ điểm.",
+   "collocations": [
+    "no penalty",
+    "a late penalty",
+    "pay a penalty"
+   ]
+  },
+  {
+   "w": "I was wondering if",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ wəz ˈwʌndərɪŋ ɪf/",
+   "vi": "Em muốn hỏi liệu… được không",
+   "explain": "Mở đầu lời xin phép, nhờ vả rất lịch sự; thì quá khứ làm câu mềm hơn.",
+   "example": "I was wondering if I could have a little more time.",
+   "exampleVi": "Em muốn xin thầy thêm ít thời gian được không ạ.",
+   "collocations": [
+    "I was wondering if you could",
+    "I wonder if",
+    "would you mind if"
+   ]
+  },
+  {
+   "w": "I'm sorry to hear that.",
    "pos": "response",
    "ipa": "/aɪm ˈsɑːri tə hɪr ðæt/",
-   "vi": "tôi rất tiếc khi nghe vậy",
-   "explain": "Câu đáp thể hiện cảm thông khi nghe tin không vui.",
-   "example": "You lost your job? I'm sorry to hear that.",
-   "exampleVi": "Bạn mất việc à? Mình rất tiếc khi nghe vậy.",
+   "vi": "Tôi rất tiếc khi nghe vậy.",
+   "explain": "Đáp lại khi ai đó kể tin buồn: bệnh tật, mất việc, chuyện gia đình.",
+   "example": "Oh, Phuong, I'm sorry to hear that.",
+   "exampleVi": "Ôi, Phương, thầy rất tiếc.",
    "collocations": [
-    "so sorry to hear that",
     "sorry to hear about",
-    "that's a shame"
+    "that's too bad",
+    "I hope she gets better"
    ]
   },
   {
    "w": "where are you with",
-   "pos": "question",
+   "pos": "sentence pattern",
    "ipa": "/wer ɑːr juː wɪð/",
-   "vi": "bạn làm … tới đâu rồi",
-   "explain": "Hỏi tiến độ của một việc đang làm.",
-   "example": "Where are you with the report? Is it nearly finished?",
-   "exampleVi": "Bản báo cáo bạn làm tới đâu rồi? Gần xong chưa?",
+   "vi": "… làm tới đâu rồi",
+   "explain": "Hỏi tiến độ công việc; rất hay dùng ở trường và nơi làm việc.",
+   "example": "So, where are you with the essay?",
+   "exampleVi": "Thế bài luận em làm tới đâu rồi?",
    "collocations": [
-    "where are we with",
+    "where are you with the report",
     "how far along are you",
-    "how's it going with"
+    "progress on"
    ]
   },
   {
-   "w": "I've done most of it",
-   "pos": "sentence",
-   "ipa": "/aɪv dʌn moʊst əv ɪt/",
-   "vi": "tôi làm gần xong rồi",
-   "explain": "Cho biết phần lớn công việc đã hoàn thành.",
-   "example": "Don't worry about the cleaning. I've done most of it already.",
-   "exampleVi": "Đừng lo vụ dọn dẹp. Mình làm gần xong rồi.",
+   "w": "needs work",
+   "pos": "collocation",
+   "ipa": "/niːdz wɜːrk/",
+   "vi": "cần sửa thêm",
+   "explain": "Nói một phần việc chưa tốt, còn phải chỉnh sửa; cách nhận xét nhẹ nhàng.",
+   "example": "I have a full draft, but the conclusion still needs work.",
+   "exampleVi": "Em có bản nháp đầy đủ, nhưng phần kết luận còn phải sửa.",
    "collocations": [
-    "most of the work",
-    "the hard part is done",
-    "nearly finished"
-   ]
-  },
-  {
-   "w": "would it be possible to",
-   "pos": "sentence starter",
-   "ipa": "/wʊd ɪt bi ˈpɑːsəbəl tə/",
-   "vi": "liệu có thể … được không",
-   "explain": "Cách xin phép hoặc đề nghị rất lịch sự.",
-   "example": "Would it be possible to leave work an hour early today?",
-   "exampleVi": "Liệu hôm nay em có thể về sớm một tiếng được không?",
-   "collocations": [
-    "would it be possible",
-    "is it possible to",
-    "if at all possible"
+    "still needs work",
+    "needs a bit of work",
+    "needs improving"
    ]
   },
   {
    "w": "hand it in",
    "pos": "phrasal verb",
    "ipa": "/hænd ɪt ɪn/",
-   "vi": "nộp (bài)",
-   "explain": "Đưa bài làm hay giấy tờ cho người có trách nhiệm nhận.",
-   "example": "Finish the form and hand it in at the front desk.",
-   "exampleVi": "Điền xong mẫu đơn rồi nộp ở quầy lễ tân.",
+   "vi": "nộp bài",
+   "explain": "Nộp bài tập, giấy tờ cho thầy cô hoặc cấp trên; tương đương 'submit' nhưng thân mật hơn.",
+   "example": "Would it be possible to hand it in on Monday instead?",
+   "exampleVi": "Em có thể nộp vào thứ Hai được không ạ?",
    "collocations": [
     "hand in homework",
-    "hand it in late",
-    "hand in your notice"
+    "hand in your notice",
+    "submit"
    ]
   },
   {
-   "w": "I completely understand",
-   "pos": "response",
-   "ipa": "/aɪ kəmˈpliːtli ˌʌndərˈstænd/",
-   "vi": "tôi hoàn toàn hiểu",
-   "explain": "Thể hiện mình thông cảm với hoàn cảnh hay quyết định của người khác.",
-   "example": "If you need to cancel, I completely understand.",
-   "exampleVi": "Nếu bạn cần hủy thì mình hoàn toàn hiểu.",
+   "w": "special treatment",
+   "pos": "collocation",
+   "ipa": "/ˈspeʃəl ˈtriːtmənt/",
+   "vi": "sự ưu ái",
+   "explain": "Được đối xử tốt hơn người khác; thường dùng ở dạng phủ định để tỏ ra công bằng.",
+   "example": "I don't want special treatment.",
+   "exampleVi": "Em không muốn được ưu ái đâu.",
    "collocations": [
-    "I totally understand",
-    "I understand completely",
-    "that's understandable"
+    "get special treatment",
+    "no special treatment",
+    "treat everyone equally"
    ]
   },
   {
-   "w": "family emergency",
-   "pos": "noun phrase",
-   "ipa": "/ˈfæməli ɪˈmɜːrdʒənsi/",
-   "vi": "chuyện khẩn cấp trong gia đình",
-   "explain": "Việc gấp, nghiêm trọng xảy ra với người thân.",
-   "example": "She left the office early because of a family emergency.",
-   "exampleVi": "Cô ấy về sớm vì nhà có chuyện khẩn cấp.",
-   "collocations": [
-    "a family emergency",
-    "in case of emergency",
-    "an emergency call"
-   ]
-  },
-  {
-   "w": "thank you for being so understanding",
-   "pos": "sentence",
+   "w": "Thank you for being so understanding.",
+   "pos": "expression",
    "ipa": "/θæŋk juː fər ˈbiːɪŋ soʊ ˌʌndərˈstændɪŋ/",
-   "vi": "cảm ơn anh/chị đã thông cảm",
-   "explain": "Cảm ơn người đã cảm thông và linh động với mình.",
-   "example": "I know I'm late again. Thank you for being so understanding.",
-   "exampleVi": "Em biết em lại trễ nữa. Cảm ơn chị đã thông cảm.",
+   "vi": "Cảm ơn thầy/anh/chị đã thông cảm.",
+   "explain": "Cảm ơn người đã thông cảm, chấp nhận hoàn cảnh của mình; lịch sự, dùng được với cấp trên.",
+   "example": "Thank you for being so understanding.",
+   "exampleVi": "Em cảm ơn thầy đã thông cảm cho em.",
    "collocations": [
+    "very understanding",
     "thanks for understanding",
-    "so understanding",
     "thank you for your patience"
    ]
   },
   {
    "w": "take your time",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/teɪk jʊr taɪm/",
    "vi": "cứ từ từ",
    "explain": "Bảo người khác không cần vội.",
-   "example": "There's no rush. Take your time and check everything.",
-   "exampleVi": "Không gấp đâu. Cứ từ từ kiểm tra mọi thứ.",
+   "example": "And Phuong, take your time with the conclusion.",
+   "exampleVi": "Còn nữa, Phương, cứ từ từ làm phần kết luận.",
    "collocations": [
-    "take your time with",
+    "take your time with it",
     "no rush",
     "there's no hurry"
    ]

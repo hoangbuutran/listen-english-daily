@@ -92,143 +92,181 @@
  ],
  "vocab": [
   {
-   "w": "I'm looking for",
-   "pos": "phrase",
-   "ipa": "/aɪm ˈlʊkɪŋ fɔːr/",
-   "vi": "Tôi đang tìm",
-   "explain": "Câu mở đầu khi vào cửa hàng và cần tìm một món đồ.",
-   "example": "Hi, I'm looking for a birthday gift for my mom.",
-   "exampleVi": "Chào chị, tôi đang tìm quà sinh nhật cho mẹ.",
+   "w": "jacket",
+   "pos": "noun",
+   "ipa": "/ˈdʒækɪt/",
+   "vi": "áo khoác",
+   "explain": "Áo khoác ngắn, nhẹ; áo khoác dài, dày mùa đông thường gọi là \"coat\".",
+   "example": "Hi, I'm looking for a jacket for my brother.",
+   "exampleVi": "Xin chào, tôi đang tìm một cái áo khoác cho em trai.",
    "collocations": [
-    "I'm looking for a jacket",
-    "look for",
-    "Can I help you?"
+    "a blue jacket",
+    "a leather jacket",
+    "put on a jacket"
    ]
   },
   {
-   "w": "How about this",
-   "pos": "phrase",
-   "ipa": "/haʊ əˈbaʊt ðɪs/",
-   "vi": "Cái này thì sao",
-   "explain": "Câu nhân viên gợi ý một món đồ cho khách.",
-   "example": "You want something warm? How about this sweater?",
-   "exampleVi": "Anh muốn đồ ấm à? Cái áo len này thì sao?",
+   "w": "color",
+   "pos": "noun",
+   "ipa": "/ˈkʌlər/",
+   "vi": "màu sắc",
+   "explain": "Cách viết Mỹ là \"color\", Anh là \"colour\"; hỏi \"What color…?\" không cần \"the\".",
+   "example": "What color does he like?",
+   "exampleVi": "Em trai chị thích màu gì ạ?",
    "collocations": [
-    "How about this one?",
-    "How about this color?",
-    "What about this?"
+    "What color?",
+    "favorite color",
+    "a dark color"
+   ]
+  },
+  {
+   "w": "size",
+   "pos": "noun",
+   "ipa": "/saɪz/",
+   "vi": "cỡ, kích cỡ",
+   "explain": "Dùng khi mua quần áo, giày: a smaller size, a bigger size, What size are you?",
+   "example": "Do you have a smaller size?",
+   "exampleVi": "Anh có cỡ nhỏ hơn không?",
+   "collocations": [
+    "a smaller size",
+    "the right size",
+    "What size?"
+   ]
+  },
+  {
+   "w": "medium",
+   "pos": "noun",
+   "ipa": "/ˈmiːdiəm/",
+   "vi": "cỡ vừa (cỡ M)",
+   "explain": "Các cỡ thường gặp: small, medium, large; cũng là tính từ \"vừa, trung bình\".",
+   "example": "Yes, here is a medium.",
+   "exampleVi": "Có ạ, đây là cỡ vừa.",
+   "collocations": [
+    "a medium",
+    "medium size",
+    "small, medium, large"
+   ]
+  },
+  {
+   "w": "exchange",
+   "pos": "verb",
+   "ipa": "/ɪksˈtʃeɪndʒ/",
+   "vi": "đổi (hàng)",
+   "explain": "Đổi món đã mua lấy món khác; \"return\" là trả hàng lấy lại tiền.",
+   "example": "Can he exchange it if it doesn't fit?",
+   "exampleVi": "Nếu không vừa thì em tôi đổi được không?",
+   "collocations": [
+    "exchange it for a smaller size",
+    "exchange money",
+    "return or exchange"
+   ]
+  },
+  {
+   "w": "fit",
+   "pos": "verb",
+   "ipa": "/fɪt/",
+   "vi": "vừa (kích cỡ)",
+   "explain": "Nói quần áo vừa người; \"suit\" lại là hợp, hợp phong cách.",
+   "example": "Can he exchange it if it doesn't fit?",
+   "exampleVi": "Nếu không vừa thì em tôi đổi được không?",
+   "collocations": [
+    "doesn't fit",
+    "fit well",
+    "fit perfectly"
+   ]
+  },
+  {
+   "w": "receipt",
+   "pos": "noun",
+   "ipa": "/rɪˈsiːt/",
+   "vi": "hóa đơn, biên lai",
+   "explain": "Chữ \"p\" câm, đọc /rɪˈsiːt/; cần giữ để đổi trả hàng.",
+   "example": "Please keep the receipt.",
+   "exampleVi": "Chị nhớ giữ hóa đơn nhé.",
+   "collocations": [
+    "keep the receipt",
+    "ask for a receipt",
+    "a paper receipt"
+   ]
+  },
+  {
+   "w": "I'm looking for",
+   "pos": "sentence pattern",
+   "ipa": "/aɪm ˈlʊkɪŋ fɔːr/",
+   "vi": "tôi đang tìm",
+   "explain": "Câu mở đầu khi vào cửa hàng hoặc nhờ người khác giúp tìm thứ gì.",
+   "example": "Hi, I'm looking for a jacket for my brother.",
+   "exampleVi": "Xin chào, tôi đang tìm một cái áo khoác cho em trai.",
+   "collocations": [
+    "look for a gift",
+    "I'm just looking"
    ]
   },
   {
    "w": "it looks too big",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/ɪt ˈlʊks tuː ˈbɪɡ/",
    "vi": "trông to quá",
-   "explain": "Nhận xét kích cỡ quần áo trông không vừa.",
-   "example": "I like the shirt, but it looks too big for me.",
-   "exampleVi": "Mình thích cái áo, nhưng trông to quá với mình.",
+   "explain": "Mẫu \"look + too + tính từ\" để chê nhẹ về hình thức.",
+   "example": "Nice, but it looks too big.",
+   "exampleVi": "Đẹp đấy, nhưng trông to quá.",
    "collocations": [
-    "looks too big",
-    "looks too small",
+    "too small",
+    "looks nice",
     "too long"
-   ]
-  },
-  {
-   "w": "Do you have a smaller size?",
-   "pos": "phrase",
-   "ipa": "/də juː hæv ə ˈsmɔːlər ˈsaɪz/",
-   "vi": "Anh/chị có cỡ nhỏ hơn không?",
-   "explain": "Hỏi nhân viên đổi sang cỡ khác.",
-   "example": "These shoes are too big. Do you have a smaller size?",
-   "exampleVi": "Đôi giày này to quá. Có cỡ nhỏ hơn không?",
-   "collocations": [
-    "a smaller size",
-    "a bigger size",
-    "What size are you?"
    ]
   },
   {
    "w": "try it on",
    "pos": "phrasal verb",
-   "ipa": "/ˈtraɪ ɪt ˌɑːn/",
+   "ipa": "/ˈtraɪ ɪt ˈɑːn/",
    "vi": "mặc thử",
-   "explain": "'try on' là mặc/đi thử quần áo, giày dép trước khi mua.",
-   "example": "I love this dress. Can I try it on?",
-   "exampleVi": "Mình thích cái đầm này. Mình mặc thử được không?",
+   "explain": "\"Try on\" là mặc, đội, mang thử; đại từ \"it\" phải đứng giữa \"try\" và \"on\".",
+   "example": "Do you want to try it on?",
+   "exampleVi": "Chị có muốn mặc thử không?",
    "collocations": [
-    "try it on",
-    "try on shoes",
-    "the fitting room"
+    "try on a jacket",
+    "fitting room"
    ]
   },
   {
    "w": "I'll take it",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/aɪl ˈteɪk ɪt/",
-   "vi": "Tôi lấy cái này",
-   "explain": "Câu quyết định mua món đồ đang xem.",
-   "example": "It's perfect, and it's on sale. I'll take it!",
-   "exampleVi": "Hoàn hảo, lại đang giảm giá. Tôi lấy cái này!",
+   "vi": "tôi sẽ lấy cái này",
+   "explain": "Câu chốt quyết định mua một món hàng.",
+   "example": "But I'll take it.",
+   "exampleVi": "Nhưng tôi sẽ lấy cái này.",
    "collocations": [
-    "I'll take it",
-    "I'll take two",
-    "I'll think about it"
+    "I'll take this one",
+    "I'll take two"
    ]
   },
   {
    "w": "Anything else?",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˈeniθɪŋ ˈels/",
    "vi": "Cần gì thêm không?",
-   "explain": "Câu nhân viên hỏi khách có muốn mua thêm gì không.",
-   "example": "Here's your coffee. Anything else? — No, that's all.",
-   "exampleVi": "Cà phê của anh đây. Cần gì thêm không ạ? — Không, vậy thôi.",
+   "explain": "Câu nhân viên hỏi khách có mua thêm gì không; trả lời \"No, thanks\" hoặc \"That's all\".",
+   "example": "Anything else?",
+   "exampleVi": "Chị cần gì thêm không ạ?",
    "collocations": [
-    "Anything else?",
     "That's all",
-    "Just this, thanks"
-   ]
-  },
-  {
-   "w": "if it doesn't fit",
-   "pos": "phrase",
-   "ipa": "/ɪf ɪt ˌdʌzənt ˈfɪt/",
-   "vi": "nếu không vừa",
-   "explain": "'fit' là vừa kích cỡ với người mặc.",
-   "example": "Buy it now. You can return it if it doesn't fit.",
-   "exampleVi": "Cứ mua đi. Nếu không vừa thì trả lại được.",
-   "collocations": [
-    "if it doesn't fit",
-    "It fits well",
-    "exchange it"
-   ]
-  },
-  {
-   "w": "keep the receipt",
-   "pos": "phrase",
-   "ipa": "/ˌkiːp ðə rɪˈsiːt/",
-   "vi": "giữ hóa đơn",
-   "explain": "Lời dặn giữ hóa đơn để đổi trả sau này.",
-   "example": "Please keep the receipt in case you want to return it.",
-   "exampleVi": "Nhớ giữ hóa đơn phòng khi bạn muốn trả lại.",
-   "collocations": [
-    "keep the receipt",
-    "Can I have a receipt?",
-    "a gift receipt"
+    "No, thanks"
    ]
   },
   {
    "w": "Do you take cards",
-   "pos": "phrase",
+   "pos": "sentence pattern",
    "ipa": "/də juː ˈteɪk ˈkɑːrdz/",
-   "vi": "Có nhận thẻ không",
-   "explain": "Hỏi cửa hàng có cho thanh toán bằng thẻ không.",
-   "example": "I don't have any cash. Do you take cards?",
-   "exampleVi": "Tôi không có tiền mặt. Ở đây có nhận thẻ không?",
+   "vi": "có nhận thẻ không",
+   "explain": "\"Take\" ở đây là chấp nhận hình thức thanh toán.",
+   "example": "Do you take cards here?",
+   "exampleVi": "Ở đây có nhận thẻ không?",
    "collocations": [
-    "Do you take cards?",
     "pay by card",
-    "pay in cash"
+    "pay in cash",
+    "Do you take credit cards?"
    ]
   }
  ],

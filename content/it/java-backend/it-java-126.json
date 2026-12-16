@@ -144,42 +144,157 @@
  ],
  "vocab": [
   {
-   "w": "how did we miss that",
-   "pos": "sentence pattern",
-   "ipa": "/haʊ dɪd wiː mɪs ðæt/",
-   "vi": "sao mình lại bỏ sót chuyện đó",
-   "explain": "Câu hỏi sau sự cố để tìm lỗ hổng trong giám sát hoặc quy trình, không nhằm đổ lỗi.",
-   "example": "The certificate expired on a Sunday; how did we miss that?",
-   "exampleVi": "Chứng chỉ hết hạn vào Chủ nhật; sao mình lại bỏ sót được?",
+   "w": "loyalty",
+   "pos": "noun",
+   "ipa": "/ˈlɔɪəlti/",
+   "vi": "khách hàng thân thiết (chương trình tích điểm)",
+   "explain": "\"Loyalty points\" là điểm thưởng; nghĩa gốc là \"lòng trung thành\".",
+   "example": "Support has dozens of tickets about missing loyalty points.",
+   "exampleVi": "Support đang có cả chục ticket về điểm thưởng bị thiếu.",
    "collocations": [
-    "how did we miss that",
-    "we missed it because"
+    "loyalty points",
+    "loyalty program",
+    "customer loyalty"
    ]
   },
   {
-   "w": "that doesn't add up",
-   "pos": "expression",
-   "ipa": "/ðæt ˈdʌzənt æd ʌp/",
-   "vi": "vô lý, không khớp",
-   "explain": "Một điều gì đó mâu thuẫn với những gì mình biết.",
-   "example": "Traffic is flat but the bill doubled; that doesn't add up.",
-   "exampleVi": "Traffic không đổi mà hóa đơn tăng gấp đôi; vô lý thật.",
+   "w": "resumed",
+   "pos": "verb (past)",
+   "ipa": "/rɪˈzuːmd/",
+   "vi": "chạy tiếp, tiếp tục lại",
+   "explain": "Tiếp tục sau khi tạm dừng; khác với danh từ \"résumé\" (CV).",
+   "example": "It should have resumed where it stopped.",
+   "exampleVi": "Đáng lẽ nó phải chạy tiếp từ chỗ đã dừng chứ.",
    "collocations": [
-    "that doesn't add up",
-    "it doesn't add up"
+    "resume where it stopped",
+    "resume work",
+    "pause and resume"
+   ]
+  },
+  {
+   "w": "inactive",
+   "pos": "adjective",
+   "ipa": "/ɪnˈæktɪv/",
+   "vi": "không hoạt động",
+   "explain": "Trạng thái không có member/kết nối đang chạy; với tài khoản là \"không hoạt động\".",
+   "example": "The group has to be inactive for that, so we stop the consumer first.",
+   "exampleVi": "Muốn vậy group phải không hoạt động, nên mình dừng consumer trước.",
+   "collocations": [
+    "inactive group",
+    "inactive account",
+    "become inactive"
+   ]
+  },
+  {
+   "w": "reprocess",
+   "pos": "verb",
+   "ipa": "/riːˈprɑːses/",
+   "vi": "xử lý lại",
+   "explain": "Chạy lại xử lý cho dữ liệu đã xử lý rồi; dễ gây trùng nếu không idempotent.",
+   "example": "But then we'd also reprocess everything since Tuesday morning.",
+   "exampleVi": "Nhưng vậy thì mình cũng xử lý lại mọi thứ từ sáng thứ Ba.",
+   "collocations": [
+    "reprocess events",
+    "reprocess the queue",
+    "replay and reprocess"
+   ]
+  },
+  {
+   "w": "ledger",
+   "pos": "noun",
+   "ipa": "/ˈledʒər/",
+   "vi": "sổ cái, sổ ghi",
+   "explain": "Bảng ghi lại mọi giao dịch cộng/trừ theo thứ tự; dùng trong kế toán và hệ thống điểm, ví.",
+   "example": "Minh, is the points ledger keyed by order ID?",
+   "exampleVi": "Minh, sổ điểm có dùng order ID làm khóa không?",
+   "collocations": [
+    "points ledger",
+    "general ledger",
+    "ledger entry"
+   ]
+  },
+  {
+   "w": "backfill",
+   "pos": "verb",
+   "ipa": "/ˈbækfɪl/",
+   "vi": "backfill, bổ sung dữ liệu bị thiếu cho quá khứ",
+   "explain": "Chạy lại để điền dữ liệu còn thiếu trong một khoảng thời gian đã qua; giữ nguyên tiếng Anh.",
+   "example": "I can backfill points for orders from Friday evening to Sunday morning, with the same unique key.",
+   "exampleVi": "Mình có thể backfill điểm cho các đơn từ tối thứ Sáu tới sáng Chủ nhật, dùng cùng unique key đó.",
+   "collocations": [
+    "backfill the data",
+    "run a backfill",
+    "backfill job"
+   ]
+  },
+  {
+   "w": "safeguards",
+   "pos": "noun (plural)",
+   "ipa": "/ˈseɪfɡɑːrdz/",
+   "vi": "biện pháp phòng ngừa",
+   "explain": "Cơ chế ngăn sự cố lặp lại; trang trọng hơn \"guards\".",
+   "example": "Then the safeguards: an alert when the group has no members, the reset policy changed to earliest, and seven days of retention on this topic.",
+   "exampleVi": "Vậy còn các biện pháp phòng ngừa: cảnh báo khi group không có member nào, đổi reset policy sang earliest, và retention bảy ngày cho topic này.",
+   "collocations": [
+    "add safeguards",
+    "safeguard against",
+    "proper safeguards"
+   ]
+  },
+  {
+   "w": "retention",
+   "pos": "noun",
+   "ipa": "/rɪˈtenʃən/",
+   "vi": "retention, thời gian lưu giữ dữ liệu",
+   "explain": "Với Kafka là thời gian event được giữ trước khi bị xóa; trong kinh doanh là \"giữ chân khách hàng\".",
+   "example": "Then the safeguards: an alert when the group has no members, the reset policy changed to earliest, and seven days of retention on this topic.",
+   "exampleVi": "Vậy còn các biện pháp phòng ngừa: cảnh báo khi group không có member nào, đổi reset policy sang earliest, và retention bảy ngày cho topic này.",
+   "collocations": [
+    "retention period",
+    "data retention",
+    "customer retention"
+   ]
+  },
+  {
+   "w": "where are we",
+   "pos": "sentence pattern",
+   "ipa": "/wer ɑːr wi/",
+   "vi": "tình hình tới đâu rồi",
+   "explain": "Hỏi tiến độ trong họp hoặc khi xử lý sự cố; cũng nói \"Where are we on this?\".",
+   "example": "Tom, where are we?",
+   "exampleVi": "Tom, tình hình tới đâu rồi?",
+   "collocations": [
+    "where are we on this",
+    "where do we stand",
+    "status update"
+   ]
+  },
+  {
+   "w": "how did we miss that",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ dɪd wi mɪs ðæt/",
+   "vi": "sao mình bỏ sót được chuyện đó",
+   "explain": "Câu hỏi khi xem lại sự cố, nhắm vào lỗ hổng quy trình hơn là trách ai.",
+   "example": "How did we miss that?",
+   "exampleVi": "Sao mình bỏ sót được chuyện đó?",
+   "collocations": [
+    "how did we miss that",
+    "slip through the cracks",
+    "miss an alert"
    ]
   },
   {
    "w": "out of range",
-   "pos": "adjective phrase",
+   "pos": "collocation",
    "ipa": "/aʊt əv reɪndʒ/",
-   "vi": "nằm ngoài phạm vi",
-   "explain": "Offset mà consumer muốn đọc không còn tồn tại trên broker, thường vì dữ liệu đã bị xóa theo retention.",
-   "example": "The consumer logged an offset out of range error after the topic was truncated.",
-   "exampleVi": "Consumer ghi log lỗi offset nằm ngoài phạm vi sau khi topic bị cắt bớt.",
+   "vi": "ngoài phạm vi",
+   "explain": "Giá trị vượt quá giới hạn cho phép; với Kafka là offset đã bị xóa hoặc không tồn tại.",
+   "example": "When the offset is out of range, the consumer falls back to the reset policy, and ours is set to latest.",
+   "exampleVi": "Khi offset nằm ngoài phạm vi, consumer sẽ dùng reset policy, mà của mình đang đặt là latest.",
    "collocations": [
-    "offset out of range",
-    "out of range error"
+    "out of range",
+    "index out of range",
+    "within range"
    ]
   },
   {
@@ -187,25 +302,41 @@
    "pos": "phrasal verb",
    "ipa": "/fɔːlz bæk tuː/",
    "vi": "chuyển sang dùng (phương án dự phòng)",
-   "explain": "Khi cách chính không dùng được thì hệ thống chuyển sang một cách mặc định hoặc dự phòng.",
-   "example": "If the cache is down, the service falls back to the database.",
-   "exampleVi": "Nếu cache sập, service sẽ chuyển sang đọc database.",
+   "explain": "Khi cách chính không dùng được thì dùng cách thay thế; danh từ \"fallback\".",
+   "example": "When the offset is out of range, the consumer falls back to the reset policy, and ours is set to latest.",
+   "exampleVi": "Khi offset nằm ngoài phạm vi, consumer sẽ dùng reset policy, mà của mình đang đặt là latest.",
    "collocations": [
-    "fall back to the default",
-    "a fallback"
+    "fall back to",
+    "fallback value",
+    "fall back on"
    ]
   },
   {
    "w": "first things first",
-   "pos": "expression",
+   "pos": "idiom",
    "ipa": "/fɜːrst θɪŋz fɜːrst/",
-   "vi": "việc quan trọng nhất trước",
-   "explain": "Nhấn mạnh việc cần làm ngay trước khi bàn chuyện khác.",
-   "example": "First things first: is the payment service back up?",
-   "exampleVi": "Việc đầu tiên: payment service đã chạy lại chưa?",
+   "vi": "việc đầu tiên",
+   "explain": "Nhấn mạnh việc cần làm ngay trước mọi việc khác.",
+   "example": "First things first: those two days are still there, but they're expiring by the hour.",
+   "exampleVi": "Việc đầu tiên: hai ngày đó vẫn còn, nhưng cứ mỗi giờ lại hết hạn thêm một ít.",
    "collocations": [
     "first things first",
-    "first of all"
+    "top priority",
+    "before anything else"
+   ]
+  },
+  {
+   "w": "by the hour",
+   "pos": "expression",
+   "ipa": "/baɪ ði ˈaʊər/",
+   "vi": "theo từng giờ",
+   "explain": "Diễn tả điều gì thay đổi liên tục mỗi giờ; cũng nghĩa \"tính tiền theo giờ\" (paid by the hour).",
+   "example": "First things first: those two days are still there, but they're expiring by the hour.",
+   "exampleVi": "Việc đầu tiên: hai ngày đó vẫn còn, nhưng cứ mỗi giờ lại hết hạn thêm một ít.",
+   "collocations": [
+    "by the hour",
+    "paid by the hour",
+    "by the minute"
    ]
   },
   {
@@ -213,38 +344,13 @@
    "pos": "expression",
    "ipa": "/lets nɑːt meɪk ɪt wɜːrs/",
    "vi": "đừng để mọi chuyện tệ thêm",
-   "explain": "Nhắc mọi người dừng lại kiểm tra trước khi làm một thao tác có thể gây thêm hậu quả.",
-   "example": "Let's not make it worse by restarting every broker at once.",
-   "exampleVi": "Đừng làm mọi chuyện tệ thêm bằng cách khởi động lại tất cả broker cùng lúc.",
+   "explain": "Nhắc cẩn thận khi xử lý sự cố, tránh hành động vội gây thêm hỏng.",
+   "example": "Let's not make it worse.",
+   "exampleVi": "Đừng để mọi chuyện tệ thêm.",
    "collocations": [
-    "let's not make it worse",
-    "make things worse"
-   ]
-  },
-  {
-   "w": "recover from the source",
-   "pos": "verb phrase",
-   "ipa": "/rɪˈkʌvər frəm ðə sɔːrs/",
-   "vi": "khôi phục từ nguồn gốc",
-   "explain": "Lấy lại dữ liệu bị mất từ hệ thống gốc đã tạo ra nó.",
-   "example": "The cache was wiped, but we can recover from the source database.",
-   "exampleVi": "Cache bị xóa sạch, nhưng mình có thể khôi phục từ database gốc.",
-   "collocations": [
-    "recover from the source",
-    "recover lost data"
-   ]
-  },
-  {
-   "w": "backfill",
-   "pos": "verb",
-   "ipa": "/ˈbækfɪl/",
-   "vi": "bổ sung dữ liệu còn thiếu",
-   "explain": "Chạy lại xử lý cho một khoảng thời gian trong quá khứ để lấp chỗ dữ liệu bị thiếu.",
-   "example": "We need to backfill the reports for the three days the job was down.",
-   "exampleVi": "Mình cần bổ sung báo cáo cho ba ngày job bị dừng.",
-   "collocations": [
-    "backfill the data",
-    "a backfill job"
+    "make it worse",
+    "make things worse",
+    "do no harm"
    ]
   },
   {
@@ -252,25 +358,13 @@
    "pos": "expression",
    "ipa": "/wɪr stɪl ɪnˈvestɪɡeɪtɪŋ/",
    "vi": "chúng tôi vẫn đang điều tra",
-   "explain": "Câu chuẩn khi chưa có kết luận chắc chắn, tránh đoán bừa.",
-   "example": "We're still investigating, and we'll share an update within the hour.",
-   "exampleVi": "Tụi mình vẫn đang điều tra, và sẽ cập nhật trong vòng một giờ.",
+   "explain": "Câu chuẩn trong cập nhật sự cố khi chưa có kết luận.",
+   "example": "We're still investigating.",
+   "exampleVi": "Bọn mình vẫn đang điều tra.",
    "collocations": [
-    "we're still investigating",
-    "under investigation"
-   ]
-  },
-  {
-   "w": "the root cause was",
-   "pos": "sentence pattern",
-   "ipa": "/ðə ruːt kɔːz wəz/",
-   "vi": "nguyên nhân gốc là",
-   "explain": "Nêu nguyên nhân sâu xa của sự cố trong báo cáo.",
-   "example": "The root cause was an expired token in the batch job.",
-   "exampleVi": "Nguyên nhân gốc là một token hết hạn trong job batch.",
-   "collocations": [
-    "the root cause was",
-    "get to the root cause"
+    "still investigating",
+    "under investigation",
+    "look into it"
    ]
   }
  ],

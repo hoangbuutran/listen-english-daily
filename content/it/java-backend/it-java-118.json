@@ -145,17 +145,31 @@
  ],
  "vocab": [
   {
-   "w": "what do we actually need",
-   "pos": "question",
-   "ipa": "/wʌt du wi ˈæktʃuəli ˈniːd/",
-   "vi": "mình thực sự cần gì?",
-   "explain": "Câu hỏi kéo cuộc thảo luận về yêu cầu thật trước khi chọn giải pháp.",
-   "example": "Before we buy a new monitoring tool, what do we actually need?",
-   "exampleVi": "Trước khi mua công cụ giám sát mới, mình thực sự cần gì?",
+   "w": "survey",
+   "pos": "noun",
+   "ipa": "/ˈsɜːrveɪ/",
+   "vi": "khảo sát",
+   "explain": "Danh từ nhấn âm đầu; động từ \"survey\" thường nhấn âm sau /sərˈveɪ/.",
+   "example": "So, the top request from the customer survey: people want to watch the courier move on the map, live.",
+   "exampleVi": "Vậy là yêu cầu được nhắc nhiều nhất trong khảo sát khách hàng: mọi người muốn thấy shipper di chuyển trên bản đồ, theo thời gian thực.",
    "collocations": [
-    "what we really need",
-    "actual requirements",
-    "need versus want"
+    "customer survey",
+    "run a survey",
+    "survey results"
+   ]
+  },
+  {
+   "w": "courier",
+   "pos": "noun",
+   "ipa": "/ˈkʊriər/",
+   "vi": "người giao hàng, shipper",
+   "explain": "Người hoặc công ty chuyển phát; dân Việt hay gọi là \"shipper\".",
+   "example": "So, the top request from the customer survey: people want to watch the courier move on the map, live.",
+   "exampleVi": "Vậy là yêu cầu được nhắc nhiều nhất trong khảo sát khách hàng: mọi người muốn thấy shipper di chuyển trên bản đồ, theo thời gian thực.",
+   "collocations": [
+    "courier app",
+    "courier service",
+    "send by courier"
    ]
   },
   {
@@ -163,55 +177,55 @@
    "pos": "noun",
    "ipa": "/ˈoʊvərkɪl/",
    "vi": "quá mức cần thiết",
-   "explain": "Một giải pháp lớn hoặc phức tạp hơn nhiều so với vấn đề.",
-   "example": "A separate database for three settings is overkill.",
-   "exampleVi": "Một database riêng chỉ cho ba cái setting là quá mức cần thiết.",
+   "explain": "Giải pháp mạnh hoặc phức tạp hơn nhiều so với vấn đề; thân mật, hay dùng khi bàn thiết kế.",
+   "example": "That's overkill.",
+   "exampleVi": "Vậy là quá mức cần thiết.",
    "collocations": [
-    "complete overkill",
+    "that's overkill",
     "a bit of overkill",
-    "that's overkill"
+    "complete overkill"
    ]
   },
   {
-   "w": "It depends on",
-   "pos": "sentence pattern",
-   "ipa": "/ɪt dɪˈpendz ɑːn/",
-   "vi": "còn tùy vào...",
-   "explain": "Mẫu câu để nói câu trả lời phụ thuộc vào một điều kiện.",
-   "example": "Can we ship on Monday? It depends on the security review.",
-   "exampleVi": "Thứ Hai ra bản được không? Còn tùy vào đợt review bảo mật.",
-   "collocations": [
-    "it all depends on",
-    "depending on",
-    "it depends"
-   ]
-  },
-  {
-   "w": "idle connections",
-   "pos": "noun phrase",
-   "ipa": "/ˈaɪdəl kəˈnekʃənz/",
-   "vi": "kết nối rảnh, kết nối không có dữ liệu",
-   "explain": "Các kết nối đang mở nhưng không truyền dữ liệu trong một khoảng thời gian.",
-   "example": "The database pool closes idle connections after ten minutes.",
-   "exampleVi": "Pool của database đóng các kết nối rảnh sau mười phút.",
-   "collocations": [
-    "close idle connections",
-    "idle timeout",
-    "keep idle connections open"
-   ]
-  },
-  {
-   "w": "fan-out",
+   "w": "polling",
    "pos": "noun",
-   "ipa": "/ˈfæn aʊt/",
-   "vi": "phát tán (một message tới nhiều nơi)",
-   "explain": "Gửi một message tới nhiều bên nhận cùng lúc.",
-   "example": "The chat service uses a topic for fan-out to every online member.",
-   "exampleVi": "Chat service dùng một topic để phát tin nhắn tới mọi thành viên đang online.",
+   "ipa": "/ˈpoʊlɪŋ/",
+   "vi": "polling, client hỏi server định kỳ",
+   "explain": "Client cứ vài giây gửi request hỏi có gì mới; đối lập với server chủ động đẩy (push).",
+   "example": "So, polling?",
+   "exampleVi": "Vậy dùng polling?",
    "collocations": [
-    "fan-out to subscribers",
-    "handle the fan-out",
-    "fan-out pattern"
+    "long polling",
+    "polling interval",
+    "poll every five seconds"
+   ]
+  },
+  {
+   "w": "heartbeat",
+   "pos": "noun",
+   "ipa": "/ˈhɑːrtbiːt/",
+   "vi": "heartbeat, tín hiệu định kỳ báo \"còn sống\"",
+   "explain": "Gói tin nhỏ gửi đều đặn để kết nối không bị coi là rảnh hoặc để kiểm tra service còn chạy.",
+   "example": "We send a small heartbeat comment every twenty seconds, so the connection never looks idle.",
+   "exampleVi": "Mình gửi một comment heartbeat nhỏ hai mươi giây một lần, nên kết nối không bao giờ bị coi là rảnh.",
+   "collocations": [
+    "heartbeat interval",
+    "send a heartbeat",
+    "missed heartbeat"
+   ]
+  },
+  {
+   "w": "idle",
+   "pos": "adjective",
+   "ipa": "/ˈaɪdəl/",
+   "vi": "rảnh, không có hoạt động",
+   "explain": "Kết nối hay máy không truyền dữ liệu; với người là \"ngồi không\".",
+   "example": "It closes idle connections after sixty seconds.",
+   "exampleVi": "Load balancer đóng kết nối rảnh sau sáu mươi giây.",
+   "collocations": [
+    "idle connections",
+    "idle timeout",
+    "sit idle"
    ]
   },
   {
@@ -219,9 +233,9 @@
    "pos": "noun",
    "ipa": "/ˈfɔːlbæk/",
    "vi": "phương án dự phòng",
-   "explain": "Cách xử lý thay thế khi cách chính không dùng được.",
-   "example": "If the map tiles fail to load, a plain address list is the fallback.",
-   "exampleVi": "Nếu bản đồ không tải được thì danh sách địa chỉ thuần là phương án dự phòng.",
+   "explain": "Cách thay thế khi cách chính không dùng được; động từ là \"fall back to\".",
+   "example": "Let's go with SSE, Redis for the fan-out, and polling as a fallback when a client can't hold a connection.",
+   "exampleVi": "Mình chọn SSE, dùng Redis để phát tới các pod, và polling làm phương án dự phòng khi client không giữ được kết nối.",
    "collocations": [
     "as a fallback",
     "fallback option",
@@ -229,45 +243,129 @@
    ]
   },
   {
-   "w": "Let's keep it simple",
+   "w": "spike",
+   "pos": "verb",
+   "ipa": "/spaɪk/",
+   "vi": "làm spike, thử nhanh một giải pháp kỹ thuật",
+   "explain": "Trong Agile, spike là làm thử ngắn để học/đo trước khi cam kết; nghĩa thường là \"tăng vọt\" (a traffic spike).",
+   "example": "I'd need to spike it first.",
+   "exampleVi": "Mình cần làm spike thử trước đã.",
+   "collocations": [
+    "spike it first",
+    "a technical spike",
+    "traffic spike"
+   ]
+  },
+  {
+   "w": "what do we actually need",
    "pos": "sentence pattern",
-   "ipa": "/lets ˌkiːp ɪt ˈsɪmpəl/",
+   "ipa": "/wʌt duː wi ˈæktʃuəli niːd/",
+   "vi": "mình thực sự cần gì",
+   "explain": "Kéo cuộc thảo luận về yêu cầu thật trước khi chọn công nghệ.",
+   "example": "Before we pick a tool, what do we actually need?",
+   "exampleVi": "Trước khi chọn công cụ, mình thực sự cần gì?",
+   "collocations": [
+    "what do we actually need",
+    "what problem are we solving",
+    "start from the requirements"
+   ]
+  },
+  {
+   "w": "flows one way",
+   "pos": "collocation",
+   "ipa": "/floʊz wʌn weɪ/",
+   "vi": "đi một chiều",
+   "explain": "Mô tả luồng dữ liệu chỉ theo một hướng; đối lập \"two-way\" (hai chiều).",
+   "example": "Then the data only flows one way, from the server to the phone.",
+   "exampleVi": "Vậy dữ liệu chỉ đi một chiều, từ server xuống điện thoại.",
+   "collocations": [
+    "one-way",
+    "two-way communication",
+    "data flows"
+   ]
+  },
+  {
+   "w": "it's an option",
+   "pos": "response",
+   "ipa": "/ɪts ən ˈɑːpʃən/",
+   "vi": "cũng là một lựa chọn",
+   "explain": "Thừa nhận một phương án khả thi nhưng chưa chọn ngay; thường kèm điều kiện phía sau.",
+   "example": "It's an option.",
+   "exampleVi": "Cũng là một lựa chọn.",
+   "collocations": [
+    "it's an option",
+    "one option is",
+    "keep our options open"
+   ]
+  },
+  {
+   "w": "I'm lost",
+   "pos": "expression",
+   "ipa": "/aɪm lɔːst/",
+   "vi": "tôi không theo kịp",
+   "explain": "Thừa nhận mình không hiểu phần đang bàn; \"lost\" ở đây không phải \"bị lạc đường\".",
+   "example": "Honestly, I'm lost on the details.",
+   "exampleVi": "Nói thật là mình không theo kịp mấy chi tiết này.",
+   "collocations": [
+    "I'm lost",
+    "you lost me there",
+    "I'm not following"
+   ]
+  },
+  {
+   "w": "let's keep it simple",
+   "pos": "expression",
+   "ipa": "/lets kiːp ɪt ˈsɪmpəl/",
    "vi": "làm đơn giản thôi",
-   "explain": "Đề nghị chọn cách ít phức tạp nhất mà vẫn đáp ứng nhu cầu.",
-   "example": "Let's keep it simple and store the settings in a single table.",
-   "exampleVi": "Làm đơn giản thôi, lưu setting trong một bảng duy nhất.",
+   "explain": "Đề nghị chọn giải pháp vừa đủ, tránh làm phức tạp.",
+   "example": "Let's keep it simple.",
+   "exampleVi": "Làm đơn giản thôi.",
    "collocations": [
-    "keep things simple",
-    "keep it simple for now",
-    "simple is better"
+    "keep it simple",
+    "keep it lean",
+    "don't overengineer"
    ]
   },
   {
-   "w": "spike it",
-   "pos": "verb phrase",
-   "ipa": "/ˈspaɪk ɪt/",
-   "vi": "làm thử nghiệm nhanh (spike)",
-   "explain": "Làm một bản thử nhỏ, có giới hạn thời gian, để kiểm tra một giải pháp kỹ thuật.",
-   "example": "Nobody has used that library here, so let's spike it for two days.",
-   "exampleVi": "Ở đây chưa ai dùng thư viện đó, nên mình làm spike hai ngày.",
+   "w": "memory gets tight",
+   "pos": "collocation",
+   "ipa": "/ˈmeməri ɡets taɪt/",
+   "vi": "bộ nhớ bị căng",
+   "explain": "\"Tight\" là sát giới hạn, không còn dư; dùng cho bộ nhớ, ngân sách, lịch (a tight deadline).",
+   "example": "I want to see how many open connections one pod can hold before memory gets tight.",
+   "exampleVi": "Mình muốn xem một pod giữ được bao nhiêu kết nối mở trước khi bộ nhớ bị căng.",
    "collocations": [
-    "run a spike",
-    "a time-boxed spike",
-    "spike a solution"
+    "memory gets tight",
+    "a tight budget",
+    "a tight deadline"
    ]
   },
   {
-   "w": "next steps",
-   "pos": "noun phrase",
-   "ipa": "/ˈnekst ˌsteps/",
-   "vi": "các bước tiếp theo",
-   "explain": "Những việc cụ thể sẽ làm sau cuộc họp.",
-   "example": "Let's finish with next steps and who owns each one.",
-   "exampleVi": "Mình kết thúc bằng các bước tiếp theo và ai phụ trách từng việc.",
+   "w": "where it hurts",
+   "pos": "expression",
+   "ipa": "/wer ɪt hɜːrts/",
+   "vi": "chỗ đau nhất, chỗ dễ hỏng nhất",
+   "explain": "Chỉ điểm yếu, lúc hệ thống chịu áp lực lớn nhất.",
+   "example": "Every client reconnects at once, and that's usually where it hurts.",
+   "exampleVi": "Mọi client sẽ kết nối lại cùng lúc, và đó thường là lúc đau nhất.",
    "collocations": [
-    "agree on next steps",
-    "outline next steps",
-    "the next steps are"
+    "where it hurts",
+    "that's the pain point",
+    "hit where it hurts"
+   ]
+  },
+  {
+   "w": "you'll have numbers by Friday",
+   "pos": "sentence pattern",
+   "ipa": "/juːl hæv ˈnʌmbərz baɪ ˈfraɪdeɪ/",
+   "vi": "thứ Sáu bạn sẽ có số liệu",
+   "explain": "Mẫu cam kết thời hạn: \"You'll have ... by + thời điểm\"; rõ ràng, chuyên nghiệp.",
+   "example": "You'll have numbers by Friday.",
+   "exampleVi": "Thứ Sáu bạn sẽ có số liệu.",
+   "collocations": [
+    "you'll have it by Friday",
+    "by end of day",
+    "I'll get back to you by"
    ]
   }
  ],

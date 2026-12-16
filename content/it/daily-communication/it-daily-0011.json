@@ -133,31 +133,143 @@
  ],
  "vocab": [
   {
-   "w": "Could I get some honest feedback?",
-   "pos": "question",
-   "ipa": "/kʊd aɪ ˈɡet səm ˈɑːnɪst ˈfiːdbæk/",
-   "vi": "cho mình xin nhận xét thật lòng được không?",
-   "explain": "Câu chủ động xin góp ý, cho thấy bạn muốn tiến bộ thật sự.",
-   "example": "Could I get some honest feedback? I felt my demo was too long.",
-   "exampleVi": "Cho mình xin nhận xét thật lòng được không? Mình thấy buổi demo của mình hơi dài.",
+   "w": "reliable",
+   "pos": "adjective",
+   "ipa": "/rɪˈlaɪəbəl/",
+   "vi": "đáng tin cậy",
+   "explain": "Lời khen trong đánh giá: người luôn làm đúng việc, đúng hẹn; cũng dùng cho hệ thống ổn định.",
+   "example": "You're one of our most reliable people.",
+   "exampleVi": "Em là một trong những người đáng tin nhất của team.",
    "collocations": [
-    "ask for feedback",
-    "give feedback",
-    "constructive feedback"
+    "a reliable person",
+    "reliable service",
+    "reliability"
    ]
   },
   {
-   "w": "That's fair",
-   "pos": "phrase",
-   "ipa": "/ˈðæts ˈfer/",
-   "vi": "nói vậy cũng đúng",
-   "explain": "Câu thừa nhận lời góp ý hay ý kiến của người kia là hợp lý, không phòng thủ.",
-   "example": "You think my PR is too big? That's fair. I'll split it.",
-   "exampleVi": "Bạn thấy PR của mình to quá hả? Nói vậy cũng đúng. Mình sẽ tách ra.",
+   "w": "thorough",
+   "pos": "adjective",
+   "ipa": "/ˈθɜːroʊ/",
+   "vi": "kỹ lưỡng, cẩn thận",
+   "explain": "Đọc /ˈθɜːroʊ/, dễ nhầm với 'through' /θruː/; 'a thorough review' = review kỹ từng chi tiết.",
+   "example": "Your reviews are thorough, and the team trusts your estimates.",
+   "exampleVi": "Em review kỹ, và cả team tin vào ước lượng của em.",
    "collocations": [
-    "fair point",
-    "that's a fair comment",
-    "I take your point"
+    "a thorough review",
+    "thorough testing",
+    "thoroughly"
+   ]
+  },
+  {
+   "w": "rough",
+   "pos": "adjective",
+   "ipa": "/rʌf/",
+   "vi": "sơ bộ, phác thảo, ước chừng",
+   "explain": "'a rough draft' = bản nháp thô; 'a rough timeline' = mốc ước chừng. Nghĩa khác: thô ráp, vất vả (a rough day).",
+   "example": "Share rough drafts early, and let people poke holes in them.",
+   "exampleVi": "Cứ chia sẻ bản nháp sớm, để mọi người góp ý, bắt lỗi.",
+   "collocations": [
+    "a rough draft",
+    "a rough estimate",
+    "a rough idea"
+   ]
+  },
+  {
+   "w": "shape",
+   "pos": "verb",
+   "ipa": "/ʃeɪp/",
+   "vi": "định hình, góp phần quyết định",
+   "explain": "'shape decisions' = tác động tới quyết định từ sớm; danh từ 'shape' = hình dạng.",
+   "example": "Seniors shape decisions early, not just carry them out.",
+   "exampleVi": "Senior góp phần định hình quyết định từ sớm, chứ không chỉ làm theo.",
+   "collocations": [
+    "shape the decision",
+    "shape the product",
+    "in good shape"
+   ]
+  },
+  {
+   "w": "ownership",
+   "pos": "noun",
+   "ipa": "/ˈoʊnərʃɪp/",
+   "vi": "quyền và trách nhiệm phụ trách (một mảng việc)",
+   "explain": "'take/have ownership of something' = tự chịu trách nhiệm chính, chủ động với một phần việc; dấu hiệu quan trọng để lên senior.",
+   "example": "Then I'd like more ownership of the notification service.",
+   "exampleVi": "Vậy em muốn được tự chịu trách nhiệm nhiều hơn với notification service.",
+   "collocations": [
+    "take ownership",
+    "ownership of a service",
+    "sense of ownership"
+   ]
+  },
+  {
+   "w": "proposal",
+   "pos": "noun",
+   "ipa": "/prəˈpoʊzəl/",
+   "vi": "bản đề xuất",
+   "explain": "Tài liệu trình bày ý tưởng/kế hoạch để mọi người xem xét; động từ 'propose'.",
+   "example": "You could lead the redesign next quarter and write the proposal yourself.",
+   "exampleVi": "Quý sau em có thể dẫn dắt việc thiết kế lại và tự viết đề xuất.",
+   "collocations": [
+    "write a proposal",
+    "a design proposal",
+    "approve the proposal"
+   ]
+  },
+  {
+   "w": "stretched",
+   "pos": "adjective",
+   "ipa": "/stretʃt/",
+   "vi": "quá tải, bị kéo căng (về thời gian, sức lực)",
+   "explain": "'feel stretched' / 'stretched thin' = phải lo quá nhiều việc cùng lúc; cách nói nhẹ nhàng, chuyên nghiệp.",
+   "example": "I'm feeling a bit stretched right now.",
+   "exampleVi": "Dạo này em thấy hơi quá tải.",
+   "collocations": [
+    "stretched thin",
+    "feel stretched",
+    "overloaded"
+   ]
+  },
+  {
+   "w": "suspect",
+   "pos": "verb",
+   "ipa": "/səˈspekt/",
+   "vi": "đoán, nghi là",
+   "explain": "'I suspected that' = tôi đã đoán vậy; thường dùng cho phỏng đoán điều không tốt.",
+   "example": "I suspected that.",
+   "exampleVi": "Chị cũng đoán vậy.",
+   "collocations": [
+    "I suspected as much",
+    "suspect a bug",
+    "a suspect"
+   ]
+  },
+  {
+   "w": "What's on your mind",
+   "pos": "sentence pattern",
+   "ipa": "/ˌwʌts ɑːn jər ˈmaɪnd/",
+   "vi": "em có điều gì muốn nói/đang nghĩ gì?",
+   "explain": "Câu mở lời trong buổi 1:1 để mời người kia chia sẻ điều họ quan tâm hoặc lo lắng.",
+   "example": "What's on your mind this month?",
+   "exampleVi": "Tháng này em có chuyện gì muốn nói không?",
+   "collocations": [
+    "What's on your mind?",
+    "have something on my mind",
+    "speak your mind"
+   ]
+  },
+  {
+   "w": "tend to",
+   "pos": "sentence pattern",
+   "ipa": "/ˈtend tuː/",
+   "vi": "hay, thường có xu hướng",
+   "explain": "'tend to + V' = có thói quen/xu hướng làm gì; nhẹ nhàng hơn 'always', hợp khi góp ý.",
+   "example": "You tend to wait until things are perfect before sharing them.",
+   "exampleVi": "Em hay đợi mọi thứ hoàn hảo rồi mới chia sẻ.",
+   "collocations": [
+    "tend to forget",
+    "tend to be late",
+    "tendency"
    ]
   },
   {
@@ -165,111 +277,83 @@
    "pos": "phrasal verb",
    "ipa": "/ˈsɪt ɑːn/",
    "vi": "giữ lại, ém lại (không chia sẻ hay xử lý)",
-   "explain": "Sit on an idea/a request là giữ nó lại quá lâu mà không làm gì.",
-   "example": "Don't sit on bad news. Tell the client as soon as you know.",
-   "exampleVi": "Đừng ém tin xấu. Biết rồi thì báo khách hàng ngay.",
+   "explain": "'sit on something' = giữ ý tưởng/tài liệu/yêu cầu quá lâu mà không hành động.",
+   "example": "I do sit on ideas for too long.",
+   "exampleVi": "Em đúng là hay giữ ý tưởng trong đầu quá lâu.",
    "collocations": [
     "sit on an idea",
-    "sit on a decision",
-    "hold on to"
+    "sit on a request",
+    "sit on it"
+   ]
+  },
+  {
+   "w": "poke holes in",
+   "pos": "idiom",
+   "ipa": "/ˌpoʊk ˈhoʊlz ɪn/",
+   "vi": "bới lỗi, chỉ ra điểm yếu (của ý tưởng)",
+   "explain": "Tìm chỗ sai, chỗ hổng trong một kế hoạch/lập luận; trong team là việc tích cực để làm thiết kế chắc hơn.",
+   "example": "Share rough drafts early, and let people poke holes in them.",
+   "exampleVi": "Cứ chia sẻ bản nháp sớm, để mọi người góp ý, bắt lỗi.",
+   "collocations": [
+    "poke holes in a plan",
+    "find holes in",
+    "challenge an idea"
    ]
   },
   {
    "w": "What would it take to",
    "pos": "sentence pattern",
-   "ipa": "/ˈwʌt wʊd ɪt ˈteɪk tuː/",
+   "ipa": "/ˌwʌt wʊd ɪt ˈteɪk tuː/",
    "vi": "cần những gì để…?",
-   "explain": "Câu hỏi trực tiếp nhưng lịch sự về điều kiện để đạt được một mục tiêu.",
-   "example": "What would it take to move our database to the cloud this year?",
-   "exampleVi": "Cần những gì để chuyển database lên cloud trong năm nay?",
+   "explain": "Câu hỏi khéo để biết điều kiện đạt được một mục tiêu (thăng chức, xong dự án).",
+   "example": "What would it take to get to senior?",
+   "exampleVi": "Em cần làm gì để lên senior ạ?",
    "collocations": [
-    "what does it take to",
-    "get promoted",
-    "move up to senior"
-   ]
-  },
-  {
-   "w": "I'd like more ownership of",
-   "pos": "sentence pattern",
-   "ipa": "/aɪd ˈlaɪk ˈmɔːr ˈoʊnərʃɪp əv/",
-   "vi": "mình muốn được chịu trách nhiệm nhiều hơn với…",
-   "explain": "Ownership là tự chịu trách nhiệm một mảng từ đầu tới cuối.",
-   "example": "I'd like more ownership of the API design, not just the coding.",
-   "exampleVi": "Mình muốn được chịu trách nhiệm nhiều hơn với thiết kế API, không chỉ viết code.",
-   "collocations": [
-    "take ownership of",
-    "a sense of ownership",
-    "own a feature"
-   ]
-  },
-  {
-   "w": "I'm feeling a bit stretched",
-   "pos": "phrase",
-   "ipa": "/aɪm ˈfiːlɪŋ ə ˈbɪt ˈstretʃt/",
-   "vi": "dạo này mình hơi quá tải",
-   "explain": "Stretched là bị kéo căng, ý nói phải làm quá nhiều việc cùng lúc; cách nói nhẹ hơn overloaded.",
-   "example": "I'm feeling a bit stretched with the launch and the hiring at the same time.",
-   "exampleVi": "Mình hơi quá tải vì vừa lo đợt ra mắt vừa lo tuyển người.",
-   "collocations": [
-    "stretched thin",
-    "spread too thin",
-    "have too much on my plate"
+    "What would it take?",
+    "It takes time",
+    "what it takes"
    ]
   },
   {
    "w": "push through",
    "pos": "phrasal verb",
    "ipa": "/ˌpʊʃ ˈθruː/",
-   "vi": "cố gồng tiếp",
-   "explain": "Cố làm tiếp dù mệt hay khó khăn, thường không phải cách tốt về lâu dài.",
-   "example": "She tried to push through the week, but she was exhausted by Friday.",
-   "exampleVi": "Cô ấy cố gồng cho hết tuần, nhưng tới thứ Sáu thì kiệt sức.",
+   "vi": "cố gồng tiếp, cố vượt qua",
+   "explain": "'push through' = cố làm tiếp dù mệt/khó; nghĩa khác: 'push a change through' = ép thông qua thay đổi.",
+   "example": "Thanks for telling me instead of trying to push through.",
+   "exampleVi": "Cảm ơn em đã nói ra, thay vì cứ cố gồng tiếp.",
    "collocations": [
     "push through the pain",
-    "power through",
+    "push it through",
     "keep going"
    ]
   },
   {
-   "w": "I can't take on anything else right now",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈkænt ˌteɪk ˈɑːn ˈeniθɪŋ ˈels ˌraɪt ˈnaʊ/",
-   "vi": "giờ mình không nhận thêm việc gì được nữa",
-   "explain": "Take on là nhận thêm việc; câu này từ chối rõ ràng nhưng vẫn lịch sự.",
-   "example": "Sorry, I can't take on anything else right now. Ask me again in May.",
-   "exampleVi": "Xin lỗi, giờ mình không nhận thêm việc được nữa. Tháng Năm hỏi lại mình nhé.",
+   "w": "take on",
+   "pos": "phrasal verb",
+   "ipa": "/ˌteɪk ˈɑːn/",
+   "vi": "nhận thêm (việc, trách nhiệm)",
+   "explain": "'take on work/a project' = nhận làm; 'take on too much' = ôm đồm quá nhiều.",
+   "example": "So honestly, I can't take on anything else right now.",
+   "exampleVi": "Nên nói thật là giờ em không nhận thêm việc gì được nữa.",
    "collocations": [
-    "take on more work",
     "take on a project",
-    "my plate is full"
+    "take on too much",
+    "take on responsibility"
    ]
   },
   {
-   "w": "Can we set a timeline?",
-   "pos": "question",
-   "ipa": "/kæn wi ˈset ə ˈtaɪmlaɪn/",
-   "vi": "mình đặt mốc thời gian được không?",
-   "explain": "Đề nghị thống nhất thời hạn cụ thể để mục tiêu không bị bỏ lửng.",
-   "example": "This plan sounds good, but it has no dates. Can we set a timeline?",
-   "exampleVi": "Kế hoạch này nghe ổn, nhưng chưa có ngày nào cả. Mình đặt mốc thời gian được không?",
+   "w": "touch base",
+   "pos": "idiom",
+   "ipa": "/ˌtʌtʃ ˈbeɪs/",
+   "vi": "trao đổi lại, liên lạc lại (ngắn)",
+   "explain": "Thành ngữ công sở: gặp/nhắn ngắn để cập nhật tình hình; 'touch base with someone'.",
+   "example": "Let's touch base next month and see how it's going.",
+   "exampleVi": "Tháng sau mình trao đổi lại xem mọi thứ thế nào nhé chị.",
    "collocations": [
-    "a rough timeline",
-    "agree on a timeline",
-    "a realistic timeline"
-   ]
-  },
-  {
-   "w": "Let's touch base",
-   "pos": "phrase",
-   "ipa": "/ˈlets ˌtʌtʃ ˈbeɪs/",
-   "vi": "mình trao đổi lại nhé",
-   "explain": "Touch base là liên lạc lại ngắn gọn để cập nhật tình hình.",
-   "example": "Let's touch base on Friday and see if the bug is fixed.",
-   "exampleVi": "Thứ Sáu mình trao đổi lại xem bug đã sửa chưa nhé.",
-   "collocations": [
-    "touch base with someone",
-    "check in",
-    "catch up"
+    "touch base next week",
+    "touch base with the team",
+    "check in"
    ]
   }
  ],

@@ -133,129 +133,227 @@
  ],
  "vocab": [
   {
+   "w": "realistic",
+   "pos": "adjective",
+   "ipa": "/ˌriːəˈlɪstɪk/",
+   "vi": "khả thi, thực tế",
+   "explain": "Dùng để đánh giá một mục tiêu/kế hoạch có làm được không; trái nghĩa 'unrealistic'.",
+   "example": "The first part is realistic.",
+   "exampleVi": "Phần đầu thì khả thi.",
+   "collocations": [
+    "a realistic goal",
+    "realistic deadline",
+    "be realistic"
+   ]
+  },
+  {
    "w": "scope",
    "pos": "verb",
    "ipa": "/skoʊp/",
-   "vi": "xác định phạm vi",
-   "explain": "Quyết định một dự án hay tính năng sẽ làm những gì và không làm những gì.",
-   "example": "Let's scope the first release to web users only.",
-   "exampleVi": "Hãy giới hạn phạm vi bản release đầu chỉ cho người dùng web.",
+   "vi": "xác định phạm vi, khoanh phạm vi (dự án)",
+   "explain": "Trong quản lý dự án, 'scope a project' là quyết định làm gì và không làm gì; danh từ 'scope' = phạm vi.",
+   "example": "Can I walk you through how I'd scope it?",
+   "exampleVi": "Em trình bày cách em khoanh phạm vi cho chị nghe nhé?",
    "collocations": [
     "scope a project",
-    "scope something down",
-    "well-scoped"
-   ]
-  },
-  {
-   "w": "retrieval-augmented generation",
-   "pos": "noun phrase",
-   "ipa": "/rɪˈtriːvəl ɑːɡˈmentɪd ˌdʒenəˈreɪʃən/",
-   "vi": "sinh câu trả lời có truy xuất tài liệu (RAG)",
-   "explain": "Kỹ thuật cho AI tìm tài liệu liên quan trước rồi mới viết câu trả lời dựa trên tài liệu đó.",
-   "example": "We use retrieval-augmented generation so the assistant quotes our internal docs.",
-   "exampleVi": "Chúng tôi dùng kỹ thuật RAG để trợ lý trích dẫn tài liệu nội bộ.",
-   "collocations": [
-    "build retrieval-augmented generation",
-    "a retrieval-augmented generation pipeline",
-    "RAG for short"
-   ]
-  },
-  {
-   "w": "make things up",
-   "pos": "phrasal verb",
-   "ipa": "/meɪk θɪŋz ˈʌp/",
-   "vi": "bịa chuyện",
-   "explain": "Nói ra những điều không có thật như thể đó là sự thật.",
-   "example": "If the model doesn't know the answer, it may make things up.",
-   "exampleVi": "Nếu model không biết câu trả lời, nó có thể bịa ra.",
-   "collocations": [
-    "make up an answer",
-    "make up a story",
-    "made-up facts"
+    "out of scope",
+    "scope creep"
    ]
   },
   {
    "w": "grounding",
-   "pos": "noun",
+   "pos": "verb",
    "ipa": "/ˈɡraʊndɪŋ/",
-   "vi": "neo câu trả lời vào nguồn dữ liệu",
-   "explain": "Bắt AI trả lời dựa trên dữ liệu thật được cung cấp, thay vì dựa vào trí nhớ của nó.",
-   "example": "Grounding the answers in the product manual reduced wrong replies.",
-   "exampleVi": "Neo câu trả lời vào sách hướng dẫn sản phẩm đã giảm bớt câu trả lời sai.",
+   "vi": "neo (câu trả lời) vào nguồn dữ liệu, grounding",
+   "explain": "'ground something in…' = buộc câu trả lời của AI dựa trên tài liệu có thật; nghĩa thường của 'ground' là mặt đất.",
+   "example": "Grounding it in our articles keeps answers accurate, and we can show links.",
+   "exampleVi": "Dựa vào bài viết của mình thì câu trả lời chính xác, và mình còn hiện được link.",
    "collocations": [
-    "grounding in documents",
-    "ground an answer in data",
-    "grounded answers"
+    "ground answers in data",
+    "grounded in facts",
+    "grounding the model"
    ]
   },
   {
-   "w": "prompt injection",
-   "pos": "noun phrase",
-   "ipa": "/prɑːmpt ɪnˈdʒekʃən/",
-   "vi": "tấn công chèn lệnh vào prompt",
-   "explain": "Kiểu tấn công khi người dùng chèn câu lệnh để khiến AI làm trái hướng dẫn ban đầu.",
-   "example": "A hidden line in the web page was a prompt injection.",
-   "exampleVi": "Một dòng chữ ẩn trong trang web chính là một đòn prompt injection.",
-   "collocations": [
-    "defend against prompt injection",
-    "a prompt injection attack",
-    "test for prompt injection"
-   ]
-  },
-  {
-   "w": "permissions",
+   "w": "token",
    "pos": "noun",
-   "ipa": "/pərˈmɪʃənz/",
-   "vi": "quyền hạn",
-   "explain": "Những việc một người dùng hoặc hệ thống được phép làm.",
-   "example": "The script only needs read permissions on that folder.",
-   "exampleVi": "Script chỉ cần quyền đọc trên thư mục đó.",
+   "ipa": "/ˈtoʊkən/",
+   "vi": "token (mã xác thực của phiên đăng nhập)",
+   "explain": "Trong bảo mật là chuỗi chứng minh người dùng đã đăng nhập; trong AI 'token' còn là đơn vị chữ mà model xử lý.",
+   "example": "The bot can call our order API, but only with the signed-in customer's token.",
+   "exampleVi": "Bot có thể gọi order API, nhưng chỉ bằng token của khách đang đăng nhập.",
    "collocations": [
-    "grant permissions",
-    "read permissions",
-    "limit permissions"
+    "access token",
+    "auth token",
+    "token expires"
    ]
   },
   {
    "w": "mask",
    "pos": "verb",
    "ipa": "/mæsk/",
-   "vi": "che, ẩn bớt (dữ liệu)",
-   "explain": "Che một phần thông tin nhạy cảm, ví dụ chỉ hiện bốn số cuối.",
-   "example": "We mask card numbers in all our logs.",
-   "exampleVi": "Chúng tôi che số thẻ trong tất cả log.",
+   "vi": "che, ẩn bớt (dữ liệu nhạy cảm)",
+   "explain": "'mask data' là thay một phần dữ liệu bằng ký tự che (vd. ***1234) để bảo vệ thông tin cá nhân.",
+   "example": "Only what each answer needs, and we'll mask things like phone numbers.",
+   "exampleVi": "Chỉ gửi những gì mỗi câu trả lời cần, và mình sẽ che các thông tin như số điện thoại.",
    "collocations": [
     "mask personal data",
-    "mask a card number",
-    "masked values"
+    "data masking",
+    "mask phone numbers"
+   ]
+  },
+  {
+   "w": "vendor",
+   "pos": "noun",
+   "ipa": "/ˈvendər/",
+   "vi": "nhà cung cấp (dịch vụ, phần mềm), vendor",
+   "explain": "Công ty bán sản phẩm/dịch vụ cho mình; trong IT hay nói 'AI vendor', 'cloud vendor', 'vendor lock-in'.",
+   "example": "Legal should also confirm the vendor doesn't train on our data.",
+   "exampleVi": "Bên pháp chế cũng nên xác nhận nhà cung cấp không dùng dữ liệu của mình để huấn luyện.",
+   "collocations": [
+    "AI vendor",
+    "third-party vendor",
+    "vendor lock-in"
+   ]
+  },
+  {
+   "w": "launch",
+   "pos": "verb",
+   "ipa": "/lɔːntʃ/",
+   "vi": "ra mắt, đưa vào sử dụng",
+   "explain": "Dùng cho sản phẩm/tính năng chính thức mở cho người dùng; danh từ 'a product launch'.",
+   "example": "How will we know it's ready to launch?",
+   "exampleVi": "Làm sao mình biết nó đã sẵn sàng ra mắt?",
+   "collocations": [
+    "launch a product",
+    "ready to launch",
+    "launch date"
+   ]
+  },
+  {
+   "w": "sensible",
+   "pos": "adjective",
+   "ipa": "/ˈsensəbəl/",
+   "vi": "hợp lý, khôn ngoan",
+   "explain": "Nghĩa là có lý, thực tế; dễ nhầm với 'sensitive' (nhạy cảm).",
+   "example": "Sounds sensible.",
+   "exampleVi": "Nghe hợp lý đấy.",
+   "collocations": [
+    "a sensible plan",
+    "sensible approach",
+    "sounds sensible"
+   ]
+  },
+  {
+   "w": "walk you through",
+   "pos": "phrasal verb",
+   "ipa": "/ˌwɔːk juː ˈθruː/",
+   "vi": "trình bày, giải thích từng bước cho bạn",
+   "explain": "Dùng khi muốn giải thích lần lượt một quy trình/kế hoạch cho người khác; lịch sự trong họp.",
+   "example": "Can I walk you through how I'd scope it?",
+   "exampleVi": "Em trình bày cách em khoanh phạm vi cho chị nghe nhé?",
+   "collocations": [
+    "walk you through the plan",
+    "walk me through it",
+    "a quick walkthrough"
+   ]
+  },
+  {
+   "w": "retrieval-augmented generation",
+   "pos": "collocation",
+   "ipa": "/rɪˈtriːvəl ɑːɡˈmentɪd ˌdʒenəˈreɪʃən/",
+   "vi": "retrieval-augmented generation (RAG): sinh câu trả lời dựa trên tài liệu tìm được",
+   "explain": "Kỹ thuật cho model tìm tài liệu liên quan trước rồi mới trả lời dựa trên đó; dân AI thường gọi tắt là RAG.",
+   "example": "That's called retrieval-augmented generation.",
+   "exampleVi": "Cách này gọi là retrieval-augmented generation.",
+   "collocations": [
+    "a RAG pipeline",
+    "build a RAG system",
+    "retrieval step"
+   ]
+  },
+  {
+   "w": "make things up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌmeɪk θɪŋz ˈʌp/",
+   "vi": "bịa ra, bịa chuyện",
+   "explain": "'make something up' = bịa đặt; với AI gọi là 'hallucinate'. 'make up' còn có nghĩa trang điểm hoặc làm lành.",
+   "example": "Because it'll make things up with total confidence, like a return policy we don't have.",
+   "exampleVi": "Vì nó sẽ bịa ra với vẻ cực kỳ tự tin, kiểu một chính sách đổi trả mà mình không hề có.",
+   "collocations": [
+    "make up a story",
+    "make up an excuse",
+    "made it up"
+   ]
+  },
+  {
+   "w": "prompt injection",
+   "pos": "collocation",
+   "ipa": "/ˈprɑːmpt ɪnˈdʒekʃən/",
+   "vi": "prompt injection (tấn công chèn lệnh vào prompt)",
+   "explain": "Kiểu tấn công khi người dùng cài lệnh vào nội dung để AI bỏ qua hướng dẫn gốc; dân IT giữ nguyên tiếng Anh.",
+   "example": "Yes, it's called prompt injection.",
+   "exampleVi": "Vâng, nó gọi là prompt injection.",
+   "collocations": [
+    "prevent prompt injection",
+    "a prompt injection attack",
+    "SQL injection"
+   ]
+  },
+  {
+   "w": "train on our data",
+   "pos": "collocation",
+   "ipa": "/ˌtreɪn ɑːn ˈaʊər ˈdeɪtə/",
+   "vi": "dùng dữ liệu của mình để huấn luyện (model)",
+   "explain": "'train on + data' là huấn luyện model bằng dữ liệu đó; một điều khoản quan trọng khi ký hợp đồng với nhà cung cấp AI.",
+   "example": "Legal should also confirm the vendor doesn't train on our data.",
+   "exampleVi": "Bên pháp chế cũng nên xác nhận nhà cung cấp không dùng dữ liệu của mình để huấn luyện.",
+   "collocations": [
+    "train a model",
+    "trained on public data",
+    "training data"
    ]
   },
   {
    "w": "stuck in a loop",
-   "pos": "phrase",
-   "ipa": "/stʌk ɪn ə luːp/",
-   "vi": "bị kẹt trong vòng lặp",
-   "explain": "Bị lặp đi lặp lại cùng một tình huống mà không thoát ra được.",
-   "example": "The installer got stuck in a loop and kept restarting.",
-   "exampleVi": "Trình cài đặt bị kẹt trong vòng lặp và cứ khởi động lại mãi.",
+   "pos": "collocation",
+   "ipa": "/ˌstʌk ɪn ə ˈluːp/",
+   "vi": "bị kẹt trong một vòng lặp",
+   "explain": "Dùng cho cả code chạy lặp vô hạn và khách hàng bị chatbot đưa đi đưa lại mà không giải quyết được gì.",
+   "example": "Customers hate being stuck in a loop.",
+   "exampleVi": "Khách ghét nhất là bị kẹt trong một vòng lặp.",
    "collocations": [
-    "get stuck in a loop",
-    "stuck in a loop of questions",
-    "break out of a loop"
+    "stuck in traffic",
+    "get stuck",
+    "an infinite loop"
+   ]
+  },
+  {
+   "w": "repeat themselves",
+   "pos": "collocation",
+   "ipa": "/rɪˈpiːt ðəmˈselvz/",
+   "vi": "nói lại, kể lại từ đầu",
+   "explain": "'repeat yourself' = phải nói lại điều mình đã nói; trong dịch vụ khách hàng là trải nghiệm rất khó chịu.",
+   "example": "There'll always be a button to talk to a person, and the agent sees the whole conversation, so nobody has to repeat themselves.",
+   "exampleVi": "Lúc nào cũng có nút để nói chuyện với người thật, và nhân viên sẽ thấy toàn bộ cuộc trò chuyện, nên khách không phải kể lại từ đầu.",
+   "collocations": [
+    "repeat yourself",
+    "sorry to repeat myself",
+    "history repeats itself"
    ]
   },
   {
    "w": "roll it out",
    "pos": "phrasal verb",
-   "ipa": "/roʊl ɪt ˈaʊt/",
-   "vi": "triển khai dần",
-   "explain": "Đưa một tính năng đến người dùng, thường từng phần một.",
-   "example": "If the beta goes well, we'll roll it out to everyone in March.",
-   "exampleVi": "Nếu bản beta ổn, tháng Ba chúng ta sẽ triển khai cho tất cả mọi người.",
+   "ipa": "/ˌroʊl ɪt ˈaʊt/",
+   "vi": "triển khai dần, mở dần (cho người dùng)",
+   "explain": "'roll out' = đưa tính năng tới người dùng, thường từng phần trăm một (gradual rollout); danh từ là 'rollout'.",
+   "example": "Then we'll roll it out to ten percent of users.",
+   "exampleVi": "Sau đó mới mở dần cho mười phần trăm người dùng.",
    "collocations": [
-    "roll it out gradually",
     "roll out a feature",
-    "a staged rollout"
+    "a gradual rollout",
+    "roll back"
    ]
   }
  ],

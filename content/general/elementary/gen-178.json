@@ -132,129 +132,213 @@
  ],
  "vocab": [
   {
-   "w": "How did it go?",
-   "pos": "question",
-   "ipa": "/haʊ dɪd ɪt ɡoʊ/",
-   "vi": "mọi việc thế nào?",
-   "explain": "Câu hỏi thăm kết quả của một việc như buổi học, buổi phỏng vấn, chuyến đi.",
-   "example": "You had your driving test today, right? How did it go?",
-   "exampleVi": "Hôm nay bạn thi lái xe phải không? Kết quả thế nào?",
+   "w": "awkward",
+   "pos": "adjective",
+   "ipa": "/ˈɔːkwərd/",
+   "vi": "ngại, khó xử",
+   "explain": "Tình huống làm người ta lúng túng, không thoải mái.",
+   "example": "Was that awkward?",
+   "exampleVi": "Vậy có ngại không?",
    "collocations": [
-    "how was it",
-    "how did the interview go",
+    "an awkward moment",
+    "feel awkward",
+    "awkward silence"
+   ]
+  },
+  {
+   "w": "nervous",
+   "pos": "adjective",
+   "ipa": "/ˈnɜːrvəs/",
+   "vi": "hồi hộp, lo",
+   "explain": "Cảm giác lo lắng trước việc mới hoặc quan trọng.",
+   "example": "I was so nervous at the start.",
+   "exampleVi": "Lúc đầu mình hồi hộp lắm.",
+   "collocations": [
+    "feel nervous",
+    "nervous about",
+    "a bit nervous"
+   ]
+  },
+  {
+   "w": "chef",
+   "pos": "noun",
+   "ipa": "/ʃef/",
+   "vi": "đầu bếp",
+   "explain": "Đầu bếp chuyên nghiệp; \"ch\" đọc /ʃ/ vì từ gốc Pháp.",
+   "example": "Her, and everyone looked like a real chef.",
+   "exampleVi": "Vì sếp, mà còn vì ai trông cũng như đầu bếp thật.",
+   "collocations": [
+    "a real chef",
+    "head chef",
+    "a famous chef"
+   ]
+  },
+  {
+   "w": "beginners",
+   "pos": "noun",
+   "ipa": "/bɪˈɡɪnərz/",
+   "vi": "người mới học",
+   "explain": "Người mới bắt đầu học một kỹ năng; \"for beginners\" = dành cho người mới.",
+   "example": "It turned out most of us were beginners.",
+   "exampleVi": "Hóa ra phần lớn tụi mình đều mới học.",
+   "collocations": [
+    "complete beginners",
+    "a class for beginners",
+    "beginner level"
+   ]
+  },
+  {
+   "w": "flour",
+   "pos": "noun",
+   "ipa": "/flaʊər/",
+   "vi": "bột mì",
+   "explain": "Phát âm giống \"flower\"; danh từ không đếm được.",
+   "example": "Fresh pasta, with just flour, eggs and our hands.",
+   "exampleVi": "Mì Ý tươi, chỉ với bột mì, trứng và đôi tay.",
+   "collocations": [
+    "a bag of flour",
+    "rice flour",
+    "flour and water"
+   ]
+  },
+  {
+   "w": "dough",
+   "pos": "noun",
+   "ipa": "/doʊ/",
+   "vi": "bột nhào",
+   "explain": "Hỗn hợp bột với nước/trứng trước khi nấu; \"gh\" câm.",
+   "example": "My dough was way too sticky.",
+   "exampleVi": "Bột của mình dính quá trời.",
+   "collocations": [
+    "pizza dough",
+    "make the dough",
+    "roll the dough"
+   ]
+  },
+  {
+   "w": "sticky",
+   "pos": "adjective",
+   "ipa": "/ˈstɪki/",
+   "vi": "dính",
+   "explain": "Dính tay, dính dính (bột, gạo nếp, kẹo); \"sticky rice\" = xôi.",
+   "example": "My dough was way too sticky.",
+   "exampleVi": "Bột của mình dính quá trời.",
+   "collocations": [
+    "sticky rice",
+    "sticky hands",
+    "too sticky"
+   ]
+  },
+  {
+   "w": "afterwards",
+   "pos": "adverb",
+   "ipa": "/ˈæftərwərdz/",
+   "vi": "sau đó",
+   "explain": "Đồng nghĩa \"after that\", \"later\"; người Mỹ hay viết \"afterward\".",
+   "example": "The best part was eating together afterwards.",
+   "exampleVi": "Vui nhất là lúc cả lớp ăn chung sau đó.",
+   "collocations": [
+    "soon afterwards",
+    "shortly afterwards",
+    "right afterwards"
+   ]
+  },
+  {
+   "w": "How did it go?",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ dɪd ɪt ˈɡoʊ/",
+   "vi": "thế nào rồi?",
+   "explain": "Hỏi kết quả một sự kiện (buổi học, phỏng vấn, kỳ thi).",
+   "example": "How did it go?",
+   "exampleVi": "Học thế nào?",
+   "collocations": [
+    "how did the interview go?",
+    "how's it going?",
     "it went well"
    ]
   },
   {
-   "w": "You'll never guess what happened",
-   "pos": "sentence",
-   "ipa": "/juːl ˈnevər ɡes wɑːt ˈhæpənd/",
-   "vi": "bạn không đoán nổi chuyện gì đâu",
-   "explain": "Câu mở đầu để kể một chuyện bất ngờ, làm người nghe tò mò.",
-   "example": "You'll never guess what happened on the bus this morning.",
-   "exampleVi": "Bạn không đoán nổi sáng nay trên xe buýt có chuyện gì đâu.",
+   "w": "You'll never guess",
+   "pos": "expression",
+   "ipa": "/juːl ˈnevər ɡes/",
+   "vi": "bạn không đoán nổi đâu",
+   "explain": "Mở đầu để kể một chuyện bất ngờ, thu hút sự chú ý.",
+   "example": "You'll never guess what happened.",
+   "exampleVi": "Bạn không đoán nổi chuyện gì đâu.",
    "collocations": [
-    "guess what",
-    "you won't believe this",
-    "guess who I saw"
-   ]
-  },
-  {
-   "w": "I was so nervous",
-   "pos": "sentence",
-   "ipa": "/aɪ wəz soʊ ˈnɜːrvəs/",
-   "vi": "mình hồi hộp lắm",
-   "explain": "Nervous là hồi hộp, lo lắng trước một việc mới hoặc quan trọng.",
-   "example": "I was so nervous before my first presentation.",
-   "exampleVi": "Trước buổi thuyết trình đầu tiên mình hồi hộp lắm.",
-   "collocations": [
-    "feel nervous",
-    "nervous about the exam",
-    "a bit nervous"
+    "guess what?",
+    "you won't believe it",
+    "guess who"
    ]
   },
   {
    "w": "It turned out",
    "pos": "sentence pattern",
-   "ipa": "/ɪt tɜːrnd aʊt/",
-   "vi": "hóa ra là",
-   "explain": "Dùng để kể điều mình phát hiện ra sau đó, thường khác với điều mình nghĩ.",
-   "example": "It turned out the shop was closed on Mondays.",
-   "exampleVi": "Hóa ra cửa hàng đóng cửa vào thứ Hai.",
+   "ipa": "/ɪt tɜːrnd ˈaʊt/",
+   "vi": "hóa ra",
+   "explain": "Kể điều mình biết được sau đó, thường khác với lúc đầu nghĩ.",
+   "example": "It turned out most of us were beginners.",
+   "exampleVi": "Hóa ra phần lớn tụi mình đều mới học.",
    "collocations": [
-    "it turns out",
+    "it turned out that",
     "as it turned out",
-    "turned out fine"
+    "turn out fine"
    ]
   },
   {
-   "w": "way too sticky",
-   "pos": "phrase",
-   "ipa": "/weɪ tuː ˈstɪki/",
-   "vi": "dính quá mức",
-   "explain": "Way too nhấn mạnh rằng cái gì đó quá nhiều, hơn hẳn mức mong muốn.",
-   "example": "This rice is way too sticky. I added too much water.",
-   "exampleVi": "Cơm này dính quá. Mình cho nhiều nước quá.",
+   "w": "way too",
+   "pos": "collocation",
+   "ipa": "/weɪ tuː/",
+   "vi": "quá trời, quá mức",
+   "explain": "\"Way\" nhấn mạnh \"too\" trong văn nói thân mật: way too hot, way too much.",
+   "example": "My dough was way too sticky.",
+   "exampleVi": "Bột của mình dính quá trời.",
    "collocations": [
-    "way too hot",
-    "way too expensive",
-    "way too late"
+    "way too much",
+    "way too late",
+    "way too expensive"
    ]
   },
   {
    "w": "In the end",
-   "pos": "phrase",
-   "ipa": "/ɪn ðiː end/",
-   "vi": "cuối cùng thì",
-   "explain": "Dùng để nói kết quả sau cùng, sau nhiều khó khăn hay thay đổi.",
-   "example": "We got lost twice, but in the end we found the hotel.",
-   "exampleVi": "Tụi mình lạc hai lần, nhưng cuối cùng cũng tìm ra khách sạn.",
+   "pos": "expression",
+   "ipa": "/ɪn ðə ˈend/",
+   "vi": "cuối cùng",
+   "explain": "Kể kết quả sau một quá trình; khác \"at the end of\" (vào cuối của).",
+   "example": "In the end, it was really good.",
+   "exampleVi": "Cuối cùng thì ngon lắm.",
    "collocations": [
-    "in the end it worked",
-    "at last",
+    "in the end, we",
+    "at the end of",
     "finally"
    ]
   },
   {
    "w": "The best part was",
    "pos": "sentence pattern",
-   "ipa": "/ðə best pɑːrt wəz/",
-   "vi": "phần vui nhất là",
-   "explain": "Dùng khi kể lại trải nghiệm và nêu điều mình thích nhất.",
-   "example": "The best part was swimming in the sea every morning.",
-   "exampleVi": "Vui nhất là sáng nào cũng được bơi biển.",
+   "ipa": "/ðə best ˈpɑːrt wɑːz/",
+   "vi": "vui/hay nhất là",
+   "explain": "Kể điểm thích nhất trong một trải nghiệm.",
+   "example": "The best part was eating together afterwards.",
+   "exampleVi": "Vui nhất là lúc cả lớp ăn chung sau đó.",
    "collocations": [
+    "the best part is",
     "the worst part was",
-    "the funny part",
-    "my favorite part"
+    "the hardest part"
    ]
   },
   {
-   "w": "Sounds like fun!",
-   "pos": "exclamation",
-   "ipa": "/saʊndz laɪk fʌn/",
-   "vi": "nghe vui ghê!",
-   "explain": "Phản hồi tự nhiên khi bạn bè kể về một hoạt động thú vị.",
-   "example": "We're going camping by the lake. — Sounds like fun!",
-   "exampleVi": "Tụi mình đi cắm trại bên hồ. — Nghe vui ghê!",
+   "w": "Sounds like fun",
+   "pos": "response",
+   "ipa": "/saʊndz laɪk ˈfʌn/",
+   "vi": "nghe vui ghê",
+   "explain": "Đáp lại khi ai kể chuyện vui hoặc rủ rê.",
+   "example": "Sounds like fun!",
+   "exampleVi": "Nghe vui ghê!",
    "collocations": [
+    "sounds fun",
     "sounds great",
-    "sounds like a plan",
-    "that sounds amazing"
-   ]
-  },
-  {
-   "w": "I'd do it again",
-   "pos": "sentence",
-   "ipa": "/aɪd duː ɪt əˈɡen/",
-   "vi": "mình sẽ làm lại lần nữa",
-   "explain": "Nói khi trải nghiệm đáng giá và mình sẵn sàng thử lần nữa.",
-   "example": "The hike was tiring, but I'd do it again.",
-   "exampleVi": "Chuyến leo núi mệt, nhưng mình sẽ đi lần nữa.",
-   "collocations": [
-    "do it all over again",
-    "try it again",
-    "never again"
+    "that sounds like fun"
    ]
   }
  ],

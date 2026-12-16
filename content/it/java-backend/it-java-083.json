@@ -141,115 +141,87 @@
  ],
  "vocab": [
   {
-   "w": "blew up",
-   "pos": "phrasal verb",
-   "ipa": "/bluː ʌp/",
-   "vi": "sập, lỗi nặng đột ngột",
-   "explain": "Cách nói thân mật khi một chương trình hoặc câu lệnh bị lỗi nghiêm trọng, thường kèm exception.",
-   "example": "The batch job blew up halfway through because of one malformed record.",
-   "exampleVi": "Batch job sập giữa chừng chỉ vì một bản ghi bị sai định dạng.",
+   "w": "compatibility",
+   "pos": "noun",
+   "ipa": "/kəmˌpætəˈbɪləti/",
+   "vi": "sự tương thích",
+   "explain": "'compatibility mode' là chế độ giả lập hành vi của hệ khác; gần giống chứ không giống hệt.",
+   "example": "Because those tests run on H2 in Postgres compatibility mode.",
+   "exampleVi": "Vì mấy test đó chạy trên H2 ở chế độ tương thích Postgres.",
    "collocations": [
-    "blew up in production",
-    "blew up on startup",
-    "the query blew up"
+    "compatibility mode",
+    "backward compatibility",
+    "compatible with"
    ]
   },
   {
-   "w": "compatibility mode",
-   "pos": "noun phrase",
-   "ipa": "/kəmˌpætəˈbɪləti moʊd/",
-   "vi": "chế độ tương thích",
-   "explain": "Chế độ giúp một phần mềm bắt chước hành vi của phần mềm khác, nhưng thường không giống hoàn toàn.",
-   "example": "The emulator's compatibility mode hid a difference in how dates were stored.",
-   "exampleVi": "Chế độ tương thích của trình giả lập đã che mất một khác biệt trong cách lưu ngày tháng.",
+   "w": "declare",
+   "pos": "verb",
+   "ipa": "/dɪˈkler/",
+   "vi": "khai báo",
+   "explain": "Định nghĩa biến, kiểu, bean, container trong code hay cấu hình.",
+   "example": "We declare one container in a shared test configuration, and every test that uses the same Spring context reuses it.",
+   "exampleVi": "Mình khai báo một container trong test configuration dùng chung, và test nào dùng cùng Spring context thì dùng lại nó.",
    "collocations": [
-    "run in compatibility mode",
-    "compatibility mode for",
-    "not fully compatible"
+    "declare a column",
+    "declare a bean",
+    "declared as text"
    ]
   },
   {
-   "w": "I'm for it",
-   "pos": "expression",
-   "ipa": "/aɪm fɔːr ɪt/",
-   "vi": "mình ủng hộ",
-   "explain": "Cách nói ngắn gọn để thể hiện đồng ý với một đề xuất.",
-   "example": "Moving the nightly job to the weekend? I'm for it, if support agrees.",
-   "exampleVi": "Chuyển job chạy đêm sang cuối tuần à? Mình ủng hộ, nếu bên support đồng ý.",
+   "w": "reuse",
+   "pos": "verb",
+   "ipa": "/ˌriːˈjuːz/",
+   "vi": "dùng lại",
+   "explain": "Dùng lại tài nguyên đã tạo (container, context, code) thay vì tạo mới.",
+   "example": "We declare one container in a shared test configuration, and every test that uses the same Spring context reuses it.",
+   "exampleVi": "Mình khai báo một container trong test configuration dùng chung, và test nào dùng cùng Spring context thì dùng lại nó.",
    "collocations": [
-    "I'm all for it",
-    "I'm for it, but",
-    "I'm not against it"
+    "reuse the container",
+    "code reuse",
+    "reusable"
    ]
   },
   {
    "w": "wire",
    "pos": "verb",
-   "ipa": "/waɪər/",
-   "vi": "nối, cấu hình kết nối các thành phần",
-   "explain": "Kết nối các phần của hệ thống với nhau, ví dụ cấu hình URL và mật khẩu để app nói chuyện được với database.",
-   "example": "We wire the Kafka bootstrap address from the container into the test properties.",
-   "exampleVi": "Tụi mình nối địa chỉ bootstrap của Kafka từ container vào properties của test.",
+   "ipa": "/ˈwaɪər/",
+   "vi": "nối, cấu hình kết nối (wiring)",
+   "explain": "Nối các thành phần lại với nhau (bean, URL, password); nghĩa gốc là đi dây điện.",
+   "example": "And we wire the URL and password with a dynamic property source, like in the old tutorials?",
+   "exampleVi": "Rồi mình nối URL với password bằng dynamic property source, giống mấy tutorial cũ hả?",
    "collocations": [
-    "wire the connection",
-    "wire it up",
-    "wired together"
+    "wire the beans",
+    "wire up",
+    "wiring"
    ]
   },
   {
-   "w": "swap in",
-   "pos": "phrasal verb",
-   "ipa": "/swɑːp ɪn/",
-   "vi": "thay vào, tráo vào",
-   "explain": "Đưa một thành phần khác vào thay cho thành phần đang có.",
-   "example": "In tests we swap in a fake clock, so time-based rules are predictable.",
-   "exampleVi": "Trong test, tụi mình thay vào một clock giả để các rule theo thời gian dễ đoán trước.",
+   "w": "embedded",
+   "pos": "adjective",
+   "ipa": "/ɪmˈbedɪd/",
+   "vi": "embedded, nhúng (chạy bên trong ứng dụng)",
+   "explain": "'embedded database' như H2 chạy ngay trong JVM, không cần server riêng.",
+   "example": "Doesn't the data JPA test slice swap in an embedded database by default?",
+   "exampleVi": "Test slice data JPA mặc định chẳng phải sẽ thay bằng embedded database sao?",
    "collocations": [
-    "swap in a fake",
-    "swap in a replacement",
-    "swap X in for Y"
+    "embedded database",
+    "embedded server",
+    "in-memory database"
    ]
   },
   {
-   "w": "embedded database",
-   "pos": "noun phrase",
-   "ipa": "/ɪmˈbedɪd ˈdeɪtəbeɪs/",
-   "vi": "database nhúng chạy trong bộ nhớ",
-   "explain": "Database chạy ngay trong tiến trình Java, như H2, tiện cho test nhưng khác database thật.",
-   "example": "An embedded database is handy for demos, but it won't catch vendor-specific SQL problems.",
-   "exampleVi": "Database nhúng tiện cho demo, nhưng nó sẽ không bắt được lỗi SQL riêng của từng hãng.",
+   "w": "pin",
+   "pos": "verb",
+   "ipa": "/pɪn/",
+   "vi": "ghim cố định (phiên bản)",
+   "explain": "'pin a version' là khoá đúng một phiên bản, tránh tự nâng cấp bất ngờ (như tag latest).",
+   "example": "Pin it to the exact version production runs, 16.4.",
+   "exampleVi": "Ghim đúng phiên bản production đang chạy, 16.4.",
    "collocations": [
-    "use an embedded database",
-    "replace the embedded database",
-    "in-memory embedded database"
-   ]
-  },
-  {
-   "w": "pin it",
-   "pos": "verb phrase",
-   "ipa": "/pɪn ɪt/",
-   "vi": "ghim cố định phiên bản",
-   "explain": "Chỉ định chính xác một phiên bản để không tự động nhận bản cập nhật mới.",
-   "example": "The plugin broke our build twice, so we decided to pin it to one version.",
-   "exampleVi": "Plugin đó làm vỡ build hai lần, nên tụi mình quyết định ghim nó ở một phiên bản.",
-   "collocations": [
-    "pin it to a version",
-    "pin the image tag",
-    "pinned dependency"
-   ]
-  },
-  {
-   "w": "drifted apart",
-   "pos": "verb phrase",
-   "ipa": "/ˈdrɪftɪd əˈpɑːrt/",
-   "vi": "lệch dần khỏi nhau",
-   "explain": "Hai thứ vốn giống nhau dần dần trở nên khác nhau vì không được đồng bộ.",
-   "example": "Staging and production configs drifted apart after months of manual fixes.",
-   "exampleVi": "Config của staging và production lệch dần khỏi nhau sau nhiều tháng sửa tay.",
-   "collocations": [
-    "drifted apart over time",
-    "config drift",
-    "keep them from drifting apart"
+    "pin the version",
+    "pinned dependency",
+    "latest tag"
    ]
   },
   {
@@ -257,13 +229,125 @@
    "pos": "noun",
    "ipa": "/ˈpaɪlət/",
    "vi": "làm thử, thí điểm",
-   "explain": "Áp dụng thử một thay đổi ở phạm vi nhỏ trước khi triển khai rộng.",
-   "example": "We ran a two-week pilot with one team before rolling the new tool out.",
-   "exampleVi": "Tụi mình làm thí điểm hai tuần với một team trước khi triển khai công cụ mới.",
+   "explain": "Thử trên phạm vi nhỏ trước khi áp dụng toàn bộ; nghĩa gốc là phi công.",
+   "example": "Then I'd suggest a pilot.",
+   "exampleVi": "Vậy mình đề xuất làm thử trước.",
    "collocations": [
     "run a pilot",
-    "a pilot project",
-    "after the pilot"
+    "pilot project",
+    "roll out widely"
+   ]
+  },
+  {
+   "w": "blew up",
+   "pos": "phrasal verb",
+   "ipa": "/bluː ˈʌp/",
+   "vi": "sập, lỗi nặng đột ngột",
+   "explain": "Khẩu ngữ cho code hay hệ thống lỗi bất ngờ; nghĩa gốc là phát nổ.",
+   "example": "The upsert query blew up on the first real request, but every repository test was green.",
+   "exampleVi": "Câu upsert query sập ngay từ request thật đầu tiên, mà test repository thì xanh hết.",
+   "collocations": [
+    "blow up in production",
+    "it blew up",
+    "crash"
+   ]
+  },
+  {
+   "w": "I'm for it",
+   "pos": "response",
+   "ipa": "/aɪm ˈfɔːr ɪt/",
+   "vi": "mình ủng hộ",
+   "explain": "'be for something' là ủng hộ; trái nghĩa 'be against it'.",
+   "example": "I'm for it, but I'm worried about the pipeline.",
+   "exampleVi": "Mình ủng hộ, nhưng mình lo cho pipeline.",
+   "collocations": [
+    "I'm for it",
+    "I'm all for it",
+    "I'm against it"
+   ]
+  },
+  {
+   "w": "It doesn't have to be",
+   "pos": "sentence pattern",
+   "ipa": "/ɪt ˈdʌznt hæv tə biː/",
+   "vi": "Đâu cần phải…",
+   "explain": "Phản bác nhẹ một giả định, đưa ra lựa chọn khác.",
+   "example": "It doesn't have to be per class.",
+   "exampleVi": "Đâu cần mỗi class một cái.",
+   "collocations": [
+    "it doesn't have to be",
+    "no need to",
+    "it needn't be"
+   ]
+  },
+  {
+   "w": "swap in",
+   "pos": "phrasal verb",
+   "ipa": "/swɑːp ˈɪn/",
+   "vi": "thay vào, tráo vào",
+   "explain": "Thay một thành phần bằng thành phần khác; 'swap out' là tháo ra.",
+   "example": "Doesn't the data JPA test slice swap in an embedded database by default?",
+   "exampleVi": "Test slice data JPA mặc định chẳng phải sẽ thay bằng embedded database sao?",
+   "collocations": [
+    "swap in",
+    "swap out",
+    "swap A for B"
+   ]
+  },
+  {
+   "w": "broke the build overnight",
+   "pos": "collocation",
+   "ipa": "/broʊk ðə bɪld ˌoʊvərˈnaɪt/",
+   "vi": "làm build vỡ chỉ sau một đêm",
+   "explain": "'break the build' là làm CI fail; 'overnight' là qua một đêm, rất nhanh.",
+   "example": "Last time someone used the latest tag, and a major upgrade broke the build overnight.",
+   "exampleVi": "Lần trước có người dùng tag latest, và một bản nâng cấp lớn làm build vỡ chỉ sau một đêm.",
+   "collocations": [
+    "break the build",
+    "fix the build",
+    "overnight"
+   ]
+  },
+  {
+   "w": "a big win",
+   "pos": "collocation",
+   "ipa": "/ə bɪɡ wɪn/",
+   "vi": "lợi lớn, thắng lớn",
+   "explain": "Trong công việc, 'win' là lợi ích đạt được; 'quick win' là lợi ích nhanh, dễ làm.",
+   "example": "That's a big win, actually.",
+   "exampleVi": "Vậy thì lợi lớn đấy.",
+   "collocations": [
+    "a big win",
+    "a quick win",
+    "win-win"
+   ]
+  },
+  {
+   "w": "drifted apart",
+   "pos": "phrasal verb",
+   "ipa": "/ˈdrɪftɪd əˈpɑːrt/",
+   "vi": "lệch dần khỏi nhau",
+   "explain": "Hai thứ vốn khớp nhưng dần khác đi; cũng dùng cho người xa cách dần.",
+   "example": "The test schema and the migrations have drifted apart twice this year.",
+   "exampleVi": "Năm nay schema test với migration đã lệch nhau hai lần rồi.",
+   "collocations": [
+    "drift apart",
+    "schema drift",
+    "config drift"
+   ]
+  },
+  {
+   "w": "Already on it.",
+   "pos": "response",
+   "ipa": "/ɔːlˈredi ɑːn ɪt/",
+   "vi": "Đang làm rồi.",
+   "explain": "Báo rằng mình đã bắt tay vào việc đó.",
+   "example": "Already on it.",
+   "exampleVi": "Đang làm rồi.",
+   "collocations": [
+    "already on it",
+    "I'm on it",
+    "working on it"
    ]
   }
  ],

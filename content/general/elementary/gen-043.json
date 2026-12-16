@@ -118,31 +118,45 @@
  ],
  "vocab": [
   {
-   "w": "lost weight",
-   "pos": "phrase",
-   "ipa": "/ˌlɔːst ˈweɪt/",
-   "vi": "gầy đi, sụt cân",
-   "explain": "Lose weight là giảm cân; người lớn tuổi hay nói câu này khi thấy con cháu gầy đi.",
-   "example": "My uncle has lost weight since he started cycling.",
-   "exampleVi": "Chú mình gầy đi từ khi bắt đầu đạp xe.",
+   "w": "promise",
+   "pos": "verb",
+   "ipa": "/ˈprɑːmɪs/",
+   "vi": "hứa",
+   "explain": "'I promise' dùng để khẳng định là mình nói thật; 'Promise?' là hỏi lại 'Hứa nhé?'.",
+   "example": "I haven't, I promise.",
+   "exampleVi": "Cháu không gầy đâu, thật mà.",
    "collocations": [
-    "lose weight",
-    "put on weight",
-    "lose a lot of weight"
+    "I promise",
+    "make a promise",
+    "keep your promise"
    ]
   },
   {
-   "w": "treating you well",
-   "pos": "phrase",
-   "ipa": "/ˈtriːtɪŋ juː ˈwel/",
-   "vi": "đối xử tốt với bạn",
-   "explain": "Treat someone well là đối xử tốt, quan tâm đến ai đó.",
-   "example": "Is your new landlord treating you well?",
-   "exampleVi": "Chủ nhà mới có đối xử tốt với bạn không?",
+   "w": "favourite",
+   "pos": "noun",
+   "ipa": "/ˈfeɪvərɪt/",
+   "vi": "món/thứ yêu thích nhất",
+   "explain": "Chính tả Anh; Mỹ viết 'favorite'. Có thể làm danh từ: 'I made your favourite'.",
+   "example": "I made your favourite, chicken pie.",
+   "exampleVi": "Bà làm món cháu thích nhất, bánh nướng nhân gà.",
    "collocations": [
-    "treat someone well",
-    "treat someone badly",
-    "treat someone like family"
+    "your favourite",
+    "favourite food",
+    "my favourite one"
+   ]
+  },
+  {
+   "w": "smell",
+   "pos": "verb",
+   "ipa": "/smel/",
+   "vi": "có mùi, ngửi thấy",
+   "explain": "'It smells + tính từ': It smells amazing / good / bad.",
+   "example": "It smells amazing.",
+   "exampleVi": "Thơm quá bà ơi.",
+   "collocations": [
+    "smells good",
+    "smells amazing",
+    "smell something"
    ]
   },
   {
@@ -150,9 +164,9 @@
    "pos": "adverb",
    "ipa": "/ˈprɑːpərli/",
    "vi": "đàng hoàng, đúng cách",
-   "explain": "Làm một việc đúng và đủ, như nó cần phải được làm.",
-   "example": "You need to sleep properly before the exam.",
-   "exampleVi": "Bạn cần ngủ đàng hoàng trước kỳ thi.",
+   "explain": "Nói làm việc gì đúng cách, đầy đủ; 'eat properly' là ăn uống đầy đủ.",
+   "example": "And you're eating properly?",
+   "exampleVi": "Thế cháu có ăn uống đàng hoàng không đấy?",
    "collocations": [
     "eat properly",
     "work properly",
@@ -160,31 +174,87 @@
    ]
   },
   {
+   "w": "instant noodles",
+   "pos": "collocation",
+   "ipa": "/ˈɪnstənt ˈnuːdəlz/",
+   "vi": "mì gói, mì ăn liền",
+   "explain": "'Instant' là ăn liền, pha ngay: instant coffee, instant noodles.",
+   "example": "Not just instant noodles?",
+   "exampleVi": "Không phải toàn mì gói chứ?",
+   "collocations": [
+    "instant noodles",
+    "instant coffee",
+    "a pack of noodles"
+   ]
+  },
+  {
+   "w": "screen",
+   "pos": "noun",
+   "ipa": "/skriːn/",
+   "vi": "màn hình",
+   "explain": "Màn hình điện thoại, máy tính, TV; cũng là màn chiếu phim.",
+   "example": "There you are, on the screen!",
+   "exampleVi": "Thấy cháu trên màn hình rồi!",
+   "collocations": [
+    "on the screen",
+    "touch screen",
+    "screen time"
+   ]
+  },
+  {
+   "w": "lost weight",
+   "pos": "collocation",
+   "ipa": "/ˌlɔːst ˈweɪt/",
+   "vi": "gầy đi, sụt cân",
+   "explain": "Câu 'You've lost weight!' là lời nhận xét quen thuộc của người lớn tuổi khi gặp con cháu.",
+   "example": "You've lost weight!",
+   "exampleVi": "Cháu gầy đi rồi!",
+   "collocations": [
+    "lose weight",
+    "lost a lot of weight",
+    "trying to lose weight"
+   ]
+  },
+  {
+   "w": "treating you well",
+   "pos": "phrase",
+   "ipa": "/ˈtriːtɪŋ juː ˈwel/",
+   "vi": "đối xử tốt với bạn",
+   "explain": "'Treat someone well/badly' là đối xử tốt/tệ với ai.",
+   "example": "Are they treating you well?",
+   "exampleVi": "Ở đó người ta đối xử với cháu tốt không?",
+   "collocations": [
+    "treat someone well",
+    "treat you badly",
+    "treat me like a child"
+   ]
+  },
+  {
    "w": "work out",
    "pos": "phrasal verb",
    "ipa": "/ˌwɜːrk ˈaʊt/",
    "vi": "tìm ra, hiểu ra (cách làm)",
-   "explain": "Suy nghĩ để hiểu hoặc tìm ra cách làm một việc gì đó.",
-   "example": "I can't work out how to turn off this alarm.",
-   "exampleVi": "Mình không biết làm sao để tắt cái báo thức này.",
+   "explain": "'Work out how to…' là tìm ra cách làm (kiểu Anh); 'work out' còn có nghĩa là tập thể dục.",
+   "example": "I can't work out how to use it!",
+   "exampleVi": "Bà chẳng biết dùng thế nào cả!",
    "collocations": [
     "work out how to",
     "work out the answer",
-    "work it out"
+    "work out at the gym"
    ]
   },
   {
    "w": "have a look",
-   "pos": "phrase",
-   "ipa": "/hæv ə ˈlʊk/",
+   "pos": "collocation",
+   "ipa": "/ˌhæv ə ˈlʊk/",
    "vi": "xem thử, nhìn qua",
-   "explain": "Nhìn hoặc kiểm tra nhanh một thứ gì đó.",
-   "example": "Can I have a look at your photos from the wedding?",
-   "exampleVi": "Cho mình xem ảnh đám cưới của bạn được không?",
+   "explain": "Dùng khi đề nghị xem giúp; người Mỹ hay nói 'take a look'.",
+   "example": "Let me have a look.",
+   "exampleVi": "Để cháu xem nào.",
    "collocations": [
-    "have a quick look",
+    "let me have a look",
     "take a look",
-    "have a look at"
+    "have a quick look"
    ]
   },
   {
@@ -192,41 +262,41 @@
    "pos": "phrasal verb",
    "ipa": "/ˌset ˈʌp/",
    "vi": "cài đặt, thiết lập",
-   "explain": "Chuẩn bị, cài đặt một thiết bị hay chức năng để sẵn sàng sử dụng.",
-   "example": "My son helped me set up my new email account.",
-   "exampleVi": "Con trai giúp tôi cài đặt tài khoản email mới.",
+   "explain": "Dùng cho thiết bị, ứng dụng, tài khoản; danh từ 'setup'.",
+   "example": "I can set up video calls for you.",
+   "exampleVi": "Cháu cài gọi video cho bà nhé.",
    "collocations": [
     "set up a phone",
     "set up an account",
-    "set up the TV"
+    "set up a meeting"
    ]
   },
   {
-   "w": "any time",
+   "w": "any time you want",
    "pos": "phrase",
-   "ipa": "/ˈeni taɪm/",
-   "vi": "bất cứ lúc nào",
-   "explain": "Vào lúc nào cũng được, không giới hạn.",
-   "example": "You can drop by any time this weekend.",
-   "exampleVi": "Cuối tuần này bạn ghé lúc nào cũng được.",
+   "ipa": "/ˈeni taɪm juː ˈwɑːnt/",
+   "vi": "bất cứ lúc nào bạn muốn",
+   "explain": "Nói ai đó có thể làm gì thoải mái, không giới hạn thời gian.",
+   "example": "Now you can call me any time you want.",
+   "exampleVi": "Giờ bà muốn gọi cháu lúc nào cũng được.",
    "collocations": [
-    "call me any time",
-    "any time you like",
-    "any time soon"
+    "any time you want",
+    "any time",
+    "call me anytime"
    ]
   },
   {
-   "w": "every other",
+   "w": "every other Sunday",
    "pos": "phrase",
-   "ipa": "/ˈevri ˈʌðər/",
-   "vi": "cách một (lần), cứ hai... một lần",
-   "explain": "Every other day / week nghĩa là cách một ngày / một tuần lại làm một lần.",
-   "example": "I go swimming every other day.",
-   "exampleVi": "Mình đi bơi cách ngày.",
+   "ipa": "/ˈevri ˈʌðər ˈsʌndeɪ/",
+   "vi": "cách một Chủ nhật, hai tuần một lần vào Chủ nhật",
+   "explain": "'Every other + thời gian' là cứ cách một lần: every other day, every other week.",
+   "example": "I'll come every other Sunday, okay?",
+   "exampleVi": "Cứ hai tuần cháu đến một lần vào Chủ nhật, được không bà?",
    "collocations": [
     "every other day",
     "every other week",
-    "every other weekend"
+    "every other Sunday"
    ]
   }
  ],

@@ -153,45 +153,129 @@
  ],
  "vocab": [
   {
-   "w": "That would explain it",
-   "pos": "sentence pattern",
-   "ipa": "/ðæt wʊd ɪkˈspleɪn ɪt/",
-   "vi": "vậy là rõ rồi, thảo nào",
-   "explain": "Câu nói khi một thông tin mới giải thích được vấn đề đang gặp.",
-   "example": "The certificate expired at midnight? That would explain it.",
-   "exampleVi": "Chứng chỉ hết hạn lúc nửa đêm à? Thảo nào.",
+   "w": "straight",
+   "pos": "adverb",
+   "ipa": "/streɪt/",
+   "vi": "thẳng, ngay lập tức",
+   "explain": "\"Go straight to\" là đi thẳng tới, không qua bước nào; cũng là tính từ \"thẳng\".",
+   "example": "Every OrderPlaced event is going straight to the dead letter topic.",
+   "exampleVi": "Event OrderPlaced nào cũng bị đẩy thẳng vào dead letter topic.",
    "collocations": [
-    "that would explain a lot",
-    "that explains it",
-    "that might explain why"
+    "go straight to",
+    "straight away",
+    "straight into production"
    ]
   },
   {
-   "w": "dead letter topic",
-   "pos": "noun phrase",
-   "ipa": "/ˌded ˈletər ˈtɑːpɪk/",
-   "vi": "dead letter topic, topic chứa message lỗi",
-   "explain": "Topic riêng để chứa các message không xử lý được, để xem xét và replay sau.",
-   "example": "We check the dead letter topic every morning before standup.",
-   "exampleVi": "Sáng nào bọn mình cũng xem dead letter topic trước buổi standup.",
+   "w": "cleanup",
+   "pos": "noun",
+   "ipa": "/ˈkliːnʌp/",
+   "vi": "việc dọn dẹp (code)",
+   "explain": "Chỉnh sửa nhỏ cho gọn gàng, thường được coi là ít rủi ro, nhưng có thể gây lỗi bất ngờ; động từ là \"clean up\".",
+   "example": "Mostly cleanup.",
+   "exampleVi": "Chủ yếu là dọn dẹp.",
    "collocations": [
-    "send to the dead letter topic",
-    "replay the dead letter topic",
-    "monitor the dead letter topic"
+    "code cleanup",
+    "a cleanup PR",
+    "clean up the code"
    ]
   },
   {
-   "w": "resolved",
+   "w": "rename",
    "pos": "verb",
-   "ipa": "/rɪˈzɑːlvd/",
-   "vi": "được đối chiếu và đọc được (theo schema)",
-   "explain": "Trong Avro: khớp schema của bên ghi với schema của bên đọc để đọc được dữ liệu.",
-   "example": "Without the writer's schema, the consumer can't resolve the record.",
-   "exampleVi": "Không có schema của bên ghi thì consumer không đọc được record.",
+   "ipa": "/riˈneɪm/",
+   "vi": "đổi tên",
+   "explain": "Đổi tên field, class hay file; với schema dùng chung, đổi tên là thay đổi phá vỡ tương thích.",
+   "example": "We renamed customerId to buyerId in the event schema, because that field holds business accounts now, too.",
+   "exampleVi": "Bọn mình đổi tên customerId thành buyerId trong schema của event, vì giờ field đó chứa cả tài khoản doanh nghiệp nữa.",
    "collocations": [
-    "schema resolution",
-    "resolve against the reader schema",
-    "fail to resolve"
+    "rename a field",
+    "rename to",
+    "a breaking rename"
+   ]
+  },
+  {
+   "w": "assume",
+   "pos": "verb",
+   "ipa": "/əˈsuːm/",
+   "vi": "cứ tưởng, cho rằng",
+   "explain": "Tin là đúng mà không kiểm chứng; danh từ \"assumption\" là giả định.",
+   "example": "I assumed it would reject anything incompatible.",
+   "exampleVi": "Mình cứ tưởng nó sẽ chặn mọi thứ không tương thích.",
+   "collocations": [
+    "I assumed that",
+    "don't assume",
+    "a wrong assumption"
+   ]
+  },
+  {
+   "w": "incompatible",
+   "pos": "adjective",
+   "ipa": "/ˌɪnkəmˈpætəbəl/",
+   "vi": "không tương thích",
+   "explain": "Hai phiên bản hay thành phần không dùng được với nhau; danh từ là \"compatibility\".",
+   "example": "I assumed it would reject anything incompatible.",
+   "exampleVi": "Mình cứ tưởng nó sẽ chặn mọi thứ không tương thích.",
+   "collocations": [
+    "incompatible change",
+    "backward compatible",
+    "compatibility check"
+   ]
+  },
+  {
+   "w": "alias",
+   "pos": "noun",
+   "ipa": "/ˈeɪliəs/",
+   "vi": "alias, tên gọi khác",
+   "explain": "Tên thay thế trỏ tới cùng một thứ; trong Avro, alias giúp reader đọc được field đã đổi tên.",
+   "example": "It would, but a reader field can declare an alias.",
+   "exampleVi": "Đúng vậy, nhưng field bên reader có thể khai báo alias.",
+   "collocations": [
+    "declare an alias",
+    "an alias for",
+    "under an alias"
+   ]
+  },
+  {
+   "w": "replay",
+   "pos": "verb",
+   "ipa": "/riˈpleɪ/",
+   "vi": "chạy lại (event, message)",
+   "explain": "Xử lý lại các message đã lưu, ví dụ từ dead letter topic sau khi sửa lỗi; nghĩa thường là phát lại.",
+   "example": "If customerId lists buyerId as an alias, we can replay them.",
+   "exampleVi": "Nếu customerId có alias là buyerId thì bọn mình replay lại được.",
+   "collocations": [
+    "replay events",
+    "replay the DLT",
+    "event replay"
+   ]
+  },
+  {
+   "w": "optional",
+   "pos": "adjective",
+   "ipa": "/ˈɑːpʃənəl/",
+   "vi": "không bắt buộc",
+   "explain": "Có cũng được, không có cũng được; field optional có giá trị mặc định thì thêm vào không phá tương thích.",
+   "example": "Adding optional fields with defaults still passes.",
+   "exampleVi": "Thêm field optional có default thì vẫn qua.",
+   "collocations": [
+    "optional field",
+    "optional parameter",
+    "required versus optional"
+   ]
+  },
+  {
+   "w": "that would explain it",
+   "pos": "response",
+   "ipa": "/ðæt wʊd ɪkˈspleɪn ɪt/",
+   "vi": "vậy là rõ rồi",
+   "explain": "Phản ứng khi nghe được thông tin giải thích nguyên nhân của vấn đề.",
+   "example": "That would explain it.",
+   "exampleVi": "Vậy là rõ rồi.",
+   "collocations": [
+    "that explains it",
+    "that makes sense now",
+    "so that's why"
    ]
   },
   {
@@ -199,83 +283,97 @@
    "pos": "phrasal verb",
    "ipa": "/swɪtʃt ˈbæk/",
    "vi": "đổi lại như cũ",
-   "explain": "Trả một cấu hình hoặc trạng thái về như trước khi thay đổi.",
-   "example": "The feature flag was switched back after the error rate jumped.",
-   "exampleVi": "Feature flag đã được đổi lại sau khi tỉ lệ lỗi tăng vọt.",
+   "explain": "\"Switch back\" là chuyển về trạng thái trước; quên đổi lại cấu hình tạm thời là nguyên nhân sự cố phổ biến.",
+   "example": "It was never switched back.",
+   "exampleVi": "Rồi không ai đổi lại.",
    "collocations": [
     "switch back to",
-    "switch it back",
-    "never switched back"
+    "switch over",
+    "revert the setting"
    ]
   },
   {
-   "w": "Let's roll it back first",
-   "pos": "sentence pattern",
-   "ipa": "/lets roʊl ɪt ˈbæk fɜːrst/",
-   "vi": "rollback trước đã",
-   "explain": "Ưu tiên quay về bản ổn định để dừng thiệt hại, rồi mới điều tra kỹ.",
-   "example": "The checkout page is broken for everyone. Let's roll it back first and debug later.",
-   "exampleVi": "Trang thanh toán đang hỏng với mọi người. Rollback trước đã rồi debug sau.",
+   "w": "damage first, rules later",
+   "pos": "expression",
+   "ipa": "/ˈdæmɪdʒ fɜːrst ruːlz ˈleɪtər/",
+   "vi": "xử lý thiệt hại trước, quy tắc tính sau",
+   "explain": "Thứ tự ưu tiên khi có sự cố: khắc phục ảnh hưởng trước, cải tiến quy trình sau.",
+   "example": "Okay, damage first, rules later.",
+   "exampleVi": "Ok, xử lý thiệt hại trước, quy tắc tính sau.",
+   "collocations": [
+    "stop the bleeding first",
+    "mitigate first",
+    "fix forward"
+   ]
+  },
+  {
+   "w": "on it",
+   "pos": "response",
+   "ipa": "/ˈɑːn ɪt/",
+   "vi": "làm ngay",
+   "explain": "Câu nhận việc rất ngắn, nghĩa là \"I'm on it\", đang làm ngay.",
+   "example": "On it.",
+   "exampleVi": "Mình làm ngay.",
+   "collocations": [
+    "I'm on it",
+    "will do",
+    "on it now"
+   ]
+  },
+  {
+   "w": "roll it back",
+   "pos": "phrasal verb",
+   "ipa": "/roʊl ɪt ˈbæk/",
+   "vi": "rollback, quay về bản trước",
+   "explain": "Gỡ bản deploy mới, trả về phiên bản trước để dừng lỗi nhanh.",
+   "example": "Let's roll it back first.",
+   "exampleVi": "Rollback trước đã.",
    "collocations": [
     "roll back a deploy",
-    "roll back to the previous version",
-    "a quick rollback"
+    "a quick rollback",
+    "roll forward"
    ]
   },
   {
-   "w": "So what you're saying is",
+   "w": "so what you're saying is",
    "pos": "sentence pattern",
    "ipa": "/soʊ wʌt jʊr ˈseɪɪŋ ɪz/",
-   "vi": "tức là ý bạn là...",
-   "explain": "Mẫu câu để tóm lại ý người khác và kiểm tra mình hiểu đúng chưa.",
-   "example": "So what you're saying is, we need two more weeks for testing?",
-   "exampleVi": "Tức là ý anh là mình cần thêm hai tuần để test?",
+   "vi": "tức là ý bạn là",
+   "explain": "Diễn đạt lại ý người khác để xác nhận mình hiểu đúng.",
+   "example": "So what you're saying is, nobody renames a field in one step anymore?",
+   "exampleVi": "Tức là ý bạn là từ giờ không ai được đổi tên field trong một bước nữa?",
    "collocations": [
-    "if I understand you correctly",
-    "what you mean is",
-    "in other words"
+    "if I understand correctly",
+    "you mean",
+    "let me make sure I've got this"
    ]
   },
   {
-   "w": "we need a rule for this",
-   "pos": "sentence pattern",
-   "ipa": "/wi niːd ə ˈruːl fər ðɪs/",
-   "vi": "mình cần một quy tắc cho chuyện này",
-   "explain": "Câu dùng sau sự cố để đề xuất một quy định chung, tránh lặp lại.",
-   "example": "Three people force-pushed to main this month. We need a rule for this.",
-   "exampleVi": "Tháng này có ba người force-push lên main. Mình cần một quy tắc cho chuyện này.",
+   "w": "finding out",
+   "pos": "phrasal verb",
+   "ipa": "/ˈfaɪndɪŋ aʊt/",
+   "vi": "phát hiện ra, biết được",
+   "explain": "\"Find out\" là biết được thông tin qua tìm hiểu hay qua hậu quả; ở đây là tới production mới biết lỗi.",
+   "example": "We should also run the check in CI before merge, instead of finding out in production.",
+   "exampleVi": "Bọn mình cũng nên chạy bước kiểm tra đó trong CI trước khi merge, thay vì tới production mới biết.",
    "collocations": [
-    "set a rule",
-    "agree on a rule",
-    "enforce a rule"
+    "find out why",
+    "find out the hard way",
+    "find out in production"
    ]
   },
   {
-   "w": "compatibility",
-   "pos": "noun",
-   "ipa": "/kəmˌpætəˈbɪləti/",
-   "vi": "tính tương thích",
-   "explain": "Khả năng một phiên bản schema hoặc API mới vẫn làm việc được với bên dùng phiên bản khác.",
-   "example": "The registry checks compatibility before it accepts a new version.",
-   "exampleVi": "Registry kiểm tra tính tương thích trước khi nhận một version mới.",
-   "collocations": [
-    "backward compatibility",
-    "break compatibility",
-    "compatibility check"
-   ]
-  },
-  {
-   "w": "Let me double-check",
-   "pos": "sentence pattern",
+   "w": "let me double-check",
+   "pos": "expression",
    "ipa": "/let mi ˌdʌbəl ˈtʃek/",
-   "vi": "để mình kiểm tra lại",
-   "explain": "Câu nói khi mình gần chắc chắn nhưng muốn xác nhận trước khi khẳng định.",
-   "example": "I think the meeting moved to Thursday, but let me double-check.",
-   "exampleVi": "Mình nghĩ cuộc họp dời sang thứ Năm, nhưng để mình kiểm tra lại.",
+   "vi": "để tôi kiểm tra lại",
+   "explain": "Xin kiểm tra lại để chắc chắn trước khi khẳng định.",
+   "example": "Let me double-check the name, but I think it's test-compatibility.",
+   "exampleVi": "Để mình kiểm tra lại tên, nhưng mình nghĩ là test-compatibility.",
    "collocations": [
-    "double-check the numbers",
-    "double-check with the team",
-    "worth double-checking"
+    "double-check the config",
+    "let me confirm",
+    "triple-check"
    ]
   }
  ],

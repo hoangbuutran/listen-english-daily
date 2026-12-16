@@ -117,31 +117,31 @@
  ],
  "vocab": [
   {
-   "w": "allergic to",
-   "pos": "adjective phrase",
-   "ipa": "/əˈlɜːrdʒɪk tuː/",
-   "vi": "bị dị ứng với",
-   "explain": "Cơ thể phản ứng xấu (ngứa, sưng, khó thở) khi gặp một thứ nào đó.",
-   "example": "My sister is allergic to cats, so we can't have one.",
-   "exampleVi": "Chị mình bị dị ứng với mèo nên nhà mình không nuôi được.",
+   "w": "order",
+   "pos": "verb",
+   "ipa": "/ˈɔːrdər/",
+   "vi": "gọi món",
+   "explain": "Ở nhà hàng, \"order\" là gọi món; cũng là danh từ \"đơn hàng\".",
+   "example": "Hi there. Are you ready to order?",
+   "exampleVi": "Chào chị. Chị gọi món được chưa ạ?",
    "collocations": [
-    "allergic to nuts",
-    "allergic to dust",
-    "severely allergic to"
+    "ready to order",
+    "order food",
+    "take your order"
    ]
   },
   {
-   "w": "leave them out",
-   "pos": "phrasal verb",
-   "ipa": "/liːv ðəm aʊt/",
-   "vi": "bỏ chúng ra, không cho vào",
-   "explain": "Không thêm một thứ gì đó vào món ăn hoặc danh sách.",
-   "example": "I don't like onions. Can you leave them out?",
-   "exampleVi": "Tôi không thích hành. Anh bỏ hành ra giúp được không?",
+   "w": "allergic",
+   "pos": "adjective",
+   "ipa": "/əˈlɜːrdʒɪk/",
+   "vi": "bị dị ứng",
+   "explain": "Luôn đi với \"to\": allergic to + thứ gây dị ứng.",
+   "example": "First, I'm allergic to peanuts.",
+   "exampleVi": "Nhưng trước hết, tôi bị dị ứng đậu phộng.",
    "collocations": [
-    "leave out the sugar",
-    "leave something out",
-    "leave them out, please"
+    "allergic to nuts",
+    "allergic to cats",
+    "an allergic reaction"
    ]
   },
   {
@@ -149,27 +149,13 @@
    "pos": "verb",
    "ipa": "/kənˈteɪn/",
    "vi": "chứa, có (thành phần)",
-   "explain": "Có một thứ gì đó ở bên trong như một phần của nó.",
-   "example": "Does this cake contain eggs?",
-   "exampleVi": "Bánh này có trứng không?",
+   "explain": "Hay dùng khi nói về thành phần thực phẩm, hơi trang trọng hơn \"have\".",
+   "example": "Yes, but the sauce might contain peanuts too.",
+   "exampleVi": "Được, nhưng nước sốt cũng có thể có đậu phộng.",
    "collocations": [
     "contain nuts",
-    "contain sugar",
-    "may contain"
-   ]
-  },
-  {
-   "w": "check with the kitchen",
-   "pos": "verb phrase",
-   "ipa": "/tʃek wɪð ðə ˈkɪtʃɪn/",
-   "vi": "hỏi lại nhà bếp",
-   "explain": "Hỏi bộ phận bếp để biết chắc thông tin về món ăn.",
-   "example": "I'm not sure it's vegetarian. Let me check with the kitchen.",
-   "exampleVi": "Tôi không chắc món này chay. Để tôi hỏi lại nhà bếp.",
-   "collocations": [
-    "check with the chef",
-    "check with my manager",
-    "let me check with"
+    "may contain",
+    "contain sugar"
    ]
   },
   {
@@ -177,27 +163,41 @@
    "pos": "noun",
    "ipa": "/ˈælərdʒi/",
    "vi": "chứng dị ứng",
-   "explain": "Tình trạng cơ thể phản ứng xấu với một thức ăn, phấn hoa, lông thú, v.v.",
-   "example": "My son has a nut allergy, so we check every food label.",
-   "exampleVi": "Con trai tôi bị dị ứng các loại hạt, nên chúng tôi kiểm tra kỹ nhãn mọi món ăn.",
+   "explain": "Danh từ của \"allergic\"; nói mức độ: a serious/mild allergy.",
+   "example": "It's quite a serious allergy.",
+   "exampleVi": "Tôi bị dị ứng khá nặng.",
    "collocations": [
     "a food allergy",
-    "a serious allergy",
-    "have an allergy"
+    "a peanut allergy",
+    "have an allergy to"
    ]
   },
   {
    "w": "recommend",
    "pos": "verb",
    "ipa": "/ˌrekəˈmend/",
-   "vi": "gợi ý, giới thiệu",
-   "explain": "Khuyên ai đó chọn một thứ vì bạn nghĩ nó tốt.",
-   "example": "Can you recommend a good place for breakfast?",
-   "exampleVi": "Bạn giới thiệu cho mình một chỗ ăn sáng ngon được không?",
+   "vi": "gợi ý, giới thiệu (món)",
+   "explain": "Dùng khi hỏi hoặc đưa lời khuyên chọn món, chọn chỗ.",
+   "example": "What do you recommend instead?",
+   "exampleVi": "Vậy anh gợi ý món nào khác?",
    "collocations": [
-    "highly recommend",
     "recommend a dish",
-    "what do you recommend"
+    "highly recommend",
+    "What do you recommend?"
+   ]
+  },
+  {
+   "w": "spicy",
+   "pos": "adjective",
+   "ipa": "/ˈspaɪsi/",
+   "vi": "có vị cay",
+   "explain": "Dùng cho đồ ăn có ớt, tiêu; trái nghĩa trong bài là \"mild\".",
+   "example": "Is it very spicy?",
+   "exampleVi": "Có cay lắm không anh?",
+   "collocations": [
+    "very spicy",
+    "spicy food",
+    "not too spicy"
    ]
   },
   {
@@ -205,13 +205,97 @@
    "pos": "adjective",
    "ipa": "/maɪld/",
    "vi": "(vị) nhẹ, ít cay",
-   "explain": "Không quá cay hoặc không quá mạnh.",
-   "example": "I'll have the mild chicken wings, please.",
-   "exampleVi": "Cho tôi món cánh gà vị nhẹ nhé.",
+   "explain": "Với đồ ăn là ít cay; với thời tiết là ôn hòa, dễ chịu.",
+   "example": "The chef can make it mild if you like.",
+   "exampleVi": "Nếu chị muốn thì đầu bếp làm ít cay cho.",
    "collocations": [
     "mild curry",
-    "make it mild",
-    "mild or spicy"
+    "mild weather",
+    "a mild flavor"
+   ]
+  },
+  {
+   "w": "breathe",
+   "pos": "verb",
+   "ipa": "/briːð/",
+   "vi": "thở",
+   "explain": "Động từ, phát âm /iː/ và /ð/; khác danh từ \"breath\" /breθ/.",
+   "example": "My lips swell up, and it's hard to breathe.",
+   "exampleVi": "Môi tôi sưng lên, và khó thở lắm.",
+   "collocations": [
+    "hard to breathe",
+    "breathe in",
+    "breathe deeply"
+   ]
+  },
+  {
+   "w": "leave them out",
+   "pos": "phrasal verb",
+   "ipa": "/liːv ðəm aʊt/",
+   "vi": "bỏ chúng ra, không cho vào",
+   "explain": "\"Leave something out\" là bỏ bớt một thứ, không cho vào món ăn hay danh sách.",
+   "example": "Can the chef leave them out?",
+   "exampleVi": "Đầu bếp bỏ đậu phộng ra được không anh?",
+   "collocations": [
+    "leave out the onions",
+    "leave something out",
+    "leave it out"
+   ]
+  },
+  {
+   "w": "check with the kitchen",
+   "pos": "collocation",
+   "ipa": "/tʃek wɪð ðə ˈkɪtʃɪn/",
+   "vi": "hỏi lại bếp",
+   "explain": "\"Check with someone\" là hỏi lại ai để xác nhận thông tin.",
+   "example": "Let me check with the kitchen.",
+   "exampleVi": "Để tôi hỏi lại bếp.",
+   "collocations": [
+    "check with your manager",
+    "check with the doctor",
+    "let me check"
+   ]
+  },
+  {
+   "w": "that's a shame",
+   "pos": "expression",
+   "ipa": "/ðæts ə ʃeɪm/",
+   "vi": "tiếc thật",
+   "explain": "Câu đáp khi nghe tin không vui nhưng không nghiêm trọng; \"shame\" ở đây không phải \"xấu hổ\".",
+   "example": "Oh, that's a shame.",
+   "exampleVi": "Ôi, tiếc thật.",
+   "collocations": [
+    "what a shame",
+    "that's too bad",
+    "such a shame"
+   ]
+  },
+  {
+   "w": "if you like",
+   "pos": "phrase",
+   "ipa": "/ɪf juː laɪk/",
+   "vi": "nếu chị muốn",
+   "explain": "Dùng khi đề nghị một lựa chọn một cách lịch sự.",
+   "example": "The chef can make it mild if you like.",
+   "exampleVi": "Nếu chị muốn thì đầu bếp làm ít cay cho.",
+   "collocations": [
+    "if you want",
+    "if you prefer",
+    "whenever you like"
+   ]
+  },
+  {
+   "w": "Not at all",
+   "pos": "response",
+   "ipa": "/ˌnɑːt ət ˈɔːl/",
+   "vi": "Không sao đâu, không có gì",
+   "explain": "Câu đáp lịch sự khi người khác xin lỗi hoặc cảm ơn.",
+   "example": "Not at all.",
+   "exampleVi": "Không sao đâu ạ.",
+   "collocations": [
+    "not at all",
+    "no problem",
+    "don't worry about it"
    ]
   },
   {
@@ -219,27 +303,27 @@
    "pos": "phrasal verb",
    "ipa": "/swel ʌp/",
    "vi": "sưng lên",
-   "explain": "Một phần cơ thể to ra bất thường, thường do bị thương hoặc dị ứng.",
-   "example": "My ankle started to swell up after I fell.",
-   "exampleVi": "Mắt cá chân tôi bắt đầu sưng lên sau khi bị ngã.",
+   "explain": "Dùng cho bộ phận cơ thể bị sưng do dị ứng, chấn thương.",
+   "example": "My lips swell up, and it's hard to breathe.",
+   "exampleVi": "Môi tôi sưng lên, và khó thở lắm.",
    "collocations": [
-    "swell up badly",
     "my face swelled up",
-    "start to swell up"
+    "swell up quickly",
+    "a swollen ankle"
    ]
   },
   {
    "w": "just to be safe",
    "pos": "phrase",
    "ipa": "/dʒʌst tə bi seɪf/",
-   "vi": "cho chắc ăn, cho an toàn",
-   "explain": "Làm thêm một việc để tránh rủi ro, dù có thể không cần.",
-   "example": "I'll bring an extra charger, just to be safe.",
-   "exampleVi": "Mình sẽ mang thêm một cục sạc, cho chắc ăn.",
+   "vi": "cho chắc ăn",
+   "explain": "Dùng khi làm thêm một bước phòng ngừa dù có thể không cần.",
+   "example": "I'll ask the chef to use a clean pan, just to be safe.",
+   "exampleVi": "Tôi sẽ dặn đầu bếp dùng chảo sạch, cho chắc ăn.",
    "collocations": [
-    "just to be on the safe side",
-    "better safe than sorry",
-    "just to be sure"
+    "just in case",
+    "to be on the safe side",
+    "better safe than sorry"
    ]
   }
  ],

@@ -139,42 +139,45 @@
  ],
  "vocab": [
   {
-   "w": "clawed back",
-   "pos": "phrasal verb",
-   "ipa": "/klɑːd bæk/",
-   "vi": "thu hồi lại (tiền)",
-   "explain": "Lấy lại tiền đã trả nhầm hoặc trả thừa, thường phải tốn công.",
-   "example": "The company clawed back the bonuses that were paid by mistake.",
-   "exampleVi": "Công ty đã thu hồi lại những khoản thưởng bị trả nhầm.",
+   "w": "mechanism",
+   "pos": "noun",
+   "ipa": "/ˈmekənɪzəm/",
+   "vi": "cơ chế",
+   "explain": "Cách một thứ vận hành bên trong, từng bước dẫn tới kết quả; dùng nhiều khi phân tích sự cố.",
+   "example": "Finance has already clawed back most of it, but I want to understand the mechanism.",
+   "exampleVi": "Bên tài chính đã thu hồi lại được phần lớn, nhưng chị muốn hiểu rõ cơ chế.",
    "collocations": [
-    "claw back the money",
-    "clawed back most of it"
+    "the underlying mechanism",
+    "a locking mechanism",
+    "understand the mechanism"
+   ]
+  },
+  {
+   "w": "expire",
+   "pos": "verb",
+   "ipa": "/ɪkˈspaɪər/",
+   "vi": "hết hạn",
+   "explain": "Ở đây lock tự hết hiệu lực sau thời gian định sẵn, dù việc chưa xong.",
+   "example": "The lock expired while pod one was still running.",
+   "exampleVi": "Lock hết hạn trong khi pod một vẫn đang chạy.",
+   "collocations": [
+    "the lock expired",
+    "expire after thirty seconds",
+    "an expired session"
    ]
   },
   {
    "w": "watchdog",
    "pos": "noun",
-   "ipa": "/ˈwɑːtʃdɑːɡ/",
-   "vi": "watchdog, tiến trình canh chừng",
-   "explain": "Một tiến trình chạy nền liên tục kiểm tra và tự động gia hạn hoặc khởi động lại thứ nó canh.",
-   "example": "A watchdog restarts the agent if it stops sending heartbeats.",
-   "exampleVi": "Một watchdog khởi động lại agent nếu nó ngừng gửi heartbeat.",
+   "ipa": "/ˈwɑːtʃdɔːɡ/",
+   "vi": "watchdog (tiến trình canh chừng)",
+   "explain": "Nghĩa gốc là chó canh nhà, cơ quan giám sát; trong phần mềm là thành phần theo dõi và tự gia hạn hoặc khởi động lại.",
+   "example": "My first idea was to raise the expiry to five minutes, or switch to Redisson, which has a watchdog that keeps extending the lock while the holder is alive.",
+   "exampleVi": "Ý tưởng đầu tiên của em là tăng thời gian hết hạn lên năm phút, hoặc chuyển sang Redisson, vì nó có watchdog liên tục gia hạn lock khi bên giữ lock vẫn còn sống.",
    "collocations": [
-    "lock watchdog",
-    "watchdog timer"
-   ]
-  },
-  {
-   "w": "network partition",
-   "pos": "noun phrase",
-   "ipa": "/ˈnetwɝːk pɑːrˈtɪʃən/",
-   "vi": "network partition, mạng bị chia cắt",
-   "explain": "Khi các node vẫn chạy nhưng không liên lạc được với nhau do lỗi mạng.",
-   "example": "During the network partition, both data centers thought they were the leader.",
-   "exampleVi": "Trong lúc mạng bị chia cắt, cả hai data center đều tưởng mình là leader.",
-   "collocations": [
-    "survive a network partition",
-    "during a network partition"
+    "watchdog timer",
+    "a lock watchdog",
+    "a consumer watchdog"
    ]
   },
   {
@@ -182,78 +185,181 @@
    "pos": "noun",
    "ipa": "/liːs/",
    "vi": "lease, quyền giữ có thời hạn",
-   "explain": "Quyền nắm giữ một tài nguyên trong một khoảng thời gian; hết hạn thì người khác có thể lấy.",
-   "example": "The worker renews its lease every ten seconds while it processes the file.",
-   "exampleVi": "Worker gia hạn lease mỗi mười giây trong lúc xử lý file.",
+   "explain": "Nghĩa gốc là hợp đồng thuê; trong hệ phân tán là quyền giữ tài nguyên chỉ trong một khoảng thời gian.",
+   "example": "A long enough pause or a network partition, and the lease still runs out while the old holder thinks it's in charge.",
+   "exampleVi": "Chỉ cần một lần dừng đủ lâu hoặc một network partition là lease vẫn hết hạn, trong khi bên giữ cũ vẫn tưởng mình đang nắm quyền.",
    "collocations": [
-    "renew the lease",
-    "the lease expires",
-    "lease duration"
+    "renew a lease",
+    "the lease runs out",
+    "a lease, not a guarantee"
+   ]
+  },
+  {
+   "w": "reject",
+   "pos": "verb",
+   "ipa": "/rɪˈdʒekt/",
+   "vi": "từ chối",
+   "explain": "Không chấp nhận request, dữ liệu hay đề xuất; danh từ là \"rejection\".",
+   "example": "Each holder gets an increasing number, and storage rejects writes with an older one.",
+   "exampleVi": "Mỗi bên giữ lock nhận một con số tăng dần, và nơi lưu trữ từ chối những lần ghi mang số cũ hơn.",
+   "collocations": [
+    "reject a request",
+    "reject stale writes",
+    "rejected payment"
+   ]
+  },
+  {
+   "w": "optimization",
+   "pos": "noun",
+   "ipa": "/ˌɑːptəməˈzeɪʃən/",
+   "vi": "cách tối ưu (hiệu năng)",
+   "explain": "Thứ giúp chạy hiệu quả hơn nhưng không bảo đảm tính đúng; tiếng Anh-Anh viết \"optimisation\".",
+   "example": "So the lock can only ever be an optimization, not the guarantee.",
+   "exampleVi": "Vậy lock chỉ có thể là một cách tối ưu thôi, chứ không phải sự đảm bảo.",
+   "collocations": [
+    "a performance optimization",
+    "premature optimization",
+    "just an optimization"
+   ]
+  },
+  {
+   "w": "guarantee",
+   "pos": "noun",
+   "ipa": "/ˌɡerənˈtiː/",
+   "vi": "sự đảm bảo",
+   "explain": "Điều chắc chắn được giữ đúng trong mọi trường hợp; cũng là động từ \"bảo đảm\".",
+   "example": "The guarantee has to sit next to the data.",
+   "exampleVi": "Sự đảm bảo phải nằm ngay cạnh dữ liệu.",
+   "collocations": [
+    "a strong guarantee",
+    "no guarantee",
+    "guarantee correctness"
+   ]
+  },
+  {
+   "w": "variant",
+   "pos": "noun",
+   "ipa": "/ˈveriənt/",
+   "vi": "biến thể, phiên bản",
+   "explain": "Một dạng khác của cùng một thứ, ví dụ hàm lock có loại mức transaction và mức session.",
+   "example": "Use the transaction-level variant, so it's released on commit or rollback.",
+   "exampleVi": "Dùng loại ở mức transaction, để nó tự nhả khi commit hoặc rollback.",
+   "collocations": [
+    "the try variant",
+    "a blocking variant",
+    "product variant"
+   ]
+  },
+  {
+   "w": "clawed back",
+   "pos": "phrasal verb",
+   "ipa": "/klɔːd ˈbæk/",
+   "vi": "thu hồi lại (tiền đã trả)",
+   "explain": "\"Claw back\" là lấy lại tiền đã chi, thường khó khăn; nghĩa gốc là cào lại bằng móng.",
+   "example": "Finance has already clawed back most of it, but I want to understand the mechanism.",
+   "exampleVi": "Bên tài chính đã thu hồi lại được phần lớn, nhưng chị muốn hiểu rõ cơ chế.",
+   "collocations": [
+    "claw back payments",
+    "a clawback",
+    "claw back losses"
+   ]
+  },
+  {
+   "w": "go through",
+   "pos": "phrasal verb",
+   "ipa": "/ɡoʊ ˈθruː/",
+   "vi": "xem lại kỹ, rà soát",
+   "explain": "Xem xét lần lượt chi tiết; nghĩa khác là trải qua (khó khăn) hoặc giao dịch được chấp nhận.",
+   "example": "Minh, let's go through the double payout.",
+   "exampleVi": "Minh, mình cùng xem lại vụ chi trả hai lần nhé.",
+   "collocations": [
+    "go through the logs",
+    "go through the details",
+    "the payment went through"
+   ]
+  },
+  {
+   "w": "runs out",
+   "pos": "phrasal verb",
+   "ipa": "/rʌnz ˈaʊt/",
+   "vi": "hết (thời hạn)",
+   "explain": "\"Run out\" là cạn, hết; \"run out of something\" là hết cái gì.",
+   "example": "A long enough pause or a network partition, and the lease still runs out while the old holder thinks it's in charge.",
+   "exampleVi": "Chỉ cần một lần dừng đủ lâu hoặc một network partition là lease vẫn hết hạn, trong khi bên giữ cũ vẫn tưởng mình đang nắm quyền.",
+   "collocations": [
+    "time runs out",
+    "run out of memory",
+    "run out of connections"
    ]
   },
   {
    "w": "in charge",
    "pos": "phrase",
-   "ipa": "/ɪn tʃɑːrdʒ/",
-   "vi": "đang nắm quyền, chịu trách nhiệm",
-   "explain": "Là người hoặc tiến trình có quyền quyết định hoặc điều khiển việc gì đó.",
-   "example": "After the failover, the new node was in charge of all writes.",
-   "exampleVi": "Sau khi failover, node mới nắm quyền xử lý mọi lệnh ghi.",
+   "ipa": "/ɪn ˈtʃɑːrdʒ/",
+   "vi": "nắm quyền, phụ trách",
+   "explain": "\"Be in charge (of)\" là có quyền điều hành, chịu trách nhiệm việc gì.",
+   "example": "A long enough pause or a network partition, and the lease still runs out while the old holder thinks it's in charge.",
+   "exampleVi": "Chỉ cần một lần dừng đủ lâu hoặc một network partition là lease vẫn hết hạn, trong khi bên giữ cũ vẫn tưởng mình đang nắm quyền.",
    "collocations": [
     "be in charge of",
-    "who's in charge"
+    "the person in charge",
+    "take charge"
    ]
   },
   {
-   "w": "fencing tokens",
-   "pos": "noun phrase",
-   "ipa": "/ˈfensɪŋ ˈtoʊkənz/",
-   "vi": "fencing token, số hiệu chống ghi lỗi thời",
-   "explain": "Số tăng dần cấp cho mỗi lần lấy lock, giúp nơi lưu trữ từ chối lệnh ghi từ bên giữ lock đã cũ.",
-   "example": "The storage layer accepts fencing tokens, so a stale worker can't overwrite newer data.",
-   "exampleVi": "Tầng lưu trữ có kiểm tra fencing token, nên worker lỗi thời không thể ghi đè dữ liệu mới hơn.",
+   "w": "textbook answer",
+   "pos": "collocation",
+   "ipa": "/ˈtekstbʊk ˈænsər/",
+   "vi": "câu trả lời theo sách",
+   "explain": "Câu trả lời chuẩn lý thuyết, đúng nhưng chưa chắc áp dụng được ngoài thực tế.",
+   "example": "That's the textbook answer.",
+   "exampleVi": "Đó là câu trả lời theo sách.",
    "collocations": [
-    "use fencing tokens",
-    "check the fencing token"
+    "a textbook example",
+    "by the book",
+    "in theory"
    ]
   },
   {
    "w": "unique constraint",
-   "pos": "noun phrase",
-   "ipa": "/juːˈniːk kənˈstreɪnt/",
-   "vi": "unique constraint, ràng buộc duy nhất",
-   "explain": "Quy tắc trong database không cho phép hai dòng có cùng giá trị ở những cột đã chọn.",
-   "example": "A unique constraint on email stopped duplicate accounts at the database level.",
-   "exampleVi": "Một unique constraint trên email đã chặn tài khoản trùng ngay ở mức database.",
+   "pos": "collocation",
+   "ipa": "/juˈniːk kənˈstreɪnt/",
+   "vi": "unique constraint (ràng buộc duy nhất)",
+   "explain": "Ràng buộc trong database cấm hai dòng có cùng giá trị trên các cột chỉ định; bảo đảm chống trùng ngay ở dữ liệu.",
+   "example": "There's no unique constraint on merchant and settlement date in the payouts table.",
+   "exampleVi": "Bảng payouts không có unique constraint nào trên merchant và ngày settlement.",
    "collocations": [
     "add a unique constraint",
-    "violate a unique constraint"
+    "violate a constraint",
+    "unique index"
    ]
   },
   {
    "w": "advisory lock",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ədˈvaɪzəri lɑːk/",
-   "vi": "advisory lock của Postgres",
-   "explain": "Loại lock do ứng dụng tự đặt ý nghĩa, dùng một con số làm khóa, database không tự áp lên dòng dữ liệu nào.",
-   "example": "The migration script takes an advisory lock so two deploys can't run it at once.",
-   "exampleVi": "Script migration lấy một advisory lock để hai lần deploy không chạy nó cùng lúc.",
+   "vi": "advisory lock (lock do ứng dụng tự quy ước)",
+   "explain": "Lock của Postgres không gắn với bảng hay dòng nào; ứng dụng tự dùng để phối hợp giữa các tiến trình.",
+   "example": "Could we drop Redis for that and use a Postgres advisory lock instead?",
+   "exampleVi": "Mình bỏ Redis ở chỗ này và dùng advisory lock của Postgres được không chị?",
    "collocations": [
-    "take an advisory lock",
-    "transaction-level advisory lock"
+    "try advisory lock",
+    "transaction-level lock",
+    "release the lock"
    ]
   },
   {
-   "w": "postmortem",
-   "pos": "noun",
-   "ipa": "/ˌpoʊstˈmɔːrtəm/",
-   "vi": "postmortem, báo cáo phân tích sau sự cố",
-   "explain": "Tài liệu phân tích nguyên nhân sự cố và các hành động phòng tránh, thường không đổ lỗi cá nhân.",
-   "example": "The postmortem listed three action items and an owner for each one.",
-   "exampleVi": "Bản postmortem liệt kê ba việc cần làm và người phụ trách cho từng việc.",
+   "w": "in itself",
+   "pos": "phrase",
+   "ipa": "/ɪn ɪtˈself/",
+   "vi": "tự nó, bản thân nó",
+   "explain": "Nhấn mạnh điều gì đó đã là vấn đề ngay cả khi không xét yếu tố khác.",
+   "example": "Isn't holding one transaction open that long a problem in itself?",
+   "exampleVi": "Giữ một transaction mở lâu như vậy không phải tự nó đã là vấn đề sao chị?",
    "collocations": [
-    "write a postmortem",
-    "blameless postmortem"
+    "a problem in itself",
+    "in and of itself",
+    "by itself"
    ]
   }
  ],

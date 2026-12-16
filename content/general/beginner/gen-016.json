@@ -112,30 +112,16 @@
  ],
  "vocab": [
   {
-   "w": "on the second floor",
-   "pos": "phrase",
-   "ipa": "/ɑːn ðə ˈsekənd flɔːr/",
-   "vi": "ở tầng hai (cách đếm của Mỹ), tức lầu một",
-   "explain": "Ở Mỹ, first floor là tầng trệt, nên second floor là tầng ngay trên tầng trệt (miền Nam gọi là lầu một).",
-   "example": "My office is on the second floor, next to the meeting room.",
-   "exampleVi": "Văn phòng của tôi ở lầu một, cạnh phòng họp.",
-   "collocations": [
-    "on the first floor",
-    "on the top floor",
-    "on the second floor"
-   ]
-  },
-  {
    "w": "elevator",
    "pos": "noun",
    "ipa": "/ˈelɪveɪtər/",
    "vi": "thang máy",
-   "explain": "Thiết bị đưa người lên xuống các tầng trong tòa nhà (tiếng Anh-Anh gọi là lift).",
-   "example": "The elevator is broken, so we have to walk up.",
-   "exampleVi": "Thang máy bị hỏng nên chúng ta phải đi bộ lên.",
+   "explain": "Tiếng Anh Mỹ là elevator, tiếng Anh Anh là lift.",
+   "example": "Is there an elevator?",
+   "exampleVi": "Ở đây có thang máy không chị?",
    "collocations": [
     "take the elevator",
-    "wait for the elevator",
+    "in the elevator",
     "the elevator is broken"
    ]
   },
@@ -144,83 +130,195 @@
    "pos": "noun",
    "ipa": "/sterz/",
    "vi": "cầu thang bộ",
-   "explain": "Các bậc thang dùng để đi bộ lên hoặc xuống tầng.",
-   "example": "I always take the stairs to stay healthy.",
-   "exampleVi": "Tôi luôn đi cầu thang bộ để giữ sức khỏe.",
+   "explain": "Luôn dùng số nhiều; đi cầu thang bộ: take the stairs.",
+   "example": "Yes, it's behind you, next to the stairs.",
+   "exampleVi": "Có ạ, ngay sau lưng anh, cạnh cầu thang bộ.",
    "collocations": [
     "take the stairs",
     "go up the stairs",
-    "fall down the stairs"
+    "next to the stairs"
    ]
   },
   {
    "w": "downstairs",
    "pos": "adverb",
    "ipa": "/ˌdaʊnˈsterz/",
-   "vi": "ở tầng dưới",
-   "explain": "Ở tầng thấp hơn so với chỗ mình đang đứng.",
-   "example": "The kids are playing downstairs.",
-   "exampleVi": "Bọn trẻ đang chơi ở tầng dưới.",
+   "vi": "ở tầng dưới, xuống tầng dưới",
+   "explain": "Không dùng giới từ trước nó: go downstairs (không nói go to downstairs).",
+   "example": "The gym is downstairs, at the end of the hall.",
+   "exampleVi": "Phòng gym ở tầng dưới, cuối hành lang ạ.",
    "collocations": [
     "go downstairs",
-    "wait downstairs",
-    "the room downstairs"
+    "upstairs",
+    "downstairs in the lobby"
    ]
   },
   {
-   "w": "at the end of the hall",
-   "pos": "phrase",
-   "ipa": "/æt ði end əv ðə hɔːl/",
-   "vi": "ở cuối hành lang",
-   "explain": "Nằm ở chỗ xa nhất của một hành lang dài.",
-   "example": "The bathroom is at the end of the hall, on the left.",
-   "exampleVi": "Nhà vệ sinh ở cuối hành lang, bên trái.",
+   "w": "pool",
+   "pos": "noun",
+   "ipa": "/puːl/",
+   "vi": "hồ bơi",
+   "explain": "Đầy đủ là swimming pool; chỉ nói pool cũng đủ hiểu.",
+   "example": "Oh, and is there a pool?",
+   "exampleVi": "À, ở đây có hồ bơi không chị?",
    "collocations": [
-    "at the end of the street",
-    "at the end of the hall",
-    "the room at the end"
+    "swimming pool",
+    "a pool on the roof",
+    "go to the pool"
    ]
   },
   {
-   "w": "on the roof",
-   "pos": "phrase",
-   "ipa": "/ɑːn ðə ruːf/",
-   "vi": "trên sân thượng, trên mái nhà",
-   "explain": "Ở phần trên cùng của tòa nhà.",
-   "example": "There's a small garden on the roof of our building.",
-   "exampleVi": "Trên sân thượng tòa nhà chúng tôi có một khu vườn nhỏ.",
+   "w": "roof",
+   "pos": "noun",
+   "ipa": "/ruːf/",
+   "vi": "mái nhà, sân thượng",
+   "explain": "On the roof = trên mái/sân thượng; rooftop pool là hồ bơi trên sân thượng.",
+   "example": "Yes, on the roof.",
+   "exampleVi": "Có ạ, trên sân thượng.",
    "collocations": [
-    "a bar on the roof",
-    "go up on the roof",
-    "solar panels on the roof"
+    "on the roof",
+    "rooftop bar",
+    "rooftop pool"
    ]
   },
   {
    "w": "closed",
    "pos": "adjective",
    "ipa": "/kloʊzd/",
-   "vi": "đóng cửa",
-   "explain": "Không mở cửa, không phục vụ khách vào lúc đó.",
-   "example": "Sorry, the shop is closed for lunch.",
-   "exampleVi": "Xin lỗi, cửa hàng đóng cửa nghỉ trưa.",
+   "vi": "đóng cửa (không hoạt động)",
+   "explain": "Biển báo 'Closed' = đóng cửa; ngược lại là open.",
+   "example": "But it's closed today.",
+   "exampleVi": "Nhưng hôm nay hồ bơi đóng cửa.",
    "collocations": [
     "closed today",
-    "closed for repairs",
-    "closed on Sundays"
+    "closed for cleaning",
+    "open"
    ]
   },
   {
-   "w": "opens again",
-   "pos": "verb phrase",
-   "ipa": "/ˈoʊpənz əˈɡen/",
-   "vi": "mở cửa lại",
-   "explain": "Bắt đầu hoạt động trở lại sau một thời gian đóng cửa.",
-   "example": "The café opens again next week after the repairs.",
-   "exampleVi": "Quán cà phê sẽ mở cửa lại vào tuần sau khi sửa xong.",
+   "w": "map",
+   "pos": "noun",
+   "ipa": "/mæp/",
+   "vi": "bản đồ, sơ đồ",
+   "explain": "Map of + nơi chốn; trong khách sạn hay gọi là sơ đồ khách sạn.",
+   "example": "Here's a map of the hotel.",
+   "exampleVi": "Đây là sơ đồ khách sạn.",
    "collocations": [
-    "opens again tomorrow",
-    "open again soon",
-    "open again after the holiday"
+    "a map of the hotel",
+    "a city map",
+    "check the map"
+   ]
+  },
+  {
+   "w": "Where can I",
+   "pos": "sentence pattern",
+   "ipa": "/wer kən aɪ/",
+   "vi": "Tôi có thể… ở đâu?",
+   "explain": "Mẫu hỏi đường, hỏi chỗ làm việc gì rất lịch sự và thông dụng.",
+   "example": "Where can I have breakfast?",
+   "exampleVi": "Cho tôi hỏi ăn sáng ở đâu vậy?",
+   "collocations": [
+    "Where can I have breakfast?",
+    "Where can I buy a ticket?",
+    "Where can I park?"
+   ]
+  },
+  {
+   "w": "on the second floor",
+   "pos": "collocation",
+   "ipa": "/ɑːn ðə ˈsekənd ˈflɔːr/",
+   "vi": "ở tầng hai (cách đếm Mỹ), tức lầu một",
+   "explain": "Người Mỹ đếm tầng trệt là first floor, nên second floor tương đương lầu một ở Việt Nam.",
+   "example": "It's in the restaurant on the second floor.",
+   "exampleVi": "Ở nhà hàng trên lầu một ạ.",
+   "collocations": [
+    "on the first floor",
+    "on the top floor",
+    "on the second floor"
+   ]
+  },
+  {
+   "w": "Is there",
+   "pos": "sentence pattern",
+   "ipa": "/ɪz ðer/",
+   "vi": "Có… không?",
+   "explain": "Is there + danh từ số ít để hỏi một nơi có thứ gì không; số nhiều dùng Are there.",
+   "example": "Is there an elevator?",
+   "exampleVi": "Ở đây có thang máy không chị?",
+   "collocations": [
+    "Is there a pool?",
+    "Is there an elevator?",
+    "Are there any…?"
+   ]
+  },
+  {
+   "w": "next to",
+   "pos": "phrase",
+   "ipa": "/ˈnekst tuː/",
+   "vi": "bên cạnh",
+   "explain": "Giới từ chỉ vị trí, đứng trước danh từ: next to the stairs.",
+   "example": "Yes, it's behind you, next to the stairs.",
+   "exampleVi": "Có ạ, ngay sau lưng anh, cạnh cầu thang bộ.",
+   "collocations": [
+    "next to the stairs",
+    "next to me",
+    "right next to"
+   ]
+  },
+  {
+   "w": "at the end of the hall",
+   "pos": "phrase",
+   "ipa": "/æt ði ˈend əv ðə ˈhɔːl/",
+   "vi": "ở cuối hành lang",
+   "explain": "At the end of + nơi chốn = ở cuối…; hall ở đây là hành lang.",
+   "example": "The gym is downstairs, at the end of the hall.",
+   "exampleVi": "Phòng gym ở tầng dưới, cuối hành lang ạ.",
+   "collocations": [
+    "at the end of the hall",
+    "at the end of the street",
+    "down the hall"
+   ]
+  },
+  {
+   "w": "What time does it open?",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt ˈtaɪm dəz ɪt ˈoʊpən/",
+   "vi": "Mấy giờ mở cửa?",
+   "explain": "Hỏi giờ mở cửa; giờ đóng cửa: What time does it close?",
+   "example": "What time does it open?",
+   "exampleVi": "Phòng gym mấy giờ mở cửa?",
+   "collocations": [
+    "What time does it open?",
+    "What time does it close?",
+    "When does it open?"
+   ]
+  },
+  {
+   "w": "My pleasure.",
+   "pos": "response",
+   "ipa": "/maɪ ˈpleʒər/",
+   "vi": "Không có gì ạ.",
+   "explain": "Đáp lại lời cảm ơn, lịch sự hơn You're welcome; hay dùng trong khách sạn, nhà hàng.",
+   "example": "My pleasure.",
+   "exampleVi": "Không có gì ạ.",
+   "collocations": [
+    "My pleasure.",
+    "You're welcome.",
+    "It's my pleasure."
+   ]
+  },
+  {
+   "w": "Enjoy your breakfast!",
+   "pos": "expression",
+   "ipa": "/ɪnˈdʒɔɪ jʊr ˈbrekfəst/",
+   "vi": "Chúc ăn sáng ngon miệng!",
+   "explain": "Enjoy your + bữa ăn/kỳ nghỉ để chúc người khác.",
+   "example": "Enjoy your breakfast!",
+   "exampleVi": "Chúc anh ăn sáng ngon miệng!",
+   "collocations": [
+    "Enjoy your meal!",
+    "Enjoy your stay!",
+    "Enjoy your trip!"
    ]
   }
  ],

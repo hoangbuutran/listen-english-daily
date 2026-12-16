@@ -140,87 +140,73 @@
  ],
  "vocab": [
   {
-   "w": "carry it over",
-   "pos": "phrasal verb",
-   "ipa": "/ˈkæri ɪt ˈoʊvər/",
-   "vi": "chuyển (việc) sang kỳ sau",
-   "explain": "Đưa một việc chưa xong sang sprint hoặc giai đoạn tiếp theo.",
-   "example": "We didn't finish the search story, so we'll carry it over to the next sprint.",
-   "exampleVi": "Tụi mình chưa xong story tìm kiếm, nên sẽ chuyển nó sang sprint sau.",
-   "collocations": [
-    "carry over a task",
-    "carry it over to next sprint",
-    "carried-over work"
-   ]
-  },
-  {
-   "w": "block out",
-   "pos": "phrasal verb",
-   "ipa": "/ˌblɑːk ˈaʊt/",
-   "vi": "dành riêng (thời gian), chặn lịch",
-   "explain": "Đánh dấu một khoảng thời gian trong lịch để chỉ làm một việc, không họp.",
-   "example": "I block out every Friday afternoon for documentation.",
-   "exampleVi": "Chiều thứ Sáu nào mình cũng chặn lịch để viết tài liệu.",
-   "collocations": [
-    "block out time",
-    "block out two hours",
-    "block out your calendar"
-   ]
-  },
-  {
    "w": "slip",
    "pos": "verb",
    "ipa": "/slɪp/",
    "vi": "bị trễ, bị lùi lại",
-   "explain": "Một việc hoặc deadline bị trễ dần mà không ai để ý.",
-   "example": "If the design isn't ready, the release date will slip again.",
-   "exampleVi": "Nếu design chưa xong, ngày release sẽ lại bị lùi.",
+   "explain": "Nói về deadline/việc bị dời vì không làm kịp; nghĩa gốc là trượt chân.",
+   "example": "Let's carry it over, and I'll block out two hours on Monday morning so it doesn't slip again.",
+   "exampleVi": "Mình chuyển nó sang sprint này, và mình sẽ dành riêng hai tiếng sáng thứ Hai để nó không bị trễ nữa.",
    "collocations": [
     "the deadline slipped",
     "let it slip",
-    "slip by a week"
+    "slip to next week"
    ]
   },
   {
-   "w": "got paged",
-   "pos": "phrase",
-   "ipa": "/ɡɑːt ˈpeɪdʒd/",
-   "vi": "bị gọi (khi trực sự cố)",
-   "explain": "Nhận cảnh báo khẩn từ hệ thống on-call, thường phải xử lý sự cố ngay.",
-   "example": "I got paged at three in the morning because the database was down.",
-   "exampleVi": "Mình bị gọi lúc ba giờ sáng vì database bị sập.",
+   "w": "tricky",
+   "pos": "adjective",
+   "ipa": "/ˈtrɪki/",
+   "vi": "khó, hóc búa",
+   "explain": "Khó theo kiểu dễ sai, cần cẩn thận; nhẹ hơn 'difficult', rất hay dùng cho bug.",
+   "example": "We caught two tricky bugs before they reached testing.",
+   "exampleVi": "Tụi mình bắt được hai bug khó trước khi tới khâu test.",
    "collocations": [
-    "get paged",
-    "page the on-call engineer",
-    "paged for an alert"
+    "a tricky bug",
+    "tricky question",
+    "the tricky part"
+   ]
+  },
+  {
+   "w": "context",
+   "pos": "noun",
+   "ipa": "/ˈkɑːntekst/",
+   "vi": "ngữ cảnh, nắm bắt về việc đang làm",
+   "explain": "'lose context' = quên mất mình đang làm gì, vì sao viết code đó; 'context switching' = chuyển qua lại giữa nhiều việc.",
+   "example": "Some of my pull requests sat in review for three or four days, and by then I'd lost all the context.",
+   "exampleVi": "Có mấy pull request của mình nằm chờ review ba bốn ngày, tới lúc đó mình quên sạch ngữ cảnh rồi.",
+   "collocations": [
+    "lose context",
+    "context switching",
+    "give some context"
    ]
   },
   {
    "w": "bottleneck",
    "pos": "noun",
-   "ipa": "/ˈbɑːtlnek/",
+   "ipa": "/ˈbɑːtəlnek/",
    "vi": "điểm nghẽn, nút thắt cổ chai",
-   "explain": "Khâu chậm nhất, làm cả quy trình bị chậm theo.",
-   "example": "Manual testing has become the bottleneck in our release process.",
-   "exampleVi": "Test thủ công đã trở thành điểm nghẽn trong quy trình release của tụi mình.",
+   "explain": "Khâu chậm nhất làm cả quy trình chậm theo; dùng cho cả quy trình làm việc và hiệu năng hệ thống.",
+   "example": "So the bottleneck isn't writing code, it's getting it reviewed.",
+   "exampleVi": "Vậy điểm nghẽn không phải là viết code, mà là được review.",
    "collocations": [
-    "become a bottleneck",
-    "remove the bottleneck",
-    "a performance bottleneck"
+    "the main bottleneck",
+    "performance bottleneck",
+    "remove a bottleneck"
    ]
   },
   {
    "w": "heads-down",
    "pos": "adjective",
    "ipa": "/ˌhedz ˈdaʊn/",
-   "vi": "đang tập trung cao độ, cắm đầu làm",
-   "explain": "Đang tập trung làm việc của mình, không để ý chuyện khác.",
-   "example": "I'll be heads-down on the migration all afternoon, so message me if it's urgent.",
-   "exampleVi": "Cả chiều mình sẽ tập trung làm migration, có gì gấp thì nhắn mình nhé.",
+   "vi": "đang cắm đầu tập trung làm việc",
+   "explain": "Khẩu ngữ công sở: tập trung vào việc của mình, không để ý chuyện khác; 'heads-down time' = thời gian làm việc tập trung.",
+   "example": "Honestly, everyone's heads-down on their own tickets, and reviewing feels like an interruption.",
+   "exampleVi": "Thật lòng mà nói, ai cũng cắm đầu vào ticket của mình, và review thì giống như bị cắt ngang.",
    "collocations": [
-    "be heads-down on something",
+    "heads-down on a task",
     "heads-down time",
-    "go heads-down"
+    "focus time"
    ]
   },
   {
@@ -228,41 +214,153 @@
    "pos": "noun",
    "ipa": "/ˌɪntəˈrʌpʃən/",
    "vi": "sự gián đoạn, bị cắt ngang",
-   "explain": "Việc làm bạn phải dừng việc đang làm giữa chừng.",
-   "example": "Too many interruptions make it hard to focus on complex code.",
-   "exampleVi": "Bị cắt ngang quá nhiều thì rất khó tập trung vào code phức tạp.",
+   "explain": "Thứ làm đứt mạch làm việc; động từ 'interrupt'.",
+   "example": "Honestly, everyone's heads-down on their own tickets, and reviewing feels like an interruption.",
+   "exampleVi": "Thật lòng mà nói, ai cũng cắm đầu vào ticket của mình, và review thì giống như bị cắt ngang.",
    "collocations": [
-    "constant interruptions",
     "without interruption",
-    "an unexpected interruption"
+    "constant interruptions",
+    "sorry to interrupt"
+   ]
+  },
+  {
+   "w": "own",
+   "pos": "verb",
+   "ipa": "/oʊn/",
+   "vi": "chịu trách nhiệm chính, phụ trách",
+   "explain": "Trong công việc 'own something' = là người chịu trách nhiệm cho việc đó; danh từ 'owner', 'ownership'.",
+   "example": "Nobody really owns it.",
+   "exampleVi": "Không ai thật sự chịu trách nhiệm chuyện đó.",
+   "collocations": [
+    "own the process",
+    "own a feature",
+    "take ownership"
    ]
   },
   {
    "w": "measurable",
    "pos": "adjective",
    "ipa": "/ˈmeʒərəbəl/",
-   "vi": "có thể đo lường được",
-   "explain": "Có thể đo bằng con số để biết đã đạt hay chưa.",
-   "example": "Let's set a measurable goal, like fewer than five open bugs.",
-   "exampleVi": "Mình đặt một mục tiêu đo được đi, như dưới năm bug còn mở.",
+   "vi": "đo lường được",
+   "explain": "Mục tiêu tốt nên đo được để biết đã đạt chưa (chữ M trong SMART goals).",
+   "example": "Let's keep it small and measurable.",
+   "exampleVi": "Giữ cho nó nhỏ và đo được nhé.",
    "collocations": [
-    "measurable goal",
+    "measurable goals",
     "measurable results",
-    "clear and measurable"
+    "measure progress"
+   ]
+  },
+  {
+   "w": "action items",
+   "pos": "collocation",
+   "ipa": "/ˈækʃən ˌaɪtəmz/",
+   "vi": "action item, việc cần làm sau buổi họp",
+   "explain": "Các việc cụ thể có người phụ trách được chốt sau buổi họp/retro.",
+   "example": "First, let's look back at last retro's action items.",
+   "exampleVi": "Trước tiên, xem lại các action item từ buổi retro trước.",
+   "collocations": [
+    "action items from the meeting",
+    "assign action items",
+    "follow up on action items"
+   ]
+  },
+  {
+   "w": "ate up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌeɪt ˈʌp/",
+   "vi": "ngốn hết (thời gian, tài nguyên)",
+   "explain": "'eat up something' = tiêu tốn hết; hay dùng với time, memory, budget.",
+   "example": "I was supposed to update the on-call runbook, but the release ate up the whole second week.",
+   "exampleVi": "Mình phải cập nhật runbook cho on-call, nhưng đợt release ngốn hết cả tuần thứ hai.",
+   "collocations": [
+    "eat up time",
+    "eat up memory",
+    "eat up the budget"
+   ]
+  },
+  {
+   "w": "worth doing",
+   "pos": "sentence pattern",
+   "ipa": "/ˈwɜːrθ ˈduːɪŋ/",
+   "vi": "đáng làm",
+   "explain": "'be worth + V-ing' = đáng để làm gì; 'It's worth it' = đáng công.",
+   "example": "Do we still think it's worth doing, or should we drop it?",
+   "exampleVi": "Mọi người còn thấy việc đó đáng làm không, hay bỏ luôn?",
+   "collocations": [
+    "worth trying",
+    "worth the effort",
+    "It's definitely worth it"
+   ]
+  },
+  {
+   "w": "got paged",
+   "pos": "collocation",
+   "ipa": "/ˌɡɑːt ˈpeɪdʒd/",
+   "vi": "bị gọi (khi đang trực sự cố)",
+   "explain": "'get paged' = hệ thống cảnh báo gọi người đang on-call vì có sự cố, thường lúc nửa đêm hay cuối tuần.",
+   "example": "Last Saturday I got paged and spent twenty minutes looking for the restart steps.",
+   "exampleVi": "Thứ Bảy vừa rồi mình bị gọi trực sự cố và mất hai mươi phút chỉ để tìm các bước restart.",
+   "collocations": [
+    "get paged at night",
+    "be on call",
+    "page the on-call engineer"
+   ]
+  },
+  {
+   "w": "carry it over",
+   "pos": "phrasal verb",
+   "ipa": "/ˌkæri ɪt ˈoʊvər/",
+   "vi": "chuyển (việc) sang kỳ sau",
+   "explain": "'carry over' = chuyển việc chưa xong sang sprint/kỳ tiếp theo; danh từ 'carry-over'.",
+   "example": "Let's carry it over, and I'll block out two hours on Monday morning so it doesn't slip again.",
+   "exampleVi": "Mình chuyển nó sang sprint này, và mình sẽ dành riêng hai tiếng sáng thứ Hai để nó không bị trễ nữa.",
+   "collocations": [
+    "carry over to the next sprint",
+    "carry-over tasks",
+    "roll over"
+   ]
+  },
+  {
+   "w": "block out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌblɑːk ˈaʊt/",
+   "vi": "dành riêng (thời gian), chặn lịch",
+   "explain": "'block out time' = đặt lịch trống để tập trung làm một việc, không nhận họp.",
+   "example": "Let's carry it over, and I'll block out two hours on Monday morning so it doesn't slip again.",
+   "exampleVi": "Mình chuyển nó sang sprint này, và mình sẽ dành riêng hai tiếng sáng thứ Hai để nó không bị trễ nữa.",
+   "collocations": [
+    "block out time",
+    "block out an hour",
+    "block my calendar"
    ]
   },
   {
    "w": "up front",
-   "pos": "adverb",
+   "pos": "expression",
    "ipa": "/ˌʌp ˈfrʌnt/",
    "vi": "trước, ngay từ đầu",
-   "explain": "Làm hoặc nói trước khi bắt đầu, để người khác chuẩn bị.",
-   "example": "Tell the client up front that the report will take two weeks.",
-   "exampleVi": "Hãy nói trước với khách hàng là bản báo cáo sẽ mất hai tuần.",
+   "explain": "Báo trước hoặc làm trước khi bắt đầu; 'be upfront about' = nói thẳng thắn từ đầu.",
+   "example": "If one's bigger, split it, or at least warn people up front.",
+   "exampleVi": "Cái nào to hơn thì tách ra, hoặc ít nhất báo trước cho mọi người.",
    "collocations": [
-    "say it up front",
+    "tell people up front",
     "pay up front",
-    "be clear up front"
+    "be upfront about it"
+   ]
+  },
+  {
+   "w": "write it up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌraɪt ɪt ˈʌp/",
+   "vi": "ghi lại thành văn bản",
+   "explain": "'write something up' = viết lại thành tài liệu/báo cáo gọn gàng; danh từ 'a write-up'.",
+   "example": "I'll write it up on the team wiki today, so everyone sees it before planning.",
+   "exampleVi": "Hôm nay mình sẽ ghi lên wiki của team, để mọi người đọc trước buổi planning.",
+   "collocations": [
+    "write up the notes",
+    "a short write-up",
+    "write it down"
    ]
   }
  ],

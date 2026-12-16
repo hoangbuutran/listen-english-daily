@@ -129,114 +129,213 @@
  ],
  "vocab": [
   {
-   "w": "show up",
-   "pos": "phrasal verb",
-   "ipa": "/ʃoʊ ʌp/",
-   "vi": "xuất hiện, hiện ra",
-   "explain": "Xuất hiện ở nơi người ta mong đợi, ví dụ trong danh sách hoặc kết quả.",
-   "example": "The new orders didn't show up in the report until the cache expired.",
-   "exampleVi": "Các order mới không hiện trong báo cáo cho tới khi cache hết hạn.",
+   "w": "overlap",
+   "pos": "verb",
+   "ipa": "/ˌoʊvərˈlæp/",
+   "vi": "chồng lên nhau, trùng một phần",
+   "explain": "Dùng khi hai trang, hai khoảng thời gian hay hai phạm vi có phần trùng nhau; danh từ là 'overlap' (nhấn âm đầu /ˈoʊvərlæp/).",
+   "example": "Pages can overlap, and some rows never show up at all.",
+   "exampleVi": "Các trang có thể chồng lên nhau, và có những dòng không bao giờ xuất hiện.",
    "collocations": [
-    "show up in the results",
-    "never show up",
-    "show up twice"
+    "pages overlap",
+    "overlap with",
+    "overlapping ranges"
    ]
   },
   {
    "w": "tiebreaker",
    "pos": "noun",
-   "ipa": "/ˈtaɪbreɪkər/",
-   "vi": "tiêu chí phân xử khi bằng nhau",
-   "explain": "Tiêu chí phụ dùng để quyết định thứ tự khi giá trị chính bằng nhau.",
-   "example": "We use the user ID as a tiebreaker when two scores are identical.",
-   "exampleVi": "Tụi mình dùng user ID làm tiêu chí phụ khi hai điểm số bằng nhau.",
+   "ipa": "/ˈtaɪˌbreɪkər/",
+   "vi": "tiêu chí phân xử khi bằng nhau (cột sort phụ)",
+   "explain": "Nghĩa gốc trong thể thao là 'loạt phân định thắng thua'; trong sort là cột phụ (thường là ID) giúp thứ tự luôn xác định.",
+   "example": "We need a tiebreaker.",
+   "exampleVi": "Mình cần một cột để phân xử khi bằng nhau.",
    "collocations": [
     "add a tiebreaker",
-    "use the ID as a tiebreaker",
-    "a stable tiebreaker"
+    "use ID as a tiebreaker",
+    "a unique tiebreaker"
    ]
   },
   {
-   "w": "count query",
-   "pos": "noun phrase",
-   "ipa": "/kaʊnt ˈkwɪri/",
-   "vi": "câu query đếm tổng số dòng",
-   "explain": "Câu query đếm tổng số kết quả, thường chạy kèm khi phân trang để tính số trang.",
-   "example": "The count query was slower than the page query itself.",
-   "exampleVi": "Câu query đếm còn chậm hơn cả câu query lấy dữ liệu trang.",
+   "w": "fetching",
+   "pos": "verb",
+   "ipa": "/ˈfetʃɪŋ/",
+   "vi": "lấy (dữ liệu) về",
+   "explain": "'Fetch' là lấy dữ liệu từ database hay server; rất hay gặp trong code (fetch size, fetch join).",
+   "example": "It only checks for a next page by fetching one extra row.",
+   "exampleVi": "Nó chỉ kiểm tra có trang tiếp theo không bằng cách lấy dư một dòng.",
    "collocations": [
-    "run a count query",
-    "skip the count query",
-    "an expensive count query"
+    "fetch one extra row",
+    "fetch data",
+    "fetch size"
    ]
   },
   {
-   "w": "walks past",
-   "pos": "verb phrase",
-   "ipa": "/wɔːks pæst/",
-   "vi": "đi qua, duyệt qua",
-   "explain": "Ở đây là việc database phải đọc qua các dòng rồi bỏ đi trước khi tới dòng cần lấy.",
-   "example": "With a large offset, the engine walks past thousands of rows it never returns.",
-   "exampleVi": "Với offset lớn, database phải duyệt qua hàng nghìn dòng mà nó không bao giờ trả về.",
+   "w": "offsets",
+   "pos": "noun",
+   "ipa": "/ˈɔːfsets/",
+   "vi": "offset, vị trí bắt đầu (số dòng bỏ qua)",
+   "explain": "Trong phân trang, offset là số dòng phải bỏ qua trước khi lấy dữ liệu; offset càng lớn thì query càng chậm.",
+   "example": "And deep offsets get slower with every page, because the database still walks past all the skipped rows.",
+   "exampleVi": "Còn offset sâu thì càng về sau càng chậm, vì database vẫn phải đi qua hết những dòng bị bỏ qua.",
    "collocations": [
-    "walk past the rows",
-    "walk past every entry"
-   ]
-  },
-  {
-   "w": "keyset pagination",
-   "pos": "noun phrase",
-   "ipa": "/ˈkiːset ˌpædʒɪˈneɪʃən/",
-   "vi": "phân trang theo keyset",
-   "explain": "Cách phân trang dựa vào giá trị của dòng cuối cùng đã đọc thay vì số trang hay offset.",
-   "example": "Keyset pagination keeps the feed fast even after thousands of items.",
-   "exampleVi": "Phân trang theo keyset giúp feed vẫn nhanh dù đã kéo qua hàng nghìn mục.",
-   "collocations": [
-    "switch to keyset pagination",
-    "keyset pagination with an index",
-    "use keyset pagination"
-   ]
-  },
-  {
-   "w": "jump to",
-   "pos": "phrasal verb",
-   "ipa": "/dʒʌmp tuː/",
-   "vi": "nhảy tới",
-   "explain": "Đi thẳng tới một vị trí cụ thể mà không phải đi lần lượt.",
-   "example": "The search page lets you jump to the last result directly.",
-   "exampleVi": "Trang tìm kiếm cho phép nhảy thẳng tới kết quả cuối cùng.",
-   "collocations": [
-    "jump to a page",
-    "jump straight to",
-    "jump to the end"
+    "deep offsets",
+    "offset paging",
+    "limit and offset"
    ]
   },
   {
    "w": "cap",
    "pos": "noun",
    "ipa": "/kæp/",
-   "vi": "giới hạn trên, mức trần",
-   "explain": "Mức tối đa không được vượt qua.",
-   "example": "We put a cap on upload size so one file can't fill the disk.",
-   "exampleVi": "Tụi mình đặt mức trần cho kích thước upload để một file không làm đầy ổ đĩa.",
+   "vi": "mức trần, giới hạn tối đa",
+   "explain": "'Cap' là giới hạn trên đặt ra để tránh lạm dụng; cũng dùng như động từ: 'cap the page size at 100'. Nghĩa thường gặp khác là 'mũ lưỡi trai'.",
+   "example": "Let's keep offset paging for the admin, with a page size cap, and use keyset for the mobile feed.",
+   "exampleVi": "Vậy giữ phân trang theo offset cho admin, có giới hạn kích thước trang, còn feed mobile thì dùng keyset.",
    "collocations": [
     "a page size cap",
-    "put a cap on",
-    "a hard cap"
+    "a hard cap",
+    "cap it at 100"
    ]
   },
   {
    "w": "whitelist",
    "pos": "verb",
    "ipa": "/ˈwaɪtlɪst/",
-   "vi": "đưa vào danh sách cho phép",
-   "explain": "Chỉ cho phép những giá trị nằm trong một danh sách đã định trước.",
-   "example": "We whitelist the file types users can upload.",
-   "exampleVi": "Tụi mình chỉ cho phép những loại file nằm trong danh sách được upload.",
+   "vi": "đưa vào danh sách cho phép (whitelist)",
+   "explain": "Chỉ cho phép những giá trị nằm trong danh sách, còn lại từ chối; hiện nhiều team dùng từ trung tính hơn là 'allowlist'.",
+   "example": "Whitelist the sortable fields and reject anything else with a four hundred.",
+   "exampleVi": "Lập whitelist các field được phép sort, còn lại thì từ chối bằng mã bốn trăm.",
    "collocations": [
     "whitelist the fields",
-    "whitelist an IP address",
-    "whitelist allowed values"
+    "an IP whitelist",
+    "allowlist"
+   ]
+  },
+  {
+   "w": "visible",
+   "pos": "adjective",
+   "ipa": "/ˈvɪzəbəl/",
+   "vi": "người dùng thấy được, lộ rõ",
+   "explain": "'A visible bug' là lỗi người dùng nhìn thấy trực tiếp, nên thường được ưu tiên sửa trước.",
+   "example": "I'll ship the tiebreaker first, since that's the visible bug, then Slice and keyset in a second PR.",
+   "exampleVi": "Em sẽ ship phần tiebreaker trước vì đó là bug người dùng thấy được, rồi Slice với keyset trong PR thứ hai.",
+   "collocations": [
+    "a visible bug",
+    "visible to users",
+    "highly visible"
+   ]
+  },
+  {
+   "w": "got a minute?",
+   "pos": "expression",
+   "ipa": "/ˈɡɑːt ə ˈmɪnɪt/",
+   "vi": "rảnh chút không?",
+   "explain": "Câu hỏi thân mật để xin ít thời gian của đồng nghiệp, dạng rút gọn của 'Have you got a minute?'.",
+   "example": "Phuong, got a minute?",
+   "exampleVi": "Phương, em rảnh chút không?",
+   "collocations": [
+    "got a sec?",
+    "do you have a minute?",
+    "have you got a minute?"
+   ]
+  },
+  {
+   "w": "show up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌʃoʊ ˈʌp/",
+   "vi": "xuất hiện, hiện ra",
+   "explain": "Dùng cho dữ liệu, lỗi hay người xuất hiện; với người còn có nghĩa là 'đến, có mặt'.",
+   "example": "Pages can overlap, and some rows never show up at all.",
+   "exampleVi": "Các trang có thể chồng lên nhau, và có những dòng không bao giờ xuất hiện.",
+   "collocations": [
+    "show up in the logs",
+    "show up twice",
+    "never show up"
+   ]
+  },
+  {
+   "w": "quick fix",
+   "pos": "collocation",
+   "ipa": "/ˌkwɪk ˈfɪks/",
+   "vi": "cách sửa nhanh",
+   "explain": "Cách sửa đơn giản, làm nhanh được; đôi khi mang nghĩa tiêu cực là 'chữa cháy tạm thời'.",
+   "example": "That's a quick fix.",
+   "exampleVi": "Cái đó sửa nhanh thôi.",
+   "collocations": [
+    "a quick fix",
+    "no quick fix",
+    "apply a quick fix"
+   ]
+  },
+  {
+   "w": "count query",
+   "pos": "collocation",
+   "ipa": "/ˈkaʊnt ˌkwɪri/",
+   "vi": "count query, câu query đếm tổng số dòng",
+   "explain": "Câu SELECT COUNT chạy kèm để biết tổng số bản ghi; rất tốn kém trên bảng lớn.",
+   "example": "The endpoint returns a Spring Data Page, so every request also runs a count query.",
+   "exampleVi": "Endpoint trả về một Page của Spring Data, nên request nào cũng chạy thêm một count query.",
+   "collocations": [
+    "run a count query",
+    "skip the count query",
+    "a slow count query"
+   ]
+  },
+  {
+   "w": "keyset pagination",
+   "pos": "collocation",
+   "ipa": "/ˈkiːset ˌpædʒəˈneɪʃən/",
+   "vi": "keyset pagination, phân trang theo giá trị khóa",
+   "explain": "Kỹ thuật phân trang dùng giá trị cuối cùng đã thấy (ví dụ created at và ID) thay cho offset, nên nhanh đều ở mọi trang.",
+   "example": "Is that where keyset pagination comes in?",
+   "exampleVi": "Đó là lúc dùng keyset pagination phải không anh?",
+   "collocations": [
+    "keyset pagination",
+    "offset pagination",
+    "cursor-based pagination"
+   ]
+  },
+  {
+   "w": "Fair point",
+   "pos": "response",
+   "ipa": "/ˌfer ˈpɔɪnt/",
+   "vi": "ý hay đó, nói cũng đúng",
+   "explain": "Câu đáp ngắn để công nhận ý kiến hợp lý của người khác, thường trước khi điều chỉnh kế hoạch.",
+   "example": "Fair point.",
+   "exampleVi": "Ý hay đó.",
+   "collocations": [
+    "fair point",
+    "good point",
+    "that's a fair point"
+   ]
+  },
+  {
+   "w": "One more thing",
+   "pos": "expression",
+   "ipa": "/ˌwʌn ˌmɔːr ˈθɪŋ/",
+   "vi": "còn một chuyện nữa",
+   "explain": "Dùng để nêu thêm một ý trước khi kết thúc cuộc trao đổi.",
+   "example": "One more thing.",
+   "exampleVi": "Còn một chuyện nữa.",
+   "collocations": [
+    "one more thing",
+    "just one more thing",
+    "one last thing"
+   ]
+  },
+  {
+   "w": "good thinking",
+   "pos": "response",
+   "ipa": "/ˌɡʊd ˈθɪŋkɪŋ/",
+   "vi": "nghĩ chu đáo đấy, ý hay",
+   "explain": "Lời khen ngắn khi ai đó phát hiện ra vấn đề hay nghĩ ra giải pháp tốt.",
+   "example": "Oh, good thinking.",
+   "exampleVi": "Ồ, em nghĩ chu đáo đấy.",
+   "collocations": [
+    "good thinking",
+    "good catch",
+    "nice one"
    ]
   }
  ],

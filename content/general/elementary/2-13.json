@@ -97,73 +97,143 @@
  ],
  "vocab": [
   {
-   "w": "book a table",
-   "pos": "verb phrase",
-   "ipa": "/ˌbʊk ə ˈteɪbəl/",
-   "vi": "đặt bàn",
-   "explain": "Gọi hoặc đặt trước để giữ chỗ ở nhà hàng.",
-   "example": "It's Friday night. We should book a table first.",
-   "exampleVi": "Tối thứ Sáu đấy. Mình nên đặt bàn trước.",
+   "w": "book",
+   "pos": "verb",
+   "ipa": "/bʊk/",
+   "vi": "đặt (bàn, phòng, vé)",
+   "explain": "Động từ 'book' là đặt trước; danh từ 'book' là cuốn sách.",
+   "example": "I'd like to book a table for Saturday night, please.",
+   "exampleVi": "Tôi muốn đặt một bàn vào tối thứ Bảy.",
    "collocations": [
-    "book a table for two",
-    "make a reservation",
-    "book a room"
+    "book a table",
+    "book a room",
+    "book a ticket"
    ]
   },
   {
-   "w": "There will be six of us",
-   "pos": "phrase",
-   "ipa": "/ðer wɪl bi ˈsɪks əv ʌs/",
-   "vi": "chúng tôi có sáu người",
-   "explain": "Mẫu \"There will be ... of us\" để nói nhóm mình có bao nhiêu người.",
-   "example": "There will be six of us, so we need a big car.",
-   "exampleVi": "Tụi mình có sáu người, nên cần xe to.",
+   "w": "certainly",
+   "pos": "adverb",
+   "ipa": "/ˈsɜːrtənli/",
+   "vi": "vâng, chắc chắn rồi",
+   "explain": "Cách đồng ý lịch sự của nhân viên phục vụ, trang trọng hơn 'sure'.",
+   "example": "Certainly.",
+   "exampleVi": "Được ạ.",
    "collocations": [
-    "There are four of us.",
-    "six of us",
+    "Certainly, sir",
+    "certainly not",
+    "Of course"
+   ]
+  },
+  {
+   "w": "full",
+   "pos": "adjective",
+   "ipa": "/fʊl/",
+   "vi": "kín chỗ, hết chỗ",
+   "explain": "Nhà hàng, khách sạn 'full' là hết bàn/phòng; còn có nghĩa là no.",
+   "example": "I'm sorry, we're full at seven thirty.",
+   "exampleVi": "Rất tiếc, bảy giờ rưỡi chúng tôi kín chỗ rồi.",
+   "collocations": [
+    "fully booked",
+    "we're full",
+    "full tonight"
+   ]
+  },
+  {
+   "w": "prepare",
+   "pos": "verb",
+   "ipa": "/prɪˈper/",
+   "vi": "chuẩn bị",
+   "explain": "Chuẩn bị đồ ăn, tài liệu, sự kiện; 'prepare for' là chuẩn bị cho.",
+   "example": "Would you like us to prepare a birthday cake?",
+   "exampleVi": "Anh có muốn nhà hàng chuẩn bị bánh sinh nhật không?",
+   "collocations": [
+    "prepare a cake",
+    "prepare dinner",
+    "prepare for a meeting"
+   ]
+  },
+  {
+   "w": "parking",
+   "pos": "noun",
+   "ipa": "/ˈpɑːrkɪŋ/",
+   "vi": "chỗ đỗ xe",
+   "explain": "Danh từ không đếm được; 'parking lot' là bãi đỗ xe.",
+   "example": "Is there parking near the restaurant?",
+   "exampleVi": "Gần nhà hàng có chỗ đỗ xe không?",
+   "collocations": [
+    "free parking",
+    "parking lot",
+    "find parking"
+   ]
+  },
+  {
+   "w": "behind",
+   "pos": "preposition",
+   "ipa": "/bɪˈhaɪnd/",
+   "vi": "phía sau",
+   "explain": "Giới từ chỉ vị trí; ngược lại là 'in front of'.",
+   "example": "Yes, there's free parking behind the building.",
+   "exampleVi": "Có ạ, phía sau tòa nhà có bãi đỗ xe miễn phí.",
+   "collocations": [
+    "behind the building",
+    "in front of",
+    "next to"
+   ]
+  },
+  {
+   "w": "This is Maria speaking",
+   "pos": "sentence pattern",
+   "ipa": "/ðɪs ɪz məˈriːə ˌspiːkɪŋ/",
+   "vi": "tôi là Maria đây (khi nghe điện thoại)",
+   "explain": "Cách giới thiệu bản thân khi nghe điện thoại: This is + tên + speaking.",
+   "example": "This is Maria speaking.",
+   "exampleVi": "Tôi là Maria.",
+   "collocations": [
+    "This is Tom speaking",
+    "Who's speaking?",
+    "Speaking."
+   ]
+  },
+  {
+   "w": "book a table",
+   "pos": "collocation",
+   "ipa": "/ˌbʊk ə ˈteɪbəl/",
+   "vi": "đặt bàn",
+   "explain": "Cụm cố định khi gọi nhà hàng; cũng nói 'reserve a table'.",
+   "example": "I'd like to book a table for Saturday night, please.",
+   "exampleVi": "Tôi muốn đặt một bàn vào tối thứ Bảy.",
+   "collocations": [
+    "reserve a table",
+    "book a table for two",
     "a table for six"
    ]
   },
   {
+   "w": "There will be six of us",
+   "pos": "sentence pattern",
+   "ipa": "/ðer wɪl bi ˈsɪks əv ʌs/",
+   "vi": "chúng tôi có sáu người",
+   "explain": "Cách nói số người trong nhóm: There will be + số + of us.",
+   "example": "There will be six of us.",
+   "exampleVi": "Chúng tôi có sáu người.",
+   "collocations": [
+    "There are four of us",
+    "two of us",
+    "How many people?"
+   ]
+  },
+  {
    "w": "if possible",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ɪf ˈpɑːsəbəl/",
    "vi": "nếu được",
-   "explain": "Thêm vào cuối câu để lời yêu cầu nhẹ nhàng hơn.",
-   "example": "I'd like a quiet room, if possible.",
-   "exampleVi": "Tôi muốn một phòng yên tĩnh, nếu được.",
+   "explain": "Thêm vào cuối câu để yêu cầu nhẹ nhàng, không ép buộc.",
+   "example": "At seven thirty, if possible.",
+   "exampleVi": "Lúc bảy giờ rưỡi, nếu được.",
    "collocations": [
-    "if possible",
     "as soon as possible",
-    "if you can"
-   ]
-  },
-  {
-   "w": "we're full",
-   "pos": "phrase",
-   "ipa": "/wɪr ˈfʊl/",
-   "vi": "chúng tôi kín chỗ rồi",
-   "explain": "Nhà hàng, khách sạn nói không còn chỗ trống.",
-   "example": "Sorry, we're full tonight. Can you come tomorrow?",
-   "exampleVi": "Xin lỗi, tối nay chúng tôi kín chỗ. Mai anh đến được không?",
-   "collocations": [
-    "We're full.",
-    "fully booked",
-    "no tables left"
-   ]
-  },
-  {
-   "w": "Is eight o'clock okay",
-   "pos": "question phrase",
-   "ipa": "/ɪz ˌeɪt əˈklɑːk oʊˈkeɪ/",
-   "vi": "tám giờ có được không",
-   "explain": "Đề xuất một giờ khác theo mẫu \"Is ... okay?\".",
-   "example": "I can't make it at seven. Is eight o'clock okay?",
-   "exampleVi": "Bảy giờ mình không đến kịp. Tám giờ được không?",
-   "collocations": [
-    "Is that okay?",
-    "Is eight okay for you?",
-    "Does eight work?"
+    "if you can",
+    "if it's possible"
    ]
   },
   {
@@ -171,55 +241,41 @@
    "pos": "expression",
    "ipa": "/aɪl ˈtraɪ maɪ ˈbest/",
    "vi": "tôi sẽ cố hết sức",
-   "explain": "Hứa sẽ cố gắng nhưng không chắc chắn được kết quả.",
-   "example": "I can't promise, but I'll try my best.",
-   "exampleVi": "Mình không hứa được, nhưng mình sẽ cố hết sức.",
+   "explain": "Hứa sẽ cố gắng nhưng không chắc chắn được.",
+   "example": "I'll try my best.",
+   "exampleVi": "Tôi sẽ cố hết sức.",
    "collocations": [
-    "try my best",
     "do my best",
-    "I'll see what I can do."
-   ]
-  },
-  {
-   "w": "Can I have your name",
-   "pos": "question phrase",
-   "ipa": "/kən aɪ ˈhæv jər ˈneɪm/",
-   "vi": "cho tôi xin tên",
-   "explain": "Câu lịch sự để hỏi tên khách.",
-   "example": "Can I have your name for the order, please?",
-   "exampleVi": "Cho tôi xin tên anh để ghi đơn nhé?",
-   "collocations": [
-    "Can I have your name?",
-    "your phone number",
-    "spell your name"
+    "I'll do what I can",
+    "try your best"
    ]
   },
   {
    "w": "Got it",
-   "pos": "expression",
+   "pos": "response",
    "ipa": "/ˈɡɑːt ɪt/",
    "vi": "tôi ghi lại rồi, hiểu rồi",
-   "explain": "Nói ngắn gọn khi đã nhận hoặc hiểu thông tin.",
-   "example": "Turn left at the bank? Got it, thanks.",
-   "exampleVi": "Rẽ trái ở ngân hàng à? Hiểu rồi, cảm ơn.",
+   "explain": "Câu ngắn, thân mật để xác nhận đã nhận hoặc hiểu thông tin.",
+   "example": "Got it.",
+   "exampleVi": "Tôi ghi lại rồi.",
    "collocations": [
-    "Got it.",
-    "I get it.",
-    "Understood."
+    "I've got it",
+    "Understood",
+    "Okay, got it"
    ]
   },
   {
    "w": "a table for six",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ə ˈteɪbəl fər ˈsɪks/",
    "vi": "bàn cho sáu người",
-   "explain": "Cách nói loại bàn theo số người.",
-   "example": "Hi, do you have a table for six tonight?",
-   "exampleVi": "Chào chị, tối nay còn bàn sáu người không?",
+   "explain": "Cách nói số người khi đặt bàn: a table for + số.",
+   "example": "So that's a table for six at eight.",
+   "exampleVi": "Vậy là bàn sáu người lúc tám giờ.",
    "collocations": [
     "a table for two",
     "a table near the window",
-    "a table outside"
+    "a table for four"
    ]
   }
  ],

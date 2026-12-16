@@ -134,143 +134,213 @@
  ],
  "vocab": [
   {
-   "w": "over to you",
-   "pos": "phrase",
-   "ipa": "/ˈoʊvər tə juː/",
-   "vi": "mời bạn (nói tiếp)",
-   "explain": "Câu chuyển lời cho người khác trong cuộc họp.",
-   "example": "That's all from me. Over to you, Sam.",
-   "exampleVi": "Phần của mình chỉ vậy thôi. Mời Sam.",
+   "w": "mostly",
+   "pos": "adverb",
+   "ipa": "/ˈmoʊstli/",
+   "vi": "chủ yếu, phần lớn",
+   "explain": "Dùng khi nói phần chính của công việc/tình huống; 'Mostly, yes' = chủ yếu là vậy.",
+   "example": "I'll be working on the payments service, mostly the refund side.",
+   "exampleVi": "Mình sẽ làm phần payments service, chủ yếu là mảng hoàn tiền.",
    "collocations": [
-    "hand over to",
-    "the floor is yours",
-    "back to you"
+    "mostly backend",
+    "mostly yes",
+    "mostly at home"
+   ]
+  },
+  {
+   "w": "startup",
+   "pos": "noun",
+   "ipa": "/ˈstɑːrtʌp/",
+   "vi": "công ty khởi nghiệp, startup",
+   "explain": "Công ty mới, nhỏ, phát triển nhanh; ở startup mỗi người thường phải làm nhiều việc.",
+   "example": "Before this, I was at a small travel startup for four years.",
+   "exampleVi": "Trước đây mình làm ở một startup du lịch nhỏ được bốn năm.",
+   "collocations": [
+    "a tech startup",
+    "join a startup",
+    "startup culture"
+   ]
+  },
+  {
+   "w": "basically",
+   "pos": "adverb",
+   "ipa": "/ˈbeɪsɪkli/",
+   "vi": "gần như, về cơ bản",
+   "explain": "Khẩu ngữ dùng để tóm gọn hoặc nói quá cho vui; 'basically' + câu = nói đơn giản là.",
+   "example": "I'm basically part of the furniture.",
+   "exampleVi": "Mình gần như thành đồ nội thất ở đây luôn.",
+   "collocations": [
+    "basically done",
+    "basically the same",
+    "basically, it works"
+   ]
+  },
+  {
+   "w": "ping",
+   "pos": "verb",
+   "ipa": "/pɪŋ/",
+   "vi": "nhắn (nhanh cho ai đó), ping",
+   "explain": "Khẩu ngữ IT: gửi tin nhắn ngắn qua Slack/Teams; nghĩa kỹ thuật là lệnh 'ping' kiểm tra kết nối mạng.",
+   "example": "Feel free to ping me anytime.",
+   "exampleVi": "Cứ nhắn mình bất cứ lúc nào nha.",
+   "collocations": [
+    "ping me on Slack",
+    "ping the team",
+    "give me a ping"
+   ]
+  },
+  {
+   "w": "anytime",
+   "pos": "adverb",
+   "ipa": "/ˈenitaɪm/",
+   "vi": "bất cứ lúc nào",
+   "explain": "Dùng để mời người khác liên hệ thoải mái; 'Anytime!' cũng là câu đáp lời cảm ơn.",
+   "example": "Feel free to ping me anytime.",
+   "exampleVi": "Cứ nhắn mình bất cứ lúc nào nha.",
+   "collocations": [
+    "call me anytime",
+    "anytime you want",
+    "Anytime!"
+   ]
+  },
+  {
+   "w": "definitely",
+   "pos": "adverb",
+   "ipa": "/ˈdefənətli/",
+   "vi": "nhất định, chắc chắn",
+   "explain": "Nhấn mạnh lời khuyên hoặc sự đồng ý; 'Definitely!' = Chắc chắn rồi!",
+   "example": "You should definitely book a few coffee chats.",
+   "exampleVi": "Bạn nhất định nên hẹn vài buổi cà phê online.",
+   "collocations": [
+    "definitely worth it",
+    "definitely not",
+    "You should definitely…"
+   ]
+  },
+  {
+   "w": "remote",
+   "pos": "adjective",
+   "ipa": "/rɪˈmoʊt/",
+   "vi": "làm từ xa",
+   "explain": "'be remote' / 'work remotely' = làm việc không ở văn phòng; 'a remote team' = team làm từ xa.",
+   "example": "It's the easiest way to meet people when everyone's remote.",
+   "exampleVi": "Đó là cách dễ nhất để làm quen khi ai cũng làm từ xa.",
+   "collocations": [
+    "remote work",
+    "a remote team",
+    "fully remote"
+   ]
+  },
+  {
+   "w": "over to you",
+   "pos": "expression",
+   "ipa": "/ˌoʊvər tə ˈjuː/",
+   "vi": "mời bạn (nói tiếp)",
+   "explain": "Dùng trong họp để chuyển lượt nói cho người khác; tương tự 'You're up' hoặc 'The floor is yours'.",
+   "example": "Linh, over to you.",
+   "exampleVi": "Linh, mời bạn.",
+   "collocations": [
+    "Over to you",
+    "Back to you",
+    "The floor is yours"
    ]
   },
   {
    "w": "I'll be working on",
    "pos": "sentence pattern",
    "ipa": "/aɪl bi ˈwɜːrkɪŋ ɑːn/",
-   "vi": "mình sẽ làm phần…",
-   "explain": "Giới thiệu việc mình sẽ phụ trách trong thời gian tới.",
-   "example": "I'll be working on the search feature for the next few months.",
-   "exampleVi": "Vài tháng tới mình sẽ làm tính năng tìm kiếm.",
+   "vi": "mình sẽ làm (phần, dự án)…",
+   "explain": "Thì tương lai tiếp diễn để giới thiệu công việc mình sẽ phụ trách; 'work on' = làm phần/dự án nào.",
+   "example": "I'll be working on the payments service, mostly the refund side.",
+   "exampleVi": "Mình sẽ làm phần payments service, chủ yếu là mảng hoàn tiền.",
    "collocations": [
-    "work on a feature",
-    "be in charge of",
-    "look after"
-   ]
-  },
-  {
-   "w": "Before this, I was at",
-   "pos": "sentence pattern",
-   "ipa": "/bɪˈfɔːr ˈðɪs aɪ wəz æt/",
-   "vi": "trước đây mình làm ở…",
-   "explain": "Cách tự nhiên để nói về công ty cũ khi giới thiệu bản thân.",
-   "example": "Before this, I was at a bank, working on their mobile app.",
-   "exampleVi": "Trước đây mình làm ở một ngân hàng, phụ trách app mobile của họ.",
-   "collocations": [
-    "my last company",
-    "previously",
-    "I used to work at"
+    "work on a project",
+    "I'm working on it",
+    "What are you working on?"
    ]
   },
   {
    "w": "come in handy",
-   "pos": "phrase",
+   "pos": "idiom",
    "ipa": "/ˌkʌm ɪn ˈhændi/",
-   "vi": "có ích, dùng được",
-   "explain": "Nói một kỹ năng hay thứ gì đó sẽ hữu ích về sau.",
-   "example": "Your Docker skills will come in handy on this project.",
-   "exampleVi": "Kỹ năng Docker của bạn sẽ có ích trong dự án này.",
+   "vi": "có ích, dùng được (sau này)",
+   "explain": "Nói một kỹ năng/món đồ sẽ hữu ích khi cần đến.",
+   "example": "That'll come in handy here.",
+   "exampleVi": "Cái đó sẽ có ích ở đây đó.",
    "collocations": [
-    "really come in handy",
+    "come in handy later",
     "might come in handy",
-    "useful"
+    "handy tool"
    ]
   },
   {
-   "w": "How long have you been on the team?",
-   "pos": "question",
-   "ipa": "/ˌhaʊ ˈlɔːŋ həv juː bɪn ɑːn ðə ˈtiːm/",
-   "vi": "bạn ở trong team bao lâu rồi?",
-   "explain": "Câu hỏi làm quen phổ biến với đồng nghiệp mới.",
-   "example": "So, how long have you been on the team? You seem to know everyone.",
-   "exampleVi": "Vậy bạn ở trong team bao lâu rồi? Có vẻ bạn quen hết mọi người.",
+   "w": "part of the furniture",
+   "pos": "idiom",
+   "ipa": "/ˌpɑːrt əv ðə ˈfɜːrnɪtʃər/",
+   "vi": "thành 'đồ nội thất' (người ở một nơi quá lâu)",
+   "explain": "Câu đùa nói mình gắn bó lâu tới mức như một phần cố định của công ty.",
+   "example": "I'm basically part of the furniture.",
+   "exampleVi": "Mình gần như thành đồ nội thất ở đây luôn.",
    "collocations": [
-    "be on the team",
-    "join the team",
-    "been here long?"
+    "part of the furniture",
+    "an old-timer",
+    "been here forever"
    ]
   },
   {
    "w": "What's the best way to",
    "pos": "sentence pattern",
-   "ipa": "/ˈwʌts ðə ˈbest ˈweɪ tuː/",
+   "ipa": "/ˌwʌts ðə ˈbest ˈweɪ tuː/",
    "vi": "cách tốt nhất để… là gì?",
-   "explain": "Hỏi cách làm việc ưa thích của team hay của một người.",
-   "example": "What's the best way to reach you if the build breaks?",
-   "exampleVi": "Nếu build bị lỗi thì cách tốt nhất để liên lạc với bạn là gì?",
+   "explain": "Mẫu câu hỏi xin lời khuyên về cách làm hoặc cách liên lạc phù hợp.",
+   "example": "So, what's the best way to ask questions?",
+   "exampleVi": "Vậy cách nào tốt nhất để hỏi khi cần?",
    "collocations": [
-    "the best way to reach",
-    "the easiest way to",
-    "how do I…?"
+    "What's the best way to reach you?",
+    "the best way to learn",
+    "Is there a better way?"
    ]
   },
   {
-   "w": "Feel free to ping me",
-   "pos": "phrase",
-   "ipa": "/ˈfiːl ˈfriː tə ˈpɪŋ mi/",
-   "vi": "cứ nhắn mình nhé",
-   "explain": "Ping là nhắn tin nhanh; câu này mời người kia liên hệ thoải mái.",
-   "example": "If the script fails, feel free to ping me on Slack.",
-   "exampleVi": "Nếu script lỗi thì cứ nhắn mình trên Slack nhé.",
-   "collocations": [
-    "ping someone",
-    "drop me a message",
-    "reach out anytime"
-   ]
-  },
-  {
-   "w": "You should definitely",
+   "w": "Feel free to",
    "pos": "sentence pattern",
-   "ipa": "/juː ʃʊd ˈdefənətli/",
-   "vi": "bạn nhất định nên…",
-   "explain": "Đưa ra lời khuyên mạnh, thân thiện.",
-   "example": "You should definitely try the team lunch on Fridays.",
-   "exampleVi": "Bạn nhất định nên thử bữa trưa của team vào thứ Sáu.",
+   "ipa": "/ˌfiːl ˈfriː tuː/",
+   "vi": "cứ thoải mái…",
+   "explain": "Lời mời thân thiện cho người khác làm gì mà không cần ngại.",
+   "example": "Feel free to ping me anytime.",
+   "exampleVi": "Cứ nhắn mình bất cứ lúc nào nha.",
    "collocations": [
-    "definitely worth it",
-    "I'd recommend",
-    "you have to try"
+    "Feel free to ask",
+    "Feel free to reach out",
+    "Don't hesitate to…"
    ]
   },
   {
-   "w": "Good to have you on board",
-   "pos": "phrase",
-   "ipa": "/ˈɡʊd tə ˈhæv juː ɑːn ˈbɔːrd/",
+   "w": "good to have you on board",
+   "pos": "expression",
+   "ipa": "/ˌɡʊd tə ˌhæv juː ɑːn ˈbɔːrd/",
    "vi": "rất vui có bạn trong team",
-   "explain": "Câu chào đón thành viên mới; on board nghĩa là đã gia nhập.",
-   "example": "Welcome, Sam. It's really good to have you on board.",
-   "exampleVi": "Chào mừng Sam. Thật sự rất vui khi có bạn trong team.",
+   "explain": "'on board' = là thành viên của team/công ty; câu chào đón người mới.",
+   "example": "Anyway, good to have you on board, Linh.",
+   "exampleVi": "Dù sao thì rất vui có bạn trong team, Linh.",
    "collocations": [
-    "welcome aboard",
-    "join the team",
-    "get someone on board"
+    "Welcome aboard",
+    "glad to have you",
+    "get on board with a plan"
    ]
   },
   {
-   "w": "Looking forward to working with you all",
-   "pos": "phrase",
-   "ipa": "/ˈlʊkɪŋ ˈfɔːrwərd tə ˈwɜːrkɪŋ wɪð juː ˈɔːl/",
-   "vi": "rất mong được làm việc cùng mọi người",
-   "explain": "Câu kết thường dùng khi tự giới thiệu với một nhóm mới; sau to là động từ thêm -ing.",
-   "example": "Thanks for the warm welcome. Looking forward to working with you all.",
-   "exampleVi": "Cảm ơn mọi người đã chào đón. Rất mong được làm việc cùng mọi người.",
+   "w": "Looking forward to",
+   "pos": "sentence pattern",
+   "ipa": "/ˌlʊkɪŋ ˈfɔːrwərd tuː/",
+   "vi": "rất mong được…",
+   "explain": "Sau 'to' dùng V-ing hoặc danh từ: 'looking forward to working with you'; câu kết lịch sự.",
+   "example": "Looking forward to working with you all.",
+   "exampleVi": "Mình rất mong được làm việc cùng mọi người.",
    "collocations": [
-    "look forward to + -ing",
-    "can't wait to",
-    "excited to join"
+    "looking forward to meeting you",
+    "I look forward to it",
+    "can't wait to"
    ]
   }
  ],

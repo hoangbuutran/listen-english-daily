@@ -112,31 +112,31 @@
  ],
  "vocab": [
   {
-   "w": "starving",
+   "w": "hungry",
    "pos": "adjective",
-   "ipa": "/ˈstɑːrvɪŋ/",
-   "vi": "đói lả, đói cồn cào",
-   "explain": "Cách nói thân mật, nhấn mạnh là mình đang rất rất đói.",
-   "example": "Let's eat now. The kids are starving.",
-   "exampleVi": "Ăn luôn đi. Bọn trẻ đói lả rồi.",
+   "ipa": "/ˈhʌŋɡri/",
+   "vi": "đói",
+   "explain": "Cảm giác muốn ăn bình thường; \"starving\" là đói lả, mạnh hơn nhiều.",
+   "example": "I'm so hungry.",
+   "exampleVi": "Mình đói quá.",
    "collocations": [
-    "I'm starving",
-    "absolutely starving",
-    "starving after work"
+    "so hungry",
+    "feel hungry",
+    "get hungry"
    ]
   },
   {
-   "w": "skip lunch",
-   "pos": "verb phrase",
-   "ipa": "/skɪp lʌntʃ/",
-   "vi": "bỏ bữa trưa",
-   "explain": "Không ăn bữa trưa, thường vì bận hoặc quên.",
-   "example": "I often skip lunch when I have a deadline.",
-   "exampleVi": "Mình hay bỏ bữa trưa khi có deadline.",
+   "w": "skipped",
+   "pos": "verb",
+   "ipa": "/skɪpt/",
+   "vi": "bỏ (bữa ăn)",
+   "explain": "\"Skip\" là bỏ qua một việc thường làm: skip lunch, skip class.",
+   "example": "I skipped lunch.",
+   "exampleVi": "Mình bỏ bữa trưa luôn.",
    "collocations": [
+    "skip lunch",
     "skip breakfast",
-    "skip a meal",
-    "never skip lunch"
+    "skip class"
    ]
   },
   {
@@ -144,41 +144,27 @@
    "pos": "noun",
    "ipa": "/frɪdʒ/",
    "vi": "tủ lạnh",
-   "explain": "Cách gọi ngắn, thân mật của refrigerator.",
-   "example": "Put the milk back in the fridge, please.",
-   "exampleVi": "Bỏ sữa lại vào tủ lạnh giúp mình nhé.",
+   "explain": "Cách nói ngắn, thân mật của \"refrigerator\"; \"in the fridge\" là trong tủ lạnh.",
+   "example": "Let's look in the fridge.",
+   "exampleVi": "Để xem trong tủ lạnh có gì nào.",
    "collocations": [
     "in the fridge",
-    "an empty fridge",
-    "check the fridge"
+    "open the fridge",
+    "put it in the fridge"
    ]
   },
   {
    "w": "leftover",
    "pos": "adjective",
    "ipa": "/ˈleftoʊvər/",
-   "vi": "còn thừa (đồ ăn)",
-   "explain": "Dùng cho đồ ăn còn lại từ bữa trước.",
-   "example": "I took some leftover pizza to work for lunch.",
-   "exampleVi": "Mình mang ít pizza còn thừa đi làm để ăn trưa.",
+   "vi": "(đồ ăn) còn thừa",
+   "explain": "Đồ ăn dư từ bữa trước; danh từ số nhiều \"leftovers\" là đồ ăn thừa.",
+   "example": "What about the leftover rice from yesterday?",
+   "exampleVi": "Thế còn cơm thừa từ hôm qua thì sao?",
    "collocations": [
     "leftover rice",
     "leftover food",
-    "eat the leftovers"
-   ]
-  },
-  {
-   "w": "fried rice",
-   "pos": "noun phrase",
-   "ipa": "/ˌfraɪd ˈraɪs/",
-   "vi": "cơm chiên, cơm rang",
-   "explain": "Món cơm xào với trứng, rau hoặc thịt, rất hợp với cơm nguội.",
-   "example": "My dad makes the best fried rice on Sundays.",
-   "exampleVi": "Chủ nhật nào bố mình cũng làm món cơm chiên ngon nhất.",
-   "collocations": [
-    "egg fried rice",
-    "make fried rice",
-    "a plate of fried rice"
+    "eat leftovers"
    ]
   },
   {
@@ -186,41 +172,147 @@
    "pos": "verb",
    "ipa": "/kræk/",
    "vi": "đập (trứng)",
-   "explain": "Đập vỡ vỏ trứng để lấy phần bên trong.",
-   "example": "Crack two eggs into a bowl and mix them well.",
-   "exampleVi": "Đập hai quả trứng vào tô rồi đánh đều.",
+   "explain": "Làm vỡ vỏ trứng khi nấu ăn; \"crack\" còn là nứt, làm nứt.",
+   "example": "You crack the eggs, and I'll chop an onion.",
+   "exampleVi": "Bạn đập trứng đi, mình thái hành.",
    "collocations": [
     "crack an egg",
-    "crack the eggs into a bowl",
-    "crack open"
+    "crack the eggs into a bowl"
+   ]
+  },
+  {
+   "w": "chop",
+   "pos": "verb",
+   "ipa": "/tʃɑːp/",
+   "vi": "thái, băm",
+   "explain": "Cắt thành miếng nhỏ bằng dao; \"slice\" là thái lát mỏng.",
+   "example": "You crack the eggs, and I'll chop an onion.",
+   "exampleVi": "Bạn đập trứng đi, mình thái hành.",
+   "collocations": [
+    "chop an onion",
+    "chop vegetables",
+    "finely chopped"
+   ]
+  },
+  {
+   "w": "starving",
+   "pos": "adjective",
+   "ipa": "/ˈstɑːrvɪŋ/",
+   "vi": "đói lả, đói cồn cào",
+   "explain": "Trong hội thoại là cách nói phóng đại \"đói lắm\"; nghĩa gốc là bị chết đói.",
+   "example": "I'm starving!",
+   "exampleVi": "Mình đói lả rồi!",
+   "collocations": [
+    "I'm starving",
+    "absolutely starving"
    ]
   },
   {
    "w": "grab",
    "pos": "verb",
    "ipa": "/ɡræb/",
-   "vi": "lấy nhanh, ăn vội",
-   "explain": "Cách nói thân mật: lấy hoặc ăn uống gì đó thật nhanh.",
-   "example": "Let's grab a coffee before the meeting.",
-   "exampleVi": "Mình đi uống vội ly cà phê trước buổi họp đi.",
+   "vi": "lấy nhanh, ăn tạm",
+   "explain": "Thân mật: lấy hoặc ăn uống vội thứ gì: grab a coffee, grab a snack.",
+   "example": "I'll grab a banana first.",
+   "exampleVi": "Để mình ăn tạm quả chuối trước.",
    "collocations": [
     "grab a snack",
-    "grab a bite",
-    "grab a coffee"
+    "grab a coffee",
+    "grab lunch"
+   ]
+  },
+  {
+   "w": "Let me see",
+   "pos": "expression",
+   "ipa": "/ˌlet mi ˈsiː/",
+   "vi": "để xem nào",
+   "explain": "Nói trong lúc đang xem, đang nghĩ trước khi trả lời.",
+   "example": "Let me see.",
+   "exampleVi": "Để xem nào.",
+   "collocations": [
+    "let me check",
+    "let me think"
+   ]
+  },
+  {
+   "w": "fried rice",
+   "pos": "collocation",
+   "ipa": "/ˌfraɪd ˈraɪs/",
+   "vi": "cơm chiên, cơm rang",
+   "explain": "\"Fried + món\" chỉ món chiên: fried eggs, fried noodles.",
+   "example": "Can we make fried rice?",
+   "exampleVi": "Mình làm cơm chiên được không?",
+   "collocations": [
+    "make fried rice",
+    "egg fried rice",
+    "fried noodles"
+   ]
+  },
+  {
+   "w": "How long will it take?",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ ˈlɔːŋ wɪl ɪt ˈteɪk/",
+   "vi": "Mất bao lâu vậy?",
+   "explain": "Hỏi thời gian cần để làm xong việc gì; trả lời \"About ten minutes\".",
+   "example": "How long will it take?",
+   "exampleVi": "Mất bao lâu vậy?",
+   "collocations": [
+    "How long does it take?",
+    "It takes ten minutes"
+   ]
+  },
+  {
+   "w": "smells amazing",
+   "pos": "collocation",
+   "ipa": "/ˈsmelz əˈmeɪzɪŋ/",
+   "vi": "thơm quá",
+   "explain": "Mẫu \"smell + tính từ\" để khen mùi món ăn; tương tự \"looks delicious\".",
+   "example": "That smells amazing.",
+   "exampleVi": "Thơm quá đi.",
+   "collocations": [
+    "smells good",
+    "smells delicious",
+    "tastes great"
+   ]
+  },
+  {
+   "w": "Careful",
+   "pos": "expression",
+   "ipa": "/ˈkerfl/",
+   "vi": "cẩn thận",
+   "explain": "Lời nhắc ngắn khi có nguy hiểm nhỏ; đầy đủ là \"Be careful\".",
+   "example": "Careful, it's hot.",
+   "exampleVi": "Cẩn thận, nóng đấy.",
+   "collocations": [
+    "be careful",
+    "careful, it's hot",
+    "watch out"
    ]
   },
   {
    "w": "You saved my life",
-   "pos": "expression",
-   "ipa": "/juː seɪvd maɪ laɪf/",
-   "vi": "Bạn cứu mình một bàn thua",
-   "explain": "Câu cảm ơn vui, phóng đại, khi ai đó giúp bạn đúng lúc cần.",
-   "example": "You brought an umbrella for me? You saved my life!",
-   "exampleVi": "Bạn mang ô cho mình à? Bạn cứu mình một bàn thua rồi!",
+   "pos": "idiom",
+   "ipa": "/juː ˈseɪvd maɪ ˈlaɪf/",
+   "vi": "bạn cứu mình một phen rồi",
+   "explain": "Cách nói phóng đại, vui để cảm ơn ai đã giúp đúng lúc cần, không phải cứu mạng thật.",
+   "example": "You saved my life.",
+   "exampleVi": "Bạn cứu đói mình rồi đấy.",
    "collocations": [
-    "you saved my life",
     "you're a lifesaver",
-    "thanks, you saved me"
+    "thanks a lot"
+   ]
+  },
+  {
+   "w": "Next time",
+   "pos": "phrase",
+   "ipa": "/ˈnekst ˈtaɪm/",
+   "vi": "lần sau",
+   "explain": "Đặt đầu câu khi khuyên hoặc nhắc nhở cho lần tới.",
+   "example": "Next time, don't skip lunch.",
+   "exampleVi": "Lần sau đừng bỏ bữa trưa nữa nhé.",
+   "collocations": [
+    "next time, call me",
+    "see you next time"
    ]
   }
  ],

@@ -102,129 +102,227 @@
  ],
  "vocab": [
   {
+   "w": "expected",
+   "pos": "verb",
+   "ipa": "/ɪkˈspektɪd/",
+   "vi": "dự kiến, dự tính",
+   "explain": "'Than (we) expected' dùng để so sánh thực tế với dự tính ban đầu.",
+   "example": "The design took longer than we expected.",
+   "exampleVi": "Phần thiết kế mất nhiều thời gian hơn dự kiến.",
+   "collocations": [
+    "longer than expected",
+    "as expected",
+    "expect a delay"
+   ]
+  },
+  {
+   "w": "budget",
+   "pos": "noun",
+   "ipa": "/ˈbʌdʒɪt/",
+   "vi": "ngân sách",
+   "explain": "Số tiền được phép chi cho một việc/giai đoạn; 'tight budget' là ngân sách eo hẹp.",
+   "example": "That's a good idea, but our budget is tight this quarter.",
+   "exampleVi": "Ý kiến hay, nhưng ngân sách quý này khá eo hẹp.",
+   "collocations": [
+    "a tight budget",
+    "over budget",
+    "on a budget"
+   ]
+  },
+  {
+   "w": "quarter",
+   "pos": "noun",
+   "ipa": "/ˈkwɔːrtər/",
+   "vi": "quý (ba tháng)",
+   "explain": "Trong kinh doanh là một quý tài chính; nghĩa thường gặp khác: một phần tư, mười lăm phút.",
+   "example": "That's a good idea, but our budget is tight this quarter.",
+   "exampleVi": "Ý kiến hay, nhưng ngân sách quý này khá eo hẹp.",
+   "collocations": [
+    "this quarter",
+    "next quarter",
+    "quarterly report"
+   ]
+  },
+  {
+   "w": "features",
+   "pos": "noun",
+   "ipa": "/ˈfiːtʃərz/",
+   "vi": "tính năng",
+   "explain": "Chức năng của sản phẩm, phần mềm; nghĩa khác: đặc điểm, nét mặt.",
+   "example": "We could cut a few features and add them later.",
+   "exampleVi": "Chúng ta có thể cắt vài tính năng rồi thêm sau.",
+   "collocations": [
+    "new features",
+    "cut features",
+    "a key feature"
+   ]
+  },
+  {
+   "w": "urgent",
+   "pos": "adjective",
+   "ipa": "/ˈɜːrdʒənt/",
+   "vi": "gấp, khẩn cấp",
+   "explain": "Dùng cho việc cần xử lý ngay; đối nghĩa trong công việc: 'can wait'.",
+   "example": "Neither of them is urgent.",
+   "exampleVi": "Cả hai đều không gấp.",
+   "collocations": [
+    "urgent request",
+    "nothing urgent",
+    "urgently need"
+   ]
+  },
+  {
+   "w": "complain",
+   "pos": "verb",
+   "ipa": "/kəmˈpleɪn/",
+   "vi": "phàn nàn",
+   "explain": "Dùng 'complain about sth' hoặc 'complain to sb'; danh từ là 'complaint'.",
+   "example": "Won't customers complain if there's no live chat at launch?",
+   "exampleVi": "Lúc ra mắt mà không có trò chuyện trực tuyến thì khách hàng có phàn nàn không?",
+   "collocations": [
+    "complain about",
+    "complain to the manager",
+    "make a complaint"
+   ]
+  },
+  {
+   "w": "launch",
+   "pos": "noun",
+   "ipa": "/lɔːntʃ/",
+   "vi": "(lúc) ra mắt, phát hành",
+   "explain": "Lần đầu đưa sản phẩm, website ra thị trường; cũng là động từ 'launch a product'.",
+   "example": "Won't customers complain if there's no live chat at launch?",
+   "exampleVi": "Lúc ra mắt mà không có trò chuyện trực tuyến thì khách hàng có phàn nàn không?",
+   "collocations": [
+    "at launch",
+    "product launch",
+    "launch date"
+   ]
+  },
+  {
    "w": "let's get started",
    "pos": "expression",
    "ipa": "/lets ɡet ˈstɑːrtɪd/",
    "vi": "bắt đầu nào",
-   "explain": "Câu mở đầu cuộc họp hoặc một hoạt động.",
-   "example": "Everyone's here, so let's get started.",
-   "exampleVi": "Mọi người đến đủ rồi, mình bắt đầu nhé.",
+   "explain": "Câu mở đầu cuộc họp hay buổi làm việc rất tự nhiên.",
+   "example": "Okay, let's get started.",
+   "exampleVi": "Được rồi, bắt đầu nào.",
    "collocations": [
-    "let's get going",
     "let's begin",
-    "get started on something"
+    "let's kick off",
+    "get started on"
    ]
   },
   {
    "w": "behind schedule",
-   "pos": "prepositional phrase",
+   "pos": "collocation",
    "ipa": "/bɪˈhaɪnd ˈskedʒuːl/",
    "vi": "chậm tiến độ",
-   "explain": "Chậm hơn so với kế hoạch đã đặt ra.",
-   "example": "The new bridge is six months behind schedule.",
-   "exampleVi": "Cây cầu mới đang chậm tiến độ sáu tháng.",
+   "explain": "Trễ so với kế hoạch; ngược lại là 'on schedule' hoặc 'ahead of schedule'.",
+   "example": "We're a little behind schedule, Karen.",
+   "exampleVi": "Chúng ta hơi chậm tiến độ, Karen.",
    "collocations": [
-    "fall behind schedule",
     "on schedule",
-    "ahead of schedule"
-   ]
-  },
-  {
-   "w": "longer than we expected",
-   "pos": "phrase",
-   "ipa": "/ˈlɔːŋɡər ðæn wi ɪkˈspektɪd/",
-   "vi": "lâu hơn chúng ta dự tính",
-   "explain": "Nói một việc tốn thời gian hơn dự kiến.",
-   "example": "The drive took longer than we expected because of the rain.",
-   "exampleVi": "Chuyến đi mất nhiều thời gian hơn tụi mình dự tính vì trời mưa.",
-   "collocations": [
-    "take longer than expected",
-    "cost more than we expected",
-    "harder than I expected"
+    "ahead of schedule",
+    "fall behind schedule"
    ]
   },
   {
    "w": "catch up",
    "pos": "phrasal verb",
-   "ipa": "/ˌkætʃ ˈʌp/",
-   "vi": "bắt kịp",
-   "explain": "Làm nhanh hơn để theo kịp tiến độ hoặc theo kịp người khác.",
-   "example": "I missed two classes, so I need to catch up this weekend.",
-   "exampleVi": "Mình nghỉ hai buổi học nên cuối tuần này phải học bù cho kịp.",
+   "ipa": "/kætʃ ˈʌp/",
+   "vi": "bắt kịp (tiến độ)",
+   "explain": "Làm nhanh hơn để theo kịp kế hoạch; 'catch up with sb' còn là gặp lại hỏi chuyện.",
+   "example": "If we bring in one more developer, we could catch up faster.",
+   "exampleVi": "Nếu có thêm một lập trình viên, chúng ta có thể bắt kịp nhanh hơn.",
    "collocations": [
     "catch up on work",
-    "catch up with someone",
+    "catch up with",
     "play catch-up"
    ]
   },
   {
-   "w": "our budget is tight",
-   "pos": "phrase",
-   "ipa": "/ˈaʊər ˈbʌdʒɪt ɪz taɪt/",
-   "vi": "ngân sách của chúng ta eo hẹp",
-   "explain": "Cách nói không có nhiều tiền để chi.",
-   "example": "Our budget is tight this month, so let's cook at home.",
-   "exampleVi": "Tháng này ngân sách nhà mình eo hẹp, nên nấu ăn ở nhà nhé.",
+   "w": "bring in",
+   "pos": "phrasal verb",
+   "ipa": "/brɪŋ ˈɪn/",
+   "vi": "đưa thêm người vào (dự án)",
+   "explain": "Thuê hoặc điều thêm người tham gia; nghĩa khác: mang lại (tiền, doanh thu).",
+   "example": "If we bring in one more developer, we could catch up faster.",
+   "exampleVi": "Nếu có thêm một lập trình viên, chúng ta có thể bắt kịp nhanh hơn.",
    "collocations": [
-    "on a tight budget",
-    "money is tight",
-    "stay within budget"
+    "bring in an expert",
+    "bring in new staff",
+    "bring in money"
    ]
   },
   {
    "w": "that makes sense",
-   "pos": "expression",
-   "ipa": "/ðæt ˌmeɪks ˈsens/",
+   "pos": "response",
+   "ipa": "/ðæt meɪks ˈsens/",
    "vi": "có lý đấy",
-   "explain": "Đồng ý vì thấy lời giải thích hợp lý.",
-   "example": "\"I'll leave early to avoid the traffic.\" \"That makes sense.\"",
-   "exampleVi": "\"Mình sẽ đi sớm để tránh kẹt xe.\" \"Có lý đấy.\"",
+   "explain": "Đáp lại khi thấy ý kiến người khác hợp lý; hỏi lại: 'Does that make sense?'.",
+   "example": "Hmm, that makes sense.",
+   "exampleVi": "Ừm, có lý đấy.",
    "collocations": [
-    "it makes sense to…",
-    "it doesn't make sense",
-    "make sense of"
+    "does that make sense?",
+    "makes sense to me",
+    "it doesn't make sense"
    ]
   },
   {
    "w": "Let's go with that plan",
    "pos": "expression",
-   "ipa": "/ˌlets ˌɡoʊ wɪð ðæt ˈplæn/",
+   "ipa": "/lets ɡoʊ wɪð ðæt ˈplæn/",
    "vi": "cứ làm theo kế hoạch đó",
-   "explain": "Chốt một lựa chọn sau khi bàn bạc. \"Go with\" = chọn.",
-   "example": "Both ideas are good, but let's go with that plan for now.",
-   "exampleVi": "Cả hai ý đều hay, nhưng trước mắt cứ làm theo kế hoạch đó.",
+   "explain": "'Go with' nghĩa là chọn, quyết định theo một phương án.",
+   "example": "Let's go with that plan.",
+   "exampleVi": "Cứ làm theo kế hoạch đó.",
    "collocations": [
-    "go with the first option",
+    "go with option A",
     "let's go with it",
-    "go with your gut"
+    "go with the flow"
    ]
   },
   {
-   "w": "anything else to add",
-   "pos": "phrase",
-   "ipa": "/ˈeniθɪŋ els tə æd/",
-   "vi": "còn gì cần bổ sung không",
-   "explain": "Câu hỏi quen thuộc gần cuối cuộc họp.",
-   "example": "Before I send the email, does anyone have anything else to add?",
-   "exampleVi": "Trước khi tôi gửi email, có ai cần bổ sung gì không?",
+   "w": "falls behind",
+   "pos": "phrasal verb",
+   "ipa": "/fɔːlz bɪˈhaɪnd/",
+   "vi": "bị tụt lại, chậm hơn",
+   "explain": "Không theo kịp người khác hoặc kế hoạch; hay gặp 'fall behind with work'.",
+   "example": "I'll also set up a short check-in every Monday so nobody falls behind.",
+   "exampleVi": "Tôi cũng sẽ đặt một buổi cập nhật ngắn vào mỗi thứ Hai để không ai bị tụt lại.",
    "collocations": [
-    "nothing to add",
-    "anything else?",
-    "add something"
+    "fall behind schedule",
+    "fall behind with payments",
+    "fall behind the others"
    ]
   },
   {
    "w": "wrap up",
    "pos": "phrasal verb",
-   "ipa": "/ˌræp ˈʌp/",
-   "vi": "kết thúc, khép lại",
-   "explain": "Kết thúc một cuộc họp hay một phần việc.",
-   "example": "Let's wrap up the meeting. It's almost lunchtime.",
-   "exampleVi": "Mình kết thúc cuộc họp nhé. Sắp đến giờ trưa rồi.",
+   "ipa": "/ræp ˈʌp/",
+   "vi": "kết thúc, khép lại (cuộc họp)",
+   "explain": "Dùng thân mật trong công việc khi sắp kết thúc buổi họp, dự án.",
+   "example": "Does anyone have anything else to add before we wrap up?",
+   "exampleVi": "Có ai muốn bổ sung gì trước khi chúng ta kết thúc không?",
    "collocations": [
-    "wrap up a meeting",
+    "wrap up the meeting",
     "wrap things up",
-    "wrap up the project"
+    "let's wrap up"
+   ]
+  },
+  {
+   "w": "Good point",
+   "pos": "response",
+   "ipa": "/ɡʊd ˈpɔɪnt/",
+   "vi": "ý hay, nói đúng đấy",
+   "explain": "Đồng ý với ý kiến hợp lý của người khác trong thảo luận.",
+   "example": "Good point.",
+   "exampleVi": "Ý hay.",
+   "collocations": [
+    "that's a good point",
+    "fair point",
+    "make a point"
    ]
   }
  ],

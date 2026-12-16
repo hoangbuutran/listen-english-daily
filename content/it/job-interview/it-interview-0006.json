@@ -133,59 +133,143 @@
  ],
  "vocab": [
   {
+   "w": "recruiter",
+   "pos": "noun",
+   "ipa": "/rɪˈkruːtər/",
+   "vi": "chuyên viên tuyển dụng",
+   "explain": "Người tìm và liên hệ ứng viên, có thể làm trong công ty hoặc ở công ty săn đầu người.",
+   "example": "It's Ben, the recruiter from Blue Harbor Software.",
+   "exampleVi": "Tôi là Ben, chuyên viên tuyển dụng bên Blue Harbor Software.",
+   "collocations": [
+    "a tech recruiter",
+    "in-house recruiter",
+    "recruiter call"
+   ]
+  },
+  {
+   "w": "background",
+   "pos": "noun",
+   "ipa": "/ˈbækɡraʊnd/",
+   "vi": "kinh nghiệm, quá trình làm việc và học tập",
+   "explain": "Khi phỏng vấn, background là học vấn và kinh nghiệm của bạn; nghĩa khác là nền, phông.",
+   "example": "So, could you tell me about your background?",
+   "exampleVi": "Vậy chị kể sơ qua về kinh nghiệm của mình được không?",
+   "collocations": [
+    "technical background",
+    "your background in",
+    "background check"
+   ]
+  },
+  {
+   "w": "split",
+   "pos": "verb",
+   "ipa": "/splɪt/",
+   "vi": "tách, chia",
+   "explain": "Chia một thứ lớn thành nhiều phần; split ... into ... rất hay dùng khi nói chuyển từ monolith sang microservice.",
+   "example": "Right now, I'm splitting our old system into smaller services.",
+   "exampleVi": "Hiện tôi đang tách hệ thống cũ thành các service nhỏ hơn.",
+   "collocations": [
+    "split something into",
+    "split the work",
+    "split a monolith"
+   ]
+  },
+  {
+   "w": "challenge",
+   "pos": "noun",
+   "ipa": "/ˈtʃælɪndʒ/",
+   "vi": "thử thách",
+   "explain": "Một việc khó nhưng thú vị; trả lời phỏng vấn \"why are you looking\" thường nhắc tới a bigger challenge.",
+   "example": "I'm looking for a bigger technical challenge, and a team where I can grow into a senior role.",
+   "exampleVi": "Tôi muốn tìm thử thách kỹ thuật lớn hơn, và một team mà tôi có thể phát triển lên vị trí senior.",
+   "collocations": [
+    "a technical challenge",
+    "face a challenge",
+    "a new challenge"
+   ]
+  },
+  {
+   "w": "fit",
+   "pos": "noun",
+   "ipa": "/fɪt/",
+   "vi": "sự phù hợp",
+   "explain": "A good fit là người hoặc việc rất hợp nhau; culture fit là hợp văn hóa công ty.",
+   "example": "That's a good fit, actually.",
+   "exampleVi": "Vậy thì khá hợp đó.",
+   "collocations": [
+    "a good fit",
+    "culture fit",
+    "not the right fit"
+   ]
+  },
+  {
+   "w": "core",
+   "pos": "adjective",
+   "ipa": "/kɔːr/",
+   "vi": "lõi, cốt lõi",
+   "explain": "Phần chính, quan trọng nhất; core services là các service nền mà sản phẩm khác dựa vào.",
+   "example": "They build the core services that every product uses.",
+   "exampleVi": "Họ xây các service lõi mà mọi sản phẩm đều dùng.",
+   "collocations": [
+    "core services",
+    "core team",
+    "core business"
+   ]
+  },
+  {
    "w": "Thanks for reaching out",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˈθæŋks fər ˈriːtʃɪŋ ˈaʊt/",
    "vi": "cảm ơn đã liên hệ",
-   "explain": "Reach out là chủ động liên lạc; câu đáp lịch sự khi nhà tuyển dụng nhắn hay gọi cho bạn.",
-   "example": "Thanks for reaching out. I'm open to new roles right now.",
-   "exampleVi": "Cảm ơn anh đã liên hệ. Hiện tôi đang sẵn sàng cho vị trí mới.",
+   "explain": "Câu cảm ơn lịch sự khi ai đó chủ động liên hệ mình, dùng nhiều trong email và cuộc gọi.",
+   "example": "Thanks for reaching out, Ben.",
+   "exampleVi": "Cảm ơn anh Ben đã liên hệ.",
    "collocations": [
     "reach out to someone",
-    "get in touch",
-    "contact me"
+    "feel free to reach out",
+    "thanks for getting in touch"
    ]
   },
   {
    "w": "Is now still a good time?",
-   "pos": "question",
+   "pos": "expression",
    "ipa": "/ɪz ˈnaʊ stɪl ə ˈɡʊd ˈtaɪm/",
    "vi": "bây giờ vẫn tiện nói chuyện chứ?",
-   "explain": "Hỏi người kia có rảnh để nói chuyện lúc này không, nhất là với cuộc gọi đã hẹn trước.",
-   "example": "Hi Anna, it's Ben from the agency. Is now still a good time?",
-   "exampleVi": "Chào Anna, tôi là Ben bên công ty tuyển dụng. Bây giờ chị vẫn tiện nói chuyện chứ?",
+   "explain": "Câu hỏi lịch sự đầu cuộc gọi đã hẹn trước, để chắc người kia rảnh.",
+   "example": "Is now still a good time?",
+   "exampleVi": "Bây giờ chị vẫn tiện nói chuyện chứ?",
    "collocations": [
-    "a good time to talk",
-    "is this a bad time?",
-    "call back later"
+    "Is this a good time?",
+    "Is now a bad time?",
+    "now is fine"
    ]
   },
   {
    "w": "In a nutshell",
-   "pos": "phrase",
+   "pos": "idiom",
    "ipa": "/ɪn ə ˈnʌtʃel/",
    "vi": "tóm lại, nói ngắn gọn",
-   "explain": "Dùng trước khi tóm tắt một chuyện dài trong vài câu.",
-   "example": "In a nutshell, the project failed because the scope kept growing.",
-   "exampleVi": "Nói ngắn gọn, dự án thất bại vì phạm vi cứ phình ra.",
+   "explain": "Mở đầu phần tóm tắt ngắn gọn; thân mật, dùng được khi giới thiệu bản thân.",
+   "example": "In a nutshell, I'm a backend developer with five years of experience, mostly in Java.",
+   "exampleVi": "Tóm lại thì tôi là lập trình viên backend, có năm năm kinh nghiệm, chủ yếu làm Java.",
    "collocations": [
-    "to put it simply",
+    "to put it in a nutshell",
     "in short",
     "the short version"
    ]
   },
   {
-   "w": "I'm looking for",
-   "pos": "sentence pattern",
-   "ipa": "/aɪm ˈlʊkɪŋ fɔːr/",
-   "vi": "tôi đang tìm…",
-   "explain": "Nói rõ điều bạn muốn ở công việc mới.",
-   "example": "I'm looking for a role with more product ownership.",
-   "exampleVi": "Tôi đang tìm một vị trí được chịu trách nhiệm sản phẩm nhiều hơn.",
+   "w": "grow into",
+   "pos": "phrasal verb",
+   "ipa": "/ˈɡroʊ ˈɪntuː/",
+   "vi": "phát triển lên (một vai trò)",
+   "explain": "Dần dần có đủ kỹ năng để đảm nhận một vị trí cao hơn.",
+   "example": "I'm looking for a bigger technical challenge, and a team where I can grow into a senior role.",
+   "exampleVi": "Tôi muốn tìm thử thách kỹ thuật lớn hơn, và một team mà tôi có thể phát triển lên vị trí senior.",
    "collocations": [
-    "look for a new job",
-    "what I'm looking for",
-    "open to offers"
+    "grow into a role",
+    "grow into a leader",
+    "room to grow"
    ]
   },
   {
@@ -193,41 +277,55 @@
    "pos": "sentence pattern",
    "ipa": "/kʊd juː ˈtel mi ə ˈbɪt ˈmɔːr əˈbaʊt/",
    "vi": "anh kể thêm một chút về… được không?",
-   "explain": "Câu hỏi lịch sự để tìm hiểu thêm, rất nên dùng trong phỏng vấn.",
-   "example": "Could you tell me a bit more about the on-call schedule?",
-   "exampleVi": "Anh kể thêm một chút về lịch trực được không?",
+   "explain": "Mẫu câu lịch sự để hỏi thêm thông tin, rất hữu ích khi ứng viên hỏi ngược nhà tuyển dụng.",
+   "example": "Could you tell me a bit more about the team?",
+   "exampleVi": "Anh kể thêm một chút về team được không?",
    "collocations": [
-    "tell me more",
+    "tell me more about",
     "a bit more detail",
-    "what's it like to"
+    "Could you explain"
    ]
   },
   {
    "w": "What does the process look like?",
-   "pos": "question",
+   "pos": "expression",
    "ipa": "/ˈwʌt dʌz ðə ˈprɑːses ˈlʊk laɪk/",
    "vi": "quy trình gồm những bước nào?",
-   "explain": "Hỏi về các vòng phỏng vấn hoặc các bước của một quy trình.",
-   "example": "Before I apply, what does the process look like?",
-   "exampleVi": "Trước khi nộp đơn, cho tôi hỏi quy trình gồm những bước nào?",
+   "explain": "Hỏi về các bước của một quy trình; mẫu \"What does X look like?\" dùng rất nhiều trong công việc.",
+   "example": "What does the process look like?",
+   "exampleVi": "Quy trình tuyển dụng gồm những bước nào ạ?",
    "collocations": [
-    "the hiring process",
-    "the next steps",
-    "interview rounds"
+    "the interview process",
+    "What does a typical day look like?",
+    "next steps"
    ]
   },
   {
    "w": "Does that make sense?",
-   "pos": "question",
+   "pos": "expression",
    "ipa": "/dʌz ˈðæt ˈmeɪk ˈsens/",
    "vi": "vậy đã rõ chưa?",
-   "explain": "Hỏi người nghe đã hiểu điều mình vừa giải thích chưa.",
-   "example": "We test first, then we release. Does that make sense?",
-   "exampleVi": "Mình test trước rồi mới release. Vậy đã rõ chưa?",
+   "explain": "Hỏi lại xem người nghe đã hiểu chưa, nhẹ nhàng và thân thiện.",
+   "example": "Does that make sense?",
+   "exampleVi": "Chị thấy rõ chưa?",
    "collocations": [
-    "make sense",
-    "it makes sense",
-    "that makes sense"
+    "That makes sense.",
+    "make sense of",
+    "It doesn't make sense."
+   ]
+  },
+  {
+   "w": "out loud",
+   "pos": "phrase",
+   "ipa": "/ˌaʊt ˈlaʊd/",
+   "vi": "nói thành tiếng",
+   "explain": "Trong phỏng vấn code, think out loud là vừa làm vừa nói ra suy nghĩ để người phỏng vấn theo dõi.",
+   "example": "Just practice solving problems out loud.",
+   "exampleVi": "Chị chỉ cần luyện vừa giải bài vừa nói ra suy nghĩ.",
+   "collocations": [
+    "think out loud",
+    "read out loud",
+    "say it out loud"
    ]
   },
   {
@@ -235,27 +333,27 @@
    "pos": "phrasal verb",
    "ipa": "/ˌsend ˈoʊvər/",
    "vi": "gửi qua",
-   "explain": "Gửi tài liệu hay file cho ai đó, thường qua email.",
-   "example": "Can you send over the slides after the meeting?",
-   "exampleVi": "Bạn gửi qua cho mình slide sau buổi họp được không?",
+   "explain": "Gửi tài liệu hay file cho ai đó, thân mật hơn send.",
+   "example": "I'll send over my CV this afternoon.",
+   "exampleVi": "Chiều nay tôi sẽ gửi CV qua cho anh.",
    "collocations": [
     "send it over",
     "send over the details",
-    "forward"
+    "send over a link"
    ]
   },
   {
    "w": "I'll let you go",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/aɪl ˈlet juː ˈɡoʊ/",
    "vi": "thôi, tôi không làm mất thời gian của bạn nữa",
-   "explain": "Câu lịch sự để kết thúc cuộc gọi, ý là để người kia quay lại việc của họ.",
-   "example": "Okay, I'll let you go. Good luck with the launch tomorrow.",
-   "exampleVi": "Thôi, mình không làm mất thời gian của bạn nữa. Chúc ngày mai ra mắt suôn sẻ.",
+   "explain": "Câu lịch sự để kết thúc cuộc gọi; không mang nghĩa sa thải.",
+   "example": "Well, I'll let you go.",
+   "exampleVi": "Thôi, tôi không làm mất thời gian của chị nữa.",
    "collocations": [
-    "I won't keep you",
-    "talk soon",
-    "I should let you go"
+    "I'll let you get back to work",
+    "Thanks for your time",
+    "Talk soon"
    ]
   }
  ],

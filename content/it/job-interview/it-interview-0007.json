@@ -128,115 +128,213 @@
  ],
  "vocab": [
   {
-   "w": "Good question",
-   "pos": "phrase",
-   "ipa": "/ˌɡʊd ˈkwestʃən/",
-   "vi": "câu hỏi hay",
-   "explain": "Câu đệm lịch sự, vừa khen người hỏi vừa cho mình một giây để suy nghĩ.",
-   "example": "Good question, I haven't thought about mobile users yet.",
-   "exampleVi": "Câu hỏi hay, mình chưa nghĩ tới người dùng điện thoại.",
+   "w": "practical",
+   "pos": "adjective",
+   "ipa": "/ˈpræktɪkəl/",
+   "vi": "thực tế, gắn với tình huống thật",
+   "explain": "Make it practical là đưa câu hỏi về một tình huống cụ thể thay vì lý thuyết.",
+   "example": "Let's make it practical.",
+   "exampleVi": "Mình làm cho thực tế nhé.",
    "collocations": [
-    "good question",
-    "great question",
-    "that's a fair question"
+    "make it practical",
+    "practical experience",
+    "a practical example"
    ]
   },
   {
-   "w": "I haven't used it in production, but",
+   "w": "assumption",
+   "pos": "noun",
+   "ipa": "/əˈsʌmpʃən/",
+   "vi": "giả định",
+   "explain": "Điều mình coi là đúng mà chưa kiểm chứng; trong phỏng vấn nên nói rõ assumption trước khi trả lời.",
+   "example": "Can I check one assumption?",
+   "exampleVi": "Tôi kiểm tra một giả định được không?",
+   "collocations": [
+    "check an assumption",
+    "make an assumption",
+    "based on the assumption that"
+   ]
+  },
+  {
+   "w": "idempotent",
+   "pos": "adjective",
+   "ipa": "/ˌaɪdəmˈpoʊtənt/",
+   "vi": "idempotent, chạy nhiều lần cho kết quả như một lần",
+   "explain": "Thuật ngữ kỹ thuật, dev Việt thường giữ nguyên; quan trọng khi xử lý retry và message trùng.",
+   "example": "Then I'd assume duplicates will happen, and make the consumer idempotent.",
+   "exampleVi": "Vậy tôi sẽ coi như chắc chắn có trùng lặp, và làm cho consumer có tính idempotent.",
+   "collocations": [
+    "idempotent consumer",
+    "idempotency key",
+    "make an API idempotent"
+   ]
+  },
+  {
+   "w": "duplicates",
+   "pos": "noun",
+   "ipa": "/ˈduːplɪkəts/",
+   "vi": "bản trùng lặp",
+   "explain": "Danh từ chỉ bản sao bị trùng; động từ duplicate đọc /ˈduːplɪkeɪt/.",
+   "example": "Then I'd assume duplicates will happen, and make the consumer idempotent.",
+   "exampleVi": "Vậy tôi sẽ coi như chắc chắn có trùng lặp, và làm cho consumer có tính idempotent.",
+   "collocations": [
+    "remove duplicates",
+    "duplicate messages",
+    "duplicate records"
+   ]
+  },
+  {
+   "w": "constraint",
+   "pos": "noun",
+   "ipa": "/kənˈstreɪnt/",
+   "vi": "ràng buộc (trong database)",
+   "explain": "Trong database, unique constraint đảm bảo không có hai dòng trùng giá trị; nghĩa chung là giới hạn.",
+   "example": "I'd add a unique constraint on that column, so the second insert fails and we skip the message.",
+   "exampleVi": "Tôi sẽ thêm ràng buộc unique cho cột đó, để lần insert thứ hai bị lỗi và mình bỏ qua tin nhắn.",
+   "collocations": [
+    "unique constraint",
+    "add a constraint",
+    "time constraints"
+   ]
+  },
+  {
+   "w": "provider",
+   "pos": "noun",
+   "ipa": "/prəˈvaɪdər/",
+   "vi": "nhà cung cấp (dịch vụ)",
+   "explain": "Payment provider là bên cung cấp cổng thanh toán; cũng dùng cho cloud provider, SMS provider.",
+   "example": "And what about the call to the payment provider itself?",
+   "exampleVi": "Còn lời gọi sang bên cổng thanh toán thì sao?",
+   "collocations": [
+    "payment provider",
+    "cloud provider",
+    "third-party provider"
+   ]
+  },
+  {
+   "w": "window",
+   "pos": "noun",
+   "ipa": "/ˈwɪndoʊ/",
+   "vi": "khoảng thời gian (cho phép)",
+   "explain": "Trong kỹ thuật, window là khung thời gian mà điều gì đó còn hiệu lực; nghĩa thường là cửa sổ.",
+   "example": "Then I'd confirm that window early, in case a retry comes much later.",
+   "exampleVi": "Vậy tôi sẽ xác nhận khoảng thời gian đó từ sớm, phòng khi có lần retry tới muộn hơn nhiều.",
+   "collocations": [
+    "time window",
+    "retry window",
+    "maintenance window"
+   ]
+  },
+  {
+   "w": "I haven't used it in production",
    "pos": "sentence pattern",
-   "ipa": "/aɪ ˈhævənt ˈjuːzd ɪt ɪn prəˈdʌkʃən bʌt/",
-   "vi": "tôi chưa dùng nó trên production, nhưng",
-   "explain": "Thừa nhận trung thực giới hạn kinh nghiệm, rồi nói ngay điều mình đã làm được.",
-   "example": "I haven't used it in production, but I followed the official tutorial.",
-   "exampleVi": "Tôi chưa dùng nó trên production, nhưng tôi đã làm theo hướng dẫn chính thức.",
+   "ipa": "/aɪ ˈhævənt ˈjuːzd ɪt ɪn prəˈdʌkʃən/",
+   "vi": "tôi chưa dùng nó trên production",
+   "explain": "Cách thành thật nói giới hạn kinh nghiệm, rồi nối bằng but để nêu điều mình đã làm.",
+   "example": "Honestly, I haven't used it in production, but I built a small demo with Kafka last year.",
+   "exampleVi": "Thật lòng thì tôi chưa dùng nó trên production, nhưng năm ngoái tôi có làm một bản demo nhỏ với Kafka.",
    "collocations": [
     "use something in production",
-    "hands-on experience",
-    "a side project"
+    "run in production",
+    "hands-on experience"
    ]
   },
   {
    "w": "Let me think about that for a second",
-   "pos": "sentence pattern",
-   "ipa": "/let miː ˈθɪŋk əˈbaʊt ðæt fər ə ˈsekənd/",
+   "pos": "expression",
+   "ipa": "/let mi ˈθɪŋk əˈbaʊt ðæt fər ə ˈsekənd/",
    "vi": "cho tôi suy nghĩ một chút",
-   "explain": "Xin vài giây để suy nghĩ thay vì im lặng hoặc trả lời vội.",
-   "example": "Hmm, let me think about that for a second before I answer.",
-   "exampleVi": "Hừm, cho mình suy nghĩ một chút trước khi trả lời.",
+   "explain": "Câu xin vài giây suy nghĩ trong phỏng vấn, tự nhiên hơn là im lặng.",
+   "example": "Let me think about that for a second.",
+   "exampleVi": "Cho tôi suy nghĩ một chút.",
    "collocations": [
-    "think about something",
-    "for a second",
-    "give me a moment"
+    "Give me a second.",
+    "Let me think.",
+    "That's a good question."
    ]
   },
   {
-   "w": "Can I check one assumption",
-   "pos": "sentence pattern",
-   "ipa": "/kən aɪ ˈtʃek ˈwʌn əˈsʌmpʃən/",
-   "vi": "tôi kiểm tra một giả định được không",
-   "explain": "Hỏi lại để làm rõ đề bài trước khi trả lời, rất được đánh giá cao khi phỏng vấn.",
-   "example": "Can I check one assumption? Are all the users in one country?",
-   "exampleVi": "Tôi kiểm tra một giả định được không? Tất cả người dùng đều ở một quốc gia à?",
+   "w": "went through",
+   "pos": "phrasal verb",
+   "ipa": "/ˌwent ˈθruː/",
+   "vi": "(giao dịch) thành công, được xử lý",
+   "explain": "Với thanh toán, go through là giao dịch đã được chấp nhận; nghĩa khác là xem kỹ, trải qua.",
+   "example": "The charge went through, but the offset was never committed.",
+   "exampleVi": "Giao dịch đã thành công, nhưng offset vẫn chưa được commit.",
    "collocations": [
-    "check an assumption",
-    "make an assumption",
-    "a safe assumption"
+    "the payment went through",
+    "go through a list",
+    "didn't go through"
+   ]
+  },
+  {
+   "w": "in practice",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈpræktɪs/",
+   "vi": "trên thực tế",
+   "explain": "Đối lập với in theory; dùng để hỏi hoặc nói cách làm cụ thể.",
+   "example": "And how would you do that in practice?",
+   "exampleVi": "Vậy trên thực tế anh làm thế nào?",
+   "collocations": [
+    "in theory and in practice",
+    "put into practice",
+    "best practice"
    ]
   },
   {
    "w": "Off the top of my head",
    "pos": "idiom",
    "ipa": "/ˌɔːf ðə ˈtɑːp əv maɪ ˈhed/",
-   "vi": "nghĩ nhanh thì, theo trí nhớ thì",
-   "explain": "Báo trước rằng đây là câu trả lời nhanh, chưa kiểm tra kỹ.",
-   "example": "Off the top of my head, I'd start by adding an index.",
-   "exampleVi": "Nghĩ nhanh thì tôi sẽ bắt đầu bằng việc thêm một index.",
+   "vi": "nghĩ nhanh thì, chưa kiểm tra kỹ",
+   "explain": "Báo trước câu trả lời là ý nghĩ tức thời, có thể chưa đầy đủ.",
+   "example": "Off the top of my head, each payment message carries a unique ID.",
+   "exampleVi": "Nghĩ nhanh thì mỗi tin nhắn thanh toán mang một ID duy nhất.",
    "collocations": [
-    "off the top of my head",
-    "a rough idea",
-    "at first glance"
+    "I can't say off the top of my head",
+    "roughly",
+    "if I remember correctly"
    ]
   },
   {
-   "w": "Does that answer your question",
-   "pos": "sentence pattern",
-   "ipa": "/dʌz ˈðæt ˈænsər jʊr ˈkwestʃən/",
-   "vi": "như vậy đã trả lời câu hỏi của bạn chưa",
-   "explain": "Hỏi lại người phỏng vấn để chắc câu trả lời đúng ý họ.",
-   "example": "We'd use a cache in front of the database. Does that answer your question?",
-   "exampleVi": "Mình sẽ dùng cache phía trước database. Như vậy đã trả lời câu hỏi của bạn chưa?",
+   "w": "keep in mind",
+   "pos": "phrase",
+   "ipa": "/ˌkiːp ɪn ˈmaɪnd/",
+   "vi": "lưu ý, nhớ rằng",
+   "explain": "Nhắc ai đó cân nhắc một điểm quan trọng; keep in mind that + mệnh đề.",
+   "example": "Keep in mind that some providers only keep those keys for about a day.",
+   "exampleVi": "Nhưng anh lưu ý là có bên chỉ giữ các key đó khoảng một ngày thôi.",
    "collocations": [
-    "does that answer your question?",
-    "does that make sense?",
-    "answer the question"
+    "keep that in mind",
+    "bear in mind",
+    "worth keeping in mind"
    ]
   },
   {
-   "w": "Can I ask you a few questions",
-   "pos": "sentence pattern",
-   "ipa": "/kən aɪ ˈæsk juː ə ˈfjuː ˈkwestʃənz/",
-   "vi": "tôi hỏi anh chị vài câu được không",
-   "explain": "Chủ động đặt câu hỏi cho nhà tuyển dụng ở cuối buổi phỏng vấn.",
-   "example": "Before we wrap up, can I ask you a few questions about the team?",
-   "exampleVi": "Trước khi kết thúc, tôi hỏi anh vài câu về team được không?",
+   "w": "Does that answer your question?",
+   "pos": "expression",
+   "ipa": "/dʌz ðæt ˈænsər jʊr ˈkwestʃən/",
+   "vi": "như vậy đã trả lời câu hỏi của chị chưa?",
+   "explain": "Câu kết câu trả lời để kiểm tra người hỏi đã hài lòng chưa.",
+   "example": "Does that answer your question?",
+   "exampleVi": "Như vậy đã trả lời câu hỏi của chị chưa?",
    "collocations": [
-    "ask a few questions",
-    "questions for the interviewer",
-    "before we wrap up"
+    "Does that help?",
+    "Is that clear?",
+    "answer a question"
    ]
   },
   {
-   "w": "idempotent",
-   "pos": "adjective",
-   "ipa": "/ˌaɪdemˈpoʊtənt/",
-   "vi": "có tính idempotent (làm nhiều lần cũng như một lần)",
-   "explain": "Một thao tác cho cùng kết quả dù chạy một lần hay nhiều lần, nên chịu được tin nhắn trùng.",
-   "example": "Our webhook handler is idempotent, so duplicate events are harmless.",
-   "exampleVi": "Hàm xử lý webhook của team có tính idempotent, nên sự kiện trùng lặp không gây hại.",
+   "w": "reasoned it through",
+   "pos": "phrasal verb",
+   "ipa": "/ˈriːzənd ɪt ˈθruː/",
+   "vi": "lập luận tới cùng",
+   "explain": "Suy nghĩ logic từng bước để ra kết luận, điều nhà tuyển dụng đánh giá cao.",
+   "example": "You were clear about what you didn't know, and you still reasoned it through.",
+   "exampleVi": "Anh nói rõ điều mình chưa biết mà vẫn lập luận được tới cùng.",
    "collocations": [
-    "idempotent consumer",
-    "make it idempotent",
-    "idempotency key"
+    "think it through",
+    "talk it through",
+    "reason through a problem"
    ]
   },
   {
@@ -244,13 +342,13 @@
    "pos": "phrase",
    "ipa": "/ˌend tə ˈend/",
    "vi": "trọn vẹn từ đầu tới cuối",
-   "explain": "Own something end to end là chịu trách nhiệm toàn bộ, từ thiết kế tới vận hành.",
-   "example": "She owns the checkout flow end to end.",
-   "exampleVi": "Cô ấy phụ trách trọn vẹn luồng thanh toán từ đầu tới cuối.",
+   "explain": "Own a service end to end là chịu trách nhiệm toàn bộ, từ thiết kế tới vận hành; end-to-end test là test toàn luồng.",
+   "example": "On-call is one week every two months, and by month six, we'd love you to own one service end to end.",
+   "exampleVi": "On-call là một tuần mỗi hai tháng, và tới tháng thứ sáu, chúng tôi mong anh phụ trách trọn vẹn một service.",
    "collocations": [
     "own something end to end",
-    "end-to-end tests",
-    "end-to-end ownership"
+    "end-to-end testing",
+    "end-to-end encryption"
    ]
   }
  ],

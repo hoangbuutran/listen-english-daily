@@ -112,129 +112,193 @@
  ],
  "vocab": [
   {
-   "w": "What's the Wi-Fi password",
-   "pos": "expression",
-   "ipa": "/wʌts ðə ˈwaɪ faɪ ˈpæswɜːrd/",
-   "vi": "mật khẩu Wi-Fi là gì?",
-   "explain": "Câu hỏi quen thuộc ở quán cà phê, khách sạn hay nhà bạn bè.",
-   "example": "Hi, what's the Wi-Fi password in this hotel?",
-   "exampleVi": "Chào anh, mật khẩu Wi-Fi của khách sạn là gì vậy?",
+   "w": "password",
+   "pos": "noun",
+   "ipa": "/ˈpæswɜːrd/",
+   "vi": "mật khẩu",
+   "explain": "Chữ \"w\" câm: đọc /ˈpæswɜːrd/. Hay hỏi ở quán cà phê: \"What's the Wi-Fi password?\"",
+   "example": "What's the Wi-Fi password?",
+   "exampleVi": "Mật khẩu Wi-Fi là gì ạ?",
    "collocations": [
-    "the Wi-Fi password",
-    "connect to the Wi-Fi",
-    "the Wi-Fi is slow"
+    "Wi-Fi password",
+    "enter the password",
+    "forget my password"
    ]
   },
   {
-   "w": "Is there a plug near here",
-   "pos": "expression",
-   "ipa": "/ɪz ðer ə plʌɡ nɪr hɪr/",
-   "vi": "gần đây có ổ cắm không?",
-   "explain": "Plug là ổ cắm điện (hoặc phích cắm); hỏi để sạc điện thoại, máy tính.",
-   "example": "My laptop needs power. Is there a plug near here?",
-   "exampleVi": "Máy tính của mình cần sạc. Gần đây có ổ cắm không?",
+   "w": "receipt",
+   "pos": "noun",
+   "ipa": "/rɪˈsiːt/",
+   "vi": "hóa đơn, biên lai",
+   "explain": "Chữ \"p\" câm: đọc /rɪˈsiːt/. Giấy nhận sau khi trả tiền.",
+   "example": "It's at the bottom of your receipt.",
+   "exampleVi": "Nó ở cuối hoá đơn của chị đấy.",
+   "collocations": [
+    "keep the receipt",
+    "on your receipt",
+    "ask for a receipt"
+   ]
+  },
+  {
+   "w": "plug",
+   "pos": "noun",
+   "ipa": "/plʌɡ/",
+   "vi": "ổ cắm điện",
+   "explain": "Ở đây nghĩa là ổ cắm trên tường (Mỹ hay gọi \"outlet\"); \"plug\" cũng là phích cắm.",
+   "example": "Is there a plug near here?",
+   "exampleVi": "Gần đây có ổ cắm không anh?",
    "collocations": [
     "a plug near here",
-    "plug in my phone",
-    "charge my phone"
+    "plug in",
+    "wall plug"
+   ]
+  },
+  {
+   "w": "dead",
+   "pos": "adjective",
+   "ipa": "/ded/",
+   "vi": "hết pin, sập nguồn",
+   "explain": "Nói về điện thoại, pin: hết sạch pin. Nghĩa gốc là chết.",
+   "example": "My phone is almost dead.",
+   "exampleVi": "Điện thoại tôi sắp hết pin.",
+   "collocations": [
+    "almost dead",
+    "a dead battery",
+    "my phone died"
+   ]
+  },
+  {
+   "w": "exam",
+   "pos": "noun",
+   "ipa": "/ɪɡˈzæm/",
+   "vi": "kỳ thi, bài thi",
+   "explain": "Đi với \"take/have an exam\"; \"pass/fail an exam\" = đỗ/trượt.",
+   "example": "I have an exam tomorrow.",
+   "exampleVi": "Mai tôi thi.",
+   "collocations": [
+    "have an exam",
+    "pass an exam",
+    "good luck with your exam"
+   ]
+  },
+  {
+   "w": "counter",
+   "pos": "noun",
+   "ipa": "/ˈkaʊntər/",
+   "vi": "quầy (thu ngân, gọi món)",
+   "explain": "Quầy phục vụ ở quán, cửa hàng, ngân hàng.",
+   "example": "Just come to the counter.",
+   "exampleVi": "Chị cứ ra quầy là được.",
+   "collocations": [
+    "come to the counter",
+    "at the counter",
+    "check-in counter"
+   ]
+  },
+  {
+   "w": "Here it is",
+   "pos": "expression",
+   "ipa": "/ˈhɪr ɪt ˌɪz/",
+   "vi": "đây rồi",
+   "explain": "Nói khi tìm thấy thứ mình đang tìm.",
+   "example": "Oh, here it is.",
+   "exampleVi": "Ồ, đây rồi.",
+   "collocations": [
+    "here it is!",
+    "there it is"
    ]
   },
   {
    "w": "Let me check",
    "pos": "expression",
-   "ipa": "/let miː tʃek/",
+   "ipa": "/ˌlet miː ˈtʃek/",
    "vi": "để tôi kiểm tra",
-   "explain": "Câu nói khi mình cần xem lại trước khi trả lời.",
-   "example": "Is the shop open on Sunday? Let me check.",
-   "exampleVi": "Cửa hàng có mở Chủ nhật không? Để mình kiểm tra.",
+   "explain": "Câu rất thông dụng khi cần xem lại thông tin hoặc đồ vật.",
+   "example": "Let me check.",
+   "exampleVi": "Để tôi kiểm tra.",
    "collocations": [
-    "let me check",
-    "let me see",
-    "I'll check for you"
+    "let me check for you",
+    "let me see"
    ]
   },
   {
    "w": "You're all sorted",
    "pos": "expression",
-   "ipa": "/jʊr ɔːl ˈsɔːrtɪd/",
-   "vi": "xong xuôi rồi, sẵn sàng rồi",
-   "explain": "Cách nói kiểu Anh khi mọi thứ đã xong xuôi cho khách; người Mỹ hay nói You're all set.",
-   "example": "Here's your key. You're all sorted.",
-   "exampleVi": "Chìa khoá của anh đây. Xong xuôi cả rồi.",
+   "ipa": "/jʊr ˌɔːl ˈsɔːrtɪd/",
+   "vi": "xong xuôi cả rồi",
+   "explain": "Thân mật, kiểu Anh: mọi thứ đã được lo xong cho bạn.",
+   "example": "You're all sorted.",
+   "exampleVi": "Xong xuôi cả rồi.",
    "collocations": [
-    "you're all sorted",
-    "get it sorted",
-    "you're all set (US)"
+    "all sorted",
+    "all set",
+    "you're good to go"
    ]
   },
   {
-   "w": "Do you mind if I sit here for a while",
-   "pos": "expression",
-   "ipa": "/duː juː maɪnd ɪf aɪ sɪt hɪr fɔːr ə waɪl/",
-   "vi": "tôi ngồi đây một lúc có phiền không?",
-   "explain": "Do you mind if I...? là xin phép; trả lời đồng ý là 'Not at all' (không phiền).",
-   "example": "Do you mind if I sit here for a while? My legs are tired.",
-   "exampleVi": "Tôi ngồi đây một lúc có phiền không? Chân tôi mỏi quá.",
+   "w": "Do you mind if I",
+   "pos": "sentence pattern",
+   "ipa": "/duː juː ˈmaɪnd ɪf aɪ/",
+   "vi": "tôi... có phiền không?",
+   "explain": "Xin phép lịch sự; trả lời đồng ý là \"Not at all\" (không phiền gì).",
+   "example": "Do you mind if I sit here for a while?",
+   "exampleVi": "Tôi ngồi đây một lúc có phiền không?",
    "collocations": [
-    "do you mind if I...",
-    "for a while",
-    "sit here"
+    "do you mind if I sit here?",
+    "do you mind if I open the window?"
+   ]
+  },
+  {
+   "w": "for a while",
+   "pos": "phrase",
+   "ipa": "/fɔːr ə ˈwaɪl/",
+   "vi": "một lúc, một thời gian",
+   "explain": "Chỉ khoảng thời gian không rõ bao lâu, có thể ngắn hoặc khá dài.",
+   "example": "Do you mind if I sit here for a while?",
+   "exampleVi": "Tôi ngồi đây một lúc có phiền không?",
+   "collocations": [
+    "stay for a while",
+    "wait for a while",
+    "after a while"
    ]
   },
   {
    "w": "Not at all",
-   "pos": "expression",
-   "ipa": "/nɑːt ət ɔːl/",
-   "vi": "không sao đâu, không phiền gì",
-   "explain": "Câu đáp đồng ý cho câu hỏi 'Do you mind...?'.",
-   "example": "Do you mind if I open the window? Not at all.",
-   "exampleVi": "Mình mở cửa sổ có phiền không? Không sao đâu.",
+   "pos": "response",
+   "ipa": "/ˌnɑːt ət ˈɔːl/",
+   "vi": "không phiền gì đâu",
+   "explain": "Câu trả lời cho \"Do you mind...?\" nghĩa là đồng ý; cũng dùng để đáp lời cảm ơn.",
+   "example": "Not at all.",
+   "exampleVi": "Không sao đâu.",
    "collocations": [
-    "not at all",
-    "go ahead",
-    "please do"
-   ]
-  },
-  {
-   "w": "Is it okay if I",
-   "pos": "expression",
-   "ipa": "/ɪz ɪt oʊˈkeɪ ɪf aɪ/",
-   "vi": "tôi ... có được không?",
-   "explain": "Mẫu câu xin phép lịch sự, theo sau là động từ nguyên mẫu.",
-   "example": "Is it okay if I leave a little early today?",
-   "exampleVi": "Hôm nay tôi về sớm một chút có được không?",
-   "collocations": [
-    "is it okay if I...",
-    "is it all right if I...",
-    "can I..."
-   ]
-  },
-  {
-   "w": "No problem",
-   "pos": "expression",
-   "ipa": "/noʊ ˈprɑːbləm/",
-   "vi": "không vấn đề gì",
-   "explain": "Câu đồng ý hoặc đáp lại lời cảm ơn một cách thoải mái.",
-   "example": "Can you help me carry this? No problem.",
-   "exampleVi": "Bạn giúp mình bê cái này được không? Không vấn đề gì.",
-   "collocations": [
-    "no problem",
-    "no problem at all",
-    "not a problem"
+    "not at all, go ahead",
+    "no, not at all"
    ]
   },
   {
    "w": "I really appreciate it",
    "pos": "expression",
-   "ipa": "/aɪ ˈriːəli əˈpriːʃieɪt ɪt/",
+   "ipa": "/aɪ ˌrɪəli əˈpriːʃieɪt ɪt/",
    "vi": "tôi rất cảm kích",
-   "explain": "Lời cảm ơn trang trọng và chân thành hơn thank you.",
-   "example": "You fixed my bike? I really appreciate it.",
-   "exampleVi": "Bạn sửa xe đạp cho mình à? Mình cảm kích lắm.",
+   "explain": "Cảm ơn trang trọng và chân thành hơn \"thanks\".",
+   "example": "I really appreciate it.",
+   "exampleVi": "Tôi cảm ơn anh nhiều lắm.",
    "collocations": [
-    "I really appreciate it",
     "I appreciate your help",
     "thanks, I appreciate it"
+   ]
+  },
+  {
+   "w": "Good luck with",
+   "pos": "sentence pattern",
+   "ipa": "/ˌɡʊd ˈlʌk wɪð/",
+   "vi": "chúc (việc gì) suôn sẻ",
+   "explain": "\"Good luck with + danh từ\": chúc ai làm tốt việc sắp tới.",
+   "example": "Good luck with your exam!",
+   "exampleVi": "Chúc chị thi tốt nhé!",
+   "collocations": [
+    "good luck with your exam",
+    "good luck with the interview"
    ]
   }
  ],

@@ -112,55 +112,41 @@
  ],
  "vocab": [
   {
-   "w": "pickup",
-   "pos": "noun",
-   "ipa": "/ˈpɪkʌp/",
-   "vi": "tự đến lấy (đồ đặt trước)",
-   "explain": "Khách tự đến cửa hàng để lấy món đã đặt, không cần giao.",
-   "example": "The shop offers pickup and delivery.",
-   "exampleVi": "Cửa hàng có cả dịch vụ tự đến lấy và giao tận nơi.",
-   "collocations": [
-    "pickup or delivery",
-    "order for pickup",
-    "ready for pickup"
-   ]
-  },
-  {
    "w": "delivery",
    "pos": "noun",
    "ipa": "/dɪˈlɪvəri/",
    "vi": "giao hàng tận nơi",
-   "explain": "Dịch vụ mang đồ ăn hoặc hàng hóa đến tận nhà.",
-   "example": "Is delivery free if I order two pizzas?",
-   "exampleVi": "Đặt hai cái pizza thì có được giao miễn phí không?",
+   "explain": "Đối lập với pickup (tự đến lấy); câu hỏi quen thuộc khi đặt đồ ăn: Pickup or delivery?",
+   "example": "Delivery, please.",
+   "exampleVi": "Giao tận nơi nhé.",
    "collocations": [
+    "home delivery",
     "free delivery",
-    "order for delivery",
-    "home delivery"
+    "Pickup or delivery?"
    ]
   },
   {
-   "w": "What kind",
-   "pos": "question phrase",
-   "ipa": "/wʌt kaɪnd/",
-   "vi": "loại nào",
-   "explain": "Dùng để hỏi người khác chọn loại gì.",
-   "example": "What kind of music do you like?",
-   "exampleVi": "Bạn thích loại nhạc nào?",
+   "w": "extra",
+   "pos": "adjective",
+   "ipa": "/ˈekstrə/",
+   "vi": "thêm (ngoài phần bình thường)",
+   "explain": "Đứng trước danh từ: extra cheese, extra time; thường có tính thêm tiền.",
+   "example": "Okay. Any extra toppings?",
+   "exampleVi": "Dạ. Chị có muốn thêm topping gì không ạ?",
    "collocations": [
-    "what kind of",
-    "what kind would you like",
-    "any kind"
+    "extra cheese",
+    "extra toppings",
+    "extra charge"
    ]
   },
   {
    "w": "toppings",
    "pos": "noun",
    "ipa": "/ˈtɑːpɪŋz/",
-   "vi": "nhân phủ bên trên (topping)",
-   "explain": "Những thứ rắc hoặc phủ lên mặt pizza, kem, trà sữa…",
-   "example": "My favorite pizza toppings are mushrooms and ham.",
-   "exampleVi": "Topping pizza mình thích nhất là nấm và giăm bông.",
+   "vi": "topping, phần phủ bên trên (pizza, kem)",
+   "explain": "Người Việt cũng hay nói 'topping'; thường dùng số nhiều.",
+   "example": "Okay. Any extra toppings?",
+   "exampleVi": "Dạ. Chị có muốn thêm topping gì không ạ?",
    "collocations": [
     "extra toppings",
     "pizza toppings",
@@ -168,59 +154,171 @@
    ]
   },
   {
-   "w": "extra cheese",
-   "pos": "noun phrase",
-   "ipa": "/ˌekstrə ˈtʃiːz/",
-   "vi": "thêm phô mai",
-   "explain": "Extra nghĩa là thêm nhiều hơn mức bình thường.",
-   "example": "Can I get a burger with extra cheese?",
-   "exampleVi": "Cho tôi một cái burger thêm phô mai nhé.",
+   "w": "address",
+   "pos": "noun",
+   "ipa": "/ˈædres/",
+   "vi": "địa chỉ",
+   "explain": "Giọng Mỹ cũng hay đọc /əˈdres/; khi đọc địa chỉ thì nói số nhà trước rồi tới tên đường.",
+   "example": "And what's your address?",
+   "exampleVi": "Địa chỉ của chị là gì ạ?",
    "collocations": [
-    "extra cheese",
-    "extra sauce",
-    "for an extra dollar"
+    "home address",
+    "email address",
+    "What's your address?"
+   ]
+  },
+  {
+   "w": "busy",
+   "pos": "adjective",
+   "ipa": "/ˈbɪzi/",
+   "vi": "đông khách, đông đúc (quán, đường)",
+   "explain": "Busy ở đây là quán đông, nhiều đơn; với người thì busy là bận.",
+   "example": "Sorry, it's a busy night.",
+   "exampleVi": "Xin lỗi chị, tối nay đông khách quá.",
+   "collocations": [
+    "a busy night",
+    "a busy street",
+    "I'm busy."
+   ]
+  },
+  {
+   "w": "pickup",
+   "pos": "noun",
+   "ipa": "/ˈpɪkʌp/",
+   "vi": "tự đến lấy (đồ đã đặt)",
+   "explain": "Danh từ viết liền; động từ thì tách: pick it up.",
+   "example": "Pickup is only fifteen minutes.",
+   "exampleVi": "Nếu chị tự qua lấy thì chỉ mười lăm phút thôi.",
+   "collocations": [
+    "pickup or delivery",
+    "pickup time",
+    "for pickup"
+   ]
+  },
+  {
+   "w": "close",
+   "pos": "adjective",
+   "ipa": "/kloʊs/",
+   "vi": "gần",
+   "explain": "Tính từ close (gần) đọc /kloʊs/ với âm s; động từ close (đóng) đọc /kloʊz/.",
+   "example": "Your shop is close to me.",
+   "exampleVi": "Tiệm cũng gần nhà tôi.",
+   "collocations": [
+    "close to me",
+    "close to the station",
+    "very close"
+   ]
+  },
+  {
+   "w": "I'd like",
+   "pos": "sentence pattern",
+   "ipa": "/aɪd laɪk/",
+   "vi": "Cho tôi…, tôi muốn…",
+   "explain": "I'd like = I would like, cách gọi món, đặt hàng lịch sự.",
+   "example": "I'd like a large pizza.",
+   "exampleVi": "Cho tôi một cái pizza cỡ lớn.",
+   "collocations": [
+    "I'd like a coffee.",
+    "I'd like to order.",
+    "I'd like a large one."
+   ]
+  },
+  {
+   "w": "What kind would you like?",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt ˈkaɪnd wʊd juː ˈlaɪk/",
+   "vi": "Anh/chị muốn loại nào?",
+   "explain": "Câu nhân viên hay hỏi để khách chọn loại; kind = loại.",
+   "example": "What kind would you like?",
+   "exampleVi": "Chị muốn loại nào ạ?",
+   "collocations": [
+    "What kind of pizza?",
+    "What size would you like?",
+    "Which one would you like?"
+   ]
+  },
+  {
+   "w": "Got it.",
+   "pos": "response",
+   "ipa": "/ˈɡɑːt ɪt/",
+   "vi": "Dạ rõ, hiểu rồi.",
+   "explain": "Câu đáp thân mật, xác nhận đã nghe và hiểu yêu cầu.",
+   "example": "Got it.",
+   "exampleVi": "Dạ rõ.",
+   "collocations": [
+    "Got it, thanks.",
+    "I got it.",
+    "Okay, got it."
    ]
   },
   {
    "w": "garlic bread",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˌɡɑːrlɪk ˈbred/",
    "vi": "bánh mì bơ tỏi",
-   "explain": "Bánh mì nướng với bơ và tỏi, thường ăn kèm pizza hoặc mì Ý.",
-   "example": "We shared some garlic bread before the pasta came.",
-   "exampleVi": "Tụi mình ăn chung ít bánh mì bơ tỏi trong lúc chờ mì Ý.",
+   "explain": "Món ăn kèm phổ biến khi gọi pizza.",
+   "example": "Would you like garlic bread with that?",
+   "exampleVi": "Chị có muốn thêm bánh mì bơ tỏi không ạ?",
    "collocations": [
-    "a side of garlic bread",
-    "cheesy garlic bread",
-    "warm garlic bread"
+    "one garlic bread",
+    "garlic bread with cheese",
+    "a side of garlic bread"
+   ]
+  },
+  {
+   "w": "How much is that?",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ ˈmʌtʃ ɪz ðæt/",
+   "vi": "Hết bao nhiêu vậy?",
+   "explain": "Hỏi tổng tiền sau khi gọi xong; hỏi giá một món thì nói How much is it?",
+   "example": "How much is that?",
+   "exampleVi": "Hết bao nhiêu vậy anh?",
+   "collocations": [
+    "How much is it?",
+    "How much are they?",
+    "How much do I owe you?"
    ]
   },
   {
    "w": "pick it up",
    "pos": "phrasal verb",
-   "ipa": "/pɪk ɪt ʌp/",
-   "vi": "đến lấy",
-   "explain": "Tự đi đến một nơi để lấy món đồ.",
-   "example": "Your jacket is ready. You can pick it up after five.",
-   "exampleVi": "Áo khoác của chị xong rồi. Sau năm giờ chị đến lấy được.",
+   "ipa": "/pɪk ɪt ˈʌp/",
+   "vi": "(tự) đến lấy",
+   "explain": "Pick up + đồ vật/người = đến lấy, đến đón; đại từ phải đứng giữa: pick it up.",
+   "example": "Okay, I'll pick it up.",
+   "exampleVi": "Được, tôi sẽ qua lấy.",
    "collocations": [
-    "pick it up",
-    "pick up an order",
-    "pick up the kids"
+    "pick up the order",
+    "pick it up later",
+    "pick up my kids"
    ]
   },
   {
    "w": "delivery fee",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/dɪˈlɪvəri fiː/",
    "vi": "phí giao hàng",
-   "explain": "Số tiền trả thêm để được giao đồ tận nơi.",
-   "example": "The delivery fee is three dollars on weekends.",
-   "exampleVi": "Cuối tuần phí giao hàng là ba đô.",
+   "explain": "Fee là khoản phí cho một dịch vụ.",
+   "example": "There's no delivery fee.",
+   "exampleVi": "Không mất phí giao hàng ạ.",
    "collocations": [
     "no delivery fee",
-    "pay a delivery fee",
-    "add a delivery fee"
+    "a small delivery fee",
+    "service fee"
+   ]
+  },
+  {
+   "w": "Even better.",
+   "pos": "response",
+   "ipa": "/ˈiːvən ˈbetər/",
+   "vi": "Vậy thì càng tốt.",
+   "explain": "Đáp lại khi nghe một tin còn tốt hơn mình nghĩ.",
+   "example": "Even better.",
+   "exampleVi": "Vậy thì càng tốt.",
+   "collocations": [
+    "That's even better.",
+    "Even better!",
+    "even cheaper"
    ]
   }
  ],

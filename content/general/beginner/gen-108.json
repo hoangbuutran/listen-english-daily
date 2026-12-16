@@ -127,115 +127,205 @@
  ],
  "vocab": [
   {
-   "w": "Oops, sorry",
-   "pos": "expression",
-   "ipa": "/uːps ˈsɑːri/",
-   "vi": "ối, xin lỗi",
-   "explain": "Câu nói nhanh ngay khi mình lỡ va chạm hoặc làm rơi đồ.",
-   "example": "Oops, sorry! I didn't see you there.",
-   "exampleVi": "Ối, xin lỗi! Mình không thấy bạn ở đó.",
+   "w": "Oops",
+   "pos": "interjection",
+   "ipa": "/ʊps/",
+   "vi": "ối, ui (lỡ tay)",
+   "explain": "Thốt ra khi mình lỡ làm sai hoặc va phải ai.",
+   "example": "Oops, sorry!",
+   "exampleVi": "Ối, xin lỗi!",
    "collocations": [
     "oops, sorry",
-    "oh, sorry",
-    "excuse me"
+    "oops, my bad"
+   ]
+  },
+  {
+   "w": "foot",
+   "pos": "noun",
+   "ipa": "/fʊt/",
+   "vi": "bàn chân",
+   "explain": "Số nhiều bất quy tắc: \"feet\".",
+   "example": "Ow, my foot!",
+   "exampleVi": "Ui, chân tôi!",
+   "collocations": [
+    "my foot",
+    "on foot",
+    "step on someone's foot"
+   ]
+  },
+  {
+   "w": "roll",
+   "pos": "verb",
+   "ipa": "/roʊl/",
+   "vi": "lăn",
+   "explain": "Dùng cho vật tròn lăn đi: quả cam, bóng, bánh xe.",
+   "example": "They're rolling everywhere.",
+   "exampleVi": "Cam lăn khắp nơi rồi.",
+   "collocations": [
+    "rolling everywhere",
+    "roll away",
+    "roll down the hill"
+   ]
+  },
+  {
+   "w": "everywhere",
+   "pos": "adverb",
+   "ipa": "/ˈevriwer/",
+   "vi": "khắp nơi",
+   "explain": "Trái nghĩa \"nowhere\" (không đâu cả).",
+   "example": "They're rolling everywhere.",
+   "exampleVi": "Cam lăn khắp nơi rồi.",
+   "collocations": [
+    "look everywhere",
+    "everywhere I go",
+    "all over the place"
+   ]
+  },
+  {
+   "w": "hurt",
+   "pos": "verb",
+   "ipa": "/hɜːrt/",
+   "vi": "đau",
+   "explain": "\"It hurts\" = (chỗ đó) đau; \"hurt\" cũng là làm ai bị thương.",
+   "example": "It hurts a little, but I'm fine.",
+   "exampleVi": "Hơi đau một chút, nhưng tôi không sao.",
+   "collocations": [
+    "it hurts",
+    "hurt a little",
+    "hurt my foot"
+   ]
+  },
+  {
+   "w": "missing",
+   "pos": "adjective",
+   "ipa": "/ˈmɪsɪŋ/",
+   "vi": "bị thiếu, bị mất",
+   "explain": "Dùng khi đếm thấy thiếu hoặc không tìm thấy thứ gì.",
+   "example": "Wait, I think one orange is still missing.",
+   "exampleVi": "Khoan, hình như vẫn còn thiếu một quả.",
+   "collocations": [
+    "still missing",
+    "a missing piece",
+    "go missing"
+   ]
+  },
+  {
+   "w": "plenty",
+   "pos": "pronoun",
+   "ipa": "/ˈplenti/",
+   "vi": "nhiều, dư dả",
+   "explain": "Nghĩa là nhiều hơn mức cần; hay gặp \"plenty of + danh từ\".",
+   "example": "I have plenty.",
+   "exampleVi": "Tôi có nhiều lắm.",
+   "collocations": [
+    "plenty of time",
+    "I have plenty",
+    "plenty of food"
    ]
   },
   {
    "w": "Are you okay",
    "pos": "expression",
-   "ipa": "/ɑːr juː oʊˈkeɪ/",
+   "ipa": "/ɑːr juː ˌoʊˈkeɪ/",
    "vi": "bạn có sao không?",
-   "explain": "Hỏi thăm khi người khác bị va, ngã hoặc trông không khoẻ.",
-   "example": "You fell off your bike! Are you okay?",
-   "exampleVi": "Bạn ngã xe rồi! Có sao không?",
+   "explain": "Hỏi thăm khi ai đó bị va, ngã hoặc trông không ổn.",
+   "example": "Are you okay?",
+   "exampleVi": "Chị có sao không?",
    "collocations": [
-    "are you okay",
-    "are you all right",
-    "is everything okay"
-   ]
-  },
-  {
-   "w": "I'm so sorry",
-   "pos": "expression",
-   "ipa": "/aɪm soʊ ˈsɑːri/",
-   "vi": "tôi rất xin lỗi",
-   "explain": "Lời xin lỗi mạnh và chân thành hơn sorry.",
-   "example": "I'm so sorry. I broke your cup.",
-   "exampleVi": "Mình xin lỗi nhiều. Mình làm vỡ cốc của bạn rồi.",
-   "collocations": [
-    "I'm so sorry",
-    "I'm really sorry",
-    "so sorry about that"
+    "are you all right?",
+    "is your foot okay?"
    ]
   },
   {
    "w": "Let me help you",
    "pos": "expression",
-   "ipa": "/let miː help juː/",
+   "ipa": "/ˌlet miː ˈhelp juː/",
    "vi": "để tôi giúp",
-   "explain": "Lời đề nghị giúp đỡ ngay, không cần chờ người kia nhờ.",
-   "example": "That box looks heavy. Let me help you.",
-   "exampleVi": "Thùng đó trông nặng quá. Để mình giúp.",
+   "explain": "Chủ động đề nghị giúp đỡ.",
+   "example": "Let me help you.",
+   "exampleVi": "Để tôi giúp.",
    "collocations": [
-    "let me help you",
-    "can I help?",
-    "let me get that"
+    "let me help you with that",
+    "can I help?"
    ]
   },
   {
    "w": "my bad",
    "pos": "expression",
-   "ipa": "/maɪ bæd/",
-   "vi": "lỗi của mình",
-   "explain": "Cách nhận lỗi thân mật, dùng cho chuyện nhỏ.",
-   "example": "I took your seat? My bad, sorry.",
-   "exampleVi": "Mình ngồi nhầm ghế của bạn à? Lỗi của mình, xin lỗi nhé.",
+   "ipa": "/ˌmaɪ ˈbæd/",
+   "vi": "lỗi của tôi",
+   "explain": "Rất thân mật, dùng với lỗi nhỏ; trang trọng hơn thì nói \"It was my fault\".",
+   "example": "Sorry, my bad.",
+   "exampleVi": "Xin lỗi, lỗi của tôi.",
    "collocations": [
-    "my bad",
-    "my mistake",
-    "that's my fault"
+    "sorry, my bad",
+    "it's my fault"
    ]
   },
   {
    "w": "Don't worry about it",
-   "pos": "expression",
-   "ipa": "/doʊnt ˈwɜːri əˈbaʊt ɪt/",
+   "pos": "response",
+   "ipa": "/ˌdoʊnt ˈwɜːri əˌbaʊt ɪt/",
    "vi": "đừng bận tâm",
-   "explain": "Câu đáp khi người khác xin lỗi, cho họ thấy chuyện không quan trọng.",
-   "example": "You're late? Don't worry about it. We just started.",
-   "exampleVi": "Bạn đến muộn à? Đừng bận tâm. Tụi mình mới bắt đầu.",
+   "explain": "Đáp lại lời xin lỗi để người kia yên tâm.",
+   "example": "Don't worry about it.",
+   "exampleVi": "Đừng bận tâm.",
    "collocations": [
-    "don't worry about it",
-    "never mind",
-    "it's no big deal"
+    "no worries",
+    "it's fine"
    ]
   },
   {
    "w": "It happens",
-   "pos": "expression",
+   "pos": "response",
    "ipa": "/ɪt ˈhæpənz/",
-   "vi": "chuyện thường thôi",
-   "explain": "Câu an ủi: lỗi nhỏ như vậy ai cũng có thể gặp.",
-   "example": "You forgot your umbrella? It happens.",
-   "exampleVi": "Bạn quên ô à? Chuyện thường mà.",
+   "vi": "chuyện thường mà",
+   "explain": "Dùng để trấn an: lỗi này ai cũng có thể gặp.",
+   "example": "It happens.",
+   "exampleVi": "Chuyện thường mà.",
    "collocations": [
-    "it happens",
-    "it happens to everyone",
-    "these things happen"
+    "these things happen",
+    "it happens to everyone"
    ]
   },
   {
-   "w": "I have plenty",
-   "pos": "expression",
-   "ipa": "/aɪ hæv ˈplenti/",
-   "vi": "tôi có nhiều lắm",
-   "explain": "Plenty là nhiều, đủ hơn mức cần.",
-   "example": "Take some cookies. I have plenty.",
-   "exampleVi": "Lấy ít bánh quy đi. Mình có nhiều lắm.",
+   "w": "sit down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌsɪt ˈdaʊn/",
+   "vi": "ngồi xuống",
+   "explain": "Mời ai ngồi: \"Please sit down\" / \"Have a seat\".",
+   "example": "Please sit down.",
+   "exampleVi": "Chị ngồi đi.",
    "collocations": [
-    "I have plenty",
-    "plenty of time",
-    "plenty of food"
+    "please sit down",
+    "have a seat",
+    "a free seat"
+   ]
+  },
+  {
+   "w": "giving it back",
+   "pos": "phrasal verb",
+   "ipa": "/ˌɡɪvɪŋ ɪt ˈbæk/",
+   "vi": "trả lại",
+   "explain": "\"Give back\" = trả lại đồ cho người chủ; tân ngữ đại từ đứng giữa: \"give it back\".",
+   "example": "He's giving it back.",
+   "exampleVi": "Cậu bé trả lại rồi.",
+   "collocations": [
+    "give it back",
+    "give back the money"
+   ]
+  },
+  {
+   "w": "That's very nice of you",
+   "pos": "expression",
+   "ipa": "/ðæts ˌveri ˈnaɪs əv juː/",
+   "vi": "bạn tốt bụng quá",
+   "explain": "Cảm ơn khi ai đó làm điều tử tế; tương tự \"That's kind of you\".",
+   "example": "That's very nice of you.",
+   "exampleVi": "Chị tốt bụng quá.",
+   "collocations": [
+    "that's kind of you",
+    "how nice of you"
    ]
   }
  ],

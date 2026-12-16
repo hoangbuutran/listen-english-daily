@@ -143,71 +143,45 @@
  ],
  "vocab": [
   {
-   "w": "steal you for",
-   "pos": "verb phrase",
-   "ipa": "/stiːl juː fɔːr/",
-   "vi": "mượn bạn một chút (thời gian)",
-   "explain": "Cách nói lịch sự, thân mật khi muốn nhờ ai dành ra ít phút giúp mình.",
-   "example": "Can I steal you for five minutes after standup to look at this query?",
-   "exampleVi": "Sau standup em mượn anh năm phút xem câu query này được không?",
-   "collocations": [
-    "steal you for a minute",
-    "can I steal you for"
-   ]
-  },
-  {
-   "w": "advised",
-   "pos": "adjective",
-   "ipa": "/ədˈvaɪzd/",
-   "vi": "được advice của AOP áp vào",
-   "explain": "Trong AOP, method hay bean được advised là có thêm logic chạy trước, sau hoặc xung quanh nó.",
-   "example": "Only public methods on the advised bean are logged by the timing aspect.",
-   "exampleVi": "Chỉ các method public trên bean được advised mới được aspect đo thời gian ghi log.",
-   "collocations": [
-    "advised method",
-    "advised bean",
-    "is advised by"
-   ]
-  },
-  {
    "w": "proxy",
    "pos": "noun",
    "ipa": "/ˈprɑːksi/",
-   "vi": "đối tượng proxy, lớp bọc trung gian",
-   "explain": "Đối tượng đứng giữa người gọi và bean thật, chặn lời gọi để chạy thêm logic như transaction hay audit.",
-   "example": "Printing the bean's class name showed that we were holding a proxy, not the real object.",
-   "exampleVi": "In ra tên class của bean cho thấy mình đang giữ một proxy, không phải object thật.",
+   "vi": "proxy, object bọc trung gian",
+   "explain": "Spring tạo proxy bọc bean để chèn thêm hành vi như transaction, audit; ngoài IT là \"người được ủy quyền\".",
+   "example": "The refund service is advised by our audit aspect, and Spring Boot wraps it in a CGLIB proxy, which is a generated subclass.",
+   "exampleVi": "Refund service đang được audit aspect can thiệp vào, và Spring Boot bọc nó trong một CGLIB proxy, tức là một subclass được sinh ra lúc chạy.",
    "collocations": [
     "CGLIB proxy",
-    "go through the proxy",
-    "bypass the proxy"
+    "dynamic proxy",
+    "proxy server"
+   ]
+  },
+  {
+   "w": "override",
+   "pos": "verb",
+   "ipa": "/ˌoʊvərˈraɪd/",
+   "vi": "override, ghi đè (method của lớp cha)",
+   "explain": "Lớp con viết lại method của lớp cha; nghĩa chung là \"vô hiệu hóa, gạt bỏ\" một quyết định.",
+   "example": "And a subclass can't override a final method.",
+   "exampleVi": "Mà subclass thì không override được method final.",
+   "collocations": [
+    "override a method",
+    "override the default",
+    "override a decision"
    ]
   },
   {
    "w": "intercept",
    "pos": "verb",
    "ipa": "/ˌɪntərˈsept/",
-   "vi": "chặn lại (lời gọi)",
-   "explain": "Bắt lấy một lời gọi trước khi nó tới đích để xử lý thêm.",
-   "example": "The aspect intercepts every call to the payment client and records its latency.",
-   "exampleVi": "Aspect chặn mọi lời gọi tới payment client và ghi lại độ trễ.",
+   "vi": "chặn (lời gọi) để xử lý thêm",
+   "explain": "Bắt lời gọi trước khi nó tới đích để chèn logic; nghĩa gốc là \"chặn đường\", \"đánh chặn\".",
+   "example": "So the proxy can't intercept it.",
+   "exampleVi": "Nên proxy không chặn được lời gọi đó.",
    "collocations": [
     "intercept a call",
     "intercept requests",
-    "fail to intercept"
-   ]
-  },
-  {
-   "w": "empty shell",
-   "pos": "noun phrase",
-   "ipa": "/ˈempti ʃel/",
-   "vi": "cái vỏ rỗng",
-   "explain": "Thứ có hình thức bên ngoài nhưng bên trong không có nội dung thật.",
-   "example": "Without the data migration, the new table is just an empty shell.",
-   "exampleVi": "Không có data migration thì bảng mới chỉ là một cái vỏ rỗng.",
-   "collocations": [
-    "just an empty shell",
-    "an empty shell of"
+    "interceptor"
    ]
   },
   {
@@ -215,54 +189,167 @@
    "pos": "noun",
    "ipa": "/ˈsɪmptəm/",
    "vi": "triệu chứng, biểu hiện",
-   "explain": "Dấu hiệu bên ngoài cho thấy có vấn đề, khác với nguyên nhân gốc.",
-   "example": "The timeouts were only a symptom; the real cause was a full connection pool.",
-   "exampleVi": "Timeout chỉ là triệu chứng, nguyên nhân thật là connection pool bị đầy.",
+   "explain": "Dấu hiệu bên ngoài của vấn đề gốc; dùng cả trong y tế lẫn kỹ thuật.",
+   "example": "And that suggests a second symptom: the audit advice never ran either.",
+   "exampleVi": "Và điều đó gợi ra triệu chứng thứ hai: advice audit cũng không hề chạy.",
    "collocations": [
-    "the first symptom",
+    "a second symptom",
     "treat the symptom",
-    "a symptom of"
+    "root cause"
    ]
   },
   {
    "w": "compliance",
    "pos": "noun",
    "ipa": "/kəmˈplaɪəns/",
-   "vi": "tuân thủ quy định",
-   "explain": "Việc đáp ứng các quy định pháp lý hoặc nội bộ, ví dụ phải lưu vết mọi giao dịch hoàn tiền.",
-   "example": "Deleting the logs early would be a compliance issue for the payments team.",
-   "exampleVi": "Xóa log sớm sẽ là vấn đề tuân thủ quy định với team payments.",
+   "vi": "compliance, sự tuân thủ quy định",
+   "explain": "Liên quan tới luật, kiểm toán, chuẩn bảo mật; lỗi compliance nghiêm trọng hơn bug thường.",
+   "example": "That's a compliance problem, not just a bug.",
+   "exampleVi": "Đây là vấn đề compliance chứ không chỉ là bug nữa.",
    "collocations": [
     "compliance problem",
-    "compliance requirements",
-    "for compliance reasons"
+    "compliance team",
+    "in compliance with"
    ]
   },
   {
-   "w": "guard against",
-   "pos": "phrasal verb",
-   "ipa": "/ɡɑːrd əˈɡenst/",
-   "vi": "phòng tránh, đề phòng",
-   "explain": "Thực hiện biện pháp để một lỗi hay rủi ro không thể xảy ra lần nữa.",
-   "example": "We added a contract test to guard against breaking changes in the API.",
-   "exampleVi": "Tụi mình thêm contract test để phòng tránh các thay đổi làm hỏng API.",
+   "w": "suppress",
+   "pos": "verb",
+   "ipa": "/səˈpres/",
+   "vi": "tắt (cảnh báo), chặn không cho hiện",
+   "explain": "Trong code, \"suppress a warning\" là tắt cảnh báo ở một chỗ cụ thể; nghĩa chung là \"đàn áp, kìm nén\".",
+   "example": "Suppress it for Spring components and add a note to the PR template.",
+   "exampleVi": "Tắt nó cho các Spring component và ghi chú vào PR template.",
    "collocations": [
-    "guard against regressions",
-    "guard against mistakes"
+    "suppress a warning",
+    "suppress an error",
+    "suppress a rule"
    ]
   },
   {
    "w": "backfill",
    "pos": "verb",
    "ipa": "/ˈbækfɪl/",
-   "vi": "bổ sung lại dữ liệu còn thiếu",
-   "explain": "Ghi bù dữ liệu cho một khoảng thời gian bị thiếu, thường bằng script.",
-   "example": "We need to backfill the reporting table for the three days the job was down.",
-   "exampleVi": "Mình cần bổ sung dữ liệu cho bảng báo cáo trong ba ngày job bị dừng.",
+   "vi": "backfill, bổ sung lại dữ liệu còn thiếu",
+   "explain": "Điền dữ liệu bị thiếu trong quá khứ, thường bằng script chạy một lần.",
+   "example": "I'll ship the hotfix this afternoon, backfill the missing audit entries from the refund table, and write the tests tomorrow.",
+   "exampleVi": "Chiều nay em ship hotfix, bổ sung lại các dòng audit bị thiếu từ bảng refund, và mai em viết test.",
    "collocations": [
     "backfill the data",
-    "backfill missing records",
-    "run a backfill"
+    "run a backfill",
+    "backfill missing rows"
+   ]
+  },
+  {
+   "w": "steal you for",
+   "pos": "phrase",
+   "ipa": "/ˈstiːl juː fɔːr/",
+   "vi": "mượn anh một chút (thời gian)",
+   "explain": "Mẫu \"Can I steal you for a minute?\" là cách thân mật, lịch sự để nhờ ai đó dành chút thời gian.",
+   "example": "James, can I steal you for a few minutes?",
+   "exampleVi": "Anh James, em mượn anh vài phút được không?",
+   "collocations": [
+    "can I steal you for a sec",
+    "borrow you for a minute",
+    "got a minute"
+   ]
+  },
+  {
+   "w": "makes no sense",
+   "pos": "phrase",
+   "ipa": "/meɪks noʊ ˈsens/",
+   "vi": "không hiểu nổi, vô lý",
+   "explain": "Dạng gốc \"make no sense\"; dùng khi điều gì đó không hợp lý hoặc mình không hiểu được.",
+   "example": "Refund approvals are throwing a NullPointerException on staging, and the stack trace makes no sense to me.",
+   "exampleVi": "Phần duyệt hoàn tiền đang bắn NullPointerException trên staging, mà em đọc stack trace không hiểu gì cả.",
+   "collocations": [
+    "it makes no sense",
+    "make sense of",
+    "doesn't make sense"
+   ]
+  },
+  {
+   "w": "that's it, then",
+   "pos": "expression",
+   "ipa": "/ˈðæts ɪt ðen/",
+   "vi": "vậy là ra rồi",
+   "explain": "Nói khi vừa tìm ra nguyên nhân hoặc câu trả lời; \"That's it\" còn có nghĩa \"xong rồi, hết rồi\".",
+   "example": "That's it, then.",
+   "exampleVi": "Vậy là ra rồi.",
+   "collocations": [
+    "that's it",
+    "that's the one",
+    "that's all"
+   ]
+  },
+  {
+   "w": "empty shell",
+   "pos": "collocation",
+   "ipa": "/ˌempti ˈʃel/",
+   "vi": "cái vỏ rỗng",
+   "explain": "Thứ có hình thức bên ngoài nhưng bên trong không có gì; dùng cả nghĩa đen lẫn nghĩa bóng.",
+   "example": "So the real bean has the repository, but we're calling the method on an empty shell.",
+   "exampleVi": "Vậy bean thật thì có repository, còn mình lại đang gọi method trên một cái vỏ rỗng.",
+   "collocations": [
+    "an empty shell",
+    "just a shell",
+    "a shell company"
+   ]
+  },
+  {
+   "w": "I'd bet",
+   "pos": "expression",
+   "ipa": "/aɪd ˈbet/",
+   "vi": "anh cá là",
+   "explain": "Mẫu \"I'd bet (that) + mệnh đề\" để nói phỏng đoán mà mình khá tự tin.",
+   "example": "I'd bet there are no refund entries in the audit table since Tuesday's deploy.",
+   "exampleVi": "Anh cá là bảng audit không có dòng hoàn tiền nào từ đợt deploy hôm thứ Ba.",
+   "collocations": [
+    "I'd bet on it",
+    "I bet",
+    "you bet"
+   ]
+  },
+  {
+   "w": "worth it",
+   "pos": "phrase",
+   "ipa": "/ˈwɜːrθ ɪt/",
+   "vi": "đáng (công sức, chi phí)",
+   "explain": "Dùng khi cân nhắc lợi ích so với cái giá phải trả; \"not worth it\" là không đáng.",
+   "example": "I doubt that's worth it.",
+   "exampleVi": "Anh nghi là không đáng.",
+   "collocations": [
+    "worth it in the end",
+    "not worth the effort",
+    "worth a try"
+   ]
+  },
+  {
+   "w": "guard against",
+   "pos": "phrasal verb",
+   "ipa": "/ˈɡɑːrd əˌɡenst/",
+   "vi": "phòng tránh, chặn trước",
+   "explain": "Đề phòng một rủi ro hoặc lỗi xảy ra lại.",
+   "example": "I'd rather guard against this with tests.",
+   "exampleVi": "Anh muốn chặn lỗi này bằng test hơn.",
+   "collocations": [
+    "guard against regressions",
+    "guard against errors",
+    "on guard"
+   ]
+  },
+  {
+   "w": "in general",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈdʒenərəl/",
+   "vi": "nói chung",
+   "explain": "Dùng để nói điều đúng trong đa số trường hợp, trước khi nêu ngoại lệ.",
+   "example": "The tool isn't wrong in general; it just doesn't know about proxies.",
+   "exampleVi": "Tool đó nói chung không sai, chỉ là nó không biết gì về proxy thôi.",
+   "collocations": [
+    "in general terms",
+    "people in general",
+    "generally speaking"
    ]
   }
  ],

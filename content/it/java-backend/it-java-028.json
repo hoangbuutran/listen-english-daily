@@ -137,73 +137,45 @@
  ],
  "vocab": [
   {
-   "w": "one by one",
-   "pos": "adverb phrase",
-   "ipa": "/ˌwʌn baɪ ˈwʌn/",
-   "vi": "lần lượt từng cái một",
-   "explain": "Làm từng phần một theo thứ tự, không làm tất cả cùng lúc.",
-   "example": "We migrated the services one by one, so a mistake only hit one team.",
-   "exampleVi": "Tụi mình migrate từng service một, nên nếu sai thì chỉ ảnh hưởng một team.",
+   "w": "adapters",
+   "pos": "noun",
+   "ipa": "/əˈdæptərz/",
+   "vi": "adapter, lớp code chuyển đổi dữ liệu cho khớp",
+   "explain": "Code trung gian chuyển định dạng này sang định dạng khác; nghĩa đời thường là cục chuyển đổi phích cắm/sạc.",
+   "example": "My team spends half its time writing adapters.",
+   "exampleVi": "Team mình mất nửa thời gian chỉ để viết adapter.",
    "collocations": [
-    "fix them one by one",
-    "go through them one by one",
-    "migrate one by one"
+    "write an adapter",
+    "the adapter pattern",
+    "a power adapter"
    ]
   },
   {
    "w": "offset",
    "pos": "noun",
    "ipa": "/ˈɔːfset/",
-   "vi": "độ lệch múi giờ",
-   "explain": "Ở đây là phần chênh lệch so với giờ UTC được ghi kèm theo thời gian, ví dụ cộng bảy giờ.",
-   "example": "Without an offset, nobody knows which time zone the timestamp is in.",
-   "exampleVi": "Không có độ lệch múi giờ thì chẳng ai biết thời điểm đó thuộc múi giờ nào.",
+   "vi": "offset, độ lệch múi giờ so với UTC",
+   "explain": "Trong ngày giờ là phần như +07:00; nghĩa khác là vị trí bắt đầu (offset pagination) hoặc khoản bù trừ.",
+   "example": "Dates first: ISO format with an offset, always in UTC.",
+   "exampleVi": "Ngày tháng trước: định dạng ISO có offset, luôn ở UTC.",
    "collocations": [
-    "a UTC offset",
-    "include the offset",
-    "a time zone offset"
-   ]
-  },
-  {
-   "w": "minor units",
-   "pos": "noun phrase",
-   "ipa": "/ˈmaɪnər ˈjuːnɪts/",
-   "vi": "đơn vị tiền tệ nhỏ nhất",
-   "explain": "Đơn vị nhỏ nhất của một loại tiền, ví dụ cent của đô la, dùng để lưu tiền dưới dạng số nguyên.",
-   "example": "The ledger stores every amount in minor units to avoid rounding errors.",
-   "exampleVi": "Sổ cái lưu mọi số tiền theo đơn vị nhỏ nhất để tránh lỗi làm tròn.",
-   "collocations": [
-    "amounts in minor units",
-    "convert to minor units",
-    "store minor units"
-   ]
-  },
-  {
-   "w": "push back on",
-   "pos": "phrasal verb",
-   "ipa": "/pʊʃ bæk ɑːn/",
-   "vi": "phản đối, không đồng ý với",
-   "explain": "Lịch sự bày tỏ ý kiến trái chiều với một đề xuất.",
-   "example": "Don't be afraid to push back on a deadline if testing isn't finished.",
-   "exampleVi": "Đừng ngại phản đối deadline nếu phần kiểm thử chưa xong.",
-   "collocations": [
-    "push back on a request",
-    "push back on the scope",
-    "push back on a decision"
+    "a time zone offset",
+    "UTC offset",
+    "offset pagination"
    ]
   },
   {
    "w": "wrapper",
    "pos": "noun",
    "ipa": "/ˈræpər/",
-   "vi": "lớp bọc ngoài",
-   "explain": "Một object bao bên ngoài dữ liệu chính, ví dụ object data bọc lấy resource.",
-   "example": "Removing the wrapper made the responses smaller and easier to read.",
-   "exampleVi": "Bỏ lớp bọc ngoài giúp response gọn hơn và dễ đọc hơn.",
+   "vi": "wrapper, lớp bọc ngoài (object bao response)",
+   "explain": "Object hay class bọc quanh dữ liệu thật; nghĩa thường là giấy gói kẹo, vỏ bọc.",
+   "example": "A wrapper is just one more layer you unwrap every time.",
+   "exampleVi": "Wrapper chỉ là thêm một lớp mà lần nào bạn cũng phải bóc ra.",
    "collocations": [
     "a response wrapper",
-    "remove the wrapper",
-    "a thin wrapper"
+    "a wrapper class",
+    "wrap in a data object"
    ]
   },
   {
@@ -211,13 +183,13 @@
    "pos": "adjective",
    "ipa": "/prɪˈdɪktəbəl/",
    "vi": "dễ đoán, nhất quán",
-   "explain": "Hoạt động theo cách người dùng có thể biết trước, không gây bất ngờ.",
-   "example": "Clients love APIs that are predictable from one endpoint to the next.",
-   "exampleVi": "Client rất thích những API nhất quán từ endpoint này sang endpoint khác.",
+   "explain": "Khen một thiết kế mà người dùng đoán trước được cách nó hoạt động; trái nghĩa 'unpredictable'.",
+   "example": "Predictable, but not noisy.",
+   "exampleVi": "Dễ đoán mà không rườm rà.",
    "collocations": [
     "predictable behavior",
     "a predictable format",
-    "keep it predictable"
+    "predictable performance"
    ]
   },
   {
@@ -225,41 +197,153 @@
    "pos": "adjective",
    "ipa": "/ˈnɔɪzi/",
    "vi": "rườm rà, nhiều thứ thừa",
-   "explain": "Có quá nhiều thông tin hoặc lớp không cần thiết, làm khó đọc.",
-   "example": "The old log format was so noisy that real errors got lost.",
-   "exampleVi": "Định dạng log cũ rườm rà tới mức lỗi thật bị chìm mất.",
+   "explain": "Nghĩa gốc là ồn ào; trong kỹ thuật chỉ log, response, alert có quá nhiều thông tin thừa.",
+   "example": "Predictable, but not noisy.",
+   "exampleVi": "Dễ đoán mà không rườm rà.",
    "collocations": [
     "noisy logs",
-    "a noisy response",
-    "too noisy to read"
-   ]
-  },
-  {
-   "w": "in good shape",
-   "pos": "phrase",
-   "ipa": "/ɪn ɡʊd ʃeɪp/",
-   "vi": "đang ở tình trạng tốt",
-   "explain": "Đã ổn, không cần sửa nhiều.",
-   "example": "The test suite is in good shape after last sprint's cleanup.",
-   "exampleVi": "Bộ test đang ở tình trạng tốt sau đợt dọn dẹp sprint trước.",
-   "collocations": [
-    "in good shape",
-    "in better shape",
-    "get it into good shape"
+    "a noisy alert",
+    "a noisy neighbor"
    ]
   },
   {
    "w": "drifting",
-   "pos": "verb (-ing)",
+   "pos": "verb",
    "ipa": "/ˈdrɪftɪŋ/",
-   "vi": "dần lệch đi",
-   "explain": "Từ từ thay đổi khỏi chuẩn ban đầu mà không ai để ý.",
-   "example": "Without reviews, the config files kept drifting between environments.",
-   "exampleVi": "Không có review, các file config cứ dần lệch nhau giữa các môi trường.",
+   "vi": "dần lệch đi, trôi dần",
+   "explain": "Chỉ việc từ từ xa rời chuẩn ban đầu mà không ai để ý; danh từ 'drift' như 'config drift'.",
+   "example": "So how do we stop all this from drifting again in six months?",
+   "exampleVi": "Vậy làm sao để mọi thứ không lệch đi nữa sau sáu tháng?",
    "collocations": [
-    "drifting apart",
-    "configuration drifting",
-    "stop it from drifting"
+    "config drift",
+    "drift apart",
+    "schema drift"
+   ]
+  },
+  {
+   "w": "lints",
+   "pos": "verb",
+   "ipa": "/lɪnts/",
+   "vi": "lint, kiểm tra tự động theo quy tắc",
+   "explain": "Chạy công cụ kiểm tra code/tài liệu để tìm lỗi định dạng hay vi phạm quy ước; gốc là 'lint'.",
+   "example": "A small shared starter with the Jackson settings, plus a CI check that lints every OpenAPI spec against these rules.",
+   "exampleVi": "Một starter dùng chung nhỏ chứa cấu hình Jackson, cộng thêm một bước kiểm tra trong CI để lint mọi OpenAPI spec theo các quy tắc này.",
+   "collocations": [
+    "lint the code",
+    "a lint rule",
+    "run the linter"
+   ]
+  },
+  {
+   "w": "come out a cent off",
+   "pos": "expression",
+   "ipa": "/kʌm aʊt ə sent ɔːf/",
+   "vi": "ra kết quả lệch một cent",
+   "explain": "'come out' là cho ra kết quả; 'off' sau con số nghĩa là sai lệch bao nhiêu (two minutes off, a cent off).",
+   "example": "Add up a few prices in floating point, and the total can easily come out a cent off.",
+   "exampleVi": "Cộng vài giá tiền bằng float là tổng rất dễ bị lệch một cent.",
+   "collocations": [
+    "come out wrong",
+    "a cent off",
+    "be off by one"
+   ]
+  },
+  {
+   "w": "one by one",
+   "pos": "expression",
+   "ipa": "/ˌwʌn baɪ ˈwʌn/",
+   "vi": "lần lượt từng cái một",
+   "explain": "Làm từng phần một thay vì làm hết cùng lúc; hợp với kế hoạch sửa dần từng service.",
+   "example": "Let's agree on the rules now and fix the services one by one.",
+   "exampleVi": "Mình thống nhất quy tắc ngay bây giờ rồi sửa từng service một.",
+   "collocations": [
+    "one by one",
+    "step by step",
+    "one at a time"
+   ]
+  },
+  {
+   "w": "Works for us",
+   "pos": "response",
+   "ipa": "/wɜːrks fɔːr ʌs/",
+   "vi": "bên mình ổn, đồng ý",
+   "explain": "Câu đáp ngắn để chấp nhận một đề xuất; 'Works for me' khi nói cho riêng mình.",
+   "example": "Works for us.",
+   "exampleVi": "Bên mình ổn.",
+   "collocations": [
+    "works for me",
+    "that works",
+    "does Friday work for you"
+   ]
+  },
+  {
+   "w": "minor units",
+   "pos": "collocation",
+   "ipa": "/ˈmaɪnər ˈjuːnɪts/",
+   "vi": "đơn vị tiền tệ nhỏ nhất (như cent, xu)",
+   "explain": "Lưu tiền dưới dạng số nguyên theo đơn vị nhỏ nhất để tránh sai số float; VND không có đơn vị nhỏ hơn.",
+   "example": "An integer in minor units, plus a currency code.",
+   "exampleVi": "Số nguyên theo đơn vị nhỏ nhất, kèm mã tiền tệ.",
+   "collocations": [
+    "minor units",
+    "a currency code",
+    "amount in cents"
+   ]
+  },
+  {
+   "w": "push back on",
+   "pos": "phrasal verb",
+   "ipa": "/pʊʃ bæk ɑːn/",
+   "vi": "phản đối, không đồng ý với (một đề xuất)",
+   "explain": "Cách nói lịch sự trong công việc khi phản biện ý kiến hay yêu cầu của người khác.",
+   "example": "I'd push back on that for single resources.",
+   "exampleVi": "Với resource đơn lẻ thì mình không đồng ý lắm.",
+   "collocations": [
+    "push back on a deadline",
+    "get pushback",
+    "push back on scope"
+   ]
+  },
+  {
+   "w": "end up",
+   "pos": "phrasal verb",
+   "ipa": "/end ʌp/",
+   "vi": "rốt cuộc bị, cuối cùng thành ra",
+   "explain": "Chỉ kết quả cuối cùng, thường không mong muốn: end up + V-ing / tính từ / danh từ.",
+   "example": "Our TypeScript types end up full of optional fields.",
+   "exampleVi": "Type TypeScript của bọn mình toàn field optional.",
+   "collocations": [
+    "end up with",
+    "end up doing",
+    "end up full of"
+   ]
+  },
+  {
+   "w": "in good shape",
+   "pos": "expression",
+   "ipa": "/ɪn ɡʊd ʃeɪp/",
+   "vi": "đang ở tình trạng tốt, ổn",
+   "explain": "Dùng cho dự án, code, sức khỏe; ngược lại là 'in bad shape'.",
+   "example": "That part is in good shape.",
+   "exampleVi": "Phần đó đang ổn.",
+   "collocations": [
+    "in good shape",
+    "in bad shape",
+    "get it into shape"
+   ]
+  },
+  {
+   "w": "write the rules up",
+   "pos": "phrasal verb",
+   "ipa": "/raɪt ðə ruːlz ʌp/",
+   "vi": "viết ra thành văn bản (các quy tắc)",
+   "explain": "'write up' là soạn thành tài liệu chính thức sau khi đã bàn; danh từ 'a write-up'.",
+   "example": "I'll write the rules up this week.",
+   "exampleVi": "Tuần này mình sẽ viết các quy tắc ra.",
+   "collocations": [
+    "write up a summary",
+    "write it up",
+    "a short write-up"
    ]
   }
  ],

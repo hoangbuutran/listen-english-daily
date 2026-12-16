@@ -132,129 +132,192 @@
  ],
  "vocab": [
   {
-   "w": "take out the trash",
-   "pos": "verb phrase",
-   "ipa": "/teɪk aʊt ðə træʃ/",
-   "vi": "đổ rác, mang rác ra ngoài",
-   "explain": "Mang túi rác ra thùng rác bên ngoài nhà.",
-   "example": "It's your turn to take out the trash tonight.",
-   "exampleVi": "Tối nay đến lượt bạn đi đổ rác.",
+   "w": "mess",
+   "pos": "noun",
+   "ipa": "/mes/",
+   "vi": "sự bừa bộn",
+   "explain": "\"What a mess!\" = bừa quá!; \"make a mess\" = bày bừa.",
+   "example": "Wow, what a mess.",
+   "exampleVi": "Chà, bừa bộn quá.",
    "collocations": [
-    "take out the trash",
-    "empty the trash",
-    "trash bag"
+    "what a mess",
+    "make a mess",
+    "clean up the mess"
    ]
   },
   {
-   "w": "I'll do the dishes",
-   "pos": "expression",
-   "ipa": "/aɪl duː ðə ˈdɪʃɪz/",
-   "vi": "mình sẽ rửa bát",
-   "explain": "Do the dishes nghĩa là rửa bát đĩa, không dùng make.",
-   "example": "You cooked, so I'll do the dishes.",
-   "exampleVi": "Bạn nấu rồi, nên mình sẽ rửa bát.",
+   "w": "split",
+   "pos": "verb",
+   "ipa": "/splɪt/",
+   "vi": "chia (việc, tiền)",
+   "explain": "Chia ra cho nhiều người; \"split the bill\" = chia tiền.",
+   "example": "Let's split the jobs.",
+   "exampleVi": "Chia việc ra nhé.",
    "collocations": [
-    "do the dishes",
-    "wash the dishes",
-    "dry the dishes"
-   ]
-  },
-  {
-   "w": "Where does this go",
-   "pos": "expression",
-   "ipa": "/wer dʌz ðɪs ɡoʊ/",
-   "vi": "cái này để ở đâu?",
-   "explain": "Hỏi chỗ cất một đồ vật khi đang dọn dẹp.",
-   "example": "Nice new shelf! Where does this go?",
-   "exampleVi": "Cái kệ mới đẹp đấy! Cái này để ở đâu?",
-   "collocations": [
-    "where does this go",
-    "where do these go",
-    "it goes in the..."
+    "split the jobs",
+    "split the bill",
+    "split into groups"
    ]
   },
   {
    "w": "leftover",
    "pos": "adjective",
    "ipa": "/ˈleftoʊvər/",
-   "vi": "thừa, còn lại sau bữa ăn",
-   "explain": "Chỉ đồ ăn còn lại sau bữa ăn hoặc bữa tiệc.",
-   "example": "I'm having leftover pizza for lunch.",
-   "exampleVi": "Trưa nay mình ăn chỗ pizza còn thừa.",
+   "vi": "còn thừa",
+   "explain": "Đồ ăn thừa: \"leftovers\" (danh từ số nhiều).",
+   "example": "What about the leftover cake?",
+   "exampleVi": "Còn chỗ bánh thừa thì sao?",
    "collocations": [
     "leftover cake",
     "leftover food",
-    "eat the leftovers"
+    "leftovers"
+   ]
+  },
+  {
+   "w": "fridge",
+   "pos": "noun",
+   "ipa": "/frɪdʒ/",
+   "vi": "tủ lạnh",
+   "explain": "Dạng ngắn của \"refrigerator\".",
+   "example": "Put it in the fridge.",
+   "exampleVi": "Cho vào tủ lạnh.",
+   "collocations": [
+    "in the fridge",
+    "put it in the fridge",
+    "fridge door"
+   ]
+  },
+  {
+   "w": "closet",
+   "pos": "noun",
+   "ipa": "/ˈklɑːzɪt/",
+   "vi": "tủ (âm tường), kho nhỏ",
+   "explain": "Tiếng Mỹ, tủ hoặc phòng nhỏ để cất đồ, quần áo.",
+   "example": "They go in the closet.",
+   "exampleVi": "Ghế để trong tủ ấy.",
+   "collocations": [
+    "in the closet",
+    "a walk-in closet",
+    "closet door"
+   ]
+  },
+  {
+   "w": "nap",
+   "pos": "noun",
+   "ipa": "/næp/",
+   "vi": "giấc ngủ ngắn",
+   "explain": "\"Have/take a nap\" = chợp mắt một lát.",
+   "example": "Now let's have a nap.",
+   "exampleVi": "Giờ mình đi ngủ một giấc thôi.",
+   "collocations": [
+    "have a nap",
+    "take a nap",
+    "afternoon nap"
+   ]
+  },
+  {
+   "w": "take out the trash",
+   "pos": "collocation",
+   "ipa": "/ˌteɪk aʊt ðə ˈtræʃ/",
+   "vi": "đi đổ rác",
+   "explain": "Tiếng Mỹ; Anh nói \"take out the rubbish\".",
+   "example": "Can you take out the trash?",
+   "exampleVi": "Em đi đổ rác được không?",
+   "collocations": [
+    "take the trash out",
+    "trash can"
+   ]
+  },
+  {
+   "w": "do the dishes",
+   "pos": "collocation",
+   "ipa": "/ˌduː ðə ˈdɪʃɪz/",
+   "vi": "rửa bát",
+   "explain": "Dùng \"do\", không dùng \"make\"; tương tự \"do the laundry\".",
+   "example": "Then I'll do the dishes, too.",
+   "exampleVi": "Rồi em rửa bát luôn.",
+   "collocations": [
+    "wash the dishes",
+    "do the laundry"
+   ]
+  },
+  {
+   "w": "Where does this go",
+   "pos": "sentence pattern",
+   "ipa": "/ˌwer dʌz ðɪs ˈɡoʊ/",
+   "vi": "cái này để ở đâu?",
+   "explain": "Hỏi chỗ cất đồ khi dọn dẹp; trả lời \"It goes in...\".",
+   "example": "Where does this go?",
+   "exampleVi": "Để ở đâu hả anh?",
+   "collocations": [
+    "they go in the closet",
+    "where do these go?"
    ]
   },
   {
    "w": "Leave it to me",
    "pos": "expression",
-   "ipa": "/liːv ɪt tə miː/",
-   "vi": "cứ để mình lo",
-   "explain": "Nói khi mình nhận làm một việc để người khác yên tâm.",
-   "example": "The car won't start? Leave it to me.",
-   "exampleVi": "Xe không nổ máy à? Cứ để mình lo.",
+   "ipa": "/ˌliːv ɪt tə ˈmiː/",
+   "vi": "cứ để tôi lo",
+   "explain": "Nhận trách nhiệm xử lý việc gì đó, tạo sự yên tâm.",
+   "example": "Leave it to me.",
+   "exampleVi": "Cứ để anh lo.",
    "collocations": [
-    "leave it to me",
-    "I'll handle it",
-    "I'll take care of it"
+    "leave it with me",
+    "I'll handle it"
    ]
   },
   {
    "w": "put away",
    "pos": "phrasal verb",
-   "ipa": "/pʊt əˈweɪ/",
-   "vi": "cất đi, cất vào chỗ cũ",
-   "explain": "Cất đồ vào đúng chỗ của nó sau khi dùng.",
-   "example": "Please put away your toys before dinner.",
-   "exampleVi": "Con cất đồ chơi đi trước khi ăn tối nhé.",
+   "ipa": "/ˌpʊt əˈweɪ/",
+   "vi": "cất đi",
+   "explain": "Cất đồ về đúng chỗ; tân ngữ có thể đứng giữa: \"put them away\".",
+   "example": "I'll put away the chairs, then.",
+   "exampleVi": "Vậy em cất ghế đi.",
    "collocations": [
-    "put away the dishes",
-    "put your things away",
-    "put it away"
+    "put away the chairs",
+    "put it away",
+    "put away the toys"
    ]
   },
   {
    "w": "Good job",
    "pos": "expression",
-   "ipa": "/ɡʊd dʒɑːb/",
-   "vi": "giỏi lắm, làm tốt lắm",
-   "explain": "Lời khen khi ai đó làm tốt một việc.",
-   "example": "You fixed the door? Good job!",
-   "exampleVi": "Bạn sửa được cửa rồi à? Giỏi lắm!",
+   "ipa": "/ˌɡʊd ˈdʒɑːb/",
+   "vi": "giỏi lắm",
+   "explain": "Lời khen khi ai làm tốt việc gì.",
+   "example": "Good job!",
+   "exampleVi": "Giỏi lắm!",
    "collocations": [
-    "good job",
     "great job",
     "well done"
    ]
   },
   {
-   "w": "that's everything",
-   "pos": "expression",
-   "ipa": "/ðæts ˈevriθɪŋ/",
-   "vi": "hết rồi, đủ cả rồi",
-   "explain": "Nói khi không còn gì phải làm hoặc phải mua nữa.",
-   "example": "Milk, bread, eggs. I think that's everything.",
-   "exampleVi": "Sữa, bánh mì, trứng. Mình nghĩ thế là đủ cả rồi.",
+   "w": "Is there anything else",
+   "pos": "sentence pattern",
+   "ipa": "/ˌɪz ðer ˈeniθɪŋ els/",
+   "vi": "còn gì nữa không?",
+   "explain": "Hỏi xem còn việc gì cần làm; cũng dùng ở cửa hàng.",
+   "example": "Is there anything else?",
+   "exampleVi": "Còn gì nữa không anh?",
    "collocations": [
-    "that's everything",
-    "that's all",
-    "is that everything"
+    "anything else?",
+    "that's everything"
    ]
   },
   {
-   "w": "Thanks a lot",
+   "w": "Thanks a lot for your help",
    "pos": "expression",
-   "ipa": "/θæŋks ə lɑːt/",
-   "vi": "cảm ơn nhiều",
-   "explain": "Cách cảm ơn thân mật, mạnh hơn Thanks.",
-   "example": "Thanks a lot for the ride home.",
-   "exampleVi": "Cảm ơn nhiều vì đã chở mình về.",
+   "ipa": "/ˌθæŋks ə ˈlɑːt fɔːr jʊr ˈhelp/",
+   "vi": "cảm ơn nhiều vì đã giúp",
+   "explain": "\"Thanks for + danh từ/V-ing\" để nói rõ cảm ơn vì điều gì.",
+   "example": "Thanks a lot for your help.",
+   "exampleVi": "Cảm ơn em nhiều nhé.",
    "collocations": [
-    "thanks a lot",
-    "thanks so much",
-    "thanks for your help"
+    "thanks for your help",
+    "thanks for coming"
    ]
   }
  ],

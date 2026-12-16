@@ -153,28 +153,56 @@
    "w": "widget",
    "pos": "noun",
    "ipa": "/ˈwɪdʒɪt/",
-   "vi": "thành phần giao diện nhỏ",
-   "explain": "Một khối nhỏ trên trang web, như ô gợi ý hay khung chat.",
-   "example": "The weather widget loads slowly, but the rest of the page is fine.",
-   "exampleVi": "Widget thời tiết tải chậm, nhưng phần còn lại của trang vẫn ổn.",
+   "vi": "widget, thành phần giao diện nhỏ",
+   "explain": "Khối nhỏ trên trang (carousel, ô gợi ý…); dev Việt giữ nguyên từ này.",
+   "example": "Why did one widget break the whole page?",
+   "exampleVi": "Sao một widget lại làm hỏng cả trang?",
    "collocations": [
-    "a small widget",
-    "embed a widget",
-    "widget fails to load"
+    "a widget",
+    "UI component",
+    "break the whole page"
+   ]
+  },
+  {
+   "w": "optional",
+   "pos": "adjective",
+   "ipa": "/ˈɑːpʃənl/",
+   "vi": "tùy chọn, không bắt buộc",
+   "explain": "Phần có thể thiếu mà trang vẫn chạy; trái nghĩa 'required'.",
+   "example": "Nothing is treated as optional.",
+   "exampleVi": "Không có phần nào được coi là tùy chọn cả.",
+   "collocations": [
+    "optional field",
+    "treat as optional",
+    "required"
    ]
   },
   {
    "w": "stale",
    "pos": "adjective",
    "ipa": "/steɪl/",
-   "vi": "cũ, không còn mới nhất",
-   "explain": "Dữ liệu đã cũ so với nguồn gốc nhưng vẫn có thể dùng tạm.",
-   "example": "The cache served stale prices for a few minutes after the update.",
-   "exampleVi": "Cache trả về giá cũ trong vài phút sau khi cập nhật.",
+   "vi": "cũ, không còn mới nhất (dữ liệu)",
+   "explain": "Dữ liệu đã quá hạn nhưng vẫn dùng tạm được; nghĩa gốc là ôi, thiu (bánh mì).",
+   "example": "Nobody minds slightly stale reviews.",
+   "exampleVi": "Chẳng ai để ý đánh giá hơi cũ một chút đâu.",
    "collocations": [
     "stale data",
-    "serve stale",
+    "stale cache",
     "a stale copy"
+   ]
+  },
+  {
+   "w": "trickier",
+   "pos": "adjective",
+   "ipa": "/ˈtrɪkiər/",
+   "vi": "khó hơn, phức tạp hơn (cần cẩn thận)",
+   "explain": "So sánh hơn của tricky: khẩu ngữ cho vấn đề không đơn giản, dễ sai.",
+   "example": "Stock is trickier.",
+   "exampleVi": "Tồn kho thì phức tạp hơn.",
+   "collocations": [
+    "a tricky problem",
+    "tricky part",
+    "get tricky"
    ]
   },
   {
@@ -182,68 +210,27 @@
    "pos": "verb",
    "ipa": "/ˌoʊvərˈsel/",
    "vi": "bán vượt số lượng hàng có",
-   "explain": "Bán nhiều hơn số lượng hàng thực tế trong kho.",
-   "example": "Without a stock reservation, two customers could oversell the last ticket.",
-   "exampleVi": "Nếu không giữ chỗ trong kho, hai khách hàng có thể làm bán vượt chiếc vé cuối cùng.",
+   "explain": "Nhận nhiều đơn hơn tồn kho thực tế; nghĩa bóng là quảng cáo quá lời.",
+   "example": "If we oversell a limited item, support has to cancel orders.",
+   "exampleVi": "Nếu bán vượt số lượng một món hàng giới hạn, support sẽ phải hủy đơn.",
    "collocations": [
     "oversell an item",
-    "risk of overselling",
-    "oversold stock"
+    "overselling",
+    "oversell a feature"
    ]
   },
   {
-   "w": "I can live with that",
-   "pos": "phrase",
-   "ipa": "/aɪ kən lɪv wɪð ðæt/",
-   "vi": "tôi chấp nhận được",
-   "explain": "Nói khi một phương án không hoàn hảo nhưng vẫn chấp nhận được.",
-   "example": "It's not my favourite design, but I can live with that for now.",
-   "exampleVi": "Không phải thiết kế mình thích nhất, nhưng tạm thời mình chấp nhận được.",
+   "w": "reserve",
+   "pos": "verb",
+   "ipa": "/rɪˈzɜːrv/",
+   "vi": "giữ (hàng), đặt trước",
+   "explain": "Giữ tồn kho cho đơn đang thanh toán; ngoài ra là đặt bàn, đặt phòng.",
+   "example": "Checkout reserves stock and fails hard if inventory is down.",
+   "exampleVi": "Checkout giữ hàng trong kho và báo lỗi luôn nếu inventory sập.",
    "collocations": [
-    "I can live with that",
-    "something we can live with"
-   ]
-  },
-  {
-   "w": "fails hard",
-   "pos": "verb phrase",
-   "ipa": "/feɪlz hɑːrd/",
-   "vi": "báo lỗi ngay, dừng hẳn",
-   "explain": "Dừng xử lý và trả lỗi rõ ràng thay vì cố chạy tiếp với dữ liệu không chắc chắn.",
-   "example": "The payment step fails hard when the fraud check is unavailable.",
-   "exampleVi": "Bước thanh toán báo lỗi ngay khi kiểm tra gian lận không dùng được.",
-   "collocations": [
-    "fail hard",
-    "fail fast",
-    "fail closed"
-   ]
-  },
-  {
-   "w": "on purpose",
-   "pos": "adverb phrase",
-   "ipa": "/ɑːn ˈpɝːpəs/",
-   "vi": "cố ý, chủ động",
-   "explain": "Làm một cách có chủ đích, không phải do tai nạn.",
-   "example": "We turned off the export feature on purpose during the migration.",
-   "exampleVi": "Tụi mình cố ý tắt tính năng export trong lúc migrate.",
-   "collocations": [
-    "do it on purpose",
-    "on purpose",
-    "by accident"
-   ]
-  },
-  {
-   "w": "kill switches",
-   "pos": "noun (plural)",
-   "ipa": "/ˈkɪl ˌswɪtʃɪz/",
-   "vi": "công tắc tắt khẩn cấp",
-   "explain": "Cờ cấu hình cho phép tắt ngay một tính năng mà không cần deploy lại.",
-   "example": "Every new feature ships with kill switches for each risky part.",
-   "exampleVi": "Mọi tính năng mới đều đi kèm công tắc tắt khẩn cấp cho từng phần rủi ro.",
-   "collocations": [
-    "add a kill switch",
-    "flip the kill switch",
-    "kill switch for"
+    "reserve stock",
+    "reserve a table",
+    "reservation"
    ]
   },
   {
@@ -251,27 +238,139 @@
    "pos": "verb",
    "ipa": "/flɪp/",
    "vi": "bật/tắt (cờ, công tắc)",
-   "explain": "Đổi trạng thái của một feature flag hay công tắc.",
-   "example": "Ops can flip the flag back if error rates go up.",
-   "exampleVi": "Bên vận hành có thể bật lại cờ nếu tỉ lệ lỗi tăng.",
+   "explain": "Khẩu ngữ cho việc đổi trạng thái feature flag; nghĩa gốc là lật.",
+   "example": "Who decides to flip them, though?",
+   "exampleVi": "Nhưng ai quyết định bật tắt chúng?",
    "collocations": [
     "flip a flag",
     "flip the switch",
-    "flip it back"
+    "toggle"
+   ]
+  },
+  {
+   "w": "quietly",
+   "pos": "adverb",
+   "ipa": "/ˈkwaɪətli/",
+   "vi": "lặng lẽ, không ai hay",
+   "explain": "Hệ thống thay đổi hành vi mà không báo; thường mang ý tiêu cực.",
+   "example": "I don't want features quietly disappearing without anyone telling me.",
+   "exampleVi": "Mình không muốn tính năng lặng lẽ biến mất mà không ai báo.",
+   "collocations": [
+    "quietly fail",
+    "quietly disappear",
+    "silently"
+   ]
+  },
+  {
+   "w": "I'd much rather",
+   "pos": "sentence pattern",
+   "ipa": "/aɪd mʌtʃ ˈræðər/",
+   "vi": "mình thà … còn hơn",
+   "explain": "'would rather A than B' diễn tả lựa chọn ưu tiên; 'much' nhấn mạnh.",
+   "example": "I'd much rather lose that than the whole page.",
+   "exampleVi": "Mất cái đó còn hơn mất cả trang.",
+   "collocations": [
+    "I'd rather",
+    "I'd much rather",
+    "rather than"
+   ]
+  },
+  {
+   "w": "Nobody minds",
+   "pos": "expression",
+   "ipa": "/ˈnoʊbɑːdi maɪndz/",
+   "vi": "chẳng ai để ý / phiền đâu",
+   "explain": "'mind' là bận tâm, thấy phiền; dùng để trấn an rằng điều đó không quan trọng.",
+   "example": "Nobody minds slightly stale reviews.",
+   "exampleVi": "Chẳng ai để ý đánh giá hơi cũ một chút đâu.",
+   "collocations": [
+    "nobody minds",
+    "do you mind?",
+    "never mind"
+   ]
+  },
+  {
+   "w": "I'd push back there.",
+   "pos": "expression",
+   "ipa": "/aɪd pʊʃ ˈbæk ðer/",
+   "vi": "Chỗ này mình không đồng ý.",
+   "explain": "Cách phản đối lịch sự, chuyên nghiệp trong họp.",
+   "example": "I'd push back there.",
+   "exampleVi": "Chỗ này mình không đồng ý.",
+   "collocations": [
+    "push back on",
+    "I'd push back",
+    "I disagree"
+   ]
+  },
+  {
+   "w": "I can live with that",
+   "pos": "response",
+   "ipa": "/aɪ kən lɪv wɪð ðæt/",
+   "vi": "mình chấp nhận được",
+   "explain": "Đồng ý dù chưa hoàn toàn hài lòng; thể hiện sự thỏa hiệp.",
+   "example": "I can live with that, as long as checkout really does check.",
+   "exampleVi": "Vậy mình chấp nhận được, miễn là bước thanh toán thật sự có kiểm tra.",
+   "collocations": [
+    "I can live with that",
+    "as long as",
+    "fair compromise"
+   ]
+  },
+  {
+   "w": "as long as",
+   "pos": "phrase",
+   "ipa": "/æz ˈlɔːŋ æz/",
+   "vi": "miễn là",
+   "explain": "Đặt điều kiện cho sự đồng ý: 'OK, as long as…'.",
+   "example": "Yes, as long as I hear about it within minutes.",
+   "exampleVi": "Được, miễn là mình biết trong vòng vài phút.",
+   "collocations": [
+    "as long as",
+    "provided that",
+    "only if"
+   ]
+  },
+  {
+   "w": "fails hard",
+   "pos": "collocation",
+   "ipa": "/feɪlz hɑːrd/",
+   "vi": "báo lỗi luôn, dừng hẳn",
+   "explain": "'fail hard' là dừng và trả lỗi rõ ràng; trái với 'fail soft' (giảm chức năng).",
+   "example": "Checkout reserves stock and fails hard if inventory is down.",
+   "exampleVi": "Checkout giữ hàng trong kho và báo lỗi luôn nếu inventory sập.",
+   "collocations": [
+    "fail hard",
+    "fail gracefully",
+    "fail fast"
    ]
   },
   {
    "w": "kick in",
    "pos": "phrasal verb",
-   "ipa": "/kɪk ɪn/",
+   "ipa": "/kɪk ˈɪn/",
    "vi": "bắt đầu có tác dụng, được kích hoạt",
-   "explain": "Bắt đầu hoạt động tự động khi một điều kiện xảy ra.",
-   "example": "Autoscaling should kick in when CPU stays above seventy percent.",
-   "exampleVi": "Autoscaling sẽ được kích hoạt khi CPU duy trì trên bảy mươi phần trăm.",
+   "explain": "Dùng cho cơ chế tự động bắt đầu chạy khi đủ điều kiện (fallback, autoscaling, thuốc).",
+   "example": "If fallbacks quietly kick in, a degraded page can hide a real outage for hours.",
+   "exampleVi": "Nếu fallback lặng lẽ được kích hoạt, một trang đã giảm chức năng có thể che giấu sự cố thật suốt nhiều giờ.",
    "collocations": [
+    "kick in",
     "the fallback kicks in",
-    "kick in automatically",
-    "kick in after"
+    "autoscaling kicks in"
+   ]
+  },
+  {
+   "w": "Does that work for you?",
+   "pos": "sentence pattern",
+   "ipa": "/dʌz ðæt wɜːrk fɔːr juː/",
+   "vi": "Bạn thấy vậy được không?",
+   "explain": "Hỏi sự đồng ý của người khác về một đề xuất hay lịch.",
+   "example": "Does that work for you?",
+   "exampleVi": "Bạn thấy vậy được không?",
+   "collocations": [
+    "does that work for you?",
+    "works for me",
+    "is that okay?"
    ]
   }
  ],

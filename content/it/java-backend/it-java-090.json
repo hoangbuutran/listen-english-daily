@@ -140,124 +140,87 @@
  ],
  "vocab": [
   {
+   "w": "outage",
+   "pos": "noun",
+   "ipa": "/ˈaʊtɪdʒ/",
+   "vi": "sự cố ngừng dịch vụ",
+   "explain": "Khoảng thời gian hệ thống hoặc dịch vụ không hoạt động; nặng hơn \"incident\" nói chung.",
+   "example": "This is the review of Friday's catalog outage, forty-seven minutes of failing product pages.",
+   "exampleVi": "Đây là buổi review sự cố catalog hôm thứ Sáu, bốn mươi bảy phút trang sản phẩm bị lỗi.",
+   "collocations": [
+    "a major outage",
+    "power outage",
+    "cause an outage"
+   ]
+  },
+  {
    "w": "blameless",
    "pos": "adjective",
    "ipa": "/ˈbleɪmləs/",
-   "vi": "không đổ lỗi",
-   "explain": "Cách review sự cố tập trung vào hệ thống và quy trình, không quy trách nhiệm cho cá nhân.",
-   "example": "Our blameless reviews made people more willing to report their own mistakes.",
-   "exampleVi": "Các buổi review không đổ lỗi khiến mọi người sẵn lòng báo lỗi của chính mình hơn.",
+   "vi": "không đổ lỗi (cho cá nhân)",
+   "explain": "\"Blameless postmortem\" là buổi phân tích sự cố tập trung vào hệ thống và quy trình, không quy trách nhiệm cho người.",
+   "example": "As always, it's blameless.",
+   "exampleVi": "Như mọi khi, không đổ lỗi cho ai.",
    "collocations": [
     "blameless postmortem",
-    "keep it blameless",
-    "blameless culture"
+    "blameless culture",
+    "a blameless review"
    ]
   },
   {
-   "w": "dig into",
-   "pos": "phrasal verb",
-   "ipa": "/dɪɡ ˈɪntuː/",
-   "vi": "đào sâu, tìm hiểu kỹ",
-   "explain": "Phân tích một vấn đề thật chi tiết để hiểu tận gốc.",
-   "example": "Let's dig into the slow queries before we buy a bigger database.",
-   "exampleVi": "Mình đào sâu vào các query chậm trước khi mua database to hơn.",
+   "w": "trigger",
+   "pos": "noun",
+   "ipa": "/ˈtrɪɡər/",
+   "vi": "yếu tố kích hoạt",
+   "explain": "Sự việc châm ngòi cho sự cố, khác với nguyên nhân gốc nằm sâu bên dưới; cũng là động từ \"kích hoạt\".",
+   "example": "The upgrade was the trigger, not the root cause.",
+   "exampleVi": "Việc nâng cấp là yếu tố kích hoạt, chứ không phải nguyên nhân gốc.",
    "collocations": [
-    "dig into the logs",
-    "dig into the data",
-    "dig deeper into"
+    "the immediate trigger",
+    "trigger an alert",
+    "a common trigger"
    ]
   },
   {
-   "w": "the trigger, not the root cause",
-   "pos": "expression",
-   "ipa": "/ðə ˈtrɪɡər nɑːt ðə ruːt kɔːz/",
-   "vi": "yếu tố kích hoạt, chứ không phải nguyên nhân gốc",
-   "explain": "Phân biệt sự kiện châm ngòi cho sự cố với điểm yếu thật sự của hệ thống.",
-   "example": "The bad config push was the trigger, not the root cause; nothing validated it.",
-   "exampleVi": "Lần đẩy config sai là yếu tố kích hoạt, không phải nguyên nhân gốc; không có gì kiểm tra nó cả.",
+   "w": "stampede",
+   "pos": "noun",
+   "ipa": "/stæmˈpiːd/",
+   "vi": "cơn dồn dập (cache stampede)",
+   "explain": "Nghĩa gốc là đàn thú chạy tán loạn; \"cache stampede\" là khi rất nhiều request cùng miss cache và dồn xuống database.",
+   "example": "Every request missed the cache and went to Postgres, a classic stampede on our hottest products.",
+   "exampleVi": "Mọi request đều miss cache và đi thẳng xuống Postgres, đúng kiểu stampede kinh điển trên mấy sản phẩm hot nhất.",
    "collocations": [
-    "find the root cause",
-    "what triggered it"
+    "cache stampede",
+    "a classic stampede",
+    "prevent a stampede"
    ]
   },
   {
-   "w": "the harder we hit it",
-   "pos": "expression",
-   "ipa": "/ðə ˈhɑːrdər wi hɪt ɪt/",
-   "vi": "mình càng dội mạnh vào nó",
-   "explain": "Mô tả vòng lặp xấu: hệ thống càng yếu thì tải dồn vào càng nặng.",
-   "example": "The slower the API got, the more the clients retried, and the harder we hit it.",
-   "exampleVi": "API càng chậm thì client càng retry, và mình càng dội mạnh vào nó.",
+   "w": "cope",
+   "pos": "verb",
+   "ipa": "/koʊp/",
+   "vi": "chịu được, xoay xở được",
+   "explain": "\"Cope with something\" là đối phó được với áp lực, khó khăn; dùng cho cả người lẫn hệ thống.",
+   "example": "Still, the database copes with a cold cache after most deploys.",
+   "exampleVi": "Nhưng sau phần lớn các lần deploy, database vẫn chịu được cache lạnh mà.",
    "collocations": [
-    "the more ..., the harder ...",
-    "hit it hard"
+    "cope with the load",
+    "cope with stress",
+    "struggle to cope"
    ]
   },
   {
-   "w": "Hold on, though",
-   "pos": "expression",
-   "ipa": "/hoʊld ɑːn ðoʊ/",
-   "vi": "khoan đã",
-   "explain": "Ngắt lời để phản biện hoặc xem lại một kết luận vội.",
-   "example": "Hold on, though. If we remove the cache, who protects the database?",
-   "exampleVi": "Khoan đã. Nếu bỏ cache thì ai bảo vệ database?",
+   "w": "juggle",
+   "pos": "verb",
+   "ipa": "/ˈdʒʌɡəl/",
+   "vi": "xoay xở, tung hứng (nhiều thứ cùng lúc)",
+   "explain": "Nghĩa gốc là tung hứng bóng; nghĩa bóng là phải xử lý nhiều việc cùng lúc, tốn công.",
+   "example": "Past a few dozen active connections, Postgres spends its CPU juggling them.",
+   "exampleVi": "Quá vài chục connection đang chạy thì Postgres tốn CPU vào việc xoay xở giữa chúng.",
    "collocations": [
-    "hold on a second",
-    "wait, though"
-   ]
-  },
-  {
-   "w": "badly sized",
-   "pos": "adjective phrase",
-   "ipa": "/ˈbædli saɪzd/",
-   "vi": "kích thước cấu hình không hợp lý",
-   "explain": "Nói một pool, cluster hay tài nguyên được đặt quá lớn hoặc quá nhỏ so với nhu cầu.",
-   "example": "The thread pool was badly sized: two hundred threads on a two-core container.",
-   "exampleVi": "Thread pool cấu hình kích thước tệ: hai trăm thread trên một container hai core.",
-   "collocations": [
-    "right-sized",
-    "oversized pools"
-   ]
-  },
-  {
-   "w": "shrugs off",
-   "pos": "phrasal verb",
-   "ipa": "/ʃrʌɡz ɔːf/",
-   "vi": "xử lý nhẹ nhàng, không hề hấn gì",
-   "explain": "Chịu được một thứ mà không bị ảnh hưởng đáng kể.",
-   "example": "The new cluster shrugs off traffic that used to take the old one down.",
-   "exampleVi": "Cluster mới chịu nhẹ nhàng lượng traffic từng làm sập cluster cũ.",
-   "collocations": [
-    "shrug off the load",
-    "easily shrugs off",
-    "shrugged it off"
-   ]
-  },
-  {
-   "w": "contributing factors",
-   "pos": "noun phrase",
-   "ipa": "/kənˈtrɪbjuːtɪŋ ˈfæktərz/",
-   "vi": "các yếu tố góp phần",
-   "explain": "Những điều kiện cùng nhau làm sự cố xảy ra hoặc nặng hơn, ngoài nguyên nhân chính.",
-   "example": "The review listed three contributing factors, including a missing alert.",
-   "exampleVi": "Buổi review liệt kê ba yếu tố góp phần, trong đó có một alert bị thiếu.",
-   "collocations": [
-    "list the contributing factors",
-    "a key contributing factor",
-    "contributing factors to the outage"
-   ]
-  },
-  {
-   "w": "an owner and a date",
-   "pos": "noun phrase",
-   "ipa": "/ən ˈoʊnər ənd ə deɪt/",
-   "vi": "người phụ trách và hạn chót",
-   "explain": "Yêu cầu mỗi việc cần làm phải có người nhận và thời hạn rõ ràng.",
-   "example": "Every action item from the review needs an owner and a date.",
-   "exampleVi": "Mỗi việc cần làm sau buổi review đều cần người phụ trách và hạn chót.",
-   "collocations": [
-    "assign an owner",
-    "set a due date"
+    "juggle tasks",
+    "juggle priorities",
+    "juggle work and family"
    ]
   },
   {
@@ -265,13 +228,125 @@
    "pos": "verb",
    "ipa": "/ˈsɜːrkjəleɪt/",
    "vi": "gửi cho mọi người đọc",
-   "explain": "Chia sẻ một tài liệu cho nhiều người trong tổ chức.",
-   "example": "Please circulate the draft before Friday so people can comment.",
-   "exampleVi": "Bạn gửi bản nháp cho mọi người trước thứ Sáu để họ góp ý nhé.",
+   "explain": "Trong công việc là chuyển tài liệu cho cả nhóm xem; nghĩa khác là lưu thông (máu, không khí).",
+   "example": "I'll write up the summary and circulate it on Monday.",
+   "exampleVi": "Tôi sẽ viết bản tóm tắt và gửi cho mọi người vào thứ Hai.",
    "collocations": [
-    "circulate the summary",
-    "circulate a draft",
-    "widely circulated"
+    "circulate a document",
+    "circulate the notes",
+    "circulate for review"
+   ]
+  },
+  {
+   "w": "dig into",
+   "pos": "phrasal verb",
+   "ipa": "/dɪɡ ˈɪntuː/",
+   "vi": "đào sâu, tìm hiểu kỹ",
+   "explain": "Xem xét chi tiết một vấn đề để hiểu rõ; giọng thân mật, rất hay dùng khi debug.",
+   "example": "But an empty cache on its own shouldn't take us down, and that's what I want to dig into.",
+   "exampleVi": "Nhưng chỉ riêng một cache trống thì không nên làm sập hệ thống, và đó là chỗ tôi muốn đào sâu.",
+   "collocations": [
+    "dig into the logs",
+    "dig deeper",
+    "dig into the data"
+   ]
+  },
+  {
+   "w": "root cause",
+   "pos": "collocation",
+   "ipa": "/ruːt kɔːz/",
+   "vi": "nguyên nhân gốc",
+   "explain": "Nguyên nhân sâu xa, sửa được thì sự cố không lặp lại; \"root cause analysis\" (RCA) là phân tích nguyên nhân gốc.",
+   "example": "The upgrade was the trigger, not the root cause.",
+   "exampleVi": "Việc nâng cấp là yếu tố kích hoạt, chứ không phải nguyên nhân gốc.",
+   "collocations": [
+    "find the root cause",
+    "root cause analysis",
+    "the real root cause"
+   ]
+  },
+  {
+   "w": "walk us through",
+   "pos": "phrasal verb",
+   "ipa": "/wɔːk ʌs θruː/",
+   "vi": "kể lại từng bước cho mọi người",
+   "explain": "\"Walk someone through something\" là giải thích lần lượt từng bước; rất hay dùng trong review và họp.",
+   "example": "Khoa, walk us through what the product service did in those first minutes.",
+   "exampleVi": "Khoa, kể lại từng bước product service đã làm gì trong mấy phút đầu nhé.",
+   "collocations": [
+    "walk me through it",
+    "walk through the code",
+    "a quick walkthrough"
+   ]
+  },
+  {
+   "w": "hold on, though",
+   "pos": "expression",
+   "ipa": "/hoʊld ˈɑːn ðoʊ/",
+   "vi": "khoan đã",
+   "explain": "Dùng để ngắt nhẹ và nêu ý phản biện; \"though\" ở cuối làm câu mềm hơn.",
+   "example": "Hold on, though.",
+   "exampleVi": "Khoan đã.",
+   "collocations": [
+    "hold on a second",
+    "wait, though",
+    "hang on"
+   ]
+  },
+  {
+   "w": "shrugs off",
+   "pos": "phrasal verb",
+   "ipa": "/ʃrʌɡz ˈɔːf/",
+   "vi": "xử lý nhẹ nhàng, không hề hấn gì",
+   "explain": "\"Shrug off\" nghĩa gốc là nhún vai bỏ qua; dùng cho hệ thống chịu tải dễ dàng, hoặc người phớt lờ lời chỉ trích.",
+   "example": "Spread over a few minutes, that's something Postgres shrugs off.",
+   "exampleVi": "Rải ra trong vài phút thì Postgres xử lý nhẹ nhàng.",
+   "collocations": [
+    "shrug off criticism",
+    "shrug off the load",
+    "shrug it off"
+   ]
+  },
+  {
+   "w": "maxed out",
+   "pos": "collocation",
+   "ipa": "/mækst ˈaʊt/",
+   "vi": "kịch trần, dùng hết mức",
+   "explain": "Cách nói thân mật cho tài nguyên đã chạm giới hạn; cũng dùng cho thẻ tín dụng hết hạn mức.",
+   "example": "Database CPU was maxed out long before anyone got paged, and nothing watches it.",
+   "exampleVi": "CPU database đã kịch trần từ lâu trước khi có ai bị page, mà không có gì theo dõi nó cả.",
+   "collocations": [
+    "CPU maxed out",
+    "max out the pool",
+    "maxed-out credit card"
+   ]
+  },
+  {
+   "w": "contributing factors",
+   "pos": "collocation",
+   "ipa": "/kənˈtrɪbjətɪŋ ˈfæktərz/",
+   "vi": "các yếu tố góp phần",
+   "explain": "Thuật ngữ trong postmortem: những điều kiện làm sự cố xảy ra hoặc nặng hơn, không chỉ một nguyên nhân.",
+   "example": "So the contributing factors are a cold cache with no warm-up, oversized pools, and a slow alert.",
+   "exampleVi": "Vậy các yếu tố góp phần là cache lạnh mà không có bước warm-up, pool quá lớn, và alert chậm.",
+   "collocations": [
+    "a key contributing factor",
+    "identify contributing factors",
+    "main factors"
+   ]
+  },
+  {
+   "w": "write up",
+   "pos": "phrasal verb",
+   "ipa": "/raɪt ˈʌp/",
+   "vi": "viết lại thành văn bản",
+   "explain": "Soạn bản tóm tắt, báo cáo chính thức sau họp hay sự cố; danh từ là \"write-up\".",
+   "example": "I'll write up the summary and circulate it on Monday.",
+   "exampleVi": "Tôi sẽ viết bản tóm tắt và gửi cho mọi người vào thứ Hai.",
+   "collocations": [
+    "write up the notes",
+    "a short write-up",
+    "write it up"
    ]
   }
  ],

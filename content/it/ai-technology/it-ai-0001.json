@@ -113,129 +113,213 @@
  ],
  "vocab": [
   {
+   "w": "suggest",
+   "pos": "verb",
+   "ipa": "/səɡˈdʒest/",
+   "vi": "gợi ý, đề xuất",
+   "explain": "Dùng khi người hoặc công cụ đưa ra ý kiến để mình cân nhắc; theo sau là danh từ hoặc mệnh đề (suggest that…).",
+   "example": "Describe the cases in a comment, and it'll suggest code.",
+   "exampleVi": "Em mô tả các test case trong một comment, rồi nó sẽ gợi ý code.",
+   "collocations": [
+    "suggest a fix",
+    "suggest code",
+    "suggest that we wait"
+   ]
+  },
+  {
+   "w": "accept",
+   "pos": "verb",
+   "ipa": "/əkˈsept/",
+   "vi": "chấp nhận, accept (gợi ý của công cụ)",
+   "explain": "Trong IDE, 'accept a suggestion' là nhận đoạn code công cụ gợi ý; nghĩa chung là đồng ý nhận một thứ được đưa ra.",
+   "example": "So I can just accept the suggestions, right?",
+   "exampleVi": "Vậy em cứ accept các gợi ý là được, đúng không chị?",
+   "collocations": [
+    "accept a suggestion",
+    "accept an offer",
+    "accept the changes"
+   ]
+  },
+  {
+   "w": "pass",
+   "pos": "verb",
+   "ipa": "/pæs/",
+   "vi": "(test) chạy đạt, pass",
+   "explain": "Với test, 'pass' là chạy thành công, ngược lại là 'fail'; nghĩa thường gặp khác là 'đưa cho' hoặc 'đi qua'.",
+   "example": "Look, it wrote a test, and it passes!",
+   "exampleVi": "Chị xem, nó viết xong một test, mà pass luôn!",
+   "collocations": [
+    "the test passes",
+    "pass all the tests",
+    "pass the exam"
+   ]
+  },
+  {
+   "w": "review",
+   "pos": "verb",
+   "ipa": "/rɪˈvjuː/",
+   "vi": "xem xét, review (kiểm tra lại code)",
+   "explain": "Dân lập trình hay giữ nguyên 'review' khi nói về việc đọc và góp ý code của người khác; cũng dùng làm danh từ (a code review).",
+   "example": "So I still need to review it, like a colleague's code.",
+   "exampleVi": "Vậy em vẫn phải review nó, giống như review code của đồng nghiệp.",
+   "collocations": [
+    "review code",
+    "review a pull request",
+    "do a code review"
+   ]
+  },
+  {
+   "w": "paste",
+   "pos": "verb",
+   "ipa": "/peɪst/",
+   "vi": "dán (nội dung đã sao chép)",
+   "explain": "Đi cặp với 'copy'; 'paste something into…' là dán vào một chỗ nào đó.",
+   "example": "Never paste passwords or API keys into the chat.",
+   "exampleVi": "Tuyệt đối không dán password hay API key vào khung chat.",
+   "collocations": [
+    "copy and paste",
+    "paste it into the chat",
+    "paste a link"
+   ]
+  },
+  {
+   "w": "fake",
+   "pos": "adjective",
+   "ipa": "/feɪk/",
+   "vi": "giả, không thật",
+   "explain": "Dùng cho dữ liệu, giấy tờ, tin tức không thật; trong kiểm thử 'fake data' là dữ liệu tạo ra để test.",
+   "example": "Use fake data instead.",
+   "exampleVi": "Em dùng dữ liệu giả thay vào.",
+   "collocations": [
+    "fake data",
+    "a fake account",
+    "fake news"
+   ]
+  },
+  {
+   "w": "guidelines",
+   "pos": "noun",
+   "ipa": "/ˈɡaɪdlaɪnz/",
+   "vi": "hướng dẫn, quy định chung (guideline)",
+   "explain": "Thường dùng số nhiều, chỉ bộ nguyên tắc nên làm theo, mềm hơn 'rules'.",
+   "example": "Yes, check our AI guidelines on the wiki.",
+   "exampleVi": "Có, em xem guideline về AI của team trên wiki nhé.",
+   "collocations": [
+    "follow the guidelines",
+    "coding guidelines",
+    "team guidelines"
+   ]
+  },
+  {
+   "w": "mention",
+   "pos": "verb",
+   "ipa": "/ˈmenʃən/",
+   "vi": "nêu, ghi rõ, nhắc đến",
+   "explain": "Nghĩa là nói hoặc viết ra ngắn gọn; không dùng 'mention about' mà nói 'mention something'.",
+   "example": "For example, mention AI-generated code in pull requests.",
+   "exampleVi": "Ví dụ, phải ghi rõ trong pull request phần code nào do AI tạo ra.",
+   "collocations": [
+    "mention a problem",
+    "mention it in the PR",
+    "as I mentioned"
+   ]
+  },
+  {
    "w": "good at",
-   "pos": "adjective phrase",
+   "pos": "collocation",
    "ipa": "/ˈɡʊd æt/",
    "vi": "giỏi, làm tốt (việc gì)",
-   "explain": "Dùng để nói ai đó hoặc công cụ nào đó làm tốt một việc; theo sau là danh từ hoặc V-ing.",
-   "example": "This tool is good at finding typos, but not at grammar.",
-   "exampleVi": "Công cụ này bắt lỗi chính tả giỏi, nhưng ngữ pháp thì không.",
+   "explain": "Theo sau là danh từ hoặc V-ing: 'good at tests', 'good at writing'; trái nghĩa 'bad at'.",
+   "example": "It's good at tests.",
+   "exampleVi": "Nó viết test khá tốt.",
    "collocations": [
-    "good at writing tests",
-    "really good at",
-    "not very good at"
+    "good at testing",
+    "really good at it",
+    "bad at something"
    ]
   },
   {
    "w": "Not straight away",
-   "pos": "expression",
+   "pos": "response",
    "ipa": "/ˌnɑːt ˌstreɪt əˈweɪ/",
-   "vi": "Chưa được ngay đâu",
-   "explain": "Câu trả lời khi việc đó được làm, nhưng phải làm bước khác trước; \"straight away\" = ngay lập tức.",
-   "example": "Can I deploy it now? — Not straight away. Let's test it on staging first.",
-   "exampleVi": "Em deploy luôn được không? — Chưa được ngay đâu. Test trên staging trước đã.",
+   "vi": "chưa được ngay đâu",
+   "explain": "Câu trả lời ngắn để nói việc đó làm được nhưng chưa phải lúc này; 'straight away' = ngay lập tức.",
+   "example": "Not straight away.",
+   "exampleVi": "Chưa được đâu.",
    "collocations": [
     "do it straight away",
     "reply straight away",
-    "right away"
+    "not right away"
    ]
   },
   {
-   "w": "It looks fine, but",
+   "w": "look closely",
+   "pos": "collocation",
+   "ipa": "/ˌlʊk ˈkloʊsli/",
+   "vi": "nhìn kỹ, xem kỹ",
+   "explain": "Dùng khi nhắc ai đó chú ý chi tiết; 'take a closer look' là cách nói tương tự.",
+   "example": "It looks fine, but look closely.",
+   "exampleVi": "Nhìn thì ổn, nhưng em nhìn kỹ đi.",
+   "collocations": [
+    "look closely at the code",
+    "take a closer look",
+    "look more closely"
+   ]
+  },
+  {
+   "w": "What about",
    "pos": "sentence pattern",
-   "ipa": "/ɪt ˌlʊks ˈfaɪn bʌt/",
-   "vi": "Nhìn thì ổn, nhưng…",
-   "explain": "Cách nhắc nhẹ nhàng rằng bề ngoài ổn nhưng vẫn có vấn đề, rất hay dùng khi review code.",
-   "example": "It looks fine, but did you test it with an empty list?",
-   "exampleVi": "Nhìn thì ổn, nhưng em đã test với danh sách rỗng chưa?",
+   "ipa": "/ˈwʌt əˌbaʊt/",
+   "vi": "còn … thì sao?",
+   "explain": "Dùng để hỏi tiếp sang một trường hợp khác liên quan; theo sau là danh từ hoặc V-ing.",
+   "example": "What about customer data?",
+   "exampleVi": "Còn dữ liệu khách hàng thì sao chị?",
    "collocations": [
-    "look closely",
-    "Looks good to me",
-    "at first glance"
+    "What about tomorrow?",
+    "What about the tests?",
+    "What about using…?"
    ]
   },
   {
-   "w": "like a colleague's code",
-   "pos": "phrase",
-   "ipa": "/laɪk ə ˈkɑːliːɡz koʊd/",
-   "vi": "giống như code của đồng nghiệp",
-   "explain": "Ý nói phải review code do AI viết cẩn thận y như review code người khác viết, không tin ngay.",
-   "example": "Treat the generated SQL like a colleague's code and check every line.",
-   "exampleVi": "Hãy xem câu SQL do AI tạo như code của đồng nghiệp và kiểm tra từng dòng.",
+   "w": "clean up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌkliːn ˈʌp/",
+   "vi": "dọn dẹp, làm sạch (file, code)",
+   "explain": "Dùng cho dọn phòng và cả dọn code/file cho gọn, bỏ thứ thừa; tân ngữ có thể đứng giữa: 'clean it up'.",
+   "example": "I'll clean up that file right after lunch.",
+   "exampleVi": "Ăn trưa xong em dọn file đó ngay.",
    "collocations": [
-    "review someone's code",
-    "treat it like…",
-    "check every line"
+    "clean up the code",
+    "clean it up",
+    "clean up old branches"
    ]
   },
   {
-   "w": "API key",
-   "pos": "noun phrase",
-   "ipa": "/ˌeɪ piː ˈaɪ kiː/",
-   "vi": "khóa API (mã bí mật để gọi dịch vụ)",
-   "explain": "Một chuỗi bí mật dùng để xác thực khi gọi API; ai có nó là dùng được dịch vụ thay bạn.",
-   "example": "Someone pushed an API key to GitHub, so we had to change it right away.",
-   "exampleVi": "Có người đẩy một API key lên GitHub, nên tụi mình phải đổi nó ngay.",
+   "w": "Got it",
+   "pos": "response",
+   "ipa": "/ˈɡɑːt ɪt/",
+   "vi": "hiểu rồi, rõ rồi",
+   "explain": "Câu đáp thân mật xác nhận mình đã hiểu hướng dẫn; trang trọng hơn có 'Understood'.",
+   "example": "Got it.",
+   "exampleVi": "Em hiểu rồi.",
    "collocations": [
-    "leak an API key",
-    "rotate an API key",
-    "store an API key safely"
+    "Got it, thanks",
+    "Okay, got it",
+    "Understood"
    ]
   },
   {
-   "w": "Don't share those either",
-   "pos": "sentence",
-   "ipa": "/ˌdoʊnt ˈʃer ðoʊz ˈiːðər/",
-   "vi": "Mấy cái đó cũng đừng chia sẻ",
-   "explain": "\"either\" đứng cuối câu phủ định nghĩa là \"cũng không\"; dùng khi thêm một điều cấm nữa.",
-   "example": "Don't paste passwords here. And server addresses? Don't share those either.",
-   "exampleVi": "Đừng dán mật khẩu vào đây. Còn địa chỉ server á? Mấy cái đó cũng đừng chia sẻ.",
+   "w": "not sure about",
+   "pos": "collocation",
+   "ipa": "/ˌnɑːt ˈʃʊr əˌbaʊt/",
+   "vi": "không chắc về (điều gì)",
+   "explain": "Dùng khi còn phân vân; 'not sure if/whether…' khi theo sau là mệnh đề.",
+   "example": "And if you're not sure about something, just ask me.",
+   "exampleVi": "Còn chỗ nào không chắc thì em cứ hỏi chị.",
    "collocations": [
-    "me either",
-    "not that one either",
-    "don't share your password"
-   ]
-  },
-  {
-   "w": "use fake data instead",
-   "pos": "verb phrase",
-   "ipa": "/ˌjuːz ˌfeɪk ˈdeɪtə ɪnˈsted/",
-   "vi": "dùng dữ liệu giả thay vào",
-   "explain": "\"instead\" ở cuối câu nghĩa là dùng cái này thay cho cái vừa nói; \"fake data\" = dữ liệu giả để test.",
-   "example": "Real customer names aren't allowed in demos, so use fake data instead.",
-   "exampleVi": "Không được dùng tên khách hàng thật khi demo, nên dùng dữ liệu giả thay vào.",
-   "collocations": [
-    "generate fake data",
-    "use … instead",
-    "test data"
-   ]
-  },
-  {
-   "w": "right after lunch",
-   "pos": "phrase",
-   "ipa": "/ˌraɪt ˌæftər ˈlʌntʃ/",
-   "vi": "ngay sau bữa trưa",
-   "explain": "\"right\" trước \"after/before\" nhấn mạnh là ngay lập tức, không chần chừ.",
-   "example": "I'll send you the report right after lunch.",
-   "exampleVi": "Ngay sau bữa trưa tôi sẽ gửi bạn báo cáo.",
-   "collocations": [
-    "right after the meeting",
-    "right before lunch",
-    "right now"
-   ]
-  },
-  {
-   "w": "If you're not sure about something",
-   "pos": "sentence pattern",
-   "ipa": "/ɪf jʊr ˌnɑːt ˈʃʊr əˌbaʊt ˈsʌmθɪŋ/",
-   "vi": "Nếu có gì không chắc",
-   "explain": "Câu mở đầu lời khuyên hỏi lại người khác thay vì tự đoán; thường đi với \"just ask\".",
-   "example": "If you're not sure about something in the spec, just ask the product owner.",
-   "exampleVi": "Nếu có gì trong spec không chắc thì cứ hỏi product owner.",
-   "collocations": [
-    "just ask me",
-    "If in doubt, ask",
-    "not sure about the deadline"
+    "not sure about this",
+    "not sure if it works",
+    "just ask me"
    ]
   }
  ],

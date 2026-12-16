@@ -97,115 +97,185 @@
  ],
  "vocab": [
   {
-   "w": "I'd like a ticket to",
-   "pos": "phrase",
-   "ipa": "/aɪd ˈlaɪk ə ˈtɪkɪt tə/",
-   "vi": "cho tôi một vé đi",
-   "explain": "Câu mua vé tàu, xe ở quầy, theo sau là tên nơi đến.",
-   "example": "Hi, I'd like a ticket to Chicago for tomorrow morning.",
-   "exampleVi": "Chào chị, cho tôi một vé đi Chicago sáng mai.",
+   "w": "ticket",
+   "pos": "noun",
+   "ipa": "/ˈtɪkɪt/",
+   "vi": "vé",
+   "explain": "Dùng với 'to + nơi đến': a ticket to Boston.",
+   "example": "I'd like a ticket to Boston, please.",
+   "exampleVi": "Cho tôi một vé đi Boston.",
    "collocations": [
-    "I'd like a ticket to...",
-    "two tickets to",
-    "a ticket for tomorrow"
+    "a train ticket",
+    "buy a ticket",
+    "a ticket to"
    ]
   },
   {
-   "w": "One way or round trip",
-   "pos": "question phrase",
-   "ipa": "/ˌwʌn weɪ ɔːr ˌraʊnd ˈtrɪp/",
-   "vi": "một chiều hay khứ hồi",
-   "explain": "Câu nhân viên hỏi loại vé: chỉ đi, hay đi và về.",
-   "example": "Do you want one way or round trip for your flight?",
-   "exampleVi": "Bạn muốn vé một chiều hay khứ hồi cho chuyến bay?",
+   "w": "platform",
+   "pos": "noun",
+   "ipa": "/ˈplætfɔːrm/",
+   "vi": "sân ga, đường ray (nơi lên tàu)",
+   "explain": "Ở ga tàu, 'platform four' là sân ga số bốn; trong IT 'platform' là nền tảng.",
+   "example": "The next one's at nine fifteen, from platform four.",
+   "exampleVi": "Chuyến tiếp theo lúc chín giờ mười lăm, ở sân ga số bốn.",
    "collocations": [
-    "a one-way ticket",
+    "platform four",
+    "on the platform",
+    "wrong platform"
+   ]
+  },
+  {
+   "w": "seat",
+   "pos": "noun",
+   "ipa": "/siːt/",
+   "vi": "ghế ngồi, chỗ ngồi",
+   "explain": "Dùng cho chỗ ngồi trên tàu, xe, máy bay, rạp; 'window seat' là ghế cạnh cửa sổ.",
+   "example": "Can I get a seat by the window?",
+   "exampleVi": "Cho tôi ghế cạnh cửa sổ được không?",
+   "collocations": [
+    "window seat",
+    "aisle seat",
+    "book a seat"
+   ]
+  },
+  {
+   "w": "trip",
+   "pos": "noun",
+   "ipa": "/trɪp/",
+   "vi": "chuyến đi",
+   "explain": "Chỉ một chuyến đi cụ thể (đi rồi về); 'travel' thường là việc đi lại nói chung.",
+   "example": "How long does the trip take?",
+   "exampleVi": "Chuyến đi mất bao lâu?",
+   "collocations": [
+    "a short trip",
+    "a business trip",
+    "a round trip"
+   ]
+  },
+  {
+   "w": "machine",
+   "pos": "noun",
+   "ipa": "/məˈʃiːn/",
+   "vi": "máy (quẹt thẻ)",
+   "explain": "Ở quầy thu ngân, 'the machine' thường là máy quẹt/đọc thẻ.",
+   "example": "Please put your card in the machine.",
+   "exampleVi": "Anh vui lòng đưa thẻ vào máy.",
+   "collocations": [
+    "card machine",
+    "ticket machine",
+    "coffee machine"
+   ]
+  },
+  {
+   "w": "usually",
+   "pos": "adverb",
+   "ipa": "/ˈjuːʒuəli/",
+   "vi": "thường thường",
+   "explain": "Trạng từ tần suất, đứng trước động từ thường hoặc sau 'be'.",
+   "example": "Is the train usually on time?",
+   "exampleVi": "Tàu có thường chạy đúng giờ không?",
+   "collocations": [
+    "usually late",
+    "usually busy",
+    "I usually take the train"
+   ]
+  },
+  {
+   "w": "round trip",
+   "pos": "collocation",
+   "ipa": "/ˌraʊnd ˈtrɪp/",
+   "vi": "khứ hồi (đi và về)",
+   "explain": "Tiếng Mỹ dùng 'round trip', vé một chiều là 'one way'; tiếng Anh-Anh nói 'return'.",
+   "example": "One way or round trip?",
+   "exampleVi": "Vé một chiều hay khứ hồi?",
+   "collocations": [
     "a round-trip ticket",
-    "a return ticket"
+    "one way",
+    "return ticket"
    ]
   },
   {
    "w": "coming back",
    "pos": "phrasal verb",
-   "ipa": "/ˈkʌmɪŋ ˈbæk/",
+   "ipa": "/ˌkʌmɪŋ ˈbæk/",
    "vi": "quay về",
-   "explain": "Dùng \"I'm coming back on...\" (hiện tại tiếp diễn) để nói kế hoạch quay về đã định.",
-   "example": "My brother is coming back from Japan next week.",
-   "exampleVi": "Tuần sau anh trai mình từ Nhật về.",
+   "explain": "Dùng thì hiện tại tiếp diễn 'I'm coming back' để nói kế hoạch đã định.",
+   "example": "I'm coming back on Sunday.",
+   "exampleVi": "Tôi sẽ quay về vào Chủ nhật.",
    "collocations": [
     "come back home",
-    "I'm coming back on...",
-    "come back later"
+    "come back later",
+    "come back on Monday"
    ]
   },
   {
    "w": "That works for me",
-   "pos": "expression",
+   "pos": "response",
    "ipa": "/ðæt ˈwɜːrks fər miː/",
-   "vi": "(giờ đó) được với tôi",
-   "explain": "Đồng ý vì thời gian hay kế hoạch phù hợp với mình.",
-   "example": "Lunch at twelve? That works for me.",
-   "exampleVi": "Ăn trưa lúc mười hai giờ à? Mình được.",
+   "vi": "(giờ/kế hoạch) đó được với tôi",
+   "explain": "Câu đồng ý tự nhiên khi ai đó đề xuất thời gian hoặc kế hoạch.",
+   "example": "That works for me.",
+   "exampleVi": "Giờ đó được đấy.",
    "collocations": [
-    "That works for me.",
-    "Does Monday work for you?",
-    "works for everyone"
-   ]
-  },
-  {
-   "w": "a seat by the window",
-   "pos": "noun phrase",
-   "ipa": "/ə ˈsiːt baɪ ðə ˈwɪndoʊ/",
-   "vi": "ghế cạnh cửa sổ",
-   "explain": "Cách xin chỗ ngồi gần cửa sổ trên tàu, máy bay hay ở nhà hàng.",
-   "example": "On long flights, I always ask for a seat by the window.",
-   "exampleVi": "Đi chuyến bay dài, mình luôn xin ghế cạnh cửa sổ.",
-   "collocations": [
-    "a window seat",
-    "an aisle seat",
-    "a seat by the door"
+    "Works for me",
+    "Does that work for you?",
+    "That doesn't work for me"
    ]
   },
   {
    "w": "How long does the trip take",
-   "pos": "question phrase",
-   "ipa": "/haʊ ˈlɔːŋ dʌz ðə ˈtrɪp teɪk/",
-   "vi": "chuyến đi mất bao lâu",
-   "explain": "Hỏi thời gian đi đường theo mẫu \"How long does ... take?\".",
-   "example": "How long does the trip take by bus?",
-   "exampleVi": "Đi bằng xe buýt thì mất bao lâu?",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ ˈlɔːŋ dʌz ðə ˈtrɪp ˈteɪk/",
+   "vi": "mất bao lâu",
+   "explain": "Mẫu câu hỏi thời gian cần cho một việc; trong bài là 'How long does the trip take?'.",
+   "example": "How long does the trip take?",
+   "exampleVi": "Chuyến đi mất bao lâu?",
    "collocations": [
     "How long does it take?",
-    "take two hours",
-    "a long trip"
+    "It takes two hours",
+    "take about an hour"
+   ]
+  },
+  {
+   "w": "That will be",
+   "pos": "sentence pattern",
+   "ipa": "/ðæt wɪl ˈbiː/",
+   "vi": "tổng cộng là (số tiền)",
+   "explain": "Câu nhân viên bán hàng dùng để báo số tiền phải trả.",
+   "example": "That will be forty-five dollars.",
+   "exampleVi": "Tổng cộng là bốn mươi lăm đô la.",
+   "collocations": [
+    "That'll be ten dollars",
+    "That comes to",
+    "How much is that?"
    ]
   },
   {
    "w": "pay by card",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/ˌpeɪ baɪ ˈkɑːrd/",
    "vi": "trả bằng thẻ",
-   "explain": "Hỏi hoặc nói cách thanh toán bằng thẻ ngân hàng.",
-   "example": "Sorry, we don't take cash. You can only pay by card.",
-   "exampleVi": "Xin lỗi, chúng tôi không nhận tiền mặt. Anh chỉ trả bằng thẻ được thôi.",
+   "explain": "Dùng 'by card' nhưng 'in cash' (trả tiền mặt).",
+   "example": "Can I pay by card?",
+   "exampleVi": "Tôi trả bằng thẻ được không?",
    "collocations": [
-    "pay by card",
     "pay in cash",
-    "Can I pay by card?"
+    "pay by credit card",
+    "pay online"
    ]
   },
   {
    "w": "on time",
-   "pos": "prepositional phrase",
+   "pos": "collocation",
    "ipa": "/ɑːn ˈtaɪm/",
    "vi": "đúng giờ",
-   "explain": "Không sớm cũng không muộn so với lịch.",
-   "example": "The bus is never on time when it rains.",
-   "exampleVi": "Trời mưa là xe buýt không bao giờ đúng giờ.",
+   "explain": "'On time' là đúng giờ đã định; 'in time' là kịp lúc.",
+   "example": "Is the train usually on time?",
+   "exampleVi": "Tàu có thường chạy đúng giờ không?",
    "collocations": [
+    "arrive on time",
     "be on time",
-    "right on time",
-    "arrive on time"
+    "right on time"
    ]
   },
   {
@@ -213,13 +283,13 @@
    "pos": "expression",
    "ipa": "/hæv ə ˌnaɪs ˈtrɪp/",
    "vi": "chúc đi vui vẻ",
-   "explain": "Câu chúc người sắp đi xa.",
-   "example": "Have a nice trip, and send me some photos!",
-   "exampleVi": "Đi vui vẻ nhé, nhớ gửi ảnh cho mình!",
+   "explain": "Lời chúc người sắp đi xa; tương tự 'Have a good trip', 'Safe travels'.",
+   "example": "Have a nice trip!",
+   "exampleVi": "Chúc anh đi vui vẻ!",
    "collocations": [
-    "Have a nice trip!",
-    "Have a safe trip!",
-    "Enjoy your trip!"
+    "Have a good trip",
+    "Safe travels",
+    "Have a nice day"
    ]
   }
  ],

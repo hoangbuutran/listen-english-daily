@@ -125,143 +125,213 @@
  ],
  "vocab": [
   {
-   "w": "second pair of eyes",
-   "pos": "noun phrase",
-   "ipa": "/ˈsekənd per əv ˈaɪz/",
-   "vi": "một người khác xem lại giúp",
-   "explain": "Nhờ thêm một người kiểm tra để phát hiện điều mình có thể bỏ sót.",
-   "example": "Before I run this script on production, I'd like a second pair of eyes on it.",
-   "exampleVi": "Trước khi chạy script này trên production, mình muốn có thêm một người xem lại giúp.",
+   "w": "instant",
+   "pos": "adjective",
+   "ipa": "/ˈɪnstənt/",
+   "vi": "diễn ra ngay lập tức",
+   "explain": "Ở đây là thao tác chỉ đổi metadata nên không tốn thời gian; cũng gặp trong \"instant noodles\", \"instant message\".",
+   "example": "On its own, a rename is instant in Postgres.",
+   "exampleVi": "Riêng việc đổi tên thì Postgres làm ngay lập tức.",
    "collocations": [
-    "get a second pair of eyes",
-    "need a second pair of eyes",
-    "a second pair of eyes on the PR"
-   ]
-  },
-  {
-   "w": "expand and contract",
-   "pos": "noun phrase",
-   "ipa": "/ɪkˈspænd ən kənˈtrækt/",
-   "vi": "mở rộng rồi thu gọn (cách thay đổi schema an toàn)",
-   "explain": "Cách thay đổi schema qua nhiều bước: thêm cái mới, chuyển dần sang, rồi mới bỏ cái cũ.",
-   "example": "We used expand and contract to change the table without any downtime.",
-   "exampleVi": "Tụi mình dùng cách expand and contract để thay đổi bảng mà không có downtime.",
-   "collocations": [
-    "the expand and contract pattern",
-    "an expand and contract migration",
-    "follow expand and contract"
-   ]
-  },
-  {
-   "w": "side by side",
-   "pos": "adverb phrase",
-   "ipa": "/ˌsaɪd baɪ ˈsaɪd/",
-   "vi": "song song, cạnh nhau",
-   "explain": "Hai thứ cùng tồn tại hoặc cùng chạy một lúc.",
-   "example": "During the rollout, the old and new versions run side by side.",
-   "exampleVi": "Trong lúc rollout, bản cũ và bản mới chạy song song với nhau.",
-   "collocations": [
-    "run side by side",
-    "work side by side",
-    "compare side by side"
+    "almost instant",
+    "instant feedback",
+    "instant access"
    ]
   },
   {
    "w": "backfill",
    "pos": "verb",
    "ipa": "/ˈbækfɪl/",
-   "vi": "điền bù dữ liệu cho các dòng cũ",
-   "explain": "Cập nhật dữ liệu đã có sẵn để chúng phù hợp với cột hoặc định dạng mới.",
-   "example": "We need to backfill the country code for all existing users.",
-   "exampleVi": "Tụi mình cần điền bù mã quốc gia cho tất cả người dùng hiện có.",
+   "vi": "backfill, điền dữ liệu cho các dòng cũ",
+   "explain": "Chạy job cập nhật cột mới cho dữ liệu đã có sẵn; dev Việt thường giữ nguyên từ này.",
+   "example": "You backfill them in a separate job, in small batches, say ten thousand rows at a time.",
+   "exampleVi": "Em backfill chúng bằng một job riêng, chia thành từng lô nhỏ, ví dụ mỗi lần mười nghìn dòng.",
    "collocations": [
     "backfill the data",
-    "a backfill job",
-    "backfill in batches"
-   ]
-  },
-  {
-   "w": "in small batches",
-   "pos": "adverb phrase",
-   "ipa": "/ɪn smɑːl ˈbætʃɪz/",
-   "vi": "theo từng lô nhỏ",
-   "explain": "Chia công việc lớn thành nhiều phần nhỏ để xử lý lần lượt.",
-   "example": "The job sends the newsletter in small batches to avoid hitting the rate limit.",
-   "exampleVi": "Job đó gửi bản tin theo từng lô nhỏ để không chạm giới hạn tốc độ.",
-   "collocations": [
-    "process in small batches",
-    "delete in small batches",
-    "work in batches"
-   ]
-  },
-  {
-   "w": "queue up",
-   "pos": "phrasal verb",
-   "ipa": "/kjuː ˈʌp/",
-   "vi": "xếp hàng chờ",
-   "explain": "Các yêu cầu phải đứng chờ lần lượt vì chưa được xử lý.",
-   "example": "When the database is slow, requests queue up and the API times out.",
-   "exampleVi": "Khi database chậm, request xếp hàng chờ và API bị timeout.",
-   "collocations": [
-    "requests queue up",
-    "queue up behind",
-    "jobs start to queue up"
-   ]
-  },
-  {
-   "w": "way around",
-   "pos": "noun phrase",
-   "ipa": "/ˈweɪ əˈraʊnd/",
-   "vi": "cách để tránh/vượt qua (một vấn đề)",
-   "explain": "Một cách khác để giải quyết hoặc né một trở ngại.",
-   "example": "Is there a way around the rate limit for internal tools?",
-   "exampleVi": "Có cách nào tránh giới hạn tốc độ cho các công cụ nội bộ không?",
-   "collocations": [
-    "find a way around",
-    "there's no way around it",
-    "a way around the problem"
+    "run a backfill",
+    "backfill job"
    ]
   },
   {
    "w": "constraint",
    "pos": "noun",
    "ipa": "/kənˈstreɪnt/",
-   "vi": "ràng buộc (trong database)",
-   "explain": "Quy tắc mà database bắt dữ liệu phải tuân theo, ví dụ không được null hay phải duy nhất.",
-   "example": "A unique constraint stops two accounts from using the same email.",
-   "exampleVi": "Một ràng buộc unique ngăn hai tài khoản dùng chung một email.",
+   "vi": "constraint, ràng buộc dữ liệu",
+   "explain": "Quy tắc database bắt dữ liệu phải tuân theo (not null, unique, check); nghĩa chung là hạn chế.",
+   "example": "Can I just add that constraint?",
+   "exampleVi": "Em thêm constraint đó luôn được không?",
    "collocations": [
+    "check constraint",
     "add a constraint",
-    "a check constraint",
-    "violate a constraint"
+    "time constraints"
+   ]
+  },
+  {
+   "w": "exclusive",
+   "pos": "adjective",
+   "ipa": "/ɪkˈskluːsɪv/",
+   "vi": "độc quyền (khóa chặn mọi truy cập khác)",
+   "explain": "\"Exclusive lock\" chặn mọi đọc ghi khác; nghĩa thường là độc quyền, dành riêng.",
+   "example": "Setting not null directly scans the whole table while holding an exclusive lock, so every read and write has to queue up behind it.",
+   "exampleVi": "Set not null trực tiếp sẽ quét toàn bộ bảng trong khi giữ khóa độc quyền, nên mọi lệnh đọc và ghi đều phải xếp hàng chờ phía sau.",
+   "collocations": [
+    "exclusive lock",
+    "exclusive access",
+    "mutually exclusive"
+   ]
+  },
+  {
+   "w": "outage",
+   "pos": "noun",
+   "ipa": "/ˈaʊtɪdʒ/",
+   "vi": "sự cố ngừng dịch vụ, sập",
+   "explain": "Thời gian hệ thống không dùng được; nghĩa đời thường là cúp điện (power outage).",
+   "example": "On sixty million rows, that's an outage.",
+   "exampleVi": "Với sáu mươi triệu dòng thì coi như sập dịch vụ.",
+   "collocations": [
+    "cause an outage",
+    "power outage",
+    "a short outage"
+   ]
+  },
+  {
+   "w": "validate",
+   "pos": "verb",
+   "ipa": "/ˈvælɪdeɪt/",
+   "vi": "validate, kiểm tra tính hợp lệ",
+   "explain": "Trong Postgres là kiểm tra dữ liệu cũ có thỏa constraint; nói chung là xác nhận dữ liệu đúng.",
+   "example": "Then validate it separately.",
+   "exampleVi": "Sau đó validate riêng.",
+   "collocations": [
+    "validate the input",
+    "validate a constraint",
+    "validate data"
+   ]
+  },
+  {
+   "w": "incident",
+   "pos": "noun",
+   "ipa": "/ˈɪnsɪdənt/",
+   "vi": "incident, sự cố (ảnh hưởng người dùng)",
+   "explain": "Trong vận hành là sự cố nghiêm trọng phải xử lý khẩn; nặng hơn \"a bug\" hay \"an issue\".",
+   "example": "A frozen shipments table at midnight is an incident.",
+   "exampleVi": "Còn bảng shipments bị đứng lúc nửa đêm là một sự cố thực sự.",
+   "collocations": [
+    "declare an incident",
+    "incident report",
+    "minor incident"
+   ]
+  },
+  {
+   "w": "a second pair of eyes",
+   "pos": "idiom",
+   "ipa": "/ə ˈsekənd ˌper əv ˈaɪz/",
+   "vi": "thêm một người xem giúp",
+   "explain": "Cách lịch sự nhờ đồng nghiệp xem lại code, tài liệu để bắt lỗi mình bỏ sót.",
+   "example": "Emma, could I get a second pair of eyes on my migration before tonight?",
+   "exampleVi": "Chị Emma, chị xem giúp em migration này trước tối nay được không ạ?",
+   "collocations": [
+    "a second pair of eyes",
+    "a fresh pair of eyes",
+    "get another look"
+   ]
+  },
+  {
+   "w": "I hadn't thought about",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ ˈhædənt ˈθɔːt əˌbaʊt/",
+   "vi": "mình chưa nghĩ tới…",
+   "explain": "Thừa nhận nhẹ nhàng khi người khác chỉ ra điểm mình bỏ sót.",
+   "example": "Right, I hadn't thought about the rolling deploy.",
+   "exampleVi": "Đúng rồi, em chưa nghĩ tới rolling deploy.",
+   "collocations": [
+    "I hadn't thought about that",
+    "I didn't think of that",
+    "good point"
+   ]
+  },
+  {
+   "w": "side by side",
+   "pos": "phrase",
+   "ipa": "/ˌsaɪd baɪ ˈsaɪd/",
+   "vi": "song song, cạnh nhau",
+   "explain": "Hai thứ cùng tồn tại hoặc chạy cùng lúc; cũng dùng khi so sánh hai bản cạnh nhau.",
+   "example": "Nothing reads the new one yet, so old and new code can run side by side.",
+   "exampleVi": "Chưa có gì đọc cột mới, nên code cũ và mới có thể chạy song song.",
+   "collocations": [
+    "run side by side",
+    "compare side by side",
+    "work side by side"
+   ]
+  },
+  {
+   "w": "for ages",
+   "pos": "phrase",
+   "ipa": "/fər ˈeɪdʒɪz/",
+   "vi": "rất lâu",
+   "explain": "Cách nói thân mật, phóng đại cho \"a very long time\".",
+   "example": "One giant update would lock rows for ages and leave the replicas far behind.",
+   "exampleVi": "Một lệnh update khổng lồ sẽ khóa các dòng rất lâu và làm replica bị tụt lại xa.",
+   "collocations": [
+    "wait for ages",
+    "take ages",
+    "haven't seen you for ages"
+   ]
+  },
+  {
+   "w": "queue up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌkjuː ˈʌp/",
+   "vi": "xếp hàng chờ",
+   "explain": "Các request, job phải đợi lần lượt; cũng dùng cho người xếp hàng.",
+   "example": "Setting not null directly scans the whole table while holding an exclusive lock, so every read and write has to queue up behind it.",
+   "exampleVi": "Set not null trực tiếp sẽ quét toàn bộ bảng trong khi giữ khóa độc quyền, nên mọi lệnh đọc và ghi đều phải xếp hàng chờ phía sau.",
+   "collocations": [
+    "queue up behind",
+    "requests queue up",
+    "queue up jobs"
+   ]
+  },
+  {
+   "w": "a way around",
+   "pos": "phrase",
+   "ipa": "/ə ˈweɪ əˌraʊnd/",
+   "vi": "cách tránh, cách lách (vấn đề)",
+   "explain": "\"Is there a way around that?\" hỏi có giải pháp né được hạn chế hay không; gần nghĩa \"workaround\".",
+   "example": "Is there a way around that?",
+   "exampleVi": "Có cách nào tránh được không chị?",
+   "collocations": [
+    "find a way around",
+    "no way around it",
+    "workaround"
    ]
   },
   {
    "w": "fails fast",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/feɪlz ˈfæst/",
-   "vi": "báo lỗi ngay, thất bại sớm",
-   "explain": "Dừng lại và báo lỗi ngay khi có vấn đề, thay vì chờ lâu hay làm hỏng thêm.",
-   "example": "If the config is missing, the service fails fast at startup.",
-   "exampleVi": "Nếu thiếu config, service sẽ báo lỗi ngay lúc khởi động.",
+   "vi": "fail nhanh, báo lỗi sớm thay vì treo",
+   "explain": "Nguyên tắc \"fail fast\": lỗi ngay để xử lý, tốt hơn là chờ lâu rồi làm tắc hệ thống.",
+   "example": "So with the timeout, the migration fails fast instead of freezing the table, and we simply retry later.",
+   "exampleVi": "Vậy là có timeout thì migration sẽ fail nhanh thay vì làm đứng cả bảng, rồi mình chỉ việc thử lại sau.",
    "collocations": [
     "fail fast",
-    "designed to fail fast",
-    "fail fast and retry"
+    "fail-fast approach",
+    "fail early"
    ]
   },
   {
-   "w": "rollback",
-   "pos": "noun",
-   "ipa": "/ˈroʊlbæk/",
-   "vi": "việc quay lại phiên bản trước",
-   "explain": "Hành động đưa hệ thống trở về trạng thái hoặc phiên bản trước đó khi có lỗi.",
-   "example": "The rollback took less than two minutes, so few users noticed.",
-   "exampleVi": "Việc rollback mất chưa tới hai phút, nên ít người dùng nhận ra.",
+   "w": "That's the idea",
+   "pos": "response",
+   "ipa": "/ˌðæts ði aɪˈdiːə/",
+   "vi": "đúng vậy, ý là thế",
+   "explain": "Xác nhận người kia đã hiểu đúng mục đích của mình.",
+   "example": "That's the idea.",
+   "exampleVi": "Đúng vậy.",
    "collocations": [
-    "a quick rollback",
-    "rollback plan",
-    "rollback steps"
+    "that's the idea",
+    "that's the plan",
+    "exactly"
    ]
   }
  ],

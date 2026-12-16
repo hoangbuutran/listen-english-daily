@@ -97,129 +97,185 @@
  ],
  "vocab": [
   {
-   "w": "I'd like to send",
-   "pos": "phrase",
-   "ipa": "/aɪd ˈlaɪk tə ˈsend/",
-   "vi": "tôi muốn gửi",
-   "explain": "Ở quầy dịch vụ, \"I'd like to...\" lịch sự và tự nhiên hơn \"I want to...\".",
-   "example": "I'd like to send this letter to Australia.",
-   "exampleVi": "Tôi muốn gửi lá thư này đi Úc.",
+   "w": "package",
+   "pos": "noun",
+   "ipa": "/ˈpækɪdʒ/",
+   "vi": "gói hàng, bưu kiện",
+   "explain": "Tiếng Mỹ hay dùng 'package', tiếng Anh-Anh dùng 'parcel'.",
+   "example": "I'd like to send this package to Canada, please.",
+   "exampleVi": "Tôi muốn gửi gói hàng này đi Canada.",
    "collocations": [
-    "I'd like to send...",
-    "I'd like to buy...",
-    "send a package"
+    "send a package",
+    "receive a package",
+    "parcel"
    ]
   },
   {
-   "w": "by airmail",
-   "pos": "prepositional phrase",
-   "ipa": "/baɪ ˈermeɪl/",
-   "vi": "bằng đường hàng không",
-   "explain": "Gửi thư, hàng bằng máy bay, nhanh nhưng đắt hơn.",
-   "example": "Send it by airmail. It's much faster.",
-   "exampleVi": "Gửi đường hàng không đi. Nhanh hơn nhiều.",
+   "w": "scale",
+   "pos": "noun",
+   "ipa": "/skeɪl/",
+   "vi": "cái cân",
+   "explain": "Dụng cụ cân; 'scale' còn có nghĩa là quy mô.",
+   "example": "Let me put it on the scale.",
+   "exampleVi": "Để tôi đặt lên cân.",
+   "collocations": [
+    "on the scale",
+    "a kitchen scale",
+    "weigh"
+   ]
+  },
+  {
+   "w": "airmail",
+   "pos": "noun",
+   "ipa": "/ˈermeɪl/",
+   "vi": "đường hàng không (bưu chính)",
+   "explain": "Dùng 'by airmail' để nói gửi bằng máy bay, nhanh nhưng đắt hơn.",
+   "example": "How much is it by airmail?",
+   "exampleVi": "Gửi đường hàng không thì bao nhiêu tiền ạ?",
    "collocations": [
     "by airmail",
-    "by sea",
+    "by regular mail",
     "by express mail"
    ]
   },
   {
+   "w": "address",
+   "pos": "noun",
+   "ipa": "/ˈædres/",
+   "vi": "địa chỉ",
+   "explain": "Tiếng Mỹ thường nhấn âm đầu /ˈædres/; động từ 'address' là giải quyết, phát biểu.",
+   "example": "Please write the address on this form.",
+   "exampleVi": "Anh vui lòng ghi địa chỉ vào mẫu này.",
+   "collocations": [
+    "write the address",
+    "home address",
+    "email address"
+   ]
+  },
+  {
+   "w": "stamps",
+   "pos": "noun",
+   "ipa": "/stæmps/",
+   "vi": "tem thư",
+   "explain": "Dán lên thư hoặc bưu thiếp; 'a stamp' là một con tem.",
+   "example": "Could I also get five stamps for postcards?",
+   "exampleVi": "Cho tôi mua thêm năm con tem dán bưu thiếp được không?",
+   "collocations": [
+    "buy stamps",
+    "a stamp for a postcard",
+    "put a stamp on"
+   ]
+  },
+  {
+   "w": "receipt",
+   "pos": "noun",
+   "ipa": "/rɪˈsiːt/",
+   "vi": "biên lai, hóa đơn",
+   "explain": "Chữ 'p' không phát âm; giấy xác nhận đã thanh toán.",
+   "example": "Here's your receipt with the tracking number.",
+   "exampleVi": "Đây là biên lai của anh, có mã vận đơn.",
+   "collocations": [
+    "keep the receipt",
+    "a receipt for",
+    "print a receipt"
+   ]
+  },
+  {
+   "w": "I'd like to send",
+   "pos": "sentence pattern",
+   "ipa": "/aɪd ˈlaɪk tə ˈsend/",
+   "vi": "tôi muốn gửi",
+   "explain": "I'd like to + động từ: cách nói lịch sự khi yêu cầu dịch vụ.",
+   "example": "I'd like to send this package to Canada, please.",
+   "exampleVi": "Tôi muốn gửi gói hàng này đi Canada.",
+   "collocations": [
+    "I'd like to buy",
+    "I'd like to pay",
+    "send it to"
+   ]
+  },
+  {
    "w": "regular mail",
-   "pos": "noun phrase",
-   "ipa": "/ˈreɡjələr ˈmeɪl/",
-   "vi": "gửi thường",
-   "explain": "Cách gửi rẻ nhưng chậm.",
-   "example": "Regular mail is cheap, but it can take weeks.",
-   "exampleVi": "Gửi thường thì rẻ, nhưng có thể mất vài tuần.",
+   "pos": "collocation",
+   "ipa": "/ˌreɡjələr ˈmeɪl/",
+   "vi": "gửi thường (đường bộ/biển)",
+   "explain": "Dịch vụ rẻ hơn nhưng chậm hơn airmail hay express.",
+   "example": "And by regular mail?",
+   "exampleVi": "Còn gửi bằng đường thường thì sao?",
    "collocations": [
     "by regular mail",
     "express mail",
-    "snail mail"
+    "airmail"
+   ]
+  },
+  {
+   "w": "it takes about",
+   "pos": "sentence pattern",
+   "ipa": "/ɪt ˈteɪks əˌbaʊt/",
+   "vi": "mất khoảng (thời gian)",
+   "explain": "It takes + khoảng thời gian: nói việc gì mất bao lâu.",
+   "example": "It's thirty-five dollars, and it takes about five days.",
+   "exampleVi": "Ba mươi lăm đô la, và mất khoảng năm ngày.",
+   "collocations": [
+    "it takes about a week",
+    "it takes two hours",
+    "How long does it take?"
    ]
   },
   {
    "w": "That's too slow",
-   "pos": "expression",
+   "pos": "response",
    "ipa": "/ðæts ˌtuː ˈsloʊ/",
    "vi": "chậm quá",
-   "explain": "Phản ứng khi thấy thời gian quá lâu; mẫu \"That's too ...\".",
-   "example": "Ten days for delivery? That's too slow for me.",
-   "exampleVi": "Mười ngày mới giao à? Chậm quá với mình.",
+   "explain": "'Too + tính từ' diễn tả mức độ quá, không chấp nhận được.",
+   "example": "That's too slow.",
+   "exampleVi": "Chậm quá.",
    "collocations": [
-    "too slow",
     "too expensive",
-    "That's too far."
-   ]
-  },
-  {
-   "w": "I'll take the faster one",
-   "pos": "phrase",
-   "ipa": "/aɪl ˈteɪk ðə ˈfæstər wʌn/",
-   "vi": "tôi chọn cái nhanh hơn",
-   "explain": "Mẫu \"I'll take the ... one\" để chọn một trong hai lựa chọn.",
-   "example": "The bus or the train? I'll take the faster one.",
-   "exampleVi": "Xe buýt hay tàu? Mình chọn cái nào nhanh hơn.",
-   "collocations": [
-    "I'll take the cheaper one",
-    "the faster one",
-    "I'll take it."
+    "too late",
+    "too far"
    ]
   },
   {
    "w": "top left corner",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˌtɑːp left ˈkɔːrnər/",
    "vi": "góc trên bên trái",
-   "explain": "Vị trí ở góc trên, phía bên trái của tờ giấy hay màn hình.",
-   "example": "Click the button in the top left corner of the screen.",
-   "exampleVi": "Bấm vào nút ở góc trên bên trái màn hình.",
+   "explain": "Cách chỉ vị trí trên giấy, màn hình: top/bottom + left/right + corner.",
+   "example": "Put yours in the top left corner.",
+   "exampleVi": "Anh ghi địa chỉ của anh ở góc trên bên trái.",
    "collocations": [
-    "in the top left corner",
-    "the bottom right corner",
-    "around the corner"
-   ]
-  },
-  {
-   "w": "Could I also get",
-   "pos": "phrase",
-   "ipa": "/kʊd aɪ ˈɔːlsoʊ ˈɡet/",
-   "vi": "cho tôi lấy thêm ... được không",
-   "explain": "Cách xin thêm một thứ lịch sự, tự nhiên.",
-   "example": "Could I also get a bottle of water, please?",
-   "exampleVi": "Cho tôi thêm một chai nước nhé?",
-   "collocations": [
-    "Could I get...?",
-    "Can I also have...?",
-    "I'd also like..."
+    "bottom right corner",
+    "in the corner",
+    "top of the page"
    ]
   },
   {
    "w": "pay in cash or by card",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/ˌpeɪ ɪn ˈkæʃ ɔːr baɪ ˈkɑːrd/",
    "vi": "trả tiền mặt hoặc bằng thẻ",
-   "explain": "Hai cách thanh toán thường gặp; chú ý \"in cash\" nhưng \"by card\".",
-   "example": "At this market, you can pay in cash or by card.",
-   "exampleVi": "Ở chợ này, bạn có thể trả tiền mặt hoặc bằng thẻ.",
+   "explain": "Chú ý giới từ: 'in cash' nhưng 'by card'.",
+   "example": "You can pay in cash or by card.",
+   "exampleVi": "Anh có thể trả bằng tiền mặt hoặc thẻ.",
    "collocations": [
     "pay in cash",
     "pay by card",
-    "Cash or card?"
+    "pay online"
    ]
   },
   {
    "w": "tracking number",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈtrækɪŋ ˌnʌmbər/",
-   "vi": "mã vận đơn",
-   "explain": "Mã số để theo dõi gói hàng đang ở đâu.",
-   "example": "Enter your tracking number to see where your parcel is.",
-   "exampleVi": "Nhập mã vận đơn để xem gói hàng của bạn đang ở đâu.",
+   "vi": "mã vận đơn, mã theo dõi",
+   "explain": "Mã dùng để theo dõi gói hàng đang ở đâu.",
+   "example": "Here's your receipt with the tracking number.",
+   "exampleVi": "Đây là biên lai của anh, có mã vận đơn.",
    "collocations": [
-    "a tracking number",
     "track a package",
-    "check the status"
+    "tracking number",
+    "order number"
    ]
   }
  ],

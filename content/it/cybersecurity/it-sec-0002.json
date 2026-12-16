@@ -145,14 +145,14 @@
    "w": "escalate",
    "pos": "verb",
    "ipa": "/ˈeskəleɪt/",
-   "vi": "chuyển lên cấp cao hơn",
-   "explain": "Chuyển một vấn đề lên người hoặc bộ phận có thẩm quyền cao hơn để xử lý.",
-   "example": "If the client is still unhappy, escalate the issue to your manager.",
-   "exampleVi": "Nếu khách hàng vẫn chưa hài lòng, hãy chuyển vấn đề lên quản lý của bạn.",
+   "vi": "chuyển (ticket, vấn đề) lên cấp cao hơn",
+   "explain": "Trong support là đẩy vấn đề lên người/đội có thẩm quyền xử lý; nghĩa khác là leo thang (căng thẳng tăng lên).",
+   "example": "Support just escalated a ticket.",
+   "exampleVi": "Bên support vừa chuyển lên một ticket.",
    "collocations": [
     "escalate a ticket",
-    "escalate an issue to someone",
-    "escalate quickly"
+    "escalate to the manager",
+    "the situation escalated"
    ]
   },
   {
@@ -160,13 +160,13 @@
    "pos": "verb",
    "ipa": "/ˌriːprəˈduːs/",
    "vi": "tái hiện (lỗi)",
-   "explain": "Làm cho lỗi xảy ra lại theo đúng các bước để tìm nguyên nhân.",
-   "example": "I can't reproduce the crash on my phone.",
-   "exampleVi": "Tôi không tái hiện được lỗi crash trên điện thoại của mình.",
+   "explain": "Làm lại các bước để lỗi xảy ra lần nữa, bước đầu tiên khi xử lý bug; viết tắt hay gặp là 'repro'.",
+   "example": "I reproduced it ten minutes ago.",
+   "exampleVi": "Mình tái hiện được lỗi mười phút trước rồi.",
    "collocations": [
-    "reproduce a bug",
+    "reproduce the bug",
     "steps to reproduce",
-    "hard to reproduce"
+    "can't reproduce it"
    ]
   },
   {
@@ -174,27 +174,13 @@
    "pos": "adjective",
    "ipa": "/ˈɔːθəraɪzd/",
    "vi": "có quyền, được cấp quyền",
-   "explain": "Được phép làm một việc hoặc truy cập một dữ liệu cụ thể.",
-   "example": "Only authorized staff can export customer data.",
-   "exampleVi": "Chỉ nhân viên có quyền mới được xuất dữ liệu khách hàng.",
+   "explain": "Phân biệt: authentication = xác minh bạn là ai; authorization = bạn có quyền làm việc đó không. Lỗi IDOR nằm ở phần sau.",
+   "example": "The endpoint checks that you're signed in, but not that you're authorized to see that invoice.",
+   "exampleVi": "Endpoint kiểm tra bạn đã đăng nhập chưa, nhưng không kiểm tra bạn có quyền xem hóa đơn đó không.",
    "collocations": [
     "authorized users",
-    "be authorized to do something",
-    "authorized access"
-   ]
-  },
-  {
-   "w": "in plain English",
-   "pos": "idiom",
-   "ipa": "/ɪn pleɪn ˈɪŋɡlɪʃ/",
-   "vi": "nói cho dễ hiểu",
-   "explain": "Diễn đạt bằng lời đơn giản, không dùng thuật ngữ khó.",
-   "example": "Can you explain the outage in plain English for the sales team?",
-   "exampleVi": "Anh giải thích sự cố cho team sales theo cách dễ hiểu được không?",
-   "collocations": [
-    "say it in plain English",
-    "explain in plain English",
-    "a summary in plain English"
+    "not authorized to…",
+    "unauthorized access"
    ]
   },
   {
@@ -202,41 +188,27 @@
    "pos": "adjective",
    "ipa": "/sɪˈkwenʃəl/",
    "vi": "tuần tự, tăng dần theo thứ tự",
-   "explain": "Đi theo thứ tự liên tiếp, ví dụ 1, 2, 3, nên dễ đoán số tiếp theo.",
-   "example": "Sequential order numbers also show competitors how many orders you get.",
-   "exampleVi": "Số đơn hàng tăng dần cũng cho đối thủ biết bạn nhận bao nhiêu đơn.",
+   "explain": "ID tuần tự (1, 2, 3…) dễ đoán nên dễ bị dò; trái với ID ngẫu nhiên như UUID.",
+   "example": "Invoice numbers are sequential, so a simple script could walk through thousands of them in a few minutes.",
+   "exampleVi": "Số hóa đơn tăng dần theo thứ tự, nên một script đơn giản có thể quét qua hàng nghìn hóa đơn trong vài phút.",
    "collocations": [
     "sequential IDs",
     "in sequential order",
-    "sequential numbers"
-   ]
-  },
-  {
-   "w": "access logs",
-   "pos": "noun phrase",
-   "ipa": "/ˈækses lɑːɡz/",
-   "vi": "nhật ký truy cập",
-   "explain": "Bản ghi các request đến server: ai gọi, gọi gì, lúc nào.",
-   "example": "The access logs showed hundreds of requests from one IP address.",
-   "exampleVi": "Nhật ký truy cập cho thấy hàng trăm request từ một địa chỉ IP.",
-   "collocations": [
-    "check the access logs",
-    "search the access logs",
-    "keep access logs for ninety days"
+    "sequential steps"
    ]
   },
   {
    "w": "exposed",
    "pos": "adjective",
    "ipa": "/ɪkˈspoʊzd/",
-   "vi": "bị lộ",
-   "explain": "Bị người không có quyền nhìn thấy hoặc truy cập được.",
-   "example": "No passwords were exposed in the incident.",
-   "exampleVi": "Không có mật khẩu nào bị lộ trong sự cố này.",
+   "vi": "bị lộ (dữ liệu)",
+   "explain": "Dùng khi dữ liệu bị người không có quyền xem được; danh từ 'exposure', 'data exposure'.",
+   "example": "If customer data was actually exposed, legal will need to know.",
+   "exampleVi": "Nếu dữ liệu khách hàng thật sự bị lộ thì bên pháp chế cần được báo.",
    "collocations": [
     "data was exposed",
     "exposed to the internet",
-    "an exposed API key"
+    "data exposure"
    ]
   },
   {
@@ -244,27 +216,153 @@
    "pos": "noun",
    "ipa": "/ˈoʊnərʃɪp/",
    "vi": "quyền sở hữu",
-   "explain": "Việc một dữ liệu hay tài nguyên thuộc về ai.",
-   "example": "The API checks ownership before it deletes a file.",
-   "exampleVi": "API kiểm tra quyền sở hữu trước khi xóa một file.",
+   "explain": "Trong kiểm tra quyền là xác nhận tài nguyên thuộc về người đang gọi; 'take ownership' còn nghĩa là nhận trách nhiệm.",
+   "example": "The server still has to check ownership on every request.",
+   "exampleVi": "Server vẫn phải kiểm tra quyền sở hữu ở mọi request.",
    "collocations": [
     "check ownership",
-    "record ownership",
-    "take ownership of"
+    "take ownership of",
+    "ownership check"
+   ]
+  },
+  {
+   "w": "audit",
+   "pos": "verb",
+   "ipa": "/ˈɔːdɪt/",
+   "vi": "rà soát, kiểm tra toàn bộ",
+   "explain": "Nghĩa gốc là kiểm toán; trong IT là rà soát có hệ thống (code, quyền, log) để tìm lỗi tương tự.",
+   "example": "Auditing the other endpoints will take a couple of days.",
+   "exampleVi": "Còn rà soát các endpoint khác thì mất vài ngày.",
+   "collocations": [
+    "audit the code",
+    "security audit",
+    "audit log"
    ]
   },
   {
    "w": "hotfix",
    "pos": "noun",
    "ipa": "/ˈhɑːtfɪks/",
-   "vi": "bản sửa lỗi khẩn",
-   "explain": "Bản sửa nhỏ được đưa lên production ngay, không chờ đợt release bình thường.",
-   "example": "We deployed a hotfix at midnight to stop the payment errors.",
-   "exampleVi": "Chúng tôi deploy một bản sửa khẩn lúc nửa đêm để chặn lỗi thanh toán.",
+   "vi": "hotfix, bản sửa lỗi khẩn",
+   "explain": "Bản sửa gấp đưa thẳng lên production ngoài lịch release thường lệ.",
+   "example": "Ship the hotfix today, and I'll update the director and legal once we've checked the logs.",
+   "exampleVi": "Hôm nay ship hotfix, còn mình sẽ báo lại giám đốc và bên pháp chế khi kiểm tra log xong.",
    "collocations": [
     "ship a hotfix",
-    "deploy a hotfix",
-    "a hotfix branch"
+    "hotfix branch",
+    "deploy a hotfix"
+   ]
+  },
+  {
+   "w": "jumping on",
+   "pos": "phrasal verb",
+   "ipa": "/ˈdʒʌmpɪŋ ɑːn/",
+   "vi": "vào (cuộc gọi, cuộc họp) ngay",
+   "explain": "'jump on a call' = tham gia cuộc gọi nhanh; 'jump on a problem' = bắt tay xử lý ngay.",
+   "example": "Thanks for jumping on so quickly.",
+   "exampleVi": "Cảm ơn hai bạn vào nhanh thế.",
+   "collocations": [
+    "jump on a call",
+    "jump on it",
+    "hop on a call"
+   ]
+  },
+  {
+   "w": "put that in plain English",
+   "pos": "idiom",
+   "ipa": "/ˌpʊt ðæt ɪn ˌpleɪn ˈɪŋɡlɪʃ/",
+   "vi": "nói cho dễ hiểu, bỏ thuật ngữ đi",
+   "explain": "Dùng khi nhờ người khác giải thích đơn giản, không dùng từ chuyên môn; 'in plain English' = bằng lời dễ hiểu.",
+   "example": "Sorry, can you put that in plain English?",
+   "exampleVi": "Xin lỗi, bạn nói theo kiểu dễ hiểu hơn được không?",
+   "collocations": [
+    "in plain English",
+    "in simple terms",
+    "explain it simply"
+   ]
+  },
+  {
+   "w": "walk through",
+   "pos": "phrasal verb",
+   "ipa": "/ˌwɔːk ˈθruː/",
+   "vi": "quét qua, đi qua lần lượt",
+   "explain": "Ở đây là duyệt lần lượt từng số; nghĩa hay gặp khác: 'walk someone through' = giải thích từng bước cho ai.",
+   "example": "Invoice numbers are sequential, so a simple script could walk through thousands of them in a few minutes.",
+   "exampleVi": "Số hóa đơn tăng dần theo thứ tự, nên một script đơn giản có thể quét qua hàng nghìn hóa đơn trong vài phút.",
+   "collocations": [
+    "walk through the list",
+    "walk me through it",
+    "a walkthrough"
+   ]
+  },
+  {
+   "w": "Good point",
+   "pos": "response",
+   "ipa": "/ˌɡʊd ˈpɔɪnt/",
+   "vi": "ý hay, đúng đấy",
+   "explain": "Câu đáp khi đồng ý với một ý kiến hợp lý mà người khác vừa nêu.",
+   "example": "Good point.",
+   "exampleVi": "Ý hay.",
+   "collocations": [
+    "That's a good point",
+    "Fair point",
+    "You have a point"
+   ]
+  },
+  {
+   "w": "on its own",
+   "pos": "expression",
+   "ipa": "/ɑːn ɪts ˈoʊn/",
+   "vi": "tự nó, đơn lẻ",
+   "explain": "'not a fix on its own' = chỉ riêng nó thì chưa đủ để sửa; còn có nghĩa 'tự động, không ai can thiệp'.",
+   "example": "That helps, but it isn't a fix on its own.",
+   "exampleVi": "Cái đó có giúp, nhưng tự nó không phải là cách sửa.",
+   "collocations": [
+    "on its own",
+    "not enough on its own",
+    "by itself"
+   ]
+  },
+  {
+   "w": "end up in",
+   "pos": "phrasal verb",
+   "ipa": "/ˌend ˈʌp ɪn/",
+   "vi": "rốt cuộc lại nằm ở, lọt vào",
+   "explain": "'end up' diễn tả kết quả cuối cùng, thường ngoài ý muốn; 'end up doing' = rốt cuộc phải làm gì.",
+   "example": "IDs end up in emails and screenshots.",
+   "exampleVi": "ID vẫn lọt ra qua email, ảnh chụp màn hình.",
+   "collocations": [
+    "end up in the logs",
+    "end up doing it",
+    "end up with a bug"
+   ]
+  },
+  {
+   "w": "look up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌlʊk ˈʌp/",
+   "vi": "tra, tìm (bản ghi)",
+   "explain": "'look up something' = tìm thông tin trong bảng, database, từ điển; danh từ 'lookup'.",
+   "example": "So the query should look up the invoice by its ID and by the company of the logged-in user.",
+   "exampleVi": "Vậy câu query phải tìm hóa đơn theo ID và theo công ty của user đang đăng nhập.",
+   "collocations": [
+    "look up a record",
+    "look it up",
+    "a lookup table"
+   ]
+  },
+  {
+   "w": "go out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌɡoʊ ˈaʊt/",
+   "vi": "được phát hành, lên (production)",
+   "explain": "Nói về bản sửa/tính năng được đưa ra cho người dùng; nghĩa thường là 'đi ra ngoài'.",
+   "example": "The invoice fix can go out this afternoon.",
+   "exampleVi": "Bản sửa cho hóa đơn có thể lên ngay chiều nay.",
+   "collocations": [
+    "the release goes out today",
+    "go out with the next release",
+    "send out"
    ]
   }
  ],

@@ -131,143 +131,227 @@
  ],
  "vocab": [
   {
-   "w": "on the same page",
-   "pos": "idiom",
-   "ipa": "/ɑːn ðə seɪm peɪdʒ/",
-   "vi": "hiểu giống nhau, thống nhất với nhau",
-   "explain": "Mọi người có cùng cách hiểu về một vấn đề trước khi làm tiếp.",
-   "example": "Let's have a quick call so the frontend and backend teams are on the same page about the API.",
-   "exampleVi": "Mình gọi nhanh một cuộc để team frontend và backend thống nhất về API nhé.",
-   "collocations": [
-    "be on the same page",
-    "get everyone on the same page",
-    "make sure we're on the same page"
-   ]
-  },
-  {
    "w": "high-level",
    "pos": "adjective",
    "ipa": "/ˌhaɪ ˈlevəl/",
-   "vi": "tổng quát, chưa đi vào chi tiết",
-   "explain": "Chỉ mô tả bức tranh chung, chưa có chi tiết kỹ thuật hay nghiệp vụ.",
-   "example": "Can you give me a high-level overview of the system before we look at the code?",
-   "exampleVi": "Anh có thể tóm tắt tổng quan hệ thống trước khi mình xem code không?",
+   "vi": "tổng quát, chung chung",
+   "explain": "Mô tả ở mức tổng quan, chưa đi vào chi tiết; nghĩa khác là cấp cao (high-level meeting).",
+   "example": "To be honest, the brief we sent you was fairly high-level, so ask whatever you need.",
+   "exampleVi": "Thật ra bản brief chúng tôi gửi khá chung chung, nên chị cứ hỏi những gì cần nhé.",
    "collocations": [
-    "high-level overview",
+    "a high-level overview",
     "high-level design",
-    "high-level requirements"
+    "at a high level"
    ]
   },
   {
-   "w": "clarify",
-   "pos": "verb",
-   "ipa": "/ˈklerəfaɪ/",
-   "vi": "làm rõ",
-   "explain": "Hỏi thêm để hiểu chính xác ý của người khác, tránh hiểu sai requirement.",
-   "example": "Could you clarify what you mean by real time in this report?",
-   "exampleVi": "Anh làm rõ giúp em \"real time\" trong báo cáo này nghĩa là gì được không?",
-   "collocations": [
-    "just to clarify",
-    "clarify the requirements",
-    "ask someone to clarify"
-   ]
-  },
-  {
-   "w": "must-have",
+   "w": "brief",
    "pos": "noun",
-   "ipa": "/ˈmʌst hæv/",
-   "vi": "tính năng bắt buộc phải có",
-   "explain": "Tính năng mà nếu thiếu thì bản release không thể đưa vào sử dụng.",
-   "example": "Login with the company account is a must-have for the first version.",
-   "exampleVi": "Đăng nhập bằng tài khoản công ty là must-have cho phiên bản đầu tiên.",
+   "ipa": "/briːf/",
+   "vi": "bản mô tả yêu cầu (brief)",
+   "explain": "Tài liệu ngắn khách hàng gửi để mô tả việc cần làm; là tính từ thì nghĩa là ngắn gọn.",
+   "example": "From the brief, I can see dispatchers and drivers.",
+   "exampleVi": "Theo bản brief, tôi thấy có dispatcher và tài xế.",
    "collocations": [
-    "an absolute must-have",
-    "must-have features",
-    "must-have versus nice-to-have"
+    "a project brief",
+    "send a brief",
+    "write a brief"
    ]
   },
   {
-   "w": "nice-to-have",
-   "pos": "noun",
-   "ipa": "/ˌnaɪs tə ˈhæv/",
-   "vi": "tính năng có thì tốt, không bắt buộc",
-   "explain": "Tính năng giúp sản phẩm tốt hơn nhưng có thể dời sang bản sau nếu thiếu thời gian.",
-   "example": "Dark mode is a nice-to-have, so we'll move it to the next sprint.",
-   "exampleVi": "Dark mode chỉ là nice-to-have, nên tụi mình dời nó sang sprint sau.",
-   "collocations": [
-    "just a nice-to-have",
-    "nice-to-have features",
-    "a list of nice-to-haves"
-   ]
-  },
-  {
-   "w": "doable",
+   "w": "regional",
    "pos": "adjective",
-   "ipa": "/ˈduːəbəl/",
-   "vi": "làm được, khả thi",
-   "explain": "Dùng để nói một việc có thể thực hiện được trong điều kiện hiện tại.",
-   "example": "Two weeks is tight, but it's doable if we drop the export feature.",
-   "exampleVi": "Hai tuần thì gấp, nhưng làm được nếu mình bỏ tính năng export.",
+   "ipa": "/ˈriːdʒənəl/",
+   "vi": "thuộc khu vực",
+   "explain": "Liên quan tới một vùng; regional manager là quản lý phụ trách một khu vực.",
+   "example": "Yes, regional managers.",
+   "exampleVi": "Có, các quản lý khu vực.",
    "collocations": [
-    "definitely doable",
-    "doable but tight",
-    "doable within the budget"
+    "regional manager",
+    "regional office",
+    "regional data"
+   ]
+  },
+  {
+   "w": "reassign",
+   "pos": "verb",
+   "ipa": "/ˌriːəˈsaɪn/",
+   "vi": "phân công lại",
+   "explain": "Giao lại việc hoặc đơn hàng cho người khác; cũng dùng cho ticket: reassign a ticket.",
+   "example": "Live tracking on the map and reassigning deliveries are must-haves.",
+   "exampleVi": "Theo dõi trực tiếp trên bản đồ và phân công lại đơn giao hàng là must-have.",
+   "collocations": [
+    "reassign a delivery",
+    "reassign a ticket to someone",
+    "reassign tasks"
+   ]
+  },
+  {
+   "w": "roughly",
+   "pos": "adverb",
+   "ipa": "/ˈrʌfli/",
+   "vi": "đại khái, khoảng",
+   "explain": "Không cần chính xác; dùng nhiều khi ước lượng: roughly two weeks.",
+   "example": "Dispatchers just need to know roughly where everyone is.",
+   "exampleVi": "Dispatcher chỉ cần biết đại khái mọi người đang ở đâu.",
+   "collocations": [
+    "roughly speaking",
+    "roughly the same",
+    "roughly two days"
+   ]
+  },
+  {
+   "w": "integrate",
+   "pos": "verb",
+   "ipa": "/ˈɪntəɡreɪt/",
+   "vi": "tích hợp",
+   "explain": "Kết nối hệ thống với một dịch vụ bên ngoài; danh từ là integration.",
+   "example": "But it means integrating an SMS provider and storing customers' phone numbers, so it isn't a small change.",
+   "exampleVi": "Nhưng như vậy là phải tích hợp một nhà cung cấp SMS và lưu số điện thoại của khách hàng, nên không phải thay đổi nhỏ đâu ạ.",
+   "collocations": [
+    "integrate with",
+    "integrate a payment provider",
+    "system integration"
+   ]
+  },
+  {
+   "w": "reasonable",
+   "pos": "adjective",
+   "ipa": "/ˈriːzənəbəl/",
+   "vi": "hợp lý",
+   "explain": "Dùng để đồng ý với đề xuất; That's reasonable nghe chuyên nghiệp hơn OK.",
+   "example": "That's reasonable.",
+   "exampleVi": "Hợp lý đấy.",
+   "collocations": [
+    "That's reasonable",
+    "a reasonable price",
+    "reasonable request"
+   ]
+  },
+  {
+   "w": "on the same page",
+   "pos": "idiom",
+   "ipa": "/ɑːn ðə ˈseɪm ˈpeɪdʒ/",
+   "vi": "hiểu giống nhau, thống nhất",
+   "explain": "Mọi người cùng hiểu một vấn đề theo cùng một cách; rất hay dùng trong họp.",
+   "example": "We'd like to go through the dispatch portal in more detail, so we're all on the same page before estimating.",
+   "exampleVi": "Chúng tôi muốn đi kỹ hơn về dispatch portal, để mọi người hiểu giống nhau trước khi estimate.",
+   "collocations": [
+    "get on the same page",
+    "make sure we're on the same page",
+    "all on the same page"
+   ]
+  },
+  {
+   "w": "Just to clarify",
+   "pos": "expression",
+   "ipa": "/ˈdʒʌst tə ˈklerəfaɪ/",
+   "vi": "cho tôi hỏi rõ thêm",
+   "explain": "Mở đầu câu hỏi để làm rõ một điểm, lịch sự và không gây cảm giác chất vấn.",
+   "example": "Just to clarify, should a manager in the north see only the northern routes, or the whole country if they need to?",
+   "exampleVi": "Cho tôi hỏi rõ thêm, quản lý miền Bắc chỉ thấy các tuyến miền Bắc thôi, hay khi cần thì họ xem được cả nước?",
+   "collocations": [
+    "clarify a requirement",
+    "Could you clarify",
+    "just to be clear"
+   ]
+  },
+  {
+   "w": "must-haves",
+   "pos": "collocation",
+   "ipa": "/ˈmʌst hævz/",
+   "vi": "tính năng bắt buộc phải có",
+   "explain": "Danh từ chỉ thứ không thể thiếu; đối lập với nice-to-have (có thì tốt).",
+   "example": "Live tracking on the map and reassigning deliveries are must-haves.",
+   "exampleVi": "Theo dõi trực tiếp trên bản đồ và phân công lại đơn giao hàng là must-have.",
+   "collocations": [
+    "must-haves and nice-to-haves",
+    "an absolute must-have",
+    "MoSCoW prioritization"
+   ]
+  },
+  {
+   "w": "could wait",
+   "pos": "phrase",
+   "ipa": "/kʊd ˈweɪt/",
+   "vi": "có thể để sau",
+   "explain": "Nói việc gì đó không gấp, có thể làm sau; It can wait cũng hay dùng.",
+   "example": "The fuel reports and the driver chat could wait, I suppose.",
+   "exampleVi": "Báo cáo nhiên liệu và chat với tài xế thì chắc có thể để sau.",
+   "collocations": [
+    "It can wait.",
+    "That can wait until next week.",
+    "I suppose"
+   ]
+  },
+  {
+   "w": "a hard date",
+   "pos": "collocation",
+   "ipa": "/ə ˈhɑːrd ˈdeɪt/",
+   "vi": "mốc cố định, không dời được",
+   "explain": "Hạn chót không thể thay đổi; còn gọi là hard deadline.",
+   "example": "Is that a hard date, or is there some flexibility?",
+   "exampleVi": "Đó là mốc cố định hay có thể linh hoạt một chút?",
+   "collocations": [
+    "a hard deadline",
+    "a soft deadline",
+    "some flexibility"
    ]
   },
   {
    "w": "change request",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈtʃeɪndʒ rɪˌkwest/",
-   "vi": "yêu cầu thay đổi (so với phạm vi đã thống nhất)",
-   "explain": "Yêu cầu bổ sung hoặc sửa đổi phạm vi dự án, cần được đánh giá chi phí và thời gian trước khi nhận.",
-   "example": "The client sent a change request to add a second language to the app.",
-   "exampleVi": "Khách hàng gửi một change request để thêm ngôn ngữ thứ hai vào app.",
+   "vi": "change request, yêu cầu thay đổi",
+   "explain": "Yêu cầu mới phát sinh ngoài phạm vi đã thống nhất, được ghi nhận và estimate riêng.",
+   "example": "I'd suggest logging it as a change request for phase two.",
+   "exampleVi": "Tôi đề xuất mình ghi nhận nó thành một change request cho phase hai.",
    "collocations": [
-    "raise a change request",
     "log a change request",
+    "submit a change request",
     "approve a change request"
    ]
   },
   {
    "w": "out of scope",
-   "pos": "idiom",
+   "pos": "phrase",
    "ipa": "/ˌaʊt əv ˈskoʊp/",
-   "vi": "nằm ngoài phạm vi dự án",
-   "explain": "Những việc không thuộc phần đã cam kết làm trong giai đoạn hiện tại.",
-   "example": "Mobile support is out of scope for this phase, but we can quote it separately.",
-   "exampleVi": "Hỗ trợ mobile nằm ngoài scope của giai đoạn này, nhưng bên em có thể báo giá riêng.",
+   "vi": "ra khỏi phạm vi (scope)",
+   "explain": "Không nằm trong phạm vi công việc đã thống nhất; take something out of scope là bỏ nó ra.",
+   "example": "If it really must be in March, we'd have to take something else out of scope.",
+   "exampleVi": "Nếu thật sự phải có trong tháng Ba, thì mình phải đưa một tính năng khác ra khỏi scope.",
    "collocations": [
-    "out of scope for this release",
-    "take something out of scope",
-    "in scope and out of scope"
+    "out of scope",
+    "in scope",
+    "scope creep"
+   ]
+  },
+  {
+   "w": "I'd rather",
+   "pos": "sentence pattern",
+   "ipa": "/aɪd ˈræðər/",
+   "vi": "tôi thà… còn hơn",
+   "explain": "Diễn đạt điều mình ưu tiên hơn; I'd rather + động từ nguyên mẫu.",
+   "example": "I'd rather have the core features done properly.",
+   "exampleVi": "Tôi thà làm chỉn chu các tính năng cốt lõi còn hơn.",
+   "collocations": [
+    "I'd rather not",
+    "I'd rather wait",
+    "would rather ... than ..."
    ]
   },
   {
    "w": "acceptance criteria",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/əkˈseptəns kraɪˌtɪriə/",
-   "vi": "tiêu chí nghiệm thu",
-   "explain": "Những điều kiện cụ thể, kiểm tra được, để xác nhận một tính năng đã làm xong đúng yêu cầu.",
-   "example": "Each story needs acceptance criteria before the team can estimate it.",
-   "exampleVi": "Mỗi story cần có acceptance criteria trước khi team có thể estimate.",
+   "vi": "acceptance criteria, tiêu chí nghiệm thu",
+   "explain": "Các điều kiện cụ thể để xác định một user story là xong; giữ nguyên tiếng Anh trong team Agile.",
+   "example": "Perfect, those are clear acceptance criteria.",
+   "exampleVi": "Tuyệt vời, đó là những acceptance criteria rất rõ ràng.",
    "collocations": [
+    "clear acceptance criteria",
     "write acceptance criteria",
-    "meet the acceptance criteria",
-    "clear acceptance criteria"
-   ]
-  },
-  {
-   "w": "user story",
-   "pos": "noun phrase",
-   "ipa": "/ˈjuːzər ˌstɔːri/",
-   "vi": "user story — mô tả tính năng từ góc nhìn người dùng",
-   "explain": "Một câu ngắn mô tả ai cần gì và để làm gì, dùng để lập kế hoạch trong Agile.",
-   "example": "Each user story should be small enough to finish in one sprint.",
-   "exampleVi": "Mỗi user story nên đủ nhỏ để làm xong trong một sprint.",
-   "collocations": [
-    "write a user story",
-    "split a user story",
-    "estimate user stories"
+    "user story"
    ]
   }
  ],

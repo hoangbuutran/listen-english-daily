@@ -143,56 +143,185 @@
  ],
  "vocab": [
   {
+   "w": "suspect",
+   "pos": "noun",
+   "ipa": "/ˈsʌspekt/",
+   "vi": "nghi phạm, thứ bị nghi là nguyên nhân",
+   "explain": "Dùng vui khi debug: \"my first suspect is...\" là thứ mình nghi trước tiên. Động từ \"suspect\" nhấn âm sau /səˈspekt/.",
+   "example": "My first suspect is dead tuples.",
+   "exampleVi": "Nghi phạm đầu tiên của mình là dead tuple.",
+   "collocations": [
+    "my first suspect",
+    "the main suspect",
+    "the usual suspects"
+   ]
+  },
+  {
+   "w": "authenticated",
+   "pos": "adjective",
+   "ipa": "/ɔːˈθentɪkeɪtɪd/",
+   "vi": "đã xác thực (đã đăng nhập)",
+   "explain": "Phân biệt authenticated (biết bạn là ai) với authorized (bạn được phép làm gì).",
+   "example": "On every authenticated request, yes.",
+   "exampleVi": "Đúng, ở mỗi request đã xác thực.",
+   "collocations": [
+    "authenticated user",
+    "authenticated request",
+    "unauthenticated access"
+   ]
+  },
+  {
+   "w": "terminate",
+   "pos": "verb",
+   "ipa": "/ˈtɜːrmɪneɪt/",
+   "vi": "kill, chấm dứt (một session/tiến trình)",
+   "explain": "Từ trang trọng hơn \"kill\"; với nhân sự còn có nghĩa \"chấm dứt hợp đồng\".",
+   "example": "I'll terminate it now.",
+   "exampleVi": "Mình kill nó ngay bây giờ.",
+   "collocations": [
+    "terminate a session",
+    "terminate the process",
+    "terminate a contract"
+   ]
+  },
+  {
+   "w": "harmless",
+   "pos": "adjective",
+   "ipa": "/ˈhɑːrmləs/",
+   "vi": "vô hại",
+   "explain": "Dùng cho thứ tưởng không gây hại; câu \"I assumed it was harmless\" hay đi kèm phát hiện ngược lại.",
+   "example": "I assumed it was harmless, since no query uses it.",
+   "exampleVi": "Mình cứ tưởng nó vô hại, vì không query nào dùng nó.",
+   "collocations": [
+    "completely harmless",
+    "seemingly harmless",
+    "harmless warning"
+   ]
+  },
+  {
+   "w": "shrink",
+   "pos": "verb",
+   "ipa": "/ʃrɪŋk/",
+   "vi": "co lại, giảm kích thước",
+   "explain": "Dùng cho file, bảng, ngân sách, quần áo; quá khứ \"shrank\", phân từ \"shrunk\".",
+   "example": "Once that transaction is gone, will the table shrink back on its own?",
+   "exampleVi": "Khi transaction đó biến mất rồi, bảng có tự co lại không?",
+   "collocations": [
+    "shrink the table",
+    "shrink back",
+    "shrink the budget"
+   ]
+  },
+  {
+   "w": "reusable",
+   "pos": "adjective",
+   "ipa": "/riːˈjuːzəbəl/",
+   "vi": "dùng lại được",
+   "explain": "Với database là chỗ trống được tái sử dụng; với code là component/hàm tái sử dụng.",
+   "example": "A plain vacuum makes the space reusable inside the table, but the file stays at thirty-eight gigs.",
+   "exampleVi": "Vacuum thường chỉ làm cho chỗ trống dùng lại được bên trong bảng, còn file vẫn ba mươi tám gig.",
+   "collocations": [
+    "reusable code",
+    "reusable component",
+    "make it reusable"
+   ]
+  },
+  {
+   "w": "exclusive",
+   "pos": "adjective",
+   "ipa": "/ɪkˈskluːsɪv/",
+   "vi": "độc quyền, loại trừ (lock không cho ai khác truy cập)",
+   "explain": "\"Exclusive lock\" chặn mọi thao tác khác trên bảng; nghĩa thường là \"độc quyền, cao cấp\".",
+   "example": "It holds an exclusive lock for the whole rewrite, so every login would block.",
+   "exampleVi": "Nó giữ exclusive lock trong suốt quá trình ghi lại, nên mọi lượt đăng nhập sẽ bị chặn.",
+   "collocations": [
+    "exclusive lock",
+    "exclusive access",
+    "mutually exclusive"
+   ]
+  },
+  {
+   "w": "critical",
+   "pos": "adjective",
+   "ipa": "/ˈkrɪtɪkəl/",
+   "vi": "nguy cấp, nghiêm trọng",
+   "explain": "Trong vận hành chỉ mức độ khẩn cấp (critical alert); còn nghĩa \"phê bình, chỉ trích\".",
+   "example": "Disk isn't critical yet, so let's leave it.",
+   "exampleVi": "Ổ đĩa chưa tới mức nguy cấp, nên cứ để vậy.",
+   "collocations": [
+    "critical alert",
+    "business-critical",
+    "critical bug"
+   ]
+  },
+  {
    "w": "that doesn't add up",
-   "pos": "expression",
+   "pos": "idiom",
    "ipa": "/ðæt ˈdʌzənt æd ʌp/",
    "vi": "không khớp, vô lý",
-   "explain": "Các con số hoặc sự việc mâu thuẫn với nhau, cho thấy có điều gì đó chưa được giải thích.",
-   "example": "We sent ten thousand emails but only got two clicks; that doesn't add up.",
-   "exampleVi": "Mình gửi mười nghìn email mà chỉ có hai lượt click; vô lý quá.",
+   "explain": "Dùng khi các con số hay sự việc mâu thuẫn nhau, gợi ý có gì đó sai.",
+   "example": "That doesn't add up.",
+   "exampleVi": "Không khớp chút nào.",
    "collocations": [
-    "that doesn't add up",
-    "the numbers don't add up"
+    "it doesn't add up",
+    "the numbers don't add up",
+    "something doesn't add up"
    ]
   },
   {
    "w": "dead tuples",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ded ˈtuːpəlz/",
-   "vi": "các phiên bản dòng đã chết",
-   "explain": "Bản cũ của dòng dữ liệu còn nằm lại sau update hoặc delete, chờ vacuum dọn.",
-   "example": "The table had more dead tuples than live rows after the bulk update.",
-   "exampleVi": "Sau đợt update hàng loạt, bảng có nhiều dead tuple hơn cả dòng còn sống.",
+   "vi": "dead tuple, các phiên bản dòng cũ chưa được dọn",
+   "explain": "Thuật ngữ Postgres: mỗi lần update để lại dòng cũ, cần vacuum dọn; giữ nguyên tiếng Anh.",
+   "example": "Dead tuples are at two hundred and ten million.",
+   "exampleVi": "Dead tuple đang ở mức hai trăm mười triệu.",
    "collocations": [
     "dead tuples",
-    "live tuples",
-    "clean up dead tuples"
+    "table bloat",
+    "vacuum dead rows"
+   ]
+  },
+  {
+   "w": "keeps up",
+   "pos": "phrasal verb",
+   "ipa": "/kiːps ʌp/",
+   "vi": "theo kịp",
+   "explain": "\"Keep up (with)\" là theo kịp tốc độ của việc khác; cũng dùng cho học tập, tin tức.",
+   "example": "That's normal for Postgres, as long as autovacuum keeps up.",
+   "exampleVi": "Với Postgres thì chuyện đó bình thường, miễn là autovacuum theo kịp.",
+   "collocations": [
+    "keep up with the load",
+    "can't keep up",
+    "keep up with the news"
    ]
   },
   {
    "w": "let me double-check",
    "pos": "expression",
-   "ipa": "/let miː ˌdʌbəl ˈtʃek/",
+   "ipa": "/let mi ˌdʌbəl ˈtʃek/",
    "vi": "để tôi kiểm tra lại",
-   "explain": "Xin chút thời gian để xác nhận một thông tin trước khi khẳng định.",
-   "example": "I think the flag is off in production, but let me double-check.",
-   "exampleVi": "Mình nghĩ flag đang tắt trên production, nhưng để mình kiểm tra lại.",
+   "explain": "Dùng khi muốn xác minh lại cho chắc trước khi kết luận; nghe cẩn thận, chuyên nghiệp.",
+   "example": "Let me double-check the stats.",
+   "exampleVi": "Để mình kiểm tra lại số liệu.",
    "collocations": [
-    "let me double-check",
-    "double-check the numbers"
+    "double-check the numbers",
+    "let me check",
+    "I'll double-check"
    ]
   },
   {
    "w": "idle in transaction",
-   "pos": "adjective phrase",
+   "pos": "collocation",
    "ipa": "/ˈaɪdəl ɪn trænˈzækʃən/",
-   "vi": "đang mở transaction nhưng không làm gì",
-   "explain": "Trạng thái của một kết nối đã mở transaction nhưng không chạy lệnh nào và chưa commit.",
-   "example": "A connection left idle in transaction can block vacuum for days.",
-   "exampleVi": "Một kết nối bị bỏ ở trạng thái idle in transaction có thể chặn vacuum hàng ngày trời.",
+   "vi": "idle in transaction, mở transaction nhưng không làm gì",
+   "explain": "Trạng thái session Postgres nguy hiểm: giữ transaction mở, chặn vacuum và lock.",
+   "example": "One session has been idle in transaction since Thursday, and it's holding back the cleanup.",
+   "exampleVi": "Có một session ở trạng thái idle in transaction từ thứ Năm, và nó đang chặn việc dọn dẹp.",
    "collocations": [
     "idle in transaction",
-    "idle in transaction timeout"
+    "idle transaction timeout",
+    "long-running transaction"
    ]
   },
   {
@@ -200,65 +329,41 @@
    "pos": "phrasal verb",
    "ipa": "/ˈhoʊldɪŋ bæk/",
    "vi": "kìm lại, cản trở",
-   "explain": "Ngăn một tiến trình chạy tiếp hoặc tiến triển như bình thường.",
-   "example": "An old replication slot was holding back the cleanup of WAL files on the primary.",
-   "exampleVi": "Một replication slot cũ đang cản việc dọn WAL trên primary.",
+   "explain": "\"Hold back\" là ngăn cái gì tiến lên; với người còn nghĩa \"kìm nén, giấu bớt\".",
+   "example": "One session has been idle in transaction since Thursday, and it's holding back the cleanup.",
+   "exampleVi": "Có một session ở trạng thái idle in transaction từ thứ Năm, và nó đang chặn việc dọn dẹp.",
    "collocations": [
-    "hold back the cleanup",
-    "hold back progress"
-   ]
-  },
-  {
-   "w": "invalid index",
-   "pos": "noun phrase",
-   "ipa": "/ɪnˈvælɪd ˈɪndeks/",
-   "vi": "index không hợp lệ",
-   "explain": "Index bị bỏ dở sau một lần build concurrently thất bại; query không dùng nhưng việc ghi vẫn phải cập nhật nó.",
-   "example": "Check for an invalid index before you retry the migration.",
-   "exampleVi": "Kiểm tra xem có index không hợp lệ không trước khi chạy lại migration.",
-   "collocations": [
-    "drop the invalid index",
-    "leave an invalid index behind"
+    "hold back progress",
+    "hold back the release",
+    "hold nothing back"
    ]
   },
   {
    "w": "I'd rather not",
-   "pos": "expression",
+   "pos": "response",
    "ipa": "/aɪd ˈræðər nɑːt/",
    "vi": "tôi không muốn vậy",
-   "explain": "Từ chối một đề xuất một cách lịch sự, thường kèm lý do.",
-   "example": "I'd rather not restart the broker during business hours.",
-   "exampleVi": "Mình không muốn khởi động lại broker trong giờ làm việc.",
+   "explain": "Cách từ chối nhẹ nhàng một đề xuất, sau đó thường giải thích lý do.",
+   "example": "I'd rather not.",
+   "exampleVi": "Mình không muốn vậy.",
    "collocations": [
     "I'd rather not",
-    "I'd rather we didn't"
+    "I'd rather we didn't",
+    "I'd prefer not to"
    ]
   },
   {
    "w": "without any downtime",
-   "pos": "prepositional phrase",
+   "pos": "collocation",
    "ipa": "/wɪˈðaʊt ˈeni ˈdaʊntaɪm/",
-   "vi": "không gián đoạn dịch vụ",
-   "explain": "Thực hiện thay đổi mà hệ thống vẫn phục vụ người dùng bình thường.",
-   "example": "We moved the database to the new cluster without any downtime.",
-   "exampleVi": "Tụi mình chuyển database sang cluster mới mà không gián đoạn dịch vụ.",
+   "vi": "không có downtime, hệ thống không phải dừng",
+   "explain": "\"Downtime\" là thời gian hệ thống ngừng phục vụ; \"zero-downtime deployment\" là triển khai không gián đoạn.",
+   "example": "We just need that index back, without any downtime.",
+   "exampleVi": "Mình chỉ cần có lại index đó, mà không có downtime nào.",
    "collocations": [
-    "without any downtime",
     "zero downtime",
-    "planned downtime"
-   ]
-  },
-  {
-   "w": "next steps",
-   "pos": "noun phrase",
-   "ipa": "/nekst steps/",
-   "vi": "các bước tiếp theo",
-   "explain": "Những việc cụ thể sẽ làm sau khi đã thống nhất.",
-   "example": "The next steps are a load test and a review with the security team.",
-   "exampleVi": "Các bước tiếp theo là một đợt load test và một buổi review với team bảo mật.",
-   "collocations": [
-    "agree on next steps",
-    "next steps and owners"
+    "planned downtime",
+    "minimize downtime"
    ]
   }
  ],

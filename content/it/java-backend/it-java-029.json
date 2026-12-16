@@ -125,17 +125,45 @@
  ],
  "vocab": [
   {
-   "w": "the right place for",
-   "pos": "phrase",
-   "ipa": "/ðə raɪt pleɪs fɔːr/",
-   "vi": "chỗ phù hợp cho",
-   "explain": "Nơi hợp lý nhất để đặt một chức năng hay một đoạn logic.",
-   "example": "The controller isn't the right place for pricing rules.",
-   "exampleVi": "Controller không phải chỗ phù hợp cho các quy tắc tính giá.",
+   "w": "proposal",
+   "pos": "noun",
+   "ipa": "/prəˈpoʊzəl/",
+   "vi": "đề xuất (bản đề xuất kỹ thuật)",
+   "explain": "Tài liệu đề nghị một giải pháp để người khác review; động từ là 'propose'.",
+   "example": "Thanks for reviewing my proposal, Linh.",
+   "exampleVi": "Cảm ơn chị đã review đề xuất của em, chị Linh.",
    "collocations": [
-    "not the right place for",
-    "the right place for this logic",
-    "find the right place for"
+    "review a proposal",
+    "write a proposal",
+    "rewrite the proposal"
+   ]
+  },
+  {
+   "w": "merge",
+   "pos": "verb",
+   "ipa": "/mɜːrdʒ/",
+   "vi": "gộp (kết quả)",
+   "explain": "Kết hợp dữ liệu từ nhiều nguồn thành một; trong Git là gộp nhánh.",
+   "example": "Just so I understand: the gateway would call profile, orders and recommendations, then merge the results?",
+   "exampleVi": "Để chị chắc là hiểu đúng: gateway sẽ gọi profile, orders và recommendations, rồi gộp kết quả lại?",
+   "collocations": [
+    "merge the results",
+    "merge a branch",
+    "merge data from"
+   ]
+  },
+  {
+   "w": "obvious",
+   "pos": "adjective",
+   "ipa": "/ˈɑːbviəs/",
+   "vi": "hiển nhiên, dễ thấy",
+   "explain": "Chỉ lựa chọn ai cũng nghĩ tới đầu tiên; đôi khi hàm ý chưa suy nghĩ kỹ.",
+   "example": "It seems like the obvious spot.",
+   "exampleVi": "Em thấy đó là chỗ hiển nhiên nhất.",
+   "collocations": [
+    "the obvious choice",
+    "an obvious bug",
+    "it's obvious that"
    ]
   },
   {
@@ -143,125 +171,167 @@
    "pos": "noun",
    "ipa": "/ˈbɑːtəlnek/",
    "vi": "nút thắt cổ chai",
-   "explain": "Điểm làm chậm cả hệ thống hoặc cả quy trình vì mọi thứ phải đi qua nó.",
-   "example": "The single reviewer became a bottleneck for every release.",
-   "exampleVi": "Người review duy nhất đã trở thành nút thắt cổ chai cho mọi lần release.",
+   "explain": "Điểm làm chậm cả hệ thống hay cả quy trình vì mọi thứ phải đi qua nó.",
+   "example": "Once it holds business logic, every change needs a gateway release, and it turns into a bottleneck.",
+   "exampleVi": "Khi nó chứa business logic, thay đổi nào cũng cần release gateway, và nó sẽ thành nút thắt cổ chai.",
    "collocations": [
-    "turn into a bottleneck",
-    "the main bottleneck",
-    "remove a bottleneck"
+    "a performance bottleneck",
+    "become a bottleneck",
+    "find the bottleneck"
    ]
   },
   {
-   "w": "at the edge",
-   "pos": "phrase",
-   "ipa": "/æt ði edʒ/",
-   "vi": "ở lớp ngoài cùng, ở biên hệ thống",
-   "explain": "Ở điểm request đi vào hệ thống, trước khi tới các service bên trong.",
-   "example": "We terminate TLS at the edge and use plain traffic inside the cluster.",
-   "exampleVi": "Tụi mình kết thúc TLS ở lớp ngoài cùng và dùng traffic thường bên trong cluster.",
+   "w": "duplicated",
+   "pos": "adjective",
+   "ipa": "/ˈduːplɪkeɪtɪd/",
+   "vi": "bị lặp lại, làm hai lần",
+   "explain": "Chỉ công việc hay code bị làm trùng ở nhiều chỗ; động từ 'duplicate'.",
+   "example": "Isn't that duplicated work, though?",
+   "exampleVi": "Nhưng vậy chẳng phải làm hai lần sao chị?",
    "collocations": [
-    "validate at the edge",
-    "cache at the edge",
-    "block traffic at the edge"
+    "duplicated work",
+    "duplicated code",
+    "avoid duplication"
    ]
   },
   {
-   "w": "belongs in",
-   "pos": "verb phrase",
-   "ipa": "/bɪˈlɔːŋz ɪn/",
-   "vi": "thuộc về, nên nằm ở",
-   "explain": "Nên được đặt ở một nơi cụ thể vì đó là chỗ hợp lý.",
-   "example": "Validation of the discount code belongs in the pricing service.",
-   "exampleVi": "Việc kiểm tra mã giảm giá nên nằm ở pricing service.",
+   "w": "aggregation",
+   "pos": "noun",
+   "ipa": "/ˌæɡrɪˈɡeɪʃən/",
+   "vi": "aggregation, việc gộp dữ liệu từ nhiều nguồn",
+   "explain": "Gom kết quả từ nhiều service thành một response; động từ 'aggregate'.",
+   "example": "So where would the aggregation live instead?",
+   "exampleVi": "Vậy phần gộp dữ liệu sẽ nằm ở đâu?",
    "collocations": [
-    "belongs in the service",
-    "belongs in the domain layer",
-    "doesn't belong in"
-   ]
-  },
-  {
-   "w": "backend for frontend",
-   "pos": "noun phrase",
-   "ipa": "/ˌbækend fər ˈfrʌntend/",
-   "vi": "backend for frontend (BFF), backend riêng cho từng loại client",
-   "explain": "Một service riêng phục vụ một loại client, gom dữ liệu từ nhiều service thành đúng dạng client cần.",
-   "example": "The web and mobile apps each have their own backend for frontend.",
-   "exampleVi": "App web và app mobile mỗi bên có một backend for frontend riêng.",
-   "collocations": [
-    "build a backend for frontend",
-    "a mobile backend for frontend",
-    "owned by the backend for frontend"
+    "data aggregation",
+    "an aggregation layer",
+    "aggregate results"
    ]
   },
   {
    "w": "hop",
    "pos": "noun",
    "ipa": "/hɑːp/",
-   "vi": "một chặng mạng",
-   "explain": "Một lần request đi qua thêm một máy hoặc service trên đường tới đích.",
-   "example": "Every extra hop adds a little latency and one more thing that can fail.",
-   "exampleVi": "Mỗi chặng thêm vào lại tăng một chút độ trễ và thêm một chỗ có thể lỗi.",
+   "vi": "hop, một chặng mạng",
+   "explain": "Mỗi lần request đi qua thêm một máy/service; nghĩa gốc là bước nhảy lò cò.",
+   "example": "Doesn't that add another hop?",
+   "exampleVi": "Vậy chẳng phải thêm một hop nữa sao chị?",
    "collocations": [
-    "an extra hop",
-    "a network hop",
-    "add another hop"
+    "another hop",
+    "an extra network hop",
+    "hop count"
+   ]
+  },
+  {
+   "w": "Just so I understand",
+   "pos": "expression",
+   "ipa": "/dʒʌst soʊ aɪ ˌʌndərˈstænd/",
+   "vi": "để mình chắc là hiểu đúng",
+   "explain": "Câu mở đầu lịch sự trước khi tóm tắt lại ý người khác để xác nhận.",
+   "example": "Just so I understand: the gateway would call profile, orders and recommendations, then merge the results?",
+   "exampleVi": "Để chị chắc là hiểu đúng: gateway sẽ gọi profile, orders và recommendations, rồi gộp kết quả lại?",
+   "collocations": [
+    "just so I understand",
+    "just to be clear",
+    "let me make sure I understand"
+   ]
+  },
+  {
+   "w": "the right place for",
+   "pos": "sentence pattern",
+   "ipa": "/ðə raɪt pleɪs fɔːr/",
+   "vi": "chỗ phù hợp cho",
+   "explain": "Dùng khi bàn nên đặt logic hay trách nhiệm ở đâu trong kiến trúc.",
+   "example": "I'm just not sure the gateway is the right place for it.",
+   "exampleVi": "Chị chỉ không chắc gateway là chỗ phù hợp để giải quyết.",
+   "collocations": [
+    "the right place for it",
+    "not the right place to",
+    "the wrong place for"
+   ]
+  },
+  {
+   "w": "at the edge",
+   "pos": "collocation",
+   "ipa": "/æt ði edʒ/",
+   "vi": "ở lớp ngoài cùng, ở biên hệ thống",
+   "explain": "Chỉ phần hệ thống tiếp nhận request đầu tiên từ bên ngoài (gateway, CDN).",
+   "example": "Validating the token at the edge is fine.",
+   "exampleVi": "Validate token ở lớp ngoài cùng thì không sao.",
+   "collocations": [
+    "at the edge",
+    "edge services",
+    "edge caching"
+   ]
+  },
+  {
+   "w": "belongs in",
+   "pos": "phrasal verb",
+   "ipa": "/bɪˈlɔːŋz ɪn/",
+   "vi": "thuộc về, nên nằm ở",
+   "explain": "Dùng khi nói một đoạn logic hay dữ liệu nên đặt ở đâu cho đúng trách nhiệm.",
+   "example": "Deciding what a premium user may do is business logic, and that belongs in the service.",
+   "exampleVi": "Còn quyết định user premium được làm gì là business logic, và cái đó thuộc về service.",
+   "collocations": [
+    "belongs in the service",
+    "doesn't belong here",
+    "belongs to the team"
+   ]
+  },
+  {
+   "w": "backend for frontend",
+   "pos": "collocation",
+   "ipa": "/ˌbækend fər ˈfrʌntend/",
+   "vi": "backend for frontend (BFF), backend riêng cho từng loại client",
+   "explain": "Pattern kiến trúc: mỗi loại client (mobile, web) có một backend riêng phục vụ đúng nhu cầu màn hình.",
+   "example": "In a backend for frontend, owned by the mobile team.",
+   "exampleVi": "Trong một backend for frontend, do team mobile sở hữu.",
+   "collocations": [
+    "a backend for frontend",
+    "the BFF pattern",
+    "owned by the mobile team"
    ]
   },
   {
    "w": "round trips",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈraʊnd trɪps/",
-   "vi": "lượt đi về",
-   "explain": "Một lượt gửi request và nhận response qua mạng.",
-   "example": "Batching the calls cut the number of round trips from ten to one.",
-   "exampleVi": "Gộp các lời gọi lại đã giảm số lượt đi về từ mười xuống một.",
+   "vi": "lượt đi về (gửi request và nhận response)",
+   "explain": "Mỗi lần gửi và nhận qua mạng; giảm round trip là cách giảm độ trễ. Nghĩa thường là vé khứ hồi.",
+   "example": "Three round trips over a phone network cost far more.",
+   "exampleVi": "Ba lượt đi về qua mạng điện thoại tốn hơn nhiều.",
    "collocations": [
-    "reduce round trips",
     "network round trips",
-    "fewer round trips"
+    "reduce round trips",
+    "a round-trip ticket"
    ]
   },
   {
-   "w": "clear win",
-   "pos": "noun phrase",
-   "ipa": "/klɪr wɪn/",
-   "vi": "lợi ích rõ ràng",
-   "explain": "Kết quả tốt hơn hẳn, không cần bàn cãi.",
-   "example": "Switching to compressed responses was a clear win for mobile users.",
-   "exampleVi": "Chuyển sang response có nén là lợi ích rõ ràng cho người dùng mobile.",
+   "w": "a clear win",
+   "pos": "collocation",
+   "ipa": "/ə klɪr wɪn/",
+   "vi": "lợi rõ ràng, thắng rõ",
+   "explain": "Dùng khi một lựa chọn tốt hơn hẳn các lựa chọn khác, không cần bàn thêm.",
+   "example": "In parallel, it's a clear win.",
+   "exampleVi": "Gọi song song thì lợi rõ ràng.",
    "collocations": [
     "a clear win",
     "a quick win",
-    "an easy win"
+    "a win-win"
    ]
   },
   {
    "w": "tie up",
    "pos": "phrasal verb",
    "ipa": "/taɪ ʌp/",
-   "vi": "chiếm giữ, làm bận",
-   "explain": "Giữ một tài nguyên lâu đến mức không ai khác dùng được.",
-   "example": "Long reports tie up the database connections that checkout needs.",
-   "exampleVi": "Các báo cáo dài chiếm giữ những connection database mà checkout cần.",
+   "vi": "chiếm giữ, làm bận (thread, tài nguyên)",
+   "explain": "Giữ tài nguyên khiến nó không làm việc khác được; cũng dùng cho người: 'I'm tied up' là đang bận.",
+   "example": "Yes, and that would tie up the event loop threads, which hurts every route.",
+   "exampleVi": "Đúng, và như vậy sẽ chiếm giữ các thread của event loop, làm ảnh hưởng mọi route.",
    "collocations": [
     "tie up threads",
-    "tie up connections",
-    "tie up resources"
-   ]
-  },
-  {
-   "w": "stays thin",
-   "pos": "verb phrase",
-   "ipa": "/steɪz θɪn/",
-   "vi": "giữ mỏng, giữ gọn nhẹ",
-   "explain": "Chỉ làm vài việc chung tối thiểu, không chứa logic nghiệp vụ.",
-   "example": "The controller stays thin and passes all real work to the service.",
-   "exampleVi": "Controller giữ mỏng và chuyển hết việc thật sang service.",
-   "collocations": [
-    "keep the layer thin",
-    "a thin gateway",
-    "stays thin by design"
+    "tie up resources",
+    "I'm tied up right now"
    ]
   }
  ],

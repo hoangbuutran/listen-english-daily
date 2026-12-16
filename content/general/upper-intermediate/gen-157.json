@@ -139,129 +139,210 @@
  ],
  "vocab": [
   {
-   "w": "I'd like to report a theft",
-   "pos": "sentence pattern",
-   "ipa": "/aɪd ˈlaɪk tə rɪˈpɔːrt ə ˈθeft/",
-   "vi": "tôi muốn trình báo một vụ trộm",
-   "explain": "Câu mở đầu chuẩn khi đến đồn cảnh sát để báo mất trộm.",
-   "example": "Good morning. I'd like to report a theft. Someone took my bike last night.",
-   "exampleVi": "Chào buổi sáng. Tôi muốn trình báo một vụ trộm. Tối qua có người lấy xe đạp của tôi.",
+   "w": "roughly",
+   "pos": "adverb",
+   "ipa": "/ˈrʌfli/",
+   "vi": "khoảng chừng, đại khái",
+   "explain": "Dùng khi hỏi hoặc nói con số, thời gian không chính xác; đồng nghĩa với 'about', 'approximately'.",
+   "example": "Where did it happen, and do you know roughly what time?",
+   "exampleVi": "Chuyện xảy ra ở đâu, và anh có biết khoảng mấy giờ không?",
+   "collocations": [
+    "roughly what time",
+    "roughly speaking",
+    "roughly half"
+   ]
+  },
+  {
+   "w": "suspicious",
+   "pos": "adjective",
+   "ipa": "/səˈspɪʃəs/",
+   "vi": "khả nghi, đáng ngờ",
+   "explain": "Nói về người hoặc hành vi gây nghi ngờ; 'be suspicious of' lại có nghĩa là nghi ngờ ai đó.",
+   "example": "Did you notice anyone suspicious nearby?",
+   "exampleVi": "Anh có để ý thấy ai khả nghi gần đó không?",
+   "collocations": [
+    "anyone suspicious",
+    "suspicious behavior",
+    "be suspicious of"
+   ]
+  },
+  {
+   "w": "embassy",
+   "pos": "noun",
+   "ipa": "/ˈembəsi/",
+   "vi": "đại sứ quán",
+   "explain": "Cơ quan đại diện của một nước ở thủ đô nước khác; công dân mất hộ chiếu ở nước ngoài thường liên hệ nơi đây.",
+   "example": "You'll need a copy for your embassy.",
+   "exampleVi": "Anh cần một bản để nộp cho đại sứ quán.",
+   "collocations": [
+    "contact your embassy",
+    "the Vietnamese embassy",
+    "go to the embassy"
+   ]
+  },
+  {
+   "w": "panic",
+   "pos": "verb",
+   "ipa": "/ˈpænɪk/",
+   "vi": "hoảng, cuống lên",
+   "explain": "Mất bình tĩnh vì sợ hoặc lo; dạng V-ing là 'panicking' (thêm k). 'Don't panic!' là câu trấn an rất hay dùng.",
+   "example": "My flight home is on Thursday, so I'm starting to panic a little.",
+   "exampleVi": "Thứ Năm tôi bay về rồi, nên tôi bắt đầu hơi hoảng.",
+   "collocations": [
+    "start to panic",
+    "don't panic",
+    "a panic attack"
+   ]
+  },
+  {
+   "w": "issue",
+   "pos": "verb",
+   "ipa": "/ˈɪʃuː/",
+   "vi": "cấp, phát hành (giấy tờ)",
+   "explain": "Dùng cho cơ quan cấp hộ chiếu, visa, vé, thẻ; danh từ 'issue' lại thường nghĩa là 'vấn đề'.",
+   "example": "We can issue an emergency travel document so you can get home.",
+   "exampleVi": "Chúng tôi có thể cấp giấy thông hành khẩn cấp để anh về nước.",
+   "collocations": [
+    "issue a passport",
+    "issue a visa",
+    "issue a refund"
+   ]
+  },
+  {
+   "w": "booking",
+   "pos": "noun",
+   "ipa": "/ˈbʊkɪŋ/",
+   "vi": "thông tin đặt chỗ, vé đã đặt",
+   "explain": "Việc đặt trước vé, phòng, bàn; tiếng Mỹ cũng hay dùng 'reservation'.",
+   "example": "The police report, two passport photos, your flight booking, and a copy of your old passport if you have one.",
+   "exampleVi": "Biên bản của cảnh sát, hai ảnh hộ chiếu, thông tin vé máy bay, và bản sao hộ chiếu cũ nếu anh có.",
+   "collocations": [
+    "a flight booking",
+    "a hotel booking",
+    "make a booking"
+   ]
+  },
+  {
+   "w": "urgent",
+   "pos": "adjective",
+   "ipa": "/ˈɜːrdʒənt/",
+   "vi": "khẩn cấp, gấp",
+   "explain": "Việc cần xử lý ngay; 'mark it as urgent' là đánh dấu ưu tiên trong hồ sơ, email.",
+   "example": "If you're here by nine with everything, I'll mark it as urgent.",
+   "exampleVi": "Nếu anh có mặt trước chín giờ với đầy đủ giấy tờ, tôi sẽ đánh dấu là khẩn.",
+   "collocations": [
+    "mark it as urgent",
+    "an urgent matter",
+    "urgently need"
+   ]
+  },
+  {
+   "w": "report a theft",
+   "pos": "collocation",
+   "ipa": "/rɪˈpɔːrt ə ˈθeft/",
+   "vi": "trình báo một vụ trộm",
+   "explain": "Cách nói chuẩn khi đến đồn cảnh sát; mở đầu lịch sự bằng 'I'd like to...'.",
+   "example": "I'd like to report a theft.",
+   "exampleVi": "Tôi muốn trình báo một vụ trộm.",
    "collocations": [
     "report a crime",
-    "report something missing",
-    "file a police report"
+    "report it to the police",
+    "report a lost passport"
    ]
   },
   {
-   "w": "I only realized when",
-   "pos": "sentence pattern",
-   "ipa": "/aɪ ˈoʊnli ˈriːəlaɪzd wen/",
-   "vi": "tôi chỉ phát hiện ra khi...",
-   "explain": "Kể lại thời điểm mình nhận ra sự việc, thường là muộn hơn lúc nó xảy ra.",
-   "example": "I only realized when I got home that my keys were missing.",
-   "exampleVi": "Về đến nhà tôi mới phát hiện ra là mất chìa khóa.",
+   "w": "didn't think anything of it",
+   "pos": "expression",
+   "ipa": "/ˈdɪdənt ˈθɪŋk ˈeniθɪŋ əv ɪt/",
+   "vi": "không để tâm, không nghĩ gì cả",
+   "explain": "Nói khi lúc đó thấy chuyện bình thường, sau mới nhận ra là có vấn đề.",
+   "example": "A man asked me for directions with a big map, but I didn't think anything of it.",
+   "exampleVi": "Có một người đàn ông cầm tấm bản đồ to hỏi đường tôi, nhưng tôi không nghĩ gì cả.",
    "collocations": [
-    "it only hit me when",
-    "I didn't notice until",
-    "realize too late"
+    "think nothing of it",
+    "didn't think much of it"
    ]
   },
   {
-   "w": "You'll be fine",
-   "pos": "reassurance",
-   "ipa": "/jʊl bi ˈfaɪn/",
-   "vi": "bạn sẽ ổn thôi",
-   "explain": "Lời trấn an ngắn gọn khi ai đó đang lo lắng.",
-   "example": "It's only a small operation. You'll be fine.",
-   "exampleVi": "Chỉ là ca mổ nhỏ thôi. Bạn sẽ ổn thôi.",
+   "w": "write up the report",
+   "pos": "phrasal verb",
+   "ipa": "/ˌraɪt ʌp ðə rɪˈpɔːrt/",
+   "vi": "lập biên bản, viết báo cáo hoàn chỉnh",
+   "explain": "'Write up' là viết lại thành văn bản đầy đủ từ thông tin, ghi chú đã có.",
+   "example": "I'll write up the report now.",
+   "exampleVi": "Tôi sẽ lập biên bản ngay.",
    "collocations": [
-    "it'll be fine",
-    "don't worry",
-    "everything will be okay"
+    "write up notes",
+    "write up the minutes",
+    "a write-up"
    ]
   },
   {
-   "w": "That's a relief.",
+   "w": "That's a relief",
    "pos": "response",
    "ipa": "/ðæts ə rɪˈliːf/",
    "vi": "vậy thì nhẹ cả người",
-   "explain": "Phản ứng khi nghe tin tốt làm mình hết lo.",
-   "example": "The flight is only twenty minutes late? That's a relief.",
-   "exampleVi": "Chuyến bay chỉ trễ hai mươi phút à? Vậy thì nhẹ cả người.",
+   "explain": "Phản hồi khi nghe tin giúp mình bớt lo; có thể nói 'What a relief!'.",
+   "example": "That's a relief.",
+   "exampleVi": "Vậy thì nhẹ cả người.",
    "collocations": [
     "what a relief",
-    "such a relief",
+    "a huge relief",
     "breathe a sigh of relief"
    ]
   },
   {
-   "w": "What do I need to bring?",
-   "pos": "question",
-   "ipa": "/ˌwʌt du aɪ ˈniːd tə ˈbrɪŋ/",
-   "vi": "tôi cần mang theo những gì?",
-   "explain": "Hỏi về giấy tờ hay đồ cần chuẩn bị trước một cuộc hẹn hoặc thủ tục.",
-   "example": "I have a job interview tomorrow. What do I need to bring?",
-   "exampleVi": "Mai tôi có buổi phỏng vấn. Tôi cần mang theo những gì?",
+   "w": "Will that do?",
+   "pos": "expression",
+   "ipa": "/wɪl ˈðæt ˈduː/",
+   "vi": "vậy có được không?, vậy đủ chưa?",
+   "explain": "Hỏi xem thứ mình có đã đáp ứng yêu cầu chưa; 'do' ở đây nghĩa là 'đủ, được'.",
+   "example": "Will that do?",
+   "exampleVi": "Vậy có được không?",
    "collocations": [
-    "bring your ID",
-    "bring a copy",
-    "documents to bring"
+    "that will do",
+    "will this do?",
+    "that'll do for now"
    ]
   },
   {
-   "w": "How long will it take?",
-   "pos": "question",
-   "ipa": "/ˌhaʊ ˈlɔːŋ wɪl ɪt ˈteɪk/",
-   "vi": "mất bao lâu?",
-   "explain": "Câu hỏi thông dụng về thời gian cần để hoàn thành một việc.",
-   "example": "You can fix my phone? Great. How long will it take?",
-   "exampleVi": "Anh sửa được điện thoại của tôi à? Tốt quá. Mất bao lâu ạ?",
+   "w": "might be tight",
+   "pos": "expression",
+   "ipa": "/maɪt bi ˈtaɪt/",
+   "vi": "có thể hơi gấp, sát giờ",
+   "explain": "'Tight' nói về thời gian hoặc ngân sách rất sít sao, khó kịp.",
+   "example": "Usually two to three working days, so Thursday might be tight.",
+   "exampleVi": "Thường là hai đến ba ngày làm việc, nên thứ Năm thì có thể hơi gấp.",
    "collocations": [
-    "take a few days",
-    "take ages",
-    "how long does it usually take"
+    "a tight deadline",
+    "a tight schedule",
+    "money is tight"
    ]
   },
   {
-   "w": "Is there any way to speed it up?",
-   "pos": "question",
-   "ipa": "/ɪz ðer ˈeni weɪ tə ˌspiːd ɪt ˈʌp/",
-   "vi": "có cách nào làm nhanh hơn không?",
-   "explain": "Hỏi lịch sự xem có thể đẩy nhanh một quy trình hay không.",
-   "example": "My visa application is taking weeks. Is there any way to speed it up?",
-   "exampleVi": "Hồ sơ visa của tôi mất mấy tuần rồi. Có cách nào làm nhanh hơn không?",
+   "w": "speed it up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌspiːd ɪt ˈʌp/",
+   "vi": "làm cho nhanh hơn, đẩy nhanh",
+   "explain": "Đẩy nhanh một quy trình hay thủ tục; trái nghĩa là 'slow it down'.",
+   "example": "Is there any way to speed it up?",
+   "exampleVi": "Có cách nào làm nhanh hơn không anh?",
    "collocations": [
     "speed up the process",
-    "fast-track",
-    "an express service"
+    "is there any way to"
    ]
   },
   {
    "w": "first thing tomorrow",
    "pos": "phrase",
    "ipa": "/ˌfɜːrst θɪŋ təˈmɑːroʊ/",
-   "vi": "ngay đầu giờ sáng mai",
-   "explain": "Việc đầu tiên vào sáng hôm sau, càng sớm càng tốt.",
-   "example": "I'll call the bank first thing tomorrow.",
-   "exampleVi": "Sáng mai việc đầu tiên tôi sẽ gọi ngân hàng.",
+   "vi": "ngay sáng sớm mai",
+   "explain": "Việc đầu tiên làm vào sáng hôm sau, nhấn mạnh sự sẵn sàng, gấp rút.",
+   "example": "I can come in first thing tomorrow.",
+   "exampleVi": "Sáng mai tôi có thể đến ngay từ sớm.",
    "collocations": [
     "first thing in the morning",
-    "first thing Monday",
-    "as soon as possible"
-   ]
-  },
-  {
-   "w": "I really appreciate it",
-   "pos": "expression",
-   "ipa": "/aɪ ˈriːəli əˈpriːʃieɪt ɪt/",
-   "vi": "tôi thật sự rất biết ơn",
-   "explain": "Cảm ơn sâu sắc hơn 'thank you' khi ai đó giúp mình nhiều.",
-   "example": "Thanks for driving me to the airport. I really appreciate it.",
-   "exampleVi": "Cảm ơn bạn đã chở mình ra sân bay. Mình thật sự rất biết ơn.",
-   "collocations": [
-    "appreciate your help",
-    "I'd appreciate it if",
-    "much appreciated"
+    "first thing Monday"
    ]
   }
  ],

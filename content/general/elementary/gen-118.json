@@ -127,129 +127,213 @@
  ],
  "vocab": [
   {
-   "w": "I wish I could, but",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈwɪʃ aɪ kʊd bʌt/",
-   "vi": "tôi muốn lắm, nhưng...",
-   "explain": "Cách từ chối nhẹ nhàng, cho thấy mình thật lòng muốn giúp nhưng không thể.",
-   "example": "I wish I could, but I'm working late tonight.",
-   "exampleVi": "Mình muốn lắm, nhưng tối nay mình làm muộn.",
+   "w": "free",
+   "pos": "adjective",
+   "ipa": "/friː/",
+   "vi": "rảnh",
+   "explain": "\"Are you free?\" là bạn có rảnh không; nghĩa khác là \"miễn phí\".",
+   "example": "Hey Minh, are you free on Saturday?",
+   "exampleVi": "Này Minh, thứ Bảy bạn rảnh không?",
    "collocations": [
-    "I wish I could come",
-    "I'd love to, but...",
-    "maybe next time"
+    "free on Saturday",
+    "free time",
+    "free tonight"
+   ]
+  },
+  {
+   "w": "carry",
+   "pos": "verb",
+   "ipa": "/ˈkæri/",
+   "vi": "khiêng, mang",
+   "explain": "Mang vật nặng từ chỗ này sang chỗ khác.",
+   "example": "Could you help me carry some boxes?",
+   "exampleVi": "Bạn giúp mình khiêng mấy cái thùng được không?",
+   "collocations": [
+    "carry boxes",
+    "carry a bag",
+    "help me carry"
+   ]
+  },
+  {
+   "w": "stuff",
+   "pos": "noun",
+   "ipa": "/stʌf/",
+   "vi": "đồ đạc",
+   "explain": "Từ thân mật, không đếm được, chỉ đồ vật nói chung.",
+   "example": "The small stuff can wait till Sunday.",
+   "exampleVi": "Đồ lặt vặt thì để Chủ nhật cũng được.",
+   "collocations": [
+    "my stuff",
+    "small stuff",
+    "a lot of stuff"
+   ]
+  },
+  {
+   "w": "lend",
+   "pos": "verb",
+   "ipa": "/lend/",
+   "vi": "cho mượn",
+   "explain": "\"Lend somebody something\" là cho ai mượn; \"borrow\" là đi mượn.",
+   "example": "Then I can lend you my car on Sunday.",
+   "exampleVi": "Vậy Chủ nhật mình cho bạn mượn xe.",
+   "collocations": [
+    "lend you my car",
+    "lend money",
+    "borrow"
+   ]
+  },
+  {
+   "w": "hiring",
+   "pos": "verb",
+   "ipa": "/ˈhaɪərɪŋ/",
+   "vi": "thuê (xe, dịch vụ)",
+   "explain": "Ở đây là thuê xe tải; với người \"hire\" là tuyển dụng. Tiếng Mỹ hay dùng \"rent a van\".",
+   "example": "Have you thought about hiring a van?",
+   "exampleVi": "Bạn đã tính thuê xe tải chưa?",
+   "collocations": [
+    "hire a van",
+    "hire a car",
+    "hire someone"
+   ]
+  },
+  {
+   "w": "van",
+   "pos": "noun",
+   "ipa": "/væn/",
+   "vi": "xe tải nhỏ",
+   "explain": "Xe chở hàng cỡ nhỏ, hay dùng khi chuyển nhà.",
+   "example": "Have you thought about hiring a van?",
+   "exampleVi": "Bạn đã tính thuê xe tải chưa?",
+   "collocations": [
+    "a moving van",
+    "hire a van",
+    "drive a van"
+   ]
+  },
+  {
+   "w": "brilliant",
+   "pos": "adjective",
+   "ipa": "/ˈbrɪljənt/",
+   "vi": "tuyệt vời",
+   "explain": "Kiểu Anh, thân mật, nghĩa là \"rất tốt\"; nghĩa khác là \"xuất sắc, thông minh\".",
+   "example": "That's brilliant.",
+   "exampleVi": "Tuyệt quá.",
+   "collocations": [
+    "that's brilliant",
+    "a brilliant idea",
+    "brilliant!"
+   ]
+  },
+  {
+   "w": "What's up?",
+   "pos": "expression",
+   "ipa": "/wʌts ˈʌp/",
+   "vi": "Có chuyện gì à?",
+   "explain": "Hỏi thân mật \"có chuyện gì\"; cũng dùng như câu chào.",
+   "example": "What's up?",
+   "exampleVi": "Có chuyện gì à?",
+   "collocations": [
+    "what's up",
+    "what's wrong",
+    "what's going on"
+   ]
+  },
+  {
+   "w": "I wish I could, but",
+   "pos": "sentence pattern",
+   "ipa": "/aɪ wɪʃ aɪ kʊd bʌt/",
+   "vi": "Mình muốn lắm, nhưng...",
+   "explain": "Cách từ chối lịch sự, cho thấy mình thật lòng muốn giúp.",
+   "example": "Oh, I wish I could, but I have to work on Saturday.",
+   "exampleVi": "Ôi, mình muốn giúp lắm, nhưng thứ Bảy mình phải đi làm.",
+   "collocations": [
+    "I wish I could",
+    "I'd love to, but",
+    "sorry, I can't"
    ]
   },
   {
    "w": "I'm afraid I can't",
-   "pos": "phrase",
-   "ipa": "/aɪm əˈfreɪd aɪ ˈkænt/",
-   "vi": "e là tôi không thể",
-   "explain": "'I'm afraid' làm lời từ chối hoặc tin xấu lịch sự hơn, không có nghĩa là sợ.",
-   "example": "\"Can you stay longer?\" \"I'm afraid I can't. My bus leaves soon.\"",
-   "exampleVi": "\"Bạn ở lại thêm được không?\" \"E là không được. Xe buýt của mình sắp chạy rồi.\"",
+   "pos": "expression",
+   "ipa": "/aɪm əˈfreɪd aɪ kænt/",
+   "vi": "Chắc mình không được rồi",
+   "explain": "\"I'm afraid\" làm lời từ chối nhẹ nhàng, không có nghĩa là \"sợ\".",
+   "example": "I'm afraid I can't.",
+   "exampleVi": "Chắc mình không giúp được rồi.",
    "collocations": [
     "I'm afraid not",
     "I'm afraid so",
-    "I'm afraid I'm busy"
+    "I'm sorry, I can't"
    ]
   },
   {
-   "w": "What about Sunday",
-   "pos": "phrase",
-   "ipa": "/ˌwɑːt əˈbaʊt ˈsʌndeɪ/",
-   "vi": "thế Chủ nhật thì sao?",
-   "explain": "'What about + ngày/giờ?' để gợi ý một thời điểm khác.",
-   "example": "Monday is bad for me. What about Sunday?",
-   "exampleVi": "Thứ Hai mình bận. Thế Chủ nhật thì sao?",
+   "w": "Never mind",
+   "pos": "response",
+   "ipa": "/ˌnevər ˈmaɪnd/",
+   "vi": "Không sao",
+   "explain": "Nói khi bỏ qua một việc, không cần nữa.",
+   "example": "Never mind.",
+   "exampleVi": "Không sao.",
    "collocations": [
-    "What about tomorrow?",
-    "How about Sunday?",
-    "on Sunday morning"
-   ]
-  },
-  {
-   "w": "lend you my car",
-   "pos": "phrase",
-   "ipa": "/ˈlend juː maɪ ˈkɑːr/",
-   "vi": "cho bạn mượn xe của tôi",
-   "explain": "'Lend' là cho mượn; còn 'borrow' là đi mượn.",
-   "example": "I can lend you my car if your bike is broken.",
-   "exampleVi": "Nếu xe đạp hỏng thì mình cho bạn mượn ô tô.",
-   "collocations": [
-    "lend someone money",
-    "borrow a car",
-    "can I borrow..."
+    "never mind",
+    "it doesn't matter",
+    "forget it"
    ]
   },
   {
    "w": "That would really help",
-   "pos": "phrase",
-   "ipa": "/ðæt wʊd ˈriːəli ˈhelp/",
-   "vi": "thế thì giúp tôi nhiều lắm",
-   "explain": "Câu nhận lời đề nghị giúp đỡ và cảm ơn cùng lúc.",
-   "example": "\"I can pick up the kids.\" \"Oh, that would really help.\"",
-   "exampleVi": "\"Mình đón bọn trẻ cho.\" \"Ôi, thế thì đỡ cho mình quá.\"",
+   "pos": "expression",
+   "ipa": "/ðæt wʊd ˈrɪəli help/",
+   "vi": "Thế thì đỡ cho mình quá",
+   "explain": "Đáp lại lời đề nghị giúp đỡ, thể hiện biết ơn.",
+   "example": "That would really help.",
+   "exampleVi": "Thế thì đỡ cho mình quá.",
    "collocations": [
-    "that would be great",
-    "that really helps",
-    "a big help"
-   ]
-  },
-  {
-   "w": "Have you thought about",
-   "pos": "phrase",
-   "ipa": "/hæv juː ˈθɔːt əˈbaʊt/",
-   "vi": "bạn đã nghĩ đến... chưa?",
-   "explain": "Mẫu gợi ý nhẹ nhàng một giải pháp; sau 'about' là danh từ hoặc động từ đuôi -ing.",
-   "example": "Have you thought about taking the train instead?",
-   "exampleVi": "Bạn đã nghĩ đến chuyện đi tàu thay vì đi xe chưa?",
-   "collocations": [
-    "Have you thought about asking...?",
-    "Have you tried...?",
-    "think about it"
+    "that would help",
+    "that helps a lot",
+    "that would be great"
    ]
   },
   {
    "w": "on a tight budget",
-   "pos": "phrase",
-   "ipa": "/ɑːn ə ˈtaɪt ˈbʌdʒɪt/",
-   "vi": "đang eo hẹp tiền bạc",
-   "explain": "Có ít tiền để chi tiêu nên phải tiết kiệm.",
-   "example": "We're on a tight budget, so we cook at home.",
-   "exampleVi": "Bọn mình đang eo hẹp nên nấu ăn ở nhà.",
+   "pos": "idiom",
+   "ipa": "/ɑːn ə taɪt ˈbʌdʒɪt/",
+   "vi": "eo hẹp tiền bạc",
+   "explain": "\"Tight budget\" là ngân sách hạn hẹp, phải chi tiêu dè sẻn.",
+   "example": "I'm on a tight budget.",
+   "exampleVi": "Mình đang eo hẹp tiền bạc.",
    "collocations": [
-    "a small budget",
-    "over budget",
-    "save money"
+    "on a budget",
+    "a tight budget",
+    "stick to a budget"
    ]
   },
   {
    "w": "I owe you one",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈoʊ juː ˈwʌn/",
-   "vi": "tôi nợ bạn một lần",
-   "explain": "Cách cảm ơn thân mật, ý là mình sẽ giúp lại sau.",
-   "example": "You found my keys? I owe you one!",
-   "exampleVi": "Bạn tìm được chìa khóa của mình à? Mình nợ bạn một lần!",
+   "pos": "expression",
+   "ipa": "/aɪ oʊ juː wʌn/",
+   "vi": "Mình nợ bạn lần này",
+   "explain": "Cảm ơn thân mật, ngụ ý sẽ giúp lại sau.",
+   "example": "I owe you one.",
+   "exampleVi": "Mình nợ bạn lần này.",
    "collocations": [
-    "I owe you one",
-    "I owe you a favor",
-    "I owe you lunch"
+    "I owe you",
+    "I owe you a drink",
+    "return the favor"
    ]
   },
   {
-   "w": "Can I take a rain check",
-   "pos": "phrase",
-   "ipa": "/kən aɪ ˌteɪk ə ˈreɪn tʃek/",
-   "vi": "để dịp khác được không?",
-   "explain": "Từ chối lời mời lần này nhưng hẹn sẽ nhận vào lần sau.",
-   "example": "Dinner tonight? Can I take a rain check? I'm really tired.",
-   "exampleVi": "Ăn tối nay à? Để dịp khác được không? Mình mệt quá.",
+   "w": "take a rain check",
+   "pos": "idiom",
+   "ipa": "/teɪk ə ˈreɪn tʃek/",
+   "vi": "hẹn dịp khác",
+   "explain": "Từ chối lời mời lần này nhưng muốn nhận vào dịp sau.",
+   "example": "Can I take a rain check?",
+   "exampleVi": "Để dịp khác được không?",
    "collocations": [
     "take a rain check",
-    "maybe another time",
-    "next time"
+    "maybe next time",
+    "another time"
    ]
   }
  ],

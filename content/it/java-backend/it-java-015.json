@@ -137,124 +137,213 @@
  ],
  "vocab": [
   {
-   "w": "reopened",
+   "w": "reopen",
    "pos": "verb",
-   "ipa": "/ˌriːˈoʊpənd/",
-   "vi": "mở lại (ticket)",
-   "explain": "Ticket đã đóng được mở lại vì lỗi vẫn còn hoặc sửa chưa đúng.",
-   "example": "The bug was reopened because the fix only worked for new users.",
-   "exampleVi": "Bug bị mở lại vì bản sửa chỉ đúng với user mới.",
+   "ipa": "/riˈoʊpən/",
+   "vi": "mở lại (ticket, bug)",
+   "explain": "Dùng khi bug được báo đã sửa nhưng QA kiểm tra thấy vẫn còn lỗi; cũng dùng cho cửa hàng mở cửa lại.",
+   "example": "Grace, QA reopened my redemption ticket.",
+   "exampleVi": "Chị Grace, QA mở lại ticket redemption của em.",
    "collocations": [
-    "reopened the ticket",
-    "get reopened",
-    "reopened by QA"
+    "reopen a ticket",
+    "reopen the bug",
+    "reopen the discussion"
    ]
   },
   {
-   "w": "checked exception",
-   "pos": "noun phrase",
-   "ipa": "/ˌtʃekt ɪkˈsepʃən/",
-   "vi": "checked exception, exception bắt buộc xử lý",
-   "explain": "Exception trong Java mà trình biên dịch bắt buộc phải bắt hoặc khai báo bằng throws.",
-   "example": "The file API throws a checked exception, so the compiler forces us to handle it.",
-   "exampleVi": "API đọc file ném ra checked exception, nên trình biên dịch bắt mình phải xử lý.",
+   "w": "deduct",
+   "pos": "verb",
+   "ipa": "/dɪˈdʌkt/",
+   "vi": "trừ (điểm, tiền)",
+   "explain": "Trừ một khoản khỏi tổng số; trang trọng hơn \"take off\", hay dùng với điểm thưởng, lương, thuế.",
+   "example": "A customer's points were deducted even though the payment was declined.",
+   "exampleVi": "Điểm của một khách bị trừ dù thanh toán bị từ chối.",
    "collocations": [
-    "throw a checked exception",
-    "wrap a checked exception"
+    "deduct points",
+    "deduct from the balance",
+    "tax deduction"
    ]
   },
   {
-   "w": "rolls back",
-   "pos": "verb phrase",
-   "ipa": "/roʊlz bæk/",
-   "vi": "rollback, hoàn tác",
-   "explain": "Hủy mọi thay đổi trong transaction như thể chúng chưa từng xảy ra.",
-   "example": "If the email step fails, the whole transaction rolls back and no order is created.",
-   "exampleVi": "Nếu bước gửi email lỗi, toàn bộ transaction sẽ rollback và không có đơn hàng nào được tạo.",
+   "w": "decline",
+   "pos": "noun",
+   "ipa": "/dɪˈklaɪn/",
+   "vi": "lần thanh toán bị từ chối",
+   "explain": "Trong thanh toán, \"a decline\" là giao dịch bị ngân hàng từ chối; nghĩa chung là \"sự sụt giảm\".",
+   "example": "What does the client throw on a decline?",
+   "exampleVi": "Khi thanh toán bị từ chối thì client ném ra exception gì?",
    "collocations": [
-    "the transaction rolls back",
-    "rolls back on",
-    "rolls back everything"
+    "card decline",
+    "payment declined",
+    "a decline in sales"
    ]
   },
   {
-   "w": "good catch",
-   "pos": "phrase",
-   "ipa": "/ˌɡʊd ˈkætʃ/",
-   "vi": "phát hiện hay đấy",
-   "explain": "Lời khen khi ai đó phát hiện ra một vấn đề mà người khác bỏ sót.",
-   "example": "Good catch on the missing index; that query would have been painful.",
-   "exampleVi": "Phát hiện hay đấy, thiếu index đó thì query này sẽ rất chậm.",
+   "w": "explicitly",
+   "pos": "adverb",
+   "ipa": "/ɪkˈsplɪsɪtli/",
+   "vi": "một cách tường minh, rõ ràng",
+   "explain": "Viết rõ ra trong code thay vì để mặc định ngầm; đối lập với \"implicitly\".",
+   "example": "But two other callers catch it explicitly.",
+   "exampleVi": "Nhưng có hai chỗ khác đang bắt nó một cách tường minh.",
    "collocations": [
-    "good catch on",
-    "that's a good catch"
-   ]
-  },
-  {
-   "w": "row locks",
-   "pos": "noun phrase",
-   "ipa": "/ˈroʊ lɑːks/",
-   "vi": "khóa dòng",
-   "explain": "Khóa trên từng dòng dữ liệu, giữ tới khi transaction kết thúc, khiến transaction khác phải chờ.",
-   "example": "Long transactions hold row locks and make other updates wait.",
-   "exampleVi": "Transaction dài giữ khóa dòng và bắt các lệnh update khác phải chờ.",
-   "collocations": [
-    "hold row locks",
-    "release row locks",
-    "wait on row locks"
+    "explicitly catch",
+    "explicitly set",
+    "explicitly say"
    ]
   },
   {
    "w": "starve",
    "pos": "verb",
    "ipa": "/stɑːrv/",
-   "vi": "làm thiếu tài nguyên, bỏ đói",
-   "explain": "Một phần hệ thống chiếm hết tài nguyên khiến phần khác không có để dùng.",
-   "example": "One slow report query can starve the checkout flow of connections.",
-   "exampleVi": "Một query báo cáo chậm có thể làm luồng checkout thiếu connection.",
+   "vi": "làm thiếu tài nguyên, làm \"đói\"",
+   "explain": "Trong IT là khiến tác vụ khác không có tài nguyên để chạy (thread starvation); nghĩa gốc là \"chết đói\".",
+   "example": "With a pool of twenty connections, a slow provider could starve everything else.",
+   "exampleVi": "Với pool hai mươi connection, provider chậm có thể làm mọi thứ khác bị đói connection.",
    "collocations": [
     "starve other requests",
-    "starve the pool",
-    "starve of resources"
+    "thread starvation",
+    "I'm starving"
+   ]
+  },
+  {
+   "w": "reserve",
+   "pos": "verb",
+   "ipa": "/rɪˈzɜːrv/",
+   "vi": "giữ chỗ, tạm giữ",
+   "explain": "Giữ trước một lượng (điểm, hàng, chỗ) chưa trừ hẳn; đời thường là đặt bàn, đặt phòng.",
+   "example": "So we reserve the points and commit, call the provider, then confirm or release in a second short transaction?",
+   "exampleVi": "Vậy mình giữ chỗ điểm rồi commit, gọi provider, sau đó xác nhận hoặc nhả điểm trong một transaction ngắn thứ hai?",
+   "collocations": [
+    "reserve the points",
+    "reserve stock",
+    "reserve a table"
+   ]
+  },
+  {
+   "w": "intent",
+   "pos": "noun",
+   "ipa": "/ɪnˈtent/",
+   "vi": "ý định, ý đồ (của code)",
+   "explain": "\"Document the intent\" là làm cho người đọc hiểu code định làm gì; từ trang trọng hơn \"intention\".",
+   "example": "Hibernate can skip dirty checking, and it documents the intent.",
+   "exampleVi": "Hibernate có thể bỏ qua dirty checking, và nó cũng thể hiện rõ ý đồ.",
+   "collocations": [
+    "show the intent",
+    "intent of the code",
+    "with intent"
+   ]
+  },
+  {
+   "w": "checked exception",
+   "pos": "collocation",
+   "ipa": "/ˌtʃekt ɪkˈsepʃən/",
+   "vi": "checked exception (exception bắt buộc khai báo hoặc xử lý)",
+   "explain": "Trong Java, checked exception phải khai báo trong signature hoặc bắt bằng try-catch; đối lập với unchecked (RuntimeException).",
+   "example": "It's a checked exception, so we declare it in the method signature.",
+   "exampleVi": "Nó là checked exception nên mình khai báo trong signature của method.",
+   "collocations": [
+    "throw a checked exception",
+    "unchecked exception",
+    "runtime exception"
+   ]
+  },
+  {
+   "w": "rolls back",
+   "pos": "phrasal verb",
+   "ipa": "/roʊlz ˈbæk/",
+   "vi": "rollback, hoàn tác (transaction)",
+   "explain": "Dạng gốc \"roll back\"; hủy toàn bộ thay đổi của transaction; danh từ viết liền \"rollback\".",
+   "example": "By default, Spring only rolls back on runtime exceptions and errors.",
+   "exampleVi": "Mặc định Spring chỉ rollback với runtime exception và error.",
+   "collocations": [
+    "roll back a transaction",
+    "roll back the deploy",
+    "rollback rule"
+   ]
+  },
+  {
+   "w": "seriously",
+   "pos": "response",
+   "ipa": "/ˈsɪriəsli/",
+   "vi": "thật hả, nghiêm túc đấy à",
+   "explain": "Đứng một mình như câu hỏi để bày tỏ ngạc nhiên hoặc khó tin, văn nói thân mật.",
+   "example": "Seriously?",
+   "exampleVi": "Thật hả chị?",
+   "collocations": [
+    "seriously?",
+    "are you serious",
+    "no way"
+   ]
+  },
+  {
+   "w": "that works",
+   "pos": "response",
+   "ipa": "/ðæt ˈwɜːrks/",
+   "vi": "cách đó được",
+   "explain": "Câu đồng ý một đề xuất là khả thi; cũng dùng khi chốt lịch hẹn (\"Friday works for me\").",
+   "example": "That works.",
+   "exampleVi": "Cách đó được.",
+   "collocations": [
+    "that works for me",
+    "it works",
+    "that could work"
    ]
   },
   {
    "w": "just in case",
    "pos": "phrase",
-   "ipa": "/dʒʌst ɪn keɪs/",
-   "vi": "phòng khi, cho chắc",
-   "explain": "Làm thêm một việc để phòng xa, dù chưa chắc cần thiết.",
-   "example": "I added a retry just in case, but it hides the real problem.",
-   "exampleVi": "Mình thêm retry cho chắc, nhưng nó lại che mất vấn đề thật.",
+   "ipa": "/ˌdʒʌst ɪn ˈkeɪs/",
+   "vi": "cho chắc, phòng khi",
+   "explain": "Làm thêm để đề phòng, dù chưa chắc cần; trong code review thường bị hỏi lại vì có thể thừa.",
+   "example": "I put @Transactional there too, just in case.",
+   "exampleVi": "Em đặt @Transactional ở đó luôn, cho chắc.",
    "collocations": [
     "just in case it fails",
-    "keep a backup just in case"
+    "in case of",
+    "better safe than sorry"
+   ]
+  },
+  {
+   "w": "take it off",
+   "pos": "phrasal verb",
+   "ipa": "/teɪk ɪt ˈɔːf/",
+   "vi": "bỏ nó đi",
+   "explain": "Dạng gốc \"take off\"; ở đây là gỡ annotation hoặc thứ thừa ra khỏi code; đời thường là cởi áo, máy bay cất cánh.",
+   "example": "Take it off.",
+   "exampleVi": "Bỏ đi em.",
+   "collocations": [
+    "take it off the list",
+    "take off your shoes",
+    "the plane took off"
    ]
   },
   {
    "w": "transaction boundaries",
-   "pos": "noun phrase",
-   "ipa": "/trænˈzækʃən ˈbaʊndəriz/",
+   "pos": "collocation",
+   "ipa": "/trænˈzækʃən ˌbaʊndəriz/",
    "vi": "ranh giới transaction",
-   "explain": "Điểm bắt đầu và kết thúc của transaction, quyết định những thao tác nào được commit cùng nhau.",
-   "example": "Drawing the transaction boundaries around each use case keeps the code predictable.",
-   "exampleVi": "Đặt ranh giới transaction quanh từng use case giúp code dễ đoán hơn.",
+   "explain": "Điểm bắt đầu và kết thúc transaction; nên đặt quanh một nghiệp vụ trọn vẹn ở service layer.",
+   "example": "Transaction boundaries belong in the service layer, around the business operation.",
+   "exampleVi": "Ranh giới transaction thuộc về service layer, bao quanh nghiệp vụ.",
    "collocations": [
     "define transaction boundaries",
-    "move the transaction boundaries"
+    "service boundary",
+    "clear boundaries"
    ]
   },
   {
-   "w": "dirty checking",
-   "pos": "noun phrase",
-   "ipa": "/ˈdɝːti ˌtʃekɪŋ/",
-   "vi": "dirty checking, kiểm tra entity bị thay đổi",
-   "explain": "Cơ chế Hibernate so sánh entity với bản chụp ban đầu để tự sinh lệnh update khi flush.",
-   "example": "Loading ten thousand entities makes dirty checking expensive at flush time.",
-   "exampleVi": "Load mười nghìn entity làm dirty checking tốn kém lúc flush.",
+   "w": "ping me",
+   "pos": "expression",
+   "ipa": "/ˈpɪŋ miː/",
+   "vi": "nhắn cho chị",
+   "explain": "\"Ping\" là nhắn tin ngắn qua chat để báo hoặc nhắc; rất phổ biến ở nơi làm việc.",
+   "example": "Ping me when it's ready, and I'll review it before QA retests.",
+   "exampleVi": "Xong thì nhắn chị, chị review trước khi QA test lại.",
    "collocations": [
-    "skip dirty checking",
-    "dirty checking at flush"
+    "ping me when it's done",
+    "ping the team",
+    "give me a ping"
    ]
   }
  ],

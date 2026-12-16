@@ -133,70 +133,42 @@
    "w": "settle",
    "pos": "verb",
    "ipa": "/ˈsetəl/",
-   "vi": "chốt, giải quyết dứt điểm",
-   "explain": "Đưa ra quyết định cuối cùng cho một vấn đề còn đang bàn.",
-   "example": "Let's settle the naming question before anyone writes more code.",
-   "exampleVi": "Mình chốt chuyện đặt tên trước khi có ai viết thêm code nhé.",
+   "vi": "chốt, quyết định dứt điểm",
+   "explain": "Dùng khi cả nhóm cần đưa ra quyết định cuối cùng cho một vấn đề còn bàn; nghĩa khác thường gặp là 'thanh toán' (settle a bill) hoặc 'ổn định chỗ ở'.",
+   "example": "Okay, let's settle versioning before the partner API goes public in March.",
+   "exampleVi": "Ok, mình chốt chuyện versioning trước khi API cho partner public vào tháng Ba nhé.",
    "collocations": [
     "settle a question",
     "settle on an approach",
-    "settle it once and for all"
+    "settle the details"
    ]
   },
   {
-   "w": "media type",
-   "pos": "noun phrase",
-   "ipa": "/ˈmiːdiə taɪp/",
-   "vi": "media type, kiểu nội dung",
-   "explain": "Chuỗi mô tả định dạng dữ liệu, ví dụ application/json, dùng trong header Accept và Content-Type.",
-   "example": "The client asks for a specific media type, and the server picks the matching format.",
-   "exampleVi": "Client yêu cầu một media type cụ thể, và server chọn định dạng tương ứng.",
+   "w": "stripped",
+   "pos": "verb",
+   "ipa": "/strɪpt/",
+   "vi": "bị loại bỏ, bị lột mất (header)",
+   "explain": "Dạng bị động 'get stripped' hay dùng khi proxy hay gateway xóa mất header, metadata hoặc ký tự trên đường đi; động từ gốc là 'strip'.",
+   "example": "But custom headers get stripped by some proxies, and support rarely sees them in tickets.",
+   "exampleVi": "Nhưng custom header hay bị một số proxy bỏ mất, và team support hiếm khi thấy được nó trong ticket.",
    "collocations": [
-    "a custom media type",
-    "negotiate the media type",
-    "unsupported media type"
+    "strip a header",
+    "strip whitespace",
+    "strip out sensitive data"
    ]
   },
   {
    "w": "pragmatic",
    "pos": "adjective",
    "ipa": "/præɡˈmætɪk/",
-   "vi": "thực tế, thực dụng",
-   "explain": "Chọn giải pháp chạy tốt trong thực tế thay vì giải pháp đẹp nhất về lý thuyết.",
-   "example": "A pragmatic fix today is better than a perfect redesign next year.",
-   "exampleVi": "Một bản sửa thực tế hôm nay tốt hơn một bản thiết kế lại hoàn hảo vào năm sau.",
+   "vi": "thực tế, chọn cách làm được việc",
+   "explain": "Chỉ việc ưu tiên giải pháp chạy tốt trong thực tế hơn là giải pháp đẹp về lý thuyết; mang sắc thái tích cực trong môi trường kỹ thuật.",
+   "example": "I'd rather be pragmatic here.",
+   "exampleVi": "Ở đây mình muốn thực tế một chút.",
    "collocations": [
+    "a pragmatic approach",
     "a pragmatic choice",
-    "take a pragmatic approach",
-    "be pragmatic about"
-   ]
-  },
-  {
-   "w": "pinned to",
-   "pos": "verb phrase",
-   "ipa": "/pɪnd tuː/",
-   "vi": "được gắn cố định vào",
-   "explain": "Bị giữ cố định ở một version hay giá trị cụ thể, không tự động thay đổi.",
-   "example": "The build is pinned to an older JDK until the library supports the new one.",
-   "exampleVi": "Bản build bị gắn cố định với JDK cũ cho tới khi thư viện hỗ trợ bản mới.",
-   "collocations": [
-    "pinned to a version",
-    "keep it pinned to",
-    "pinned to a release"
-   ]
-  },
-  {
-   "w": "opt in",
-   "pos": "phrasal verb",
-   "ipa": "/ɑːpt ɪn/",
-   "vi": "chủ động chọn tham gia",
-   "explain": "Tự mình chọn bật hoặc dùng một thứ mới, thay vì bị áp dụng tự động.",
-   "example": "Customers can opt in to the beta from their account settings.",
-   "exampleVi": "Khách hàng có thể tự chọn tham gia bản beta trong phần cài đặt tài khoản.",
-   "collocations": [
-    "opt in to a feature",
-    "let users opt in",
-    "opt in early"
+    "stay pragmatic"
    ]
   },
   {
@@ -204,41 +176,139 @@
    "pos": "noun",
    "ipa": "/ˈoʊvərkɪl/",
    "vi": "quá tay, làm quá mức cần thiết",
-   "explain": "Giải pháp phức tạp hoặc tốn kém hơn nhiều so với nhu cầu thực tế.",
-   "example": "A full message broker is overkill for two services that talk once a day.",
-   "exampleVi": "Dùng hẳn một message broker là quá tay cho hai service chỉ gọi nhau mỗi ngày một lần.",
+   "explain": "Dùng để nói một giải pháp quá phức tạp hoặc tốn công so với nhu cầu thực; thường đi với 'that's overkill' hoặc 'a bit of overkill'.",
+   "example": "Agreed, that's overkill for now.",
+   "exampleVi": "Đồng ý, lúc này làm vậy là quá tay.",
    "collocations": [
-    "complete overkill",
+    "that's overkill",
     "a bit of overkill",
-    "overkill for now"
+    "overkill for a small team"
+   ]
+  },
+  {
+   "w": "concrete",
+   "pos": "adjective",
+   "ipa": "/ˈkɑːnkriːt/",
+   "vi": "cụ thể, rõ ràng",
+   "explain": "Trái nghĩa với mơ hồ; hay dùng khi cần con số, cam kết hay ví dụ rõ ràng. Nghĩa danh từ khác là 'bê tông'.",
+   "example": "I need to promise something concrete in the partner agreement.",
+   "exampleVi": "Mình cần cam kết điều gì đó cụ thể trong hợp đồng với partner.",
+   "collocations": [
+    "something concrete",
+    "a concrete example",
+    "concrete steps"
+   ]
+  },
+  {
+   "w": "ships",
+   "pos": "verb",
+   "ipa": "/ʃɪps/",
+   "vi": "ra mắt, được phát hành (bản phần mềm)",
+   "explain": "Trong ngành phần mềm 'ship' nghĩa là phát hành tính năng hay phiên bản tới người dùng, không phải 'vận chuyển bằng tàu'.",
+   "example": "When version two ships, version one gets a twelve-month sunset period, and we announce it with Deprecation and Sunset response headers.",
+   "exampleVi": "Khi version hai ra mắt, version một có thời gian sunset mười hai tháng, và mình báo trước bằng hai response header Deprecation và Sunset.",
+   "collocations": [
+    "ship a feature",
+    "ship to production",
+    "ship on time"
+   ]
+  },
+  {
+   "w": "deprecation",
+   "pos": "noun",
+   "ipa": "/ˌdeprəˈkeɪʃən/",
+   "vi": "deprecation, việc đánh dấu sắp ngừng hỗ trợ",
+   "explain": "Thuật ngữ chỉ việc thông báo một API, field hay tính năng vẫn chạy nhưng sẽ bị bỏ trong tương lai; động từ là 'deprecate'.",
+   "example": "When version two ships, version one gets a twelve-month sunset period, and we announce it with Deprecation and Sunset response headers.",
+   "exampleVi": "Khi version hai ra mắt, version một có thời gian sunset mười hai tháng, và mình báo trước bằng hai response header Deprecation và Sunset.",
+   "collocations": [
+    "deprecation warning",
+    "deprecation notice",
+    "deprecated endpoint"
+   ]
+  },
+  {
+   "w": "goes public",
+   "pos": "collocation",
+   "ipa": "/ɡoʊz ˈpʌblɪk/",
+   "vi": "được công bố, mở cho bên ngoài dùng",
+   "explain": "'Go public' nghĩa là công khai, phát hành ra bên ngoài; trong kinh doanh còn có nghĩa là công ty lên sàn chứng khoán.",
+   "example": "Okay, let's settle versioning before the partner API goes public in March.",
+   "exampleVi": "Ok, mình chốt chuyện versioning trước khi API cho partner public vào tháng Ba nhé.",
+   "collocations": [
+    "go public with an API",
+    "go public next month",
+    "before it goes public"
+   ]
+  },
+  {
+   "w": "in theory",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈθɪri/",
+   "vi": "về lý thuyết",
+   "explain": "Thường dùng để mở đầu ý 'nghe thì hay nhưng thực tế khác', hay đi cặp với 'in practice'.",
+   "example": "The header option is cleaner in theory, though.",
+   "exampleVi": "Nhưng về lý thuyết thì dùng header sạch hơn.",
+   "collocations": [
+    "in theory, yes",
+    "in theory and in practice",
+    "works in theory"
+   ]
+  },
+  {
+   "w": "I'd rather",
+   "pos": "sentence pattern",
+   "ipa": "/aɪd ˈræðər/",
+   "vi": "mình muốn ... hơn",
+   "explain": "Mẫu 'I'd rather + động từ nguyên mẫu' để nêu lựa chọn mình thích hơn một cách lịch sự; 'I'd rather not' để từ chối nhẹ nhàng.",
+   "example": "I'd rather be pragmatic here.",
+   "exampleVi": "Ở đây mình muốn thực tế một chút.",
+   "collocations": [
+    "I'd rather wait",
+    "I'd rather not",
+    "I'd rather keep it simple"
+   ]
+  },
+  {
+   "w": "opt in",
+   "pos": "phrasal verb",
+   "ipa": "/ˌɑːpt ˈɪn/",
+   "vi": "chủ động chọn tham gia, chủ động nâng cấp",
+   "explain": "Chỉ việc người dùng tự chọn bật hay tham gia một thay đổi; ngược lại là 'opt out' (chủ động rút ra).",
+   "example": "A partner is pinned to the version from the day they signed up, and nothing changes until they opt in.",
+   "exampleVi": "Mỗi partner được gắn cố định với version tại ngày họ đăng ký, và không có gì thay đổi cho tới khi họ chủ động nâng cấp.",
+   "collocations": [
+    "opt in to a new version",
+    "opt out",
+    "opt-in feature"
    ]
   },
   {
    "w": "side by side",
-   "pos": "adverb phrase",
+   "pos": "phrase",
    "ipa": "/ˌsaɪd baɪ ˈsaɪd/",
    "vi": "song song, cùng lúc",
-   "explain": "Hai hoặc nhiều thứ cùng tồn tại và hoạt động trong cùng thời gian.",
-   "example": "During the migration, both payment flows ran side by side for a month.",
-   "exampleVi": "Trong thời gian migrate, cả hai luồng thanh toán chạy song song suốt một tháng.",
+   "explain": "Dùng khi hai hay nhiều phiên bản, hệ thống cùng chạy đồng thời; cũng có nghĩa đen là 'cạnh nhau'.",
+   "example": "And how many versions would you run side by side?",
+   "exampleVi": "Còn các bạn sẽ chạy song song bao nhiêu version?",
    "collocations": [
     "run side by side",
-    "work side by side",
-    "compare side by side"
+    "compare side by side",
+    "work side by side"
    ]
   },
   {
    "w": "sunset period",
-   "pos": "noun phrase",
-   "ipa": "/ˈsʌnset ˈpɪriəd/",
-   "vi": "giai đoạn ngừng hỗ trợ dần",
-   "explain": "Khoảng thời gian từ khi thông báo ngừng một tính năng hay version cho tới khi tắt hẳn nó.",
-   "example": "The old login endpoint has a six-month sunset period before it goes away.",
-   "exampleVi": "Endpoint đăng nhập cũ có sáu tháng ngừng hỗ trợ dần trước khi bị gỡ bỏ.",
+   "pos": "collocation",
+   "ipa": "/ˈsʌnset ˌpɪriəd/",
+   "vi": "thời gian sunset, giai đoạn ngừng hỗ trợ dần",
+   "explain": "Khoảng thời gian một phiên bản cũ vẫn chạy trước khi bị tắt hẳn; 'sunset' dùng như động từ: 'sunset an API'.",
+   "example": "When version two ships, version one gets a twelve-month sunset period, and we announce it with Deprecation and Sunset response headers.",
+   "exampleVi": "Khi version hai ra mắt, version một có thời gian sunset mười hai tháng, và mình báo trước bằng hai response header Deprecation và Sunset.",
    "collocations": [
     "a twelve-month sunset period",
-    "announce a sunset period",
-    "extend the sunset period"
+    "sunset an old version",
+    "sunset date"
    ]
   },
   {
@@ -246,13 +316,27 @@
    "pos": "phrase",
    "ipa": "/ɪn ˈraɪtɪŋ/",
    "vi": "bằng văn bản",
-   "explain": "Được ghi lại chính thức trên giấy hoặc tài liệu, không chỉ hứa miệng.",
-   "example": "Please get the approval in writing before we change the production limits.",
-   "exampleVi": "Làm ơn lấy xác nhận bằng văn bản trước khi tụi mình đổi giới hạn trên production.",
+   "explain": "Dùng khi cần cam kết chính thức có ghi lại, không chỉ nói miệng; hay đi với 'put it in writing', 'get it in writing'.",
+   "example": "Fine by me, as long as partners get the twelve months in writing.",
+   "exampleVi": "Mình thấy ổn, miễn là partner được cam kết mười hai tháng đó bằng văn bản.",
    "collocations": [
+    "get it in writing",
     "put it in writing",
-    "confirm in writing",
-    "get it in writing"
+    "confirm in writing"
+   ]
+  },
+  {
+   "w": "writes up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌraɪts ˈʌp/",
+   "vi": "viết lại thành tài liệu",
+   "explain": "'Write up' là soạn một tài liệu hoàn chỉnh từ nội dung đã bàn, như biên bản, báo cáo hay decision record.",
+   "example": "Tuan writes up the decision record this week, and Oliver adds the versioning policy to the agreement draft.",
+   "exampleVi": "Tuấn viết decision record trong tuần này, còn Oliver thêm chính sách versioning vào bản nháp hợp đồng.",
+   "collocations": [
+    "write up a decision record",
+    "write up the notes",
+    "a quick write-up"
    ]
   }
  ],

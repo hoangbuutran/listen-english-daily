@@ -145,136 +145,213 @@
  ],
  "vocab": [
   {
-   "w": "writing up",
-   "pos": "phrasal verb (-ing)",
-   "ipa": "/ˈraɪtɪŋ ʌp/",
-   "vi": "viết báo cáo, tổng hợp lại",
-   "explain": "Viết lại một sự việc hay kết quả thành tài liệu cho người khác đọc.",
-   "example": "I'm writing up the findings from the load test this afternoon.",
-   "exampleVi": "Chiều nay mình đang viết lại kết quả của đợt load test.",
-   "collocations": [
-    "write up an incident",
-    "write up the notes",
-    "a short write-up"
-   ]
-  },
-  {
    "w": "blip",
    "pos": "noun",
    "ipa": "/blɪp/",
    "vi": "sự cố ngắn, trục trặc thoáng qua",
-   "explain": "Một vấn đề nhỏ, xảy ra trong thời gian ngắn rồi tự hết.",
-   "example": "There was a short blip in the database connection around midnight.",
-   "exampleVi": "Có một trục trặc ngắn ở kết nối database vào khoảng nửa đêm.",
+   "explain": "Khẩu ngữ cho vấn đề nhỏ, xảy ra chốc lát rồi hết; nhẹ hơn 'outage'.",
+   "example": "Jake, I'm writing up Tuesday's pricing blip.",
+   "exampleVi": "Jake, mình đang viết báo cáo về sự cố pricing chập chờn hôm thứ Ba.",
    "collocations": [
     "a brief blip",
-    "a network blip",
-    "just a blip"
+    "a temporary blip",
+    "network blip"
+   ]
+  },
+  {
+   "w": "expensive",
+   "pos": "adjective",
+   "ipa": "/ɪkˈspensɪv/",
+   "vi": "tốn kém (tài nguyên, thời gian xử lý)",
+   "explain": "Trong IT, 'expensive query/operation' là tốn CPU, bộ nhớ hay I/O, không phải tốn tiền.",
+   "example": "So we kept doing expensive work that nobody was waiting for.",
+   "exampleVi": "Vậy là mình cứ làm những việc tốn kém mà chẳng còn ai chờ kết quả.",
+   "collocations": [
+    "expensive query",
+    "expensive operation",
+    "cheap call"
+   ]
+  },
+  {
+   "w": "abandoned",
+   "pos": "adjective",
+   "ipa": "/əˈbændənd/",
+   "vi": "bị bỏ dở",
+   "explain": "Request mà phía gọi đã bỏ cuộc; ngoài IT là bị bỏ rơi (abandoned cart = giỏ hàng bỏ dở).",
+   "example": "The app retries a failed quote, so every abandoned request got a twin, right when tax was struggling.",
+   "exampleVi": "App retry khi lấy báo giá thất bại, nên mỗi request bị bỏ dở lại có thêm một bản sao, đúng lúc tax đang chật vật.",
+   "collocations": [
+    "abandoned request",
+    "abandoned cart",
+    "abandon a task"
+   ]
+  },
+  {
+   "w": "struggle",
+   "pos": "verb",
+   "ipa": "/ˈstrʌɡl/",
+   "vi": "chật vật, xoay xở khó khăn",
+   "explain": "Dùng cho người hay hệ thống đang quá tải, làm việc rất vất vả.",
+   "example": "The app retries a failed quote, so every abandoned request got a twin, right when tax was struggling.",
+   "exampleVi": "App retry khi lấy báo giá thất bại, nên mỗi request bị bỏ dở lại có thêm một bản sao, đúng lúc tax đang chật vật.",
+   "collocations": [
+    "struggle with load",
+    "struggling service",
+    "struggle to keep up"
+   ]
+  },
+  {
+   "w": "jitter",
+   "pos": "noun",
+   "ipa": "/ˈdʒɪtər/",
+   "vi": "jitter, độ ngẫu nhiên thêm vào thời gian chờ",
+   "explain": "Thêm ngẫu nhiên vào backoff để các client không retry cùng một lúc.",
+   "example": "A connect timeout of half a second, a read timeout of one and a half seconds, and up to three attempts with exponential backoff and jitter.",
+   "exampleVi": "Connect timeout nửa giây, read timeout một giây rưỡi, và tối đa ba lần thử với exponential backoff có jitter.",
+   "collocations": [
+    "add jitter",
+    "exponential backoff with jitter",
+    "random delay"
+   ]
+  },
+  {
+   "w": "deadline",
+   "pos": "noun",
+   "ipa": "/ˈdedlaɪn/",
+   "vi": "deadline, thời điểm hết hạn của request",
+   "explain": "Ở đây là mốc thời gian mà sau đó không còn ai chờ kết quả, truyền qua header cho service phía sau.",
+   "example": "We can pass the deadline down in a header.",
+   "exampleVi": "Mình có thể truyền deadline xuống qua một header.",
+   "collocations": [
+    "pass the deadline down",
+    "deadline propagation",
+    "meet a deadline"
+   ]
+  },
+  {
+   "w": "shrink",
+   "pos": "verb",
+   "ipa": "/ʃrɪŋk/",
+   "vi": "giảm dần, co lại",
+   "explain": "Trở nên nhỏ hơn; quá khứ 'shrank', phân từ 'shrunk'.",
+   "example": "So: timeouts that shrink at each hop, a deadline header, a statement timeout on tax, and one retry at most.",
+   "exampleVi": "Vậy chốt: timeout giảm dần qua từng tầng, header deadline, statement timeout cho tax, và tối đa một lần retry.",
+   "collocations": [
+    "shrink at each hop",
+    "shrink the pool",
+    "shrinking budget"
+   ]
+  },
+  {
+   "w": "gave up",
+   "pos": "phrasal verb",
+   "ipa": "/ɡeɪv ʌp/",
+   "vi": "bỏ cuộc, dừng chờ",
+   "explain": "Trong hệ thống là ngừng chờ và trả lỗi sau một khoảng thời gian.",
+   "example": "The app gave up after five seconds, but the tax service stayed busy for minutes.",
+   "exampleVi": "App bỏ cuộc sau năm giây, nhưng tax service vẫn bận rộn thêm mấy phút.",
+   "collocations": [
+    "give up after",
+    "give up on",
+    "gives up on time"
    ]
   },
   {
    "w": "upside down",
-   "pos": "adjective phrase",
+   "pos": "idiom",
    "ipa": "/ˌʌpsaɪd ˈdaʊn/",
-   "vi": "bị ngược, sai thứ tự",
-   "explain": "Mô tả một cấu hình hay quy trình bị đảo ngược so với cách đúng.",
-   "example": "Our priorities are upside down: we polish the admin page while checkout is slow.",
-   "exampleVi": "Thứ tự ưu tiên của mình bị ngược: mình chăm chút trang admin trong khi checkout thì chậm.",
+   "vi": "bị ngược",
+   "explain": "Nghĩa gốc là lộn ngược; nghĩa bóng là sai thứ tự, ngược với lẽ thường.",
+   "example": "Our timeouts are upside down.",
+   "exampleVi": "Timeout của tụi mình bị ngược.",
    "collocations": [
-    "turned upside down",
-    "the wrong way round"
+    "upside down",
+    "the wrong way round",
+    "inside out"
    ]
   },
   {
-   "w": "nobody was waiting for",
-   "pos": "phrase",
-   "ipa": "/ˈnoʊbɑːdi wʌz ˈweɪtɪŋ fɔːr/",
-   "vi": "chẳng còn ai chờ",
-   "explain": "Nói về công việc vẫn chạy dù người gọi đã bỏ đi, nên kết quả là vô ích.",
-   "example": "The report finished at midnight, but nobody was waiting for it anymore.",
-   "exampleVi": "Báo cáo chạy xong lúc nửa đêm, nhưng chẳng còn ai chờ nó nữa.",
-   "collocations": [
-    "wasted work",
-    "nobody reads the result"
-   ]
-  },
-  {
-   "w": "It gets worse",
+   "w": "It gets worse.",
    "pos": "expression",
    "ipa": "/ɪt ɡets wɜːrs/",
-   "vi": "còn tệ hơn nữa",
-   "explain": "Báo trước rằng sắp có thêm tin xấu.",
-   "example": "The backup failed. It gets worse: the alert went to an old mailbox.",
-   "exampleVi": "Bản backup bị lỗi. Còn tệ hơn nữa: alert lại gửi vào một hộp thư cũ.",
+   "vi": "Còn tệ hơn nữa.",
+   "explain": "Báo trước rằng còn tin xấu hơn sắp được nói tiếp.",
+   "example": "It gets worse.",
+   "exampleVi": "Còn tệ hơn nữa.",
    "collocations": [
-    "and it gets worse",
-    "to make things worse"
+    "it gets worse",
+    "on top of that",
+    "to make matters worse"
    ]
   },
   {
-   "w": "I'd start from the user",
-   "pos": "sentence pattern",
-   "ipa": "/aɪd stɑːrt frəm ðə ˈjuːzər/",
-   "vi": "mình sẽ tính từ phía người dùng",
-   "explain": "Đề xuất bắt đầu thiết kế hay tính toán từ trải nghiệm của người dùng cuối.",
-   "example": "For the error messages, I'd start from the user: what can they actually do next?",
-   "exampleVi": "Với thông báo lỗi, mình sẽ tính từ phía người dùng: họ thực sự làm được gì tiếp theo?",
+   "w": "fit inside",
+   "pos": "collocation",
+   "ipa": "/fɪt ɪnˈsaɪd/",
+   "vi": "nằm gọn trong (giới hạn)",
+   "explain": "Dùng khi các khoảng thời gian, chi phí phải không vượt quá một ngân sách chung.",
+   "example": "The app gives up at five seconds, so everything below has to fit inside that.",
+   "exampleVi": "App bỏ cuộc ở giây thứ năm, nên mọi thứ bên dưới phải nằm gọn trong khoảng đó.",
    "collocations": [
-    "start from the customer",
-    "work backwards from"
+    "fit inside the budget",
+    "fit within",
+    "that fits"
    ]
   },
   {
-   "w": "Let me check the math",
+   "w": "Let me check the math.",
    "pos": "expression",
-   "ipa": "/let mi tʃek ðə mæθ/",
-   "vi": "để mình tính lại",
-   "explain": "Dừng lại kiểm tra một phép tính hay ước lượng trước khi đồng ý.",
-   "example": "Two hundred pods with fifty connections each? Let me check the math.",
-   "exampleVi": "Hai trăm pod, mỗi pod năm mươi connection à? Để mình tính lại.",
+   "ipa": "/let miː tʃek ðə mæθ/",
+   "vi": "Để mình tính lại xem.",
+   "explain": "Câu lịch sự trước khi kiểm tra con số của người khác.",
+   "example": "Let me check the math.",
+   "exampleVi": "Để mình tính lại.",
    "collocations": [
+    "check the math",
     "do the math",
-    "the math doesn't work"
+    "run the numbers"
    ]
   },
   {
    "w": "over budget",
-   "pos": "adjective phrase",
+   "pos": "collocation",
    "ipa": "/ˈoʊvər ˈbʌdʒɪt/",
-   "vi": "vượt ngân sách",
-   "explain": "Vượt quá giới hạn cho phép, ở đây là giới hạn thời gian.",
-   "example": "Two sequential database calls already put the endpoint over budget.",
-   "exampleVi": "Hai lần gọi database nối tiếp đã khiến endpoint vượt ngân sách thời gian.",
+   "vi": "vượt ngân sách (thời gian)",
+   "explain": "Thường nói về tiền; ở đây là tổng thời gian chờ vượt mức cho phép (latency budget).",
+   "example": "That's over budget.",
+   "exampleVi": "Vậy là vượt ngân sách rồi.",
    "collocations": [
-    "go over budget",
-    "stay within budget",
+    "over budget",
+    "within budget",
     "latency budget"
    ]
   },
   {
-   "w": "pass the deadline down",
-   "pos": "verb phrase",
-   "ipa": "/pæs ðə ˈdedlaɪn daʊn/",
-   "vi": "truyền deadline xuống các tầng dưới",
-   "explain": "Gửi thời hạn còn lại của request sang service được gọi, để nó biết khi nào nên bỏ cuộc.",
-   "example": "If we pass the deadline down, the search service can stop early instead of wasting CPU.",
-   "exampleVi": "Nếu mình truyền deadline xuống, service search có thể dừng sớm thay vì phí CPU.",
+   "w": "won't fix themselves",
+   "pos": "expression",
+   "ipa": "/woʊnt fɪks ðəmˈselvz/",
+   "vi": "không tự hết được",
+   "explain": "Lỗi phía client (sai dữ liệu) có retry bao nhiêu lần cũng vẫn lỗi.",
+   "example": "Never client errors; those won't fix themselves.",
+   "exampleVi": "Không bao giờ retry lỗi phía client, vì chúng không tự hết được.",
    "collocations": [
-    "propagate the deadline",
-    "time left in the budget"
+    "won't fix itself",
+    "fix itself",
+    "go away on its own"
    ]
   },
   {
-   "w": "won't fix themselves",
-   "pos": "verb phrase",
-   "ipa": "/woʊnt fɪks ðəmˈselvz/",
-   "vi": "không tự hết được",
-   "explain": "Nói về những lỗi mà thử lại cũng vô ích, phải sửa nguyên nhân.",
-   "example": "Retrying a bad password is pointless; those errors won't fix themselves.",
-   "exampleVi": "Retry khi sai mật khẩu là vô ích; mấy lỗi đó không tự hết được.",
+   "w": "Are you okay with that?",
+   "pos": "sentence pattern",
+   "ipa": "/ɑːr juː oʊˈkeɪ wɪð ðæt/",
+   "vi": "Bạn thấy ổn không?",
+   "explain": "Hỏi ý kiến, sự đồng thuận của người khác về một quyết định.",
+   "example": "Are you okay with that?",
+   "exampleVi": "Bạn thấy ổn không?",
    "collocations": [
-    "fix itself",
-    "go away on its own"
+    "are you okay with that?",
+    "does that work for you?",
+    "any objections?"
    ]
   }
  ],

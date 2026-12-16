@@ -134,73 +134,59 @@
  ],
  "vocab": [
   {
+   "w": "approve",
+   "pos": "verb",
+   "ipa": "/əˈpruːv/",
+   "vi": "approve, duyệt (PR)",
+   "explain": "Trong code review là đồng ý cho merge; nghĩa chung là chấp thuận.",
+   "example": "Tom, before I approve your PR, let's talk about the new call from the order service to inventory.",
+   "exampleVi": "Tom, trước khi chị approve PR của em, mình nói chuyện về lời gọi mới từ order service sang inventory nhé.",
+   "collocations": [
+    "approve a PR",
+    "request changes",
+    "get approval"
+   ]
+  },
+  {
    "w": "hung",
-   "pos": "verb (past of hang)",
+   "pos": "verb",
    "ipa": "/hʌŋ/",
-   "vi": "bị treo",
-   "explain": "Hệ thống hoặc request đứng im, không phản hồi trong thời gian dài.",
-   "example": "The import job hung overnight because the remote server never closed the connection.",
-   "exampleVi": "Job import bị treo cả đêm vì server bên kia không bao giờ đóng kết nối.",
+   "vi": "bị treo (không phản hồi)",
+   "explain": "Quá khứ của 'hang' khi nói máy hay chương trình bị treo; 'hanged' chỉ dùng cho nghĩa treo cổ.",
+   "example": "The one where checkout hung for ten minutes?",
+   "exampleVi": "Vụ checkout bị treo mười phút ấy ạ?",
    "collocations": [
-    "the request hung",
-    "the app hung on startup",
-    "hung for minutes"
+    "the app hung",
+    "hang on startup",
+    "a hung process"
    ]
   },
   {
-   "w": "ended up",
-   "pos": "phrasal verb",
-   "ipa": "/ˈendɪd ʌp/",
-   "vi": "rốt cuộc thì, cuối cùng lại",
-   "explain": "Diễn tả kết quả cuối cùng, thường là ngoài dự tính.",
-   "example": "We ended up rolling back because the new version leaked connections.",
-   "exampleVi": "Rốt cuộc tụi mình phải rollback vì bản mới bị rò rỉ connection.",
+   "w": "inject",
+   "pos": "verb",
+   "ipa": "/ɪnˈdʒekt/",
+   "vi": "inject, tiêm phụ thuộc (dependency injection)",
+   "explain": "Để Spring cung cấp sẵn đối tượng thay vì tự tạo bằng new; nghĩa y khoa là tiêm.",
+   "example": "Inject the auto-configured RestClient.Builder instead, so tracing and metrics come for free.",
+   "exampleVi": "Em inject RestClient.Builder mà Spring Boot đã auto-config sẵn, vậy là có tracing và metrics mà không phải làm gì thêm.",
    "collocations": [
-    "ended up waiting",
-    "ended up in production",
-    "ended up rewriting it"
-   ]
-  },
-  {
-   "w": "come for free",
-   "pos": "idiom",
-   "ipa": "/kʌm fər ˈfriː/",
-   "vi": "có sẵn mà không tốn công",
-   "explain": "Có được một lợi ích mà không phải làm thêm gì.",
-   "example": "If you use the starter, health endpoints come for free.",
-   "exampleVi": "Nếu dùng starter thì các endpoint health có sẵn mà không tốn công.",
-   "collocations": [
-    "metrics come for free",
-    "it doesn't come for free",
-    "nothing comes for free"
-   ]
-  },
-  {
-   "w": "request factory",
-   "pos": "noun phrase",
-   "ipa": "/rɪˈkwest ˈfæktəri/",
-   "vi": "request factory (đối tượng tạo HTTP request)",
-   "explain": "Thành phần mà HTTP client dùng để tạo request; thường là nơi cấu hình timeout.",
-   "example": "We switched the request factory to the JDK client to get HTTP/2 support.",
-   "exampleVi": "Tụi mình đổi request factory sang JDK client để hỗ trợ HTTP/2.",
-   "collocations": [
-    "configure the request factory",
-    "a custom request factory",
-    "set timeouts on the request factory"
+    "inject a bean",
+    "dependency injection",
+    "constructor injection"
    ]
   },
   {
    "w": "tight",
    "pos": "adjective",
    "ipa": "/taɪt/",
-   "vi": "chặt, sát (giới hạn khá nhỏ)",
-   "explain": "Một giới hạn hoặc thời hạn rất ít dư địa.",
-   "example": "A one-second deadline is tight for a report that queries three systems.",
-   "exampleVi": "Hạn một giây là khá sát cho một báo cáo phải truy vấn ba hệ thống.",
+   "vi": "chặt, sát (giới hạn nhỏ)",
+   "explain": "Chỉ giới hạn, thời hạn ít khoảng dư: a tight deadline, a tight budget. Nghĩa gốc là chật, căng.",
+   "example": "Two seconds feels tight.",
+   "exampleVi": "Hai giây em thấy hơi chặt.",
    "collocations": [
     "a tight timeout",
     "a tight deadline",
-    "feel tight"
+    "a tight budget"
    ]
   },
   {
@@ -208,41 +194,139 @@
    "pos": "adverb",
    "ipa": "/ˈblaɪndli/",
    "vi": "một cách mù quáng, không cân nhắc",
-   "explain": "Làm một việc mà không kiểm tra hậu quả hoặc điều kiện.",
-   "example": "Don't blindly copy settings from another service; its traffic is very different.",
-   "exampleVi": "Đừng sao chép mù quáng cấu hình từ service khác; traffic của nó khác hẳn.",
+   "explain": "Làm mà không kiểm tra hay suy nghĩ hậu quả; 'blindly trust', 'blindly copy'.",
+   "example": "The reserve call changes state, so retrying it blindly could reserve the items twice.",
+   "exampleVi": "Lời gọi reserve thì thay đổi trạng thái, retry mù quáng có thể giữ hàng hai lần.",
    "collocations": [
     "retry blindly",
     "blindly trust",
-    "blindly copy"
+    "blindly copy code"
    ]
   },
   {
-   "w": "idempotency key",
-   "pos": "noun phrase",
-   "ipa": "/ˌaɪdəmˈpoʊtənsi kiː/",
-   "vi": "khóa idempotency, mã chống xử lý trùng",
-   "explain": "Mã duy nhất gửi kèm request để server nhận ra request lặp lại và không xử lý hai lần.",
-   "example": "The mobile app generates an idempotency key before it submits the form.",
-   "exampleVi": "App mobile tạo một idempotency key trước khi gửi form.",
+   "w": "harmless",
+   "pos": "adjective",
+   "ipa": "/ˈhɑːrmləs/",
+   "vi": "vô hại",
+   "explain": "Không gây hậu quả xấu; hậu tố '-less' nghĩa là không có.",
+   "example": "Then a retry would be harmless, right?",
+   "exampleVi": "Lúc đó retry sẽ vô hại, đúng không chị?",
    "collocations": [
-    "send an idempotency key",
-    "accept an idempotency key",
-    "reuse the idempotency key"
+    "completely harmless",
+    "a harmless change",
+    "harmful"
    ]
   },
   {
    "w": "hard-coded",
    "pos": "adjective",
    "ipa": "/ˌhɑːrdˈkoʊdɪd/",
-   "vi": "gán cứng trong code",
-   "explain": "Giá trị được viết thẳng vào code hoặc config thay vì lấy từ môi trường hay cấu hình động.",
-   "example": "The hard-coded password in the test helper was flagged by the security scan.",
-   "exampleVi": "Mật khẩu gán cứng trong test helper đã bị công cụ quét bảo mật đánh dấu.",
+   "vi": "hard-code, gán cứng trong code",
+   "explain": "Giá trị viết thẳng vào code hay config thay vì lấy từ cấu hình động; thường bị nhắc trong review.",
+   "example": "Also, why is the URL hard-coded to a pod IP in your config?",
+   "exampleVi": "À, sao trong config của em URL lại hard-code địa chỉ IP của một pod?",
    "collocations": [
-    "a hard-coded URL",
-    "hard-coded values",
-    "remove hard-coded settings"
+    "a hard-coded value",
+    "avoid hard-coding",
+    "hard-coded credentials"
+   ]
+  },
+  {
+   "w": "ended up",
+   "pos": "phrasal verb",
+   "ipa": "/ˈendɪd ʌp/",
+   "vi": "rốt cuộc lại, cuối cùng thành ra",
+   "explain": "Chỉ kết quả cuối cùng, thường không mong muốn: end up + V-ing.",
+   "example": "All two hundred Tomcat threads ended up waiting on inventory, so even the health check stopped answering.",
+   "exampleVi": "Cả hai trăm thread của Tomcat rốt cuộc đều đứng chờ inventory, đến health check cũng không trả lời được.",
+   "collocations": [
+    "end up waiting",
+    "end up with",
+    "end up doing"
+   ]
+  },
+  {
+   "w": "look any further",
+   "pos": "phrasal verb",
+   "ipa": "/lʊk ˈeni ˈfɜːrðər/",
+   "vi": "tìm hiểu thêm",
+   "explain": "'didn't look any further' là dừng tìm hiểu ở đó; 'look no further' là không cần tìm đâu xa.",
+   "example": "RestClient is the modern option, so I didn't look any further.",
+   "exampleVi": "RestClient là lựa chọn mới nên em không tìm hiểu thêm.",
+   "collocations": [
+    "look further",
+    "look no further",
+    "dig deeper"
+   ]
+  },
+  {
+   "w": "come for free",
+   "pos": "idiom",
+   "ipa": "/kʌm fɔːr friː/",
+   "vi": "có sẵn mà không tốn công",
+   "explain": "Chỉ tính năng tự có khi dùng đúng công cụ, không phải viết thêm code.",
+   "example": "Inject the auto-configured RestClient.Builder instead, so tracing and metrics come for free.",
+   "exampleVi": "Em inject RestClient.Builder mà Spring Boot đã auto-config sẵn, vậy là có tracing và metrics mà không phải làm gì thêm.",
+   "collocations": [
+    "come for free",
+    "out of the box",
+    "get it for free"
+   ]
+  },
+  {
+   "w": "That explains why",
+   "pos": "sentence pattern",
+   "ipa": "/ðæt ɪkˈspleɪnz waɪ/",
+   "vi": "hèn gì, thảo nào",
+   "explain": "Phản ứng khi chợt hiểu nguyên nhân của điều mình gặp: That explains why + mệnh đề.",
+   "example": "That explains why I couldn't follow the request in Grafana.",
+   "exampleVi": "Hèn gì em không theo được request đó trên Grafana.",
+   "collocations": [
+    "that explains why",
+    "that explains it",
+    "no wonder"
+   ]
+  },
+  {
+   "w": "request factory",
+   "pos": "collocation",
+   "ipa": "/rɪˈkwest ˈfæktəri/",
+   "vi": "request factory, đối tượng tạo HTTP request",
+   "explain": "Thành phần cấu hình cách client tạo kết nối HTTP, nơi đặt timeout connect và read.",
+   "example": "Then set explicit timeouts on the request factory: one second to connect, two seconds to read.",
+   "exampleVi": "Sau đó em đặt timeout rõ ràng trên request factory: một giây để connect, hai giây để đọc.",
+   "collocations": [
+    "a request factory",
+    "a connect timeout",
+    "a read timeout"
+   ]
+  },
+  {
+   "w": "idempotency key",
+   "pos": "collocation",
+   "ipa": "/ˌaɪdəmˈpoʊtənsi kiː/",
+   "vi": "idempotency key, mã chống xử lý trùng",
+   "explain": "Mã gửi kèm request để server nhận ra request trùng và chỉ xử lý một lần; nhờ đó retry an toàn.",
+   "example": "Unless inventory accepts an idempotency key.",
+   "exampleVi": "Trừ khi inventory nhận idempotency key.",
+   "collocations": [
+    "an idempotency key",
+    "an idempotent request",
+    "safe to retry"
+   ]
+  },
+  {
+   "w": "push the changes",
+   "pos": "collocation",
+   "ipa": "/pʊʃ ðə ˈtʃeɪndʒɪz/",
+   "vi": "push thay đổi (lên Git)",
+   "explain": "Đẩy commit từ máy mình lên repository chung; dev Việt thường nói thẳng 'push'.",
+   "example": "I'll push the changes this afternoon.",
+   "exampleVi": "Chiều nay em push thay đổi.",
+   "collocations": [
+    "push the changes",
+    "push a commit",
+    "force push"
    ]
   }
  ],

@@ -139,56 +139,157 @@
  ],
  "vocab": [
   {
+   "w": "supplier",
+   "pos": "noun",
+   "ipa": "/səˈplaɪər/",
+   "vi": "nhà cung cấp",
+   "explain": "Doanh nghiệp cung cấp hàng hóa/dữ liệu cho mình; gần nghĩa \"vendor\", \"provider\".",
+   "example": "Daniel, the supplier import failed last night.",
+   "exampleVi": "Anh Daniel, job import của nhà cung cấp tối qua bị fail.",
+   "collocations": [
+    "supplier import",
+    "supplier feed",
+    "switch suppliers"
+   ]
+  },
+  {
+   "w": "annoying",
+   "pos": "adjective",
+   "ipa": "/əˈnɔɪɪŋ/",
+   "vi": "phiền, khó chịu",
+   "explain": "Dùng cho sự việc gây bực mình nhưng không nghiêm trọng; phân biệt với \"annoyed\" (người cảm thấy bực).",
+   "example": "Annoying, but fixable.",
+   "exampleVi": "Phiền thật, nhưng sửa được.",
+   "collocations": [
+    "really annoying",
+    "an annoying bug",
+    "annoyed with"
+   ]
+  },
+  {
+   "w": "fixable",
+   "pos": "adjective",
+   "ipa": "/ˈfɪksəbəl/",
+   "vi": "sửa được",
+   "explain": "Hậu tố -able nghĩa \"có thể\"; nói vậy để trấn an rằng vấn đề không quá tệ.",
+   "example": "Annoying, but fixable.",
+   "exampleVi": "Phiền thật, nhưng sửa được.",
+   "collocations": [
+    "easily fixable",
+    "not fixable",
+    "fixable bug"
+   ]
+  },
+  {
+   "w": "upsert",
+   "pos": "noun",
+   "ipa": "/ˈʌpsɜːrt/",
+   "vi": "upsert, thêm mới nếu chưa có, cập nhật nếu đã có",
+   "explain": "Ghép từ update + insert; giữ nguyên tiếng Anh. Upsert theo khóa nghiệp vụ giúp ghi lại nhiều lần không bị trùng.",
+   "example": "Is it an upsert by product code?",
+   "exampleVi": "Có phải upsert theo mã sản phẩm không?",
+   "collocations": [
+    "an upsert by key",
+    "upsert a row",
+    "insert on conflict"
+   ]
+  },
+  {
+   "w": "raised",
+   "pos": "verb (past)",
+   "ipa": "/reɪzd/",
+   "vi": "tăng lên",
+   "explain": "\"Raise\" là nâng một giá trị/cấu hình (raise the limit); còn nghĩa \"nêu ra\" (raise a question) và \"nuôi dạy\".",
+   "example": "Someone raised it last year to make the import faster.",
+   "exampleVi": "Năm ngoái có người tăng lên cho import nhanh hơn.",
+   "collocations": [
+    "raise the limit",
+    "raise a question",
+    "raise an issue"
+   ]
+  },
+  {
+   "w": "silently",
+   "pos": "adverb",
+   "ipa": "/ˈsaɪləntli/",
+   "vi": "âm thầm, không báo lỗi",
+   "explain": "Trong lập trình, \"fail/skip silently\" là lỗi xảy ra mà không log, không cảnh báo, rất khó phát hiện.",
+   "example": "Skip them, yes, but let's not skip silently.",
+   "exampleVi": "Bỏ qua thì được, nhưng đừng bỏ qua âm thầm.",
+   "collocations": [
+    "fail silently",
+    "skip silently",
+    "silently ignore"
+   ]
+  },
+  {
+   "w": "rejected",
+   "pos": "adjective",
+   "ipa": "/rɪˈdʒektɪd/",
+   "vi": "bị từ chối, bị loại",
+   "explain": "Dữ liệu không hợp lệ bị loại ra; \"rejects\" (danh từ) là những dòng bị loại.",
+   "example": "Then the supplier gets a report of the rejected rows.",
+   "exampleVi": "Rồi nhà cung cấp sẽ nhận báo cáo các dòng bị từ chối.",
+   "collocations": [
+    "rejected rows",
+    "rejects table",
+    "get rejected"
+   ]
+  },
+  {
+   "w": "temporary",
+   "pos": "adjective",
+   "ipa": "/ˈtempəreri/",
+   "vi": "tạm thời",
+   "explain": "Lỗi tạm thời (transient) như timeout, deadlock thì nên retry; lỗi dữ liệu thì retry vô ích.",
+   "example": "Retry the temporary errors, skip the bad data, and fail the job on anything else.",
+   "exampleVi": "Retry lỗi tạm thời, bỏ qua dữ liệu hỏng, còn lại thì cho job fail.",
+   "collocations": [
+    "temporary error",
+    "temporary fix",
+    "temporary credentials"
+   ]
+  },
+  {
+   "w": "what killed it",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt kɪld ɪt/",
+   "vi": "cái gì làm nó chết vậy",
+   "explain": "Cách hỏi thân mật về nguyên nhân khiến job/tiến trình dừng hẳn.",
+   "example": "What killed it?",
+   "exampleVi": "Cái gì làm nó chết vậy?",
+   "collocations": [
+    "what killed it",
+    "what caused it",
+    "why did it die"
+   ]
+  },
+  {
    "w": "start from scratch",
-   "pos": "verb phrase",
+   "pos": "idiom",
    "ipa": "/stɑːrt frəm skrætʃ/",
    "vi": "làm lại từ đầu",
-   "explain": "Bắt đầu lại hoàn toàn, bỏ hết những gì đã làm.",
-   "example": "The migration script failed halfway, but luckily we don't have to start from scratch.",
-   "exampleVi": "Script migration lỗi giữa chừng, nhưng may là không phải làm lại từ đầu.",
+   "explain": "Bắt đầu lại hoàn toàn, không dùng gì từ lần trước.",
+   "example": "Do we have to start from scratch?",
+   "exampleVi": "Mình có phải chạy lại từ đầu không anh?",
    "collocations": [
     "start from scratch",
-    "rewrite from scratch",
-    "build from scratch"
+    "build from scratch",
+    "start over"
    ]
   },
   {
-   "w": "what happens if",
-   "pos": "sentence pattern",
-   "ipa": "/wʌt ˈhæpənz ɪf/",
-   "vi": "chuyện gì xảy ra nếu",
-   "explain": "Câu hỏi để kiểm tra một tình huống xấu hoặc trường hợp biên.",
-   "example": "What happens if the payment provider times out halfway through?",
-   "exampleVi": "Chuyện gì xảy ra nếu bên thanh toán bị timeout giữa chừng?",
+   "w": "rolled back",
+   "pos": "phrasal verb",
+   "ipa": "/roʊld bæk/",
+   "vi": "bị rollback, hoàn tác",
+   "explain": "Transaction bị hủy và mọi thay đổi bị bỏ; cũng dùng cho deploy: \"roll back the release\".",
+   "example": "Each chunk is one transaction, so that chunk was rolled back completely.",
+   "exampleVi": "Mỗi chunk là một transaction, nên chunk đó đã rollback hoàn toàn.",
    "collocations": [
-    "what happens if it fails",
-    "what happens when"
-   ]
-  },
-  {
-   "w": "committed chunk",
-   "pos": "noun phrase",
-   "ipa": "/kəˈmɪtɪd tʃʌŋk/",
-   "vi": "chunk đã commit",
-   "explain": "Một nhóm bản ghi đã được ghi xong trong một transaction thành công.",
-   "example": "After a restart, the reader skips every item in a committed chunk.",
-   "exampleVi": "Sau khi restart, reader bỏ qua mọi item thuộc chunk đã commit.",
-   "collocations": [
-    "the last committed chunk",
-    "chunk size"
-   ]
-  },
-  {
-   "w": "idempotent",
-   "pos": "adjective",
-   "ipa": "/ˌaɪdəmˈpoʊtənt/",
-   "vi": "ghi lặp lại vẫn cho cùng kết quả",
-   "explain": "Một thao tác chạy lại nhiều lần không làm sai dữ liệu so với chạy một lần.",
-   "example": "An idempotent writer lets us replay a chunk without creating duplicates.",
-   "exampleVi": "Writer idempotent cho phép mình chạy lại một chunk mà không tạo bản trùng.",
-   "collocations": [
-    "idempotent writes",
-    "make the consumer idempotent"
+    "roll back a transaction",
+    "roll back the deploy",
+    "rolled back completely"
    ]
   },
   {
@@ -196,64 +297,69 @@
    "pos": "sentence pattern",
    "ipa": "/ɪt maɪt bi wɜːrθ/",
    "vi": "có lẽ nên",
-   "explain": "Gợi ý một hướng làm một cách nhẹ nhàng.",
-   "example": "It might be worth adding an index before the next import.",
-   "exampleVi": "Có lẽ nên thêm index trước lần import tới.",
+   "explain": "Gợi ý nhẹ nhàng một việc đáng làm; theo sau là V-ing.",
+   "example": "It might be worth going down to a thousand.",
+   "exampleVi": "Có lẽ nên giảm xuống một nghìn.",
    "collocations": [
-    "it might be worth trying",
-    "it might be worth a look"
+    "it might be worth checking",
+    "it's worth trying",
+    "worth a shot"
    ]
   },
   {
-   "w": "skip silently",
-   "pos": "verb phrase",
-   "ipa": "/skɪp ˈsaɪləntli/",
-   "vi": "bỏ qua một cách âm thầm",
-   "explain": "Bỏ qua lỗi mà không ghi log hay báo cho ai, khiến dữ liệu mất mà không ai biết.",
-   "example": "Never skip silently in a payment job; log every rejected record.",
-   "exampleVi": "Đừng bao giờ âm thầm bỏ qua trong job thanh toán; hãy ghi log mọi bản ghi bị từ chối.",
+   "w": "keep going",
+   "pos": "phrasal verb",
+   "ipa": "/kiːp ˈɡoʊɪŋ/",
+   "vi": "chạy tiếp, tiếp tục",
+   "explain": "Tiếp tục dù có trở ngại; ở đây là job vẫn chạy khi gặp dòng lỗi.",
+   "example": "And for bad rows like that price, can we just skip parse errors and keep going?",
+   "exampleVi": "Còn những dòng hỏng như cái giá đó, mình bỏ qua lỗi parse rồi chạy tiếp được không?",
    "collocations": [
-    "skip silently",
-    "fail silently"
+    "keep going",
+    "keep running",
+    "carry on"
    ]
   },
   {
    "w": "give or take",
    "pos": "expression",
    "ipa": "/ɡɪv ɔːr teɪk/",
-   "vi": "xê dịch một chút, khoảng chừng",
-   "explain": "Đưa ra con số ước lượng, có thể nhiều hơn hoặc ít hơn một chút.",
-   "example": "The rebuild takes two hours, give or take.",
-   "exampleVi": "Việc build lại mất khoảng hai tiếng, xê dịch chút.",
+   "vi": "khoảng, xê dịch chút",
+   "explain": "Dùng khi ước lượng con số không chính xác tuyệt đối.",
+   "example": "Give or take forty minutes, if the database isn't busy.",
+   "exampleVi": "Khoảng bốn mươi phút, xê dịch chút, nếu database không bận.",
    "collocations": [
-    "give or take a few minutes",
-    "give or take ten percent"
+    "give or take a few",
+    "roughly",
+    "more or less"
    ]
   },
   {
    "w": "don't hold me to that",
    "pos": "expression",
-   "ipa": "/doʊnt hoʊld miː tə ðæt/",
-   "vi": "đừng bắt tôi giữ đúng lời đó",
-   "explain": "Nói rằng con số hay lời hứa chỉ là ước lượng, có thể thay đổi.",
-   "example": "We might ship on Friday, but don't hold me to that.",
-   "exampleVi": "Có thể thứ Sáu mình ship, nhưng đừng bắt mình giữ đúng lời đó.",
+   "ipa": "/doʊnt hoʊld mi tuː ðæt/",
+   "vi": "đừng bắt tôi giữ đúng con số đó",
+   "explain": "Nói sau một ước lượng để người nghe biết đó chưa phải cam kết.",
+   "example": "Don't hold me to that, though.",
+   "exampleVi": "Nhưng anh đừng bắt em giữ đúng con số đó nhé.",
    "collocations": [
     "don't hold me to that",
-    "I can't promise"
+    "it's just an estimate",
+    "ballpark figure"
    ]
   },
   {
-   "w": "keep you posted",
-   "pos": "verb phrase",
-   "ipa": "/kiːp juː ˈpoʊstɪd/",
-   "vi": "cập nhật tình hình cho bạn",
-   "explain": "Hứa sẽ thông báo tiến độ thường xuyên.",
-   "example": "The vendor is still investigating; I'll keep you posted.",
-   "exampleVi": "Bên cung cấp vẫn đang điều tra; mình sẽ cập nhật cho bạn.",
+   "w": "I'll keep you posted",
+   "pos": "expression",
+   "ipa": "/aɪl kiːp juː ˈpoʊstɪd/",
+   "vi": "tôi sẽ cập nhật tình hình cho anh",
+   "explain": "Hứa báo tin tiếp khi có tiến triển; rất hay dùng trong công việc.",
+   "example": "I'll keep you posted.",
+   "exampleVi": "Em sẽ cập nhật cho anh.",
    "collocations": [
-    "I'll keep you posted",
-    "keep everyone posted"
+    "keep you posted",
+    "keep me updated",
+    "keep you in the loop"
    ]
   }
  ],

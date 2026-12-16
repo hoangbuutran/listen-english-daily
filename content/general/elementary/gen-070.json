@@ -113,55 +113,41 @@
  ],
  "vocab": [
   {
-   "w": "turn down",
-   "pos": "phrasal verb",
-   "ipa": "/ˌtɜːrn ˈdaʊn/",
-   "vi": "vặn nhỏ (âm lượng)",
-   "explain": "Làm cho nhạc, TV hoặc âm thanh nhỏ lại.",
-   "example": "Please turn down the TV, the baby is sleeping.",
-   "exampleVi": "Vặn nhỏ TV giúp với, em bé đang ngủ.",
-   "collocations": [
-    "turn down the music",
-    "turn down the volume",
-    "turn it down"
-   ]
-  },
-  {
-   "w": "too loud",
-   "pos": "adjective phrase",
-   "ipa": "/tuː laʊd/",
-   "vi": "to quá",
-   "explain": "Âm thanh lớn hơn mức dễ chịu.",
-   "example": "The music in this café is too loud for a chat.",
-   "exampleVi": "Nhạc ở quán cà phê này to quá, không nói chuyện được.",
-   "collocations": [
-    "much too loud",
-    "a bit too loud",
-    "play music too loud"
-   ]
-  },
-  {
    "w": "notice",
    "pos": "verb",
    "ipa": "/ˈnoʊtɪs/",
    "vi": "để ý, nhận ra",
-   "explain": "Nhìn thấy hoặc nhận ra điều gì đó.",
-   "example": "Did you notice her new haircut?",
-   "exampleVi": "Bạn có để ý kiểu tóc mới của cô ấy không?",
+   "explain": "Dùng khi nhận ra điều gì bằng mắt hoặc tai; còn là danh từ \"thông báo\".",
+   "example": "Sorry, I didn't notice.",
+   "exampleVi": "Xin lỗi, mình không để ý.",
    "collocations": [
-    "notice a change",
     "didn't notice",
-    "notice something strange"
+    "notice a change",
+    "notice that"
+   ]
+  },
+  {
+   "w": "exam",
+   "pos": "noun",
+   "ipa": "/ɪɡˈzæm/",
+   "vi": "bài thi, kỳ thi",
+   "explain": "Dạng ngắn của \"examination\"; \"a big exam\" là bài thi quan trọng.",
+   "example": "I just have a big exam tomorrow morning.",
+   "exampleVi": "Chỉ là sáng mai mình có bài thi quan trọng.",
+   "collocations": [
+    "take an exam",
+    "pass an exam",
+    "a history exam"
    ]
   },
   {
    "w": "headphones",
    "pos": "noun",
    "ipa": "/ˈhedfoʊnz/",
-   "vi": "tai nghe (chụp tai)",
-   "explain": "Thiết bị đeo trên tai để nghe âm thanh mà không làm phiền người khác.",
-   "example": "I always wear headphones on the train.",
-   "exampleVi": "Mình luôn đeo tai nghe khi đi tàu.",
+   "vi": "tai nghe (loại chụp tai)",
+   "explain": "Luôn ở số nhiều; \"earphones/earbuds\" là tai nghe nhét tai.",
+   "example": "I can use my headphones instead.",
+   "exampleVi": "Mình đeo tai nghe là được.",
    "collocations": [
     "wear headphones",
     "put on headphones",
@@ -169,17 +155,17 @@
    ]
   },
   {
-   "w": "sing along",
-   "pos": "phrasal verb",
-   "ipa": "/ˌsɪŋ əˈlɔːŋ/",
-   "vi": "hát theo",
-   "explain": "Hát cùng lúc với một bài hát đang phát.",
-   "example": "The kids love to sing along to cartoon songs.",
-   "exampleVi": "Bọn trẻ rất thích hát theo nhạc phim hoạt hình.",
+   "w": "instead",
+   "pos": "adverb",
+   "ipa": "/ɪnˈsted/",
+   "vi": "thay vào đó",
+   "explain": "Thường đặt cuối câu; \"instead of + N\" là \"thay vì\".",
+   "example": "I can use my headphones instead.",
+   "exampleVi": "Mình đeo tai nghe là được.",
    "collocations": [
-    "sing along to a song",
-    "sing along with friends",
-    "a sing-along"
+    "instead of",
+    "use it instead",
+    "go instead"
    ]
   },
   {
@@ -187,13 +173,13 @@
    "pos": "verb",
    "ipa": "/ˈfoʊkəs/",
    "vi": "tập trung",
-   "explain": "Dồn hết sự chú ý vào một việc.",
-   "example": "I can't focus when my phone keeps buzzing.",
-   "exampleVi": "Điện thoại cứ rung là mình không tập trung được.",
+   "explain": "\"Focus on something\" là tập trung vào việc gì.",
+   "example": "Then I can't focus.",
+   "exampleVi": "Thế là không tập trung được.",
    "collocations": [
-    "focus on work",
-    "hard to focus",
-    "focus on studying"
+    "focus on",
+    "can't focus",
+    "stay focused"
    ]
   },
   {
@@ -201,27 +187,139 @@
    "pos": "noun",
    "ipa": "/ˈpleɪlɪst/",
    "vi": "danh sách phát (playlist)",
-   "explain": "Danh sách các bài hát được chọn sẵn để nghe liên tục.",
-   "example": "I made a playlist for my morning run.",
-   "exampleVi": "Mình làm một playlist để nghe khi chạy bộ buổi sáng.",
+   "explain": "Danh sách bài hát được sắp sẵn trên app nghe nhạc.",
+   "example": "I've got a great playlist.",
+   "exampleVi": "Mình có một playlist hay lắm.",
    "collocations": [
     "make a playlist",
     "share a playlist",
-    "a workout playlist"
+    "a study playlist"
+   ]
+  },
+  {
+   "w": "quietly",
+   "pos": "adverb",
+   "ipa": "/ˈkwaɪətli/",
+   "vi": "nhỏ, khẽ",
+   "explain": "Trạng từ của \"quiet\"; \"play it quietly\" là mở nhỏ tiếng.",
+   "example": "I'll play it quietly.",
+   "exampleVi": "Mình sẽ mở nhỏ thôi.",
+   "collocations": [
+    "speak quietly",
+    "play quietly",
+    "close the door quietly"
+   ]
+  },
+  {
+   "w": "turn down",
+   "pos": "phrasal verb",
+   "ipa": "/ˌtɜːrn ˈdaʊn/",
+   "vi": "vặn nhỏ (âm lượng)",
+   "explain": "Trái nghĩa \"turn up\"; nghĩa khác là \"từ chối\" lời mời.",
+   "example": "Jake, sorry, could you turn down the music a bit?",
+   "exampleVi": "Jake ơi, xin lỗi, bạn vặn nhỏ nhạc một chút được không?",
+   "collocations": [
+    "turn down the music",
+    "turn down the TV",
+    "turn down an offer"
+   ]
+  },
+  {
+   "w": "too loud",
+   "pos": "collocation",
+   "ipa": "/tuː laʊd/",
+   "vi": "to quá",
+   "explain": "\"Too + tính từ\" nghĩa là quá mức, gây khó chịu.",
+   "example": "Oh, is it too loud?",
+   "exampleVi": "Ồ, to quá hả?",
+   "collocations": [
+    "a bit too loud",
+    "not too loud",
+    "turn it down"
+   ]
+  },
+  {
+   "w": "all the time",
+   "pos": "phrase",
+   "ipa": "/ɔːl ðə taɪm/",
+   "vi": "lúc nào cũng, thường xuyên",
+   "explain": "Dùng để nói việc xảy ra rất thường xuyên.",
+   "example": "All the time.",
+   "exampleVi": "Lúc nào cũng nghe.",
+   "collocations": [
+    "happen all the time",
+    "I do it all the time",
+    "most of the time"
+   ]
+  },
+  {
+   "w": "sing along",
+   "pos": "phrasal verb",
+   "ipa": "/ˌsɪŋ əˈlɔːŋ/",
+   "vi": "hát theo",
+   "explain": "Hát theo bài nhạc đang phát.",
+   "example": "If there are words, I sing along.",
+   "exampleVi": "Có lời là mình hát theo.",
+   "collocations": [
+    "sing along to a song",
+    "sing along with",
+    "a sing-along"
    ]
   },
   {
    "w": "share the link",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/ʃer ðə lɪŋk/",
    "vi": "gửi đường link",
-   "explain": "Gửi đường dẫn để người khác mở cùng một trang, bài hát hay video.",
-   "example": "Can you share the link to that video?",
-   "exampleVi": "Bạn gửi mình link video đó được không?",
+   "explain": "Gửi đường dẫn cho người khác qua app, tin nhắn.",
+   "example": "I'll share the link now.",
+   "exampleVi": "Mình gửi link ngay đây.",
    "collocations": [
-    "share the link with someone",
-    "copy the link",
-    "click the link"
+    "send the link",
+    "click the link",
+    "copy the link"
+   ]
+  },
+  {
+   "w": "Got it",
+   "pos": "response",
+   "ipa": "/ˈɡɑːt ɪt/",
+   "vi": "Nhận được rồi / Hiểu rồi",
+   "explain": "Câu đáp ngắn khi đã nhận được hoặc đã hiểu; rất thân mật.",
+   "example": "Got it.",
+   "exampleVi": "Nhận được rồi.",
+   "collocations": [
+    "got it",
+    "I get it",
+    "understood"
+   ]
+  },
+  {
+   "w": "Good luck",
+   "pos": "expression",
+   "ipa": "/ɡʊd lʌk/",
+   "vi": "Chúc may mắn",
+   "explain": "Chúc ai trước kỳ thi, buổi phỏng vấn; \"good luck with/on + N\".",
+   "example": "Good luck tomorrow.",
+   "exampleVi": "Chúc mai thi tốt nhé.",
+   "collocations": [
+    "good luck with",
+    "good luck on your exam",
+    "best of luck"
+   ]
+  },
+  {
+   "w": "You'll do great",
+   "pos": "expression",
+   "ipa": "/juːl duː ɡreɪt/",
+   "vi": "Bạn sẽ làm tốt thôi",
+   "explain": "Câu động viên trước một việc khó.",
+   "example": "You'll do great.",
+   "exampleVi": "Bạn sẽ làm tốt thôi.",
+   "collocations": [
+    "you'll be fine",
+    "you've got this",
+    "don't worry"
    ]
   }
  ],

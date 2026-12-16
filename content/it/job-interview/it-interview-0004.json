@@ -137,13 +137,27 @@
    "pos": "noun",
    "ipa": "/ˌdɪsəˈɡriːmənt/",
    "vi": "sự bất đồng",
-   "explain": "Tình huống hai người có ý kiến khác nhau về một việc.",
-   "example": "We had a small disagreement about the database schema.",
-   "exampleVi": "Chúng tôi có chút bất đồng về schema của database.",
+   "explain": "Danh từ của disagree; trong phỏng vấn hành vi hay gặp câu \"tell me about a disagreement\" để xem ứng viên xử lý mâu thuẫn ra sao.",
+   "example": "Tell me about a time you had a serious disagreement with a teammate.",
+   "exampleVi": "Anh kể về một lần anh bất đồng nghiêm trọng với một đồng nghiệp.",
    "collocations": [
-    "have a disagreement",
-    "a disagreement about something",
+    "a serious disagreement",
+    "have a disagreement with someone",
     "resolve a disagreement"
+   ]
+  },
+  {
+   "w": "frustrating",
+   "pos": "adjective",
+   "ipa": "/ˈfrʌstreɪtɪŋ/",
+   "vi": "gây bực bội",
+   "explain": "Dùng cho sự việc làm mình bực vì không làm được gì; người cảm thấy bực thì dùng frustrated.",
+   "example": "That sounds frustrating.",
+   "exampleVi": "Nghe bực mình thật.",
+   "collocations": [
+    "really frustrating",
+    "feel frustrated",
+    "a frustrating bug"
    ]
   },
   {
@@ -151,111 +165,41 @@
    "pos": "adjective",
    "ipa": "/dɪˈfensɪv/",
    "vi": "phản ứng tự vệ, gay gắt",
-   "explain": "Phản ứng như thể đang bị tấn công khi bị góp ý hay chỉ trích.",
-   "example": "Try not to get defensive when someone comments on your pull request.",
-   "exampleVi": "Cố đừng phản ứng gay gắt khi ai đó góp ý pull request của bạn.",
+   "explain": "Chỉ người phản ứng như đang bị tấn công khi bị góp ý; get defensive là cụm rất thường dùng.",
+   "example": "I complained about it in the team channel, and he got quite defensive.",
+   "exampleVi": "Tôi phàn nàn trong channel của team, và anh ấy phản ứng khá gay gắt.",
    "collocations": [
     "get defensive",
-    "sound defensive",
+    "become defensive",
     "a defensive reaction"
-   ]
-  },
-  {
-   "w": "one-on-one",
-   "pos": "noun",
-   "ipa": "/ˌwʌn ɑːn ˈwʌn/",
-   "vi": "buổi nói chuyện riêng hai người",
-   "explain": "Cuộc gặp riêng giữa hai người, thường giữa quản lý và nhân viên.",
-   "example": "My manager and I have a one-on-one every Thursday.",
-   "exampleVi": "Quản lý và tôi có buổi nói chuyện riêng vào mỗi thứ Năm.",
-   "collocations": [
-    "a weekly one-on-one",
-    "ask for a one-on-one",
-    "in a one-on-one"
-   ]
-  },
-  {
-   "w": "under pressure",
-   "pos": "phrase",
-   "ipa": "/ˈʌndər ˈpreʃər/",
-   "vi": "chịu áp lực",
-   "explain": "Phải làm việc trong tình trạng căng thẳng, bị thúc ép.",
-   "example": "The team was under pressure to finish before the holiday sale.",
-   "exampleVi": "Team chịu áp lực phải hoàn thành trước đợt giảm giá dịp lễ.",
-   "collocations": [
-    "be under pressure",
-    "work under pressure",
-    "under a lot of pressure"
-   ]
-  },
-  {
-   "w": "bad intent",
-   "pos": "noun phrase",
-   "ipa": "/bæd ɪnˈtent/",
-   "vi": "ý xấu, cố tình",
-   "explain": "Mục đích xấu khi làm một việc gì đó.",
-   "example": "Most bugs come from tight deadlines, not bad intent.",
-   "exampleVi": "Phần lớn bug đến từ deadline gấp chứ không phải do cố ý.",
-   "collocations": [
-    "assume no bad intent",
-    "without bad intent",
-    "not bad intent"
-   ]
-  },
-  {
-   "w": "breaking changes",
-   "pos": "noun phrase",
-   "ipa": "/ˈbreɪkɪŋ ˈtʃeɪndʒɪz/",
-   "vi": "thay đổi gây lỗi tương thích",
-   "explain": "Thay đổi làm cho code hoặc ứng dụng đang dùng phiên bản cũ bị hỏng.",
-   "example": "Version three of the library has several breaking changes.",
-   "exampleVi": "Phiên bản ba của thư viện có nhiều thay đổi không tương thích ngược.",
-   "collocations": [
-    "introduce breaking changes",
-    "avoid breaking changes",
-    "a list of breaking changes"
    ]
   },
   {
    "w": "skeptical",
    "pos": "adjective",
    "ipa": "/ˈskeptɪkəl/",
-   "vi": "hoài nghi",
-   "explain": "Chưa tin rằng điều gì đó là đúng hoặc có ích.",
-   "example": "The team was skeptical about rewriting the app in a new framework.",
-   "exampleVi": "Team hoài nghi về việc viết lại app bằng framework mới.",
+   "vi": "hoài nghi, chưa tin",
+   "explain": "Dùng khi ai đó chưa tin một ý tưởng có ích; đi với about hoặc of.",
+   "example": "He was skeptical about the extra work, so I offered to write the first tests myself.",
+   "exampleVi": "Anh ấy ngại vì phải làm thêm việc, nên tôi xin tự viết mấy bài test đầu tiên.",
    "collocations": [
-    "be skeptical about",
-    "a bit skeptical",
-    "remain skeptical"
+    "skeptical about something",
+    "remain skeptical",
+    "a skeptical look"
    ]
   },
   {
-   "w": "on board",
-   "pos": "phrase",
-   "ipa": "/ɑːn ˈbɔːrd/",
-   "vi": "đồng thuận, ủng hộ",
-   "explain": "Đồng ý và sẵn sàng tham gia một kế hoạch.",
-   "example": "Once the designers were on board, the redesign moved fast.",
-   "exampleVi": "Khi các designer đã đồng thuận thì việc thiết kế lại diễn ra rất nhanh.",
+   "w": "quarter",
+   "pos": "noun",
+   "ipa": "/ˈkwɔːrtər/",
+   "vi": "quý (ba tháng)",
+   "explain": "Trong công ty, quarter là một quý; nghĩa khác là một phần tư hoặc đồng 25 xu.",
+   "example": "Over the next two quarters, we had zero crashes caused by API changes.",
+   "exampleVi": "Trong hai quý sau đó, không có lần crash nào do thay đổi API.",
    "collocations": [
-    "be on board",
-    "get someone on board",
-    "fully on board"
-   ]
-  },
-  {
-   "w": "venting",
-   "pos": "noun / verb",
-   "ipa": "/ˈventɪŋ/",
-   "vi": "xả bực, trút giận",
-   "explain": "Nói ra sự bực bội để cảm thấy nhẹ nhõm hơn.",
-   "example": "Venting to a friend is fine, but don't do it in the team chat.",
-   "exampleVi": "Xả bực với bạn bè thì được, nhưng đừng làm vậy trong chat của team.",
-   "collocations": [
-    "stop venting",
-    "venting about work",
-    "vent your frustration"
+    "next quarter",
+    "quarterly goals",
+    "Q3 (third quarter)"
    ]
   },
   {
@@ -263,13 +207,139 @@
    "pos": "verb",
    "ipa": "/koʊˈɑːpəreɪt/",
    "vi": "hợp tác",
-   "explain": "Cùng làm việc với người khác để đạt mục tiêu chung.",
-   "example": "The vendor cooperated fully during the security audit.",
-   "exampleVi": "Nhà cung cấp đã hợp tác đầy đủ trong đợt kiểm tra bảo mật.",
+   "explain": "Làm việc cùng nhau hoặc chịu làm theo đề nghị; refuse to cooperate là từ chối hợp tác.",
+   "example": "And what if he'd refused to cooperate?",
+   "exampleVi": "Còn nếu anh ấy từ chối hợp tác thì sao?",
    "collocations": [
-    "cooperate with someone",
     "refuse to cooperate",
-    "cooperate fully"
+    "cooperate with someone",
+    "fully cooperate"
+   ]
+  },
+  {
+   "w": "incident",
+   "pos": "noun",
+   "ipa": "/ˈɪnsɪdənt/",
+   "vi": "sự cố",
+   "explain": "Trong IT, incident là sự cố ảnh hưởng tới hệ thống hoặc người dùng, thường có quy trình xử lý riêng.",
+   "example": "Then I'd take it to our lead, but with facts: the incidents, the impact on users and the fix I'd proposed.",
+   "exampleVi": "Thì tôi sẽ đưa lên trưởng nhóm, nhưng kèm dữ kiện: các sự cố, ảnh hưởng tới người dùng và giải pháp tôi đã đề xuất.",
+   "collocations": [
+    "a production incident",
+    "incident report",
+    "handle an incident"
+   ]
+  },
+  {
+   "w": "behavioral questions",
+   "pos": "collocation",
+   "ipa": "/bɪˈheɪvjərəl ˈkwestʃənz/",
+   "vi": "câu hỏi hành vi (trong phỏng vấn)",
+   "explain": "Loại câu hỏi yêu cầu kể một tình huống thật đã trải qua, thường trả lời theo cấu trúc STAR.",
+   "example": "Let's move on to some behavioral questions.",
+   "exampleVi": "Mình chuyển sang vài câu hỏi hành vi nhé.",
+   "collocations": [
+    "answer behavioral questions",
+    "behavioral interview",
+    "the STAR method"
+   ]
+  },
+  {
+   "w": "one-on-one",
+   "pos": "collocation",
+   "ipa": "/ˌwʌn ɑːn ˈwʌn/",
+   "vi": "buổi nói chuyện riêng hai người",
+   "explain": "Cuộc gặp riêng giữa hai người, ở công ty hay là buổi trao đổi riêng với quản lý (thường viết 1:1).",
+   "example": "I realized a public argument wouldn't help, so I asked him for a one-on-one over coffee.",
+   "exampleVi": "Tôi nhận ra cãi nhau công khai chẳng giúp được gì, nên tôi rủ anh ấy đi cà phê nói chuyện riêng.",
+   "collocations": [
+    "a weekly one-on-one",
+    "have a one-on-one with",
+    "one-on-one meeting"
+   ]
+  },
+  {
+   "w": "under pressure",
+   "pos": "phrase",
+   "ipa": "/ˈʌndər ˈpreʃər/",
+   "vi": "chịu áp lực",
+   "explain": "Diễn tả đang bị áp lực về thời gian hay yêu cầu; work well under pressure là câu hay gặp trong CV.",
+   "example": "That he was under pressure too.",
+   "exampleVi": "Rằng anh ấy cũng đang chịu áp lực.",
+   "collocations": [
+    "work under pressure",
+    "be under a lot of pressure",
+    "perform well under pressure"
+   ]
+  },
+  {
+   "w": "lack of visibility",
+   "pos": "collocation",
+   "ipa": "/læk əv ˌvɪzəˈbɪləti/",
+   "vi": "thiếu thông tin, không thấy rõ việc của nhau",
+   "explain": "Ở nơi làm việc, visibility là mức độ mọi người nhìn thấy được thông tin hay công việc của nhau.",
+   "example": "So it wasn't bad intent, more a lack of visibility.",
+   "exampleVi": "Vậy không phải là cố ý, mà là thiếu thông tin cho nhau.",
+   "collocations": [
+    "improve visibility",
+    "have visibility into",
+    "lack of communication"
+   ]
+  },
+  {
+   "w": "breaking changes",
+   "pos": "collocation",
+   "ipa": "/ˈbreɪkɪŋ ˈtʃeɪndʒɪz/",
+   "vi": "breaking change, thay đổi làm hỏng tương thích",
+   "explain": "Thay đổi API hoặc thư viện khiến code đang dùng nó bị lỗi; dev Việt thường giữ nguyên từ tiếng Anh.",
+   "example": "So I suggested two things: a new API version for breaking changes, and contract tests in his pipeline that fail if a response changes shape.",
+   "exampleVi": "Nên tôi đề xuất hai việc: tạo version API mới cho những thay đổi gây lỗi, và contract test trong pipeline của anh ấy, sẽ fail nếu cấu trúc response thay đổi.",
+   "collocations": [
+    "introduce a breaking change",
+    "avoid breaking changes",
+    "a non-breaking change"
+   ]
+  },
+  {
+   "w": "on board",
+   "pos": "idiom",
+   "ipa": "/ɑːn ˈbɔːrd/",
+   "vi": "đồng thuận, ủng hộ",
+   "explain": "Be on board nghĩa là đã đồng ý và tham gia ủng hộ kế hoạch; get someone on board là thuyết phục ai đó.",
+   "example": "Once they caught a real mistake, he was on board.",
+   "exampleVi": "Khi chúng bắt được một lỗi thật, anh ấy ủng hộ hẳn.",
+   "collocations": [
+    "get someone on board",
+    "be on board with the plan",
+    "bring the team on board"
+   ]
+  },
+  {
+   "w": "from the start",
+   "pos": "phrase",
+   "ipa": "/frəm ðə ˈstɑːrt/",
+   "vi": "ngay từ đầu",
+   "explain": "Dùng để nói việc nên làm hoặc đã đúng ngay từ lúc bắt đầu; tương đương from the beginning.",
+   "example": "I'd go to him directly from the start instead of venting in a public channel.",
+   "exampleVi": "Tôi sẽ nói thẳng với anh ấy ngay từ đầu thay vì xả bực trong channel chung.",
+   "collocations": [
+    "right from the start",
+    "from the start of the project",
+    "from day one"
+   ]
+  },
+  {
+   "w": "take it to",
+   "pos": "phrasal verb",
+   "ipa": "/ˈteɪk ɪt tuː/",
+   "vi": "đưa (vấn đề) lên ai đó",
+   "explain": "Take something to someone là chuyển vấn đề lên người có quyền xử lý; gần nghĩa escalate.",
+   "example": "Then I'd take it to our lead, but with facts: the incidents, the impact on users and the fix I'd proposed.",
+   "exampleVi": "Thì tôi sẽ đưa lên trưởng nhóm, nhưng kèm dữ kiện: các sự cố, ảnh hưởng tới người dùng và giải pháp tôi đã đề xuất.",
+   "collocations": [
+    "take it to the manager",
+    "take it to HR",
+    "escalate an issue"
    ]
   }
  ],

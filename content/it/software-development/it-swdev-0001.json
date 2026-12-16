@@ -123,128 +123,210 @@
    "w": "reproduce",
    "pos": "verb",
    "ipa": "/ˌriːprəˈduːs/",
-   "vi": "tái hiện (lỗi)",
-   "explain": "Làm lại đúng các bước để lỗi xuất hiện lần nữa, giúp tìm ra nguyên nhân.",
-   "example": "QA can reproduce the crash every time they rotate the phone.",
-   "exampleVi": "QA tái hiện được lỗi crash mỗi lần xoay điện thoại.",
+   "vi": "reproduce, tái hiện lỗi",
+   "explain": "Làm lại để lỗi xảy ra lần nữa; không reproduce được thì rất khó sửa.",
+   "example": "I saw it this morning, but I couldn't reproduce it.",
+   "exampleVi": "Sáng nay mình có thấy rồi, nhưng không reproduce được.",
    "collocations": [
     "reproduce a bug",
-    "can't reproduce",
     "steps to reproduce",
-    "reproduce locally"
+    "can't reproduce it"
    ]
   },
   {
-   "w": "Same here at first",
-   "pos": "expression",
-   "ipa": "/ˌseɪm ˈhɪr ət ˈfɜːrst/",
-   "vi": "Lúc đầu mình cũng vậy",
-   "explain": "\"Same here\" = mình cũng vậy; thêm \"at first\" để nói lúc đầu giống nhau nhưng sau đó thì khác.",
-   "example": "I didn't like the new editor. — Same here at first, but now I love it.",
-   "exampleVi": "Mình không thích editor mới. — Lúc đầu mình cũng vậy, nhưng giờ thì mê luôn.",
+   "w": "timestamp",
+   "pos": "noun",
+   "ipa": "/ˈtaɪmstæmp/",
+   "vi": "timestamp, dấu thời gian (ngày và giờ)",
+   "explain": "Giá trị ghi lại thời điểm chính xác một sự kiện xảy ra; dev Việt giữ nguyên từ này.",
+   "example": "So I made a test order on staging and changed its timestamp to six a.m.",
+   "exampleVi": "Nên mình tạo một đơn test trên staging rồi sửa timestamp thành sáu giờ sáng.",
    "collocations": [
-    "Same here",
-    "Me too at first",
-    "at first, but then…"
+    "full timestamp",
+    "Unix timestamp",
+    "timestamp in UTC"
+   ]
+  },
+  {
+   "w": "local",
+   "pos": "adjective",
+   "ipa": "/ˈloʊkəl/",
+   "vi": "(giờ) địa phương",
+   "explain": "Local time là giờ tại nơi người dùng ở; trong code còn có local variable, local environment.",
+   "example": "Any order placed before seven a.m. local time falls on the previous day in UTC.",
+   "exampleVi": "Đơn nào đặt trước bảy giờ sáng giờ địa phương thì tính theo UTC đều rơi vào ngày hôm trước.",
+   "collocations": [
+    "local time",
+    "local environment",
+    "run it locally"
+   ]
+  },
+  {
+   "w": "conversion",
+   "pos": "noun",
+   "ipa": "/kənˈvɜːrʒən/",
+   "vi": "sự chuyển đổi",
+   "explain": "Đổi dữ liệu từ dạng này sang dạng khác, như đổi múi giờ; động từ convert.",
+   "example": "So where does the conversion go wrong?",
+   "exampleVi": "Vậy chuyển đổi bị sai ở đâu?",
+   "collocations": [
+    "time zone conversion",
+    "currency conversion",
+    "convert to local time"
+   ]
+  },
+  {
+   "w": "endpoint",
+   "pos": "noun",
+   "ipa": "/ˈendpɔɪnt/",
+   "vi": "endpoint (địa chỉ API)",
+   "explain": "Một URL cụ thể của API nhận request và trả response; giữ nguyên tiếng Anh.",
+   "example": "Hmm, the order history endpoint only returns the date.",
+   "exampleVi": "Hmm, endpoint lịch sử đơn hàng chỉ trả về ngày thôi.",
+   "collocations": [
+    "API endpoint",
+    "call an endpoint",
+    "a new endpoint"
+   ]
+  },
+  {
+   "w": "refactor",
+   "pos": "noun",
+   "ipa": "/ˌriːˈfæktər/",
+   "vi": "refactor, đợt tái cấu trúc code",
+   "explain": "Sửa cấu trúc code mà không đổi hành vi; refactor không cẩn thận vẫn có thể gây bug như ở đây.",
+   "example": "Last week's refactor changed the serializer.",
+   "exampleVi": "Đợt refactor tuần trước đã sửa serializer.",
+   "collocations": [
+    "a big refactor",
+    "refactor the code",
+    "refactoring"
+   ]
+  },
+  {
+   "w": "Same here",
+   "pos": "response",
+   "ipa": "/ˌseɪm ˈhɪr/",
+   "vi": "mình cũng vậy",
+   "explain": "Câu đáp ngắn khi mình gặp tình huống giống người kia.",
+   "example": "Same here at first.",
+   "exampleVi": "Lúc đầu mình cũng vậy.",
+   "collocations": [
+    "Me too.",
+    "Same for me.",
+    "Same here at first."
    ]
   },
   {
    "w": "narrow down",
    "pos": "phrasal verb",
    "ipa": "/ˌnæroʊ ˈdaʊn/",
-   "vi": "khoanh vùng, thu hẹp phạm vi",
-   "explain": "Loại bớt các khả năng để tìm ra chính xác chỗ gây lỗi.",
-   "example": "The logs helped us narrow down the problem to one service.",
-   "exampleVi": "Log giúp tụi mình khoanh vùng vấn đề về đúng một service.",
+   "vi": "khoanh vùng, thu hẹp",
+   "explain": "Giảm phạm vi tìm kiếm nguyên nhân hoặc lựa chọn; rất hay dùng khi debug.",
+   "example": "That helps us narrow down the problem.",
+   "exampleVi": "Cái này giúp khoanh vùng vấn đề nè.",
    "collocations": [
-    "narrow down the problem",
     "narrow down the cause",
-    "narrow it down to"
+    "narrow it down to",
+    "narrow down the options"
    ]
   },
   {
-   "w": "time zone",
-   "pos": "noun",
-   "ipa": "/ˈtaɪm zoʊn/",
-   "vi": "múi giờ",
-   "explain": "Khu vực dùng chung một giờ chuẩn, ví dụ Việt Nam là UTC+7.",
-   "example": "The meeting time is shown in each user's own time zone.",
-   "exampleVi": "Giờ họp được hiển thị theo múi giờ riêng của từng người dùng.",
+   "w": "on purpose",
+   "pos": "phrase",
+   "ipa": "/ɑːn ˈpɜːrpəs/",
+   "vi": "cố ý",
+   "explain": "Chỉ một quyết định có chủ đích, ở đây là cố ý lưu dữ liệu theo UTC.",
+   "example": "OK, but we store everything in UTC on purpose.",
+   "exampleVi": "Ừ, nhưng tụi mình cố ý lưu mọi thứ theo UTC mà.",
    "collocations": [
-    "local time zone",
-    "time zone offset",
-    "convert between time zones"
+    "by design",
+    "by accident",
+    "intentionally"
+   ]
+  },
+  {
+   "w": "go wrong",
+   "pos": "phrasal verb",
+   "ipa": "/ˌɡoʊ ˈrɔːŋ/",
+   "vi": "bị sai, gặp trục trặc",
+   "explain": "Hỏi Where does it go wrong? là hỏi lỗi phát sinh ở bước nào.",
+   "example": "So where does the conversion go wrong?",
+   "exampleVi": "Vậy chuyển đổi bị sai ở đâu?",
+   "collocations": [
+    "something went wrong",
+    "what went wrong",
+    "go wrong with"
+   ]
+  },
+  {
+   "w": "cut off",
+   "pos": "phrasal verb",
+   "ipa": "/ˌkʌt ˈɔːf/",
+   "vi": "bị cắt mất",
+   "explain": "Phần dữ liệu bị bỏ đi hoặc không hiển thị hết; cũng dùng khi cuộc gọi bị ngắt.",
+   "example": "The time is cut off.",
+   "exampleVi": "Phần giờ bị cắt mất.",
+   "collocations": [
+    "get cut off",
+    "text is cut off",
+    "cut-off date"
    ]
   },
   {
    "w": "Has it always been like that?",
-   "pos": "question",
-   "ipa": "/hæz ɪt ˈɔːlweɪz ˌbɪn laɪk ðæt/",
-   "vi": "Trước giờ vẫn vậy à?",
-   "explain": "Câu hỏi rất hữu ích khi tìm lỗi: để biết lỗi có từ đầu hay mới xuất hiện sau một thay đổi.",
-   "example": "The page is really slow. Has it always been like that?",
-   "exampleVi": "Trang này chậm thật. Trước giờ vẫn vậy à?",
+   "pos": "expression",
+   "ipa": "/hæz ɪt ˈɔːlweɪz bɪn ˈlaɪk ðæt/",
+   "vi": "trước giờ vẫn vậy à?",
+   "explain": "Hỏi xem vấn đề có từ đầu hay mới xuất hiện, giúp tìm thay đổi gây lỗi.",
+   "example": "Has it always been like that?",
+   "exampleVi": "Trước giờ vẫn vậy à?",
    "collocations": [
-    "since when?",
-    "It used to work",
-    "when did it start?"
-   ]
-  },
-  {
-   "w": "refactor",
-   "pos": "noun",
-   "ipa": "/ˈriːfæktər/",
-   "vi": "đợt refactor, việc tái cấu trúc code",
-   "explain": "Việc sắp xếp lại code cho gọn và dễ bảo trì hơn mà không định thay đổi hành vi.",
-   "example": "After the refactor, the payment module is much easier to test.",
-   "exampleVi": "Sau đợt refactor, module thanh toán dễ test hơn nhiều.",
-   "collocations": [
-    "a big refactor",
-    "do a refactor",
-    "after the refactor",
-    "safe refactor"
+    "When did it start?",
+    "Has this changed recently?",
+    "a regression"
    ]
   },
   {
    "w": "That explains why",
    "pos": "sentence pattern",
-   "ipa": "/ˌðæt ɪkˈspleɪnz ˌwaɪ/",
-   "vi": "Thảo nào…",
-   "explain": "Dùng khi vừa tìm ra nguyên nhân giải thích một chuyện lạ mình đã thấy.",
-   "example": "The cache was turned off? That explains why the site was so slow.",
-   "exampleVi": "Cache bị tắt à? Thảo nào trang chậm thế.",
+   "ipa": "/ðæt ɪkˈspleɪnz ˈwaɪ/",
+   "vi": "thảo nào…",
+   "explain": "Nối nguyên nhân vừa tìm được với hiện tượng đã thấy trước đó.",
+   "example": "That explains why the complaints started on Monday.",
+   "exampleVi": "Thảo nào khách bắt đầu phàn nàn từ thứ Hai.",
    "collocations": [
-    "That explains it",
-    "That explains a lot",
-    "no wonder"
+    "That explains it.",
+    "That would explain",
+    "No wonder"
    ]
   },
   {
    "w": "root cause",
-   "pos": "noun phrase",
-   "ipa": "/ˈruːt kɔːz/",
-   "vi": "nguyên nhân gốc",
-   "explain": "Lý do sâu xa thật sự gây ra lỗi, không chỉ là triệu chứng bên ngoài.",
-   "example": "Restarting the server helped, but we still don't know the root cause.",
-   "exampleVi": "Restart server thì đỡ, nhưng tụi mình vẫn chưa biết nguyên nhân gốc.",
+   "pos": "collocation",
+   "ipa": "/ˌruːt ˈkɔːz/",
+   "vi": "root cause, nguyên nhân gốc",
+   "explain": "Nguyên nhân sâu xa thật sự của lỗi, không phải triệu chứng; dev Việt thường giữ nguyên tiếng Anh.",
+   "example": "I'll also update the ticket with the root cause and send you the PR after lunch.",
+   "exampleVi": "Mình cũng sẽ ghi root cause vào ticket và gửi PR cho Priya sau giờ trưa.",
    "collocations": [
     "find the root cause",
     "root cause analysis",
-    "the root cause of the issue"
+    "the underlying cause"
    ]
   },
   {
    "w": "in case",
-   "pos": "conjunction",
+   "pos": "phrase",
    "ipa": "/ɪn ˈkeɪs/",
    "vi": "phòng khi",
-   "explain": "Làm gì đó trước để phòng một chuyện có thể xảy ra.",
-   "example": "I'll back up the database first, in case the migration fails.",
-   "exampleVi": "Mình sẽ backup database trước, phòng khi migration bị lỗi.",
+   "explain": "Làm việc gì đó để đề phòng điều có thể xảy ra; khác với if.",
+   "example": "I'll check the other screens that show dates, in case the refactor broke them too.",
+   "exampleVi": "Mình sẽ kiểm tra mấy màn hình khác có hiển thị ngày, phòng khi đợt refactor đó cũng làm hỏng luôn.",
    "collocations": [
     "just in case",
-    "in case of fire",
-    "in case you need it"
+    "in case of",
+    "in case something breaks"
    ]
   }
  ],

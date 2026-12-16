@@ -128,123 +128,213 @@
  ],
  "vocab": [
   {
-   "w": "safe choice",
-   "pos": "noun phrase",
-   "ipa": "/seɪf tʃɔɪs/",
-   "vi": "lựa chọn an toàn",
-   "explain": "Phương án ít rủi ro nhất theo cảm nhận, dù chưa chắc là tốt nhất.",
-   "example": "Staying on the old version looked like the safe choice, until it reached end of life.",
-   "exampleVi": "Ở lại bản cũ trông như lựa chọn an toàn, cho tới khi nó hết hạn hỗ trợ.",
+   "w": "stable",
+   "pos": "adjective",
+   "ipa": "/ˈsteɪbəl/",
+   "vi": "ổn định",
+   "explain": "Dùng cho hệ thống chạy đều, ít lỗi; \"stable release\" là bản phát hành ổn định.",
+   "example": "Keeping them felt like the safe choice, since the VMs have been stable.",
+   "exampleVi": "Giữ lại có vẻ là lựa chọn an toàn, vì mấy con VM vẫn chạy ổn định.",
    "collocations": [
-    "the safe choice",
-    "a safer choice"
+    "stable release",
+    "run stable",
+    "stable version"
    ]
   },
   {
-   "w": "tweaks",
+   "w": "tweak",
    "pos": "noun",
-   "ipa": "/twiːks/",
-   "vi": "những chỉnh sửa nhỏ",
-   "explain": "Các thay đổi nhỏ trong cấu hình hay code để cải thiện một chút.",
-   "example": "A few config tweaks cut the startup time in half.",
-   "exampleVi": "Vài chỉnh sửa nhỏ trong config đã giảm thời gian khởi động một nửa.",
+   "ipa": "/twiːk/",
+   "vi": "chỉnh sửa nhỏ",
+   "explain": "Một thay đổi nhỏ để tinh chỉnh; cũng dùng làm động từ: \"tweak the settings\".",
+   "example": "There's a pause target and a bunch of survivor ratio tweaks in there.",
+   "exampleVi": "Trong đó có pause target và cả đống chỉnh sửa survivor ratio.",
    "collocations": [
-    "small tweaks",
-    "config tweaks",
-    "tweak a setting"
+    "a small tweak",
+    "tweak the config",
+    "minor tweaks"
+   ]
+  },
+  {
+   "w": "silently",
+   "pos": "adverb",
+   "ipa": "/ˈsaɪləntli/",
+   "vi": "âm thầm, không báo gì",
+   "explain": "Trong IT, chỉ việc hệ thống tự làm khác đi mà không log hay báo lỗi; \"fail silently\" là lỗi mà không ai biết.",
+   "example": "Remove them all and start from the G1 defaults, but give the pod at least two CPUs, or the JVM silently picks Serial.",
+   "exampleVi": "Bỏ hết và bắt đầu từ cấu hình mặc định của G1, nhưng nhớ cấp cho pod ít nhất hai CPU, không thì JVM sẽ âm thầm chọn Serial GC.",
+   "collocations": [
+    "fail silently",
+    "silently ignore",
+    "silently drop"
    ]
   },
   {
    "w": "baseline",
    "pos": "noun",
    "ipa": "/ˈbeɪslaɪn/",
-   "vi": "mốc so sánh ban đầu",
-   "explain": "Số liệu đo trước khi thay đổi, để biết thay đổi tốt hơn hay tệ hơn.",
-   "example": "Record a baseline before you upgrade the driver, or you can't prove anything.",
-   "exampleVi": "Hãy ghi lại số liệu mốc trước khi nâng cấp driver, không thì chẳng chứng minh được gì.",
+   "vi": "baseline, mốc chuẩn để so sánh",
+   "explain": "Số liệu đo ban đầu dùng làm mốc trước khi thay đổi gì đó.",
+   "example": "Tuning without a baseline is guesswork.",
+   "exampleVi": "Tune mà không có baseline thì chỉ là đoán mò.",
    "collocations": [
     "establish a baseline",
-    "compare against the baseline",
-    "baseline numbers"
+    "baseline numbers",
+    "compare against the baseline"
    ]
   },
   {
    "w": "guesswork",
    "pos": "noun",
-   "ipa": "/ˈɡeswɝːk/",
+   "ipa": "/ˈɡeswɜːrk/",
    "vi": "sự đoán mò",
-   "explain": "Quyết định dựa trên phỏng đoán thay vì đo đạc.",
-   "example": "Without proper metrics, capacity planning is pure guesswork.",
-   "exampleVi": "Không có metric chuẩn thì lên kế hoạch capacity chỉ là đoán mò.",
+   "explain": "Làm dựa trên phỏng đoán thay vì dữ liệu; mang sắc thái chê.",
+   "example": "Tuning without a baseline is guesswork.",
+   "exampleVi": "Tune mà không có baseline thì chỉ là đoán mò.",
    "collocations": [
     "pure guesswork",
-    "take the guesswork out of"
+    "take the guesswork out of",
+    "based on guesswork"
    ]
   },
   {
-   "w": "nervous about",
-   "pos": "adjective phrase",
-   "ipa": "/ˈnɝːvəs əˈbaʊt/",
-   "vi": "lo lắng về",
-   "explain": "Cảm thấy bất an trước một việc có thể có rủi ro.",
-   "example": "The team was nervous about running the migration on a Friday.",
-   "exampleVi": "Cả team lo lắng về việc chạy migration vào thứ Sáu.",
+   "w": "nervous",
+   "pos": "adjective",
+   "ipa": "/ˈnɜːrvəs/",
+   "vi": "lo, hồi hộp",
+   "explain": "Hay đi với \"about\": nervous about the release; nhẹ hơn \"worried\" một chút.",
+   "example": "I'm a bit nervous about launching with almost no tuning.",
+   "exampleVi": "Mình hơi lo khi chạy thật mà gần như không tune gì.",
    "collocations": [
-    "a bit nervous about",
-    "nervous about the release"
+    "nervous about",
+    "a bit nervous",
+    "make someone nervous"
    ]
   },
   {
-   "w": "flight recording",
-   "pos": "noun phrase",
-   "ipa": "/flaɪt rɪˈkɔːrdɪŋ/",
-   "vi": "bản ghi Java Flight Recorder",
-   "explain": "Dữ liệu mà JFR thu thập về CPU, bộ nhớ, GC, lock... với chi phí thấp, dùng để phân tích hiệu năng.",
-   "example": "The flight recording showed most of the time spent in JSON parsing.",
-   "exampleVi": "Flight recording cho thấy phần lớn thời gian tốn vào việc parse JSON.",
+   "w": "continuous",
+   "pos": "adjective",
+   "ipa": "/kənˈtɪnjuəs/",
+   "vi": "liên tục, không ngắt quãng",
+   "explain": "Như trong \"continuous integration\"; khác \"continual\" (lặp đi lặp lại, có ngắt quãng).",
+   "example": "Turn on GC logging and a continuous flight recording, then run the standard load test: four hundred orders per second for an hour.",
+   "exampleVi": "Bật GC logging và flight recording chạy liên tục, rồi chạy load test chuẩn: bốn trăm đơn hàng mỗi giây trong một tiếng.",
    "collocations": [
-    "start a flight recording",
-    "continuous flight recording",
-    "analyze the recording"
+    "continuous recording",
+    "continuous integration",
+    "continuous monitoring"
    ]
   },
   {
-   "w": "side by side",
+   "w": "safe choice",
+   "pos": "collocation",
+   "ipa": "/ˌseɪf ˈtʃɔɪs/",
+   "vi": "lựa chọn an toàn",
+   "explain": "Lựa chọn ít rủi ro nhất, đôi khi hàm ý chưa chắc là tốt nhất.",
+   "example": "Keeping them felt like the safe choice, since the VMs have been stable.",
+   "exampleVi": "Giữ lại có vẻ là lựa chọn an toàn, vì mấy con VM vẫn chạy ổn định.",
+   "collocations": [
+    "the safe choice",
+    "play it safe",
+    "a safe bet"
+   ]
+  },
+  {
+   "w": "I get that",
+   "pos": "response",
+   "ipa": "/aɪ ˈɡet ðæt/",
+   "vi": "mình hiểu điều đó",
+   "explain": "Dùng để thừa nhận quan điểm của người kia trước khi đưa ra ý khác, thường theo sau bởi \"but\".",
+   "example": "I get that, but they were tuned for Java eight on a sixteen gig VM.",
+   "exampleVi": "Mình hiểu, nhưng chúng được tune cho Java 8 trên VM mười sáu gig.",
+   "collocations": [
+    "I get it",
+    "I get that, but",
+    "I get where you're coming from"
+   ]
+  },
+  {
+   "w": "those can go",
+   "pos": "expression",
+   "ipa": "/ðoʊz kən ˈɡoʊ/",
+   "vi": "mấy cái đó bỏ đi được",
+   "explain": "\"Can go\" ở đây nghĩa là \"có thể bỏ đi\"; dùng khi dọn code, cấu hình, danh sách.",
+   "example": "Okay, those can go.",
+   "exampleVi": "Được, mấy cái đó bỏ đi.",
+   "collocations": [
+    "that can go",
+    "it has to go",
+    "let it go"
+   ]
+  },
+  {
+   "w": "take my word for it",
+   "pos": "idiom",
+   "ipa": "/teɪk maɪ ˈwɜːrd fɔːr ɪt/",
+   "vi": "tin lời mình",
+   "explain": "Câu \"Don't take my word for it\" khuyên người kia tự kiểm chứng thay vì chỉ tin lời mình.",
+   "example": "With about two hundred threads and our number of classes, it should be, but don't take my word for it.",
+   "exampleVi": "Với khoảng hai trăm thread và số lượng class của mình thì chắc đủ, nhưng đừng tin lời mình.",
+   "collocations": [
+    "don't take my word for it",
+    "take it from me",
+    "you have my word"
+   ]
+  },
+  {
+   "w": "a bunch of",
    "pos": "phrase",
-   "ipa": "/ˌsaɪd baɪ ˈsaɪd/",
-   "vi": "đặt cạnh nhau",
-   "explain": "Đặt hai thứ cạnh nhau để so sánh trực tiếp.",
-   "example": "Put the old and new query plans side by side in the ticket.",
-   "exampleVi": "Đặt query plan cũ và mới cạnh nhau trong ticket nhé.",
+   "ipa": "/ə ˈbʌntʃ əv/",
+   "vi": "cả đống, nhiều",
+   "explain": "Cách nói thân mật thay cho \"a lot of\"; nghĩa gốc là \"một bó, một chùm\".",
+   "example": "There's a pause target and a bunch of survivor ratio tweaks in there.",
+   "exampleVi": "Trong đó có pause target và cả đống chỉnh sửa survivor ratio.",
    "collocations": [
-    "compare side by side",
-    "a side-by-side view"
+    "a bunch of flags",
+    "a whole bunch of",
+    "a bunch of bugs"
    ]
   },
   {
-   "w": "one flag at a time",
+   "w": "looks off",
    "pos": "phrase",
-   "ipa": "/wʌn flæɡ æt ə taɪm/",
-   "vi": "từng flag một",
-   "explain": "Chỉ đổi một yếu tố mỗi lần, để biết chính xác thay đổi nào gây ra kết quả.",
-   "example": "Change one flag at a time and rerun the benchmark after each change.",
-   "exampleVi": "Đổi từng flag một và chạy lại benchmark sau mỗi lần đổi.",
+   "ipa": "/lʊks ˈɔːf/",
+   "vi": "trông có gì đó không ổn",
+   "explain": "\"Off\" ở đây là \"lệch, bất thường\"; dùng khi số liệu hay kết quả có vẻ sai mà chưa rõ lý do.",
+   "example": "If something looks off, the recording shows where the time actually goes, and we change one flag at a time.",
+   "exampleVi": "Nếu có gì bất thường, bản recording sẽ cho thấy thời gian thật sự tốn ở đâu, và mình đổi từng flag một.",
    "collocations": [
-    "one change at a time",
-    "one thing at a time"
+    "something looks off",
+    "the numbers look off",
+    "feel off"
    ]
   },
   {
    "w": "strip it down",
    "pos": "phrasal verb",
-   "ipa": "/strɪp ɪt daʊn/",
+   "ipa": "/strɪp ɪt ˈdaʊn/",
    "vi": "rút gọn tới mức tối thiểu",
-   "explain": "Bỏ bớt mọi thứ không cần thiết, chỉ giữ phần cốt lõi.",
-   "example": "The base image was huge, so we decided to strip it down to the runtime only.",
-   "exampleVi": "Base image quá to, nên bọn mình quyết định rút gọn chỉ còn phần runtime.",
+   "explain": "Dạng gốc \"strip down\"; bỏ hết phần thừa, chỉ giữ phần cốt lõi.",
+   "example": "I'll strip it down to the RAM percentage, GC logging and JFR, and enable native memory tracking in staging only.",
+   "exampleVi": "Mình sẽ rút gọn chỉ còn RAM percentage, GC logging và JFR, còn native memory tracking thì chỉ bật trên staging.",
    "collocations": [
-    "strip it down to the basics",
-    "a stripped-down version"
+    "strip down the config",
+    "a stripped-down version",
+    "strip out"
+   ]
+  },
+  {
+   "w": "write down",
+   "pos": "phrasal verb",
+   "ipa": "/raɪt ˈdaʊn/",
+   "vi": "ghi lại",
+   "explain": "Ghi ra giấy hoặc tài liệu để khỏi quên hay để người khác biết lý do.",
+   "example": "I'll also write down why each old flag was dropped, so nobody pastes them back in later.",
+   "exampleVi": "Mình cũng sẽ ghi lại lý do bỏ từng flag cũ, để sau này không ai dán chúng vào lại.",
+   "collocations": [
+    "write down the reasons",
+    "write it down",
+    "note down"
    ]
   }
  ],

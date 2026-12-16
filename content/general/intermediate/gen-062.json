@@ -123,31 +123,45 @@
  ],
  "vocab": [
   {
+   "w": "anniversary",
+   "pos": "noun",
+   "ipa": "/ˌænɪˈvɜːrsəri/",
+   "vi": "ngày kỷ niệm (ngày cưới)",
+   "explain": "Dùng cho kỷ niệm hằng năm của một sự kiện; 'wedding anniversary' là kỷ niệm ngày cưới.",
+   "example": "It's my parents' fortieth anniversary.",
+   "exampleVi": "Đó là kỷ niệm bốn mươi năm ngày cưới của bố mẹ tôi.",
+   "collocations": [
+    "wedding anniversary",
+    "tenth anniversary",
+    "celebrate an anniversary"
+   ]
+  },
+  {
    "w": "availability",
    "pos": "noun",
    "ipa": "/əˌveɪləˈbɪləti/",
    "vi": "tình trạng còn trống (phòng, chỗ)",
-   "explain": "Việc phòng, vé hay chỗ ngồi còn trống để đặt hay không.",
-   "example": "Can you check availability for the first week of May?",
-   "exampleVi": "Anh kiểm tra giúp tôi còn phòng trống tuần đầu tháng Năm không?",
+   "explain": "Hay dùng trong đặt phòng, đặt lịch; tính từ là 'available'.",
+   "example": "Let me check availability.",
+   "exampleVi": "Để tôi kiểm tra phòng trống.",
    "collocations": [
     "check availability",
-    "subject to availability",
-    "room availability"
+    "room availability",
+    "subject to availability"
    ]
   },
   {
-   "w": "sea view",
-   "pos": "noun phrase",
-   "ipa": "/ˌsiː ˈvjuː/",
-   "vi": "hướng biển, nhìn ra biển",
-   "explain": "Phòng hoặc chỗ ngồi có thể nhìn thấy biển.",
-   "example": "We paid a little more for a room with a sea view.",
-   "exampleVi": "Tụi mình trả thêm chút tiền để lấy phòng hướng biển.",
+   "w": "ideally",
+   "pos": "adverb",
+   "ipa": "/aɪˈdiːəli/",
+   "vi": "nếu được thì, lý tưởng nhất là",
+   "explain": "Đặt đầu câu để nói mong muốn nhưng vẫn linh hoạt.",
+   "example": "Ideally, I'd like a room with a sea view for my parents.",
+   "exampleVi": "Nếu được thì tôi muốn một phòng nhìn ra biển cho bố mẹ tôi.",
    "collocations": [
-    "a room with a sea view",
-    "a sea view balcony",
-    "ask for a sea view"
+    "ideally, we'd…",
+    "ideally located",
+    "ideally suited"
    ]
   },
   {
@@ -155,55 +169,111 @@
    "pos": "adjective",
    "ipa": "/ˈpraɪsiər/",
    "vi": "đắt hơn",
-   "explain": "Dạng so sánh của pricey, cách nói thân mật của expensive.",
-   "example": "The restaurants near the beach are pricier than the ones in town.",
-   "exampleVi": "Nhà hàng gần biển đắt hơn mấy quán trong thị trấn.",
+   "explain": "So sánh hơn của 'pricey' (khá đắt), thân mật hơn 'more expensive'.",
+   "example": "It's a bit pricier, a hundred and eighty dollars a night.",
+   "exampleVi": "Giá hơi cao hơn một chút, một trăm tám mươi đô một đêm.",
    "collocations": [
     "a bit pricier",
-    "much pricier",
-    "pricier than expected"
-   ]
-  },
-  {
-   "w": "special occasion",
-   "pos": "noun phrase",
-   "ipa": "/ˌspeʃəl əˈkeɪʒən/",
-   "vi": "dịp đặc biệt",
-   "explain": "Một sự kiện quan trọng như sinh nhật, kỷ niệm ngày cưới.",
-   "example": "We only open this bottle of wine for a special occasion.",
-   "exampleVi": "Nhà mình chỉ mở chai rượu này vào dịp đặc biệt.",
-   "collocations": [
-    "for a special occasion",
-    "celebrate a special occasion",
-    "dress up for a special occasion"
+    "pricey restaurant",
+    "too pricey"
    ]
   },
   {
    "w": "connecting",
    "pos": "adjective",
    "ipa": "/kəˈnektɪŋ/",
-   "vi": "thông nhau (phòng)",
-   "explain": "Connecting rooms là hai phòng khách sạn có cửa thông sang nhau bên trong.",
-   "example": "Families with kids often ask for connecting rooms.",
-   "exampleVi": "Các gia đình có con nhỏ thường xin phòng thông nhau.",
+   "vi": "(phòng) thông nhau",
+   "explain": "Phòng khách sạn có cửa thông sang phòng bên; cũng dùng 'connecting flight' (chuyến bay nối chuyến).",
+   "example": "Close by would be nice, but not connecting.",
+   "exampleVi": "Gần nhau thì tốt, nhưng đừng thông nhau.",
    "collocations": [
     "connecting rooms",
-    "a connecting door",
-    "a connecting flight"
+    "connecting door",
+    "connecting flight"
+   ]
+  },
+  {
+   "w": "snore",
+   "pos": "verb",
+   "ipa": "/snɔːr/",
+   "vi": "ngáy",
+   "explain": "Động từ chỉ việc ngáy khi ngủ; danh từ 'snoring'.",
+   "example": "My dad snores like a train.",
+   "exampleVi": "Bố tôi ngáy to như tàu hỏa.",
+   "collocations": [
+    "snore loudly",
+    "stop snoring",
+    "snore like a train"
+   ]
+  },
+  {
+   "w": "deposit",
+   "pos": "noun",
+   "ipa": "/dɪˈpɑːzɪt/",
+   "vi": "tiền đặt cọc",
+   "explain": "Dùng khi thuê phòng, thuê nhà; ở ngân hàng 'deposit' là tiền gửi.",
+   "example": "Do you need a deposit now?",
+   "exampleVi": "Bây giờ tôi có cần đặt cọc không?",
+   "collocations": [
+    "pay a deposit",
+    "a refundable deposit",
+    "security deposit"
+   ]
+  },
+  {
+   "w": "charge",
+   "pos": "verb",
+   "ipa": "/tʃɑːrdʒ/",
+   "vi": "trừ tiền, tính phí",
+   "explain": "'Charge a card' là trừ tiền vào thẻ; còn nghĩa sạc pin.",
+   "example": "We won't charge it until you check out.",
+   "exampleVi": "Khi chị trả phòng chúng tôi mới trừ tiền.",
+   "collocations": [
+    "charge a card",
+    "charge a fee",
+    "charge extra"
+   ]
+  },
+  {
+   "w": "sea view",
+   "pos": "collocation",
+   "ipa": "/ˌsiː ˈvjuː/",
+   "vi": "hướng biển, nhìn ra biển",
+   "explain": "Hay dùng khi đặt phòng: 'a room with a sea view'.",
+   "example": "We have one sea view room left.",
+   "exampleVi": "Chúng tôi còn đúng một phòng hướng biển.",
+   "collocations": [
+    "a room with a sea view",
+    "ocean view",
+    "city view"
+   ]
+  },
+  {
+   "w": "special occasion",
+   "pos": "collocation",
+   "ipa": "/ˌspeʃəl əˈkeɪʒən/",
+   "vi": "dịp đặc biệt",
+   "explain": "Dùng để biện minh cho việc chi tiêu nhiều hơn hoặc chuẩn bị đặc biệt.",
+   "example": "That's fine, it's a special occasion.",
+   "exampleVi": "Không sao, dịp đặc biệt mà.",
+   "collocations": [
+    "for a special occasion",
+    "on special occasions",
+    "celebrate the occasion"
    ]
   },
   {
    "w": "cancellation policy",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˌkænsəˈleɪʃən ˌpɑːləsi/",
    "vi": "chính sách hủy (đặt chỗ)",
-   "explain": "Các quy định về việc hủy đặt phòng, đặt vé và có mất tiền hay không.",
-   "example": "Read the cancellation policy before you pay for the tour.",
-   "exampleVi": "Hãy đọc chính sách hủy trước khi trả tiền tour.",
+   "explain": "Nên hỏi trước khi đặt phòng hoặc vé.",
+   "example": "What's your cancellation policy?",
+   "exampleVi": "Chính sách hủy phòng bên anh thế nào?",
    "collocations": [
-    "a flexible cancellation policy",
-    "a strict cancellation policy",
-    "check the cancellation policy"
+    "free cancellation",
+    "cancellation fee",
+    "refund policy"
    ]
   },
   {
@@ -211,41 +281,69 @@
    "pos": "phrase",
    "ipa": "/ˌfriː əv ˈtʃɑːrdʒ/",
    "vi": "miễn phí",
-   "explain": "Không mất tiền, cách nói hơi trang trọng của free.",
-   "example": "Children under five can travel free of charge.",
-   "exampleVi": "Trẻ em dưới năm tuổi được đi miễn phí.",
+   "explain": "Trang trọng hơn 'for free', hay gặp trong dịch vụ, khách sạn.",
+   "example": "You can cancel free of charge up to forty-eight hours before you arrive.",
+   "exampleVi": "Chị có thể hủy miễn phí nếu báo trước giờ nhận phòng ít nhất bốn mươi tám tiếng.",
    "collocations": [
-    "completely free of charge",
-    "repair it free of charge",
-    "delivered free of charge"
+    "free of charge",
+    "for free",
+    "at no extra cost"
    ]
   },
   {
    "w": "secure the booking",
-   "pos": "phrase",
-   "ipa": "/sɪˈkjʊr ðə ˈbʊkɪŋ/",
-   "vi": "giữ chỗ, đảm bảo việc đặt chỗ",
-   "explain": "Đưa thông tin thẻ hoặc tiền cọc để chắc chắn chỗ đã đặt được giữ cho mình.",
-   "example": "You need to pay ten percent to secure the booking.",
-   "exampleVi": "Bạn cần trả mười phần trăm để giữ chỗ.",
+   "pos": "collocation",
+   "ipa": "/sɪˌkjʊr ðə ˈbʊkɪŋ/",
+   "vi": "giữ chỗ (đảm bảo đặt phòng)",
+   "explain": "'Secure' ở đây nghĩa là giữ chắc chỗ đã đặt, thường bằng thẻ hoặc tiền cọc.",
+   "example": "Just a card to secure the booking.",
+   "exampleVi": "Chỉ cần thông tin thẻ để giữ chỗ thôi.",
    "collocations": [
-    "secure a table",
     "secure a place",
-    "secure the booking with a card"
+    "confirm the booking",
+    "make a booking"
    ]
   },
   {
-   "w": "you're in luck",
+   "w": "check out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌtʃek ˈaʊt/",
+   "vi": "trả phòng",
+   "explain": "Ngược với 'check in'; còn nghĩa là xem thử ('check it out').",
+   "example": "We won't charge it until you check out.",
+   "exampleVi": "Khi chị trả phòng chúng tôi mới trừ tiền.",
+   "collocations": [
+    "check-out time",
+    "check in",
+    "late check-out"
+   ]
+  },
+  {
+   "w": "Could we make it",
+   "pos": "sentence pattern",
+   "ipa": "/kʊd wi ˈmeɪk ɪt/",
+   "vi": "mình đổi thành … được không?",
+   "explain": "Mẫu câu lịch sự để đổi ngày giờ, số lượng của một kế hoạch.",
+   "example": "Could we make it Thursday to Sunday instead?",
+   "exampleVi": "Tôi đổi thành từ thứ Năm đến Chủ nhật được không?",
+   "collocations": [
+    "make it seven instead",
+    "can we make it Monday?",
+    "let's make it two"
+   ]
+  },
+  {
+   "w": "You're in luck",
    "pos": "expression",
    "ipa": "/jʊr ɪn ˈlʌk/",
-   "vi": "bạn may đấy",
-   "explain": "Nói với ai đó rằng họ gặp may, điều họ muốn vẫn còn hoặc vẫn làm được.",
-   "example": "You're in luck, we have one table left by the window.",
-   "exampleVi": "Anh chị may đấy, chúng tôi còn đúng một bàn cạnh cửa sổ.",
+   "vi": "chị may đấy",
+   "explain": "Nhân viên hay nói khi còn chỗ, còn hàng như khách muốn.",
+   "example": "You're in luck.",
+   "exampleVi": "Chị may đấy.",
    "collocations": [
-    "you're in luck today",
-    "be out of luck",
-    "try your luck"
+    "out of luck",
+    "lucky you",
+    "good luck"
    ]
   }
  ],

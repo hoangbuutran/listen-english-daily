@@ -148,117 +148,223 @@
    "pos": "verb",
    "ipa": "/ˌriːprəˈduːs/",
    "vi": "tái hiện (lỗi)",
-   "explain": "Làm cho một lỗi xảy ra lại để quan sát và kiểm tra.",
-   "example": "We couldn't reproduce the crash until we used real production data.",
-   "exampleVi": "Tụi mình không tái hiện được lỗi crash cho tới khi dùng dữ liệu production thật.",
+   "explain": "'Reproduce a bug' là làm lỗi xảy ra lại theo ý muốn để điều tra; viết tắt 'repro'.",
+   "example": "I can reproduce it about one time in fifty.",
+   "exampleVi": "Mình tái hiện được lỗi khoảng một lần trên năm mươi.",
    "collocations": [
-    "reproduce a bug",
-    "hard to reproduce",
-    "steps to reproduce"
+    "reproduce the bug",
+    "steps to reproduce",
+    "hard to reproduce"
    ]
   },
   {
-   "w": "null key",
-   "pos": "noun phrase",
-   "ipa": "/nʌl kiː/",
-   "vi": "key rỗng (null)",
-   "explain": "Message không có key; Kafka tự chọn partition nên không đảm bảo thứ tự theo thực thể.",
-   "example": "Log events use a null key because their order doesn't matter.",
-   "exampleVi": "Event log dùng key null vì thứ tự của chúng không quan trọng.",
+   "w": "release",
+   "pos": "noun",
+   "ipa": "/rɪˈliːs/",
+   "vi": "bản phát hành (release)",
+   "explain": "Một lần đưa phiên bản mới lên production; động từ 'release' là phát hành.",
+   "example": "We hadn't seen it before Tuesday's release, right?",
+   "exampleVi": "Trước bản release hôm thứ Ba thì mình chưa thấy, đúng không?",
    "collocations": [
-    "send with a null key",
-    "null key records"
+    "release notes",
+    "a new release",
+    "roll back the release"
    ]
   },
   {
-   "w": "race each other",
-   "pos": "verb phrase",
-   "ipa": "/reɪs iːtʃ ˈʌðər/",
-   "vi": "chạy đua với nhau",
-   "explain": "Hai tiến trình chạy song song và kết quả phụ thuộc vào cái nào xong trước.",
-   "example": "Two threads race each other to update the same counter.",
-   "exampleVi": "Hai thread chạy đua nhau để cập nhật cùng một bộ đếm.",
+   "w": "guarantee",
+   "pos": "noun",
+   "ipa": "/ˌɡerənˈtiː/",
+   "vi": "sự đảm bảo",
+   "explain": "Trong hệ thống phân tán, 'ordering guarantee', 'delivery guarantee' là cam kết hệ thống chắc chắn giữ.",
+   "example": "Across partitions there's no guarantee at all.",
+   "exampleVi": "Giữa các partition thì hoàn toàn không có đảm bảo gì.",
    "collocations": [
-    "race each other to",
-    "race condition"
+    "ordering guarantee",
+    "no guarantee",
+    "delivery guarantee"
    ]
   },
   {
    "w": "ties",
    "pos": "verb",
    "ipa": "/taɪz/",
-   "vi": "gắn, buộc chặt vào",
-   "explain": "Liên kết một thứ với một thứ khác một cách cố định.",
-   "example": "The session cookie ties each request to one user.",
-   "exampleVi": "Cookie phiên gắn mỗi request với một người dùng.",
+   "vi": "gắn (cái này vào cái kia)",
+   "explain": "'Tie X to Y' là gắn chặt X với Y; nghĩa gốc là buộc, thắt (dây, cà vạt).",
+   "example": "The key is what ties an order's events to a single partition.",
+   "exampleVi": "Chính key là thứ gắn các event của một đơn vào cùng một partition.",
    "collocations": [
-    "ties each order to one partition",
-    "tied to a partition"
+    "tie events to a partition",
+    "tied to",
+    "tie it together"
    ]
   },
   {
-   "w": "read model",
-   "pos": "noun phrase",
-   "ipa": "/riːd ˈmɑːdəl/",
-   "vi": "mô hình dữ liệu để đọc",
-   "explain": "Bản dữ liệu được dựng từ event để phục vụ việc hiển thị hoặc truy vấn.",
-   "example": "The dashboard reads from a read model that is rebuilt from events.",
-   "exampleVi": "Dashboard đọc từ một read model được dựng lại từ event.",
+   "w": "reliable",
+   "pos": "adjective",
+   "ipa": "/rɪˈlaɪəbəl/",
+   "vi": "đáng tin cậy",
+   "explain": "Có thể dựa vào được; danh từ 'reliability' (độ tin cậy) rất hay gặp trong SRE.",
+   "example": "Clocks on different services aren't reliable enough for that.",
+   "exampleVi": "Đồng hồ trên các service khác nhau đâu đủ tin cậy cho việc đó.",
    "collocations": [
-    "update the read model",
-    "rebuild the read model"
+    "reliable enough",
+    "highly reliable",
+    "reliable delivery"
+   ]
+  },
+  {
+   "w": "transition",
+   "pos": "noun",
+   "ipa": "/trænˈzɪʃən/",
+   "vi": "bước chuyển trạng thái",
+   "explain": "Trong state machine là việc đi từ trạng thái này sang trạng thái khác; nghĩa chung là sự chuyển tiếp.",
+   "example": "Shipped can never go back to processing, so the consumer ignores any transition that moves backwards.",
+   "exampleVi": "Đã gửi thì không bao giờ quay về đang xử lý, nên consumer bỏ qua mọi chuyển trạng thái đi lùi.",
+   "collocations": [
+    "state transition",
+    "invalid transition",
+    "transition period"
+   ]
+  },
+  {
+   "w": "reorder",
+   "pos": "verb",
+   "ipa": "/ˌriːˈɔːrdər/",
+   "vi": "đảo thứ tự",
+   "explain": "Làm các message đổi thứ tự; nghĩa thường ngày còn là đặt hàng lại.",
+   "example": "Could those reorder messages on one partition?",
+   "exampleVi": "Nó có thể làm đảo thứ tự message trên một partition không?",
+   "collocations": [
+    "reorder messages",
+    "reorder the list",
+    "message reordering"
+   ]
+  },
+  {
+   "w": "jumps back to",
+   "pos": "phrasal verb",
+   "ipa": "/ˌdʒʌmps ˈbæk tə/",
+   "vi": "nhảy ngược về",
+   "explain": "Mô tả trạng thái hoặc giao diện bất ngờ quay lại giá trị trước đó.",
+   "example": "The order page says shipped, and a few seconds later it jumps back to processing.",
+   "exampleVi": "Trang đơn hàng hiện đã gửi hàng, rồi vài giây sau lại nhảy ngược về đang xử lý.",
+   "collocations": [
+    "jump back to the start",
+    "flip back",
+    "go back to"
+   ]
+  },
+  {
+   "w": "null key",
+   "pos": "collocation",
+   "ipa": "/ˌnʌl ˈkiː/",
+   "vi": "key null (message không có key)",
+   "explain": "Message không có key sẽ được producer rải sang nhiều partition, nên mất thứ tự theo đối tượng.",
+   "example": "Every status event goes out with a null key, so the producer spreads them across partitions.",
+   "exampleVi": "Event trạng thái nào cũng được gửi với key null, nên producer rải chúng ra nhiều partition.",
+   "collocations": [
+    "send with a null key",
+    "message key",
+    "set a key"
+   ]
+  },
+  {
+   "w": "race each other",
+   "pos": "phrase",
+   "ipa": "/ˌreɪs iːtʃ ˈʌðər/",
+   "vi": "chạy đua với nhau",
+   "explain": "Hai tiến trình cùng làm việc và kết quả phụ thuộc ai xong trước; liên quan 'race condition'.",
+   "example": "Which means processing and shipped for the same order can sit on two different partitions, and two consumers race each other.",
+   "exampleVi": "Tức là trạng thái đang xử lý và đã gửi của cùng một đơn có thể nằm ở hai partition khác nhau, và hai consumer chạy đua với nhau.",
+   "collocations": [
+    "race condition",
+    "race to update",
+    "race each other"
+   ]
+  },
+  {
+   "w": "the whole point",
+   "pos": "phrase",
+   "ipa": "/ðə ˌhoʊl ˈpɔɪnt/",
+   "vi": "mục đích chính, ý nghĩa cốt lõi",
+   "explain": "'Isn't that the whole point?' là hỏi lại vì tưởng đó chính là lý do tồn tại của thứ đó.",
+   "example": "Isn't that the whole point?",
+   "exampleVi": "Đó chẳng phải là ý nghĩa chính của nó sao?",
+   "collocations": [
+    "that's the whole point",
+    "miss the point",
+    "what's the point?"
+   ]
+  },
+  {
+   "w": "have that out",
+   "pos": "phrase",
+   "ipa": "/ˌhæv ðæt ˈaʊt/",
+   "vi": "đẩy (bản sửa) ra, phát hành xong",
+   "explain": "'Have X out today' là làm xong và đưa X lên môi trường thật trong hôm nay.",
+   "example": "I can have that out today.",
+   "exampleVi": "Hôm nay mình đẩy bản sửa được.",
+   "collocations": [
+    "get the fix out",
+    "ship it today",
+    "roll it out"
    ]
   },
   {
    "w": "arrival order",
-   "pos": "noun phrase",
-   "ipa": "/əˈraɪvəl ˈɔːrdər/",
+   "pos": "collocation",
+   "ipa": "/əˈraɪvəl ˌɔːrdər/",
    "vi": "thứ tự đến",
-   "explain": "Thứ tự message thực sự tới consumer, có thể khác thứ tự sự việc xảy ra.",
-   "example": "Never assume arrival order matches the order in which users clicked.",
-   "exampleVi": "Đừng bao giờ giả định thứ tự đến khớp với thứ tự người dùng bấm.",
+   "explain": "Thứ tự message tới consumer, có thể khác thứ tự chúng xảy ra thực tế.",
+   "example": "So the read model shouldn't trust arrival order.",
+   "exampleVi": "Nên read model không được tin vào thứ tự đến.",
    "collocations": [
     "trust arrival order",
-    "by arrival order"
+    "event order",
+    "processing order"
    ]
   },
   {
    "w": "wall clock time",
-   "pos": "noun phrase",
-   "ipa": "/wɔːl klɑːk taɪm/",
-   "vi": "giờ đồng hồ thực của hệ thống",
-   "explain": "Thời gian theo đồng hồ máy chủ, có thể lệch giữa các máy.",
-   "example": "Measure durations with a monotonic clock, not wall clock time.",
-   "exampleVi": "Đo khoảng thời gian bằng đồng hồ đơn điệu, không dùng giờ hệ thống.",
+   "pos": "collocation",
+   "ipa": "/ˈwɔːl klɑːk ˌtaɪm/",
+   "vi": "giờ hệ thống (giờ đồng hồ thật)",
+   "explain": "Thời gian thực trên máy, có thể lệch giữa các máy nên không dùng để xác định thứ tự event.",
+   "example": "Agreed, not wall clock time.",
+   "exampleVi": "Đồng ý, không dùng giờ hệ thống.",
    "collocations": [
-    "wall clock time",
-    "clock skew"
-   ]
-  },
-  {
-   "w": "state machine",
-   "pos": "noun phrase",
-   "ipa": "/steɪt məˈʃiːn/",
-   "vi": "máy trạng thái",
-   "explain": "Mô hình chỉ cho phép một số chuyển đổi trạng thái hợp lệ.",
-   "example": "The refund flow is a state machine with five allowed transitions.",
-   "exampleVi": "Luồng hoàn tiền là một state machine với năm bước chuyển hợp lệ.",
-   "collocations": [
-    "model it as a state machine",
-    "state machine guard"
+    "clock skew",
+    "logical clock",
+    "system time"
    ]
   },
   {
    "w": "on purpose",
-   "pos": "adverb phrase",
-   "ipa": "/ɑːn ˈpɝːpəs/",
-   "vi": "cố tình",
-   "explain": "Làm một việc có chủ đích chứ không phải tình cờ.",
-   "example": "The test sends a broken message on purpose to check the error path.",
-   "exampleVi": "Test cố tình gửi một message hỏng để kiểm tra luồng xử lý lỗi.",
+   "pos": "phrase",
+   "ipa": "/ɑːn ˈpɜːrpəs/",
+   "vi": "cố tình, cố ý",
+   "explain": "Làm có chủ đích; ngược lại là 'by accident'.",
+   "example": "Write a test that publishes shipped before paid on purpose, and check the page still says shipped.",
+   "exampleVi": "Viết một test cố tình publish đã gửi trước đã thanh toán, rồi kiểm tra trang vẫn hiện đã gửi.",
    "collocations": [
     "do it on purpose",
-    "fail on purpose"
+    "by accident",
+    "deliberately"
+   ]
+  },
+  {
+   "w": "rely on",
+   "pos": "phrasal verb",
+   "ipa": "/rɪˈlaɪ ɑːn/",
+   "vi": "dựa vào",
+   "explain": "'Don't rely on timing' là đừng để test phụ thuộc vào việc canh thời gian, dễ gây flaky test.",
+   "example": "Don't rely on timing.",
+   "exampleVi": "Đừng dựa vào canh thời gian.",
+   "collocations": [
+    "rely on timing",
+    "rely on the order",
+    "rely heavily on"
    ]
   }
  ],

@@ -135,44 +135,31 @@
  ],
  "vocab": [
   {
-   "w": "sum up",
-   "pos": "phrasal verb",
-   "ipa": "/sʌm ʌp/",
-   "vi": "tóm tắt",
-   "explain": "Nói lại ngắn gọn những điểm chính.",
-   "example": "Let me sum up the options before we vote.",
-   "exampleVi": "Để mình tóm tắt các phương án trước khi mọi người bỏ phiếu.",
+   "w": "refused",
+   "pos": "verb",
+   "ipa": "/rɪˈfjuːzd/",
+   "vi": "từ chối (không chịu chạy)",
+   "explain": "'refuse to + động từ' nhấn mạnh việc nhất định không làm; dùng cho cả người lẫn phần mềm.",
+   "example": "Flyway refused to migrate because of a checksum mismatch on version thirty-seven.",
+   "exampleVi": "Flyway từ chối chạy migrate vì checksum mismatch ở version ba mươi bảy.",
    "collocations": [
-    "sum up the discussion",
-    "to sum up",
-    "sum it up"
+    "refuse to start",
+    "refuse a request",
+    "refuse the connection"
    ]
   },
   {
-   "w": "checksum mismatch",
-   "pos": "noun phrase",
-   "ipa": "/ˈtʃeksʌm ˈmɪsmætʃ/",
-   "vi": "checksum không khớp",
-   "explain": "Nội dung một file đã thay đổi nên giá trị kiểm tra không còn giống giá trị được lưu trước đó.",
-   "example": "The artifact upload failed with a checksum mismatch, so we downloaded it again.",
-   "exampleVi": "Lần upload artifact bị lỗi vì checksum không khớp, nên tụi mình tải lại.",
+   "w": "typo",
+   "pos": "noun",
+   "ipa": "/ˈtaɪpoʊ/",
+   "vi": "lỗi gõ phím, lỗi chính tả",
+   "explain": "Viết tắt của 'typographical error'; rất thường dùng trong review code và tài liệu.",
+   "example": "Someone had fixed a typo in a migration that was already applied.",
+   "exampleVi": "Có người đã sửa một lỗi chính tả trong một migration đã được áp dụng rồi.",
    "collocations": [
-    "checksum mismatch on",
-    "fail with a checksum mismatch",
-    "detect a checksum mismatch"
-   ]
-  },
-  {
-   "w": "already applied",
-   "pos": "adjective phrase",
-   "ipa": "/ɑːlˈredi əˈplaɪd/",
-   "vi": "đã được áp dụng",
-   "explain": "Ở đây là migration đã chạy trên database và được ghi vào bảng lịch sử.",
-   "example": "Flyway skips any script that is already applied to the target database.",
-   "exampleVi": "Flyway bỏ qua mọi script đã được áp dụng trên database đích.",
-   "collocations": [
-    "already applied migration",
-    "already applied to production"
+    "fix a typo",
+    "a small typo",
+    "a typo in the config"
    ]
   },
   {
@@ -180,81 +167,181 @@
    "pos": "verb",
    "ipa": "/klæʃ/",
    "vi": "xung đột, đụng nhau",
-   "explain": "Hai thứ trùng nhau hoặc mâu thuẫn, không thể cùng tồn tại.",
-   "example": "Our port numbers clash with another service on the same host.",
-   "exampleVi": "Số port của mình đụng với một service khác trên cùng host.",
+   "explain": "Hai thứ không thể cùng tồn tại (version, lịch họp, màu sắc); danh từ cùng dạng 'a clash'.",
+   "example": "Then two branches would almost never clash.",
+   "exampleVi": "Vậy thì hai branch gần như không bao giờ đụng nhau.",
    "collocations": [
-    "versions clash",
-    "clash with",
-    "a naming clash"
+    "names clash",
+    "a schedule clash",
+    "clash with"
    ]
   },
   {
-   "w": "fine by me",
-   "pos": "expression",
-   "ipa": "/faɪn baɪ miː/",
-   "vi": "tôi thấy ổn",
-   "explain": "Cách nói thân mật để đồng ý với đề xuất.",
-   "example": "If you want to move the demo to Thursday, that's fine by me.",
-   "exampleVi": "Nếu bạn muốn dời buổi demo sang thứ Năm thì mình thấy ổn.",
+   "w": "comfortable",
+   "pos": "adjective",
+   "ipa": "/ˈkʌmftərbəl/",
+   "vi": "yên tâm, thoải mái (với một quyết định)",
+   "explain": "'I'm not comfortable with…' là cách lịch sự để bày tỏ lo ngại; nghĩa gốc là dễ chịu, thoải mái.",
+   "example": "With six pods starting at once, I'm not comfortable.",
+   "exampleVi": "Với sáu pod khởi động cùng lúc, mình không yên tâm.",
    "collocations": [
-    "that's fine by me",
-    "fine by me if"
+    "not comfortable with",
+    "feel comfortable",
+    "a comfortable margin"
+   ]
+  },
+  {
+   "w": "halfway",
+   "pos": "adverb",
+   "ipa": "/ˌhæfˈweɪ/",
+   "vi": "giữa chừng",
+   "explain": "'halfway through something' là đang làm được một nửa thì bị gián đoạn.",
+   "example": "So Kubernetes restarts them halfway through a migration.",
+   "exampleVi": "Vậy là Kubernetes restart chúng ngay giữa lúc đang migrate.",
+   "collocations": [
+    "halfway through",
+    "meet halfway",
+    "fail halfway"
    ]
   },
   {
    "w": "rollout",
    "pos": "noun",
    "ipa": "/ˈroʊlaʊt/",
-   "vi": "quá trình triển khai dần",
-   "explain": "Quá trình đưa phiên bản mới lên từng pod hoặc từng nhóm người dùng.",
-   "example": "We paused the rollout when the error rate went up on the first two pods.",
-   "exampleVi": "Tụi mình tạm dừng triển khai khi tỷ lệ lỗi tăng trên hai pod đầu tiên.",
+   "vi": "rollout, quá trình triển khai dần",
+   "explain": "Thay pod cũ bằng pod mới từng phần; động từ 'roll out'. Đừng nhầm với 'rollback' (quay lại bản cũ).",
+   "example": "The opposite case matters more: old pods keep running against the new schema during the rollout.",
+   "exampleVi": "Trường hợp ngược lại mới quan trọng hơn: các pod cũ vẫn chạy trên schema mới trong suốt quá trình rollout.",
    "collocations": [
-    "during the rollout",
-    "pause the rollout",
-    "gradual rollout"
+    "a rolling update",
+    "roll out a feature",
+    "during the rollout"
+   ]
+  },
+  {
+   "w": "rejected",
+   "pos": "verb",
+   "ipa": "/rɪˈdʒektɪd/",
+   "vi": "từ chối, không chấp nhận",
+   "explain": "Dùng khi hệ thống hay người không chấp nhận input, đề xuất; trái nghĩa 'accept'.",
+   "example": "Last point: our tests run migrations against H2, which accepted syntax that Postgres rejected.",
+   "exampleVi": "Điểm cuối cùng: test của mình chạy migration trên H2, mà H2 lại chấp nhận một cú pháp Postgres từ chối.",
+   "collocations": [
+    "reject a request",
+    "a rejected PR",
+    "accept or reject"
+   ]
+  },
+  {
+   "w": "sum up",
+   "pos": "phrasal verb",
+   "ipa": "/sʌm ʌp/",
+   "vi": "tóm tắt",
+   "explain": "Kể lại ngắn gọn ý chính; 'to sum up' dùng để mở đầu phần kết luận.",
+   "example": "Phuong, can you sum up what happened?",
+   "exampleVi": "Phương, bạn tóm tắt lại chuyện gì đã xảy ra nhé?",
+   "collocations": [
+    "sum up the meeting",
+    "to sum up",
+    "summarize"
+   ]
+  },
+  {
+   "w": "checksum mismatch",
+   "pos": "collocation",
+   "ipa": "/ˈtʃeksʌm ˈmɪsmætʃ/",
+   "vi": "checksum mismatch, mã kiểm tra không khớp",
+   "explain": "Flyway lưu checksum của mỗi migration đã chạy; sửa file đó sau này sẽ làm checksum lệch.",
+   "example": "Flyway refused to migrate because of a checksum mismatch on version thirty-seven.",
+   "exampleVi": "Flyway từ chối chạy migrate vì checksum mismatch ở version ba mươi bảy.",
+   "collocations": [
+    "a checksum mismatch",
+    "a version mismatch",
+    "verify the checksum"
+   ]
+  },
+  {
+   "w": "brand new",
+   "pos": "collocation",
+   "ipa": "/ˌbrænd ˈnuː/",
+   "vi": "mới tinh",
+   "explain": "Nhấn mạnh hoàn toàn mới, chưa dùng; mạnh hơn 'new'.",
+   "example": "And it worked on their laptop, because their local database was brand new.",
+   "exampleVi": "Và trên laptop của người đó thì vẫn chạy được, vì database local của họ hoàn toàn mới tinh.",
+   "collocations": [
+    "brand new",
+    "a brand-new laptop",
+    "a fresh database"
+   ]
+  },
+  {
+   "w": "Fine by me",
+   "pos": "response",
+   "ipa": "/faɪn baɪ miː/",
+   "vi": "mình thấy ổn",
+   "explain": "Câu đồng ý thân mật, nghĩa giống 'Works for me', 'OK with me'.",
+   "example": "Fine by me.",
+   "exampleVi": "Mình thấy ổn.",
+   "collocations": [
+    "fine by me",
+    "works for me",
+    "OK with me"
    ]
   },
   {
    "w": "backward compatible",
-   "pos": "adjective phrase",
+   "pos": "collocation",
    "ipa": "/ˈbækwərd kəmˈpætəbəl/",
    "vi": "tương thích ngược",
-   "explain": "Thay đổi mới vẫn hoạt động được với phiên bản cũ của code hoặc client.",
-   "example": "The new API field is optional, so the change is backward compatible.",
-   "exampleVi": "Field API mới là tùy chọn, nên thay đổi này tương thích ngược.",
+   "explain": "Phiên bản mới vẫn chạy được với phiên bản cũ (code cũ, client cũ, schema cũ).",
+   "example": "So every migration has to be backward compatible with the previous release.",
+   "exampleVi": "Vậy mọi migration đều phải tương thích ngược với bản release trước.",
    "collocations": [
-    "stay backward compatible",
-    "backward compatible change",
-    "break backward compatibility"
-   ]
-  },
-  {
-   "w": "review checklist",
-   "pos": "noun phrase",
-   "ipa": "/rɪˈvjuː ˈtʃeklɪst/",
-   "vi": "danh sách kiểm tra khi review",
-   "explain": "Danh sách các điểm reviewer phải kiểm tra trước khi duyệt một pull request.",
-   "example": "Security headers are now part of our review checklist for every new endpoint.",
-   "exampleVi": "Security header giờ đã nằm trong danh sách kiểm tra review cho mọi endpoint mới.",
-   "collocations": [
-    "add to the review checklist",
-    "follow the review checklist"
+    "backward compatible",
+    "a breaking change",
+    "backward compatibility"
    ]
   },
   {
    "w": "worth it",
-   "pos": "adjective phrase",
-   "ipa": "/wɝːθ ɪt/",
-   "vi": "đáng công",
-   "explain": "Lợi ích lớn hơn chi phí bỏ ra.",
-   "example": "The migration took two sprints, but the faster builds made it worth it.",
-   "exampleVi": "Việc chuyển đổi mất hai sprint, nhưng build nhanh hơn khiến nó đáng công.",
+   "pos": "expression",
+   "ipa": "/wɜːrθ ɪt/",
+   "vi": "đáng công, đáng giá",
+   "explain": "Dùng sau khi cân nhắc chi phí và lợi ích; 'not worth it' là không đáng.",
+   "example": "I think it's worth it.",
+   "exampleVi": "Mình nghĩ đáng mà.",
    "collocations": [
-    "totally worth it",
-    "not worth it",
-    "worth it in the end"
+    "it's worth it",
+    "not worth the effort",
+    "worth a try"
+   ]
+  },
+  {
+   "w": "turn all this into",
+   "pos": "phrasal verb",
+   "ipa": "/tɜːrn ɔːl ðɪs ˈɪntuː/",
+   "vi": "gom tất cả thành (một văn bản)",
+   "explain": "'turn A into B' là biến A thành B; hay dùng khi nhờ chuyển nội dung họp thành tài liệu.",
+   "example": "Can you turn all this into a one-page guideline and share it in the channel by Friday?",
+   "exampleVi": "Bạn gom hết những điều này thành một guideline một trang rồi chia sẻ lên channel trước thứ Sáu được không?",
+   "collocations": [
+    "turn it into a doc",
+    "turn notes into tickets",
+    "turn into a habit"
+   ]
+  },
+  {
+   "w": "Will do",
+   "pos": "response",
+   "ipa": "/wɪl duː/",
+   "vi": "được, mình sẽ làm",
+   "explain": "Câu đáp ngắn khi nhận việc, thân mật và chuyên nghiệp.",
+   "example": "Will do.",
+   "exampleVi": "Được.",
+   "collocations": [
+    "will do",
+    "on it",
+    "sure thing"
    ]
   }
  ],

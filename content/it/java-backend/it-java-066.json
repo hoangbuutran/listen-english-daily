@@ -152,85 +152,99 @@
   {
    "w": "sawtooth",
    "pos": "noun",
-   "ipa": "/ˈsɑːtuːθ/",
+   "ipa": "/ˈsɔːtuːθ/",
    "vi": "hình răng cưa (trên biểu đồ)",
-   "explain": "Biểu đồ tăng giảm đều đặn theo chu kỳ, thường là dấu hiệu của một việc lặp lại theo thời gian.",
-   "example": "The heap graph shows a sawtooth, which is normal for a healthy JVM.",
-   "exampleVi": "Biểu đồ heap có hình răng cưa, điều này bình thường với một JVM khỏe mạnh.",
+   "explain": "Biểu đồ tăng vọt rồi hạ đều đặn theo chu kỳ; thường gợi ý có tác vụ lặp lại theo lịch (TTL, cron).",
+   "example": "It's a perfect sawtooth on the dashboard, and checkout latency spikes with it.",
+   "exampleVi": "Trên dashboard là một hình răng cưa hoàn hảo, và latency của checkout cũng tăng vọt theo.",
    "collocations": [
-    "a sawtooth pattern",
-    "perfect sawtooth",
-    "sawtooth on the graph"
-   ]
-  },
-  {
-   "w": "piles on",
-   "pos": "phrasal verb",
-   "ipa": "/paɪlz ɑːn/",
-   "vi": "dồn thêm vào",
-   "explain": "Thêm vào một tình huống vốn đã quá tải, làm nó tệ hơn.",
-   "example": "When the API slows down, every client retry piles on more load.",
-   "exampleVi": "Khi API chậm lại, mỗi lần client retry lại dồn thêm tải.",
-   "collocations": [
-    "piles on more load",
-    "everyone piles on",
-    "piles on top of"
+    "sawtooth pattern",
+    "sawtooth graph",
+    "periodic spikes"
    ]
   },
   {
    "w": "textbook",
    "pos": "adjective",
    "ipa": "/ˈtekstbʊk/",
-   "vi": "kinh điển, đúng như sách giáo khoa",
-   "explain": "Một ví dụ điển hình, giống hệt như mô tả trong tài liệu.",
-   "example": "That deadlock is a textbook example of locking rows in different orders.",
-   "exampleVi": "Cái deadlock đó là ví dụ kinh điển của việc khóa các dòng theo thứ tự khác nhau.",
+   "vi": "điển hình, đúng như sách giáo khoa",
+   "explain": "Dùng như tính từ: 'a textbook example/case' là ví dụ kinh điển, đúng y lý thuyết.",
+   "example": "It's a textbook cache stampede.",
+   "exampleVi": "Đúng là một ca cache stampede kinh điển.",
    "collocations": [
-    "a textbook case",
     "textbook example",
-    "textbook mistake"
+    "textbook case",
+    "by the book"
    ]
   },
   {
-   "w": "cache stampede",
-   "pos": "noun phrase",
-   "ipa": "/kæʃ stæmˈpiːd/",
-   "vi": "cache stampede, nhiều request cùng ập vào khi cache hết hạn",
-   "explain": "Khi một key được dùng nhiều hết hạn, rất nhiều request cùng lúc bị miss và cùng tính lại giá trị từ database.",
-   "example": "Adding random jitter to TTLs helps prevent a cache stampede.",
-   "exampleVi": "Thêm jitter ngẫu nhiên vào TTL giúp tránh cache stampede.",
+   "w": "steady",
+   "pos": "adjective",
+   "ipa": "/ˈstedi/",
+   "vi": "đều đặn, ổn định",
+   "explain": "Lượng không đổi theo thời gian, khác với đột biến (spike).",
+   "example": "There's a steady eight hundred requests a second for product IDs that don't exist.",
+   "exampleVi": "Có đều đặn tám trăm request mỗi giây cho những product ID không tồn tại.",
    "collocations": [
-    "prevent a cache stampede",
-    "cause a cache stampede",
-    "cache stampede protection"
+    "steady traffic",
+    "steady stream of requests",
+    "steady state"
    ]
   },
   {
-   "w": "cache penetration",
-   "pos": "noun phrase",
-   "ipa": "/kæʃ ˌpenəˈtreɪʃən/",
-   "vi": "cache penetration, request xuyên qua cache",
-   "explain": "Request cho dữ liệu không tồn tại nên không bao giờ có trong cache, lần nào cũng chạy xuống database.",
-   "example": "Caching empty results for a short time is a simple defense against cache penetration.",
-   "exampleVi": "Cache kết quả rỗng trong thời gian ngắn là cách phòng vệ đơn giản trước cache penetration.",
+   "w": "scraper",
+   "pos": "noun",
+   "ipa": "/ˈskreɪpər/",
+   "vi": "scraper, bot cào dữ liệu",
+   "explain": "Chương trình tự động lấy dữ liệu từ website/API; động từ 'scrape'.",
+   "example": "Sounds like the scraper we blocked last month, back with new IP addresses.",
+   "exampleVi": "Nghe giống con scraper mà tụi mình chặn tháng trước, giờ quay lại với địa chỉ IP mới.",
    "collocations": [
-    "prevent cache penetration",
-    "cache penetration attack",
-    "defend against cache penetration"
+    "block the scraper",
+    "web scraping",
+    "scrape the site"
    ]
   },
   {
-   "w": "distributed lock",
-   "pos": "noun phrase",
-   "ipa": "/dɪˈstrɪbjuːtɪd lɑːk/",
-   "vi": "khóa phân tán",
-   "explain": "Một cơ chế khóa dùng chung giữa nhiều instance, để chỉ một instance được làm một việc tại một thời điểm.",
-   "example": "A distributed lock must have an expiry, or a crashed pod can hold it forever.",
-   "exampleVi": "Distributed lock phải có thời gian hết hạn, nếu không một pod bị crash có thể giữ nó mãi.",
+   "w": "expires",
+   "pos": "verb",
+   "ipa": "/ɪkˈspaɪərz/",
+   "vi": "hết hạn",
+   "explain": "Key cache hết TTL thì bị xóa; cũng dùng cho token, mật khẩu, hợp đồng.",
+   "example": "So when it expires, every request misses at the same moment, and they all run the aggregation query.",
+   "exampleVi": "Vậy khi nó hết hạn, mọi request đều miss cùng một lúc, và tất cả đều chạy câu query tổng hợp.",
    "collocations": [
-    "take a distributed lock",
-    "release a distributed lock",
-    "distributed lock in Redis"
+    "the key expires",
+    "token expires",
+    "expire at the same time"
+   ]
+  },
+  {
+   "w": "refreshes",
+   "pos": "verb",
+   "ipa": "/rɪˈfreʃɪz/",
+   "vi": "làm mới (giá trị cache)",
+   "explain": "Nạp lại dữ liệu mới trước khi cái cũ hết hạn, để người đọc không bao giờ gặp miss.",
+   "example": "A scheduled job refreshes top deals every five minutes, well before the ten-minute TTL.",
+   "exampleVi": "Một job định kỳ làm mới top deals mỗi năm phút, trước hạn TTL mười phút khá xa.",
+   "collocations": [
+    "refresh the cache",
+    "refresh ahead",
+    "background refresh"
+   ]
+  },
+  {
+   "w": "junk",
+   "pos": "noun",
+   "ipa": "/dʒʌŋk/",
+   "vi": "rác, dữ liệu vô dụng",
+   "explain": "Từ thân mật cho thứ vô giá trị; 'junk mail' là thư rác.",
+   "example": "If we start caching nulls, won't random IDs fill Redis with junk?",
+   "exampleVi": "Nếu mình bắt đầu cache null, ID ngẫu nhiên có làm Redis đầy rác không?",
+   "collocations": [
+    "fill with junk",
+    "junk data",
+    "junk mail"
    ]
   },
   {
@@ -238,41 +252,125 @@
    "pos": "adjective",
    "ipa": "/ˌmælˈfɔːrmd/",
    "vi": "sai định dạng",
-   "explain": "Dữ liệu không theo đúng format quy định, nên có thể từ chối ngay.",
-   "example": "The parser rejects malformed dates before they reach the database.",
-   "exampleVi": "Parser từ chối các ngày sai định dạng trước khi chúng tới database.",
+   "explain": "Dữ liệu không đúng cấu trúc quy định; ngược lại là 'well-formed'.",
+   "example": "Reject malformed ones in the controller, and rate-limit that client at the gateway.",
+   "exampleVi": "Từ chối các ID sai format ngay ở controller, và rate-limit client đó ở gateway.",
    "collocations": [
     "malformed request",
-    "malformed input",
-    "reject malformed IDs"
+    "malformed JSON",
+    "well-formed"
    ]
   },
   {
-   "w": "rate-limit",
-   "pos": "verb",
-   "ipa": "/ˈreɪt ˌlɪmɪt/",
-   "vi": "giới hạn tần suất request",
-   "explain": "Chỉ cho phép một client gửi một số request nhất định trong một khoảng thời gian.",
-   "example": "We rate-limit the public search API to fifty requests a minute per key.",
-   "exampleVi": "Tụi mình giới hạn API tìm kiếm công khai ở năm mươi request mỗi phút cho mỗi key.",
+   "w": "piles on",
+   "pos": "phrasal verb",
+   "ipa": "/ˌpaɪlz ˈɑːn/",
+   "vi": "dồn vào, chồng thêm",
+   "explain": "Nhiều thứ cùng đổ vào một chỗ làm tình hình tệ hơn; 'pile on' cũng là hùa vào chỉ trích.",
+   "example": "Right, and that query takes two seconds, so every new request in those two seconds piles on too.",
+   "exampleVi": "Đúng, mà query đó mất hai giây, nên mọi request mới trong hai giây đó cũng dồn vào luôn.",
    "collocations": [
-    "rate-limit a client",
-    "rate-limit at the gateway",
-    "get rate-limited"
+    "pile on the load",
+    "requests pile on",
+    "pile up"
+   ]
+  },
+  {
+   "w": "cache stampede",
+   "pos": "collocation",
+   "ipa": "/ˈkæʃ stæmˌpiːd/",
+   "vi": "cache stampede, đám đông request ùa xuống DB khi key hết hạn",
+   "explain": "'Stampede' là đàn thú chạy tán loạn; khi key nóng hết hạn, mọi request cùng lúc đi tính lại giá trị.",
+   "example": "It's a textbook cache stampede.",
+   "exampleVi": "Đúng là một ca cache stampede kinh điển.",
+   "collocations": [
+    "thundering herd",
+    "prevent a stampede",
+    "dogpile effect"
+   ]
+  },
+  {
+   "w": "cache penetration",
+   "pos": "collocation",
+   "ipa": "/ˈkæʃ ˌpenəˈtreɪʃən/",
+   "vi": "cache penetration, request cho dữ liệu không tồn tại luôn xuyên qua cache",
+   "explain": "Vì không có giá trị để cache, mỗi request đều đi thẳng xuống database; hay do bot dùng ID ngẫu nhiên.",
+   "example": "That's cache penetration.",
+   "exampleVi": "Đó là cache penetration.",
+   "collocations": [
+    "cache null values",
+    "Bloom filter",
+    "cache miss"
+   ]
+  },
+  {
+   "w": "distributed lock",
+   "pos": "collocation",
+   "ipa": "/dɪˌstrɪbjətɪd ˈlɑːk/",
+   "vi": "distributed lock, khóa dùng chung giữa nhiều instance",
+   "explain": "Khóa đặt ở hệ thống ngoài (Redis, ZooKeeper) để chỉ một pod làm việc tại một thời điểm.",
+   "example": "We could take a distributed lock in Redis, a set with NX and an expiry, so only one pod rebuilds the value.",
+   "exampleVi": "Mình có thể dùng distributed lock trên Redis, một lệnh set với NX và thời gian hết hạn, để chỉ một pod dựng lại giá trị.",
+   "collocations": [
+    "take a lock",
+    "lock holder",
+    "lock expiry"
+   ]
+  },
+  {
+   "w": "the wrong tool",
+   "pos": "phrase",
+   "ipa": "/ðə ˌrɔːŋ ˈtuːl/",
+   "vi": "sai công cụ, không phù hợp",
+   "explain": "Một giải pháp không hợp với vấn đề; 'the right tool for the job' là ngược lại.",
+   "example": "Then null caching is the wrong tool on its own.",
+   "exampleVi": "Vậy riêng việc cache null là sai công cụ.",
+   "collocations": [
+    "the right tool for the job",
+    "wrong tool for the job",
+    "use the right tool"
+   ]
+  },
+  {
+   "w": "on its own",
+   "pos": "phrase",
+   "ipa": "/ɑːn ɪts ˈoʊn/",
+   "vi": "một mình nó, riêng nó",
+   "explain": "Nhấn mạnh một biện pháp nếu dùng đơn lẻ thì chưa đủ.",
+   "example": "Then null caching is the wrong tool on its own.",
+   "exampleVi": "Vậy riêng việc cache null là sai công cụ.",
+   "collocations": [
+    "not enough on its own",
+    "by itself",
+    "on my own"
+   ]
+  },
+  {
+   "w": "turns away",
+   "pos": "phrasal verb",
+   "ipa": "/ˌtɜːrnz əˈweɪ/",
+   "vi": "chặn, từ chối (cho vào)",
+   "explain": "Nghĩa gốc là không cho ai vào; Bloom filter không bao giờ chặn nhầm thứ đang tồn tại.",
+   "example": "It never turns away a real product; it just lets a few fake ones through.",
+   "exampleVi": "Nó không bao giờ chặn nhầm sản phẩm thật, chỉ để lọt một vài ID giả thôi.",
+   "collocations": [
+    "turn away requests",
+    "turn someone away",
+    "let through"
    ]
   },
   {
    "w": "in reserve",
    "pos": "phrase",
-   "ipa": "/ɪn rɪˈzɝːv/",
+   "ipa": "/ɪn rɪˈzɜːrv/",
    "vi": "để dành, dự phòng",
-   "explain": "Giữ lại một phương án để dùng sau nếu cần, chưa triển khai ngay.",
-   "example": "We keep two extra nodes in reserve for the holiday season.",
-   "exampleVi": "Tụi mình giữ hai node dự phòng cho mùa lễ.",
+   "explain": "'Keep X in reserve' là giữ lại để dùng khi cần, chưa làm ngay.",
+   "example": "Let's keep that in reserve.",
+   "exampleVi": "Cái đó để dự phòng đã.",
    "collocations": [
     "keep in reserve",
     "hold in reserve",
-    "a plan in reserve"
+    "plan B"
    ]
   }
  ],

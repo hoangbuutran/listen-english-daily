@@ -133,121 +133,227 @@
  ],
  "vocab": [
   {
-   "w": "code path",
-   "pos": "noun phrase",
-   "ipa": "/koʊd pæθ/",
-   "vi": "luồng code được thực thi",
-   "explain": "Chuỗi các method và nhánh xử lý mà một request đi qua.",
-   "example": "This error only happens on the code path for guest checkout.",
-   "exampleVi": "Lỗi này chỉ xảy ra trên luồng code của thanh toán không đăng nhập.",
+   "w": "asynchronous",
+   "pos": "adjective",
+   "ipa": "/eɪˈsɪŋkrənəs/",
+   "vi": "bất đồng bộ (async)",
+   "explain": "Gọi xong trả về ngay, kết quả đến sau; lỗi có thể xảy ra sau khi code chính đã chạy tiếp.",
+   "example": "The send is asynchronous, so when the brokers were unreachable for a few minutes on Thursday, the send timed out after the database commit, and we only logged the error.",
+   "exampleVi": "Lệnh send là bất đồng bộ, nên hôm thứ Năm khi broker không kết nối được trong vài phút, send bị timeout sau khi database đã commit, và mình chỉ ghi log lỗi thôi.",
    "collocations": [
-    "the happy code path",
-    "a rarely used code path"
+    "asynchronous call",
+    "async send",
+    "synchronous"
    ]
   },
   {
-   "w": "dual write",
-   "pos": "noun phrase",
-   "ipa": "/ˈduːəl raɪt/",
-   "vi": "ghi kép vào hai hệ thống",
-   "explain": "Ghi cùng một thay đổi vào hai hệ thống riêng biệt mà không có transaction chung, dễ gây lệch dữ liệu.",
-   "example": "Writing to the database and the cache separately is a dual write and can drift.",
-   "exampleVi": "Ghi riêng vào database và cache là ghi kép và có thể bị lệch dữ liệu.",
+   "w": "unreachable",
+   "pos": "adjective",
+   "ipa": "/ʌnˈriːtʃəbəl/",
+   "vi": "không kết nối tới được",
+   "explain": "Dùng cho server, broker, host không phản hồi qua mạng.",
+   "example": "The send is asynchronous, so when the brokers were unreachable for a few minutes on Thursday, the send timed out after the database commit, and we only logged the error.",
+   "exampleVi": "Lệnh send là bất đồng bộ, nên hôm thứ Năm khi broker không kết nối được trong vài phút, send bị timeout sau khi database đã commit, và mình chỉ ghi log lỗi thôi.",
    "collocations": [
-    "the dual write problem",
-    "avoid a dual write"
-   ]
-  },
-  {
-   "w": "the opposite",
-   "pos": "noun phrase",
-   "ipa": "/ðiː ˈɑːpəzɪt/",
-   "vi": "điều ngược lại",
-   "explain": "Trường hợp trái ngược với điều vừa nói.",
-   "example": "We expected fewer errors after the upgrade, but we saw the opposite.",
-   "exampleVi": "Tụi mình tưởng nâng cấp xong sẽ ít lỗi hơn, nhưng lại thấy điều ngược lại.",
-   "collocations": [
-    "exactly the opposite",
-    "the opposite happened"
+    "host unreachable",
+    "broker unreachable",
+    "become unreachable"
    ]
   },
   {
    "w": "atomic",
    "pos": "adjective",
    "ipa": "/əˈtɑːmɪk/",
-   "vi": "nguyên tử, không thể chia nhỏ",
-   "explain": "Một thao tác hoặc hoàn tất toàn bộ hoặc không có gì xảy ra.",
-   "example": "Renaming a file is atomic on most file systems.",
-   "exampleVi": "Đổi tên file là thao tác nguyên tử trên hầu hết các hệ thống file.",
+   "vi": "atomic, hoặc thành công hết hoặc không có gì",
+   "explain": "Chữ A trong ACID; một thao tác atomic không thể chỉ xong một nửa.",
+   "example": "So the event and the order need to be one atomic write.",
+   "exampleVi": "Vậy event và đơn hàng phải được ghi trong một thao tác atomic.",
    "collocations": [
-    "an atomic write",
+    "atomic write",
     "atomic operation",
-    "atomic update"
+    "atomicity"
+   ]
+  },
+  {
+   "w": "guaranteed",
+   "pos": "adjective",
+   "ipa": "/ˌɡerənˈtiːd/",
+   "vi": "chắc chắn, được đảm bảo",
+   "explain": "'Be guaranteed to + V' là chắc chắn sẽ; dùng khi nói về cam kết của hệ thống.",
+   "example": "If it commits, the event is guaranteed to be there, waiting.",
+   "exampleVi": "Nếu commit thì chắc chắn event nằm đó chờ sẵn.",
+   "collocations": [
+    "guaranteed to be there",
+    "guaranteed delivery",
+    "no guarantee"
+   ]
+  },
+  {
+   "w": "monitor",
+   "pos": "verb",
+   "ipa": "/ˈmɑːnɪtər/",
+   "vi": "theo dõi, giám sát",
+   "explain": "Theo dõi liên tục tình trạng hệ thống bằng metric, alert; cũng là danh từ 'màn hình'.",
+   "example": "Debezium adds another connector we have to monitor.",
+   "exampleVi": "Debezium lại thêm một connector mình phải theo dõi.",
+   "collocations": [
+    "monitor the connector",
+    "monitoring dashboard",
+    "monitor closely"
+   ]
+  },
+  {
+   "w": "latency",
+   "pos": "noun",
+   "ipa": "/ˈleɪtənsi/",
+   "vi": "độ trễ",
+   "explain": "Thời gian từ lúc gửi tới lúc nhận/xử lý xong; thường đo bằng p50, p99.",
+   "example": "Simpler at first, but polling adds latency and load on the orders database, and you need locking if two pods poll at once.",
+   "exampleVi": "Lúc đầu thì đơn giản hơn, nhưng polling tăng độ trễ và tải lên database đơn hàng, và phải khóa nếu hai pod cùng poll một lúc.",
+   "collocations": [
+    "add latency",
+    "low latency",
+    "p99 latency"
+   ]
+  },
+  {
+   "w": "nightly",
+   "pos": "adjective",
+   "ipa": "/ˈnaɪtli/",
+   "vi": "chạy hằng đêm",
+   "explain": "Dùng cho job, build chạy tự động mỗi đêm (nightly build, nightly job).",
+   "example": "Debezium reads from the log, not the table, so a nightly job can delete old rows.",
+   "exampleVi": "Debezium đọc từ log chứ không phải từ bảng, nên một job hằng đêm có thể xóa các dòng cũ.",
+   "collocations": [
+    "nightly job",
+    "nightly build",
+    "nightly cleanup"
+   ]
+  },
+  {
+   "w": "code path",
+   "pos": "collocation",
+   "ipa": "/ˈkoʊd pæθ/",
+   "vi": "luồng code (đường đi qua code)",
+   "explain": "Chuỗi hàm/nhánh mà một request đi qua; 'hot path' là luồng chạy nhiều nhất.",
+   "example": "And the code path is one transactional method that saves the order and then calls the Kafka template?",
+   "exampleVi": "Và luồng code là một method có transaction, lưu đơn hàng rồi gọi Kafka template đúng không?",
+   "collocations": [
+    "hot path",
+    "error path",
+    "code path coverage"
+   ]
+  },
+  {
+   "w": "dual write",
+   "pos": "collocation",
+   "ipa": "/ˌduːəl ˈraɪt/",
+   "vi": "dual write, ghi vào hai hệ thống riêng rẽ",
+   "explain": "Ghi DB rồi gửi message mà không có transaction chung, nên một bên có thể thành công còn bên kia thất bại.",
+   "example": "That's the classic dual write.",
+   "exampleVi": "Đó là lỗi dual write kinh điển.",
+   "collocations": [
+    "dual write problem",
+    "avoid dual writes",
+    "outbox pattern"
+   ]
+  },
+  {
+   "w": "the opposite",
+   "pos": "phrase",
+   "ipa": "/ði ˈɑːpəzɪt/",
+   "vi": "trường hợp ngược lại",
+   "explain": "Dùng như danh từ để chỉ điều trái ngược với điều vừa nói.",
+   "example": "The opposite too.",
+   "exampleVi": "Có cả trường hợp ngược lại ạ.",
+   "collocations": [
+    "quite the opposite",
+    "the exact opposite",
+    "the opposite case"
+   ]
+  },
+  {
+   "w": "outbox pattern",
+   "pos": "collocation",
+   "ipa": "/ˈaʊtbɑːks ˌpætərn/",
+   "vi": "outbox pattern, mẫu ghi event qua bảng outbox",
+   "explain": "Ghi event vào bảng outbox cùng transaction với dữ liệu, rồi một thành phần khác publish lên broker.",
+   "example": "Have you looked at the outbox pattern?",
+   "exampleVi": "Em đã tìm hiểu outbox pattern chưa?",
+   "collocations": [
+    "outbox table",
+    "transactional outbox",
+    "outbox router"
    ]
   },
   {
    "w": "lean towards",
    "pos": "phrasal verb",
-   "ipa": "/liːn təˈwɔːrdz/",
-   "vi": "nghiêng về",
-   "explain": "Có xu hướng chọn một phương án nhưng chưa quyết định hẳn.",
-   "example": "I lean towards Postgres for this, but let's hear the other options.",
-   "exampleVi": "Mình nghiêng về Postgres cho việc này, nhưng nghe thêm các phương án khác đã.",
+   "ipa": "/ˈliːn təˌwɔːrdz/",
+   "vi": "nghiêng về (phương án)",
+   "explain": "Đưa ra ý thích nhẹ nhàng, chưa phải quyết định cuối; người Mỹ hay nói 'lean toward'.",
+   "example": "I'd lean towards that.",
+   "exampleVi": "Chị nghiêng về cách đó.",
    "collocations": [
-    "lean towards an option",
-    "lean towards yes"
+    "lean towards option B",
+    "I'm leaning towards",
+    "lean toward"
    ]
   },
   {
    "w": "reason about",
    "pos": "phrasal verb",
-   "ipa": "/ˈriːzən əˈbaʊt/",
-   "vi": "suy luận, hiểu rõ cách hoạt động",
-   "explain": "Có thể suy nghĩ và dự đoán chính xác hệ thống sẽ hành xử thế nào.",
-   "example": "Immutable objects are much easier to reason about in concurrent code.",
-   "exampleVi": "Đối tượng immutable dễ suy luận hơn nhiều trong code chạy đồng thời.",
+   "ipa": "/ˈriːzən əˌbaʊt/",
+   "vi": "hiểu và suy luận về (cách hệ thống chạy)",
+   "explain": "'Easy to reason about' là dễ nắm hành vi, dễ đoán kết quả; rất hay gặp khi bàn thiết kế.",
+   "example": "Wouldn't a poller be simpler to reason about, though?",
+   "exampleVi": "Nhưng polling chẳng phải dễ hiểu và dễ kiểm soát hơn sao chị?",
    "collocations": [
     "easy to reason about",
-    "hard to reason about"
+    "hard to reason about",
+    "reason about the code"
    ]
   },
   {
    "w": "operational cost",
-   "pos": "noun phrase",
-   "ipa": "/ˌɑːpəˈreɪʃənəl kɔːst/",
+   "pos": "collocation",
+   "ipa": "/ˌɑːpəˈreɪʃənəl ˈkɔːst/",
    "vi": "chi phí vận hành",
-   "explain": "Công sức và tiền bạc để chạy, theo dõi và bảo trì một hệ thống.",
-   "example": "A second database adds operational cost: backups, upgrades and on-call.",
-   "exampleVi": "Thêm một database nữa làm tăng chi phí vận hành: backup, nâng cấp và trực sự cố.",
+   "explain": "Công sức theo dõi, bảo trì, xử lý sự cố một thành phần, không chỉ tiền.",
+   "example": "We already run Debezium for the search index, so most of the operational cost is already paid.",
+   "exampleVi": "Mình đã chạy Debezium cho search index rồi, nên phần lớn chi phí vận hành coi như đã trả.",
    "collocations": [
-    "high operational cost",
-    "reduce operational cost"
+    "operational overhead",
+    "reduce operational cost",
+    "ops burden"
    ]
   },
   {
    "w": "raise it with",
-   "pos": "verb phrase",
-   "ipa": "/reɪz ɪt wɪð/",
-   "vi": "nêu vấn đề với ai",
-   "explain": "Đưa một vấn đề ra để trao đổi với người hoặc nhóm liên quan.",
-   "example": "If the deadline looks risky, raise it with the product owner early.",
-   "exampleVi": "Nếu deadline có vẻ rủi ro, hãy nêu với product owner sớm.",
+   "pos": "phrase",
+   "ipa": "/ˈreɪz ɪt wɪð/",
+   "vi": "nêu chuyện này với (ai)",
+   "explain": "'Raise an issue with someone' là đưa vấn đề ra để người đó xử lý hoặc bàn.",
+   "example": "I'll raise it with their team.",
+   "exampleVi": "Em sẽ nêu với team họ.",
    "collocations": [
-    "raise it with the team",
-    "raise a concern"
+    "raise a concern",
+    "raise it in stand-up",
+    "bring it up with"
    ]
   },
   {
    "w": "by hand",
-   "pos": "adverb phrase",
-   "ipa": "/baɪ hænd/",
-   "vi": "làm thủ công",
-   "explain": "Làm bằng tay thay vì dùng công cụ tự động.",
-   "example": "We fixed the three broken records by hand and added a test.",
-   "exampleVi": "Tụi mình sửa thủ công ba bản ghi hỏng và thêm một test.",
+   "pos": "phrase",
+   "ipa": "/baɪ ˈhænd/",
+   "vi": "bằng tay, thủ công",
+   "explain": "Làm không qua tự động hóa; thường cho việc sửa dữ liệu một lần.",
+   "example": "And republish the thirty-seven missing events by hand once billing can handle duplicates.",
+   "exampleVi": "Và publish lại ba mươi bảy event bị mất bằng tay khi billing đã xử lý được trùng lặp.",
    "collocations": [
     "fix it by hand",
-    "do it by hand"
+    "do it by hand",
+    "manually"
    ]
   }
  ],

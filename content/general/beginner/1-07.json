@@ -92,59 +92,127 @@
  ],
  "vocab": [
   {
-   "w": "What's the weather like",
-   "pos": "phrase",
-   "ipa": "/ˌwʌts ðə ˈweðər laɪk/",
-   "vi": "Thời tiết thế nào",
-   "explain": "Câu hỏi phổ biến nhất về thời tiết.",
-   "example": "I'm going to Da Lat. What's the weather like there?",
-   "exampleVi": "Mình sắp đi Đà Lạt. Thời tiết ở đó thế nào?",
+   "w": "sunny",
+   "pos": "adjective",
+   "ipa": "/ˈsʌni/",
+   "vi": "nắng, có nắng",
+   "explain": "Tính từ thời tiết tạo từ danh từ + y: sun → sunny, rain → rainy, cloud → cloudy.",
+   "example": "It's sunny and hot, Rachel.",
+   "exampleVi": "Trời nắng và nóng, Rachel.",
    "collocations": [
-    "What's the weather like today?",
-    "What's it like outside?",
-    "nice weather"
+    "a sunny day",
+    "sunny weather",
+    "sunny and hot"
    ]
   },
   {
-   "w": "changes a lot",
-   "pos": "phrase",
-   "ipa": "/ˈtʃeɪndʒɪz ə ˈlɑːt/",
-   "vi": "thay đổi nhiều",
-   "explain": "Nói về thứ gì đó hay thay đổi, không ổn định.",
-   "example": "This city changes a lot every year.",
-   "exampleVi": "Thành phố này mỗi năm thay đổi nhiều lắm.",
+   "w": "rainy",
+   "pos": "adjective",
+   "ipa": "/ˈreɪni/",
+   "vi": "có mưa, mưa nhiều",
+   "explain": "Mô tả thời tiết hay mùa có mưa: a rainy day, the rainy season.",
+   "example": "Yesterday it was cold and rainy.",
+   "exampleVi": "Hôm qua trời lạnh và có mưa.",
    "collocations": [
-    "changes a lot",
+    "a rainy day",
+    "the rainy season",
+    "cold and rainy"
+   ]
+  },
+  {
+   "w": "change",
+   "pos": "verb",
+   "ipa": "/tʃeɪndʒ/",
+   "vi": "thay đổi",
+   "explain": "Ở đây là nội động từ (tự thay đổi); \"change\" còn là danh từ \"tiền thối lại\".",
+   "example": "Yes, the weather changes a lot here.",
+   "exampleVi": "Ừ, thời tiết ở đây thay đổi nhiều lắm.",
+   "collocations": [
+    "change a lot",
     "change quickly",
-    "a big change"
+    "change your mind"
+   ]
+  },
+  {
+   "w": "forecast",
+   "pos": "noun",
+   "ipa": "/ˈfɔːrkæst/",
+   "vi": "bản dự báo (thời tiết)",
+   "explain": "Thường nói \"the weather forecast\"; \"the forecast says…\" là theo dự báo thì…",
+   "example": "The forecast says it will be cloudy and rainy.",
+   "exampleVi": "Dự báo nói trời sẽ nhiều mây và có mưa.",
+   "collocations": [
+    "weather forecast",
+    "the forecast says",
+    "check the forecast"
+   ]
+  },
+  {
+   "w": "cloudy",
+   "pos": "adjective",
+   "ipa": "/ˈklaʊdi/",
+   "vi": "nhiều mây, âm u",
+   "explain": "Trời có nhiều mây, thường báo hiệu có thể mưa.",
+   "example": "The forecast says it will be cloudy and rainy.",
+   "exampleVi": "Dự báo nói trời sẽ nhiều mây và có mưa.",
+   "collocations": [
+    "a cloudy day",
+    "cloudy and cool",
+    "partly cloudy"
+   ]
+  },
+  {
+   "w": "perfect",
+   "pos": "adjective",
+   "ipa": "/ˈpɜːrfɪkt/",
+   "vi": "hoàn hảo, rất lý tưởng",
+   "explain": "\"Perfect for + việc gì\" nghĩa là rất hợp cho việc đó.",
+   "example": "It's perfect for the beach.",
+   "exampleVi": "Đi biển thì tuyệt.",
+   "collocations": [
+    "perfect for the beach",
+    "perfect weather",
+    "a perfect day"
+   ]
+  },
+  {
+   "w": "sweating",
+   "pos": "verb",
+   "ipa": "/ˈswetɪŋ/",
+   "vi": "đổ mồ hôi",
+   "explain": "Động từ \"sweat\" đọc /swet/ (không phải /swiːt/); danh từ cũng là \"sweat\".",
+   "example": "I'm already sweating!",
+   "exampleVi": "Mình đổ mồ hôi rồi đây này!",
+   "collocations": [
+    "sweat a lot",
+    "start sweating",
+    "no sweat"
+   ]
+  },
+  {
+   "w": "What's the weather like",
+   "pos": "sentence pattern",
+   "ipa": "/wʌts ðə ˈweðər laɪk/",
+   "vi": "thời tiết thế nào",
+   "explain": "\"What's … like?\" hỏi đặc điểm, tính chất của cái gì, không liên quan nghĩa \"thích\".",
+   "example": "What's the weather like today, Sam?",
+   "exampleVi": "Hôm nay thời tiết thế nào, Sam?",
+   "collocations": [
+    "What's it like?",
+    "How's the weather?"
    ]
   },
   {
    "w": "I think so",
-   "pos": "phrase",
+   "pos": "response",
    "ipa": "/aɪ ˈθɪŋk soʊ/",
-   "vi": "Mình nghĩ là vậy",
-   "explain": "Câu trả lời 'có' nhưng không chắc chắn hoàn toàn.",
-   "example": "Is the shop open now? — I think so.",
-   "exampleVi": "Giờ cửa hàng mở chưa? — Mình nghĩ là mở rồi.",
+   "vi": "mình nghĩ là có, chắc vậy",
+   "explain": "Trả lời đồng ý nhưng không chắc chắn hoàn toàn; phủ định là \"I don't think so\".",
+   "example": "I think so.",
+   "exampleVi": "Mình nghĩ là có.",
    "collocations": [
-    "I think so",
     "I don't think so",
     "I hope so"
-   ]
-  },
-  {
-   "w": "The forecast says",
-   "pos": "phrase",
-   "ipa": "/ðə ˈfɔːrkæst ˌsez/",
-   "vi": "Dự báo nói",
-   "explain": "Dùng để dẫn thông tin từ bản tin dự báo thời tiết.",
-   "example": "The forecast says it will be sunny all week.",
-   "exampleVi": "Dự báo nói cả tuần trời sẽ nắng.",
-   "collocations": [
-    "the weather forecast",
-    "the forecast says",
-    "check the forecast"
    ]
   },
   {
@@ -152,55 +220,52 @@
    "pos": "phrase",
    "ipa": "/ə ˈbɪt tuː ˈhɑːt/",
    "vi": "hơi nóng quá",
-   "explain": "'a bit too + tính từ' để phàn nàn nhẹ nhàng, lịch sự.",
-   "example": "This soup is a bit too hot. Let's wait.",
-   "exampleVi": "Súp này hơi nóng quá. Chờ chút đã.",
+   "explain": "\"A bit\" làm nhẹ lời phàn nàn; \"too\" nghĩa là quá mức, không dễ chịu.",
+   "example": "I think it's a bit too hot for me.",
+   "exampleVi": "Mình thấy hơi nóng quá.",
    "collocations": [
-    "a bit too hot",
     "a bit too cold",
+    "a bit tired",
     "too hot for me"
    ]
   },
   {
    "w": "not that bad",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˌnɑːt ˈðæt ˈbæd/",
    "vi": "đâu đến nỗi tệ",
-   "explain": "Nói rằng điều gì đó không tệ như người kia nghĩ.",
-   "example": "The test was not that bad. I finished early.",
-   "exampleVi": "Bài kiểm tra đâu đến nỗi tệ. Mình làm xong sớm.",
+   "explain": "Dùng để phản bác nhẹ khi người kia phóng đại điều gì đó.",
+   "example": "It's not that bad!",
+   "exampleVi": "Đâu đến nỗi tệ vậy!",
    "collocations": [
-    "It's not that bad",
-    "not that hard",
-    "not that far"
+    "not that hot",
+    "not so bad"
    ]
   },
   {
    "w": "Not really",
-   "pos": "phrase",
-   "ipa": "/ˌnɑːt ˈrɪli/",
-   "vi": "Không hẳn",
-   "explain": "Câu trả lời 'không' nhẹ nhàng, lịch sự.",
-   "example": "Are you hungry? — Not really. I had a big lunch.",
-   "exampleVi": "Bạn đói không? — Không hẳn. Mình ăn trưa no rồi.",
+   "pos": "response",
+   "ipa": "/ˌnɑːt ˈriːəli/",
+   "vi": "không hẳn",
+   "explain": "Cách nói \"không\" nhẹ nhàng, lịch sự hơn \"No\".",
+   "example": "Not really.",
+   "exampleVi": "Không hẳn.",
    "collocations": [
-    "Not really",
-    "not really hungry",
-    "Yes, really"
+    "not really, no",
+    "not exactly"
    ]
   },
   {
    "w": "Let's go and get",
-   "pos": "phrase",
-   "ipa": "/ˌlets ˌɡoʊ ən ˈɡet/",
-   "vi": "Mình đi mua/ăn … đi",
-   "explain": "Câu rủ rê thân mật: 'Let's go and get + món ăn/đồ uống'.",
-   "example": "I'm so thirsty. Let's go and get a cold drink.",
-   "exampleVi": "Mình khát quá. Đi mua đồ uống lạnh đi.",
+   "pos": "sentence pattern",
+   "ipa": "/lets ˈɡoʊ ən ˈɡet/",
+   "vi": "mình đi mua/ăn … đi",
+   "explain": "Rủ ai cùng đi lấy hoặc mua thứ gì; \"get\" ở đây là mua, lấy.",
+   "example": "Let's go and get some ice cream!",
+   "exampleVi": "Tụi mình đi ăn kem đi!",
    "collocations": [
-    "Let's go and get coffee",
-    "go and get lunch",
-    "Let's get some food"
+    "let's go and get coffee",
+    "let's get some food"
    ]
   }
  ],

@@ -142,133 +142,227 @@
  ],
  "vocab": [
   {
-   "w": "for this round I'd like you to",
-   "pos": "sentence pattern",
-   "ipa": "/fɔːr ðɪs raʊnd aɪd laɪk ju tə/",
-   "vi": "ở vòng này tôi muốn bạn…",
-   "explain": "Câu mở đầu quen thuộc của người phỏng vấn khi giao đề bài.",
-   "example": "For this round I'd like you to walk me through a project you're proud of.",
-   "exampleVi": "Ở vòng này chị muốn em kể chi tiết về một dự án em tự hào.",
+   "w": "round",
+   "pos": "noun",
+   "ipa": "/raʊnd/",
+   "vi": "vòng (phỏng vấn)",
+   "explain": "Một vòng trong quá trình phỏng vấn hay thi đấu; nghĩa khác là lượt, đợt.",
+   "example": "Okay Khoa, for this round I'd like you to design a scheduler for appointment reminders.",
+   "exampleVi": "Được rồi Khoa, ở vòng này chị muốn em thiết kế một bộ lập lịch gửi nhắc lịch hẹn.",
    "collocations": [
-    "this round is about",
-    "for the next round"
+    "interview round",
+    "the final round",
+    "a round of feedback"
    ]
   },
   {
-   "w": "Before I draw anything",
-   "pos": "sentence pattern",
-   "ipa": "/bɪˈfɔːr aɪ drɑː ˈeniθɪŋ/",
-   "vi": "trước khi vẽ gì",
-   "explain": "Ứng viên xin hỏi làm rõ yêu cầu trước khi phác thảo kiến trúc.",
-   "example": "Before I draw anything, can I ask who the main users are?",
-   "exampleVi": "Trước khi vẽ gì, em hỏi người dùng chính là ai được không ạ?",
+   "w": "reminder",
+   "pos": "noun",
+   "ipa": "/rɪˈmaɪndər/",
+   "vi": "tin nhắc, lời nhắc",
+   "explain": "Tin nhắn hay thông báo nhắc người dùng một việc sắp tới; động từ là \"remind\".",
+   "example": "Okay Khoa, for this round I'd like you to design a scheduler for appointment reminders.",
+   "exampleVi": "Được rồi Khoa, ở vòng này chị muốn em thiết kế một bộ lập lịch gửi nhắc lịch hẹn.",
    "collocations": [
-    "before I start",
-    "a few clarifying questions"
+    "send a reminder",
+    "appointment reminder",
+    "a friendly reminder"
    ]
   },
   {
-   "w": "how much traffic are we talking about",
-   "pos": "sentence pattern",
-   "ipa": "/haʊ mʌtʃ ˈtræfɪk ɑːr wi ˈtɑːkɪŋ əˈbaʊt/",
-   "vi": "lưu lượng khoảng bao nhiêu",
-   "explain": "Hỏi quy mô hệ thống để chọn thiết kế phù hợp.",
-   "example": "Before we pick a database, how much traffic are we talking about?",
-   "exampleVi": "Trước khi chọn database, lưu lượng khoảng bao nhiêu vậy?",
+   "w": "brutal",
+   "pos": "adjective",
+   "ipa": "/ˈbruːtəl/",
+   "vi": "cực kỳ căng, khắc nghiệt",
+   "explain": "Nghĩa gốc là tàn bạo; trong văn nói là rất nặng nề, rất khó khăn (tải, deadline).",
+   "example": "About five million reminders a day, but most visits start on the hour, so nine o'clock is brutal.",
+   "exampleVi": "Khoảng năm triệu tin nhắc mỗi ngày, nhưng phần lớn lịch khám bắt đầu vào giờ chẵn, nên lúc chín giờ là cực kỳ căng.",
    "collocations": [
-    "how much data are we talking about",
-    "ballpark figure"
-   ]
-  },
-  {
-   "w": "Is it acceptable if",
-   "pos": "sentence pattern",
-   "ipa": "/ɪz ɪt əkˈseptəbəl ɪf/",
-   "vi": "có chấp nhận được không nếu…",
-   "explain": "Hỏi giới hạn yêu cầu để biết có thể đánh đổi đến đâu.",
-   "example": "Is it acceptable if the dashboard is a few minutes behind?",
-   "exampleVi": "Dashboard chậm vài phút so với thực tế thì có chấp nhận được không?",
-   "collocations": [
-    "acceptable trade-off",
-    "is it okay if"
+    "a brutal deadline",
+    "brutal load",
+    "brutally honest"
    ]
   },
   {
    "w": "survivable",
    "pos": "adjective",
    "ipa": "/sərˈvaɪvəbəl/",
-   "vi": "chấp nhận được, chịu được",
-   "explain": "Một lỗi khó chịu nhưng không gây hậu quả nghiêm trọng.",
-   "example": "Losing the cache is painful but survivable; losing orders is not.",
-   "exampleVi": "Mất cache thì đau nhưng chịu được; mất đơn hàng thì không.",
+   "vi": "chấp nhận được, vẫn sống được",
+   "explain": "Không hay ho nhưng không gây hậu quả nghiêm trọng.",
+   "example": "Twice is annoying, but survivable.",
+   "exampleVi": "Hai lần thì phiền, nhưng chấp nhận được.",
    "collocations": [
     "annoying but survivable",
-    "a survivable failure"
+    "a survivable failure",
+    "survive"
    ]
   },
   {
-   "w": "SKIP LOCKED",
-   "pos": "SQL clause",
-   "ipa": "/skɪp lɑːkt/",
-   "vi": "bỏ qua các dòng đang bị khóa",
-   "explain": "Mệnh đề của Postgres giúp nhiều worker lấy việc từ một bảng dạng hàng đợi mà không chặn nhau.",
-   "example": "With SKIP LOCKED, ten workers can drain the queue table in parallel.",
-   "exampleVi": "Với SKIP LOCKED, mười worker có thể xử lý bảng hàng đợi song song.",
+   "w": "weakness",
+   "pos": "noun",
+   "ipa": "/ˈwiːknəs/",
+   "vi": "điểm yếu",
+   "explain": "Chỗ dễ hỏng hoặc kém của thiết kế; câu hỏi phỏng vấn kinh điển: \"What are your weaknesses?\".",
+   "example": "Any weakness there?",
+   "exampleVi": "Có điểm yếu nào không?",
    "collocations": [
-    "for update skip locked",
-    "a queue-like table"
+    "a design weakness",
+    "strengths and weaknesses",
+    "a known weakness"
+   ]
+  },
+  {
+   "w": "shrink",
+   "pos": "verb",
+   "ipa": "/ʃrɪŋk/",
+   "vi": "thu hẹp, co lại",
+   "explain": "Làm nhỏ đi; quá khứ là \"shrank\", phân từ \"shrunk\".",
+   "example": "A sent table with the job ID as a unique key, checked right before calling the SMS provider, shrinks the window to milliseconds.",
+   "exampleVi": "Một bảng sent với job ID là unique key, kiểm tra ngay trước khi gọi bên SMS, sẽ thu hẹp khoảng hở xuống còn vài mili giây.",
+   "collocations": [
+    "shrink the window",
+    "shrink the pool",
+    "a shrinking market"
+   ]
+  },
+  {
+   "w": "stale",
+   "pos": "adjective",
+   "ipa": "/steɪl/",
+   "vi": "lỗi thời, cũ (dữ liệu)",
+   "explain": "Dữ liệu không còn đúng vì nguồn đã thay đổi; nghĩa gốc là bánh mì bị cũ, ôi.",
+   "example": "Before sending, the worker re-reads the appointment, so a stale reminder is skipped.",
+   "exampleVi": "Trước khi gửi, worker đọc lại lịch hẹn, nên tin nhắc đã lỗi thời sẽ bị bỏ qua.",
+   "collocations": [
+    "stale data",
+    "stale cache",
+    "stale read"
+   ]
+  },
+  {
+   "w": "jitter",
+   "pos": "noun",
+   "ipa": "/ˈdʒɪtər/",
+   "vi": "jitter (độ lệch ngẫu nhiên)",
+   "explain": "Thêm một khoảng thời gian ngẫu nhiên để các tác vụ không cùng chạy một lúc; nghĩa khác là độ dao động trong mạng.",
+   "example": "I'd send hour reminders up to ten minutes early, spread with jitter.",
+   "exampleVi": "Em sẽ gửi tin nhắc trước một tiếng sớm hơn tối đa mười phút, rải ra bằng jitter.",
+   "collocations": [
+    "add jitter",
+    "random jitter",
+    "backoff with jitter"
+   ]
+  },
+  {
+   "w": "on the hour",
+   "pos": "phrase",
+   "ipa": "/ɑːn ði ˈaʊər/",
+   "vi": "vào giờ chẵn",
+   "explain": "Đúng phút 00 của mỗi giờ (9:00, 10:00); \"every hour on the hour\" là mỗi giờ đúng giờ chẵn.",
+   "example": "About five million reminders a day, but most visits start on the hour, so nine o'clock is brutal.",
+   "exampleVi": "Khoảng năm triệu tin nhắc mỗi ngày, nhưng phần lớn lịch khám bắt đầu vào giờ chẵn, nên lúc chín giờ là cực kỳ căng.",
+   "collocations": [
+    "every hour on the hour",
+    "on the half hour",
+    "on time"
+   ]
+  },
+  {
+   "w": "how much traffic are we talking about",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ mʌtʃ ˈtræfɪk ɑːr wi ˈtɔːkɪŋ əˈbaʊt/",
+   "vi": "lưu lượng khoảng bao nhiêu",
+   "explain": "Mẫu \"how much/many ... are we talking about?\" dùng để hỏi quy mô; rất nên hỏi ở đầu phỏng vấn system design.",
+   "example": "And roughly how much traffic are we talking about?",
+   "exampleVi": "Và lưu lượng khoảng bao nhiêu chị?",
+   "collocations": [
+    "how many users are we talking about?",
+    "what scale are we talking about?",
+    "ballpark figure"
+   ]
+  },
+  {
+   "w": "once in a while",
+   "pos": "phrase",
+   "ipa": "/wʌns ɪn ə waɪl/",
+   "vi": "thỉnh thoảng",
+   "explain": "Không thường xuyên, chỉ đôi khi; gần nghĩa \"occasionally\".",
+   "example": "Or, once in a while, twice?",
+   "exampleVi": "Hoặc thỉnh thoảng tới hai lần?",
+   "collocations": [
+    "every once in a while",
+    "now and then",
+    "occasionally"
+   ]
+  },
+  {
+   "w": "is it acceptable if",
+   "pos": "sentence pattern",
+   "ipa": "/ɪz ɪt əkˈseptəbəl ɪf/",
+   "vi": "có chấp nhận được không nếu",
+   "explain": "Mẫu câu hỏi để làm rõ yêu cầu và giới hạn chấp nhận được trước khi thiết kế.",
+   "example": "Is it acceptable if a reminder arrives a minute late?",
+   "exampleVi": "Nếu tin nhắc tới trễ một phút thì có chấp nhận được không ạ?",
+   "collocations": [
+    "is it okay if",
+    "would it be acceptable to",
+    "is that acceptable?"
+   ]
+  },
+  {
+   "w": "end up",
+   "pos": "phrasal verb",
+   "ipa": "/end ˈʌp/",
+   "vi": "rốt cuộc phải, cuối cùng lại",
+   "explain": "\"End up + V-ing\" là kết cục phải làm điều mình không định từ đầu.",
+   "example": "Kafka has no per-message delay, so I'd end up building timers around it.",
+   "exampleVi": "Kafka không có độ trễ cho từng message, nên rốt cuộc em sẽ phải tự dựng timer xung quanh nó.",
+   "collocations": [
+    "end up doing",
+    "end up with",
+    "end up in production"
+   ]
+  },
+  {
+   "w": "pick up",
+   "pos": "phrasal verb",
+   "ipa": "/pɪk ˈʌp/",
+   "vi": "nhận lấy (việc để xử lý)",
+   "explain": "Worker hay người nhận việc để làm; nghĩa khác là đón ai, nhấc máy, học lỏm.",
+   "example": "How do several workers pick up jobs without grabbing the same one?",
+   "exampleVi": "Vậy nhiều worker lấy job thế nào mà không giành cùng một job?",
+   "collocations": [
+    "pick up a job",
+    "pick up a ticket",
+    "pick up where we left off"
    ]
   },
   {
    "w": "at least once",
-   "pos": "adverb phrase",
-   "ipa": "/æt liːst wʌns/",
-   "vi": "ít nhất một lần (có thể bị lặp)",
-   "explain": "Cam kết xử lý: không mất việc, nhưng một việc có thể chạy hơn một lần.",
-   "example": "Our consumer is at least once, so the handler must be safe to repeat.",
-   "exampleVi": "Consumer của mình là at least once, nên handler phải chạy lặp lại được an toàn.",
+   "pos": "collocation",
+   "ipa": "/ət liːst wʌns/",
+   "vi": "at least once (xử lý ít nhất một lần)",
+   "explain": "Đảm bảo việc được thực hiện, nhưng có thể bị lặp; khác \"at most once\" và \"exactly once\".",
+   "example": "So it's at least once.",
+   "exampleVi": "Nên đây là at least once.",
    "collocations": [
     "at-least-once delivery",
+    "at most once",
     "exactly once"
    ]
   },
   {
-   "w": "Is that bad enough to fix",
-   "pos": "sentence pattern",
-   "ipa": "/ɪz ðæt bæd ɪˈnʌf tə fɪks/",
-   "vi": "chuyện đó có tệ tới mức phải sửa không",
-   "explain": "Hỏi để ứng viên cân nhắc chi phí và lợi ích của việc sửa một điểm yếu.",
-   "example": "The report is ten seconds slow once a month. Is that bad enough to fix?",
-   "exampleVi": "Báo cáo chậm mười giây mỗi tháng một lần. Chuyện đó có tệ tới mức phải sửa không?",
-   "collocations": [
-    "worth fixing",
-    "good enough for now"
-   ]
-  },
-  {
    "w": "fall due",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/fɔːl duː/",
    "vi": "đến hạn",
-   "explain": "Nói việc, khoản thanh toán hay job đến thời điểm phải thực hiện.",
-   "example": "Most invoices fall due on the first day of the month.",
-   "exampleVi": "Phần lớn hóa đơn đến hạn vào ngày đầu tháng.",
+   "explain": "Tới thời điểm phải thực hiện hoặc thanh toán; hay gặp với hóa đơn, khoản vay.",
+   "example": "At nine o'clock, half a million reminders fall due in the same second.",
+   "exampleVi": "Lúc chín giờ, nửa triệu tin nhắc cùng đến hạn trong một giây.",
    "collocations": [
-    "due date",
-    "fall due at once"
-   ]
-  },
-  {
-   "w": "Approximate, but fine",
-   "pos": "expression",
-   "ipa": "/əˈprɑːksɪmət bʌt faɪn/",
-   "vi": "gần đúng thôi, nhưng ổn",
-   "explain": "Thừa nhận giải pháp không chính xác tuyệt đối nhưng đủ tốt cho yêu cầu.",
-   "example": "The counts are off by a few percent. Approximate, but fine for a dashboard.",
-   "exampleVi": "Số đếm lệch vài phần trăm. Gần đúng thôi, nhưng ổn cho dashboard.",
-   "collocations": [
-    "good enough",
-    "roughly right"
+    "payments fall due",
+    "fall due for renewal",
+    "overdue"
    ]
   }
  ],

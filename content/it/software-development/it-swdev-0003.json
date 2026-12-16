@@ -123,129 +123,227 @@
  ],
  "vocab": [
   {
-   "w": "have you got a sec?",
-   "pos": "question",
-   "ipa": "/hæv juː ˌɡɑːt ə ˈsek/",
-   "vi": "bạn rảnh chút không?",
-   "explain": "\"sec\" là cách nói tắt thân mật của \"second\"; câu hỏi nhanh trước khi nhờ đồng nghiệp.",
-   "example": "Hey Tom, have you got a sec? I need a second pair of eyes.",
-   "exampleVi": "Tom ơi, rảnh chút không? Mình cần người xem giúp.",
+   "w": "merge",
+   "pos": "verb",
+   "ipa": "/mɜːrdʒ/",
+   "vi": "merge, gộp nhánh code",
+   "explain": "Gộp thay đổi từ branch này vào branch khác; dev Việt giữ nguyên merge.",
+   "example": "I merged main into my branch, and Git says there's a conflict in the cart service.",
+   "exampleVi": "Mình merge main vào branch của mình, và Git báo có conflict trong cart service.",
    "collocations": [
-    "Got a minute?",
-    "Do you have a sec?",
-    "Just a sec"
+    "merge main into",
+    "merge a PR",
+    "merge commit"
+   ]
+  },
+  {
+   "w": "conflict",
+   "pos": "noun",
+   "ipa": "/ˈkɑːnflɪkt/",
+   "vi": "conflict, xung đột code",
+   "explain": "Khi hai người sửa cùng dòng, Git không tự gộp được nên báo conflict.",
+   "example": "I merged main into my branch, and Git says there's a conflict in the cart service.",
+   "exampleVi": "Mình merge main vào branch của mình, và Git báo có conflict trong cart service.",
+   "collocations": [
+    "merge conflict",
+    "resolve a conflict",
+    "conflict markers"
+   ]
+  },
+  {
+   "w": "discount",
+   "pos": "noun",
+   "ipa": "/ˈdɪskaʊnt/",
+   "vi": "giảm giá",
+   "explain": "Số tiền hoặc phần trăm được giảm; discount logic là phần code tính giảm giá.",
+   "example": "I changed the discount logic in that file yesterday.",
+   "exampleVi": "Hôm qua mình sửa logic giảm giá trong file đó.",
+   "collocations": [
+    "apply a discount",
+    "discount code",
+    "a 10% discount"
+   ]
+  },
+  {
+   "w": "silently",
+   "pos": "adverb",
+   "ipa": "/ˈsaɪləntli/",
+   "vi": "âm thầm, không báo gì",
+   "explain": "Trong lập trình, xảy ra mà không có lỗi hay cảnh báo nên rất nguy hiểm: fail silently.",
+   "example": "If you do that, you'll silently throw away my rounding fix.",
+   "exampleVi": "Làm vậy là bạn âm thầm vứt bỏ bản sửa làm tròn của mình đó.",
+   "collocations": [
+    "fail silently",
+    "silently ignore",
+    "without warning"
+   ]
+  },
+  {
+   "w": "rounding",
+   "pos": "noun",
+   "ipa": "/ˈraʊndɪŋ/",
+   "vi": "làm tròn (số)",
+   "explain": "Làm tròn số tiền; thứ tự làm tròn ảnh hưởng tới tổng tiền.",
+   "example": "The rounding should happen after the discount but before shipping.",
+   "exampleVi": "Làm tròn phải nằm sau giảm giá nhưng trước phí ship.",
+   "collocations": [
+    "rounding error",
+    "round up",
+    "round down"
+   ]
+  },
+  {
+   "w": "combined",
+   "pos": "verb",
+   "ipa": "/kəmˈbaɪnd/",
+   "vi": "gộp lại",
+   "explain": "Kết hợp hai phần thành một; khi giải conflict thường phải combine cả hai thay đổi.",
+   "example": "I've combined them and deleted the markers.",
+   "exampleVi": "Mình gộp hai phần lại và xóa mấy dấu đánh dấu rồi.",
+   "collocations": [
+    "combine changes",
+    "combined with",
+    "combine both versions"
+   ]
+  },
+  {
+   "w": "stage",
+   "pos": "verb",
+   "ipa": "/steɪdʒ/",
+   "vi": "stage, đưa file vào vùng chuẩn bị commit",
+   "explain": "Trong Git, stage (git add) là chọn thay đổi sẽ đưa vào commit; nghĩa khác là giai đoạn, sân khấu.",
+   "example": "Then I stage the file and commit, right?",
+   "exampleVi": "Rồi mình stage file và commit, đúng không?",
+   "collocations": [
+    "stage a file",
+    "staged changes",
+    "git add"
+   ]
+  },
+  {
+   "w": "have you got a sec?",
+   "pos": "expression",
+   "ipa": "/hæv juː ɡɑːt ə ˈsek/",
+   "vi": "bạn rảnh chút không?",
+   "explain": "Sec là viết tắt của second; câu thân mật để nhờ đồng nghiệp giúp nhanh.",
+   "example": "Mark, have you got a sec?",
+   "exampleVi": "Mark, bạn rảnh chút không?",
+   "collocations": [
+    "got a minute?",
+    "do you have a sec?",
+    "a quick question"
    ]
   },
   {
    "w": "that's probably me",
-   "pos": "expression",
-   "ipa": "/ˌðæts ˈprɑːbəbli miː/",
+   "pos": "response",
+   "ipa": "/ðæts ˈprɑːbəbli ˈmiː/",
    "vi": "chắc tại mình",
-   "explain": "Câu nhận trách nhiệm một cách thoải mái khi đoán mình là người gây ra vấn đề.",
-   "example": "Someone broke the build? Ah, that's probably me. I'll fix it now.",
-   "exampleVi": "Ai làm hỏng build à? À, chắc tại mình. Mình sửa ngay.",
+   "explain": "Nhận trách nhiệm nhẹ nhàng khi có thể mình đã gây ra vấn đề.",
+   "example": "Ah, that's probably me.",
+   "exampleVi": "À, chắc tại mình.",
    "collocations": [
-    "That was me",
-    "My bad",
-    "I think that's on me"
+    "That's on me.",
+    "My bad.",
+    "That might be my change."
    ]
   },
   {
    "w": "conflict markers",
-   "pos": "noun phrase",
-   "ipa": "/ˈkɑːnflɪkt ˈmɑːrkərz/",
-   "vi": "các dấu đánh dấu conflict",
-   "explain": "Các dòng ký hiệu Git chèn vào file để chỉ ra hai phiên bản đang xung đột.",
-   "example": "Search the file for conflict markers before you commit.",
-   "exampleVi": "Tìm các dấu đánh dấu conflict trong file trước khi commit.",
+   "pos": "collocation",
+   "ipa": "/ˈkɑːnflɪkt ˌmɑːrkərz/",
+   "vi": "dấu đánh dấu conflict",
+   "explain": "Các dòng <<<<<<<, ======= và >>>>>>> Git chèn vào file để chỉ phần bị xung đột.",
+   "example": "And I can see those conflict markers in the middle of the function.",
+   "exampleVi": "Và mình thấy mấy dấu đánh dấu conflict ngay giữa hàm.",
    "collocations": [
-    "remove the conflict markers",
-    "leftover conflict markers",
-    "conflict markers in the file"
+    "delete the markers",
+    "resolve conflicts",
+    "merge tool"
    ]
   },
   {
    "w": "throw away",
    "pos": "phrasal verb",
    "ipa": "/ˌθroʊ əˈweɪ/",
-   "vi": "vứt bỏ, bỏ đi",
-   "explain": "Bỏ đi một thứ, ở đây là làm mất thay đổi code của người khác.",
-   "example": "Don't throw away your old branch until the feature is released.",
-   "exampleVi": "Đừng bỏ branch cũ cho tới khi tính năng được release.",
+   "vi": "vứt bỏ",
+   "explain": "Bỏ đi thứ gì đó; khi giải conflict, chọn một bên có thể vô tình throw away code của người khác.",
+   "example": "If you do that, you'll silently throw away my rounding fix.",
+   "exampleVi": "Làm vậy là bạn âm thầm vứt bỏ bản sửa làm tròn của mình đó.",
    "collocations": [
     "throw away changes",
-    "throw away work",
+    "discard changes",
     "throwaway code"
    ]
   },
   {
    "w": "slightly off",
-   "pos": "adjective phrase",
-   "ipa": "/ˌslaɪtli ˈɑːf/",
+   "pos": "phrase",
+   "ipa": "/ˈslaɪtli ˈɔːf/",
    "vi": "lệch một chút",
-   "explain": "\"off\" nghĩa là không chính xác; \"slightly\" cho biết chỉ lệch một ít.",
-   "example": "The chart looks slightly off. Did you include last week's data?",
-   "exampleVi": "Biểu đồ trông hơi lệch. Bạn có tính dữ liệu tuần trước không?",
+   "explain": "Off ở đây nghĩa là sai lệch, không chính xác; the numbers are off là số liệu bị sai.",
+   "example": "Otherwise the totals will be slightly off.",
+   "exampleVi": "Không thì tổng tiền sẽ lệch một chút.",
    "collocations": [
     "a bit off",
-    "way off",
-    "The numbers are off"
+    "the numbers are off",
+    "way off"
    ]
   },
   {
    "w": "Does this look right to you?",
-   "pos": "question",
-   "ipa": "/dʌz ðɪs ˌlʊk ˈraɪt tə juː/",
-   "vi": "Bạn xem vậy ổn chưa?",
-   "explain": "Câu nhờ người khác kiểm tra lại việc mình vừa làm, lịch sự và rất hay dùng khi pair programming.",
-   "example": "I changed the config. Does this look right to you?",
-   "exampleVi": "Mình đã sửa config. Bạn xem vậy ổn chưa?",
+   "pos": "expression",
+   "ipa": "/dʌz ðɪs lʊk ˈraɪt tə juː/",
+   "vi": "bạn xem vậy ổn chưa?",
+   "explain": "Nhờ người khác kiểm tra lại công việc của mình một cách lịch sự.",
+   "example": "Does this look right to you?",
+   "exampleVi": "Bạn xem vậy ổn chưa?",
    "collocations": [
-    "Looks right to me",
-    "Does that make sense?",
-    "Can you double-check?"
+    "Looks good to me.",
+    "Can you take a look?",
+    "LGTM"
    ]
   },
   {
    "w": "test suite",
-   "pos": "noun phrase",
-   "ipa": "/ˈtest swiːt/",
-   "vi": "bộ test",
-   "explain": "Toàn bộ các test tự động của một dự án, chạy cùng lúc.",
-   "example": "The full test suite takes about ten minutes to run.",
-   "exampleVi": "Chạy toàn bộ test suite mất khoảng mười phút.",
+   "pos": "collocation",
+   "ipa": "/ˈtest ˌswiːt/",
+   "vi": "test suite, toàn bộ bộ test",
+   "explain": "Tập hợp tất cả test của dự án; chạy whole test suite để chắc không làm hỏng chỗ khác.",
+   "example": "Now run the whole test suite, not just your tests, before you mark it as resolved.",
+   "exampleVi": "Giờ chạy toàn bộ test suite, không chỉ test của bạn, trước khi đánh dấu là đã giải quyết.",
    "collocations": [
     "run the test suite",
-    "the full test suite",
-    "a slow test suite"
-   ]
-  },
-  {
-   "w": "panic a bit",
-   "pos": "verb phrase",
-   "ipa": "/ˌpænɪk ə ˈbɪt/",
-   "vi": "hơi hoảng",
-   "explain": "\"a bit\" làm nhẹ cảm xúc; câu thú nhận tự nhiên khi gặp chuyện khó.",
-   "example": "I always panic a bit before a live demo.",
-   "exampleVi": "Trước buổi demo trực tiếp, lần nào mình cũng hơi hoảng.",
-   "collocations": [
-    "Don't panic",
-    "start to panic",
-    "a bit nervous"
+    "all green",
+    "the tests pass"
    ]
   },
   {
    "w": "Everyone does at first",
-   "pos": "sentence",
+   "pos": "response",
    "ipa": "/ˈevriwʌn ˈdʌz ət ˈfɜːrst/",
-   "vi": "Lúc đầu ai cũng vậy",
-   "explain": "Câu trấn an người mới rằng cảm giác của họ là bình thường.",
-   "example": "I still get lost in this codebase. — Everyone does at first.",
-   "exampleVi": "Mình vẫn bị lạc trong codebase này. — Lúc đầu ai cũng vậy.",
+   "vi": "lúc đầu ai cũng vậy",
+   "explain": "Câu động viên khi ai đó thú nhận mình lo lắng hay chưa quen việc.",
+   "example": "Everyone does at first.",
+   "exampleVi": "Lúc đầu ai cũng vậy.",
    "collocations": [
-    "Everyone feels that way",
-    "It gets easier",
-    "You'll get used to it"
+    "Don't worry.",
+    "It gets easier.",
+    "You'll get used to it."
+   ]
+  },
+  {
+   "w": "Good tip",
+   "pos": "response",
+   "ipa": "/ˌɡʊd ˈtɪp/",
+   "vi": "mẹo hay",
+   "explain": "Câu đáp ngắn cảm ơn một lời khuyên hữu ích.",
+   "example": "Good tip.",
+   "exampleVi": "Mẹo hay.",
+   "collocations": [
+    "Thanks for the tip.",
+    "Good idea.",
+    "Noted."
    ]
   }
  ],

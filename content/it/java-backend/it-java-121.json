@@ -142,128 +142,226 @@
  ],
  "vocab": [
   {
-   "w": "without any downtime",
-   "pos": "prepositional phrase",
-   "ipa": "/wɪˈðaʊt ˌeni ˈdaʊntaɪm/",
-   "vi": "không có chút downtime nào",
-   "explain": "Làm một thay đổi mà hệ thống vẫn chạy bình thường, người dùng không bị gián đoạn.",
-   "example": "We moved the payment database without any downtime.",
-   "exampleVi": "Bọn mình chuyển database thanh toán mà không có chút downtime nào.",
+   "w": "accent",
+   "pos": "noun",
+   "ipa": "/ˈæksent/",
+   "vi": "dấu (thanh, dấu phụ trong chữ viết)",
+   "explain": "\"Accent marks\" là dấu thanh/dấu phụ trên chữ; nghĩa phổ biến khác là \"giọng, chất giọng\".",
+   "example": "Kate, customers who type Vietnamese without the accent marks get almost nothing back.",
+   "exampleVi": "Kate, khách gõ tiếng Việt không dấu thì gần như chẳng tìm ra gì.",
    "collocations": [
-    "zero downtime",
-    "planned downtime",
-    "minimize downtime"
+    "accent marks",
+    "without accents",
+    "a strong accent"
+   ]
+  },
+  {
+   "w": "analyzer",
+   "pos": "noun",
+   "ipa": "/ˈænəlaɪzər/",
+   "vi": "analyzer, bộ phân tích chữ trong Elasticsearch",
+   "explain": "Quy định cách tách từ, chuẩn hóa chữ khi index và tìm kiếm; giữ nguyên tiếng Anh.",
+   "example": "The product name only uses the standard analyzer.",
+   "exampleVi": "Tên sản phẩm hiện chỉ dùng standard analyzer.",
+   "collocations": [
+    "standard analyzer",
+    "custom analyzer",
+    "change the analyzer"
+   ]
+  },
+  {
+   "w": "overwrites",
+   "pos": "verb",
+   "ipa": "/ˌoʊvərˈraɪts/",
+   "vi": "ghi đè",
+   "explain": "Ghi dữ liệu mới lên dữ liệu cũ, làm mất bản cũ.",
+   "example": "The reindex runs with op type create, so it never overwrites a newer document.",
+   "exampleVi": "Reindex chạy với op type create, nên nó không bao giờ ghi đè lên document mới hơn.",
+   "collocations": [
+    "overwrite a file",
+    "overwrite changes",
+    "never overwrite"
+   ]
+  },
+  {
+   "w": "solid",
+   "pos": "adjective",
+   "ipa": "/ˈsɑːlɪd/",
+   "vi": "chắc chắn, vững",
+   "explain": "Khen kế hoạch, code, lập luận đáng tin cậy; nghĩa đen là \"rắn, đặc\".",
+   "example": "Sounds solid.",
+   "exampleVi": "Nghe chắc đấy.",
+   "collocations": [
+    "sounds solid",
+    "a solid plan",
+    "solid evidence"
+   ]
+  },
+  {
+   "w": "instant",
+   "pos": "adjective",
+   "ipa": "/ˈɪnstənt/",
+   "vi": "tức thì",
+   "explain": "Xảy ra ngay lập tức, không có độ trễ; trạng từ là \"instantly\".",
+   "example": "Is the swap instant?",
+   "exampleVi": "Việc chuyển có tức thì không?",
+   "collocations": [
+    "instant switch",
+    "instant feedback",
+    "almost instant"
+   ]
+  },
+  {
+   "w": "atomic",
+   "pos": "adjective",
+   "ipa": "/əˈtɑːmɪk/",
+   "vi": "atomic, làm trọn vẹn hoặc không làm gì",
+   "explain": "Thao tác atomic không có trạng thái nửa vời ở giữa; nghĩa thường là \"thuộc nguyên tử\".",
+   "example": "It's one atomic request: remove the alias from the old index and add it to the new one.",
+   "exampleVi": "Đó là một request atomic: gỡ alias khỏi index cũ và gắn vào index mới.",
+   "collocations": [
+    "atomic operation",
+    "atomic update",
+    "atomic swap"
+   ]
+  },
+  {
+   "w": "nervous",
+   "pos": "adjective",
+   "ipa": "/ˈnɜːrvəs/",
+   "vi": "hồi hộp, lo",
+   "explain": "Cảm giác lo lắng trước một việc rủi ro; \"makes me nervous\" là làm tôi thấy lo.",
+   "example": "Twelve million documents in production still makes me nervous.",
+   "exampleVi": "Mười hai triệu document trên production vẫn làm mình hồi hộp.",
+   "collocations": [
+    "makes me nervous",
+    "a bit nervous",
+    "nervous about"
+   ]
+  },
+  {
+   "w": "quiet",
+   "pos": "adjective",
+   "ipa": "/ˈkwaɪət/",
+   "vi": "ít traffic, vắng",
+   "explain": "Với hệ thống là thời điểm ít người dùng, thích hợp chạy việc nặng; nghĩa thường là \"yên tĩnh\".",
+   "example": "It'll also tell us how long the reindex takes, so we can pick a quiet night.",
+   "exampleVi": "Chạy thử cũng cho mình biết reindex mất bao lâu, để chọn một đêm ít traffic.",
+   "collocations": [
+    "a quiet night",
+    "quiet hours",
+    "off-peak"
    ]
   },
   {
    "w": "in place",
-   "pos": "adverb phrase",
-   "ipa": "/ɪn ˈpleɪs/",
-   "vi": "trực tiếp tại chỗ (không tạo cái mới)",
-   "explain": "Sửa một thứ ngay trên chính nó thay vì tạo bản mới rồi thay thế.",
-   "example": "You can't change the column type in place on a table that big.",
-   "exampleVi": "Với bảng lớn như vậy thì không đổi kiểu cột tại chỗ được.",
+   "pos": "collocation",
+   "ipa": "/ɪn pleɪs/",
+   "vi": "trực tiếp tại chỗ (không tạo bản mới)",
+   "explain": "\"Update in place\" là sửa ngay trên đối tượng đang có; \"have something in place\" lại là \"đã có sẵn\".",
+   "example": "Can we just update the mapping in place?",
+   "exampleVi": "Mình sửa mapping trực tiếp luôn được không?",
    "collocations": [
     "update in place",
-    "an in-place upgrade",
-    "edit in place"
-   ]
-  },
-  {
-   "w": "Walk me through",
-   "pos": "sentence pattern",
-   "ipa": "/ˌwɔːk mi ˈθruː/",
-   "vi": "kể/giải thích từng bước cho mình",
-   "explain": "Nhờ người khác giải thích chi tiết một quy trình theo thứ tự.",
-   "example": "Walk me through what happens when a payment fails.",
-   "exampleVi": "Bạn giải thích từng bước cho mình chuyện gì xảy ra khi thanh toán thất bại.",
-   "collocations": [
-    "walk someone through",
-    "walk me through it",
-    "a step-by-step walkthrough"
+    "in-place upgrade",
+    "have a plan in place"
    ]
   },
   {
    "w": "dual writes",
-   "pos": "noun phrase",
-   "ipa": "/ˌduːəl ˈraɪts/",
-   "vi": "ghi song song (vào hai nơi)",
-   "explain": "Ghi cùng một thay đổi vào cả hệ thống cũ và mới trong lúc chuyển đổi.",
-   "example": "We kept dual writes on for a week before turning off the old table.",
-   "exampleVi": "Bọn mình giữ chế độ ghi song song một tuần trước khi tắt bảng cũ.",
+   "pos": "collocation",
+   "ipa": "/ˈduːəl raɪts/",
+   "vi": "ghi song song vào hai nơi",
+   "explain": "Kỹ thuật migration: mọi thay đổi được ghi vào cả hệ cũ và hệ mới trong một thời gian.",
+   "example": "Dual writes.",
+   "exampleVi": "Ghi song song (vào cả hai index).",
    "collocations": [
-    "enable dual writes",
-    "turn off dual writes",
-    "dual writes during migration"
+    "dual writes",
+    "write to both",
+    "shadow writes"
    ]
   },
   {
-   "w": "What could go wrong?",
-   "pos": "question",
-   "ipa": "/wʌt kʊd ɡoʊ ˈrɔːŋ/",
-   "vi": "có thể hỏng ở đâu?",
-   "explain": "Câu hỏi để chủ động tìm rủi ro trước khi làm.",
-   "example": "Before we run the script on all accounts, what could go wrong?",
-   "exampleVi": "Trước khi chạy script cho tất cả tài khoản, có thể hỏng ở đâu?",
+   "w": "what could go wrong",
+   "pos": "sentence pattern",
+   "ipa": "/wʌt kʊd ɡoʊ rɔːŋ/",
+   "vi": "có thể hỏng ở đâu",
+   "explain": "Câu hỏi để tìm rủi ro trước khi làm; đôi khi nói đùa khi có vẻ quá dễ.",
+   "example": "What could go wrong?",
+   "exampleVi": "Có thể hỏng ở đâu?",
    "collocations": [
-    "what can go wrong",
+    "what could go wrong",
     "if anything goes wrong",
     "go wrong"
    ]
   },
   {
    "w": "catch-up step",
-   "pos": "noun phrase",
-   "ipa": "/ˈkætʃ ʌp ˌstep/",
-   "vi": "bước bù, bước đuổi kịp",
-   "explain": "Bước xử lý bù các thay đổi xảy ra trong lúc đang chuyển dữ liệu.",
-   "example": "The catch-up step only took a few seconds because the copy was fast.",
-   "exampleVi": "Bước bù chỉ mất vài giây vì lúc copy chạy nhanh.",
+   "pos": "collocation",
+   "ipa": "/ˈkætʃ ʌp step/",
+   "vi": "bước bù, bước theo kịp",
+   "explain": "\"Catch up\" là đuổi kịp phần bị lỡ; ở đây là chạy lại các thay đổi đã bị bỏ sót.",
+   "example": "So at the end, a catch-up step replays every delete since the start.",
+   "exampleVi": "Nên ở cuối, một bước bù sẽ chạy lại mọi lệnh xóa kể từ lúc bắt đầu.",
    "collocations": [
-    "run a catch-up step",
-    "catch up on changes",
-    "catch-up job"
+    "catch-up step",
+    "catch up on",
+    "play catch-up"
    ]
   },
   {
    "w": "swap the alias",
-   "pos": "verb phrase",
-   "ipa": "/ˌswɑːp ði ˈeɪliəs/",
+   "pos": "collocation",
+   "ipa": "/swɑːp ði ˈeɪliəs/",
    "vi": "chuyển alias",
-   "explain": "Đổi alias từ index cũ sang index mới để ứng dụng dùng dữ liệu mới.",
-   "example": "We swap the alias at two in the morning, when traffic is lowest.",
-   "exampleVi": "Bọn mình chuyển alias lúc hai giờ sáng, khi traffic thấp nhất.",
+   "explain": "Trỏ tên alias sang index khác; kỹ thuật chuyển đổi không downtime.",
+   "example": "If the results look right, we swap the alias.",
+   "exampleVi": "Nếu kết quả ổn thì mình chuyển alias.",
    "collocations": [
-    "an atomic swap",
+    "swap the alias",
     "swap back",
-    "point the alias at"
+    "alias swap"
    ]
   },
   {
-   "w": "Let's do a dry run first",
-   "pos": "sentence pattern",
-   "ipa": "/lets ˌduː ə ˈdraɪ rʌn fɜːrst/",
-   "vi": "mình chạy thử trước đã",
-   "explain": "Đề nghị chạy thử trong môi trường an toàn trước khi làm thật.",
-   "example": "The migration touches every customer. Let's do a dry run first.",
-   "exampleVi": "Migration này đụng tới mọi khách hàng. Mình chạy thử trước đã.",
+   "w": "in between",
+   "pos": "expression",
+   "ipa": "/ɪn bɪˈtwiːn/",
+   "vi": "ở giữa",
+   "explain": "Trạng thái hoặc thời điểm nằm giữa hai bước.",
+   "example": "Nobody sees anything in between.",
+   "exampleVi": "Không ai thấy trạng thái ở giữa cả.",
    "collocations": [
-    "a dry run",
-    "run it in dry-run mode",
-    "rehearse the release"
+    "in between",
+    "somewhere in between",
+    "nothing in between"
    ]
   },
   {
-   "w": "Better safe than sorry",
+   "w": "dry run",
+   "pos": "collocation",
+   "ipa": "/ˌdraɪ ˈrʌn/",
+   "vi": "chạy thử",
+   "explain": "Chạy thử toàn bộ quy trình ở môi trường an toàn trước khi làm thật.",
+   "example": "Let's do a dry run first, on staging, with a copy of the real catalog.",
+   "exampleVi": "Mình chạy thử trước đã, trên staging, với một bản sao của catalog thật.",
+   "collocations": [
+    "do a dry run",
+    "dry-run mode",
+    "rehearsal"
+   ]
+  },
+  {
+   "w": "better safe than sorry",
    "pos": "idiom",
-   "ipa": "/ˌbetər ˈseɪf ðən ˈsɑːri/",
+   "ipa": "/ˈbetər seɪf ðən ˈsɑːri/",
    "vi": "cẩn tắc vô áy náy",
-   "explain": "Thà cẩn thận thêm một chút còn hơn gặp rắc rối sau.",
-   "example": "I'll take a backup before the upgrade. Better safe than sorry.",
-   "exampleVi": "Mình sẽ backup trước khi nâng cấp. Cẩn tắc vô áy náy.",
+   "explain": "Thà cẩn thận thêm còn hơn để xảy ra sự cố rồi hối hận.",
+   "example": "Better safe than sorry.",
+   "exampleVi": "Cẩn tắc vô áy náy.",
    "collocations": [
+    "better safe than sorry",
     "play it safe",
-    "just to be safe",
     "err on the side of caution"
    ]
   }

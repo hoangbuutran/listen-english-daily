@@ -108,129 +108,199 @@
  ],
  "vocab": [
   {
+   "w": "match",
+   "pos": "noun",
+   "ipa": "/mætʃ/",
+   "vi": "trận đấu",
+   "explain": "Một trận thể thao; tiếng Mỹ cũng hay dùng \"game\".",
+   "example": "Mark, did you watch the soccer match last night?",
+   "exampleVi": "Mark ơi, tối qua bạn có xem trận bóng đá không?",
+   "collocations": [
+    "a soccer match",
+    "watch a match",
+    "win the match"
+   ]
+  },
+  {
+   "w": "soccer",
+   "pos": "noun",
+   "ipa": "/ˈsɑːkər/",
+   "vi": "bóng đá",
+   "explain": "Tiếng Mỹ; Anh-Anh là \"football\".",
+   "example": "Soccer is my favorite sport.",
+   "exampleVi": "Bóng đá là môn mình thích nhất.",
+   "collocations": [
+    "play soccer",
+    "a soccer team",
+    "soccer fan"
+   ]
+  },
+  {
+   "w": "couch",
+   "pos": "noun",
+   "ipa": "/kaʊtʃ/",
+   "vi": "ghế sofa",
+   "explain": "\"On the couch\" thường ám chỉ ngồi lười ở nhà; giống \"sofa\".",
+   "example": "I played in school, but now I'm always on the couch.",
+   "exampleVi": "Hồi đi học mình có đá, nhưng giờ suốt ngày nằm dài trên ghế.",
+   "collocations": [
+    "on the couch",
+    "couch potato",
+    "sit on the couch"
+   ]
+  },
+  {
+   "w": "fit",
+   "pos": "adjective",
+   "ipa": "/fɪt/",
+   "vi": "khỏe mạnh, cân đối",
+   "explain": "Chỉ cơ thể khỏe nhờ tập luyện; \"keep fit\" là giữ dáng.",
+   "example": "You must be really fit.",
+   "exampleVi": "Chắc bạn khỏe lắm.",
+   "collocations": [
+    "keep fit",
+    "stay fit",
+    "get fit"
+   ]
+  },
+  {
+   "w": "exercise",
+   "pos": "noun",
+   "ipa": "/ˈeksərsaɪz/",
+   "vi": "sự vận động, tập thể dục",
+   "explain": "Không đếm được khi nói về vận động nói chung; \"an exercise\" là một bài tập.",
+   "example": "Actually, my doctor says I need more exercise.",
+   "exampleVi": "Thật ra bác sĩ bảo mình cần vận động nhiều hơn.",
+   "collocations": [
+    "get exercise",
+    "more exercise",
+    "daily exercise"
+   ]
+  },
+  {
+   "w": "racket",
+   "pos": "noun",
+   "ipa": "/ˈrækɪt/",
+   "vi": "cái vợt",
+   "explain": "Vợt cầu lông, tennis; nghĩa khác (thân mật) là \"tiếng ồn ào\".",
+   "example": "And I don't have a racket.",
+   "exampleVi": "Mà mình cũng không có vợt.",
+   "collocations": [
+    "a badminton racket",
+    "a tennis racket",
+    "hold the racket"
+   ]
+  },
+  {
+   "w": "borrow",
+   "pos": "verb",
+   "ipa": "/ˈbɑːroʊ/",
+   "vi": "mượn",
+   "explain": "\"Borrow\" là đi mượn; \"lend\" là cho mượn.",
+   "example": "You can borrow my old one.",
+   "exampleVi": "Bạn mượn cái vợt cũ của mình.",
+   "collocations": [
+    "borrow a book",
+    "borrow money",
+    "can I borrow"
+   ]
+  },
+  {
+   "w": "comfortable",
+   "pos": "adjective",
+   "ipa": "/ˈkʌmfərtəbəl/",
+   "vi": "thoải mái, dễ chịu",
+   "explain": "Thường nói tắt /ˈkʌmftərbəl/; dùng cho quần áo, giày, ghế.",
+   "example": "Wear comfortable shoes.",
+   "exampleVi": "Nhớ đi giày thoải mái nhé.",
+   "collocations": [
+    "comfortable shoes",
+    "feel comfortable",
+    "a comfortable chair"
+   ]
+  },
+  {
    "w": "favorite sport",
-   "pos": "noun phrase",
-   "ipa": "/ˌfeɪvərɪt ˈspɔːrt/",
+   "pos": "collocation",
+   "ipa": "/ˈfeɪvərɪt spɔːrt/",
    "vi": "môn thể thao yêu thích",
-   "explain": "Môn thể thao bạn thích nhất, để xem hoặc để chơi.",
-   "example": "Swimming is my mom's favorite sport.",
-   "exampleVi": "Bơi là môn thể thao mẹ mình thích nhất.",
+   "explain": "Chính tả Mỹ \"favorite\", Anh-Anh \"favourite\".",
+   "example": "Soccer is my favorite sport.",
+   "exampleVi": "Bóng đá là môn mình thích nhất.",
    "collocations": [
     "my favorite sport",
-    "a favorite sport to watch",
-    "a favorite sport to play"
+    "favorite team",
+    "favorite food"
    ]
   },
   {
-   "w": "not anymore",
-   "pos": "adverb phrase",
+   "w": "Not anymore",
+   "pos": "response",
    "ipa": "/nɑːt ˌeniˈmɔːr/",
-   "vi": "không còn nữa",
-   "explain": "Dùng để nói trước đây có làm, nhưng bây giờ thì không.",
-   "example": "I used to drink a lot of soda, but not anymore.",
-   "exampleVi": "Trước mình uống nhiều nước ngọt lắm, nhưng giờ thì không nữa.",
+   "vi": "Giờ thì không nữa",
+   "explain": "Trả lời ngắn khi trước đây có làm nhưng nay đã thôi.",
+   "example": "Not anymore.",
+   "exampleVi": "Giờ thì không nữa.",
    "collocations": [
     "not anymore",
-    "don't do it anymore",
-    "not anymore, sadly"
-   ]
-  },
-  {
-   "w": "on the couch",
-   "pos": "phrase",
-   "ipa": "/ɑːn ðə ˈkaʊtʃ/",
-   "vi": "nằm dài trên ghế sofa",
-   "explain": "\"I'm always on the couch\" là cách nói vui rằng mình lười vận động, chỉ ngồi hoặc nằm ở nhà.",
-   "example": "On Sundays I just stay on the couch and watch movies.",
-   "exampleVi": "Chủ nhật mình chỉ nằm dài trên sofa xem phim.",
-   "collocations": [
-    "always on the couch",
-    "lie on the couch",
-    "a couch potato"
+    "no longer",
+    "I don't play anymore"
    ]
   },
   {
    "w": "What about you?",
-   "pos": "question",
-   "ipa": "/ˈwʌt əˌbaʊt juː/",
+   "pos": "expression",
+   "ipa": "/wʌt əˈbaʊt juː/",
    "vi": "Còn bạn thì sao?",
-   "explain": "Câu hỏi lại người kia cùng một câu hỏi, giúp cuộc trò chuyện tiếp tục tự nhiên.",
-   "example": "I'm from Da Nang. What about you?",
-   "exampleVi": "Mình đến từ Đà Nẵng. Còn bạn thì sao?",
+   "explain": "Hỏi ngược lại người kia cùng câu hỏi.",
+   "example": "What about you?",
+   "exampleVi": "Còn bạn thì sao?",
    "collocations": [
-    "How about you?",
-    "And you?",
-    "What about your family?"
+    "what about you",
+    "how about you",
+    "and you?"
    ]
   },
   {
-   "w": "You must be really fit",
-   "pos": "sentence",
-   "ipa": "/juː ˈmʌst bi ˈrɪli ˈfɪt/",
-   "vi": "Chắc bạn khỏe lắm",
-   "explain": "\"must be\" dùng để đoán điều gần như chắc chắn dựa trên điều vừa nghe; \"fit\" = khỏe, dẻo dai.",
-   "example": "You run ten kilometers every morning? You must be really fit.",
-   "exampleVi": "Sáng nào bạn cũng chạy mười cây số á? Chắc bạn khỏe lắm.",
+   "w": "three times a week",
+   "pos": "phrase",
+   "ipa": "/θriː taɪmz ə wiːk/",
+   "vi": "ba lần một tuần",
+   "explain": "Cấu trúc tần suất: số lần + a + day/week/month.",
+   "example": "I play three times a week with a club near my house.",
+   "exampleVi": "Mình chơi ba buổi một tuần với một câu lạc bộ gần nhà.",
    "collocations": [
-    "You must be tired",
-    "You must be hungry",
-    "keep fit"
-   ]
-  },
-  {
-   "w": "It's great exercise",
-   "pos": "sentence",
-   "ipa": "/ɪts ˌɡreɪt ˈeksərsaɪz/",
-   "vi": "Môn này vận động tốt lắm",
-   "explain": "Dùng để khen một môn thể thao hay hoạt động giúp cơ thể vận động nhiều; \"exercise\" ở đây không đếm được.",
-   "example": "I walk to work every day. It's great exercise.",
-   "exampleVi": "Ngày nào mình cũng đi bộ đi làm. Vận động tốt lắm.",
-   "collocations": [
-    "good exercise",
-    "need more exercise",
-    "get some exercise"
+    "once a week",
+    "twice a day",
+    "three times a month"
    ]
   },
   {
    "w": "Beginners are welcome",
-   "pos": "sentence",
+   "pos": "expression",
    "ipa": "/bɪˈɡɪnərz ɑːr ˈwelkəm/",
-   "vi": "Người mới chơi cũng được mà",
-   "explain": "Câu mời thân thiện cho thấy người chưa biết chơi vẫn có thể tham gia.",
-   "example": "Our dance class is on Friday night, and beginners are welcome.",
-   "exampleVi": "Lớp nhảy của tụi mình vào tối thứ Sáu, người mới cũng tham gia được.",
+   "vi": "Người mới cũng tham gia được",
+   "explain": "Câu hay gặp ở câu lạc bộ, lớp học để mời người mới.",
+   "example": "Beginners are welcome.",
+   "exampleVi": "Người mới chơi cũng được mà.",
    "collocations": [
-    "Everyone is welcome",
-    "You're welcome to join",
-    "a class for beginners"
-   ]
-  },
-  {
-   "w": "You can borrow",
-   "pos": "sentence pattern",
-   "ipa": "/juː kən ˈbɑːroʊ/",
-   "vi": "Bạn mượn… nhé",
-   "explain": "Cách đề nghị cho ai đó mượn đồ của mình; \"borrow\" là mượn, còn \"lend\" là cho mượn.",
-   "example": "It's raining. You can borrow my umbrella.",
-   "exampleVi": "Trời mưa rồi. Bạn mượn ô của mình nhé.",
-   "collocations": [
-    "You can borrow mine",
-    "Can I borrow…?",
-    "lend someone something"
+    "everyone is welcome",
+    "you're welcome to join",
+    "for beginners"
    ]
   },
   {
    "w": "I'll be there",
-   "pos": "sentence",
-   "ipa": "/aɪl ˈbi ðer/",
+   "pos": "expression",
+   "ipa": "/aɪl bi ðer/",
    "vi": "Mình sẽ đến",
-   "explain": "Câu nhận lời ngắn gọn, chắc chắn rằng mình sẽ có mặt.",
-   "example": "The party starts at seven? Okay, I'll be there.",
-   "exampleVi": "Tiệc bắt đầu lúc bảy giờ à? Ok, mình sẽ đến.",
+   "explain": "Nhận lời có mặt ở sự kiện, cuộc hẹn.",
+   "example": "Okay, I'll be there.",
+   "exampleVi": "Thôi được, mình sẽ đến.",
    "collocations": [
-    "I'll be there at eight",
-    "I'll be there soon",
-    "Will you be there?"
+    "I'll be there",
+    "see you there",
+    "I'll come"
    ]
   }
  ],

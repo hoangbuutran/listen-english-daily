@@ -122,115 +122,191 @@
  ],
  "vocab": [
   {
+   "w": "tired",
+   "pos": "adjective",
+   "ipa": "/ˈtaɪərd/",
+   "vi": "mệt",
+   "explain": "\"Tired of\" thì nghĩa khác: chán, ngán.",
+   "example": "I'd love to, but I'm really tired this week.",
+   "exampleVi": "Mình rất muốn đi, nhưng tuần này mình mệt quá.",
+   "collocations": [
+    "really tired",
+    "too tired to",
+    "tired of"
+   ]
+  },
+  {
+   "w": "crazy",
+   "pos": "adjective",
+   "ipa": "/ˈkreɪzi/",
+   "vi": "bận điên cuồng, quay cuồng",
+   "explain": "Ở đây nói tuần làm việc quá bận; nghĩa gốc là điên, khùng.",
+   "example": "Yeah, it's been a crazy week.",
+   "exampleVi": "Ừ, tuần này đúng là bận điên luôn.",
+   "collocations": [
+    "a crazy week",
+    "crazy busy",
+    "go crazy"
+   ]
+  },
+  {
+   "w": "definitely",
+   "pos": "adverb",
+   "ipa": "/ˈdefɪnətli/",
+   "vi": "chắc chắn rồi",
+   "explain": "Dùng một mình như câu trả lời đồng ý mạnh.",
+   "example": "Definitely.",
+   "exampleVi": "Chắc chắn rồi.",
+   "collocations": [
+    "definitely not",
+    "I'll definitely come"
+   ]
+  },
+  {
+   "w": "free",
+   "pos": "adjective",
+   "ipa": "/friː/",
+   "vi": "rảnh",
+   "explain": "Hỏi lịch: \"Are you free on...?\"; \"free\" còn có nghĩa miễn phí.",
+   "example": "Are you free on Tuesday?",
+   "exampleVi": "Thứ Ba bạn rảnh không?",
+   "collocations": [
+    "free on Tuesday",
+    "free time",
+    "free tonight"
+   ]
+  },
+  {
+   "w": "nearby",
+   "pos": "adverb",
+   "ipa": "/ˌnɪrˈbaɪ/",
+   "vi": "gần đây",
+   "explain": "Có thể đứng sau danh từ (a place nearby) hoặc trước danh từ (a nearby café).",
+   "example": "There's a good noodle place nearby.",
+   "exampleVi": "Gần đây có quán mì ngon lắm.",
+   "collocations": [
+    "somewhere nearby",
+    "a nearby café",
+    "live nearby"
+   ]
+  },
+  {
+   "w": "place",
+   "pos": "noun",
+   "ipa": "/pleɪs/",
+   "vi": "quán (ăn)",
+   "explain": "Trong văn nói, \"place\" hay dùng chỉ quán ăn, quán cà phê hoặc nhà ai đó.",
+   "example": "There's a good noodle place nearby.",
+   "exampleVi": "Gần đây có quán mì ngon lắm.",
+   "collocations": [
+    "a noodle place",
+    "my place",
+    "a good place to eat"
+   ]
+  },
+  {
    "w": "thanks for asking",
    "pos": "expression",
-   "ipa": "/θæŋks fɔːr ˈæskɪŋ/",
-   "vi": "cảm ơn đã rủ / đã hỏi",
-   "explain": "Câu cảm ơn khi ai đó mời mình, dùng trước khi nhận lời hoặc từ chối.",
-   "example": "Thanks for asking, but I already have plans.",
-   "exampleVi": "Cảm ơn bạn đã rủ, nhưng mình có hẹn rồi.",
+   "ipa": "/ˌθæŋks fɔːr ˈæskɪŋ/",
+   "vi": "cảm ơn đã rủ",
+   "explain": "Đáp lại lời mời hoặc lời hỏi thăm một cách lịch sự.",
+   "example": "Oh, thanks for asking!",
+   "exampleVi": "Ồ, cảm ơn bạn đã rủ!",
    "collocations": [
-    "thanks for asking",
     "thanks for inviting me",
-    "thanks for thinking of me"
+    "thanks for asking me"
    ]
   },
   {
    "w": "I'd love to, but",
-   "pos": "expression",
-   "ipa": "/aɪd lʌv tuː bʌt/",
+   "pos": "sentence pattern",
+   "ipa": "/aɪd ˈlʌv tuː bʌt/",
    "vi": "mình rất muốn, nhưng...",
-   "explain": "Cách mở đầu lời từ chối nhẹ nhàng, cho thấy mình vẫn thích lời mời.",
-   "example": "I'd love to, but I have to work on Saturday.",
-   "exampleVi": "Mình rất muốn, nhưng thứ Bảy mình phải đi làm.",
+   "explain": "Cách từ chối lời mời nhẹ nhàng, rồi nêu lý do.",
+   "example": "I'd love to, but I'm really tired this week.",
+   "exampleVi": "Mình rất muốn đi, nhưng tuần này mình mệt quá.",
    "collocations": [
-    "I'd love to, but...",
-    "I'd really love to",
+    "I'd love to, but I can't",
     "I'd love to come"
+   ]
+  },
+  {
+   "w": "I get it",
+   "pos": "response",
+   "ipa": "/aɪ ˈɡet ɪt/",
+   "vi": "mình hiểu mà",
+   "explain": "Thể hiện thông cảm, hiểu lý do của người kia.",
+   "example": "I get it.",
+   "exampleVi": "Mình hiểu.",
+   "collocations": [
+    "I totally get it",
+    "I don't get it"
    ]
   },
   {
    "w": "I'm afraid I can't",
    "pos": "expression",
-   "ipa": "/aɪm əˈfreɪd aɪ kænt/",
+   "ipa": "/aɪm əˈfreɪd aɪ ˈkænt/",
    "vi": "e là mình không được rồi",
-   "explain": "I'm afraid ở đây không phải là sợ, mà để nói tin không vui một cách lịch sự.",
-   "example": "I'm afraid I can't stay late tonight.",
-   "exampleVi": "E là tối nay mình không ở lại muộn được.",
+   "explain": "\"I'm afraid\" ở đây không phải sợ, mà làm lời từ chối nhẹ nhàng, lịch sự.",
+   "example": "Yes, I'm afraid I can't.",
+   "exampleVi": "Ừ, chắc mình không đi được rồi.",
    "collocations": [
-    "I'm afraid I can't",
     "I'm afraid not",
-    "I'm afraid I'm busy"
+    "I'm afraid I can't come"
    ]
   },
   {
    "w": "Maybe next time",
-   "pos": "expression",
-   "ipa": "/ˈmeɪbi nekst taɪm/",
-   "vi": "để lần sau nhé",
-   "explain": "Câu đáp thân thiện khi một lời mời không thành.",
-   "example": "You can't join us today? Maybe next time, then.",
-   "exampleVi": "Hôm nay bạn không đi được à? Vậy để lần sau nhé.",
+   "pos": "response",
+   "ipa": "/ˌmeɪbi ˌnekst ˈtaɪm/",
+   "vi": "để lần sau vậy",
+   "explain": "Đáp lại khi ai đó từ chối lời mời, để giữ không khí vui vẻ.",
+   "example": "Maybe next time.",
+   "exampleVi": "Để lần sau vậy.",
    "collocations": [
-    "maybe next time",
-    "next time for sure",
-    "another time"
+    "next time, then",
+    "maybe another time"
    ]
   },
   {
-   "w": "How about lunch next week",
-   "pos": "expression",
-   "ipa": "/haʊ əˈbaʊt lʌntʃ nekst wiːk/",
-   "vi": "hay tuần sau mình đi ăn trưa nhé?",
-   "explain": "How about + danh từ / V-ing: đưa ra một gợi ý khác.",
-   "example": "I'm busy this week. How about lunch next week?",
-   "exampleVi": "Tuần này mình bận. Hay tuần sau đi ăn trưa nhé?",
+   "w": "How about",
+   "pos": "sentence pattern",
+   "ipa": "/ˈhaʊ əˌbaʊt/",
+   "vi": "hay là... nhé?",
+   "explain": "Mẫu đưa ra gợi ý: \"How about + danh từ/V-ing?\"",
+   "example": "How about lunch next week instead?",
+   "exampleVi": "Hay tuần sau mình đi ăn trưa nhé?",
    "collocations": [
-    "how about lunch",
-    "how about Friday",
-    "how about going together"
+    "how about lunch?",
+    "how about going out?",
+    "how about Tuesday?"
    ]
   },
   {
-   "w": "Are you free on Tuesday",
-   "pos": "expression",
-   "ipa": "/ɑːr juː friː ɑːn ˈtuːzdeɪ/",
-   "vi": "thứ Ba bạn rảnh không?",
-   "explain": "Free ở đây là rảnh, không có hẹn.",
-   "example": "Are you free on Tuesday? I need some help with my phone.",
-   "exampleVi": "Thứ Ba bạn rảnh không? Mình cần nhờ chút việc với cái điện thoại.",
+   "w": "Tuesday works",
+   "pos": "response",
+   "ipa": "/ˈtuːzdeɪ ˌwɜːrks/",
+   "vi": "thứ Ba được",
+   "explain": "\"Work\" ở đây là \"phù hợp\": \"That works for me\".",
+   "example": "Tuesday works.",
+   "exampleVi": "Thứ Ba được.",
    "collocations": [
-    "are you free on...",
-    "free this evening",
-    "free after work"
+    "that works",
+    "Friday works for me"
    ]
   },
   {
    "w": "That sounds good",
-   "pos": "expression",
-   "ipa": "/ðæt saʊndz ɡʊd/",
-   "vi": "nghe hay đấy, được đó",
-   "explain": "Câu đồng ý tự nhiên khi nghe một gợi ý.",
-   "example": "Pizza and a movie tonight? That sounds good to me.",
-   "exampleVi": "Tối nay pizza với xem phim à? Nghe được đấy.",
+   "pos": "response",
+   "ipa": "/ðæt ˌsaʊndz ˈɡʊd/",
+   "vi": "nghe hay đấy",
+   "explain": "Đồng ý với một đề xuất; thân mật hơn có thể nói \"Sounds good\".",
+   "example": "That sounds good.",
+   "exampleVi": "Nghe hay đấy.",
    "collocations": [
-    "that sounds good",
-    "sounds great",
-    "sounds like a plan"
-   ]
-  },
-  {
-   "w": "Have fun",
-   "pos": "expression",
-   "ipa": "/hæv fʌn/",
-   "vi": "chơi vui nhé",
-   "explain": "Lời chúc người khác có thời gian vui vẻ.",
-   "example": "You're going to the beach? Have fun!",
-   "exampleVi": "Bạn đi biển à? Chơi vui nhé!",
-   "collocations": [
-    "have fun",
-    "have fun at the party",
-    "have a good time"
+    "sounds good to me",
+    "that sounds great"
    ]
   }
  ],

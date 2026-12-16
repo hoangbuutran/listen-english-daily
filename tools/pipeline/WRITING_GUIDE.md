@@ -29,10 +29,11 @@ Audience: Vietnamese learners who **listen while walking or exercising**. The di
   - **clear age/seniority gap** (family, boss–junior): anh/chị – em, con – bố/mẹ, etc.
 - IT terms that Vietnamese developers say in English (deploy, bug, PR, API, merge, commit…) may stay in English.
 
-## Vocabulary (7–10 items)
-- Each item: `w` (appears **verbatim** in the dialogue), `pos`, `ipa`, `vi`, `explain` (Vietnamese, one sentence), `example` (a NEW English sentence containing `w`, not a dialogue line), `exampleVi`, `collocations` (2–3).
-- IPA: General American, between slashes, the Cambridge-dictionary style **with** length marks, e.g. `/ˈriːfæktər/`, `/ˈɑːrɡjuːmənt/`, `/ɡoʊ/`. Primary stress `ˈ`, secondary `ˌ`.
-- Choose words and phrases that are worth learning at that level (phrasal verbs, collocations, useful expressions), not trivial ones.
+## Vocabulary (10–16 items; rules since 2026-12)
+- Balance: **5–8 single words** (`pos`: noun, verb, adjective, adverb, preposition, conjunction, pronoun, determiner, interjection, modal verb) and **5–8 common phrases** (`pos`: phrase, phrasal verb, collocation, idiom, expression, sentence pattern, response). Lint requires 8–16 items and warns if either group has fewer than 4.
+- Each item: `w` (appears **verbatim** in the dialogue), `pos`, `ipa`, `vi` (meaning in this context), `explain` (Vietnamese, one sentence on usage/nuance), `example` (**a sentence quoted from this lesson's own dialogue** containing `w`, never an invented one), `exampleVi` (translation of that sentence), `collocations` (2–3).
+- IPA: General American, between slashes, Cambridge style **with** length marks, e.g. `/ˈriːfæktər/`, `/ˈɑːrɡjuːmənt/`, `/ɡoʊ/`, `/ɜːr/` (not ɝ). Rhotic, no /əʊ/ or /ɒ/. Primary stress `ˈ`, secondary `ˌ`.
+- Choose what learners will meet and reuse: useful everyday/work words and natural spoken phrases, collocations, phrasal verbs; for IT keep technical terms exact and add the workplace phrases used in reviews, debugging and meetings.
 
 ## Speakers and voices (Kokoro)
 - `speakers`: `{"A": {"name", "gender", "role", "voice"}, ...}`.

@@ -154,17 +154,31 @@
  ],
  "vocab": [
   {
+   "w": "proposal",
+   "pos": "noun",
+   "ipa": "/prəˈpoʊzəl/",
+   "vi": "đề xuất",
+   "explain": "Một phương án được đưa ra để mọi người cùng xem xét; động từ là \"propose\".",
+   "example": "Anna, you've got a proposal?",
+   "exampleVi": "Anna, bạn có đề xuất rồi phải không?",
+   "collocations": [
+    "a design proposal",
+    "make a proposal",
+    "review the proposal"
+   ]
+  },
+  {
    "w": "propagation",
    "pos": "noun",
    "ipa": "/ˌprɑːpəˈɡeɪʃən/",
-   "vi": "propagation, cách lan truyền transaction",
-   "explain": "Thiết lập quyết định method sẽ tham gia transaction đang có hay mở transaction mới.",
-   "example": "The default propagation joins the existing transaction if there is one.",
-   "exampleVi": "Propagation mặc định sẽ tham gia transaction đang có nếu có.",
+   "vi": "propagation (cách transaction được truyền giữa các method)",
+   "explain": "Trong Spring, propagation quyết định method dùng chung transaction hay mở transaction mới; nghĩa chung là \"sự lan truyền\".",
+   "example": "The audit writer gets its own transaction with propagation REQUIRES_NEW.",
+   "exampleVi": "Audit writer sẽ có transaction riêng với propagation REQUIRES_NEW.",
    "collocations": [
     "propagation level",
-    "default propagation",
-    "change the propagation"
+    "REQUIRED propagation",
+    "error propagation"
    ]
   },
   {
@@ -172,25 +186,27 @@
    "pos": "adjective",
    "ipa": "/səˈspendɪd/",
    "vi": "bị tạm treo",
-   "explain": "Transaction bên ngoài tạm dừng nhưng vẫn giữ connection trong lúc transaction mới chạy.",
-   "example": "While the inner transaction runs, the outer one is suspended but keeps its locks.",
-   "exampleVi": "Trong lúc transaction bên trong chạy, transaction bên ngoài bị tạm treo nhưng vẫn giữ lock.",
+   "explain": "Transaction bên ngoài bị tạm dừng nhưng vẫn giữ connection; nghĩa khác là \"bị đình chỉ\" (tài khoản, học sinh).",
+   "example": "The outer one stays open and suspended, while the audit writer borrows a second one from the pool.",
+   "exampleVi": "Connection bên ngoài vẫn mở và bị tạm treo, trong khi audit writer mượn thêm một connection nữa từ pool.",
    "collocations": [
-    "stay suspended",
-    "the suspended transaction"
+    "suspended transaction",
+    "account suspended",
+    "suspended thread"
    ]
   },
   {
-   "w": "stalls",
+   "w": "stall",
    "pos": "verb",
-   "ipa": "/stɔːlz/",
+   "ipa": "/stɔːl/",
    "vi": "bị đứng, khựng lại",
-   "explain": "Một quá trình ngừng tiến triển dù chưa lỗi hẳn.",
-   "example": "When the disk fills up, the whole pipeline stalls without any clear error.",
-   "exampleVi": "Khi ổ đĩa đầy, cả pipeline bị đứng mà không có lỗi gì rõ ràng.",
+   "explain": "Dùng cho tiến trình, dự án, xe chết máy; danh từ \"a stall\" còn là quầy hàng ở chợ.",
+   "example": "Everyone waits thirty seconds for the connection timeout, and the whole batch stalls.",
+   "exampleVi": "Ai cũng chờ ba mươi giây tới connection timeout, và cả batch bị đứng.",
    "collocations": [
     "the batch stalls",
-    "progress stalls"
+    "the project stalled",
+    "stall the engine"
    ]
   },
   {
@@ -198,91 +214,153 @@
    "pos": "noun",
    "ipa": "/ˈseɪvpɔɪnt/",
    "vi": "savepoint, điểm lưu trong transaction",
-   "explain": "Điểm đánh dấu bên trong transaction để có thể rollback một phần về đó.",
-   "example": "If one item fails, we roll back to the savepoint and continue with the next one.",
-   "exampleVi": "Nếu một item lỗi, mình rollback về savepoint rồi làm tiếp item sau.",
+   "explain": "Mốc bên trong transaction để rollback một phần về đó mà không hủy cả transaction.",
+   "example": "It's just a savepoint on the same connection.",
+   "exampleVi": "Nó chỉ là một savepoint trên cùng connection thôi.",
    "collocations": [
     "create a savepoint",
-    "roll back to a savepoint"
+    "roll back to a savepoint",
+    "nested transaction"
    ]
   },
   {
-   "w": "headroom",
-   "pos": "noun",
-   "ipa": "/ˈhedruːm/",
-   "vi": "dư địa, khoảng dự phòng",
-   "explain": "Phần năng lực còn trống để chịu thêm tải mà hệ thống không bị quá tải.",
-   "example": "Keep some headroom in the pool for health checks and admin queries.",
-   "exampleVi": "Giữ lại chút dư địa trong pool cho health check và các query quản trị.",
+   "w": "abort",
+   "pos": "verb",
+   "ipa": "/əˈbɔːrt/",
+   "vi": "hủy giữa chừng",
+   "explain": "Dừng và hủy một tiến trình đang chạy; trang trọng và kỹ thuật hơn \"cancel\".",
+   "example": "Under serializable, Postgres aborts conflicting transactions with a serialization failure, and you have to retry them.",
+   "exampleVi": "Ở mức serializable, Postgres sẽ hủy các transaction xung đột với lỗi serialization failure, và mình phải retry chúng.",
    "collocations": [
-    "leave some headroom",
-    "enough headroom",
-    "headroom for spikes"
+    "abort the transaction",
+    "abort the build",
+    "abort the mission"
+   ]
+  },
+  {
+   "w": "conditional",
+   "pos": "adjective",
+   "ipa": "/kənˈdɪʃənəl/",
+   "vi": "có điều kiện",
+   "explain": "\"Conditional update\" là câu UPDATE chỉ chạy khi điều kiện WHERE còn đúng, một cách tránh xử lý trùng.",
+   "example": "For this case, a conditional update is simpler: set the status to processing only where it's still pending, and check that exactly one row changed.",
+   "exampleVi": "Với trường hợp này, một câu update có điều kiện đơn giản hơn: chỉ chuyển status sang processing khi nó vẫn đang pending, và kiểm tra đúng một dòng bị thay đổi.",
+   "collocations": [
+    "conditional update",
+    "conditional logic",
+    "conditional offer"
+   ]
+  },
+  {
+   "w": "roll back",
+   "pos": "phrasal verb",
+   "ipa": "/roʊl ˈbæk/",
+   "vi": "rollback, hoàn tác",
+   "explain": "Hủy mọi thay đổi của transaction hoặc quay về phiên bản deploy trước.",
+   "example": "Compliance wants a record of every payout attempt, including the ones that fail and roll back.",
+   "exampleVi": "Bên compliance muốn có bản ghi cho mọi lần thử payout, kể cả những lần lỗi và bị rollback.",
+   "collocations": [
+    "roll back the transaction",
+    "roll back a release",
+    "roll back changes"
+   ]
+  },
+  {
+   "w": "I guess",
+   "pos": "expression",
+   "ipa": "/aɪ ˈɡes/",
+   "vi": "chắc là, mình đoán",
+   "explain": "Thêm vào câu để nói mình không hoàn toàn chắc chắn; rất phổ biến trong văn nói Mỹ.",
+   "example": "Two, I guess.",
+   "exampleVi": "Chắc là hai.",
+   "collocations": [
+    "I guess so",
+    "I guess not",
+    "I guess you're right"
+   ]
+  },
+  {
+   "w": "warn about",
+   "pos": "phrasal verb",
+   "ipa": "/ˈwɔːrn əˌbaʊt/",
+   "vi": "cảnh báo về",
+   "explain": "Báo trước một rủi ro; cũng dùng \"warn somebody about something\".",
+   "example": "The Spring docs warn about this specifically.",
+   "exampleVi": "Tài liệu Spring cảnh báo đúng trường hợp này.",
+   "collocations": [
+    "warn about the risk",
+    "warn you about",
+    "a warning about"
+   ]
+  },
+  {
+   "w": "meet the requirement",
+   "pos": "collocation",
+   "ipa": "/miːt ðə rɪˈkwaɪərmənt/",
+   "vi": "đáp ứng yêu cầu",
+   "explain": "Động từ \"meet\" đi với requirement, deadline, target, expectations.",
+   "example": "That doesn't meet the requirement.",
+   "exampleVi": "Cách đó không đáp ứng yêu cầu.",
+   "collocations": [
+    "meet the deadline",
+    "meet expectations",
+    "meet the target"
    ]
   },
   {
    "w": "rule of thumb",
    "pos": "idiom",
    "ipa": "/ˌruːl əv ˈθʌm/",
-   "vi": "nguyên tắc kinh nghiệm",
-   "explain": "Quy tắc đơn giản dựa trên kinh nghiệm, không chính xác tuyệt đối nhưng hữu ích.",
-   "example": "As a rule of thumb, set the client timeout below the server timeout.",
-   "exampleVi": "Theo kinh nghiệm, hãy đặt timeout của client thấp hơn timeout của server.",
+   "vi": "nguyên tắc chung, quy tắc kinh nghiệm",
+   "explain": "Quy tắc đơn giản rút ra từ kinh nghiệm, đúng trong đa số trường hợp chứ không tuyệt đối.",
+   "example": "The rule of thumb is more connections than concurrent threads, by at least one.",
+   "exampleVi": "Nguyên tắc chung là số connection phải nhiều hơn số thread chạy đồng thời, ít nhất là một.",
    "collocations": [
+    "a good rule of thumb",
     "as a rule of thumb",
-    "a good rule of thumb"
+    "general rule"
    ]
   },
   {
-   "w": "serialization failure",
-   "pos": "noun phrase",
-   "ipa": "/ˌsɪriələˈzeɪʃən ˈfeɪljər/",
-   "vi": "lỗi serialization failure",
-   "explain": "Lỗi database trả về khi các transaction chạy đồng thời xung đột ở mức serializable, cần chạy lại.",
-   "example": "The job retries up to three times when it hits a serialization failure.",
-   "exampleVi": "Job sẽ retry tối đa ba lần khi gặp lỗi serialization failure.",
+   "w": "if that matters",
+   "pos": "expression",
+   "ipa": "/ɪf ðæt ˈmætərz/",
+   "vi": "không biết có ảnh hưởng gì không",
+   "explain": "Thêm vào cuối câu khi đưa thông tin mà mình chưa chắc là có liên quan.",
+   "example": "And the annotation is on an inner method, if that matters.",
+   "exampleVi": "Mà annotation đó nằm trên một method bên trong, không biết có ảnh hưởng gì không.",
    "collocations": [
-    "hit a serialization failure",
-    "retry on serialization failure"
-   ]
-  },
-  {
-   "w": "silently ignored",
-   "pos": "verb phrase",
-   "ipa": "/ˈsaɪləntli ɪɡˈnɔːrd/",
-   "vi": "bị âm thầm bỏ qua",
-   "explain": "Cấu hình không có tác dụng nhưng cũng không báo lỗi hay cảnh báo gì.",
-   "example": "The timeout property was silently ignored because of a typo in its name.",
-   "exampleVi": "Thuộc tính timeout bị âm thầm bỏ qua vì gõ sai tên.",
-   "collocations": [
-    "be silently ignored",
-    "silently ignored setting"
-   ]
-  },
-  {
-   "w": "in the first place",
-   "pos": "idiom",
-   "ipa": "/ɪn ðə ˌfɝːst ˈpleɪs/",
-   "vi": "ngay từ đầu",
-   "explain": "Nhấn mạnh rằng điều gì đó đã không đúng ngay từ lúc bắt đầu.",
-   "example": "Why did we cache this endpoint in the first place?",
-   "exampleVi": "Tại sao ngay từ đầu mình lại cache endpoint này?",
-   "collocations": [
-    "never worked in the first place",
-    "why ... in the first place"
+    "if it matters",
+    "it doesn't matter",
+    "that's what matters"
    ]
   },
   {
    "w": "fail loudly",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/feɪl ˈlaʊdli/",
-   "vi": "báo lỗi rõ ràng, không im lặng",
-   "explain": "Khi có sai sót thì ném lỗi ngay để người khác thấy, thay vì âm thầm chạy sai.",
-   "example": "Misconfigured jobs should fail loudly instead of skipping records.",
-   "exampleVi": "Job cấu hình sai nên báo lỗi rõ ràng thay vì lặng lẽ bỏ qua bản ghi.",
+   "vi": "báo lỗi rõ ràng, ồn ào",
+   "explain": "Nguyên tắc: khi sai thì phải lỗi rõ ràng để dễ thấy, đối lập với \"fail silently\".",
+   "example": "Should I also make the transaction manager validate existing transactions, so mismatches fail loudly?",
+   "exampleVi": "Có nên bật cho transaction manager validate các transaction đang có, để cấu hình lệch nhau thì báo lỗi rõ ràng không?",
    "collocations": [
-    "fail loudly in tests",
-    "make it fail loudly"
+    "fail loudly",
+    "fail silently",
+    "fail fast"
+   ]
+  },
+  {
+   "w": "at least",
+   "pos": "phrase",
+   "ipa": "/ət ˈliːst/",
+   "vi": "ít nhất là",
+   "explain": "Đặt trước mức tối thiểu chấp nhận được; còn dùng để nêu mặt tích cực (\"at least it works\").",
+   "example": "Yes, at least in tests.",
+   "exampleVi": "Có, ít nhất là trong test.",
+   "collocations": [
+    "at least once",
+    "at least for now",
+    "at the very least"
    ]
   }
  ],

@@ -139,80 +139,69 @@
  ],
  "vocab": [
   {
-   "w": "jumping on",
-   "pos": "phrasal verb",
-   "ipa": "/ˈdʒʌmpɪŋ ɑːn/",
-   "vi": "nhanh chóng tham gia (cuộc gọi)",
-   "explain": "Vào một cuộc gọi hoặc một việc gấp ngay khi được nhờ.",
-   "example": "Thanks for jumping on so quickly, I know it's late.",
-   "exampleVi": "Cảm ơn bạn đã vào nhanh vậy, mình biết là muộn rồi.",
-   "collocations": [
-    "jump on a call",
-    "jump on the issue"
-   ]
-  },
-  {
    "w": "climbing",
    "pos": "verb",
    "ipa": "/ˈklaɪmɪŋ/",
-   "vi": "đang tăng dần",
-   "explain": "Một chỉ số tiếp tục tăng lên theo thời gian.",
-   "example": "Memory usage kept climbing until the pod was killed.",
-   "exampleVi": "Bộ nhớ cứ tăng dần cho tới khi pod bị kill.",
+   "vi": "đang tăng lên",
+   "explain": "Nghĩa gốc là leo; dùng cho số liệu tăng dần (lag, latency, CPU). Chữ b câm: /ˈklaɪmɪŋ/.",
+   "example": "Fraud scoring lag crossed one point eight million twenty minutes ago and it's still climbing.",
+   "exampleVi": "Lag của fraud scoring vượt một triệu tám từ hai mươi phút trước và vẫn đang tăng.",
    "collocations": [
     "still climbing",
     "latency is climbing",
-    "climbing steadily"
+    "climb steadily"
    ]
   },
   {
-   "w": "spread out",
-   "pos": "verb phrase",
-   "ipa": "/spred aʊt/",
-   "vi": "được chia đều, trải ra",
-   "explain": "Phân bố đều trên nhiều nơi thay vì dồn vào một chỗ.",
-   "example": "The traffic is spread out across all nodes, so no single one is overloaded.",
-   "exampleVi": "Traffic được chia đều trên các node, nên không node nào bị quá tải.",
+   "w": "stable",
+   "pos": "adjective",
+   "ipa": "/ˈsteɪbəl/",
+   "vi": "ổn định",
+   "explain": "Hệ thống không thay đổi thất thường; với consumer group là không có member vào/ra liên tục.",
+   "example": "Is the consumer group stable?",
+   "exampleVi": "Consumer Group có ổn định không?",
    "collocations": [
-    "spread out evenly",
-    "spread out the load"
+    "stable group",
+    "stable release",
+    "keep it stable"
    ]
   },
   {
-   "w": "hot partition",
-   "pos": "noun phrase",
-   "ipa": "/hɑːt pɑːrˈtɪʃən/",
-   "vi": "partition nóng, nhận quá nhiều dữ liệu",
-   "explain": "Partition nhận lượng message lớn hơn hẳn các partition khác, thường do một key quá phổ biến.",
-   "example": "A single celebrity account created a hot partition in the likes topic.",
-   "exampleVi": "Một tài khoản người nổi tiếng đã tạo ra partition nóng trong topic lượt thích.",
+   "w": "assigned",
+   "pos": "verb",
+   "ipa": "/əˈsaɪnd/",
+   "vi": "được giao (partition, việc)",
+   "explain": "Trong Kafka mỗi partition được assign cho một consumer; nghĩa chung là được phân công.",
+   "example": "Extra pods would get nothing assigned.",
+   "exampleVi": "Pod thêm vào sẽ không được giao gì cả.",
    "collocations": [
-    "a hot partition",
-    "avoid hot partitions",
-    "hot key"
+    "partition assignment",
+    "assign a ticket",
+    "get assigned to"
    ]
   },
   {
-   "w": "flash sale",
-   "pos": "noun phrase",
-   "ipa": "/flæʃ seɪl/",
-   "vi": "đợt giảm giá chớp nhoáng",
-   "explain": "Chương trình giảm giá trong thời gian ngắn, tạo ra lượng truy cập tăng đột biến.",
-   "example": "We pre-scale the checkout service before every flash sale.",
-   "exampleVi": "Tụi mình scale trước checkout service trước mỗi đợt flash sale.",
+   "w": "expiry",
+   "pos": "noun",
+   "ipa": "/ɪkˈspaɪri/",
+   "vi": "thời gian hết hạn",
+   "explain": "Với cache là sau bao lâu thì dữ liệu bị loại; người Mỹ cũng hay nói 'expiration'.",
+   "example": "A small in-memory cache with a one-minute expiry would remove almost all those lookups.",
+   "exampleVi": "Một cache nhỏ trong bộ nhớ, hết hạn sau một phút, sẽ bỏ được gần hết các lần tra cứu đó.",
    "collocations": [
-    "run a flash sale",
-    "during a flash sale"
+    "one-minute expiry",
+    "cache expiry",
+    "expiration time"
    ]
   },
   {
    "w": "drain",
    "pos": "verb",
    "ipa": "/dreɪn/",
-   "vi": "xả hết, xử lý hết lượng tồn đọng",
-   "explain": "Xử lý hết các message đang chờ cho tới khi lag về gần không.",
-   "example": "It took two hours to drain the queue after the outage.",
-   "exampleVi": "Mất hai tiếng mới xả hết hàng đợi sau sự cố.",
+   "vi": "xả hết (lượng tồn đọng)",
+   "explain": "Xử lý hết dần backlog; nghĩa gốc là tháo nước, làm cạn.",
+   "example": "Even at full speed it takes a while to drain almost two million records.",
+   "exampleVi": "Kể cả chạy hết tốc lực thì xả gần hai triệu record cũng mất một lúc.",
    "collocations": [
     "drain the backlog",
     "drain the queue",
@@ -223,53 +212,154 @@
    "w": "saturate",
    "pos": "verb",
    "ipa": "/ˈsætʃəreɪt/",
-   "vi": "làm bão hòa, làm quá tải",
-   "explain": "Dùng hết năng lực của một tài nguyên, khiến nó không thể nhận thêm.",
-   "example": "The nightly export can saturate the network link to the data center.",
-   "exampleVi": "Job export ban đêm có thể làm nghẽn đường mạng tới data center.",
+   "vi": "làm nghẽn, làm quá tải hoàn toàn",
+   "explain": "Dùng tới mức tối đa công suất, không nhận thêm được nữa; nghĩa gốc là làm bão hòa.",
+   "example": "One merchant can saturate a partition every time they run a promotion.",
+   "exampleVi": "Một merchant có thể làm nghẽn một partition mỗi lần họ chạy khuyến mãi.",
    "collocations": [
     "saturate the CPU",
-    "saturate a partition",
-    "fully saturated"
+    "saturate the network",
+    "saturation point"
    ]
   },
   {
    "w": "re-key",
    "pos": "verb",
    "ipa": "/ˌriːˈkiː/",
-   "vi": "đổi key của message",
-   "explain": "Thay đổi giá trị dùng làm key, kéo theo việc message được phân vào partition khác.",
-   "example": "We had to re-key the topic by account ID to keep each account's events in order.",
-   "exampleVi": "Tụi mình phải đổi key của topic sang account ID để giữ thứ tự event của từng tài khoản.",
+   "vi": "đổi key (của message)",
+   "explain": "Đổi cách chọn key nên đổi luôn partition của event; cần kế hoạch migration cẩn thận.",
+   "example": "Should we re-key by card ID?",
+   "exampleVi": "Mình có nên đổi key sang card ID không?",
    "collocations": [
-    "re-key a topic",
-    "re-key by user ID"
+    "re-key by card ID",
+    "re-keying proposal",
+    "message key"
+   ]
+  },
+  {
+   "w": "meanwhile",
+   "pos": "adverb",
+   "ipa": "/ˈmiːnwaɪl/",
+   "vi": "trong lúc đó",
+   "explain": "Nói về việc làm song song trong khi chờ việc chính; còn dạng 'in the meantime'.",
+   "example": "Meanwhile, I'll tell the payments team that scoring is delayed.",
+   "exampleVi": "Trong lúc đó, mình sẽ báo team payments là việc chấm điểm đang bị trễ.",
+   "collocations": [
+    "in the meantime",
+    "meanwhile, let's",
+    "at the same time"
+   ]
+  },
+  {
+   "w": "jumping on",
+   "pos": "phrasal verb",
+   "ipa": "/ˌdʒʌmpɪŋ ˈɑːn/",
+   "vi": "vào cuộc gọi, tham gia ngay",
+   "explain": "'Jump on a call' là vào nhanh một cuộc gọi; 'Thanks for jumping on' dùng mở đầu cuộc gọi khẩn.",
+   "example": "Thanks for jumping on.",
+   "exampleVi": "Cảm ơn mọi người đã vào gọi.",
+   "collocations": [
+    "jump on a call",
+    "hop on a call",
+    "jump on it"
+   ]
+  },
+  {
+   "w": "spread out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌspred ˈaʊt/",
+   "vi": "chia đều, rải đều",
+   "explain": "Phân bố ra nhiều nơi thay vì dồn một chỗ; 'spread out the load' là chia tải.",
+   "example": "The lag isn't spread out.",
+   "exampleVi": "Lag không chia đều.",
+   "collocations": [
+    "spread out the load",
+    "spread across partitions",
+    "evenly spread"
+   ]
+  },
+  {
+   "w": "hot partition",
+   "pos": "collocation",
+   "ipa": "/ˌhɑːt pɑːrˈtɪʃən/",
+   "vi": "partition nóng (nhận tải lệch quá nhiều)",
+   "explain": "Một partition nhận phần lớn traffic do key bị lệch; cũng gặp 'hot key', 'hot shard'.",
+   "example": "So one hot partition.",
+   "exampleVi": "Vậy là một partition nóng.",
+   "collocations": [
+    "hot key",
+    "hot shard",
+    "data skew"
+   ]
+  },
+  {
+   "w": "flash sale",
+   "pos": "collocation",
+   "ipa": "/ˈflæʃ seɪl/",
+   "vi": "flash sale, đợt giảm giá chớp nhoáng",
+   "explain": "Khuyến mãi ngắn với lượng truy cập tăng vọt, thường gây đột biến tải.",
+   "example": "We key by merchant ID, and a big electronics retailer is running a flash sale tonight.",
+   "exampleVi": "Mình dùng merchant ID làm key, mà tối nay một chuỗi bán lẻ đồ điện tử lớn đang chạy flash sale.",
+   "collocations": [
+    "run a flash sale",
+    "flash sale traffic",
+    "traffic spike"
+   ]
+  },
+  {
+   "w": "behind a feature flag",
+   "pos": "collocation",
+   "ipa": "/bɪˌhaɪnd ə ˈfiːtʃər flæɡ/",
+   "vi": "sau feature flag (bật/tắt được bằng cờ)",
+   "explain": "Ship code nhưng có thể bật tắt từ cấu hình, không cần deploy lại; an toàn khi sửa gấp.",
+   "example": "I can ship it behind a feature flag in about thirty minutes.",
+   "exampleVi": "Mình ship sau feature flag trong khoảng ba mươi phút được.",
+   "collocations": [
+    "ship behind a flag",
+    "toggle the flag",
+    "feature toggle"
+   ]
+  },
+  {
+   "w": "root cause",
+   "pos": "collocation",
+   "ipa": "/ˌruːt ˈkɔːz/",
+   "vi": "nguyên nhân gốc",
+   "explain": "Lý do sâu xa gây ra sự cố, khác với triệu chứng; 'root cause analysis' (RCA).",
+   "example": "But let's be honest about the root cause: the key.",
+   "exampleVi": "Nhưng nói thẳng về nguyên nhân gốc: là key.",
+   "collocations": [
+    "root cause analysis",
+    "find the root cause",
+    "fix the root cause"
    ]
   },
   {
    "w": "fail open",
-   "pos": "verb phrase",
-   "ipa": "/feɪl ˈoʊpən/",
-   "vi": "khi lỗi thì vẫn cho qua",
-   "explain": "Khi một kiểm tra không chạy được thì hệ thống vẫn cho phép yêu cầu đi tiếp.",
-   "example": "We chose to fail open, so a Redis outage won't block every request.",
-   "exampleVi": "Tụi mình chọn cách khi lỗi vẫn cho qua, nên Redis sập cũng không chặn mọi request.",
+   "pos": "collocation",
+   "ipa": "/ˌfeɪl ˈoʊpən/",
+   "vi": "fail open, khi lỗi thì vẫn cho qua",
+   "explain": "Khi kiểm tra không chạy được thì cho request đi tiếp; 'fail closed' là chặn hết.",
+   "example": "Do we fail open or closed for now?",
+   "exampleVi": "Tạm thời mình fail open hay fail closed?",
    "collocations": [
-    "fail open or closed",
-    "fail closed"
+    "fail closed",
+    "fail safe",
+    "fail open by default"
    ]
   },
   {
-   "w": "write up",
-   "pos": "phrasal verb",
-   "ipa": "/raɪt ʌp/",
-   "vi": "viết lại thành tài liệu",
-   "explain": "Viết một bản mô tả rõ ràng về sự việc, đề xuất hoặc kết luận.",
-   "example": "Can you write up the timeline for the postmortem?",
-   "exampleVi": "Bạn viết lại dòng thời gian cho buổi postmortem được không?",
+   "w": "On it",
+   "pos": "response",
+   "ipa": "/ˈɑːn ɪt/",
+   "vi": "Mình làm ngay",
+   "explain": "Câu đáp rất ngắn khi nhận việc, nhất là trong sự cố; tương tự 'I'm on it'.",
+   "example": "On it.",
+   "exampleVi": "Mình làm ngay.",
    "collocations": [
-    "write up a proposal",
-    "a short write-up"
+    "I'm on it",
+    "will do",
+    "on it now"
    ]
   }
  ],

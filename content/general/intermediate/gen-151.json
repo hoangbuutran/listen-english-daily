@@ -133,115 +133,213 @@
  ],
  "vocab": [
   {
-   "w": "What are my options?",
-   "pos": "sentence pattern",
-   "ipa": "/ˌwʌt ɑːr maɪ ˈɑːpʃənz/",
-   "vi": "tôi có những lựa chọn nào?",
-   "explain": "Câu hỏi lịch sự khi gặp sự cố và muốn biết có những cách giải quyết nào.",
-   "example": "The hotel is fully booked tonight, so what are my options?",
-   "exampleVi": "Khách sạn kín phòng tối nay rồi, vậy tôi có những lựa chọn nào?",
+   "w": "cancelled",
+   "pos": "adjective",
+   "ipa": "/ˈkænsəld/",
+   "vi": "bị hủy",
+   "explain": "Chuyến tàu, xe, sự kiện không diễn ra nữa; Mỹ hay viết 'canceled'.",
+   "example": "Excuse me, the board says my train to Boston is cancelled.",
+   "exampleVi": "Xin lỗi anh, bảng thông báo ghi chuyến tàu đi Boston của tôi bị hủy.",
    "collocations": [
-    "explore your options",
-    "weigh up the options",
-    "keep your options open"
+    "a cancelled flight",
+    "be cancelled due to",
+    "cancel a booking"
    ]
   },
   {
-   "w": "Is there a later train",
-   "pos": "question",
-   "ipa": "/ɪz ðer ə ˈleɪtər treɪn/",
-   "vi": "có chuyến tàu muộn hơn không",
-   "explain": "Hỏi xem còn chuyến nào sau đó không khi bạn lỡ hoặc không đi được chuyến hiện tại.",
-   "example": "We just missed the last bus. Is there a later train to the airport?",
-   "exampleVi": "Mình vừa lỡ chuyến xe buýt cuối. Có chuyến tàu nào muộn hơn ra sân bay không?",
+   "w": "replacement",
+   "pos": "adjective",
+   "ipa": "/rɪˈpleɪsmənt/",
+   "vi": "thay thế",
+   "explain": "'Replacement bus' là xe buýt chạy thay cho tàu khi tuyến bị gián đoạn; vốn là danh từ dùng như tính từ.",
+   "example": "Well, you can wait for the first train tomorrow, or there's a replacement bus tonight.",
+   "exampleVi": "Dạ, chị có thể đợi chuyến tàu đầu tiên sáng mai, hoặc tối nay có xe buýt thay thế.",
    "collocations": [
-    "a later flight",
-    "catch a later train",
-    "an earlier train"
+    "a replacement bus",
+    "a replacement part",
+    "find a replacement"
+   ]
+  },
+  {
+   "w": "engineers",
+   "pos": "noun",
+   "ipa": "/ˌendʒɪˈnɪrz/",
+   "vi": "kỹ sư, thợ kỹ thuật",
+   "explain": "Người sửa chữa, bảo trì máy móc, đường ray; không chỉ người có bằng kỹ sư.",
+   "example": "The whole line is closed until the engineers fix it, probably around midnight.",
+   "exampleVi": "Cả tuyến đóng cho đến khi kỹ sư sửa xong, chắc khoảng nửa đêm.",
+   "collocations": [
+    "a software engineer",
+    "send an engineer",
+    "railway engineers"
+   ]
+  },
+  {
+   "w": "voucher",
+   "pos": "noun",
+   "ipa": "/ˈvaʊtʃər/",
+   "vi": "phiếu (đổi dịch vụ, giảm giá)",
+   "explain": "Phiếu dùng thay tiền để nhận dịch vụ; người Việt cũng hay gọi luôn là 'voucher'.",
+   "example": "If I wait, can I get a hotel voucher for tonight?",
+   "exampleVi": "Nếu tôi đợi thì tôi có được phiếu ở khách sạn tối nay không?",
+   "collocations": [
+    "a hotel voucher",
+    "a gift voucher",
+    "a discount voucher"
+   ]
+  },
+  {
+   "w": "packed",
+   "pos": "adjective",
+   "ipa": "/pækt/",
+   "vi": "chật kín người",
+   "explain": "Đông nghẹt; 'packed with' là đầy ắp thứ gì.",
+   "example": "But won't the bus be packed with everyone from the train?",
+   "exampleVi": "Nhưng xe buýt chắc sẽ chật kín người từ chuyến tàu nhỉ?",
+   "collocations": [
+    "packed with people",
+    "a packed train",
+    "packed out"
+   ]
+  },
+  {
+   "w": "reserve",
+   "pos": "verb",
+   "ipa": "/rɪˈzɜːrv/",
+   "vi": "đặt trước, giữ chỗ",
+   "explain": "Giữ chỗ trước cho ai (ghế, bàn, phòng); gần nghĩa với 'book'.",
+   "example": "I can reserve a seat for you right now.",
+   "exampleVi": "Tôi có thể đặt chỗ cho chị ngay bây giờ.",
+   "collocations": [
+    "reserve a seat",
+    "reserve a table",
+    "reserved for"
+   ]
+  },
+  {
+   "w": "entrance",
+   "pos": "noun",
+   "ipa": "/ˈentrəns/",
+   "vi": "cổng vào, lối vào",
+   "explain": "Cửa hoặc cổng để đi vào; 'main entrance' là cổng chính, ngược lại là 'exit'.",
+   "example": "Outside the main entrance, bay three.",
+   "exampleVi": "Ngay bên ngoài cổng chính, bến số ba.",
+   "collocations": [
+    "the main entrance",
+    "the back entrance",
+    "entrance fee"
+   ]
+  },
+  {
+   "w": "I'm afraid so.",
+   "pos": "response",
+   "ipa": "/aɪm əˈfreɪd soʊ/",
+   "vi": "Rất tiếc là đúng vậy.",
+   "explain": "Xác nhận một tin xấu một cách lịch sự; phủ định là 'I'm afraid not'.",
+   "example": "I'm afraid so.",
+   "exampleVi": "Rất tiếc là đúng vậy.",
+   "collocations": [
+    "I'm afraid not",
+    "unfortunately, yes",
+    "sadly so"
+   ]
+  },
+  {
+   "w": "What are my options?",
+   "pos": "expression",
+   "ipa": "/wʌt ɑːr maɪ ˈɑːpʃənz/",
+   "vi": "Tôi có những lựa chọn nào?",
+   "explain": "Hỏi nhân viên các cách giải quyết khi kế hoạch bị trục trặc.",
+   "example": "What are my options?",
+   "exampleVi": "Giờ tôi có những lựa chọn nào?",
+   "collocations": [
+    "weigh your options",
+    "keep your options open",
+    "the best option"
    ]
   },
   {
    "w": "That's a shame.",
-   "pos": "expression",
-   "ipa": "/ðæts ə ˈʃeɪm/",
-   "vi": "tiếc thật",
-   "explain": "Cách bày tỏ sự tiếc nuối nhẹ nhàng khi nghe một tin không vui.",
-   "example": "You can't come to the picnic on Sunday? That's a shame.",
-   "exampleVi": "Chủ nhật bạn không đi dã ngoại được à? Tiếc thật.",
+   "pos": "response",
+   "ipa": "/ðæts ə ʃeɪm/",
+   "vi": "Tiếc thật.",
+   "explain": "Bày tỏ tiếc nuối với tin không vui; không mang nghĩa 'xấu hổ'.",
+   "example": "That's a shame.",
+   "exampleVi": "Tiếc thật.",
    "collocations": [
     "what a shame",
-    "it's a real shame",
-    "such a shame"
+    "it's a shame that",
+    "that's too bad"
    ]
   },
   {
    "w": "cutting it close",
    "pos": "idiom",
-   "ipa": "/ˈkʌtɪŋ ɪt ˈkloʊs/",
-   "vi": "sát giờ, không còn dư thời gian",
-   "explain": "Để thời gian quá sát, gần như không còn khoảng dư nào nếu có trục trặc.",
-   "example": "Leaving at seven for an eight o'clock flight is really cutting it close.",
-   "exampleVi": "Bảy giờ mới đi cho chuyến bay tám giờ thì sát giờ thật đấy.",
+   "ipa": "/ˈkʌtɪŋ ɪt kloʊs/",
+   "vi": "sát giờ quá",
+   "explain": "Để quá ít thời gian dự phòng, dễ bị trễ; Anh-Anh hay nói 'cutting it fine'.",
+   "example": "That's cutting it close for a nine o'clock interview.",
+   "exampleVi": "Vậy thì hơi sát giờ cho buổi phỏng vấn lúc chín giờ.",
    "collocations": [
     "cut it close",
-    "cutting it a bit close",
-    "cutting it fine"
+    "cut it fine",
+    "leave it too late"
+   ]
+  },
+  {
+   "w": "filling up",
+   "pos": "phrasal verb",
+   "ipa": "/ˈfɪlɪŋ ʌp/",
+   "vi": "kín chỗ dần",
+   "explain": "Dần đầy người hoặc đồ; 'fill up' cũng là đổ đầy (bình xăng, ly).",
+   "example": "But the hotels near the station are filling up fast.",
+   "exampleVi": "Nhưng khách sạn gần ga đang kín phòng nhanh lắm.",
+   "collocations": [
+    "fill up fast",
+    "fill up the tank",
+    "the room filled up"
+   ]
+  },
+  {
+   "w": "get in",
+   "pos": "phrasal verb",
+   "ipa": "/ɡet ɪn/",
+   "vi": "đến nơi (tàu, xe)",
+   "explain": "Tàu, xe, máy bay đến nơi; còn có nghĩa lên xe hoặc vào được.",
+   "example": "When does it get in?",
+   "exampleVi": "Mấy giờ thì tới nơi?",
+   "collocations": [
+    "the train gets in at six",
+    "what time do you get in",
+    "arrive"
    ]
   },
   {
    "w": "Let me double-check.",
    "pos": "expression",
-   "ipa": "/let mi ˌdʌbəl ˈtʃek/",
-   "vi": "để tôi kiểm tra lại",
-   "explain": "Nói khi bạn muốn xem lại thông tin cho chắc chắn trước khi trả lời.",
-   "example": "I think the pharmacy closes at eight, but let me double-check.",
-   "exampleVi": "Tôi nghĩ nhà thuốc đóng cửa lúc tám giờ, nhưng để tôi kiểm tra lại.",
+   "ipa": "/let miː ˌdʌbəl ˈtʃek/",
+   "vi": "Để tôi kiểm tra lại.",
+   "explain": "Nói khi muốn xác nhận lại thông tin cho chắc chắn trước khi trả lời.",
+   "example": "Let me double-check.",
+   "exampleVi": "Để tôi kiểm tra lại.",
    "collocations": [
-    "double-check the details",
     "double-check the time",
-    "double-check with someone"
-   ]
-  },
-  {
-   "w": "Can I get a refund",
-   "pos": "question",
-   "ipa": "/kən aɪ ɡet ə ˈriːfʌnd/",
-   "vi": "tôi có được hoàn tiền không",
-   "explain": "Câu hỏi tự nhiên, ngắn gọn khi muốn lấy lại tiền cho một dịch vụ hoặc món hàng.",
-   "example": "The concert was cancelled. Can I get a refund for both tickets?",
-   "exampleVi": "Buổi hòa nhạc bị hủy rồi. Tôi có được hoàn tiền cả hai vé không?",
-   "collocations": [
-    "a full refund",
-    "a partial refund",
-    "ask for a refund"
-   ]
-  },
-  {
-   "w": "Is there anything you can do?",
-   "pos": "question",
-   "ipa": "/ɪz ðer ˈeniθɪŋ ju kən ˈduː/",
-   "vi": "anh/chị có giúp được gì không?",
-   "explain": "Nhờ nhân viên tìm cách giúp mình một cách lịch sự, không đòi hỏi.",
-   "example": "My card has been blocked and I need to pay rent today. Is there anything you can do?",
-   "exampleVi": "Thẻ của tôi bị khóa mà hôm nay tôi phải trả tiền nhà. Anh có giúp được gì không?",
-   "collocations": [
-    "anything I can do",
-    "nothing we can do",
-    "do what you can"
+    "let me check",
+    "make sure"
    ]
   },
   {
    "w": "I'll take the bus, then.",
-   "pos": "sentence pattern",
-   "ipa": "/aɪl ˈteɪk ðə ˈbʌs ðen/",
-   "vi": "vậy tôi đi xe buýt",
-   "explain": "'Then' ở cuối câu dùng để chốt lựa chọn sau khi đã nghe các phương án.",
-   "example": "The taxi costs forty dollars? I'll take the bus, then.",
-   "exampleVi": "Taxi tốn bốn mươi đô à? Vậy tôi đi xe buýt.",
+   "pos": "response",
+   "ipa": "/aɪl teɪk ðə bʌs ðen/",
+   "vi": "Vậy tôi đi xe buýt.",
+   "explain": "Chốt lựa chọn sau khi cân nhắc; 'then' ở cuối câu nghĩa là 'vậy thì'.",
+   "example": "I'll take the bus, then.",
+   "exampleVi": "Vậy tôi đi xe buýt.",
    "collocations": [
-    "take the train",
-    "take a taxi",
-    "I'll go with that, then"
+    "I'll take it",
+    "I'll go with that",
+    "take a taxi"
    ]
   }
  ],

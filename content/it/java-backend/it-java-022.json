@@ -129,115 +129,213 @@
  ],
  "vocab": [
   {
-   "w": "reproduced",
-   "pos": "verb (past)",
-   "ipa": "/ˌriːprəˈduːst/",
-   "vi": "tái hiện được (lỗi)",
-   "explain": "Làm cho một lỗi xảy ra lại theo đúng các bước để kiểm tra và tìm nguyên nhân.",
-   "example": "Nobody could fix the crash until someone reproduced it on a clean device.",
-   "exampleVi": "Không ai sửa được lỗi crash cho tới khi có người tái hiện nó trên một máy sạch.",
+   "w": "disappear",
+   "pos": "verb",
+   "ipa": "/ˌdɪsəˈpɪr/",
+   "vi": "biến mất",
+   "explain": "Dùng cho dữ liệu, đồ vật, người không còn thấy nữa; đối lập \"appear\".",
+   "example": "Users edit their display name in the app, and their phone number disappears.",
+   "exampleVi": "Người dùng sửa tên hiển thị trong app, xong số điện thoại của họ biến mất luôn.",
    "collocations": [
-    "reproduce a bug",
-    "reproduced it locally",
-    "hard to reproduce"
+    "data disappears",
+    "disappear completely",
+    "disappear from the screen"
+   ]
+  },
+  {
+   "w": "reproduce",
+   "pos": "verb",
+   "ipa": "/ˌriːprəˈduːs/",
+   "vi": "tái hiện (lỗi)",
+   "explain": "Làm lỗi xảy ra lại theo các bước nhất định để điều tra; viết tắt là \"repro\".",
+   "example": "I reproduced it on staging.",
+   "exampleVi": "Mình đã tái hiện được trên staging.",
+   "collocations": [
+    "reproduce the bug",
+    "can't reproduce",
+    "steps to reproduce"
+   ]
+  },
+  {
+   "w": "reasonable",
+   "pos": "adjective",
+   "ipa": "/ˈriːzənəbəl/",
+   "vi": "hợp lý",
+   "explain": "Nghe có lý, chấp nhận được; với giá cả là \"phải chăng\".",
+   "example": "It seemed reasonable to me.",
+   "exampleVi": "Mình thấy cũng hợp lý mà.",
+   "collocations": [
+    "seem reasonable",
+    "a reasonable request",
+    "reasonable price"
+   ]
+  },
+  {
+   "w": "replace",
+   "pos": "verb",
+   "ipa": "/rɪˈpleɪs/",
+   "vi": "thay thế",
+   "explain": "PUT nghĩa là thay thế toàn bộ resource, khác PATCH chỉ sửa một phần.",
+   "example": "PUT means replace the whole profile.",
+   "exampleVi": "PUT nghĩa là thay thế toàn bộ profile.",
+   "collocations": [
+    "replace the whole resource",
+    "replace with",
+    "full replacement"
+   ]
+  },
+  {
+   "w": "scary",
+   "pos": "adjective",
+   "ipa": "/ˈskeri/",
+   "vi": "đáng sợ",
+   "explain": "Văn nói thân mật; trong công việc dùng khi một rủi ro nghe đáng lo.",
+   "example": "That's a bit scary.",
+   "exampleVi": "Nghe hơi đáng sợ nhỉ.",
+   "collocations": [
+    "a bit scary",
+    "scary bug",
+    "that's scary"
+   ]
+  },
+  {
+   "w": "privacy",
+   "pos": "noun",
+   "ipa": "/ˈpraɪvəsi/",
+   "vi": "quyền riêng tư",
+   "explain": "Liên quan tới dữ liệu cá nhân như số điện thoại, email; \"privacy policy\" là chính sách bảo mật thông tin.",
+   "example": "Some users do want to remove it for privacy.",
+   "exampleVi": "Có người muốn gỡ nó vì lý do riêng tư thật.",
+   "collocations": [
+    "for privacy reasons",
+    "privacy policy",
+    "data privacy"
+   ]
+  },
+  {
+   "w": "restore",
+   "pos": "verb",
+   "ipa": "/rɪˈstɔːr/",
+   "vi": "khôi phục",
+   "explain": "Đưa dữ liệu hay hệ thống về trạng thái cũ, thường từ bản backup.",
+   "example": "I'll ship the PATCH endpoint behind a feature flag, and restore the lost phone numbers from last night's backup.",
+   "exampleVi": "Mình sẽ ship endpoint PATCH sau một feature flag, và khôi phục các số điện thoại bị mất từ bản backup tối qua.",
+   "collocations": [
+    "restore from backup",
+    "restore the data",
+    "restore service"
    ]
   },
   {
    "w": "partial update",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈpɑːrʃəl ˈʌpdeɪt/",
-   "vi": "cập nhật một phần",
-   "explain": "Chỉ thay đổi vài field của resource, các field còn lại giữ nguyên.",
-   "example": "The settings page sends a partial update with only the language field.",
-   "exampleVi": "Trang cài đặt gửi một bản cập nhật một phần chỉ có field ngôn ngữ.",
+   "vi": "partial update, cập nhật một phần",
+   "explain": "Chỉ gửi và sửa những field thay đổi; đây là việc của PATCH.",
+   "example": "What the app really wants is a partial update, and that's what PATCH is for.",
+   "exampleVi": "Thứ app thật sự cần là partial update, và PATCH sinh ra để làm việc đó.",
    "collocations": [
-    "support partial updates",
-    "send a partial update",
-    "a partial update endpoint"
+    "partial update",
+    "full update",
+    "partial refund"
    ]
   },
   {
    "w": "data loss",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈdeɪtə lɔːs/",
    "vi": "mất dữ liệu",
-   "explain": "Tình trạng dữ liệu bị xóa hoặc ghi đè ngoài ý muốn.",
-   "example": "A missing WHERE clause in the script caused serious data loss.",
-   "exampleVi": "Một câu lệnh thiếu điều kiện WHERE trong script đã gây mất dữ liệu nghiêm trọng.",
+   "explain": "Sự cố dữ liệu bị xóa hoặc ghi đè ngoài ý muốn, thường được coi là lỗi nghiêm trọng.",
+   "example": "It would stop the data loss, but then nobody could ever clear a field.",
+   "exampleVi": "Làm vậy thì hết mất dữ liệu, nhưng khi đó không ai xóa được field nào nữa.",
    "collocations": [
     "prevent data loss",
     "risk of data loss",
-    "silent data loss"
+    "lose data"
    ]
   },
   {
    "w": "clear a field",
-   "pos": "verb phrase",
-   "ipa": "/klɪr ə fiːld/",
+   "pos": "collocation",
+   "ipa": "/ˈklɪr ə ˈfiːld/",
    "vi": "xóa giá trị của một field",
-   "explain": "Đặt một field về trạng thái trống hoặc null theo chủ ý của người dùng.",
-   "example": "The form lets users clear a field by deleting the text and saving.",
-   "exampleVi": "Form cho phép người dùng xóa giá trị một field bằng cách xóa chữ rồi lưu.",
+   "explain": "\"Clear\" ở đây là làm trống giá trị, không phải xóa cả bản ghi.",
+   "example": "It would stop the data loss, but then nobody could ever clear a field.",
+   "exampleVi": "Làm vậy thì hết mất dữ liệu, nhưng khi đó không ai xóa được field nào nữa.",
    "collocations": [
-    "clear a field on purpose",
-    "clear an optional field",
-    "allow users to clear a field"
+    "clear the field",
+    "clear the cache",
+    "clear the form"
    ]
   },
   {
-   "w": "explicit null",
-   "pos": "noun phrase",
-   "ipa": "/ɪkˈsplɪsɪt nʌl/",
-   "vi": "giá trị null được gửi rõ ràng",
-   "explain": "Field có mặt trong request với giá trị null, khác với việc field không xuất hiện.",
-   "example": "In a merge patch, an explicit null tells the server to remove the value.",
-   "exampleVi": "Trong merge patch, null gửi rõ ràng báo cho server xóa giá trị đó.",
+   "w": "leave it alone",
+   "pos": "idiom",
+   "ipa": "/liːv ɪt əˈloʊn/",
+   "vi": "giữ nguyên, đừng đụng vào",
+   "explain": "Không thay đổi hay can thiệp; với người là \"để yên cho ai\".",
+   "example": "A missing field means leave it alone, and an explicit null means clear it.",
+   "exampleVi": "Field không có nghĩa là giữ nguyên, còn null được gửi rõ ràng nghĩa là xóa nó đi.",
    "collocations": [
-    "send an explicit null",
-    "treat an explicit null as",
-    "an explicit null value"
+    "leave it as is",
+    "leave me alone",
+    "don't touch it"
    ]
   },
   {
-   "w": "Good catch",
-   "pos": "expression",
-   "ipa": "/ɡʊd kætʃ/",
-   "vi": "phát hiện hay đấy, bắt lỗi chuẩn",
-   "explain": "Câu khen khi ai đó phát hiện ra một vấn đề mà người khác bỏ sót.",
-   "example": "Good catch, that loop would have run forever on an empty list.",
-   "exampleVi": "Phát hiện hay đấy, vòng lặp đó sẽ chạy mãi nếu danh sách rỗng.",
+   "w": "tell the difference",
+   "pos": "collocation",
+   "ipa": "/tel ðə ˈdɪfərəns/",
+   "vi": "phân biệt được",
+   "explain": "\"Tell\" ở đây nghĩa là nhận ra, phân biệt, không phải \"kể\".",
+   "example": "And can Java tell the difference?",
+   "exampleVi": "Mà Java có phân biệt được không?",
    "collocations": [
-    "good catch on",
-    "that's a good catch",
-    "nice catch"
+    "tell the difference between",
+    "can't tell",
+    "tell them apart"
+   ]
+  },
+  {
+   "w": "end up as",
+   "pos": "phrasal verb",
+   "ipa": "/end ˈʌp æz/",
+   "vi": "rốt cuộc thành",
+   "explain": "Nói về kết quả cuối cùng, thường ngoài ý muốn.",
+   "example": "I thought a missing field and a null both end up as null in the DTO.",
+   "exampleVi": "Mình tưởng field thiếu với field null thì vào DTO đều thành null cả.",
+   "collocations": [
+    "end up as null",
+    "end up in production",
+    "end up doing"
    ]
   },
   {
    "w": "wiping data",
-   "pos": "verb phrase",
+   "pos": "collocation",
    "ipa": "/ˈwaɪpɪŋ ˈdeɪtə/",
    "vi": "xóa sạch dữ liệu",
-   "explain": "Làm mất hoàn toàn dữ liệu, thường là do lỗi hoặc thao tác không cẩn thận.",
-   "example": "The cleanup job kept wiping data that customers still needed.",
-   "exampleVi": "Job dọn dẹp cứ xóa sạch những dữ liệu mà khách hàng vẫn cần.",
+   "explain": "Động từ \"wipe\" là lau sạch; \"wipe data\" nghĩa là xóa hết, khó khôi phục.",
+   "example": "But with required fields, a partial PUT gets a four hundred instead of wiping data.",
+   "exampleVi": "Nhưng khi các field là bắt buộc, PUT thiếu field sẽ nhận bốn trăm thay vì xóa sạch dữ liệu.",
    "collocations": [
     "wipe the data",
-    "accidentally wipe data",
-    "wipe a table"
+    "wipe the disk",
+    "factory wipe"
    ]
   },
   {
    "w": "feature flag",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈfiːtʃər flæɡ/",
    "vi": "feature flag, cờ bật tắt tính năng",
-   "explain": "Cấu hình cho phép bật hoặc tắt một tính năng mà không cần deploy lại.",
-   "example": "We turned the new search on with a feature flag for five percent of users.",
-   "exampleVi": "Tụi mình bật tính năng tìm kiếm mới bằng feature flag cho năm phần trăm người dùng.",
+   "explain": "Cho phép bật hoặc tắt tính năng mới khi đang chạy mà không cần deploy lại.",
+   "example": "I'll ship the PATCH endpoint behind a feature flag, and restore the lost phone numbers from last night's backup.",
+   "exampleVi": "Mình sẽ ship endpoint PATCH sau một feature flag, và khôi phục các số điện thoại bị mất từ bản backup tối qua.",
    "collocations": [
     "behind a feature flag",
-    "turn off the feature flag",
-    "roll out with a feature flag"
+    "toggle a feature flag",
+    "feature toggle"
    ]
   }
  ],

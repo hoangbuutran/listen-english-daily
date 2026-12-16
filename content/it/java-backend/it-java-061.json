@@ -143,45 +143,143 @@
  ],
  "vocab": [
   {
-   "w": "rule out",
-   "pos": "phrasal verb",
-   "ipa": "/ruːl aʊt/",
-   "vi": "loại trừ (một khả năng)",
-   "explain": "Kết luận rằng một nguyên nhân nào đó không phải là thủ phạm, dựa trên bằng chứng.",
-   "example": "The database metrics look normal, so we can rule out a slow query.",
-   "exampleVi": "Số liệu database trông bình thường, nên mình có thể loại trừ khả năng query chậm.",
+   "w": "flat",
+   "pos": "adjective",
+   "ipa": "/flæt/",
+   "vi": "không đổi, đi ngang (trên biểu đồ)",
+   "explain": "Nói về số liệu không tăng không giảm; nghĩa thường là phẳng, hoặc căn hộ (danh từ, Anh-Anh).",
+   "example": "Traffic is completely flat.",
+   "exampleVi": "Traffic thì hoàn toàn không tăng.",
    "collocations": [
-    "rule out a cause",
-    "rule something out early",
-    "can't rule out"
+    "flat traffic",
+    "stay flat",
+    "flat line"
    ]
   },
   {
-   "w": "thread dump",
-   "pos": "noun phrase",
-   "ipa": "/θred dʌmp/",
-   "vi": "thread dump, ảnh chụp trạng thái các thread",
-   "explain": "Bản in ra stack trace của tất cả thread trong JVM tại một thời điểm, dùng để xem từng thread đang làm gì.",
-   "example": "Take a thread dump while the requests are hanging, not after they recover.",
-   "exampleVi": "Hãy lấy thread dump trong lúc request đang bị treo, đừng đợi nó hồi phục rồi mới lấy.",
+   "w": "boring",
+   "pos": "adjective",
+   "ipa": "/ˈbɔːrɪŋ/",
+   "vi": "chẳng có gì đáng chú ý (tức là bình thường)",
+   "explain": "Khi debug, log 'boring' là tin tốt: không có gì bất thường nên loại được nghi vấn đó.",
+   "example": "The GC logs are boring.",
+   "exampleVi": "Log GC chẳng có gì đáng nói.",
    "collocations": [
-    "take a thread dump",
-    "analyze a thread dump",
-    "thread dump shows"
+    "boring logs",
+    "boring is good",
+    "nothing unusual"
+   ]
+  },
+  {
+   "w": "burning",
+   "pos": "verb",
+   "ipa": "/ˈbɜːrnɪŋ/",
+   "vi": "đốt, ngốn (CPU)",
+   "explain": "'Burn CPU' là tiêu tốn CPU vô ích; cũng gặp 'burn money', 'burn through the budget'.",
+   "example": "So which threads are burning it?",
+   "exampleVi": "Vậy thread nào đang đốt CPU?",
+   "collocations": [
+    "burn CPU",
+    "burn through memory",
+    "burn money"
    ]
   },
   {
    "w": "snapshot",
    "pos": "noun",
    "ipa": "/ˈsnæpʃɑːt/",
-   "vi": "ảnh chụp tại một thời điểm",
-   "explain": "Dữ liệu chỉ phản ánh trạng thái ở một khoảnh khắc, nên có thể không đại diện cho cả quá trình.",
-   "example": "A single snapshot of the queue size won't tell you whether it's growing.",
-   "exampleVi": "Một lần chụp kích thước queue sẽ không cho bạn biết nó có đang tăng hay không.",
+   "vi": "snapshot, ảnh chụp tại một thời điểm",
+   "explain": "Dữ liệu ghi lại tại đúng một khoảnh khắc nên có thể không đại diện; cần lấy nhiều lần để so.",
+   "example": "One dump is just a snapshot, though.",
+   "exampleVi": "Nhưng một lần dump chỉ là một snapshot thôi.",
    "collocations": [
-    "a snapshot of",
     "take a snapshot",
-    "point-in-time snapshot"
+    "database snapshot",
+    "snapshot in time"
+   ]
+  },
+  {
+   "w": "nested",
+   "pos": "adjective",
+   "ipa": "/ˈnestɪd/",
+   "vi": "lồng nhau",
+   "explain": "Cấu trúc nằm bên trong cấu trúc cùng loại (nested loop, nested quantifier); nghĩa gốc từ 'nest' là tổ chim.",
+   "example": "The pattern has a nested quantifier, so a long input that almost matches makes the engine try millions of paths.",
+   "exampleVi": "Pattern có quantifier lồng nhau, nên một input dài mà gần khớp sẽ bắt engine thử hàng triệu nhánh.",
+   "collocations": [
+    "nested loop",
+    "nested quantifier",
+    "deeply nested"
+   ]
+  },
+  {
+   "w": "nasty",
+   "pos": "adjective",
+   "ipa": "/ˈnæsti/",
+   "vi": "khó chịu, tệ hại",
+   "explain": "Câu cảm thán ngắn khi nghe một lỗi khó chịu; 'a nasty bug' là bug rất khó xử lý.",
+   "example": "Nasty.",
+   "exampleVi": "Khó chịu thật.",
+   "collocations": [
+    "a nasty bug",
+    "nasty surprise",
+    "nasty edge case"
+   ]
+  },
+  {
+   "w": "reject",
+   "pos": "verb",
+   "ipa": "/rɪˈdʒekt/",
+   "vi": "từ chối, chặn (input)",
+   "explain": "Không nhận dữ liệu không hợp lệ, trả lỗi về; danh từ là 'rejection'.",
+   "example": "Reject codes over thirty-two characters before the regex runs, and rewrite the pattern without nesting.",
+   "exampleVi": "Từ chối các mã dài hơn ba mươi hai ký tự trước khi regex chạy, và viết lại pattern không lồng nhau nữa.",
+   "collocations": [
+    "reject the request",
+    "reject invalid input",
+    "reject early"
+   ]
+  },
+  {
+   "w": "hotfix",
+   "pos": "noun",
+   "ipa": "/ˈhɑːtfɪks/",
+   "vi": "hotfix, bản sửa gấp",
+   "explain": "Bản vá ra ngay ngoài lịch release thường để xử lý lỗi nghiêm trọng trên production.",
+   "example": "Can you ship a hotfix today?",
+   "exampleVi": "Hôm nay bạn ra hotfix được không?",
+   "collocations": [
+    "ship a hotfix",
+    "hotfix branch",
+    "emergency hotfix"
+   ]
+  },
+  {
+   "w": "rule out",
+   "pos": "phrasal verb",
+   "ipa": "/ˌruːl ˈaʊt/",
+   "vi": "loại trừ (khả năng)",
+   "explain": "Gạch một nghi vấn khỏi danh sách nguyên nhân sau khi kiểm tra; rất hay dùng khi debug.",
+   "example": "My first guess was garbage collection, but I think we can rule out GC.",
+   "exampleVi": "Lúc đầu mình đoán là Garbage Collection, nhưng chắc là loại được GC rồi.",
+   "collocations": [
+    "rule out the network",
+    "rule it out",
+    "can't rule out"
+   ]
+  },
+  {
+   "w": "thread dump",
+   "pos": "collocation",
+   "ipa": "/ˈθred dʌmp/",
+   "vi": "thread dump, ảnh chụp trạng thái mọi thread",
+   "explain": "Liệt kê stack trace của mọi thread trong JVM tại một thời điểm; lấy bằng jcmd hoặc jstack.",
+   "example": "I took a thread dump with jcmd, converted the thread IDs to hex, and found the matching native IDs.",
+   "exampleVi": "Mình lấy thread dump bằng jcmd, đổi thread ID sang hệ hex, rồi tìm native ID tương ứng.",
+   "collocations": [
+    "take a thread dump",
+    "heap dump",
+    "analyze the dump"
    ]
   },
   {
@@ -189,69 +287,83 @@
    "pos": "phrase",
    "ipa": "/baɪ koʊˈɪnsɪdəns/",
    "vi": "do trùng hợp",
-   "explain": "Xảy ra một cách ngẫu nhiên, không phải vì có quan hệ nhân quả.",
-   "example": "The deploy and the outage happened at the same time purely by coincidence.",
-   "exampleVi": "Lần deploy và sự cố xảy ra cùng lúc hoàn toàn là do trùng hợp.",
+   "explain": "Xảy ra ngẫu nhiên, không phải nguyên nhân thật; nhắc rằng tương quan chưa chắc là nhân quả.",
+   "example": "They could be there by coincidence.",
+   "exampleVi": "Có khi tụi nó nằm đó chỉ là trùng hợp.",
    "collocations": [
-    "purely by coincidence",
-    "not by coincidence",
-    "happen by coincidence"
+    "pure coincidence",
+    "not a coincidence",
+    "by chance"
    ]
   },
   {
    "w": "catastrophic backtracking",
-   "pos": "noun phrase",
-   "ipa": "/ˌkætəˈstrɑːfɪk ˈbækˌtrækɪŋ/",
-   "vi": "backtracking thảm họa (của regex)",
-   "explain": "Khi regex có quantifier lồng nhau, engine phải thử số cách khớp tăng theo cấp số mũ, làm CPU bị đốt rất lâu.",
-   "example": "A pattern like a group repeated inside another repeat is a common cause of catastrophic backtracking.",
-   "exampleVi": "Một pattern có nhóm lặp nằm trong một nhóm lặp khác là nguyên nhân phổ biến gây ra catastrophic backtracking.",
+   "pos": "collocation",
+   "ipa": "/ˌkætəˈstrɑːfɪk ˈbæktrækɪŋ/",
+   "vi": "catastrophic backtracking (regex thử lui quá nhiều)",
+   "explain": "Regex có pattern lồng nhau làm engine thử số nhánh tăng theo cấp số mũ, gây treo CPU (ReDoS).",
+   "example": "Classic catastrophic backtracking.",
+   "exampleVi": "Đúng kiểu catastrophic backtracking kinh điển.",
    "collocations": [
-    "cause catastrophic backtracking",
-    "vulnerable to catastrophic backtracking",
-    "avoid catastrophic backtracking"
+    "regex backtracking",
+    "ReDoS attack",
+    "rewrite the pattern"
    ]
   },
   {
    "w": "scale out",
    "pos": "phrasal verb",
-   "ipa": "/skeɪl aʊt/",
-   "vi": "mở rộng theo chiều ngang, thêm instance",
-   "explain": "Tăng năng lực xử lý bằng cách chạy thêm pod hoặc server, thay vì dùng máy mạnh hơn.",
-   "example": "We usually scale out before a big sale and scale back in the next morning.",
-   "exampleVi": "Tụi mình thường scale out trước đợt sale lớn và thu hẹp lại vào sáng hôm sau.",
+   "ipa": "/ˌskeɪl ˈaʊt/",
+   "vi": "scale out, tăng số instance",
+   "explain": "Thêm máy/pod (theo chiều ngang); khác 'scale up' là tăng sức mạnh một máy.",
+   "example": "Should we just scale out until the fix is ready?",
+   "exampleVi": "Hay mình scale out tạm cho tới khi có bản fix?",
    "collocations": [
-    "scale out the service",
-    "scale out automatically",
-    "scale out to ten pods"
+    "scale out horizontally",
+    "scale up",
+    "scale in"
    ]
   },
   {
-   "w": "hotfix",
-   "pos": "noun",
-   "ipa": "/ˈhɑːtfɪks/",
-   "vi": "bản sửa lỗi khẩn cấp",
-   "explain": "Một bản sửa nhỏ được đưa lên production ngay, không chờ chu kỳ release bình thường.",
-   "example": "The hotfix only changes one line, but it still goes through code review.",
-   "exampleVi": "Bản hotfix chỉ sửa một dòng, nhưng vẫn phải qua code review.",
+   "w": "I'd rather not",
+   "pos": "response",
+   "ipa": "/aɪd ˈræðər ˈnɑːt/",
+   "vi": "mình nghĩ không nên",
+   "explain": "Cách từ chối nhẹ nhàng một đề xuất, sau đó thường giải thích lý do.",
+   "example": "I'd rather not.",
+   "exampleVi": "Mình nghĩ không nên.",
    "collocations": [
-    "ship a hotfix",
-    "hotfix branch",
-    "roll out a hotfix"
+    "I'd rather wait",
+    "I'd rather not risk it",
+    "I'd prefer not to"
    ]
   },
   {
-   "w": "low-overhead",
-   "pos": "adjective",
-   "ipa": "/ˌloʊ ˈoʊvərhed/",
-   "vi": "tốn ít tài nguyên, overhead thấp",
-   "explain": "Chạy mà hầu như không làm chậm hệ thống, nên có thể bật thường xuyên trên production.",
-   "example": "We picked a low-overhead profiler so it can stay on in production.",
-   "exampleVi": "Tụi mình chọn một profiler overhead thấp để có thể bật thường trực trên production.",
+   "w": "Fair enough",
+   "pos": "response",
+   "ipa": "/ˌfer ɪˈnʌf/",
+   "vi": "Cũng đúng, chấp nhận được",
+   "explain": "Đồng ý với lập luận của người kia dù lúc đầu mình nghĩ khác.",
+   "example": "Fair enough.",
+   "exampleVi": "Cũng đúng.",
    "collocations": [
-    "low-overhead profiling",
-    "low-overhead recording",
-    "low-overhead monitoring"
+    "fair point",
+    "that's fair",
+    "makes sense"
+   ]
+  },
+  {
+   "w": "Within the hour",
+   "pos": "phrase",
+   "ipa": "/wɪˌðɪn ði ˈaʊər/",
+   "vi": "trong vòng một tiếng",
+   "explain": "Hứa hẹn thời gian ngắn và cụ thể; cũng gặp 'within the day', 'within minutes'.",
+   "example": "Within the hour.",
+   "exampleVi": "Trong vòng một tiếng.",
+   "collocations": [
+    "within minutes",
+    "within the day",
+    "by end of day"
    ]
   }
  ],

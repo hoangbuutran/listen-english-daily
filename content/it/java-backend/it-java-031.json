@@ -132,73 +132,157 @@
  ],
  "vocab": [
   {
-   "w": "the catch",
-   "pos": "noun phrase",
-   "ipa": "/ðə kætʃ/",
-   "vi": "điểm mấu chốt, cái bẫy ẩn",
-   "explain": "Một vấn đề ẩn khiến việc tưởng đơn giản lại không chạy như mong đợi.",
-   "example": "The new library looks great, but the catch is that it only supports Java 21.",
-   "exampleVi": "Thư viện mới trông rất ổn, nhưng cái bẫy là nó chỉ hỗ trợ Java 21.",
+   "w": "peak",
+   "pos": "noun",
+   "ipa": "/piːk/",
+   "vi": "giờ cao điểm, lúc tải cao nhất",
+   "explain": "'at peak' là lúc lưu lượng cao nhất; nghĩa gốc là đỉnh núi, 'peak hours' là giờ cao điểm.",
+   "example": "The login lookup takes around eight hundred milliseconds at peak, same as before the index.",
+   "exampleVi": "Câu lookup lúc login mất khoảng tám trăm mili giây vào giờ cao điểm, y như trước khi có index.",
    "collocations": [
-    "that's the catch",
-    "there's a catch",
-    "what's the catch?"
+    "at peak",
+    "peak hours",
+    "peak traffic"
    ]
   },
   {
-   "w": "look up",
-   "pos": "phrasal verb",
-   "ipa": "/lʊk ʌp/",
-   "vi": "tra cứu, tìm",
-   "explain": "Tìm một bản ghi hoặc giá trị cụ thể, ví dụ tìm user theo email.",
-   "example": "The service has to look up the customer's plan before every request.",
-   "exampleVi": "Service phải tra cứu gói dịch vụ của khách hàng trước mỗi request.",
+   "w": "lowercases",
+   "pos": "verb",
+   "ipa": "/ˈloʊərkeɪsɪz/",
+   "vi": "chuyển sang chữ thường",
+   "explain": "Dùng như động từ trong lập trình; danh từ 'lowercase' (chữ thường), ngược lại 'uppercase' (chữ hoa).",
+   "example": "So it reads every single row and lowercases each one?",
+   "exampleVi": "Vậy là nó đọc từng dòng một rồi chuyển từng cái sang chữ thường hả chị?",
    "collocations": [
-    "look up a user",
-    "look up a value",
-    "fast lookup"
-   ]
-  },
-  {
-   "w": "full scan",
-   "pos": "noun phrase",
-   "ipa": "/fʊl skæn/",
-   "vi": "quét toàn bộ bảng",
-   "explain": "Khi database phải đọc mọi dòng trong bảng vì không dùng được index.",
-   "example": "A missing index turned the nightly job into a full scan of the orders table.",
-   "exampleVi": "Thiếu một index đã biến job hằng đêm thành một lần quét toàn bộ bảng orders.",
-   "collocations": [
-    "do a full scan",
-    "avoid a full scan",
-    "full table scan"
+    "lowercase the input",
+    "in lowercase",
+    "case-insensitive"
    ]
   },
   {
    "w": "expression",
    "pos": "noun",
    "ipa": "/ɪkˈspreʃən/",
-   "vi": "biểu thức",
-   "explain": "Một phép tính trên cột, như lower(email); PostgreSQL có thể đánh index trên chính kết quả của nó.",
-   "example": "We created an index on the expression so the case-insensitive search became instant.",
-   "exampleVi": "Tụi mình tạo index trên biểu thức đó nên việc tìm kiếm không phân biệt hoa thường chạy gần như tức thì.",
+   "vi": "biểu thức (như lower(email))",
+   "explain": "Trong lập trình là một phép tính hay lời gọi hàm trả về giá trị; nghĩa thường là cách diễn đạt, nét mặt.",
+   "example": "The fix is an index on the expression itself, lower(email).",
+   "exampleVi": "Cách sửa là tạo index trên chính biểu thức lower(email).",
    "collocations": [
-    "index on an expression",
-    "expression index",
-    "match the expression"
+    "an expression index",
+    "a regular expression",
+    "a lambda expression"
    ]
   },
   {
-   "w": "unique index",
-   "pos": "noun phrase",
-   "ipa": "/juːˈniːk ˈɪndeks/",
-   "vi": "index duy nhất",
-   "explain": "Index không cho phép hai dòng có cùng giá trị khóa, vừa tăng tốc tìm kiếm vừa chặn dữ liệu trùng.",
-   "example": "The import failed because a unique index rejected two rows with the same order number.",
-   "exampleVi": "Lần import bị lỗi vì một unique index đã từ chối hai dòng có cùng mã đơn hàng.",
+   "w": "duplicates",
+   "pos": "noun",
+   "ipa": "/ˈduːplɪkəts/",
+   "vi": "bản trùng, dữ liệu trùng lặp",
+   "explain": "Danh từ phát âm /-kət/, còn động từ 'duplicate' phát âm /-keɪt/.",
+   "example": "It would block those duplicates as well.",
+   "exampleVi": "Nó sẽ chặn luôn mấy bản trùng đó.",
    "collocations": [
-    "add a unique index",
-    "violate a unique index",
-    "unique index on"
+    "check for duplicates",
+    "remove duplicates",
+    "duplicate rows"
+   ]
+  },
+  {
+   "w": "bother",
+   "pos": "verb",
+   "ipa": "/ˈbɑːðər/",
+   "vi": "mất công (làm việc không đáng)",
+   "explain": "'I wouldn't bother' là lời khuyên nhẹ nhàng rằng việc đó không đáng làm; nghĩa khác là làm phiền.",
+   "example": "I wouldn't bother with that one.",
+   "exampleVi": "Cái đó chị nghĩ không đáng đâu.",
+   "collocations": [
+    "don't bother",
+    "bother with",
+    "sorry to bother you"
+   ]
+  },
+  {
+   "w": "selectivity",
+   "pos": "noun",
+   "ipa": "/səˌlekˈtɪvəti/",
+   "vi": "độ chọn lọc (của index)",
+   "explain": "Mức index lọc bỏ được bao nhiêu dòng; cột có ít giá trị khác nhau như cờ true/false thì selectivity thấp.",
+   "example": "Low selectivity means little benefit.",
+   "exampleVi": "Độ chọn lọc thấp thì lợi ích ít.",
+   "collocations": [
+    "low selectivity",
+    "high selectivity",
+    "a selective index"
+   ]
+  },
+  {
+   "w": "How slow are we talking",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ sloʊ ɑːr wiː ˈtɔːkɪŋ/",
+   "vi": "chậm cỡ nào",
+   "explain": "Mẫu khẩu ngữ 'How + tính từ + are we talking?' để hỏi mức độ cụ thể: How big are we talking?",
+   "example": "How slow are we talking?",
+   "exampleVi": "Chậm cỡ nào em?",
+   "collocations": [
+    "how big are we talking",
+    "how much are we talking",
+    "how long are we talking"
+   ]
+  },
+  {
+   "w": "That's the catch",
+   "pos": "expression",
+   "ipa": "/ðæts ðə kætʃ/",
+   "vi": "vấn đề nằm ở đó, cái bẫy là ở chỗ đó",
+   "explain": "'the catch' là điểm khó hay vấn đề ẩn đằng sau; 'What's the catch?' là hỏi có điều gì giấu không.",
+   "example": "That's the catch.",
+   "exampleVi": "Vấn đề nằm ở đó.",
+   "collocations": [
+    "what's the catch",
+    "there's a catch",
+    "the catch is"
+   ]
+  },
+  {
+   "w": "look up",
+   "pos": "phrasal verb",
+   "ipa": "/lʊk ʌp/",
+   "vi": "tra, tìm (một giá trị)",
+   "explain": "Tìm thông tin trong bảng, từ điển, danh sách; danh từ 'lookup'.",
+   "example": "It can't help you look up a lowercased value.",
+   "exampleVi": "Nó không giúp em tra một giá trị đã chuyển sang chữ thường được.",
+   "collocations": [
+    "look up a value",
+    "look up a word",
+    "a fast lookup"
+   ]
+  },
+  {
+   "w": "That explains",
+   "pos": "expression",
+   "ipa": "/ðæt ɪkˈspleɪnz/",
+   "vi": "thảo nào, vậy là giải thích được",
+   "explain": "Câu phản ứng khi chợt hiểu nguyên nhân: That explains it / That explains the numbers.",
+   "example": "That explains the numbers.",
+   "exampleVi": "Thảo nào số liệu như vậy.",
+   "collocations": [
+    "that explains it",
+    "that explains a lot",
+    "that explains why"
+   ]
+  },
+  {
+   "w": "full scan",
+   "pos": "collocation",
+   "ipa": "/fʊl skæn/",
+   "vi": "full scan, quét toàn bộ bảng",
+   "explain": "Database đọc mọi dòng của bảng vì không dùng được index; rất chậm với bảng lớn.",
+   "example": "Exactly, a full scan on every login.",
+   "exampleVi": "Chính xác, mỗi lần login là một lần full scan.",
+   "collocations": [
+    "a full table scan",
+    "an index scan",
+    "avoid a full scan"
    ]
   },
   {
@@ -206,9 +290,9 @@
    "pos": "phrasal verb",
    "ipa": "/ˈneroʊ daʊn/",
    "vi": "thu hẹp phạm vi",
-   "explain": "Giảm số khả năng hoặc số dòng cần xét xuống còn ít hơn.",
-   "example": "Filtering by region first helps narrow down the list of suspicious payments.",
-   "exampleVi": "Lọc theo khu vực trước giúp thu hẹp danh sách các giao dịch đáng ngờ.",
+   "explain": "Giảm số lựa chọn hay kết quả để tìm ra cái cần; cũng dùng khi tìm nguyên nhân lỗi.",
+   "example": "Then it hardly helps you narrow down the search.",
+   "exampleVi": "Vậy thì nó gần như không giúp thu hẹp phạm vi tìm kiếm.",
    "collocations": [
     "narrow down the search",
     "narrow down the cause",
@@ -218,43 +302,29 @@
   {
    "w": "pay off",
    "pos": "phrasal verb",
-   "ipa": "/peɪ ˈɑːf/",
-   "vi": "mang lại lợi ích, đáng công sức",
-   "explain": "Một khoản đầu tư (thời gian, tài nguyên) bắt đầu cho kết quả tốt.",
-   "example": "Writing those integration tests took a week, but it started to pay off during the upgrade.",
-   "exampleVi": "Viết mấy integration test đó mất một tuần, nhưng nó bắt đầu có lợi trong đợt nâng cấp.",
+   "ipa": "/peɪ ˈɔːf/",
+   "vi": "đáng giá, mang lại lợi ích",
+   "explain": "Công sức hay chi phí bỏ ra mang lại kết quả xứng đáng; nghĩa khác là trả hết nợ.",
+   "example": "So an index only starts to pay off when it filters out most of the rows.",
+   "exampleVi": "Vậy index chỉ bắt đầu đáng giá khi nó lọc bỏ được phần lớn số dòng.",
    "collocations": [
-    "really pay off",
     "pay off in the long run",
-    "the effort paid off"
+    "hard work pays off",
+    "pay off a loan"
    ]
   },
   {
-   "w": "selectivity",
-   "pos": "noun",
-   "ipa": "/səˌlekˈtɪvəti/",
-   "vi": "độ chọn lọc",
-   "explain": "Mức độ một điều kiện lọc bỏ được bao nhiêu dòng; độ chọn lọc cao nghĩa là chỉ giữ lại rất ít dòng.",
-   "example": "An order number has high selectivity, while a country column usually does not.",
-   "exampleVi": "Mã đơn hàng có độ chọn lọc cao, còn cột quốc gia thường thì không.",
+   "w": "leave the active flag alone",
+   "pos": "expression",
+   "ipa": "/liːv ði ˈæktɪv flæɡ əˈloʊn/",
+   "vi": "để yên cờ active, không động vào",
+   "explain": "'leave something alone' là không thay đổi, không động vào; cũng dùng với người: để ai đó yên.",
+   "example": "So I drop my plain email index, add a unique one on lower(email), and leave the active flag alone.",
+   "exampleVi": "Vậy em drop index email thường, thêm một unique index trên lower(email), và để yên cờ active.",
    "collocations": [
-    "high selectivity",
-    "low selectivity",
-    "column selectivity"
-   ]
-  },
-  {
-   "w": "slow down writes",
-   "pos": "verb phrase",
-   "ipa": "/sloʊ daʊn raɪts/",
-   "vi": "làm chậm thao tác ghi",
-   "explain": "Mỗi index phải được cập nhật khi insert hay update, nên càng nhiều index thì ghi càng chậm.",
-   "example": "Too many indexes on the events table started to slow down writes at peak time.",
-   "exampleVi": "Quá nhiều index trên bảng events bắt đầu làm chậm thao tác ghi vào giờ cao điểm.",
-   "collocations": [
-    "slow down writes",
-    "speed up reads",
-    "write overhead"
+    "leave it alone",
+    "leave me alone",
+    "leave the code alone"
    ]
   }
  ],

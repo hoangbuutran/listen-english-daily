@@ -134,143 +134,199 @@
  ],
  "vocab": [
   {
-   "w": "I had a look at",
-   "pos": "verb phrase",
-   "ipa": "/aɪ ˌhæd ə ˈlʊk æt/",
-   "vi": "mình đã xem qua…",
-   "explain": "Cách nói tự nhiên rằng mình đã kiểm tra hoặc xem xét một việc; \"have a look at\" nhẹ hơn \"examine\".",
-   "example": "I had a look at your pull request, and I left a few comments.",
-   "exampleVi": "Mình đã xem pull request của bạn và để lại vài comment.",
+   "w": "flag",
+   "pos": "verb",
+   "ipa": "/flæɡ/",
+   "vi": "báo lên, đánh dấu (một vấn đề) để người khác chú ý",
+   "explain": "Trong công việc \"flag an issue\" là nêu vấn đề ra cho team biết; danh từ \"flag\" là cờ, hoặc feature flag.",
+   "example": "Ken, I had a look at that slow query you flagged.",
+   "exampleVi": "Ken, chị xem câu query chậm em báo rồi.",
    "collocations": [
-    "have a quick look at",
-    "take a look at",
-    "have another look"
+    "flag an issue",
+    "flag a risk",
+    "flag it to the team"
    ]
   },
   {
-   "w": "that's the one",
-   "pos": "expression",
-   "ipa": "/ˈðæts ðə ˌwʌn/",
-   "vi": "đúng cái đó",
-   "explain": "Câu xác nhận khi người kia nhắc đúng thứ mình đang nói tới.",
-   "example": "Is it the ticket about the login timeout? — Yes, that's the one.",
-   "exampleVi": "Có phải ticket về timeout lúc đăng nhập không? — Đúng cái đó.",
+   "w": "replica",
+   "pos": "noun",
+   "ipa": "/ˈreplɪkə/",
+   "vi": "replica, bản sao database (thường chỉ đọc)",
+   "explain": "Chạy truy vấn nặng hoặc phân tích trên replica để không ảnh hưởng database chính (primary).",
+   "example": "So did I, until I ran EXPLAIN ANALYZE on a replica.",
+   "exampleVi": "Chị cũng tưởng vậy, cho tới khi chạy EXPLAIN ANALYZE trên replica.",
    "collocations": [
-    "That's the one I meant",
-    "Which one?",
-    "the one with…"
+    "read replica",
+    "replica lag",
+    "query the replica"
    ]
   },
   {
-   "w": "miles apart",
-   "pos": "adjective phrase",
-   "ipa": "/ˌmaɪlz əˈpɑːrt/",
-   "vi": "chênh nhau một trời một vực",
-   "explain": "Dùng khi hai con số, hai ý kiến khác nhau rất xa.",
-   "example": "The estimate and the real cost were miles apart.",
-   "exampleVi": "Chi phí ước tính và chi phí thực tế chênh nhau một trời một vực.",
+   "w": "planner",
+   "pos": "noun",
+   "ipa": "/ˈplænər/",
+   "vi": "query planner, bộ lập kế hoạch thực thi truy vấn",
+   "explain": "Thành phần của database quyết định dùng index nào, quét thế nào; dựa vào thống kê ước tính số dòng.",
+   "example": "For big merchants, the planner ignores it and walks the created-at index backwards instead.",
+   "exampleVi": "Với các merchant lớn, planner bỏ qua index đó và đi ngược theo index created at.",
    "collocations": [
-    "miles apart on price",
-    "far apart",
-    "worlds apart"
-   ]
-  },
-  {
-   "w": "composite index",
-   "pos": "noun phrase",
-   "ipa": "/kəmˈpɑːzət ˈɪndeks/",
-   "vi": "index kết hợp nhiều cột",
-   "explain": "Index được tạo trên nhiều cột cùng lúc, và thứ tự các cột ảnh hưởng tới query nào dùng được nó.",
-   "example": "A composite index on user ID and created date speeds up the activity feed.",
-   "exampleVi": "Một composite index trên user ID và ngày tạo giúp activity feed chạy nhanh hơn.",
-   "collocations": [
-    "create a composite index",
-    "composite index on",
-    "column order in a composite index"
+    "query planner",
+    "planner statistics",
+    "execution plan"
    ]
   },
   {
    "w": "trade-off",
    "pos": "noun",
-   "ipa": "/ˈtreɪd ɑːf/",
-   "vi": "sự đánh đổi",
-   "explain": "Khi được cái này thì phải chấp nhận mất cái kia; rất hay dùng khi bàn thiết kế hệ thống.",
-   "example": "Caching makes reads faster, but the trade-off is stale data.",
-   "exampleVi": "Cache giúp đọc nhanh hơn, nhưng đánh đổi lại là dữ liệu có thể cũ.",
+   "ipa": "/ˈtreɪdɔːf/",
+   "vi": "trade-off, sự đánh đổi",
+   "explain": "Được cái này thì mất cái kia; dev hay nói \"that's the trade-off\" khi cân nhắc thiết kế.",
+   "example": "That's the trade-off.",
+   "exampleVi": "Đó chính là trade-off.",
    "collocations": [
-    "That's the trade-off",
     "a trade-off between speed and cost",
-    "worth the trade-off"
-   ]
-  },
-  {
-   "w": "that adds up",
-   "pos": "expression",
-   "ipa": "/ˌðæt ˌædz ˈʌp/",
-   "vi": "cộng dồn lại cũng nhiều đấy",
-   "explain": "Dùng khi từng phần nhỏ nhưng cộng lại thành con số đáng kể.",
-   "example": "It's only a few cents per request, but with a million requests, that adds up.",
-   "exampleVi": "Mỗi request chỉ vài xu, nhưng với một triệu request thì cộng dồn lại cũng nhiều đấy.",
-   "collocations": [
-    "It all adds up",
-    "the costs add up",
-    "small things add up"
+    "make a trade-off",
+    "that's the trade-off"
    ]
   },
   {
    "w": "redundant",
    "pos": "adjective",
    "ipa": "/rɪˈdʌndənt/",
-   "vi": "dư thừa",
-   "explain": "Không còn cần thiết vì đã có thứ khác làm được cùng việc đó.",
-   "example": "Once the new service is live, the old cron job becomes redundant.",
-   "exampleVi": "Khi service mới chạy rồi thì cron job cũ trở nên dư thừa.",
+   "vi": "dư thừa, không còn cần nữa",
+   "explain": "Dùng cho thứ trùng chức năng nên có thể bỏ; trong hạ tầng \"redundant\" còn có nghĩa tích cực là dự phòng.",
+   "example": "Still, the old merchant index becomes redundant.",
+   "exampleVi": "Nhưng bù lại, index merchant cũ trở nên dư thừa.",
    "collocations": [
     "redundant index",
     "become redundant",
-    "redundant check"
-   ]
-  },
-  {
-   "w": "soften the blow",
-   "pos": "idiom",
-   "ipa": "/ˈsɔːfən ðə bloʊ/",
-   "vi": "làm giảm bớt tác động xấu",
-   "explain": "Làm cho một điều bất lợi bớt nặng nề hơn.",
-   "example": "The extra storage costs money, but lower CPU usage should soften the blow.",
-   "exampleVi": "Dung lượng lưu trữ thêm thì tốn tiền, nhưng CPU dùng ít hơn sẽ bù lại phần nào.",
-   "collocations": [
-    "help soften the blow",
-    "soften the blow of",
-    "to soften the blow"
+    "redundant code"
    ]
   },
   {
    "w": "concurrently",
    "pos": "adverb",
    "ipa": "/kənˈkɜːrəntli/",
-   "vi": "song song, không chặn các thao tác khác",
-   "explain": "Ở đây là cách tạo index trong PostgreSQL mà vẫn cho phép ghi dữ liệu trong lúc build, đổi lại chạy lâu hơn.",
-   "example": "We rebuilt the bloated index concurrently, so users never noticed.",
-   "exampleVi": "Tụi mình build lại index bị phình theo kiểu concurrently, nên người dùng không hề nhận ra.",
+   "vi": "concurrently, song song mà không khoá ghi",
+   "explain": "Trong Postgres, CREATE INDEX CONCURRENTLY tạo index mà không chặn insert/update; nghĩa chung là đồng thời.",
+   "example": "So we'll build it concurrently.",
+   "exampleVi": "Nên mình sẽ build theo kiểu concurrently.",
    "collocations": [
-    "create an index concurrently",
+    "build an index concurrently",
     "run concurrently",
-    "build it concurrently"
+    "concurrent requests"
+   ]
+  },
+  {
+   "w": "migration",
+   "pos": "noun",
+   "ipa": "/maɪˈɡreɪʃən/",
+   "vi": "migration, script thay đổi cấu trúc database",
+   "explain": "Mỗi migration là một bước đổi schema có version; nghĩa thường là sự di cư, di chuyển.",
+   "example": "Doesn't it wrap every migration in a transaction?",
+   "exampleVi": "Nó bọc mỗi migration trong một transaction phải không chị?",
+   "collocations": [
+    "write a migration",
+    "run a migration",
+    "migration tool"
+   ]
+  },
+  {
+   "w": "had a look at",
+   "pos": "collocation",
+   "ipa": "/ˌhæd ə ˈlʊk æt/",
+   "vi": "đã xem qua",
+   "explain": "\"Have a look at\" là cách nói tự nhiên, nhẹ nhàng của \"look at\" / \"check\".",
+   "example": "Ken, I had a look at that slow query you flagged.",
+   "exampleVi": "Ken, chị xem câu query chậm em báo rồi.",
+   "collocations": [
+    "have a look at",
+    "take a look at",
+    "a quick look"
+   ]
+  },
+  {
+   "w": "sequential scan",
+   "pos": "collocation",
+   "ipa": "/sɪˈkwenʃəl ˈskæn/",
+   "vi": "sequential scan, quét toàn bộ bảng từng dòng",
+   "explain": "Khi không dùng được index, database đọc cả bảng; với bảng lớn là dấu hiệu query chậm.",
+   "example": "So it's not a sequential scan, just a bad index choice?",
+   "exampleVi": "Vậy không phải sequential scan, mà là chọn nhầm index hả chị?",
+   "collocations": [
+    "full table scan",
+    "index scan",
+    "avoid a sequential scan"
+   ]
+  },
+  {
+   "w": "miles apart",
+   "pos": "idiom",
+   "ipa": "/ˌmaɪlz əˈpɑːrt/",
+   "vi": "chênh nhau rất xa, một trời một vực",
+   "explain": "Dùng khi hai con số, ý kiến khác nhau rất nhiều.",
+   "example": "The estimated and actual row counts were miles apart.",
+   "exampleVi": "Số dòng ước tính và thực tế chênh nhau một trời một vực.",
+   "collocations": [
+    "miles apart",
+    "worlds apart",
+    "way off"
+   ]
+  },
+  {
+   "w": "composite index",
+   "pos": "collocation",
+   "ipa": "/kəmˈpɑːzɪt ˈɪndeks/",
+   "vi": "composite index, index nhiều cột",
+   "explain": "Thứ tự cột rất quan trọng: cột lọc bằng đặt trước, cột sort đặt sau.",
+   "example": "A composite index on merchant ID, status, and created at?",
+   "exampleVi": "Một composite index trên merchant ID, status và created at?",
+   "collocations": [
+    "create a composite index",
+    "column order",
+    "covering index"
+   ]
+  },
+  {
+   "w": "that adds up",
+   "pos": "expression",
+   "ipa": "/ðæt ˌædz ˈʌp/",
+   "vi": "cộng dồn lại cũng nhiều",
+   "explain": "Chi phí nhỏ lặp lại nhiều lần thành lớn; \"it doesn't add up\" lại có nghĩa là vô lý, không khớp.",
+   "example": "Ouch, that adds up.",
+   "exampleVi": "Ui, vậy cộng dồn lại cũng nhiều đấy.",
+   "collocations": [
+    "it adds up",
+    "costs add up quickly",
+    "it doesn't add up"
+   ]
+  },
+  {
+   "w": "soften the blow",
+   "pos": "idiom",
+   "ipa": "/ˈsɑːfən ðə ˈbloʊ/",
+   "vi": "giảm bớt tác động xấu, đỡ thiệt hơn",
+   "explain": "Dùng khi có điều gì bù lại một phần cái giá phải trả.",
+   "example": "That should soften the blow.",
+   "exampleVi": "Như vậy cũng đỡ hơn.",
+   "collocations": [
+    "soften the blow",
+    "ease the pain",
+    "offset the cost"
    ]
   },
   {
    "w": "there's a catch",
    "pos": "expression",
    "ipa": "/ðerz ə ˈkætʃ/",
-   "vi": "có một vấn đề / có điều kiện kèm theo",
-   "explain": "\"a catch\" là một điểm bất lợi ẩn sau thứ nghe có vẻ tốt.",
-   "example": "The new plan is cheaper, but there's a catch: you have to sign up for two years.",
-   "exampleVi": "Gói mới rẻ hơn, nhưng có một vấn đề: bạn phải đăng ký hai năm.",
+   "vi": "có một vấn đề / điều kiện ngầm",
+   "explain": "\"Catch\" là cái bẫy, điểm khó ẩn bên trong; \"What's the catch?\" = có vướng gì không?",
+   "example": "I remember there's a catch with our migration tool, though.",
+   "exampleVi": "Mà em nhớ migration tool của mình có một vấn đề.",
    "collocations": [
-    "What's the catch?",
-    "There's always a catch",
-    "the only catch is…"
+    "what's the catch?",
+    "there's a catch",
+    "the catch is that..."
    ]
   }
  ],

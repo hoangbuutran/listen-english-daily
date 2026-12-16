@@ -130,87 +130,87 @@
  ],
  "vocab": [
   {
-   "w": "went red",
-   "pos": "verb phrase",
-   "ipa": "/went red/",
-   "vi": "chuyển sang đỏ, bị fail",
-   "explain": "Cách nói thân mật khi test hoặc build bị fail, vì giao diện CI hiển thị màu đỏ.",
-   "example": "Half the suite went red after someone upgraded the JSON library.",
-   "exampleVi": "Một nửa bộ test chuyển đỏ sau khi có người nâng cấp thư viện JSON.",
+   "w": "mock",
+   "pos": "verb",
+   "ipa": "/mɑːk/",
+   "vi": "mock, tạo đối tượng giả trong test",
+   "explain": "Thay dependency thật bằng bản giả có thể kiểm soát; cũng là danh từ 'a mock'.",
+   "example": "Let me guess: the tests mock the formatting class and verify the exact arguments?",
+   "exampleVi": "Để mình đoán nhé: test mock cái class format giá và verify đúng từng tham số?",
    "collocations": [
-    "the build went red",
-    "tests went red",
-    "go red on main"
+    "mock a dependency",
+    "a mock object",
+    "mock everything"
    ]
   },
   {
-   "w": "value object",
-   "pos": "noun phrase",
-   "ipa": "/ˈvæljuː ˈɑːbdʒekt/",
-   "vi": "value object, đối tượng giá trị",
-   "explain": "Object nhỏ, bất biến, được so sánh bằng giá trị của nó, như số tiền hay địa chỉ; không nên mock.",
-   "example": "We turned the currency code into a value object instead of passing plain strings around.",
-   "exampleVi": "Tụi mình biến mã tiền tệ thành value object thay vì truyền chuỗi thường khắp nơi.",
+   "w": "verify",
+   "pos": "verb",
+   "ipa": "/ˈverɪfaɪ/",
+   "vi": "verify, kiểm tra (một lời gọi đã xảy ra)",
+   "explain": "Trong Mockito là kiểm tra mock có được gọi đúng cách; nghĩa chung là xác minh.",
+   "example": "Then what should I actually verify?",
+   "exampleVi": "Vậy thật ra mình nên verify cái gì?",
    "collocations": [
-    "immutable value object",
-    "use a real value object",
-    "model it as a value object"
+    "verify a call",
+    "verify never",
+    "verify the arguments"
+   ]
+  },
+  {
+   "w": "isolate",
+   "pos": "verb",
+   "ipa": "/ˈaɪsəleɪt/",
+   "vi": "cô lập, tách riêng",
+   "explain": "Tách một phần ra để test hoặc để lỗi không lan; danh từ 'isolation'.",
+   "example": "Isolate the class and mock everything around it?",
+   "exampleVi": "Cô lập class đó và mock hết mọi thứ xung quanh?",
+   "collocations": [
+    "isolate the class",
+    "isolate the problem",
+    "in isolation"
    ]
   },
   {
    "w": "deterministic",
    "pos": "adjective",
-   "ipa": "/dɪˌtɝːmɪˈnɪstɪk/",
-   "vi": "cho kết quả xác định, ổn định",
-   "explain": "Với cùng đầu vào thì luôn cho cùng đầu ra, không phụ thuộc thời gian, mạng hay dữ liệu ngẫu nhiên.",
-   "example": "Inject a fixed clock, so the expiry tests stay deterministic.",
-   "exampleVi": "Inject một clock cố định để các test về hết hạn luôn cho kết quả ổn định.",
+   "ipa": "/dɪˌtɜːrmɪˈnɪstɪk/",
+   "vi": "deterministic, cùng đầu vào luôn cho cùng kết quả",
+   "explain": "Code không phụ thuộc thời gian, mạng hay ngẫu nhiên, nên test ổn định.",
+   "example": "A real mapper is fast and deterministic.",
+   "exampleVi": "Mapper thật vừa nhanh vừa cho kết quả ổn định.",
    "collocations": [
-    "fully deterministic",
     "deterministic tests",
-    "make it deterministic"
+    "non-deterministic",
+    "flaky test"
    ]
   },
   {
    "w": "brittle",
    "pos": "adjective",
-   "ipa": "/ˈbrɪtəl/",
-   "vi": "dễ vỡ, dễ hỏng",
-   "explain": "Dùng cho test hay bị fail khi code thay đổi dù hành vi vẫn đúng.",
-   "example": "Asserting on the full log message made the test brittle.",
-   "exampleVi": "Assert trên nguyên câu log khiến test trở nên dễ vỡ.",
+   "ipa": "/ˈbrɪtl/",
+   "vi": "dễ vỡ, dễ hỏng (test)",
+   "explain": "Test hỏng mỗi khi code đổi chi tiết bên trong dù hành vi vẫn đúng.",
+   "example": "That makes tests really brittle.",
+   "exampleVi": "Cái đó làm test rất dễ vỡ.",
    "collocations": [
     "brittle tests",
-    "make tests brittle",
-    "less brittle"
+    "fragile",
+    "robust tests"
    ]
   },
   {
-   "w": "argument captor",
-   "pos": "noun phrase",
-   "ipa": "/ˈɑːrɡjəmənt ˈkæptər/",
-   "vi": "bộ bắt tham số của Mockito",
-   "explain": "Công cụ của Mockito để lấy ra tham số đã được truyền vào mock, rồi kiểm tra chi tiết bên trong.",
-   "example": "With an argument captor, we checked that the event carried the correct order ID.",
-   "exampleVi": "Với argument captor, tụi mình kiểm tra được event mang đúng order ID.",
+   "w": "lenient",
+   "pos": "adjective",
+   "ipa": "/ˈliːniənt/",
+   "vi": "lenient, dễ dãi (không kiểm tra chặt)",
+   "explain": "Trong Mockito, stub lenient không báo lỗi khi không được dùng; nghĩa thường là khoan dung.",
+   "example": "I made a few stubs lenient, because Mockito kept throwing UnnecessaryStubbingException.",
+   "exampleVi": "Mình đã cho vài stub thành lenient, vì Mockito cứ ném UnnecessaryStubbingException.",
    "collocations": [
-    "use an argument captor",
-    "capture the argument",
-    "argument captor for the request"
-   ]
-  },
-  {
-   "w": "strict stubs",
-   "pos": "noun phrase",
-   "ipa": "/strɪkt stʌbz/",
-   "vi": "chế độ stub nghiêm ngặt",
-   "explain": "Chế độ của Mockito báo lỗi khi có stub không được dùng tới, giúp phát hiện setup thừa hoặc sai tham số.",
-   "example": "After we enabled strict stubs, we deleted dozens of lines of dead setup code.",
-   "exampleVi": "Sau khi bật strict stubs, tụi mình xóa được hàng chục dòng setup không dùng tới.",
-   "collocations": [
-    "enable strict stubs",
-    "strict stubs by default",
-    "fail on strict stubs"
+    "lenient stubs",
+    "strict stubs",
+    "a lenient check"
    ]
   },
   {
@@ -218,41 +218,125 @@
    "pos": "adjective",
    "ipa": "/ˈleftoʊvər/",
    "vi": "còn sót lại, thừa ra",
-   "explain": "Phần còn lại từ trước, không còn cần nữa nhưng chưa được xóa.",
-   "example": "The leftover feature flag still added a branch to every request.",
-   "exampleVi": "Cái feature flag còn sót lại vẫn thêm một nhánh xử lý vào mọi request.",
+   "explain": "Phần dư sau khi thay đổi; danh từ 'leftovers' là đồ ăn thừa.",
+   "example": "The Mockito extension uses strict stubs by default, and that error usually means leftover setup the test never uses.",
+   "exampleVi": "Mockito extension dùng strict stubs mặc định, và lỗi đó thường có nghĩa là còn đoạn setup thừa mà test không hề dùng tới.",
    "collocations": [
-    "leftover code",
     "leftover setup",
-    "leftover config"
+    "leftover code",
+    "dead code"
+   ]
+  },
+  {
+   "w": "got a minute?",
+   "pos": "expression",
+   "ipa": "/ɡɑːt ə ˈmɪnɪt/",
+   "vi": "rảnh một phút không?",
+   "explain": "Cách thân mật mở đầu khi muốn hỏi nhờ đồng nghiệp.",
+   "example": "Phuong, got a minute?",
+   "exampleVi": "Phương ơi, rảnh một phút không?",
+   "collocations": [
+    "got a minute?",
+    "got a sec?",
+    "do you have a moment?"
+   ]
+  },
+  {
+   "w": "went red",
+   "pos": "collocation",
+   "ipa": "/went ˈred/",
+   "vi": "chuyển đỏ, bị fail",
+   "explain": "Test hay build 'go red' là fail; 'go green' là pass.",
+   "example": "I moved price formatting out of the order service, and fourteen tests went red.",
+   "exampleVi": "Mình chỉ tách phần format giá ra khỏi order service thôi mà mười bốn test đỏ hết.",
+   "collocations": [
+    "go red",
+    "go green",
+    "the build is red"
+   ]
+  },
+  {
+   "w": "value object",
+   "pos": "collocation",
+   "ipa": "/ˈvæljuː ˈɑːbdʒekt/",
+   "vi": "value object, đối tượng giá trị",
+   "explain": "Đối tượng chỉ mang giá trị, bất biến, so sánh bằng nội dung (Money, Address); không nên mock.",
+   "example": "But money is a value object, so use a real one.",
+   "exampleVi": "Nhưng Money là value object, nên dùng object thật.",
+   "collocations": [
+    "a value object",
+    "immutable object",
+    "use a real one"
+   ]
+  },
+  {
+   "w": "the calls that matter",
+   "pos": "collocation",
+   "ipa": "/ðə kɔːlz ðæt ˈmætər/",
+   "vi": "những lời gọi quan trọng",
+   "explain": "'that matter' nghĩa là thực sự có ý nghĩa, ảnh hưởng tới kết quả.",
+   "example": "Verify only the calls that matter, like charging the customer once, with the right amount.",
+   "exampleVi": "Chỉ verify những lời gọi quan trọng thôi, như charge khách hàng đúng một lần với đúng số tiền.",
+   "collocations": [
+    "the things that matter",
+    "what really matters",
+    "only the calls that matter"
+   ]
+  },
+  {
+   "w": "argument captor",
+   "pos": "collocation",
+   "ipa": "/ˈɑːrɡjəmənt ˈkæptər/",
+   "vi": "argument captor, công cụ bắt tham số của Mockito",
+   "explain": "Bắt lấy tham số truyền vào mock để assert chi tiết các field bên trong.",
+   "example": "Use an argument captor.",
+   "exampleVi": "Dùng argument captor.",
+   "collocations": [
+    "use an argument captor",
+    "capture the request",
+    "assert on the amount"
+   ]
+  },
+  {
+   "w": "Don't silence those.",
+   "pos": "expression",
+   "ipa": "/doʊnt ˈsaɪləns ðoʊz/",
+   "vi": "Đừng tắt mấy lỗi đó đi.",
+   "explain": "'silence' một cảnh báo là làm nó im lặng thay vì sửa nguyên nhân.",
+   "example": "Don't silence those.",
+   "exampleVi": "Đừng tắt mấy lỗi đó đi.",
+   "collocations": [
+    "silence a warning",
+    "suppress errors",
+    "fix the root cause"
    ]
   },
   {
    "w": "locking down",
-   "pos": "verb phrase",
+   "pos": "phrasal verb",
    "ipa": "/ˈlɑːkɪŋ daʊn/",
    "vi": "khóa cứng, cố định chặt",
-   "explain": "Ràng buộc chặt một thứ đến mức không thay đổi được; trong test là ép code phải gọi đúng y như hiện tại.",
-   "example": "Locking down the exact SQL in a unit test will slow down every schema change.",
-   "exampleVi": "Khóa cứng câu SQL chính xác trong unit test sẽ làm chậm mọi thay đổi schema.",
+   "explain": "'lock down' là kiểm soát hoặc ràng buộc chặt; cũng dùng cho thắt chặt bảo mật.",
+   "example": "It says exactly what you mean, without locking down every other call.",
+   "exampleVi": "Nó nói đúng ý mình muốn, mà không khóa cứng mọi lời gọi khác.",
    "collocations": [
-    "locking down the implementation",
-    "lock down the API",
-    "locked down"
+    "lock down",
+    "lock down permissions",
+    "over-specify"
    ]
   },
   {
-   "w": "boundaries",
-   "pos": "noun",
-   "ipa": "/ˈbaʊndəriz/",
-   "vi": "ranh giới hệ thống",
-   "explain": "Những điểm code của mình nói chuyện với bên ngoài như HTTP, database, message queue; nơi nên đặt mock.",
-   "example": "We only mock at the boundaries, where the service talks to other systems.",
-   "exampleVi": "Tụi mình chỉ mock ở ranh giới, nơi service giao tiếp với hệ thống khác.",
+   "w": "ready for another look",
+   "pos": "collocation",
+   "ipa": "/ˈredi fɔːr əˈnʌðər lʊk/",
+   "vi": "sẵn sàng để xem lại",
+   "explain": "Báo người review rằng đã sửa xong, nhờ xem lại.",
+   "example": "I'll ping you when it's ready for another look.",
+   "exampleVi": "Xong mình ping bạn xem lại nhé.",
    "collocations": [
-    "mock at the boundaries",
-    "system boundaries",
-    "cross a boundary"
+    "ready for another look",
+    "take another look",
+    "ping you"
    ]
   }
  ],

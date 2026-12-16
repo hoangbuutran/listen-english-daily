@@ -148,134 +148,213 @@
  ],
  "vocab": [
   {
-   "w": "narrows it down",
-   "pos": "phrasal verb",
-   "ipa": "/ˈnæroʊz ɪt daʊn/",
-   "vi": "khoanh vùng, thu hẹp phạm vi",
-   "explain": "Loại bớt khả năng để tiến gần hơn tới nguyên nhân.",
-   "example": "The request ID narrows it down to one pod and one minute.",
-   "exampleVi": "Request ID khoanh vùng được còn một pod và một phút.",
+   "w": "grab",
+   "pos": "verb",
+   "ipa": "/ɡræb/",
+   "vi": "lấy nhanh, chụp lấy",
+   "explain": "Thân mật hơn \"get\" hoặc \"take\"; dùng cho việc lấy log, dump, lấy cà phê, hay \"grab a lock\".",
+   "example": "Can you grab a thread dump before anyone restarts the pods?",
+   "exampleVi": "Bạn lấy thread dump giúp mình trước khi ai đó restart pod được không?",
    "collocations": [
-    "narrow down the cause",
-    "narrow it down to"
+    "grab a thread dump",
+    "grab a lock",
+    "grab a coffee"
    ]
   },
   {
    "w": "deadlock",
    "pos": "noun",
    "ipa": "/ˈdedlɑːk/",
-   "vi": "deadlock (khóa chết)",
-   "explain": "Hai hay nhiều thread giữ lock và chờ lock của nhau, nên không bên nào chạy tiếp được.",
-   "example": "The deadlock only appeared when two admins edited the same pair of accounts.",
-   "exampleVi": "Deadlock chỉ xuất hiện khi hai admin cùng sửa một cặp tài khoản.",
+   "vi": "deadlock (các thread chờ nhau mãi mãi)",
+   "explain": "Hai hay nhiều thread mỗi bên giữ một lock và chờ lock của bên kia; nghĩa ngoài IT là \"bế tắc\" trong đàm phán.",
+   "example": "At the bottom of both, the JVM says it found one Java-level deadlock.",
+   "exampleVi": "Ở cuối cả hai file, JVM báo là tìm thấy một Java-level deadlock.",
    "collocations": [
-    "cause a deadlock",
     "detect a deadlock",
-    "deadlock-free"
+    "avoid deadlocks",
+    "reach a deadlock"
    ]
   },
   {
-   "w": "timing window",
-   "pos": "noun phrase",
-   "ipa": "/ˈtaɪmɪŋ ˈwɪndoʊ/",
-   "vi": "khoảng thời gian dễ xảy ra lỗi",
-   "explain": "Khoảng thời gian ngắn mà nếu hai sự kiện rơi vào cùng lúc thì lỗi đồng thời xảy ra.",
-   "example": "Adding a network call inside the lock made the timing window much wider.",
-   "exampleVi": "Thêm một lời gọi mạng bên trong lock làm khoảng thời gian dễ lỗi rộng hơn nhiều.",
+   "w": "opposite",
+   "pos": "adjective",
+   "ipa": "/ˈɑːpəzɪt/",
+   "vi": "ngược chiều, đối nhau",
+   "explain": "Dùng cho hướng, ý kiến, phía; cũng là giới từ \"đối diện\" (opposite the bank).",
+   "example": "Two opposite transfers each grab one lock and wait forever.",
+   "exampleVi": "Hai lần chuyển ngược chiều nhau, mỗi bên giữ một lock rồi chờ nhau mãi mãi.",
    "collocations": [
-    "narrow timing window",
-    "widen the timing window"
+    "opposite direction",
+    "the opposite effect",
+    "opposite transfers"
+   ]
+  },
+  {
+   "w": "decent",
+   "pos": "adjective",
+   "ipa": "/ˈdiːsənt/",
+   "vi": "khá ổn, tạm được",
+   "explain": "Không xuất sắc nhưng đủ tốt; với người thì nghĩa là \"tử tế, đàng hoàng\".",
+   "example": "That's a decent safety net, but it only treats the symptom.",
+   "exampleVi": "Đó là một lưới an toàn ổn, nhưng chỉ chữa triệu chứng.",
+   "collocations": [
+    "a decent solution",
+    "decent performance",
+    "a decent salary"
+   ]
+  },
+  {
+   "w": "oversell",
+   "pos": "verb",
+   "ipa": "/ˌoʊvərˈsel/",
+   "vi": "bán lố, bán vượt số hàng có",
+   "explain": "Lỗi nghiêm trọng trong hệ thống tồn kho, bán hàng; nghĩa bóng là \"quảng cáo quá đà\".",
+   "example": "Across pods, we could still oversell the same warehouse.",
+   "exampleVi": "Giữa các pod với nhau thì mình vẫn có thể bán lố hàng của cùng một kho.",
+   "collocations": [
+    "oversell stock",
+    "overselling",
+    "overbook"
+   ]
+  },
+  {
+   "w": "spot",
+   "pos": "verb",
+   "ipa": "/spɑːt/",
+   "vi": "phát hiện, nhận ra",
+   "explain": "Nhận ra một vấn đề hoặc chi tiết khó thấy; thân mật hơn \"detect\".",
+   "example": "Next time I'd like to spot this before a customer does.",
+   "exampleVi": "Lần sau mình muốn phát hiện trước khi khách hàng phát hiện.",
+   "collocations": [
+    "spot a bug",
+    "spot the problem early",
+    "hard to spot"
+   ]
+  },
+  {
+   "w": "hang",
+   "pos": "verb",
+   "ipa": "/hæŋ/",
+   "vi": "bị treo (không phản hồi)",
+   "explain": "Trong IT là chương trình đứng im, không chạy tiếp; nghĩa thường ngày là \"treo, móc\".",
+   "example": "It should hang today and pass after the change.",
+   "exampleVi": "Hôm nay nó phải bị treo, còn sau khi sửa thì phải pass.",
+   "collocations": [
+    "the app hangs",
+    "hang forever",
+    "a hung thread"
+   ]
+  },
+  {
+   "w": "time out",
+   "pos": "phrasal verb",
+   "ipa": "/taɪm ˈaʊt/",
+   "vi": "bị timeout, hết thời gian chờ",
+   "explain": "Động từ viết rời \"time out\", danh từ viết liền \"timeout\"; dùng khi request không có phản hồi trong thời hạn.",
+   "example": "Health checks time out, CPU is close to zero, and all two hundred request threads look busy.",
+   "exampleVi": "Health check bị timeout, CPU gần như bằng không, mà cả hai trăm request thread đều có vẻ đang bận.",
+   "collocations": [
+    "the request timed out",
+    "connection timeout",
+    "time out after 30 seconds"
+   ]
+  },
+  {
+   "w": "narrows it down",
+   "pos": "phrasal verb",
+   "ipa": "/ˈnæroʊz ɪt ˈdaʊn/",
+   "vi": "khoanh vùng, thu hẹp phạm vi",
+   "explain": "Dạng gốc \"narrow down\"; loại bớt khả năng để tìm ra nguyên nhân hoặc lựa chọn.",
+   "example": "Okay, that narrows it down a lot.",
+   "exampleVi": "Rồi, vậy là khoanh vùng được nhiều rồi.",
+   "collocations": [
+    "narrow down the cause",
+    "narrow it down to two",
+    "narrow the search"
+   ]
+  },
+  {
+   "w": "gets stuck",
+   "pos": "phrase",
+   "ipa": "/ɡets ˈstʌk/",
+   "vi": "bị kẹt",
+   "explain": "Dạng gốc \"get stuck\"; dùng cho người, xe, request, tiến độ không đi tiếp được.",
+   "example": "And every other request touching those two warehouses gets stuck behind them, which explains the threads.",
+   "exampleVi": "Và mọi request khác đụng tới hai kho đó đều kẹt phía sau, giải thích được đống thread kia.",
+   "collocations": [
+    "get stuck in traffic",
+    "get stuck on a bug",
+    "stuck behind a lock"
    ]
   },
   {
    "w": "race condition",
-   "pos": "noun phrase",
-   "ipa": "/reɪs kənˈdɪʃən/",
-   "vi": "race condition (tranh chấp thứ tự)",
-   "explain": "Kết quả bị sai tùy theo thứ tự chạy của các thread.",
-   "example": "A race condition let two users book the same seat.",
-   "exampleVi": "Một race condition khiến hai người dùng đặt được cùng một ghế.",
+   "pos": "collocation",
+   "ipa": "/ˈreɪs kənˌdɪʃən/",
+   "vi": "race condition (lỗi do thứ tự chạy của các thread)",
+   "explain": "Kết quả phụ thuộc vào thread nào chạy trước; thường khó tái hiện, chỉ xảy ra lúc tải cao.",
+   "example": "No, that trades a deadlock for a race condition.",
+   "exampleVi": "Không, như vậy là đổi deadlock lấy race condition.",
    "collocations": [
-    "introduce a race condition",
-    "fix a race condition"
+    "fix a race condition",
+    "subtle race condition",
+    "data race"
    ]
   },
   {
    "w": "backs off",
    "pos": "phrasal verb",
-   "ipa": "/bæks ɔːf/",
-   "vi": "lùi lại, chờ rồi thử lại",
-   "explain": "Tạm dừng một chút trước khi thử lại, để tránh dồn tải hoặc tranh chấp.",
-   "example": "The client backs off for a few seconds after every failed attempt.",
-   "exampleVi": "Client lùi lại vài giây sau mỗi lần thử thất bại.",
+   "ipa": "/bæks ˈɔːf/",
+   "vi": "lùi lại (chờ rồi thử lại)",
+   "explain": "Dạng gốc \"back off\"; trong IT là tạm dừng trước khi retry, như \"exponential backoff\"; đời thường là \"lùi lại, thôi ép\".",
+   "example": "If a thread can't get the second lock within a second, it backs off and retries.",
+   "exampleVi": "Nếu trong một giây thread không lấy được lock thứ hai, nó lùi lại rồi thử lại.",
    "collocations": [
     "back off and retry",
-    "exponential backoff"
+    "exponential backoff",
+    "back off a little"
    ]
   },
   {
    "w": "safety net",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈseɪfti net/",
    "vi": "lưới an toàn",
-   "explain": "Biện pháp dự phòng để giảm thiệt hại nếu cách chính thất bại.",
-   "example": "The nightly reconciliation is a safety net in case events are lost.",
-   "exampleVi": "Job đối soát ban đêm là lưới an toàn phòng khi bị mất event.",
+   "explain": "Cơ chế dự phòng phòng khi cách chính thất bại, không phải giải pháp gốc.",
+   "example": "That's a decent safety net, but it only treats the symptom.",
+   "exampleVi": "Đó là một lưới an toàn ổn, nhưng chỉ chữa triệu chứng.",
    "collocations": [
+    "a safety net for failures",
     "act as a safety net",
-    "a good safety net"
-   ]
-  },
-  {
-   "w": "treats the symptom",
-   "pos": "verb phrase",
-   "ipa": "/triːts ðə ˈsɪmptəm/",
-   "vi": "chỉ chữa triệu chứng",
-   "explain": "Giải quyết biểu hiện bên ngoài của vấn đề mà không sửa nguyên nhân gốc.",
-   "example": "Raising the timeout only treats the symptom of a slow query.",
-   "exampleVi": "Tăng timeout chỉ chữa triệu chứng của một câu query chậm.",
-   "collocations": [
-    "treat the symptom, not the cause",
-    "fix the root cause"
+    "financial safety net"
    ]
   },
   {
    "w": "lock ordering",
-   "pos": "noun phrase",
-   "ipa": "/lɑːk ˈɔːrdərɪŋ/",
-   "vi": "thứ tự lấy lock cố định",
-   "explain": "Quy ước mọi thread luôn lấy các lock theo cùng một thứ tự để tránh deadlock.",
-   "example": "With strict lock ordering, the payment flow has not deadlocked since.",
-   "exampleVi": "Nhờ thứ tự lấy lock nghiêm ngặt, luồng thanh toán không còn bị deadlock nữa.",
+   "pos": "collocation",
+   "ipa": "/ˈlɑːk ˌɔːrdərɪŋ/",
+   "vi": "lock ordering, thứ tự lấy lock cố định",
+   "explain": "Kỹ thuật tránh deadlock: mọi thread lấy các lock theo cùng một thứ tự.",
+   "example": "The real fix is lock ordering: always lock the warehouse with the lower ID first, whatever the direction.",
+   "exampleVi": "Cách sửa thật sự là lock ordering: luôn lock kho có ID nhỏ hơn trước, bất kể chuyển theo chiều nào.",
    "collocations": [
     "consistent lock ordering",
-    "enforce lock ordering"
+    "lock order",
+    "acquire locks in order"
    ]
   },
   {
-   "w": "has to live in",
-   "pos": "verb phrase",
-   "ipa": "/hæz tə lɪv ɪn/",
-   "vi": "phải nằm ở, phải đặt ở (chỗ nào trong hệ thống)",
-   "explain": "Dùng khi nói một logic, dữ liệu hay cơ chế bắt buộc phải đặt ở một tầng nhất định mới đúng.",
-   "example": "The validation has to live in the backend, not just in the mobile app.",
-   "exampleVi": "Phần validation phải nằm ở backend, chứ không chỉ ở app mobile.",
+   "w": "hold on",
+   "pos": "expression",
+   "ipa": "/hoʊld ˈɑːn/",
+   "vi": "khoan đã",
+   "explain": "Dùng để ngắt lời khi chợt nhận ra một vấn đề; cũng nghĩa là \"giữ máy\" khi gọi điện.",
+   "example": "Hold on, we run several pods, though.",
+   "exampleVi": "Khoan, nhưng mình chạy nhiều pod mà.",
    "collocations": [
-    "has to live in one place",
-    "logic that has to live in the service"
-   ]
-  },
-  {
-   "w": "waits its turn",
-   "pos": "verb phrase",
-   "ipa": "/weɪts ɪts tɜːrn/",
-   "vi": "chờ tới lượt",
-   "explain": "Đợi cho tới khi bên kia xong việc rồi mới được làm.",
-   "example": "Each job waits its turn in the queue instead of running in parallel.",
-   "exampleVi": "Mỗi job chờ tới lượt trong queue thay vì chạy song song.",
-   "collocations": [
-    "wait your turn",
-    "take turns"
+    "hold on a second",
+    "hold on tight",
+    "hold on to"
    ]
   }
  ],

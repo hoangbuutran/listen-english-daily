@@ -113,129 +113,213 @@
  ],
  "vocab": [
   {
+   "w": "slow",
+   "pos": "adjective",
+   "ipa": "/sloʊ/",
+   "vi": "chậm (nhịp nhạc)",
+   "explain": "Với nhạc: slow song = bài chậm; trái nghĩa là fast.",
+   "example": "Hmm, it's slow, but I like it.",
+   "exampleVi": "Hừm, hơi chậm, nhưng mình thích.",
+   "collocations": [
+    "a slow song",
+    "slow music",
+    "too slow"
+   ]
+  },
+  {
+   "w": "loud",
+   "pos": "adjective",
+   "ipa": "/laʊd/",
+   "vi": "to, ồn, ầm ĩ",
+   "explain": "Dùng cho âm thanh, nhạc, người nói to.",
+   "example": "Loud guitars and drums?",
+   "exampleVi": "Kiểu guitar với trống ầm ầm ấy hả?",
+   "collocations": [
+    "loud music",
+    "too loud",
+    "a loud voice"
+   ]
+  },
+  {
+   "w": "band",
+   "pos": "noun",
+   "ipa": "/bænd/",
+   "vi": "ban nhạc",
+   "explain": "Play in a band = chơi trong ban nhạc.",
+   "example": "I play the drums in a small band.",
+   "exampleVi": "Mình chơi trống trong một ban nhạc nhỏ.",
+   "collocations": [
+    "a small band",
+    "a rock band",
+    "play in a band"
+   ]
+  },
+  {
+   "w": "favorite",
+   "pos": "adjective",
+   "ipa": "/ˈfeɪvərɪt/",
+   "vi": "yêu thích nhất",
+   "explain": "Đã có nghĩa 'nhất' nên không nói most favorite; Anh-Anh viết favourite.",
+   "example": "What's your favorite song?",
+   "exampleVi": "Bài bạn thích nhất là bài nào?",
+   "collocations": [
+    "favorite song",
+    "favorite band",
+    "my favorite"
+   ]
+  },
+  {
+   "w": "singer",
+   "pos": "noun",
+   "ipa": "/ˈsɪŋər/",
+   "vi": "ca sĩ, người hát",
+   "explain": "A terrible singer = người hát dở; chữ ng đọc /ŋ/, không có âm g.",
+   "example": "Who's the singer?",
+   "exampleVi": "Ai hát vậy?",
+   "collocations": [
+    "a terrible singer",
+    "a good singer",
+    "the lead singer"
+   ]
+  },
+  {
+   "w": "free",
+   "pos": "adjective",
+   "ipa": "/friː/",
+   "vi": "miễn phí",
+   "explain": "Free còn nghĩa là rảnh (Are you free?) hoặc tự do.",
+   "example": "There's a free concert in the park on Saturday.",
+   "exampleVi": "Thứ Bảy này có buổi hòa nhạc miễn phí trong công viên đó.",
+   "collocations": [
+    "a free concert",
+    "free tickets",
+    "Are you free?"
+   ]
+  },
+  {
+   "w": "concert",
+   "pos": "noun",
+   "ipa": "/ˈkɑːnsərt/",
+   "vi": "buổi hòa nhạc",
+   "explain": "Go to a concert = đi xem hòa nhạc; trọng âm ở âm đầu.",
+   "example": "There's a free concert in the park on Saturday.",
+   "exampleVi": "Thứ Bảy này có buổi hòa nhạc miễn phí trong công viên đó.",
+   "collocations": [
+    "a free concert",
+    "go to a concert",
+    "a jazz concert"
+   ]
+  },
+  {
    "w": "What are you listening to?",
-   "pos": "question",
+   "pos": "sentence pattern",
    "ipa": "/wʌt ɑːr juː ˈlɪsənɪŋ tuː/",
    "vi": "Bạn đang nghe gì thế?",
-   "explain": "Câu hỏi tự nhiên để bắt chuyện khi thấy ai đó đang đeo tai nghe; nhớ giữ \"to\" ở cuối câu.",
-   "example": "You look so happy. What are you listening to?",
-   "exampleVi": "Trông bạn vui ghê. Bạn đang nghe gì thế?",
+   "explain": "Giới từ to vẫn ở cuối câu hỏi: listen to something → What are you listening to?",
+   "example": "What are you listening to?",
+   "exampleVi": "Bạn đang nghe gì thế?",
    "collocations": [
-    "What are you listening to now?",
+    "What are you listening to?",
     "What are you reading?",
     "What are you watching?"
    ]
   },
   {
-   "w": "That's sweet",
-   "pos": "expression",
-   "ipa": "/ðæts ˈswiːt/",
-   "vi": "Dễ thương ghê / Đáng yêu quá",
-   "explain": "Câu đáp lại khi ai đó kể một chuyện tình cảm, ấm áp về gia đình hay bạn bè.",
-   "example": "My dad still makes breakfast for my mom every day. — Aw, that's sweet.",
-   "exampleVi": "Bố mình ngày nào cũng làm bữa sáng cho mẹ. — Ôi, dễ thương ghê.",
+   "w": "listen to",
+   "pos": "phrasal verb",
+   "ipa": "/ˈlɪsən tuː/",
+   "vi": "nghe (nhạc, ai đó)",
+   "explain": "Listen phải có to khi có tân ngữ: listen to music; hear là nghe thấy (không chủ ý).",
+   "example": "I usually listen to rock music.",
+   "exampleVi": "Mình thì hay nghe nhạc rock.",
    "collocations": [
-    "That's so sweet",
-    "That's sweet of you",
-    "How sweet"
+    "listen to music",
+    "listen to the radio",
+    "listen to me"
+   ]
+  },
+  {
+   "w": "That's sweet.",
+   "pos": "response",
+   "ipa": "/ðæts ˈswiːt/",
+   "vi": "Dễ thương ghê.",
+   "explain": "Sweet ở đây là dễ thương, tình cảm, không phải ngọt.",
+   "example": "That's sweet.",
+   "exampleVi": "Dễ thương ghê.",
+   "collocations": [
+    "That's sweet.",
+    "That's so sweet of you.",
+    "How sweet!"
    ]
   },
   {
    "w": "play the drums",
-   "pos": "verb phrase",
-   "ipa": "/pleɪ ðə drʌmz/",
+   "pos": "collocation",
+   "ipa": "/pleɪ ðə ˈdrʌmz/",
    "vi": "chơi trống",
-   "explain": "Dùng \"play the\" + tên nhạc cụ để nói ai đó chơi nhạc cụ đó.",
-   "example": "She wants to learn to play the drums.",
-   "exampleVi": "Cô ấy muốn học chơi trống.",
+   "explain": "Với nhạc cụ thường có the: play the guitar, play the piano.",
+   "example": "I play the drums in a small band.",
+   "exampleVi": "Mình chơi trống trong một ban nhạc nhỏ.",
    "collocations": [
+    "play the drums",
     "play the guitar",
-    "play the piano",
-    "play the violin"
+    "play the piano"
    ]
   },
   {
-   "w": "That's so cool",
+   "w": "No way!",
    "pos": "expression",
+   "ipa": "/ˌnoʊ ˈweɪ/",
+   "vi": "Thật hả! Không thể tin được!",
+   "explain": "Thể hiện ngạc nhiên thích thú; nghĩa khác là từ chối dứt khoát (Không đời nào!).",
+   "example": "No way!",
+   "exampleVi": "Thật hả!",
+   "collocations": [
+    "No way!",
+    "No way, really?",
+    "No way am I doing that."
+   ]
+  },
+  {
+   "w": "That's so cool.",
+   "pos": "response",
    "ipa": "/ðæts soʊ ˈkuːl/",
-   "vi": "Ngầu quá / Hay quá",
-   "explain": "Cách khen nhanh khi nghe điều gì thú vị hoặc ấn tượng; thường đi sau \"No way!\" hoặc \"Wow!\".",
-   "example": "You can speak three languages? That's so cool!",
-   "exampleVi": "Bạn nói được ba thứ tiếng á? Ngầu quá!",
+   "vi": "Ngầu quá, hay quá.",
+   "explain": "Cool trong văn nói là hay, ngầu; nghĩa gốc là mát.",
+   "example": "That's so cool.",
+   "exampleVi": "Ngầu quá.",
    "collocations": [
-    "No way, that's so cool",
-    "That's really cool",
-    "How cool is that?"
-   ]
-  },
-  {
-   "w": "I'm a terrible singer",
-   "pos": "sentence",
-   "ipa": "/aɪm ə ˈterəbəl ˈsɪŋər/",
-   "vi": "Mình hát dở tệ",
-   "explain": "Cách tự chê vui vẻ, khiêm tốn; thay \"singer\" bằng từ khác: a terrible cook, a terrible driver.",
-   "example": "Please don't ask me to do karaoke. I'm a terrible singer.",
-   "exampleVi": "Đừng bắt mình hát karaoke nhé. Mình hát dở tệ.",
-   "collocations": [
-    "I'm a terrible cook",
-    "I'm a terrible driver",
-    "I'm not a good singer"
-   ]
-  },
-  {
-   "w": "favorite song",
-   "pos": "noun phrase",
-   "ipa": "/ˌfeɪvərɪt ˈsɔːŋ/",
-   "vi": "bài hát yêu thích",
-   "explain": "Bài hát mà bạn thích nhất.",
-   "example": "This is my favorite song from the movie.",
-   "exampleVi": "Đây là bài mình thích nhất trong bộ phim.",
-   "collocations": [
-    "my favorite song",
-    "play your favorite song",
-    "an old favorite song"
-   ]
-  },
-  {
-   "w": "It changes every week",
-   "pos": "sentence",
-   "ipa": "/ɪt ˈtʃeɪndʒɪz ˈevri wiːk/",
-   "vi": "Tuần nào cũng đổi",
-   "explain": "Dùng khi không có một câu trả lời cố định vì sở thích hay kế hoạch của bạn thay đổi liên tục.",
-   "example": "What's your favorite food? — It changes every week. Right now, it's pizza.",
-   "exampleVi": "Món bạn thích nhất là gì? — Tuần nào cũng đổi. Giờ thì là pizza.",
-   "collocations": [
-    "It changes every day",
-    "It changes all the time",
-    "It depends on the day"
+    "That's so cool.",
+    "Cool!",
+    "That sounds cool."
    ]
   },
   {
    "w": "Any ideas?",
-   "pos": "question",
+   "pos": "sentence pattern",
    "ipa": "/ˈeni aɪˈdiːəz/",
-   "vi": "Bạn có gợi ý gì không?",
-   "explain": "Câu hỏi ngắn để nhờ người khác gợi ý, rất hay dùng khi nói chuyện thân mật.",
-   "example": "I need a present for my sister. Any ideas?",
-   "exampleVi": "Mình cần mua quà cho em gái. Bạn có gợi ý gì không?",
+   "vi": "Có gợi ý gì không?",
+   "explain": "Câu hỏi ngắn để xin gợi ý; đầy đủ là Do you have any ideas?",
+   "example": "Any ideas?",
+   "exampleVi": "Bạn có gợi ý gì không?",
    "collocations": [
-    "Any ideas for dinner?",
-    "Do you have any ideas?",
-    "I'm out of ideas"
+    "Any ideas?",
+    "Any suggestions?",
+    "I have an idea."
    ]
   },
   {
    "w": "Can I come with you?",
-   "pos": "question",
+   "pos": "sentence pattern",
    "ipa": "/kən aɪ ˈkʌm wɪð juː/",
    "vi": "Mình đi cùng bạn được không?",
-   "explain": "Câu xin đi cùng lịch sự và tự nhiên khi ai đó nhắc tới một nơi bạn cũng muốn đến.",
-   "example": "Are you going to the market? Can I come with you?",
-   "exampleVi": "Bạn đi chợ à? Mình đi cùng được không?",
+   "explain": "Xin đi cùng ai một cách thân mật.",
+   "example": "Can I come with you?",
+   "exampleVi": "Mình đi cùng bạn được không?",
    "collocations": [
-    "Can I come too?",
-    "Do you want to come with me?",
-    "Can I join you?"
+    "Can I come with you?",
+    "Do you want to come?",
+    "Come with us!"
    ]
   }
  ],

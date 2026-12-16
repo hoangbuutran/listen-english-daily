@@ -118,45 +118,45 @@
  ],
  "vocab": [
   {
+   "w": "pack",
+   "pos": "verb",
+   "ipa": "/pæk/",
+   "vi": "đóng gói",
+   "explain": "Dùng khi cho đồ vào hộp, vali để gửi đi hoặc mang theo; \"packed\" là dạng bị động.",
+   "example": "A teapot? Can I check how it's packed?",
+   "exampleVi": "Ấm trà à? Tôi kiểm tra xem chị đóng gói thế nào được không?",
+   "collocations": [
+    "pack a box",
+    "pack your bag",
+    "well packed"
+   ]
+  },
+  {
    "w": "wrap",
    "pos": "verb",
    "ipa": "/ræp/",
-   "vi": "gói, quấn",
-   "explain": "Bọc một vật bằng giấy, vải hoặc màng để bảo vệ hoặc trang trí.",
-   "example": "Wrap the glasses in newspaper before you put them in the box.",
-   "exampleVi": "Quấn mấy cái ly bằng giấy báo trước khi cho vào hộp.",
+   "vi": "quấn, bọc",
+   "explain": "Dùng khi bọc kín một vật bằng giấy, vải, màng...; quá khứ là \"wrapped\".",
+   "example": "Sure. I just wrapped it in a towel.",
+   "exampleVi": "Được chứ. Tôi chỉ quấn nó trong một cái khăn thôi.",
    "collocations": [
-    "wrap a present",
+    "wrap a gift",
     "wrap it in paper",
-    "wrap it carefully"
+    "wrap it up"
    ]
   },
   {
-   "w": "on the way",
-   "pos": "phrase",
-   "ipa": "/ɑːn ðə weɪ/",
-   "vi": "trên đường đi",
-   "explain": "Trong lúc đang di chuyển từ nơi này tới nơi khác.",
-   "example": "The cake got damaged on the way to the party.",
-   "exampleVi": "Cái bánh bị hỏng trên đường tới bữa tiệc.",
+   "w": "break",
+   "pos": "verb",
+   "ipa": "/breɪk/",
+   "vi": "vỡ",
+   "explain": "Dùng cho đồ vật bị vỡ, gãy; còn nghĩa khác là \"nghỉ giải lao\" (danh từ).",
+   "example": "It could break on the way.",
+   "exampleVi": "Nó có thể bị vỡ trên đường đi.",
    "collocations": [
-    "break on the way",
-    "stop on the way",
-    "get lost on the way"
-   ]
-  },
-  {
-   "w": "bubble wrap",
-   "pos": "noun",
-   "ipa": "/ˈbʌbəl ræp/",
-   "vi": "màng bọc chống sốc (bóng khí)",
-   "explain": "Tấm nhựa có nhiều bong bóng khí nhỏ, dùng để bọc đồ dễ vỡ.",
-   "example": "Kids love popping bubble wrap.",
-   "exampleVi": "Trẻ con rất thích bóp nổ màng bọc bóng khí.",
-   "collocations": [
-    "a sheet of bubble wrap",
-    "wrap it in bubble wrap",
-    "extra bubble wrap"
+    "break easily",
+    "break into pieces",
+    "a broken cup"
    ]
   },
   {
@@ -164,83 +164,153 @@
    "pos": "adjective",
    "ipa": "/ˈfrædʒəl/",
    "vi": "dễ vỡ",
-   "explain": "Dễ bị bể hoặc hỏng, cần cẩn thận khi cầm hoặc vận chuyển.",
-   "example": "Be careful with that box. It's fragile.",
-   "exampleVi": "Cẩn thận với cái hộp đó. Đồ dễ vỡ đấy.",
+   "explain": "Thường in trên nhãn hàng hóa; cũng dùng cho người/tình huống \"mong manh\".",
+   "example": "I'll also put fragile stickers on every side.",
+   "exampleVi": "Tôi cũng sẽ dán nhãn hàng dễ vỡ lên tất cả các mặt.",
    "collocations": [
     "fragile items",
     "handle fragile goods",
-    "a fragile sticker"
-   ]
-  },
-  {
-   "w": "no rush",
-   "pos": "phrase",
-   "ipa": "/noʊ rʌʃ/",
-   "vi": "không gấp",
-   "explain": "Không cần làm nhanh, có thể từ từ.",
-   "example": "Send me the photos when you can. There's no rush.",
-   "exampleVi": "Khi nào tiện thì gửi ảnh cho mình. Không gấp đâu.",
-   "collocations": [
-    "there's no rush",
-    "no rush at all",
-    "no rush, take your time"
+    "Fragile: handle with care"
    ]
   },
   {
    "w": "insurance",
    "pos": "noun",
    "ipa": "/ɪnˈʃʊrəns/",
-   "vi": "bảo hiểm",
-   "explain": "Khoản trả thêm để được bồi thường nếu đồ bị mất hoặc hỏng.",
-   "example": "Does the price include travel insurance?",
-   "exampleVi": "Giá này đã bao gồm bảo hiểm du lịch chưa?",
+   "vi": "bảo hiểm (cho hàng gửi)",
+   "explain": "Danh từ không đếm được; \"get insurance\" là mua bảo hiểm.",
+   "example": "Should I get insurance too?",
+   "exampleVi": "Tôi có nên mua thêm bảo hiểm không?",
    "collocations": [
-    "buy insurance",
+    "get insurance",
     "travel insurance",
-    "shipping insurance"
+    "health insurance"
    ]
   },
   {
    "w": "cover",
    "pos": "verb",
    "ipa": "/ˈkʌvər/",
-   "vi": "chi trả, bảo hiểm cho",
-   "explain": "Bảo hiểm sẽ trả tiền cho một khoản thiệt hại nào đó.",
-   "example": "My phone insurance doesn't cover water damage.",
-   "exampleVi": "Bảo hiểm điện thoại của tôi không chi trả hư hỏng do nước.",
+   "vi": "chi trả, bảo hiểm cho (một số tiền)",
+   "explain": "Trong bảo hiểm, \"cover\" là trả tiền cho thiệt hại; nghĩa thường gặp khác là \"che, phủ\".",
+   "example": "It's three dollars and covers up to two hundred.",
+   "exampleVi": "Ba đô, bảo hiểm tới hai trăm đô.",
    "collocations": [
     "cover the cost",
     "cover up to",
-    "cover damage"
+    "be covered by insurance"
    ]
   },
   {
-   "w": "better safe than sorry",
+   "w": "receipt",
+   "pos": "noun",
+   "ipa": "/rɪˈsiːt/",
+   "vi": "biên lai, hóa đơn",
+   "explain": "Chữ \"p\" câm; nhận khi mua hàng hoặc trả tiền dịch vụ.",
+   "example": "Here's your receipt with the tracking number.",
+   "exampleVi": "Đây là biên lai có mã vận đơn.",
+   "collocations": [
+    "keep the receipt",
+    "ask for a receipt",
+    "print a receipt"
+   ]
+  },
+  {
+   "w": "on the way",
+   "pos": "phrase",
+   "ipa": "/ɑːn ðə weɪ/",
+   "vi": "trên đường đi",
+   "explain": "Chỉ khoảng thời gian/quãng đường khi đang di chuyển; \"I'm on my way\" là \"tôi đang tới\".",
+   "example": "It could break on the way.",
+   "exampleVi": "Nó có thể bị vỡ trên đường đi.",
+   "collocations": [
+    "on the way home",
+    "on the way to work",
+    "stop on the way"
+   ]
+  },
+  {
+   "w": "bubble wrap",
+   "pos": "collocation",
+   "ipa": "/ˈbʌbəl ræp/",
+   "vi": "màng bọc chống sốc (bóng khí)",
+   "explain": "Danh từ ghép không đếm được, dùng để bảo vệ đồ dễ vỡ khi gửi.",
+   "example": "We can add bubble wrap and use a stronger box.",
+   "exampleVi": "Chúng tôi có thể thêm màng bọc chống sốc và dùng một cái hộp chắc hơn.",
+   "collocations": [
+    "add bubble wrap",
+    "wrap it in bubble wrap",
+    "a roll of bubble wrap"
+   ]
+  },
+  {
+   "w": "There's no rush",
+   "pos": "expression",
+   "ipa": "/ðerz noʊ rʌʃ/",
+   "vi": "Không gấp đâu",
+   "explain": "Câu lịch sự để nói người kia không cần vội; dạng ngắn là \"No rush\".",
+   "example": "There's no rush.",
+   "exampleVi": "Tôi không gấp đâu.",
+   "collocations": [
+    "no rush",
+    "take your time",
+    "I'm in no hurry"
+   ]
+  },
+  {
+   "w": "What's the cheapest way to",
+   "pos": "sentence pattern",
+   "ipa": "/wʌts ðə ˈtʃiːpɪst weɪ tə/",
+   "vi": "Cách rẻ nhất để ... là gì?",
+   "explain": "Mẫu câu hỏi cách làm việc gì đó với chi phí thấp nhất; có thể đổi \"cheapest\" thành \"fastest\", \"easiest\".",
+   "example": "What's the cheapest way to send it?",
+   "exampleVi": "Cách gửi nào rẻ nhất?",
+   "collocations": [
+    "the fastest way to",
+    "the best way to",
+    "the easiest way to"
+   ]
+  },
+  {
+   "w": "Better safe than sorry",
    "pos": "idiom",
    "ipa": "/ˈbetər seɪf ðən ˈsɑːri/",
-   "vi": "cẩn tắc vô áy náy",
-   "explain": "Cẩn thận trước vẫn hơn là sau này phải hối tiếc.",
-   "example": "I'll bring a jacket. Better safe than sorry.",
-   "exampleVi": "Mình sẽ mang áo khoác. Cẩn tắc vô áy náy.",
+   "vi": "Cẩn tắc vô áy náy",
+   "explain": "Dùng khi quyết định cẩn thận thêm một chút dù tốn công hoặc tiền.",
+   "example": "Better safe than sorry.",
+   "exampleVi": "Cẩn tắc vô áy náy mà.",
    "collocations": [
-    "better safe than sorry, right",
-    "it's better to be safe than sorry",
-    "as they say, better safe than sorry"
+    "better safe than sorry",
+    "just in case",
+    "to be on the safe side"
    ]
   },
   {
    "w": "tracking number",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈtrækɪŋ ˌnʌmbər/",
    "vi": "mã vận đơn",
-   "explain": "Dãy số dùng để theo dõi gói hàng đang ở đâu.",
-   "example": "Enter the tracking number on the website to see where your order is.",
-   "exampleVi": "Nhập mã vận đơn trên trang web để xem đơn hàng đang ở đâu.",
+   "explain": "Mã để theo dõi bưu kiện trên mạng.",
+   "example": "Here's your receipt with the tracking number.",
+   "exampleVi": "Đây là biên lai có mã vận đơn.",
    "collocations": [
-    "send the tracking number",
-    "check the tracking number",
-    "a tracking number for the package"
+    "track a package",
+    "enter the tracking number",
+    "tracking information"
+   ]
+  },
+  {
+   "w": "follow it online",
+   "pos": "phrase",
+   "ipa": "/ˈfɑːloʊ ɪt ˌɑːnˈlaɪn/",
+   "vi": "theo dõi trên mạng",
+   "explain": "\"Follow\" ở đây là theo dõi tiến trình; \"online\" là trên mạng.",
+   "example": "You can follow it online.",
+   "exampleVi": "Chị có thể theo dõi trên mạng.",
+   "collocations": [
+    "track it online",
+    "check online",
+    "follow the news"
    ]
   },
   {
@@ -248,13 +318,13 @@
    "pos": "phrasal verb",
    "ipa": "/saɪn fɔːr/",
    "vi": "ký nhận",
-   "explain": "Ký tên để xác nhận bạn đã nhận được gói hàng.",
-   "example": "Someone has to be home to sign for the package.",
-   "exampleVi": "Phải có người ở nhà để ký nhận gói hàng.",
+   "explain": "Ký tên để xác nhận đã nhận bưu kiện, thư bảo đảm.",
+   "example": "She'll need to sign for it when it arrives.",
+   "exampleVi": "Khi hàng tới, cô ấy sẽ phải ký nhận.",
    "collocations": [
     "sign for a package",
     "sign for a delivery",
-    "someone to sign for it"
+    "sign here"
    ]
   }
  ],

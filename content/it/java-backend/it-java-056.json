@@ -143,122 +143,224 @@
    "w": "recap",
    "pos": "noun",
    "ipa": "/ˈriːkæp/",
-   "vi": "phần tóm tắt lại",
-   "explain": "Tóm tắt ngắn những gì đã xảy ra hoặc đã bàn.",
-   "example": "Let me give a quick recap of yesterday's call for those who missed it.",
-   "exampleVi": "Để mình tóm tắt nhanh cuộc gọi hôm qua cho ai chưa tham gia.",
+   "vi": "phần tóm tắt nhanh",
+   "explain": "Viết tắt của 'recapitulation'; mở đầu họp bằng 'Quick recap' để nhắc lại những gì đã xảy ra.",
+   "example": "Quick recap for the postmortem.",
+   "exampleVi": "Tóm tắt nhanh cho buổi postmortem.",
    "collocations": [
-    "a quick recap",
-    "recap of the meeting"
+    "quick recap",
+    "to recap",
+    "recap the meeting"
    ]
   },
   {
-   "w": "capped at",
-   "pos": "verb phrase",
-   "ipa": "/kæpt æt/",
-   "vi": "bị giới hạn tối đa ở",
-   "explain": "Một giá trị tăng dần nhưng không vượt quá một mức trần.",
-   "example": "Uploads are capped at fifty megabytes per file.",
-   "exampleVi": "Mỗi file upload được giới hạn tối đa năm mươi megabyte.",
+   "w": "postmortem",
+   "pos": "noun",
+   "ipa": "/ˌpoʊstˈmɔːrtəm/",
+   "vi": "postmortem, buổi/bản phân tích sau sự cố",
+   "explain": "Nghĩa gốc là khám nghiệm tử thi; trong IT là xem lại sự cố để rút kinh nghiệm, thường theo tinh thần không đổ lỗi.",
+   "example": "Quick recap for the postmortem.",
+   "exampleVi": "Tóm tắt nhanh cho buổi postmortem.",
    "collocations": [
-    "capped at a maximum",
-    "be capped at"
+    "blameless postmortem",
+    "write a postmortem",
+    "postmortem meeting"
    ]
   },
   {
-   "w": "kicked out",
-   "pos": "phrasal verb",
-   "ipa": "/kɪkt aʊt/",
-   "vi": "bị đá ra, bị loại ra",
-   "explain": "Bị buộc rời khỏi một nhóm, ví dụ consumer bị loại khỏi Consumer Group.",
-   "example": "The client was kicked out after it stopped sending heartbeats.",
-   "exampleVi": "Client bị loại ra sau khi ngừng gửi heartbeat.",
-   "collocations": [
-    "get kicked out",
-    "kicked out of the group"
-   ]
-  },
-  {
-   "w": "rebalance storm",
-   "pos": "noun phrase",
-   "ipa": "/ˌriːˈbæləns stɔːrm/",
-   "vi": "cơn bão rebalance",
-   "explain": "Tình trạng Consumer Group rebalance liên tục, gần như không xử lý được message nào.",
-   "example": "A bad health check restarted pods every minute and caused a rebalance storm.",
-   "exampleVi": "Một health check sai khiến pod khởi động lại mỗi phút và gây ra bão rebalance.",
-   "collocations": [
-    "cause a rebalance storm",
-    "stuck in a rebalance storm"
-   ]
-  },
-  {
-   "w": "transient",
-   "pos": "adjective",
-   "ipa": "/ˈtrænziənt/",
-   "vi": "tạm thời, thoáng qua",
-   "explain": "Lỗi chỉ xảy ra trong thời gian ngắn và thường tự hết, như timeout mạng.",
-   "example": "Only transient errors like timeouts should trigger a retry.",
-   "exampleVi": "Chỉ những lỗi tạm thời như timeout mới nên kích hoạt retry.",
-   "collocations": [
-    "transient error",
-    "transient failure",
-    "transient network issue"
-   ]
-  },
-  {
-   "w": "stall",
+   "w": "recover",
    "pos": "verb",
-   "ipa": "/stɔːl/",
-   "vi": "bị đứng, chững lại",
-   "explain": "Ngừng tiến triển dù hệ thống vẫn đang chạy.",
-   "example": "The build stalls whenever the artifact server is slow.",
-   "exampleVi": "Build bị đứng mỗi khi server artifact chậm.",
+   "ipa": "/rɪˈkʌvər/",
+   "vi": "hồi phục, chạy bình thường trở lại",
+   "explain": "Dùng cho hệ thống quay lại trạng thái ổn sau sự cố; danh từ là 'recovery'.",
+   "example": "The warehouse API was down for about three minutes at ten past two, and our reservation consumer took forty minutes to recover.",
+   "exampleVi": "API của kho bị sập khoảng ba phút lúc hai giờ mười, và reservation consumer của mình mất bốn mươi phút mới hồi phục.",
    "collocations": [
-    "the queue stalls",
-    "stall progress",
-    "a stalled consumer"
-   ]
-  },
-  {
-   "w": "jitter",
-   "pos": "noun",
-   "ipa": "/ˈdʒɪtər/",
-   "vi": "độ trễ ngẫu nhiên thêm vào",
-   "explain": "Một khoảng thời gian ngẫu nhiên cộng vào back off để các client không retry cùng lúc.",
-   "example": "Without jitter, all clients reconnect at the same moment and overload the server.",
-   "exampleVi": "Không có jitter, mọi client kết nối lại cùng lúc và làm quá tải server.",
-   "collocations": [
-    "add jitter",
-    "random jitter",
-    "back off with jitter"
-   ]
-  },
-  {
-   "w": "blips",
-   "pos": "noun",
-   "ipa": "/blɪps/",
-   "vi": "trục trặc ngắn",
-   "explain": "Sự cố rất ngắn, thoáng qua, thường tự hết sau vài giây.",
-   "example": "The dashboard shows small blips in latency every time a node restarts.",
-   "exampleVi": "Dashboard cho thấy độ trễ tăng vọt chớp nhoáng mỗi lần một node khởi động lại.",
-   "collocations": [
-    "network blips",
-    "a brief blip",
-    "a short blip"
+    "recover from an outage",
+    "take time to recover",
+    "recovery time"
    ]
   },
   {
    "w": "noise",
    "pos": "noun",
    "ipa": "/nɔɪz/",
-   "vi": "thông tin nhiễu, không hữu ích",
-   "explain": "Log hoặc alert vô ích làm khó thấy vấn đề thật.",
-   "example": "We removed debug logs from production because they were pure noise.",
-   "exampleVi": "Tụi mình bỏ log debug khỏi production vì toàn là nhiễu.",
+   "vi": "nhiễu (log, alert vô ích)",
+   "explain": "Nghĩa gốc là tiếng ồn; trong log/alert là thông tin thừa làm khó thấy vấn đề thật.",
+   "example": "Honestly, a lot of noise.",
+   "exampleVi": "Nói thật là rất nhiều nhiễu.",
    "collocations": [
-    "a lot of noise",
-    "reduce noise",
-    "alert noise"
+    "too much noise",
+    "noisy alerts",
+    "signal and noise"
+   ]
+  },
+  {
+   "w": "transient",
+   "pos": "adjective",
+   "ipa": "/ˈtrænʃənt/",
+   "vi": "tạm thời, thoáng qua",
+   "explain": "Lỗi transient (mạng chập chờn, timeout) có thể tự hết nên đáng retry; lỗi validation thì không.",
+   "example": "Validation errors aren't transient.",
+   "exampleVi": "Lỗi validation không phải lỗi tạm thời.",
+   "collocations": [
+    "transient error",
+    "transient failure",
+    "permanent error"
+   ]
+  },
+  {
+   "w": "stall",
+   "pos": "verb",
+   "ipa": "/stɔːl/",
+   "vi": "bị đứng, ngừng tiến triển",
+   "explain": "Dùng cho xe chết máy, dự án hay luồng xử lý bị đứng lại.",
+   "example": "I like that the main topic doesn't stall.",
+   "exampleVi": "Mình thích việc topic chính không bị đứng.",
+   "collocations": [
+    "the consumer stalls",
+    "stall the pipeline",
+    "stalled project"
+   ]
+  },
+  {
+   "w": "marker",
+   "pos": "noun",
+   "ipa": "/ˈmɑːrkər/",
+   "vi": "dấu hiệu đánh dấu (một bản ghi/cờ)",
+   "explain": "Bản ghi nhỏ để báo trạng thái cho bước sau; nghĩa thường là bút dạ, cột mốc.",
+   "example": "Could the cancel handler leave a marker?",
+   "exampleVi": "Handler hủy đơn có thể để lại một dấu hiệu không?",
+   "collocations": [
+    "leave a marker",
+    "cancellation marker",
+    "tombstone marker"
+   ]
+  },
+  {
+   "w": "blips",
+   "pos": "noun",
+   "ipa": "/blɪps/",
+   "vi": "trục trặc nhỏ, chập chờn thoáng qua",
+   "explain": "'Blip' là sự cố rất ngắn, không đáng kể; 'network blip' là mạng chập chờn vài giây.",
+   "example": "I'd also keep two quick in-memory attempts within a second, for small network blips, before anything goes to a retry topic.",
+   "exampleVi": "Em muốn giữ thêm hai lần thử nhanh trong bộ nhớ trong vòng một giây, cho mấy trục trặc mạng nhỏ, trước khi đẩy gì sang retry topic.",
+   "collocations": [
+    "network blip",
+    "a brief blip",
+    "just a blip"
+   ]
+  },
+  {
+   "w": "capped at",
+   "pos": "phrase",
+   "ipa": "/ˈkæpt æt/",
+   "vi": "giới hạn tối đa ở mức",
+   "explain": "'Cap' là đặt mức trần; dùng cho backoff, số lần retry, chi phí.",
+   "example": "Every failed record was retried ten times inside the listener, with exponential back off, capped at sixty seconds.",
+   "exampleVi": "Mỗi record lỗi được retry mười lần ngay trong listener, với exponential back off, tối đa sáu mươi giây.",
+   "collocations": [
+    "capped at sixty seconds",
+    "cap the retries",
+    "hard cap"
+   ]
+  },
+  {
+   "w": "added up",
+   "pos": "phrasal verb",
+   "ipa": "/ˌædɪd ˈʌp/",
+   "vi": "cộng dồn lại",
+   "explain": "Nhiều khoảng nhỏ cộng lại thành lớn; 'it doesn't add up' còn nghĩa là chuyện không hợp lý.",
+   "example": "The sleeps added up past the five-minute max poll interval.",
+   "exampleVi": "Thời gian ngủ cộng dồn vượt quá max poll interval năm phút.",
+   "collocations": [
+    "add up quickly",
+    "it all adds up",
+    "doesn't add up"
+   ]
+  },
+  {
+   "w": "kicked out of",
+   "pos": "phrasal verb",
+   "ipa": "/ˌkɪkt ˈaʊt əv/",
+   "vi": "bị đá ra khỏi",
+   "explain": "Cách nói thân mật cho 'removed from'; consumer quá max poll interval sẽ bị loại khỏi group.",
+   "example": "The consumers got kicked out of the group, it rebalanced, and the same records started again elsewhere.",
+   "exampleVi": "Các consumer bị đá ra khỏi group, group rebalance, và cùng những record đó lại chạy lại ở pod khác.",
+   "collocations": [
+    "get kicked out of the group",
+    "kicked out of the session",
+    "removed from the group"
+   ]
+  },
+  {
+   "w": "turned into",
+   "pos": "phrasal verb",
+   "ipa": "/ˌtɜːrnd ˈɪntuː/",
+   "vi": "biến thành",
+   "explain": "Chỉ một việc nhỏ chuyển thành việc lớn/tệ hơn.",
+   "example": "So a short outage turned into a rebalance storm.",
+   "exampleVi": "Vậy là một sự cố ngắn biến thành một cơn bão rebalance.",
+   "collocations": [
+    "turn into a big problem",
+    "turn into an incident",
+    "turn X into Y"
+   ]
+  },
+  {
+   "w": "rebalance storm",
+   "pos": "collocation",
+   "ipa": "/ˌriːˈbæləns stɔːrm/",
+   "vi": "cơn bão rebalance",
+   "explain": "Consumer group rebalance liên tục, xử lý gần như dừng hẳn và message bị chạy lại nhiều lần.",
+   "example": "So a short outage turned into a rebalance storm.",
+   "exampleVi": "Vậy là một sự cố ngắn biến thành một cơn bão rebalance.",
+   "collocations": [
+    "trigger a rebalance storm",
+    "retry storm",
+    "constant rebalancing"
+   ]
+  },
+  {
+   "w": "as long as",
+   "pos": "phrase",
+   "ipa": "/əz ˈlɔːŋ əz/",
+   "vi": "miễn là",
+   "explain": "Đặt điều kiện để đồng ý: 'That works, as long as…'.",
+   "example": "That works, as long as both handlers use the order ID.",
+   "exampleVi": "Cách đó được, miễn là cả hai handler đều dùng order ID.",
+   "collocations": [
+    "as long as it works",
+    "fine, as long as",
+    "provided that"
+   ]
+  },
+  {
+   "w": "Good point",
+   "pos": "response",
+   "ipa": "/ˌɡʊd ˈpɔɪnt/",
+   "vi": "Ý hay, có lý",
+   "explain": "Đáp lại để công nhận góp ý của người khác trong họp.",
+   "example": "Good point.",
+   "exampleVi": "Ý hay.",
+   "collocations": [
+    "fair point",
+    "that's a good point",
+    "you have a point"
+   ]
+  },
+  {
+   "w": "have the PR up",
+   "pos": "collocation",
+   "ipa": "/ˌhæv ðə ˌpiː ˈɑːr ʌp/",
+   "vi": "mở/đưa PR lên (để review)",
+   "explain": "'Put up a PR' là tạo pull request; 'have it up by Wednesday' là xong trước thứ Tư.",
+   "example": "Alex, can you have the PR up by Wednesday?",
+   "exampleVi": "Alex, em có PR trước thứ Tư được không?",
+   "collocations": [
+    "put up a PR",
+    "open a PR",
+    "raise a pull request"
    ]
   }
  ],

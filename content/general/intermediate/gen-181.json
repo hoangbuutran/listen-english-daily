@@ -127,29 +127,113 @@
  ],
  "vocab": [
   {
-   "w": "You're kidding!",
-   "pos": "exclamation",
-   "ipa": "/jʊr ˈkɪdɪŋ/",
-   "vi": "Đùa à! / Thật hả!",
-   "explain": "Câu phản ứng khi nghe tin quá bất ngờ, gần như không tin nổi.",
-   "example": "You're kidding! They sold the whole house in one day?",
-   "exampleVi": "Đùa à! Họ bán cả căn nhà trong một ngày á?",
+   "w": "news",
+   "pos": "noun",
+   "ipa": "/nuːz/",
+   "vi": "tin mới (chuyện riêng)",
+   "explain": "Không đếm được, đi với động từ số ít; 'I have news' là có chuyện mới muốn kể.",
+   "example": "So, you said you had news.",
+   "exampleVi": "Rồi, bạn nói có tin mới mà.",
    "collocations": [
-    "you must be kidding",
-    "no kidding",
-    "are you kidding me"
+    "good news",
+    "big news",
+    "break the news"
+   ]
+  },
+  {
+   "w": "shocked",
+   "pos": "adjective",
+   "ipa": "/ʃɑːkt/",
+   "vi": "sốc, bất ngờ",
+   "explain": "Rất ngạc nhiên, thường vì tin không ngờ tới; có thể tích cực hoặc tiêu cực.",
+   "example": "You look a little shocked, though.",
+   "exampleVi": "Mà trông bạn hơi sốc đấy.",
+   "collocations": [
+    "shocked by the news",
+    "a bit shocked",
+    "shocked to hear"
+   ]
+  },
+  {
+   "w": "clicked",
+   "pos": "verb",
+   "ipa": "/klɪkt/",
+   "vi": "hợp nhau, ăn ý",
+   "explain": "Văn nói: hai người bỗng thấy rất hợp nhau; nghĩa gốc là nhấp chuột, kêu tách.",
+   "example": "But then we went away together in the spring, and something just clicked.",
+   "exampleVi": "Nhưng rồi mùa xuân hai đứa đi chơi xa với nhau, và tự nhiên thấy hợp nhau lạ lùng.",
+   "collocations": [
+    "we just clicked",
+    "it suddenly clicked",
+    "click with someone"
+   ]
+  },
+  {
+   "w": "calm",
+   "pos": "adjective",
+   "ipa": "/kɑːm/",
+   "vi": "bình yên, bình tĩnh",
+   "explain": "Không lo lắng, căng thẳng; chữ 'l' câm.",
+   "example": "I've never felt this calm with anyone.",
+   "exampleVi": "Chưa bao giờ mình thấy bình yên như vậy bên ai.",
+   "collocations": [
+    "stay calm",
+    "feel calm",
+    "calm down"
+   ]
+  },
+  {
+   "w": "sign",
+   "pos": "noun",
+   "ipa": "/saɪn/",
+   "vi": "dấu hiệu",
+   "explain": "Điều cho thấy chuyện gì đó có thể xảy ra; còn nghĩa là biển báo, hoặc động từ 'ký'.",
+   "example": "That's a good sign.",
+   "exampleVi": "Vậy là dấu hiệu tốt.",
+   "collocations": [
+    "a good sign",
+    "a sign of",
+    "no sign of"
+   ]
+  },
+  {
+   "w": "sensible",
+   "pos": "adjective",
+   "ipa": "/ˈsensəbəl/",
+   "vi": "hợp lý, khôn ngoan",
+   "explain": "Thực tế, có suy nghĩ; không phải 'sensitive' (nhạy cảm).",
+   "example": "Okay, that sounds sensible.",
+   "exampleVi": "Ừ, vậy nghe hợp lý đấy.",
+   "collocations": [
+    "a sensible decision",
+    "sound sensible",
+    "be sensible"
+   ]
+  },
+  {
+   "w": "dying to know",
+   "pos": "collocation",
+   "ipa": "/ˈdaɪɪŋ tə noʊ/",
+   "vi": "tò mò muốn chết",
+   "explain": "'Be dying to do something' là rất muốn làm gì; nói quá, thân mật.",
+   "example": "Come on, I've been dying to know since you texted me.",
+   "exampleVi": "Kể đi, từ lúc bạn nhắn tin là mình tò mò muốn chết rồi.",
+   "collocations": [
+    "dying to see",
+    "dying for a coffee",
+    "can't wait to know"
    ]
   },
   {
    "w": "I had no idea",
-   "pos": "response",
+   "pos": "expression",
    "ipa": "/aɪ hæd noʊ aɪˈdiːə/",
-   "vi": "tôi không hề biết",
-   "explain": "Nói khi vừa biết một chuyện mà trước đó hoàn toàn không hay.",
-   "example": "I had no idea you could play the piano so well.",
-   "exampleVi": "Mình không hề biết bạn chơi piano giỏi vậy.",
+   "vi": "Tôi không hề biết",
+   "explain": "Nhấn mạnh mình hoàn toàn không biết chuyện gì; mạnh hơn 'I didn't know'.",
+   "example": "I had no idea things were that serious.",
+   "exampleVi": "Mình không hề biết hai người nghiêm túc đến vậy.",
    "collocations": [
-    "I had no idea that",
+    "I have no idea",
     "no idea at all",
     "I didn't realize"
    ]
@@ -157,53 +241,39 @@
   {
    "w": "came out of nowhere",
    "pos": "idiom",
-   "ipa": "/keɪm aʊt əv ˈnoʊwer/",
-   "vi": "đến bất ngờ, không báo trước",
-   "explain": "Dùng khi một chuyện xảy ra rất đột ngột, không có dấu hiệu gì trước.",
-   "example": "The storm came out of nowhere, and we got completely wet.",
-   "exampleVi": "Cơn bão kéo đến bất ngờ, tụi mình ướt hết.",
+   "ipa": "/keɪm aʊt ʌv ˈnoʊwer/",
+   "vi": "bất ngờ quá, không báo trước",
+   "explain": "Chuyện xảy ra đột ngột, không ai ngờ tới.",
+   "example": "That came out of nowhere.",
+   "exampleVi": "Chuyện này bất ngờ quá.",
    "collocations": [
     "come out of nowhere",
-    "out of nowhere",
-    "out of the blue"
+    "out of the blue",
+    "a surprise"
    ]
   },
   {
    "w": "take it slow",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/teɪk ɪt sloʊ/",
    "vi": "từ từ, không vội",
-   "explain": "Làm việc gì đó (thường là một mối quan hệ) chậm rãi, không vội vàng.",
-   "example": "We only met last month, so we want to take it slow.",
-   "exampleVi": "Tụi mình mới gặp tháng trước nên muốn từ từ thôi.",
+   "explain": "Không vội tiến tới, nhất là trong tình cảm hoặc khi học, làm việc mới.",
+   "example": "Last time we talked, you wanted to take it slow.",
+   "exampleVi": "Lần trước nói chuyện, bạn còn bảo muốn từ từ thôi mà.",
    "collocations": [
     "take things slow",
     "take it easy",
-    "rush into"
-   ]
-  },
-  {
-   "w": "It just felt right",
-   "pos": "response",
-   "ipa": "/ɪt dʒʌst felt raɪt/",
-   "vi": "chỉ là thấy đúng thôi",
-   "explain": "Giải thích một quyết định dựa vào cảm giác, không phải lý lẽ.",
-   "example": "I didn't plan to buy the apartment. It just felt right when I walked in.",
-   "exampleVi": "Mình không định mua căn hộ đó. Chỉ là vừa bước vào đã thấy đúng nó.",
-   "collocations": [
-    "it feels right",
-    "it didn't feel right",
-    "go with your gut"
+    "one step at a time"
    ]
   },
   {
    "w": "how did your family take it",
-   "pos": "question",
+   "pos": "sentence pattern",
    "ipa": "/haʊ dɪd jʊr ˈfæməli teɪk ɪt/",
-   "vi": "gia đình bạn phản ứng thế nào",
-   "explain": "Hỏi người khác đón nhận một tin tức ra sao; take it = phản ứng với tin đó.",
-   "example": "You quit your job? How did your family take it?",
-   "exampleVi": "Bạn nghỉ việc rồi à? Gia đình bạn phản ứng sao?",
+   "vi": "gia đình bạn phản ứng sao",
+   "explain": "'Take something well/badly' là đón nhận tin tốt hay xấu; hỏi phản ứng của ai.",
+   "example": "And how did your family take it?",
+   "exampleVi": "Thế gia đình bạn phản ứng sao?",
    "collocations": [
     "take it well",
     "take it badly",
@@ -215,27 +285,13 @@
    "pos": "idiom",
    "ipa": "/taɪ ðə nɑːt/",
    "vi": "kết hôn, cưới",
-   "explain": "Cách nói thân mật của get married.",
-   "example": "My cousin and her boyfriend want to tie the knot in June.",
-   "exampleVi": "Chị họ mình với bạn trai muốn cưới vào tháng Sáu.",
+   "explain": "Cách nói thân mật, vui vẻ của 'get married'.",
+   "example": "So when are you going to tie the knot?",
+   "exampleVi": "Thế bao giờ hai người cưới?",
    "collocations": [
-    "finally tie the knot",
     "get married",
-    "get engaged"
-   ]
-  },
-  {
-   "w": "I'm really happy for you",
-   "pos": "response",
-   "ipa": "/aɪm ˈriːəli ˈhæpi fɔːr juː/",
-   "vi": "mình thật sự mừng cho bạn",
-   "explain": "Câu chúc mừng chân thành khi người khác có tin vui.",
-   "example": "You got the scholarship? I'm really happy for you!",
-   "exampleVi": "Bạn được học bổng à? Mình thật sự mừng cho bạn!",
-   "collocations": [
-    "so happy for you",
-    "pleased for you",
-    "well done"
+    "get engaged",
+    "walk down the aisle"
    ]
   },
   {
@@ -243,13 +299,27 @@
    "pos": "phrasal verb",
    "ipa": "/seɪv ʌp/",
    "vi": "để dành tiền",
-   "explain": "Dành dụm tiền trong một thời gian để mua hoặc làm việc gì đó.",
-   "example": "I need to save up for a new laptop, so no eating out this month.",
-   "exampleVi": "Mình cần để dành mua laptop mới, nên tháng này không ăn ngoài.",
+   "explain": "Tích góp tiền dần dần cho một mục tiêu; 'save up for something'.",
+   "example": "We want to save up and find a place together first.",
+   "exampleVi": "Tụi mình muốn để dành tiền và tìm chỗ ở chung trước đã.",
    "collocations": [
-    "save up for",
-    "save up money",
+    "save up for a house",
+    "save money",
     "put money aside"
+   ]
+  },
+  {
+   "w": "That means a lot",
+   "pos": "expression",
+   "ipa": "/ðæt miːnz ə lɑːt/",
+   "vi": "Câu đó có ý nghĩa với tôi lắm",
+   "explain": "Cảm ơn chân thành khi ai đó nói hoặc làm điều khiến mình cảm động.",
+   "example": "That means a lot, Daniel.",
+   "exampleVi": "Câu đó có ý nghĩa với mình lắm, Daniel.",
+   "collocations": [
+    "it means a lot to me",
+    "means the world",
+    "thank you so much"
    ]
   }
  ],

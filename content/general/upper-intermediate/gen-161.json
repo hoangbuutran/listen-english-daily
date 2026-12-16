@@ -133,143 +133,226 @@
  ],
  "vocab": [
   {
-   "w": "can we talk about something",
-   "pos": "phrase",
-   "ipa": "/kən wiː ˈtɔːk əˌbaʊt ˈsʌmθɪŋ/",
-   "vi": "mình nói chuyện chút được không",
-   "explain": "Câu mở đầu nhẹ nhàng khi muốn nêu một vấn đề nghiêm túc với ai đó.",
-   "example": "Mom, can we talk about something before dinner?",
-   "exampleVi": "Mẹ ơi, mình nói chuyện chút trước bữa tối được không?",
+   "w": "bill",
+   "pos": "noun",
+   "ipa": "/bɪl/",
+   "vi": "hóa đơn (điện, nước, internet...)",
+   "explain": "Số tiền phải trả cho dịch vụ; ở nhà hàng Mỹ hay nói 'check', còn 'bill' cũng là 'tờ tiền giấy'.",
+   "example": "It's about the bills.",
+   "exampleVi": "Chuyện hóa đơn thôi.",
    "collocations": [
-    "can we talk about something quickly",
-    "can we talk about something important",
-    "can we talk about something later"
+    "pay the bills",
+    "split the bills",
+    "the electricity bill"
+   ]
+  },
+  {
+   "w": "due",
+   "pos": "adjective",
+   "ipa": "/duː/",
+   "vi": "đến hạn (phải trả, phải nộp)",
+   "explain": "Dùng cho tiền, bài tập, hồ sơ đến hạn; 'due date' là ngày hết hạn, 'overdue' là quá hạn.",
+   "example": "The electricity was due last Friday, and I covered your half again.",
+   "exampleVi": "Tiền điện hạn thứ Sáu tuần trước, mình lại trả luôn phần của bạn.",
+   "collocations": [
+    "due date",
+    "due on Friday",
+    "overdue"
+   ]
+  },
+  {
+   "w": "cover",
+   "pos": "verb",
+   "ipa": "/ˈkʌvər/",
+   "vi": "trả hộ, gánh phần tiền",
+   "explain": "Trong chuyện tiền bạc là trả thay cho ai; còn nghĩa 'che, phủ', 'làm thay ca' (cover for someone).",
+   "example": "The electricity was due last Friday, and I covered your half again.",
+   "exampleVi": "Tiền điện hạn thứ Sáu tuần trước, mình lại trả luôn phần của bạn.",
+   "collocations": [
+    "cover the cost",
+    "cover your half",
+    "cover for someone"
+   ]
+  },
+  {
+   "w": "split",
+   "pos": "verb",
+   "ipa": "/splɪt/",
+   "vi": "chia (tiền, việc)",
+   "explain": "Chia đều cho nhiều người; 'split the bill' là chia tiền khi đi ăn. Quá khứ vẫn là 'split'.",
+   "example": "It splits everything and sends us both a reminder.",
+   "exampleVi": "Nó tự chia tiền và nhắc cả hai đứa.",
+   "collocations": [
+    "split the bill",
+    "split the cost",
+    "split it fifty-fifty"
+   ]
+  },
+  {
+   "w": "reminder",
+   "pos": "noun",
+   "ipa": "/rɪˈmaɪndər/",
+   "vi": "lời nhắc, thông báo nhắc",
+   "explain": "Tin nhắn hoặc thông báo nhắc việc sắp đến hạn; động từ là 'remind'.",
+   "example": "It splits everything and sends us both a reminder.",
+   "exampleVi": "Nó tự chia tiền và nhắc cả hai đứa.",
+   "collocations": [
+    "send a reminder",
+    "set a reminder",
+    "a friendly reminder"
+   ]
+  },
+  {
+   "w": "schedule",
+   "pos": "noun",
+   "ipa": "/ˈskedʒuːl/",
+   "vi": "lịch (phân công, làm việc)",
+   "explain": "Bảng phân chia thời gian, việc làm; giọng Anh-Anh hay đọc /ˈʃedjuːl/.",
+   "example": "And for the kitchen, a cleaning schedule on the fridge.",
+   "exampleVi": "Còn cái bếp thì dán lịch dọn dẹp lên tủ lạnh.",
+   "collocations": [
+    "a cleaning schedule",
+    "on schedule",
+    "a busy schedule"
+   ]
+  },
+  {
+   "w": "swap",
+   "pos": "verb",
+   "ipa": "/swɑːp/",
+   "vi": "đổi (cho nhau)",
+   "explain": "Trao đổi qua lại giữa hai người; thân mật hơn 'exchange'.",
+   "example": "And if one of us is busy, we just swap days.",
+   "exampleVi": "Còn ai bận hôm nào thì đổi ngày cho nhau.",
+   "collocations": [
+    "swap days",
+    "swap shifts",
+    "swap places"
+   ]
+  },
+  {
+   "w": "can we talk about something",
+   "pos": "expression",
+   "ipa": "/kən wi ˈtɔːk əˈbaʊt ˈsʌmθɪŋ/",
+   "vi": "mình nói chuyện chút được không",
+   "explain": "Câu mở đầu nhẹ nhàng trước khi nêu một vấn đề nghiêm túc; thường thêm 'It won't take long'.",
+   "example": "Hey Kate, can we talk about something?",
+   "exampleVi": "Kate ơi, mình nói chuyện chút được không?",
+   "collocations": [
+    "can I have a word",
+    "do you have a minute",
+    "it won't take long"
    ]
   },
   {
    "w": "this keeps happening",
    "pos": "sentence pattern",
    "ipa": "/ðɪs ˈkiːps ˈhæpənɪŋ/",
-   "vi": "chuyện này cứ lặp lại hoài",
-   "explain": "Dùng khi một vấn đề xảy ra nhiều lần, ngụ ý cần tìm cách giải quyết.",
-   "example": "My laptop froze again. This keeps happening every afternoon.",
-   "exampleVi": "Laptop của mình lại đơ rồi. Chiều nào cũng bị như thế.",
+   "vi": "chuyện này cứ lặp đi lặp lại",
+   "explain": "'Keep + V-ing' diễn tả việc lặp lại nhiều lần, thường gây khó chịu.",
+   "example": "But honestly, this keeps happening.",
+   "exampleVi": "Nhưng nói thật, chuyện này cứ lặp đi lặp lại.",
    "collocations": [
-    "this keeps happening to me",
-    "why does this keep happening",
+    "keep forgetting",
+    "keep doing something",
     "it keeps happening"
-   ]
-  },
-  {
-   "w": "I've been meaning to",
-   "pos": "phrase",
-   "ipa": "/aɪv bɪn ˈmiːnɪŋ tuː/",
-   "vi": "mình định … từ lâu rồi",
-   "explain": "Nói rằng mình đã có ý định làm việc gì đó từ lâu nhưng chưa làm.",
-   "example": "I've been meaning to call my grandma all week.",
-   "exampleVi": "Cả tuần nay mình định gọi cho bà mà chưa gọi.",
-   "collocations": [
-    "I've been meaning to ask you",
-    "I've been meaning to tell you",
-    "been meaning to fix it"
    ]
   },
   {
    "w": "bring it up",
    "pos": "phrasal verb",
-   "ipa": "/ˈbrɪŋ ɪt ˈʌp/",
-   "vi": "nêu ra, nhắc tới (một chuyện)",
-   "explain": "Bắt đầu nói về một chủ đề, thường là chuyện hơi khó nói.",
-   "example": "If the noise bothers you, bring it up at the next building meeting.",
-   "exampleVi": "Nếu tiếng ồn làm phiền bạn thì nêu ra ở buổi họp chung cư tới.",
+   "ipa": "/ˌbrɪŋ ɪt ˈʌp/",
+   "vi": "nêu chuyện đó ra, nhắc tới",
+   "explain": "'Bring something up' là đưa một chủ đề ra để nói, thường là chuyện khó nói; đi với 'I've been meaning to' (định làm từ lâu).",
+   "example": "I've been meaning to bring it up for weeks.",
+   "exampleVi": "Mình định nói từ mấy tuần nay rồi.",
    "collocations": [
     "bring up a problem",
-    "bring it up with someone",
-    "hate to bring it up"
-   ]
-  },
-  {
-   "w": "turn into a big thing",
-   "pos": "phrase",
-   "ipa": "/ˈtɜːrn ˌɪntuː ə ˈbɪɡ θɪŋ/",
-   "vi": "thành to chuyện",
-   "explain": "Một chuyện nhỏ bị đẩy lên thành vấn đề lớn, căng thẳng.",
-   "example": "Let's sort it out now, or a small joke could turn into a big thing.",
-   "exampleVi": "Giải quyết luôn bây giờ đi, không thì một câu đùa nhỏ cũng có thể thành to chuyện.",
-   "collocations": [
-    "turn into an argument",
-    "turn into a fight",
-    "not a big thing"
+    "I've been meaning to",
+    "bring it up in the meeting"
    ]
   },
   {
    "w": "That's on me",
-   "pos": "sentence pattern",
-   "ipa": "/ˈðæts ˈɑːn ˈmiː/",
-   "vi": "lỗi là ở mình",
-   "explain": "Cách nói thân mật để nhận trách nhiệm về một lỗi, không đổ cho ai.",
-   "example": "Sorry, I booked the wrong date. That's on me.",
-   "exampleVi": "Xin lỗi, mình đặt nhầm ngày. Lỗi ở mình.",
+   "pos": "expression",
+   "ipa": "/ˈðæts ˈɑːn mi/",
+   "vi": "lỗi ở tôi",
+   "explain": "Cách nhận lỗi ngắn gọn, thẳng thắn, thân mật; tương đương 'That's my fault'.",
+   "example": "That's on me.",
+   "exampleVi": "Lỗi ở mình.",
    "collocations": [
-    "that one's on me",
-    "that's totally on me",
-    "that's on us"
+    "that's my fault",
+    "my bad",
+    "I take responsibility"
    ]
   },
   {
    "w": "all over the place",
    "pos": "idiom",
    "ipa": "/ˈɔːl ˈoʊvər ðə ˈpleɪs/",
-   "vi": "rối tung, không tập trung",
-   "explain": "Không ngăn nắp, không kiểm soát được, đầu óc lộn xộn.",
-   "example": "Since the baby arrived, my sleep has been all over the place.",
-   "exampleVi": "Từ khi có em bé, giấc ngủ của mình lộn xộn hết cả.",
+   "vi": "rối tung, lộn xộn",
+   "explain": "Nói về người: bận rối, không tập trung; nghĩa đen là 'khắp nơi'.",
+   "example": "Work has had me all over the place lately.",
+   "exampleVi": "Dạo này công việc làm mình rối tung cả lên.",
    "collocations": [
-    "my schedule is all over the place",
-    "feel all over the place",
-    "be all over the place"
+    "be all over the place",
+    "my notes are all over the place"
    ]
   },
   {
    "w": "while we're at it",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/ˈwaɪl wɪr ˈæt ɪt/",
-   "vi": "nhân tiện",
-   "explain": "Dùng khi muốn làm hoặc bàn thêm một việc khác vì đang dịp.",
-   "example": "We're painting the bedroom, so while we're at it, let's do the hallway too.",
-   "exampleVi": "Đằng nào cũng sơn phòng ngủ, nhân tiện sơn luôn hành lang đi.",
+   "vi": "nhân tiện, tiện thể",
+   "explain": "Dùng khi muốn nói thêm một việc liên quan trong lúc đang bàn chuyện này.",
+   "example": "There's one more thing, while we're at it.",
+   "exampleVi": "Nhân tiện còn một chuyện nữa.",
    "collocations": [
     "while you're at it",
-    "and while we're at it",
-    "might as well, while we're at it"
+    "one more thing",
+    "by the way"
    ]
   },
   {
-   "w": "how about we",
-   "pos": "sentence pattern",
-   "ipa": "/ˌhaʊ əˈbaʊt wiː/",
-   "vi": "hay là mình …",
-   "explain": "Mẫu câu đưa ra đề xuất nhẹ nhàng cho cả hai cùng làm.",
-   "example": "How about we leave a bit earlier to avoid the traffic?",
-   "exampleVi": "Hay là mình đi sớm hơn chút cho khỏi kẹt xe?",
+   "w": "What did you have in mind",
+   "pos": "expression",
+   "ipa": "/ˈwʌt dɪd ju ˈhæv ɪn ˈmaɪnd/",
+   "vi": "bạn tính thế nào, bạn nghĩ sao",
+   "explain": "Hỏi ý tưởng hay kế hoạch cụ thể của người kia; 'have something in mind' là có sẵn ý định.",
+   "example": "What did you have in mind?",
+   "exampleVi": "Bạn tính thế nào?",
    "collocations": [
-    "how about we try",
-    "how about we meet halfway",
-    "how about we split it"
+    "have something in mind",
+    "I'm listening",
+    "what are you thinking"
    ]
   },
   {
    "w": "Does that sound fair",
-   "pos": "sentence pattern",
-   "ipa": "/dəz ðæt saʊnd ˈfer/",
+   "pos": "expression",
+   "ipa": "/dəz ˈðæt saʊnd ˈfer/",
    "vi": "vậy có công bằng không",
-   "explain": "Hỏi ý người kia sau khi đề xuất một cách chia việc hoặc chia tiền.",
-   "example": "You cook and I clean up afterwards. Does that sound fair?",
-   "exampleVi": "Bạn nấu, mình dọn sau bữa. Vậy có công bằng không?",
+   "explain": "Hỏi ý kiến người kia sau khi đề xuất một cách chia việc; giúp cuộc nói chuyện mang tính hợp tác.",
+   "example": "Does that sound fair?",
+   "exampleVi": "Vậy có công bằng không?",
    "collocations": [
-    "does that sound fair to you",
-    "that sounds fair",
-    "seems fair enough"
+    "does that sound okay",
+    "more than fair",
+    "that sounds fair"
+   ]
+  },
+  {
+   "w": "lost my temper",
+   "pos": "idiom",
+   "ipa": "/ˈlɔːst maɪ ˈtempər/",
+   "vi": "nổi cáu, mất bình tĩnh",
+   "explain": "Dạng gốc 'lose your temper': không kiềm được cơn giận; trái nghĩa là 'keep your temper', 'stay calm'.",
+   "example": "I'd have lost my temper weeks ago.",
+   "exampleVi": "Là mình thì chắc nổi cáu từ mấy tuần trước rồi.",
+   "collocations": [
+    "lose your temper",
+    "keep your temper",
+    "a bad temper"
    ]
   }
  ],

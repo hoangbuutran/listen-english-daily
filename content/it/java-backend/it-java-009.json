@@ -143,124 +143,213 @@
  ],
  "vocab": [
   {
+   "w": "parallelize",
+   "pos": "verb",
+   "ipa": "/ˈperəlelaɪz/",
+   "vi": "cho chạy song song",
+   "explain": "Chia việc để nhiều thread hoặc tiến trình làm cùng lúc; tính từ là \"parallel\".",
+   "example": "The product page got slower after I parallelized the downstream calls, which is the opposite of what I expected.",
+   "exampleVi": "Trang sản phẩm chậm đi sau khi em cho các lời gọi downstream chạy song song, ngược hẳn với điều em mong đợi.",
+   "collocations": [
+    "parallelize the calls",
+    "run in parallel",
+    "parallel streams"
+   ]
+  },
+  {
    "w": "downstream",
    "pos": "adjective",
    "ipa": "/ˌdaʊnˈstriːm/",
-   "vi": "phía sau, service được gọi tới",
-   "explain": "Các service mà service của mình gọi tới để lấy dữ liệu hoặc nhờ xử lý.",
-   "example": "One slow downstream dependency can drag down the whole API.",
-   "exampleVi": "Chỉ một dependency phía sau chậm cũng có thể kéo cả API chậm theo.",
+   "vi": "downstream (service phía sau mà mình gọi tới)",
+   "explain": "Service mình gọi là downstream, service gọi mình là upstream; nghĩa gốc là \"hạ lưu\" của dòng sông.",
+   "example": "The product page got slower after I parallelized the downstream calls, which is the opposite of what I expected.",
+   "exampleVi": "Trang sản phẩm chậm đi sau khi em cho các lời gọi downstream chạy song song, ngược hẳn với điều em mong đợi.",
    "collocations": [
     "downstream service",
-    "downstream call",
-    "upstream and downstream"
+    "downstream calls",
+    "upstream dependency"
    ]
   },
   {
-   "w": "barely moved",
-   "pos": "verb phrase",
-   "ipa": "/ˈberli muːvd/",
-   "vi": "gần như không thay đổi",
-   "explain": "Một chỉ số chỉ thay đổi rất ít, gần như đứng yên.",
-   "example": "We doubled the cache size, but the hit rate barely moved.",
-   "exampleVi": "Bọn mình tăng gấp đôi cache mà hit rate gần như không đổi.",
+   "w": "median",
+   "pos": "noun",
+   "ipa": "/ˈmiːdiən/",
+   "vi": "median, trung vị (p50)",
+   "explain": "Giá trị ở giữa khi xếp dữ liệu theo thứ tự; khác \"average\" (trung bình cộng) vì không bị vài giá trị cực lớn kéo lệch.",
+   "example": "The median barely moved.",
+   "exampleVi": "Còn median thì gần như không đổi.",
    "collocations": [
-    "the numbers barely moved",
-    "barely changed"
+    "median latency",
+    "the median value",
+    "median vs average"
    ]
   },
   {
-   "w": "fills up",
-   "pos": "phrasal verb",
-   "ipa": "/fɪlz ʌp/",
-   "vi": "bị đầy",
-   "explain": "Một pool, queue hay ổ đĩa dùng hết sức chứa.",
-   "example": "When the connection pool fills up, new requests wait for a free connection.",
-   "exampleVi": "Khi connection pool đầy, request mới phải chờ kết nối rảnh.",
+   "w": "sequential",
+   "pos": "adjective",
+   "ipa": "/sɪˈkwenʃəl/",
+   "vi": "tuần tự (làm lần lượt từng bước)",
+   "explain": "Đối lập với \"parallel\"; gọi tuần tự nghĩa là xong lời gọi này mới tới lời gọi kia.",
+   "example": "It's much cleaner than the old sequential code.",
+   "exampleVi": "Gọn hơn nhiều so với code tuần tự cũ.",
    "collocations": [
-    "the queue fills up",
-    "the disk fills up"
+    "sequential code",
+    "sequential calls",
+    "in sequential order"
    ]
   },
   {
-   "w": "fits nicely",
-   "pos": "verb phrase",
-   "ipa": "/fɪts ˈnaɪsli/",
-   "vi": "rất phù hợp",
-   "explain": "Một giải pháp hợp gọn gàng với tình huống hoặc hệ thống hiện có.",
-   "example": "The new library fits nicely into our existing build.",
-   "exampleVi": "Thư viện mới rất hợp với quy trình build hiện tại của mình.",
-   "collocations": [
-    "fit nicely with",
-    "fits the use case"
-   ]
-  },
-  {
-   "w": "caps",
+   "w": "flood",
    "pos": "verb",
-   "ipa": "/kæps/",
-   "vi": "giới hạn, chặn trần",
-   "explain": "Đặt mức tối đa cho một giá trị như số kết nối hay số request.",
-   "example": "The gateway caps each client at a hundred requests per second.",
-   "exampleVi": "Gateway giới hạn mỗi client ở một trăm request mỗi giây.",
+   "ipa": "/flʌd/",
+   "vi": "làm ngập, dồn quá nhiều (request) vào",
+   "explain": "Gửi lượng lớn request tới mức bên nhận quá tải; nghĩa gốc là \"lụt, ngập\".",
+   "example": "Wouldn't that let us flood the reviews service with unlimited calls?",
+   "exampleVi": "Như vậy có làm mình bắn không giới hạn request sang service reviews không chị?",
    "collocations": [
-    "cap the pool size",
-    "a hard cap",
-    "capped at"
+    "flood the service",
+    "flood the logs",
+    "a flood of requests"
    ]
   },
   {
    "w": "deadline",
    "pos": "noun",
    "ipa": "/ˈdedlaɪn/",
-   "vi": "thời hạn chờ tối đa",
-   "explain": "Thời gian lâu nhất mà một lời gọi được phép chạy trước khi bị coi là thất bại.",
-   "example": "Every outgoing call should have a deadline shorter than the user's patience.",
-   "exampleVi": "Mọi lời gọi ra ngoài nên có thời hạn ngắn hơn sức chờ của người dùng.",
+   "vi": "deadline, thời gian chờ tối đa (cho một lời gọi)",
+   "explain": "Ở đây là giới hạn thời gian cho lời gọi; nghĩa phổ biến là \"hạn chót\" của công việc.",
+   "example": "Give each call its own deadline.",
+   "exampleVi": "Cho mỗi lời gọi một deadline riêng.",
    "collocations": [
     "set a deadline",
-    "miss the deadline",
-    "per-call deadline"
+    "meet a deadline",
+    "miss the deadline"
+   ]
+  },
+  {
+   "w": "cancellation",
+   "pos": "noun",
+   "ipa": "/ˌkænsəˈleɪʃən/",
+   "vi": "việc hủy (task, lời gọi)",
+   "explain": "Danh từ của \"cancel\"; cũng dùng cho hủy đơn hàng, đặt phòng, chuyến bay.",
+   "example": "I read that it handles cancellation much better.",
+   "exampleVi": "Em đọc thấy nó xử lý việc hủy task tốt hơn nhiều.",
+   "collocations": [
+    "handle cancellation",
+    "cancellation policy",
+    "task cancellation"
+   ]
+  },
+  {
+   "w": "do you have a minute",
+   "pos": "expression",
+   "ipa": "/duː juː ˈhæv ə ˈmɪnɪt/",
+   "vi": "anh/chị rảnh một chút không",
+   "explain": "Câu mở đầu lịch sự khi muốn nhờ ai đó dành thời gian trao đổi ngắn.",
+   "example": "Phuong, do you have a minute?",
+   "exampleVi": "Chị Phương, chị rảnh một phút không ạ?",
+   "collocations": [
+    "got a minute",
+    "have you got a sec",
+    "can I borrow you for a minute"
+   ]
+  },
+  {
+   "w": "how much slower are we talking",
+   "pos": "sentence pattern",
+   "ipa": "/haʊ mʌtʃ ˈsloʊər ɑːr wiː ˈtɔːkɪŋ/",
+   "vi": "chậm cỡ nào vậy",
+   "explain": "Mẫu \"How much / How many … are we talking?\" hỏi con số cụ thể, rất tự nhiên trong văn nói.",
+   "example": "How much slower are we talking?",
+   "exampleVi": "Chậm cỡ nào vậy em?",
+   "collocations": [
+    "how much are we talking",
+    "how many users are we talking",
+    "how long are we talking"
+   ]
+  },
+  {
+   "w": "barely moved",
+   "pos": "phrase",
+   "ipa": "/ˈberli ˈmuːvd/",
+   "vi": "gần như không thay đổi",
+   "explain": "\"Barely\" nghĩa là \"hầu như không\"; dùng cho số liệu đứng yên trong khi thứ khác thay đổi.",
+   "example": "The median barely moved.",
+   "exampleVi": "Còn median thì gần như không đổi.",
+   "collocations": [
+    "barely changed",
+    "barely noticeable",
+    "the number barely moved"
+   ]
+  },
+  {
+   "w": "fills up",
+   "pos": "phrasal verb",
+   "ipa": "/fɪlz ˈʌp/",
+   "vi": "bị đầy",
+   "explain": "Dạng gốc \"fill up\"; dùng cho pool, queue, ổ đĩa, bình xăng.",
+   "example": "When reviews slows down to two seconds, the pool fills up and every request queues behind it.",
+   "exampleVi": "Khi reviews chậm lên hai giây, pool đầy và mọi request phải xếp hàng phía sau.",
+   "collocations": [
+    "the disk fills up",
+    "the queue fills up",
+    "fill up the tank"
+   ]
+  },
+  {
+   "w": "fits nicely",
+   "pos": "collocation",
+   "ipa": "/fɪts ˈnaɪsli/",
+   "vi": "rất hợp",
+   "explain": "Dạng gốc \"fit nicely\"; nói một giải pháp phù hợp tự nhiên với tình huống.",
+   "example": "We're on Java 21, so a virtual-thread-per-task executor fits nicely.",
+   "exampleVi": "Mình đang dùng Java 21, nên executor tạo một virtual thread cho mỗi task là rất hợp.",
+   "collocations": [
+    "fit well",
+    "a good fit",
+    "fit the use case"
+   ]
+  },
+  {
+   "w": "good question",
+   "pos": "response",
+   "ipa": "/ˌɡʊd ˈkwestʃən/",
+   "vi": "câu hỏi hay",
+   "explain": "Câu đáp khi ai đó hỏi đúng điểm quan trọng, thường kèm theo lời giải thích ngay sau.",
+   "example": "Good question.",
+   "exampleVi": "Câu hỏi hay.",
+   "collocations": [
+    "that's a good question",
+    "fair question",
+    "great point"
    ]
   },
   {
    "w": "nice to have",
    "pos": "phrase",
-   "ipa": "/naɪs tə hæv/",
+   "ipa": "/ˈnaɪs tə ˌhæv/",
    "vi": "có thì tốt, không bắt buộc",
-   "explain": "Thứ có giá trị nhưng không thiết yếu, thiếu cũng không sao.",
-   "example": "Dark mode is nice to have, but login has to work first.",
-   "exampleVi": "Dark mode có thì tốt, nhưng đăng nhập phải chạy được trước đã.",
+   "explain": "Dùng khi xếp ưu tiên tính năng: \"nice to have\" đối lập với \"must-have\".",
+   "example": "Reviews are nice to have, so use completeOnTimeout with an empty list after three hundred milliseconds.",
+   "exampleVi": "Reviews có thì tốt, không có cũng được, nên dùng completeOnTimeout trả về list rỗng sau ba trăm mili giây.",
    "collocations": [
     "a nice-to-have feature",
-    "must-have versus nice to have"
+    "must-have",
+    "nice to have, not critical"
    ]
   },
   {
-   "w": "preview API",
-   "pos": "noun phrase",
-   "ipa": "/ˈpriːvjuː ˌeɪpiːˈaɪ/",
-   "vi": "API thử nghiệm (preview)",
-   "explain": "Tính năng của JDK chưa chính thức, phải bật cờ mới dùng được và có thể thay đổi.",
-   "example": "We avoid any preview API in production because it may change in the next release.",
-   "exampleVi": "Bọn mình tránh mọi preview API trên production vì nó có thể thay đổi ở bản sau.",
-   "collocations": [
-    "enable preview",
-    "preview feature",
-    "final in a later release"
-   ]
-  },
-  {
-   "w": "fair enough",
+   "w": "ship it",
    "pos": "expression",
-   "ipa": "/fer ɪˈnʌf/",
-   "vi": "cũng hợp lý",
-   "explain": "Câu đồng ý khi thấy lý lẽ của người kia đúng.",
-   "example": "Fair enough, let's keep the old endpoint until the mobile app updates.",
-   "exampleVi": "Cũng hợp lý, cứ giữ endpoint cũ cho tới khi app mobile cập nhật.",
+   "ipa": "/ˈʃɪp ɪt/",
+   "vi": "ship, đưa lên production",
+   "explain": "Trong giới dev, \"ship\" là phát hành, đưa code lên cho người dùng; \"Ship it!\" là câu chốt đồng ý release.",
+   "example": "If p99 stays under three hundred milliseconds in that test, we ship it.",
+   "exampleVi": "Nếu trong bài test đó p99 vẫn dưới ba trăm mili giây thì mình ship.",
    "collocations": [
-    "that's fair enough",
-    "fair point"
+    "ship the fix",
+    "ship a feature",
+    "ready to ship"
    ]
   }
  ],

@@ -137,45 +137,157 @@
  ],
  "vocab": [
   {
+   "w": "availability",
+   "pos": "noun",
+   "ipa": "/əˌveɪləˈbɪləti/",
+   "vi": "availability, độ sẵn sàng của hệ thống",
+   "explain": "Tỉ lệ thời gian hệ thống hoạt động được, ví dụ 99,9%; \"availability zone\" là vùng hạ tầng độc lập của AWS.",
+   "example": "The business wants ninety-nine point nine percent availability.",
+   "exampleVi": "Bên business yêu cầu availability 99,9%.",
+   "collocations": [
+    "high availability",
+    "availability zone",
+    "availability target"
+   ]
+  },
+  {
+   "w": "dedicated",
+   "pos": "adjective",
+   "ipa": "/ˈdedɪkeɪtɪd/",
+   "vi": "riêng, dành riêng",
+   "explain": "Tài nguyên chỉ dùng cho một mục đích; với người thì nghĩa là tận tụy.",
+   "example": "Then I'd start with a dedicated VPC, with public and private subnets across three availability zones.",
+   "exampleVi": "Vậy em sẽ bắt đầu với một VPC riêng, có public subnet và private subnet trải trên ba availability zone.",
+   "collocations": [
+    "dedicated server",
+    "dedicated team",
+    "dedicated VPC"
+   ]
+  },
+  {
+   "w": "instances",
+   "pos": "noun",
+   "ipa": "/ˈɪnstənsɪz/",
+   "vi": "instance, máy ảo (server)",
+   "explain": "Trên cloud là một máy ảo đang chạy; nghĩa thường \"for instance\" là ví dụ.",
+   "example": "Three instances minimum, and we scale out to twelve.",
+   "exampleVi": "Tối thiểu ba instance, và scale out tối đa lên mười hai.",
+   "collocations": [
+    "EC2 instance",
+    "instance type",
+    "launch an instance"
+   ]
+  },
+  {
+   "w": "replaced",
+   "pos": "verb",
+   "ipa": "/rɪˈpleɪst/",
+   "vi": "được thay thế",
+   "explain": "Auto Scaling hủy instance hỏng và tạo cái mới thay vào.",
+   "example": "And the group uses the load balancer's health checks, so unhealthy instances get replaced, not just taken out of rotation?",
+   "exampleVi": "Và Auto Scaling group sẽ dùng health check của load balancer, để instance unhealthy được thay hẳn, chứ không chỉ bị loại khỏi vòng nhận traffic, đúng không?",
+   "collocations": [
+    "get replaced",
+    "replace a node",
+    "replace with"
+   ]
+  },
+  {
+   "w": "standby",
+   "pos": "noun",
+   "ipa": "/ˈstændbaɪ/",
+   "vi": "standby, bản dự phòng chờ thay thế",
+   "explain": "Bản sao database chỉ chờ để lên thay khi bản chính lỗi; \"on standby\" là sẵn sàng chờ lệnh.",
+   "example": "Just bear in mind the standby can't serve reads, so heavy reporting would need a read replica.",
+   "exampleVi": "Chỉ lưu ý là con standby không phục vụ read được, nên reporting chạy nặng thì sẽ cần một read replica.",
+   "collocations": [
+    "standby instance",
+    "on standby",
+    "hot standby"
+   ]
+  },
+  {
+   "w": "failover",
+   "pos": "noun",
+   "ipa": "/ˈfeɪloʊvər/",
+   "vi": "failover, chuyển sang bản dự phòng khi bản chính lỗi",
+   "explain": "Quá trình tự động chuyển traffic sang standby; nên test trước khi go-live.",
+   "example": "How do you want to handle failover testing?",
+   "exampleVi": "Em định test failover thế nào?",
+   "collocations": [
+    "failover testing",
+    "automatic failover",
+    "trigger a failover"
+   ]
+  },
+  {
+   "w": "estimate",
+   "pos": "noun",
+   "ipa": "/ˈestɪmət/",
+   "vi": "bản ước tính",
+   "explain": "Danh từ đọc /-mət/, động từ đọc /-meɪt/.",
+   "example": "Could you put together a cost estimate for both options, with and without the read replica, before Friday's architecture review?",
+   "exampleVi": "Em làm giúp chị bản ước tính chi phí cho cả hai phương án, có và không có read replica, trước buổi architecture review thứ Sáu được không?",
+   "collocations": [
+    "cost estimate",
+    "rough estimate",
+    "give an estimate"
+   ]
+  },
+  {
    "w": "single point of failure",
-   "pos": "noun phrase",
-   "ipa": "/ˈsɪŋɡəl pɔɪnt əv ˈfeɪljər/",
-   "vi": "điểm lỗi duy nhất",
-   "explain": "Một thành phần mà nếu nó hỏng thì cả hệ thống ngừng hoạt động.",
-   "example": "Our only Redis node became a single point of failure, so we added a replica.",
-   "exampleVi": "Node Redis duy nhất của tụi mình đã trở thành single point of failure, nên tụi mình thêm một replica.",
+   "pos": "collocation",
+   "ipa": "/ˈsɪŋɡəl ˌpɔɪnt əv ˈfeɪljər/",
+   "vi": "single point of failure, điểm lỗi duy nhất",
+   "explain": "Thành phần mà nếu hỏng thì cả hệ thống ngừng; thiết kế high availability phải loại bỏ nó.",
+   "example": "We could, but then that one gateway becomes a single point of failure.",
+   "exampleVi": "Được chị, nhưng khi đó cái gateway đó sẽ thành single point of failure.",
    "collocations": [
     "remove a single point of failure",
-    "become a single point of failure",
-    "avoid a single point of failure"
+    "avoid a SPOF",
+    "become a single point of failure"
    ]
   },
   {
    "w": "scale out",
    "pos": "phrasal verb",
    "ipa": "/ˌskeɪl ˈaʊt/",
-   "vi": "mở rộng bằng cách thêm máy/instance",
-   "explain": "Tăng năng lực xử lý bằng cách thêm nhiều instance thay vì nâng cấp một máy lớn hơn.",
-   "example": "We set the web tier to scale out when CPU usage stays above seventy percent.",
-   "exampleVi": "Tụi mình cấu hình tầng web tự scale out khi mức dùng CPU duy trì trên bảy mươi phần trăm.",
+   "vi": "scale out, tăng số máy để chịu tải",
+   "explain": "Thêm nhiều instance (scale ngang), khác \"scale up\" là nâng cấu hình một máy.",
+   "example": "Three instances minimum, and we scale out to twelve.",
+   "exampleVi": "Tối thiểu ba instance, và scale out tối đa lên mười hai.",
    "collocations": [
-    "scale out automatically",
-    "scale out to ten instances",
-    "scale out and scale in"
+    "scale out",
+    "scale in",
+    "scale up"
    ]
   },
   {
    "w": "out of rotation",
-   "pos": "idiom",
+   "pos": "phrase",
    "ipa": "/ˌaʊt əv roʊˈteɪʃən/",
-   "vi": "bị tạm loại khỏi nhóm nhận traffic",
-   "explain": "Một server bị tạm ngừng nhận request từ load balancer nhưng vẫn còn tồn tại.",
-   "example": "We took two servers out of rotation to patch them without any downtime.",
-   "exampleVi": "Tụi mình tạm loại hai server khỏi vòng nhận traffic để vá lỗi mà không bị downtime.",
+   "vi": "bị loại khỏi vòng nhận traffic",
+   "explain": "Load balancer không gửi request tới server đó nữa; \"rotation\" còn dùng cho lịch trực luân phiên.",
+   "example": "And the group uses the load balancer's health checks, so unhealthy instances get replaced, not just taken out of rotation?",
+   "exampleVi": "Và Auto Scaling group sẽ dùng health check của load balancer, để instance unhealthy được thay hẳn, chứ không chỉ bị loại khỏi vòng nhận traffic, đúng không?",
    "collocations": [
-    "take a server out of rotation",
-    "put it back into rotation",
-    "out of rotation for maintenance"
+    "take out of rotation",
+    "put back into rotation",
+    "on-call rotation"
+   ]
+  },
+  {
+   "w": "on board with",
+   "pos": "idiom",
+   "ipa": "/ɑːn ˈbɔːrd wɪð/",
+   "vi": "đồng ý, ủng hộ (ý kiến)",
+   "explain": "\"I'm on board with X\" là đồng tình tham gia; \"get someone on board\" là thuyết phục ai đồng ý.",
+   "example": "I'm on board with Multi-AZ.",
+   "exampleVi": "Chị đồng ý dùng Multi-AZ.",
+   "collocations": [
+    "be on board with",
+    "get everyone on board",
+    "on board with the plan"
    ]
   },
   {
@@ -183,97 +295,55 @@
    "pos": "phrase",
    "ipa": "/ˌber ɪn ˈmaɪnd/",
    "vi": "lưu ý, nhớ rằng",
-   "explain": "Dùng để nhắc người khác một điểm quan trọng cần tính đến; trang trọng hơn \"remember\" một chút.",
-   "example": "Bear in mind that the free tier only lasts twelve months.",
-   "exampleVi": "Lưu ý là gói miễn phí chỉ kéo dài mười hai tháng.",
+   "explain": "Nhắc ai đó cân nhắc một điểm quan trọng; trang trọng hơn \"remember\".",
+   "example": "Just bear in mind the standby can't serve reads, so heavy reporting would need a read replica.",
+   "exampleVi": "Chỉ lưu ý là con standby không phục vụ read được, nên reporting chạy nặng thì sẽ cần một read replica.",
    "collocations": [
-    "Just bear in mind that…",
-    "bear that in mind",
-    "keep in mind"
-   ]
-  },
-  {
-   "w": "read replica",
-   "pos": "noun phrase",
-   "ipa": "/ˈriːd ˌreplɪkə/",
-   "vi": "bản sao chỉ đọc của database",
-   "explain": "Một bản sao database dùng để chia tải các truy vấn đọc, giúp database chính đỡ nặng.",
-   "example": "We pointed the analytics dashboard at a read replica to protect the main database.",
-   "exampleVi": "Tụi mình cho dashboard analytics đọc từ read replica để bảo vệ database chính.",
-   "collocations": [
-    "add a read replica",
-    "replication lag on a read replica",
-    "promote a read replica"
+    "bear in mind that",
+    "keep in mind",
+    "worth bearing in mind"
    ]
   },
   {
    "w": "push back",
    "pos": "phrasal verb",
    "ipa": "/ˌpʊʃ ˈbæk/",
-   "vi": "phản biện, không đồng ý ngay (một cách lịch sự)",
-   "explain": "Đặt câu hỏi hoặc phản đối một yêu cầu để xem nó có thật sự cần thiết không.",
-   "example": "It's fine to push back if the deadline isn't realistic.",
-   "exampleVi": "Bạn cứ phản biện nếu deadline không thực tế.",
+   "vi": "phản biện, không đồng ý ngay với yêu cầu",
+   "explain": "Trong công việc là đặt câu hỏi, cãi lại một yêu cầu; \"push back a meeting\" lại là dời lịch.",
+   "example": "Then let's push back a little.",
+   "exampleVi": "Vậy mình phản biện lại họ một chút.",
    "collocations": [
     "push back on a request",
-    "push back a little",
-    "push back politely"
+    "push back a deadline",
+    "get pushback"
    ]
   },
   {
    "w": "There's no point",
    "pos": "sentence pattern",
    "ipa": "/ðerz ˌnoʊ ˈpɔɪnt/",
-   "vi": "Chẳng có lý do gì để…, làm… cũng vô ích",
-   "explain": "Theo sau là V-ing: \"There's no point paying for…\" = trả tiền cho… là phí.",
-   "example": "There's no point optimizing that query if nobody runs it.",
-   "exampleVi": "Tối ưu câu query đó cũng vô ích nếu chẳng ai chạy nó.",
+   "vi": "chẳng có lý do gì để…",
+   "explain": "\"There's no point + V-ing\" nói việc gì đó vô ích, không đáng làm.",
+   "example": "There's no point paying for availability nobody relies on.",
+   "exampleVi": "Chẳng có lý do gì phải trả tiền cho availability mà không ai cần đến.",
    "collocations": [
-    "There's no point in waiting",
-    "What's the point?",
-    "no point arguing"
-   ]
-  },
-  {
-   "w": "failover",
-   "pos": "noun",
-   "ipa": "/ˈfeɪloʊvər/",
-   "vi": "chuyển đổi dự phòng",
-   "explain": "Khi thành phần chính gặp sự cố, hệ thống tự chuyển sang thành phần dự phòng.",
-   "example": "The failover took about a minute, and users only saw a few errors.",
-   "exampleVi": "Quá trình failover mất khoảng một phút và người dùng chỉ gặp vài lỗi.",
-   "collocations": [
-    "automatic failover",
-    "test a failover",
-    "trigger a failover"
-   ]
-  },
-  {
-   "w": "put together",
-   "pos": "phrasal verb",
-   "ipa": "/ˌpʊt təˈɡeðər/",
-   "vi": "soạn, chuẩn bị (một bản tài liệu, kế hoạch)",
-   "explain": "Dùng khi gom thông tin lại để làm ra một bản ước tính, báo cáo, slide…",
-   "example": "Can you put together a short summary for the client?",
-   "exampleVi": "Bạn soạn giúp một bản tóm tắt ngắn cho khách hàng được không?",
-   "collocations": [
-    "put together a plan",
-    "put together a team",
-    "put together a demo"
+    "there's no point waiting",
+    "no point in trying",
+    "what's the point?"
    ]
   },
   {
    "w": "run the numbers",
    "pos": "idiom",
    "ipa": "/ˌrʌn ðə ˈnʌmbərz/",
-   "vi": "tính toán các con số",
-   "explain": "Nghĩa là tính toán chi phí hoặc số liệu cụ thể trước khi quyết định.",
-   "example": "Before we buy more servers, let's run the numbers.",
-   "exampleVi": "Trước khi mua thêm server, mình tính toán các con số đã.",
+   "vi": "tính toán số liệu",
+   "explain": "Tính kỹ chi phí, lợi nhuận trước khi quyết định.",
+   "example": "I'll run the numbers in the AWS Pricing Calculator and share them along with the architecture diagram.",
+   "exampleVi": "Em sẽ tính bằng AWS Pricing Calculator rồi gửi các con số kèm sơ đồ kiến trúc.",
    "collocations": [
-    "run the numbers again",
+    "run the numbers",
     "crunch the numbers",
-    "the numbers don't add up"
+    "do the math"
    ]
   }
  ],

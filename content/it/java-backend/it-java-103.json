@@ -136,143 +136,227 @@
  ],
  "vocab": [
   {
+   "w": "flag",
+   "pos": "verb",
+   "ipa": "/flæɡ/",
+   "vi": "đánh dấu, cảnh báo",
+   "explain": "Công cụ hay người đánh dấu một thứ cần chú ý; \"flag something\" trong họp là nêu lên một vấn đề.",
+   "example": "The dependency scanner flagged a critical CVE about ten minutes ago.",
+   "exampleVi": "Công cụ quét dependency vừa đánh dấu một lỗ hổng CVE mức nghiêm trọng khoảng mười phút trước.",
+   "collocations": [
+    "flag an issue",
+    "flagged as critical",
+    "raise a flag"
+   ]
+  },
+  {
+   "w": "exposed",
+   "pos": "adjective",
+   "ipa": "/ɪkˈspoʊzd/",
+   "vi": "bị lộ, có nguy cơ bị tấn công",
+   "explain": "Trong bảo mật là hệ thống có thể bị khai thác; \"exposed to\" còn nghĩa là tiếp xúc với.",
+   "example": "How exposed are we?",
+   "exampleVi": "Mình bị lộ tới mức nào?",
+   "collocations": [
+    "exposed to the internet",
+    "publicly exposed",
+    "exposure"
+   ]
+  },
+  {
+   "w": "vulnerable",
+   "pos": "adjective",
+   "ipa": "/ˈvʌlnərəbəl/",
+   "vi": "có lỗ hổng, dễ bị tấn công",
+   "explain": "Danh từ là \"vulnerability\" (lỗ hổng); với người là dễ tổn thương.",
+   "example": "Can the vulnerable code even be reached?",
+   "exampleVi": "Đoạn code bị lỗi có chạy tới được không?",
+   "collocations": [
+    "vulnerable version",
+    "vulnerable to attack",
+    "a security vulnerability"
+   ]
+  },
+  {
+   "w": "arbitrary",
+   "pos": "adjective",
+   "ipa": "/ˈɑːrbɪtreri/",
+   "vi": "tùy ý, bất kỳ",
+   "explain": "Trong bảo mật, \"arbitrary\" nghĩa là kẻ tấn công chọn được bất kỳ thứ gì (\"arbitrary code execution\"); nghĩa thường là tùy tiện.",
+   "example": "The bug is in a feature that turns untrusted input into arbitrary Java types.",
+   "exampleVi": "Lỗi nằm ở một tính năng biến dữ liệu đầu vào không tin cậy thành kiểu Java tùy ý.",
+   "collocations": [
+    "arbitrary code execution",
+    "an arbitrary value",
+    "arbitrary types"
+   ]
+  },
+  {
+   "w": "override",
+   "pos": "verb",
+   "ipa": "/ˌoʊvərˈraɪd/",
+   "vi": "ghi đè (override)",
+   "explain": "Thay giá trị mặc định bằng giá trị của mình; trong Java còn là ghi đè method của lớp cha.",
+   "example": "We can override the version in our BOM.",
+   "exampleVi": "Mình có thể override version trong BOM của mình.",
+   "collocations": [
+    "override a method",
+    "override the version",
+    "override the default"
+   ]
+  },
+  {
+   "w": "thin",
+   "pos": "adjective",
+   "ipa": "/θɪn/",
+   "vi": "sơ sài, mỏng",
+   "explain": "Nghĩa gốc là mỏng, gầy; với test hay bằng chứng là ít ỏi, chưa đủ.",
+   "example": "The PDF tests are thin, so we could break exports without noticing.",
+   "exampleVi": "Test cho phần PDF khá sơ sài, nên mình có thể làm hỏng chức năng xuất file mà không hay biết.",
+   "collocations": [
+    "thin test coverage",
+    "thin evidence",
+    "a thin layer"
+   ]
+  },
+  {
+   "w": "stakeholder",
+   "pos": "noun",
+   "ipa": "/ˈsteɪkhoʊldər/",
+   "vi": "bên liên quan",
+   "explain": "Người hay nhóm bị ảnh hưởng bởi hoặc quan tâm tới dự án: khách hàng, quản lý, bộ phận kinh doanh.",
+   "example": "And what do we tell stakeholders?",
+   "exampleVi": "Còn mình nói gì với các bên liên quan?",
+   "collocations": [
+    "key stakeholders",
+    "update stakeholders",
+    "stakeholder meeting"
+   ]
+  },
+  {
+   "w": "suspicious",
+   "pos": "adjective",
+   "ipa": "/səˈspɪʃəs/",
+   "vi": "đáng ngờ",
+   "explain": "Có dấu hiệu bất thường, có thể là tấn công; \"suspicious of\" là nghi ngờ ai/cái gì.",
+   "example": "I'll search the access logs for suspicious payloads before we send anything.",
+   "exampleVi": "Em sẽ lục access log tìm payload đáng ngờ trước khi gửi gì đi.",
+   "collocations": [
+    "suspicious activity",
+    "suspicious requests",
+    "look suspicious"
+   ]
+  },
+  {
    "w": "just a heads-up",
-   "pos": "phrase",
+   "pos": "expression",
    "ipa": "/dʒʌst ə ˈhedz ʌp/",
-   "vi": "báo trước một tiếng",
-   "explain": "Câu mở đầu để báo sớm cho ai đó biết một chuyện có thể ảnh hưởng tới họ.",
-   "example": "Just a heads-up: the staging database will be down tonight.",
-   "exampleVi": "Báo trước một tiếng: tối nay database staging sẽ tạm dừng.",
+   "vi": "báo trước một chuyện",
+   "explain": "Cách mở lời để báo nhanh cho ai đó biết một việc cần chú ý.",
+   "example": "Rachel, just a heads-up.",
+   "exampleVi": "Chị Rachel, em báo trước một chuyện.",
    "collocations": [
     "give someone a heads-up",
-    "a quick heads-up",
-    "thanks for the heads-up"
+    "thanks for the heads-up",
+    "a quick heads-up"
    ]
   },
   {
-   "w": "Let's not panic",
-   "pos": "phrase",
-   "ipa": "/lets ˈnɑːt ˈpænɪk/",
+   "w": "let's not panic",
+   "pos": "expression",
+   "ipa": "/lets nɑːt ˈpænɪk/",
    "vi": "đừng hoảng",
-   "explain": "Trấn an mọi người để bình tĩnh xem xét vấn đề.",
-   "example": "Let's not panic; the backup from last night is fine.",
-   "exampleVi": "Đừng hoảng, bản backup tối qua vẫn ổn.",
+   "explain": "Trấn an nhóm trước khi phân tích sự việc một cách bình tĩnh.",
+   "example": "Okay, let's not panic.",
+   "exampleVi": "Được rồi, đừng hoảng.",
    "collocations": [
     "don't panic",
-    "no need to panic",
-    "stay calm"
-   ]
-  },
-  {
-   "w": "How exposed are we?",
-   "pos": "phrase",
-   "ipa": "/ˈhaʊ ɪkˈspoʊzd ɑːr wi/",
-   "vi": "mình bị lộ, bị ảnh hưởng tới mức nào?",
-   "explain": "Hỏi mức độ rủi ro hay thiệt hại có thể xảy ra với hệ thống của mình.",
-   "example": "The vendor got hacked. How exposed are we?",
-   "exampleVi": "Nhà cung cấp bị hack rồi. Mình bị ảnh hưởng tới mức nào?",
-   "collocations": [
-    "exposed to risk",
-    "our exposure",
-    "limit exposure"
+    "stay calm",
+    "no need to panic"
    ]
   },
   {
    "w": "rule it out",
    "pos": "phrasal verb",
-   "ipa": "/ˈruːl ɪt ˈaʊt/",
+   "ipa": "/ruːl ɪt ˈaʊt/",
    "vi": "loại trừ khả năng đó",
-   "explain": "Khẳng định một khả năng là không xảy ra, sau khi đã kiểm tra.",
-   "example": "It's probably not the network, but I can't rule it out.",
-   "exampleVi": "Chắc không phải do mạng, nhưng mình chưa loại trừ được.",
+   "explain": "\"Rule out\" là khẳng định một khả năng không xảy ra; hay dùng khi chẩn đoán lỗi.",
+   "example": "I haven't found where we enable it, but I can't rule it out yet.",
+   "exampleVi": "Em chưa thấy chỗ nào mình bật nó, nhưng cũng chưa loại trừ được.",
    "collocations": [
     "rule out a cause",
     "can't rule it out",
-    "rule something out completely"
+    "ruled out"
    ]
   },
   {
    "w": "drop-in replacement",
-   "pos": "noun phrase",
+   "pos": "collocation",
    "ipa": "/ˈdrɑːp ɪn rɪˈpleɪsmənt/",
-   "vi": "bản thay thế trực tiếp, không cần sửa code",
-   "explain": "Thứ có thể thay vào chỗ cái cũ mà không phải đổi gì thêm.",
-   "example": "The new driver is a drop-in replacement for the old one.",
-   "exampleVi": "Driver mới thay thẳng được cho driver cũ, không cần sửa gì.",
+   "vi": "bản thay thẳng vào được",
+   "explain": "Thành phần mới thay cho cái cũ mà không phải sửa code xung quanh.",
+   "example": "Same minor version, so it should be a drop-in replacement.",
+   "exampleVi": "Cùng minor version, nên chắc thay thẳng vào được.",
    "collocations": [
     "a drop-in replacement for",
-    "drop it in",
-    "fully compatible"
+    "backward compatible",
+    "swap it in"
    ]
   },
   {
    "w": "loop in",
    "pos": "phrasal verb",
-   "ipa": "/ˌluːp ˈɪn/",
-   "vi": "kéo ai đó vào cuộc trao đổi",
-   "explain": "Thêm một người hoặc một nhóm vào cuộc thảo luận để họ nắm thông tin.",
-   "example": "Can you loop in the database team before we change the schema?",
-   "exampleVi": "Bạn kéo team database vào trước khi mình đổi schema được không?",
+   "ipa": "/luːp ˈɪn/",
+   "vi": "kéo vào, cho tham gia",
+   "explain": "Thêm ai đó vào cuộc trao đổi hay email để họ nắm thông tin; \"keep someone in the loop\" là cập nhật thường xuyên.",
+   "example": "Can we loop in security before we ship anything?",
+   "exampleVi": "Mình kéo team security vào trước khi ship được không?",
    "collocations": [
     "loop someone in",
-    "keep someone in the loop",
-    "loop in the team"
+    "keep me in the loop",
+    "out of the loop"
    ]
   },
   {
-   "w": "I want to flag something",
-   "pos": "phrase",
-   "ipa": "/aɪ ˈwɑːnt tə ˈflæɡ ˈsʌmθɪŋ/",
-   "vi": "tôi muốn lưu ý một chuyện",
-   "explain": "Cách lịch sự để nêu một rủi ro hay vấn đề mà người khác có thể chưa thấy.",
-   "example": "I want to flag something: the contract ends next month.",
-   "exampleVi": "Tôi muốn lưu ý một chuyện: hợp đồng hết hạn vào tháng sau.",
-   "collocations": [
-    "flag a risk",
-    "flag it early",
-    "raise a concern"
-   ]
-  },
-  {
-   "w": "Better safe than sorry",
+   "w": "better safe than sorry",
    "pos": "idiom",
-   "ipa": "/ˈbetər ˈseɪf ðən ˈsɑːri/",
+   "ipa": "/ˈbetər seɪf ðən ˈsɑːri/",
    "vi": "cẩn tắc vô áy náy",
-   "explain": "Thà làm thêm một bước an toàn còn hơn để xảy ra chuyện.",
-   "example": "I'll take a backup before the upgrade. Better safe than sorry.",
-   "exampleVi": "Mình sẽ backup trước khi nâng cấp. Cẩn tắc vô áy náy.",
+   "explain": "Thà cẩn thận trước còn hơn hối hận sau; dùng khi chọn phương án an toàn.",
+   "example": "Better safe than sorry.",
+   "exampleVi": "Cẩn tắc vô áy náy.",
    "collocations": [
-    "just to be safe",
     "play it safe",
-    "err on the side of caution"
+    "err on the side of caution",
+    "just to be safe"
    ]
   },
   {
-   "w": "Let's go with the hotfix",
-   "pos": "phrase",
-   "ipa": "/lets ˈɡoʊ wɪð ðə ˈhɑːtfɪks/",
-   "vi": "mình chốt làm hotfix",
-   "explain": "Chốt phương án vá nóng ngay thay vì chờ bản release thường.",
-   "example": "The bug blocks payments, so let's go with the hotfix.",
-   "exampleVi": "Lỗi này chặn thanh toán, nên mình chốt làm hotfix.",
+   "w": "back that up",
+   "pos": "phrasal verb",
+   "ipa": "/bæk ðæt ˈʌp/",
+   "vi": "chứng minh điều đó",
+   "explain": "\"Back up a claim\" là có bằng chứng ủng hộ; nghĩa kỹ thuật khác là sao lưu dữ liệu.",
+   "example": "But only if the logs back that up.",
+   "exampleVi": "Nhưng chỉ khi log chứng minh được điều đó.",
    "collocations": [
-    "ship a hotfix",
-    "a hotfix release",
-    "go with plan B"
+    "back up a claim",
+    "backed up by data",
+    "back up the database"
    ]
   },
   {
    "w": "keep you posted",
-   "pos": "phrase",
-   "ipa": "/ˈkiːp juː ˈpoʊstɪd/",
-   "vi": "cập nhật tình hình cho bạn",
-   "explain": "Hứa sẽ báo tin mới khi có tiến triển.",
-   "example": "I'm still waiting for the vendor, but I'll keep you posted.",
-   "exampleVi": "Mình vẫn đang chờ bên nhà cung cấp, nhưng có gì mình sẽ cập nhật cho bạn.",
+   "pos": "expression",
+   "ipa": "/kiːp juː ˈpoʊstɪd/",
+   "vi": "sẽ cập nhật cho bạn",
+   "explain": "Hứa thông báo tiếp khi có tin mới; rất hay dùng trong email và chat công việc.",
+   "example": "I'll call the security lead now and keep you posted on what she says.",
+   "exampleVi": "Chị gọi trưởng nhóm security ngay đây, có gì chị sẽ cập nhật cho em.",
    "collocations": [
+    "I'll keep you posted",
     "keep me posted",
-    "keep everyone posted",
-    "post an update"
+    "keep you updated"
    ]
   }
  ],

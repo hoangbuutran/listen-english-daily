@@ -139,110 +139,213 @@
  ],
  "vocab": [
   {
-   "w": "it shows",
-   "pos": "expression",
-   "ipa": "/ɪt ʃoʊz/",
-   "vi": "nhìn là thấy ngay",
-   "explain": "Dùng sau một câu nhận xét để nói rằng điều đó thể hiện rõ ra bên ngoài, thường theo nghĩa không tốt.",
-   "example": "The module was written in a weekend hackathon, and it shows.",
-   "exampleVi": "Module đó được viết trong một buổi hackathon cuối tuần, nhìn là thấy ngay.",
+   "w": "drift",
+   "pos": "verb",
+   "ipa": "/drɪft/",
+   "vi": "lệch dần, trôi dần",
+   "explain": "Thay đổi chậm, từng chút một khỏi giá trị đúng; \"configuration drift\" là cấu hình lệch dần giữa các môi trường.",
+   "example": "Let's start with finance's ticket: merchant balances are drifting from the provider's payouts, a few cents at a time.",
+   "exampleVi": "Bắt đầu từ ticket của bên tài chính đi: số dư của merchant đang lệch dần so với tiền provider chi trả, mỗi lần vài xu.",
    "collocations": [
-    "and it shows",
-    "it really shows"
+    "drift apart",
+    "configuration drift",
+    "drift from the source"
    ]
   },
   {
-   "w": "real money",
-   "pos": "noun phrase",
-   "ipa": "/ˈriːəl ˈmʌni/",
-   "vi": "tiền thật, số tiền đáng kể",
-   "explain": "Nhấn mạnh rằng con số nhỏ cộng dồn lại thành khoản tiền đáng quan tâm.",
-   "example": "Two percent of failed checkouts is real money during the holiday sale.",
-   "exampleVi": "Hai phần trăm checkout bị lỗi trong đợt sale lễ là một khoản tiền đáng kể.",
+   "w": "payout",
+   "pos": "noun",
+   "ipa": "/ˈpeɪaʊt/",
+   "vi": "khoản chi trả",
+   "explain": "Số tiền được trả ra, ví dụ cổng thanh toán chuyển tiền cho merchant; động từ là \"pay out\".",
+   "example": "Let's start with finance's ticket: merchant balances are drifting from the provider's payouts, a few cents at a time.",
+   "exampleVi": "Bắt đầu từ ticket của bên tài chính đi: số dư của merchant đang lệch dần so với tiền provider chi trả, mỗi lần vài xu.",
    "collocations": [
-    "real money at stake",
-    "cost us real money"
+    "merchant payouts",
+    "a daily payout",
+    "payout schedule"
    ]
   },
   {
-   "w": "That has to go",
-   "pos": "expression",
-   "ipa": "/ðæt hæz tə ɡoʊ/",
-   "vi": "cái đó phải bỏ",
-   "explain": "Khẳng định dứt khoát rằng một thiết kế hay đoạn code phải bị loại bỏ.",
-   "example": "A shared admin password in the config file? That has to go.",
-   "exampleVi": "Mật khẩu admin dùng chung trong file config á? Cái đó phải bỏ.",
+   "w": "ledger",
+   "pos": "noun",
+   "ipa": "/ˈledʒər/",
+   "vi": "sổ cái",
+   "explain": "Sổ ghi mọi giao dịch tiền; \"double-entry ledger\" là sổ cái kép, mỗi giao dịch ghi nợ và có cân nhau.",
+   "example": "And instead of a mutable balance, I'm proposing a double-entry ledger: every movement is two entries that sum to zero.",
+   "exampleVi": "Và thay vì một số dư có thể sửa, mình đề xuất sổ cái kép: mỗi lần tiền di chuyển là hai bút toán cộng lại bằng không.",
    "collocations": [
-    "that needs to go",
-    "has to go first"
+    "double-entry ledger",
+    "ledger entry",
+    "general ledger"
    ]
   },
   {
-   "w": "minor units",
-   "pos": "noun phrase",
-   "ipa": "/ˈmaɪnər ˈjuːnɪts/",
-   "vi": "đơn vị tiền nhỏ nhất",
-   "explain": "Biểu diễn số tiền bằng số nguyên theo đơn vị nhỏ nhất của tiền tệ, ví dụ cent, để tránh lỗi làm tròn.",
-   "example": "The API expects amounts in minor units, so ten dollars is sent as one thousand.",
-   "exampleVi": "API yêu cầu số tiền theo đơn vị nhỏ nhất, nên mười đô la được gửi là một nghìn.",
+   "w": "derive",
+   "pos": "verb",
+   "ipa": "/dɪˈraɪv/",
+   "vi": "suy ra, tính ra từ",
+   "explain": "\"Be derived from\" là được tính hoặc lấy ra từ nguồn khác, không lưu trực tiếp.",
+   "example": "And balances are derived from the entries?",
+   "exampleVi": "Vậy số dư được tính ra từ các bút toán à?",
    "collocations": [
-    "store amounts in minor units",
-    "convert to minor units"
-   ]
-  },
-  {
-   "w": "double-entry ledger",
-   "pos": "noun phrase",
-   "ipa": "/ˈdʌbəl ˈentri ˈledʒər/",
-   "vi": "sổ cái kép",
-   "explain": "Sổ ghi chép trong đó mỗi lần tiền di chuyển gồm một bút toán nợ và một bút toán có, tổng luôn bằng không.",
-   "example": "A double-entry ledger makes it obvious when money appears from nowhere.",
-   "exampleVi": "Sổ cái kép giúp thấy ngay khi có tiền tự nhiên xuất hiện mà không rõ nguồn.",
-   "collocations": [
-    "keep a double-entry ledger",
-    "post to the ledger",
-    "ledger entries"
+    "derived from",
+    "derived data",
+    "derive a value"
    ]
   },
   {
    "w": "append-only",
    "pos": "adjective",
    "ipa": "/əˈpend ˈoʊnli/",
-   "vi": "chỉ ghi thêm, không sửa xóa",
-   "explain": "Dữ liệu chỉ được thêm mới, không bao giờ cập nhật hay xóa bản ghi cũ.",
-   "example": "The audit log is append-only, so nobody can quietly change old records.",
-   "exampleVi": "Audit log chỉ được ghi thêm, nên không ai có thể lặng lẽ sửa bản ghi cũ.",
+   "vi": "chỉ được ghi thêm, không sửa xóa",
+   "explain": "Dữ liệu chỉ được nối thêm vào cuối, không update hay delete; phù hợp cho sổ cái và audit log.",
+   "example": "The key point is that the ledger is append-only.",
+   "exampleVi": "Điểm mấu chốt là sổ cái chỉ được ghi thêm.",
    "collocations": [
     "append-only log",
     "append-only table",
-    "keep it append-only"
+    "append a record"
    ]
   },
   {
-   "w": "doesn't mean failure",
-   "pos": "verb phrase",
-   "ipa": "/ˈdʌzənt miːn ˈfeɪljər/",
-   "vi": "không có nghĩa là thất bại",
-   "explain": "Nhắc rằng một tín hiệu (như timeout) chưa đủ để kết luận là lỗi.",
-   "example": "A missing heartbeat doesn't mean failure; the node might just be busy.",
-   "exampleVi": "Mất heartbeat không có nghĩa là thất bại; có thể node chỉ đang bận.",
+   "w": "settle",
+   "pos": "verb",
+   "ipa": "/ˈsetəl/",
+   "vi": "hoàn tất (giao dịch)",
+   "explain": "Trong thanh toán là giao dịch được xác nhận xong xuôi; nghĩa khác là ổn định, định cư, giải quyết tranh chấp.",
+   "example": "A processing page, and an email once it settles.",
+   "exampleVi": "Một trang báo đang xử lý, và gửi email khi giao dịch hoàn tất.",
    "collocations": [
-    "doesn't mean it worked",
-    "mean we don't know"
+    "settle a payment",
+    "settlement file",
+    "settle a dispute"
+   ]
+  },
+  {
+   "w": "tokenize",
+   "pos": "verb",
+   "ipa": "/ˈtoʊkənaɪz/",
+   "vi": "tokenize, thay dữ liệu thật bằng token",
+   "explain": "Đổi số thẻ thật thành một mã đại diện (token) vô hại; hệ thống chỉ lưu token.",
+   "example": "The provider's hosted fields tokenize the card in the browser, so we only ever see a token.",
+   "exampleVi": "Các field nhập thẻ do provider host sẽ tokenize thẻ ngay trên trình duyệt, nên mình chỉ thấy token.",
+   "collocations": [
+    "tokenize the card",
+    "card tokenization",
+    "a payment token"
+   ]
+  },
+  {
+   "w": "reconciliation",
+   "pos": "noun",
+   "ipa": "/ˌrekənˌsɪliˈeɪʃən/",
+   "vi": "đối soát",
+   "explain": "Việc so khớp hai nguồn số liệu (sổ của mình và của ngân hàng/provider) để tìm chỗ lệch; nghĩa khác là sự hòa giải.",
+   "example": "Last piece: reconciliation.",
+   "exampleVi": "Phần cuối: đối soát.",
+   "collocations": [
+    "nightly reconciliation",
+    "reconcile accounts",
+    "reconciliation report"
+   ]
+  },
+  {
+   "w": "plug in",
+   "pos": "phrasal verb",
+   "ipa": "/plʌɡ ˈɪn/",
+   "vi": "tích hợp vào, cắm vào",
+   "explain": "Nghĩa gốc là cắm điện; trong phần mềm là gắn thêm một thành phần vào hệ thống có sẵn.",
+   "example": "Phuong, before we plug in the second payment provider, I want us to agree on the core design.",
+   "exampleVi": "Phương, trước khi tích hợp bên thanh toán thứ hai, mình muốn hai đứa thống nhất phần thiết kế lõi.",
+   "collocations": [
+    "plug in a provider",
+    "a plug-in",
+    "pluggable design"
+   ]
+  },
+  {
+   "w": "and it shows",
+   "pos": "expression",
+   "ipa": "/ənd ɪt ʃoʊz/",
+   "vi": "nhìn là thấy ngay",
+   "explain": "Nói thêm sau một nhận xét để nhấn mạnh hậu quả lộ rõ, thường mang ý chê nhẹ.",
+   "example": "The current code was written for one provider, and it shows.",
+   "exampleVi": "Code hiện tại viết cho đúng một provider, nhìn là thấy ngay.",
+   "collocations": [
+    "it really shows",
+    "it shows in the code",
+    "you can tell"
+   ]
+  },
+  {
+   "w": "real money",
+   "pos": "collocation",
+   "ipa": "/ˈriːəl ˈmʌni/",
+   "vi": "tiền thật, số tiền đáng kể",
+   "explain": "Nhấn mạnh rằng một con số nhỏ cộng lại thành khoản tiền đáng quan tâm.",
+   "example": "A few cents across thousands of merchants is still real money.",
+   "exampleVi": "Vài xu nhân với hàng nghìn merchant thì vẫn là tiền thật.",
+   "collocations": [
+    "that's real money",
+    "lose real money",
+    "real customers"
+   ]
+  },
+  {
+   "w": "in place",
+   "pos": "phrase",
+   "ipa": "/ɪn ˈpleɪs/",
+   "vi": "đè lên tại chỗ",
+   "explain": "\"Update in place\" là sửa trực tiếp giá trị cũ; \"in place\" còn có nghĩa là đã có sẵn, đã triển khai.",
+   "example": "The balance is a double on the merchant row, and every payment updates it in place.",
+   "exampleVi": "Số dư đang lưu dưới dạng double ngay trên dòng merchant, và mỗi lần thanh toán lại cập nhật đè lên nó.",
+   "collocations": [
+    "update in place",
+    "in-place upgrade",
+    "have a process in place"
+   ]
+  },
+  {
+   "w": "minor units",
+   "pos": "collocation",
+   "ipa": "/ˈmaɪnər ˈjuːnɪts/",
+   "vi": "đơn vị tiền nhỏ nhất (cent, xu)",
+   "explain": "Lưu tiền dạng số nguyên theo đơn vị nhỏ nhất để tránh sai số số thực; số chữ số lẻ tùy loại tiền.",
+   "example": "I'd store amounts as long values in minor units, with the currency next to them.",
+   "exampleVi": "Mình sẽ lưu số tiền dưới dạng long theo đơn vị nhỏ nhất, kèm theo loại tiền tệ.",
+   "collocations": [
+    "amount in minor units",
+    "major and minor units",
+    "decimal places"
    ]
   },
   {
    "w": "idempotency key",
-   "pos": "noun phrase",
-   "ipa": "/ˌaɪdemˈpoʊtənsi kiː/",
-   "vi": "idempotency key, khóa chống xử lý trùng",
-   "explain": "Một giá trị duy nhất gửi kèm request để server nhận ra lần gửi lại và không thực hiện thao tác hai lần.",
-   "example": "The mobile app sends an idempotency key, so a double tap on Pay creates only one charge.",
-   "exampleVi": "App mobile gửi kèm idempotency key, nên bấm Pay hai lần cũng chỉ tạo một giao dịch.",
+   "pos": "collocation",
+   "ipa": "/ˌaɪdəmˈpoʊtənsi kiː/",
+   "vi": "idempotency key (khóa chống xử lý trùng)",
+   "explain": "Mã duy nhất gửi kèm request để lần gọi lại không bị xử lý lần hai, ví dụ không trừ tiền hai lần.",
+   "example": "And an idempotency key that we save before calling out, so a retry returns the original result instead of charging again.",
+   "exampleVi": "Và một idempotency key được lưu trước khi gọi ra ngoài, để lần retry nhận lại kết quả ban đầu chứ không trừ tiền thêm lần nữa.",
    "collocations": [
     "send an idempotency key",
-    "reuse the idempotency key",
-    "idempotency key header"
+    "safe retries",
+    "duplicate charge"
+   ]
+  },
+  {
+   "w": "in the meantime",
+   "pos": "phrase",
+   "ipa": "/ɪn ðə ˈmiːntaɪm/",
+   "vi": "trong lúc đó",
+   "explain": "Khoảng thời gian chờ một việc khác xảy ra; tương tự \"meanwhile\".",
+   "example": "What does the customer see in the meantime?",
+   "exampleVi": "Trong lúc đó khách thấy gì?",
+   "collocations": [
+    "in the meantime, ...",
+    "meanwhile",
+    "for now"
    ]
   },
   {
@@ -250,27 +353,13 @@
    "pos": "phrase",
    "ipa": "/aʊt əv ˈɔːrdər/",
    "vi": "không đúng thứ tự",
-   "explain": "Các sự kiện hoặc message tới nơi theo thứ tự khác với thứ tự chúng được tạo ra.",
-   "example": "Retries can make status updates arrive out of order, so check the timestamp.",
-   "exampleVi": "Việc retry có thể khiến cập nhật trạng thái tới không đúng thứ tự, nên hãy kiểm tra timestamp.",
+   "explain": "Ở đây là sai thứ tự; nghĩa phổ biến khác là bị hỏng (máy móc \"out of order\").",
+   "example": "The provider sometimes sends them out of order, like a refund arriving before the capture.",
+   "exampleVi": "Provider đôi khi gửi không đúng thứ tự, kiểu hoàn tiền tới trước cả capture.",
    "collocations": [
     "arrive out of order",
-    "process out of order",
-    "out-of-order events"
-   ]
-  },
-  {
-   "w": "reconciliation",
-   "pos": "noun",
-   "ipa": "/ˌrekənsɪliˈeɪʃən/",
-   "vi": "đối soát",
-   "explain": "Việc so khớp dữ liệu của mình với dữ liệu của bên khác, như ngân hàng hay provider, để tìm chỗ sai lệch.",
-   "example": "Daily reconciliation caught a refund that the provider had never processed.",
-   "exampleVi": "Việc đối soát hằng ngày phát hiện một khoản hoàn tiền mà provider chưa từng xử lý.",
-   "collocations": [
-    "nightly reconciliation",
-    "reconciliation report",
-    "run a reconciliation"
+    "out-of-order events",
+    "the lift is out of order"
    ]
   }
  ],

@@ -140,128 +140,199 @@
  ],
  "vocab": [
   {
-   "w": "cut-off",
+   "w": "payouts",
    "pos": "noun",
-   "ipa": "/ˈkʌt ɑːf/",
-   "vi": "mốc chốt, hạn chót",
-   "explain": "Thời điểm cuối cùng mà sau đó yêu cầu không còn được xử lý trong ngày.",
-   "example": "Transfers submitted after the four o'clock cut-off are processed the next day.",
-   "exampleVi": "Các lệnh chuyển tiền gửi sau mốc chốt bốn giờ sẽ được xử lý vào ngày hôm sau.",
+   "ipa": "/ˈpeɪaʊts/",
+   "vi": "payout, khoản chi trả (cho merchant)",
+   "explain": "Khoản tiền nền tảng trả ra cho đối tác hay người bán; động từ 'pay out'.",
+   "example": "The scheduler retried them, but forty merchant payouts missed the morning bank cut-off.",
+   "exampleVi": "Scheduler có retry lại, nhưng bốn mươi khoản payout cho merchant đã lỡ mốc chốt giờ của ngân hàng buổi sáng.",
    "collocations": [
-    "miss the cut-off",
-    "daily cut-off",
-    "before the cut-off"
+    "merchant payouts",
+    "a payout batch",
+    "pay out money"
    ]
   },
   {
-   "w": "the reverse",
-   "pos": "noun phrase",
-   "ipa": "/ðə rɪˈvɝːs/",
-   "vi": "chiều ngược lại",
-   "explain": "Điều ngược hoàn toàn với điều vừa nói.",
-   "example": "I expected the cache to reduce load, but the reverse happened after the deploy.",
-   "exampleVi": "Mình tưởng cache sẽ giảm tải, nhưng sau khi deploy thì điều ngược lại đã xảy ra.",
+   "w": "involved",
+   "pos": "adjective",
+   "ipa": "/ɪnˈvɑːlvd/",
+   "vi": "liên quan, dính líu",
+   "explain": "Đứng sau danh từ nghĩa là có liên quan: 'the statements involved'; trước danh từ lại nghĩa là phức tạp.",
+   "example": "Do the Postgres logs show which statements were involved?",
+   "exampleVi": "Log Postgres có cho thấy những câu lệnh nào liên quan không?",
    "collocations": [
-    "the reverse is true",
-    "do the reverse",
-    "in reverse"
+    "the people involved",
+    "get involved in",
+    "an involved process"
+   ]
+  },
+  {
+   "w": "debit",
+   "pos": "verb",
+   "ipa": "/ˈdebɪt/",
+   "vi": "trừ tiền (tài khoản)",
+   "explain": "Thuật ngữ kế toán, ngân hàng; ngược lại là 'credit' (cộng tiền vào). 'debit card' là thẻ ghi nợ.",
+   "example": "We debit the payer and credit the payee, in that order.",
+   "exampleVi": "Tụi mình trừ tiền bên trả rồi cộng tiền bên nhận, theo đúng thứ tự đó.",
+   "collocations": [
+    "debit an account",
+    "credit the payee",
+    "a debit card"
    ]
   },
   {
    "w": "cycle",
    "pos": "noun",
    "ipa": "/ˈsaɪkəl/",
-   "vi": "vòng lặp chờ nhau",
-   "explain": "Ở đây là chuỗi các transaction chờ nhau thành vòng tròn, không ai đi tiếp được.",
-   "example": "The lock graph showed a cycle between the order service and the stock job.",
-   "exampleVi": "Đồ thị lock cho thấy một vòng chờ nhau giữa order service và job tồn kho.",
+   "vi": "vòng lặp chờ nhau (deadlock)",
+   "explain": "Trong deadlock là các transaction chờ nhau thành vòng tròn; nghĩa chung là chu kỳ, vòng tuần hoàn.",
+   "example": "Exactly, a cycle.",
+   "exampleVi": "Chính xác, một vòng lặp chờ nhau.",
    "collocations": [
-    "break the cycle",
-    "a lock cycle",
-    "detect a cycle"
+    "a dependency cycle",
+    "a release cycle",
+    "break the cycle"
    ]
   },
   {
-   "w": "band-aid",
-   "pos": "noun",
-   "ipa": "/ˈbænd eɪd/",
-   "vi": "giải pháp chữa cháy",
-   "explain": "Cách sửa tạm thời che đi triệu chứng chứ không giải quyết nguyên nhân gốc.",
-   "example": "Restarting the pod every night is a band-aid, not a fix for the memory leak.",
-   "exampleVi": "Restart pod mỗi đêm chỉ là chữa cháy, không phải cách sửa memory leak.",
+   "w": "guarantee",
+   "pos": "verb",
+   "ipa": "/ˌɡerənˈtiː/",
+   "vi": "đảm bảo chắc chắn",
+   "explain": "Mạnh hơn 'ensure', hàm ý cam kết luôn đúng; danh từ cùng dạng: 'a guarantee'.",
+   "example": "And how do you guarantee that order?",
+   "exampleVi": "Thế làm sao đảm bảo được thứ tự đó?",
    "collocations": [
-    "just a band-aid",
-    "a band-aid fix",
-    "put a band-aid on"
-   ]
-  },
-  {
-   "w": "consistent order",
-   "pos": "noun phrase",
-   "ipa": "/kənˈsɪstənt ˈɔːrdər/",
-   "vi": "thứ tự nhất quán",
-   "explain": "Mọi nơi trong code đều thực hiện các bước theo cùng một thứ tự.",
-   "example": "Acquire the locks in a consistent order and this whole class of bugs goes away.",
-   "exampleVi": "Lấy lock theo một thứ tự nhất quán thì cả loại bug này sẽ biến mất.",
-   "collocations": [
-    "in a consistent order",
-    "keep a consistent order"
+    "guarantee the order",
+    "no guarantee",
+    "guaranteed delivery"
    ]
   },
   {
    "w": "hotspot",
    "pos": "noun",
    "ipa": "/ˈhɑːtspɑːt/",
-   "vi": "điểm nóng",
-   "explain": "Một dòng, bảng hoặc node bị truy cập dồn dập hơn hẳn phần còn lại.",
-   "example": "The global counter became a hotspot as soon as traffic doubled.",
-   "exampleVi": "Bộ đếm toàn cục trở thành điểm nóng ngay khi lượng truy cập tăng gấp đôi.",
+   "vi": "điểm nóng (dòng bị tranh chấp nhiều)",
+   "explain": "Một dòng hay tài nguyên mà rất nhiều request cùng đụng tới; nghĩa khác là điểm phát Wi-Fi.",
+   "example": "Won't that row be a hotspot anyway?",
+   "exampleVi": "Dòng đó đằng nào cũng thành điểm nóng chứ?",
    "collocations": [
-    "become a hotspot",
-    "write hotspot",
-    "avoid hotspots"
-   ]
-  },
-  {
-   "w": "page someone",
-   "pos": "verb phrase",
-   "ipa": "/peɪdʒ ˈsʌmwʌn/",
-   "vi": "gọi người trực",
-   "explain": "Gửi cảnh báo khẩn để đánh thức hoặc gọi người đang on-call.",
-   "example": "We only page someone when customers are actually affected.",
-   "exampleVi": "Tụi mình chỉ gọi người trực khi khách hàng thực sự bị ảnh hưởng.",
-   "collocations": [
-    "page the on-call",
-    "get paged",
-    "page someone at night"
+    "a hotspot row",
+    "a Wi-Fi hotspot",
+    "a performance hotspot"
    ]
   },
   {
    "w": "reproduce",
    "pos": "verb",
    "ipa": "/ˌriːprəˈduːs/",
-   "vi": "tái hiện lỗi",
-   "explain": "Làm cho lỗi xảy ra lại một cách có chủ đích để kiểm tra và sửa.",
-   "example": "We couldn't reproduce the bug until we used production-sized data.",
-   "exampleVi": "Tụi mình không tái hiện được bug cho tới khi dùng dữ liệu cỡ production.",
+   "vi": "tái hiện (lỗi)",
+   "explain": "Làm cho lỗi xảy ra lại một cách có chủ đích để debug; viết tắt 'repro'.",
+   "example": "Can you reproduce it before the fix, so we know the test really catches it?",
+   "exampleVi": "Bạn tái hiện được lỗi trước khi sửa không, để mình biết test thực sự bắt được nó?",
    "collocations": [
-    "reproduce the bug",
-    "hard to reproduce",
-    "reproduce it locally"
+    "reproduce a bug",
+    "steps to reproduce",
+    "can't reproduce it"
    ]
   },
   {
-   "w": "latch",
-   "pos": "noun",
-   "ipa": "/lætʃ/",
-   "vi": "latch, chốt đồng bộ",
-   "explain": "Ở đây là CountDownLatch trong Java, giúp nhiều thread cùng chờ rồi bắt đầu một lúc.",
-   "example": "The test uses a latch so all ten threads hit the endpoint at the same moment.",
-   "exampleVi": "Test dùng một latch để cả mười thread cùng gọi endpoint đúng một lúc.",
+   "w": "bank cut-off",
+   "pos": "collocation",
+   "ipa": "/bæŋk ˈkʌt ɔːf/",
+   "vi": "mốc chốt giờ của ngân hàng",
+   "explain": "'cut-off' là thời điểm cuối cùng để việc gì được xử lý trong ngày; sau mốc đó phải chờ đợt sau.",
+   "example": "The scheduler retried them, but forty merchant payouts missed the morning bank cut-off.",
+   "exampleVi": "Scheduler có retry lại, nhưng bốn mươi khoản payout cho merchant đã lỡ mốc chốt giờ của ngân hàng buổi sáng.",
    "collocations": [
-    "count down a latch",
-    "wait on a latch",
-    "use a latch"
+    "miss the cut-off",
+    "a cut-off time",
+    "a daily cut-off"
+   ]
+  },
+  {
+   "w": "in that order",
+   "pos": "collocation",
+   "ipa": "/ɪn ðæt ˈɔːrdər/",
+   "vi": "theo đúng thứ tự đó",
+   "explain": "Đặt cuối câu để nhấn mạnh thứ tự các bước vừa liệt kê.",
+   "example": "We debit the payer and credit the payee, in that order.",
+   "exampleVi": "Tụi mình trừ tiền bên trả rồi cộng tiền bên nhận, theo đúng thứ tự đó.",
+   "collocations": [
+    "in that order",
+    "in reverse order",
+    "in no particular order"
+   ]
+  },
+  {
+   "w": "move on",
+   "pos": "phrasal verb",
+   "ipa": "/muːv ɑːn/",
+   "vi": "cho qua, chuyển sang việc khác",
+   "explain": "Bỏ qua chuyện cũ để tiếp tục; trong họp còn là chuyển sang chủ đề kế tiếp.",
+   "example": "Can't we just retry automatically and move on?",
+   "exampleVi": "Mình không thể cứ tự động retry rồi cho qua được sao?",
+   "collocations": [
+    "let's move on",
+    "move on to the next item",
+    "move on from"
+   ]
+  },
+  {
+   "w": "a band-aid",
+   "pos": "idiom",
+   "ipa": "/ə ˈbænd eɪd/",
+   "vi": "giải pháp chữa cháy, tạm bợ",
+   "explain": "Từ tên băng cá nhân; chỉ cách sửa bề ngoài, không giải quyết nguyên nhân gốc.",
+   "example": "We should retry, but on its own that's a band-aid.",
+   "exampleVi": "Retry thì nên có, nhưng chỉ retry thôi thì là chữa cháy.",
+   "collocations": [
+    "a band-aid fix",
+    "a quick fix",
+    "fix the root cause"
+   ]
+  },
+  {
+   "w": "break the cycle",
+   "pos": "collocation",
+   "ipa": "/breɪk ðə ˈsaɪkəl/",
+   "vi": "phá vỡ vòng lặp",
+   "explain": "Cắt đứt một chuỗi lặp lại (ở đây là vòng chờ nhau); nghĩa đời thường là chấm dứt vòng luẩn quẩn.",
+   "example": "So how do we break the cycle itself?",
+   "exampleVi": "Vậy làm sao phá được chính cái vòng lặp đó?",
+   "collocations": [
+    "break the cycle",
+    "a vicious cycle",
+    "break a habit"
+   ]
+  },
+  {
+   "w": "no matter who",
+   "pos": "sentence pattern",
+   "ipa": "/noʊ ˈmætər huː/",
+   "vi": "bất kể ai",
+   "explain": "Mẫu 'no matter who/what/how + mệnh đề' nghĩa là điều đó luôn đúng trong mọi trường hợp.",
+   "example": "Before updating, sort the two account IDs and lock the lower one first, no matter who's paying whom.",
+   "exampleVi": "Trước khi update, sắp xếp hai account ID và khóa cái nhỏ hơn trước, bất kể ai trả cho ai.",
+   "collocations": [
+    "no matter what",
+    "no matter how hard",
+    "no matter who asks"
+   ]
+  },
+  {
+   "w": "page someone",
+   "pos": "collocation",
+   "ipa": "/peɪdʒ ˈsʌmwʌn/",
+   "vi": "page, gọi báo người trực",
+   "explain": "Gửi cảnh báo khẩn tới kỹ sư on-call (qua PagerDuty...); từ thời máy nhắn tin pager.",
+   "example": "The database stats view has a deadlocks counter, so we can page someone if it starts climbing.",
+   "exampleVi": "View thống kê của database có bộ đếm deadlocks, nên mình có thể page người trực nếu nó bắt đầu tăng.",
+   "collocations": [
+    "page the on-call engineer",
+    "get paged at night",
+    "an on-call rotation"
    ]
   }
  ],

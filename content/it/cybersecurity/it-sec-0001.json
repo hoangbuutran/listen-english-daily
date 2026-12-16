@@ -130,31 +130,45 @@
  ],
  "vocab": [
   {
-   "w": "reset link",
-   "pos": "noun phrase",
-   "ipa": "/ˈriːset lɪŋk/",
-   "vi": "link đặt lại mật khẩu",
-   "explain": "Đường link gửi qua email để người dùng tạo mật khẩu mới khi quên mật khẩu cũ.",
-   "example": "The reset link in the email didn't work, so I asked for a new one.",
-   "exampleVi": "Link đặt lại mật khẩu trong email không dùng được nên tôi xin một link mới.",
+   "w": "registered",
+   "pos": "adjective",
+   "ipa": "/ˈredʒɪstərd/",
+   "vi": "đã đăng ký",
+   "explain": "Dùng cho tài khoản, email, người dùng đã có trong hệ thống; động từ 'register' = đăng ký.",
+   "example": "If the email isn't registered, we show an error: account not found.",
+   "exampleVi": "Nếu email chưa đăng ký thì mình hiện lỗi: không tìm thấy tài khoản.",
    "collocations": [
-    "send a reset link",
-    "click the reset link",
-    "the reset link expires"
+    "a registered user",
+    "registered email",
+    "register an account"
    ]
   },
   {
-   "w": "either way",
-   "pos": "phrase",
-   "ipa": "/ˈiːðər weɪ/",
-   "vi": "đằng nào cũng vậy, trường hợp nào cũng thế",
-   "explain": "Dùng khi kết quả hoặc hành động giống nhau dù xảy ra khả năng nào.",
-   "example": "The build might pass or fail, but either way we'll get the report by email.",
-   "exampleVi": "Bản build có thể pass hoặc fail, nhưng đằng nào chúng ta cũng nhận báo cáo qua email.",
+   "w": "attacker",
+   "pos": "noun",
+   "ipa": "/əˈtækər/",
+   "vi": "kẻ tấn công",
+   "explain": "Từ chung trong bảo mật cho người cố xâm nhập hệ thống; gần nghĩa 'hacker' nhưng trung tính hơn.",
+   "example": "That error tells an attacker which emails have accounts here.",
+   "exampleVi": "Thông báo lỗi đó cho kẻ tấn công biết email nào có tài khoản ở hệ thống mình.",
    "collocations": [
-    "either way is fine",
-    "decide either way",
-    "it works either way"
+    "an attacker could…",
+    "stop attackers",
+    "attack surface"
+   ]
+  },
+  {
+   "w": "valid",
+   "pos": "adjective",
+   "ipa": "/ˈvælɪd/",
+   "vi": "có hiệu lực, hợp lệ",
+   "explain": "'valid for + thời gian' = còn hiệu lực trong bao lâu; trái nghĩa 'invalid' hoặc 'expired'.",
+   "example": "The link contains a token, and right now it's valid for twenty-four hours.",
+   "exampleVi": "Link có chứa một token, và hiện tại nó có hiệu lực trong hai mươi bốn tiếng.",
+   "collocations": [
+    "valid for 30 minutes",
+    "a valid token",
+    "valid input"
    ]
   },
   {
@@ -162,97 +176,181 @@
    "pos": "verb",
    "ipa": "/ɪkˈspaɪər/",
    "vi": "hết hạn",
-   "explain": "Không còn hiệu lực sau một khoảng thời gian nhất định.",
-   "example": "Access tokens usually expire after one hour.",
-   "exampleVi": "Access token thường hết hạn sau một giờ.",
+   "explain": "Dùng cho token, link, mật khẩu, thẻ, hợp đồng; 'make it expire after…' = cho nó hết hạn sau….",
+   "example": "Make it expire after about thirty minutes, and it should only work once.",
+   "exampleVi": "Cho nó hết hạn sau khoảng ba mươi phút, và chỉ dùng được một lần thôi.",
    "collocations": [
-    "expire after",
-    "the token expires",
-    "an expired link"
+    "the link expires",
+    "expired token",
+    "expiry date"
    ]
   },
   {
-   "w": "session",
-   "pos": "noun",
-   "ipa": "/ˈseʃən/",
-   "vi": "phiên đăng nhập",
-   "explain": "Khoảng thời gian người dùng đã đăng nhập và hệ thống còn nhớ họ là ai.",
-   "example": "Your session ends automatically after thirty minutes without activity.",
-   "exampleVi": "Phiên đăng nhập của bạn tự kết thúc sau ba mươi phút không hoạt động.",
+   "w": "generate",
+   "pos": "verb",
+   "ipa": "/ˈdʒenəreɪt/",
+   "vi": "tạo ra, sinh ra",
+   "explain": "Dùng cho việc máy/chương trình tạo ra mã, token, báo cáo, code; trang trọng hơn 'make'.",
+   "example": "How do you generate it?",
+   "exampleVi": "Bạn tạo token bằng cách nào?",
    "collocations": [
-    "end a session",
+    "generate a token",
+    "generate a report",
+    "auto-generated"
+   ]
+  },
+  {
+   "w": "hash",
+   "pos": "noun",
+   "ipa": "/hæʃ/",
+   "vi": "bản hash, giá trị băm",
+   "explain": "Chuỗi tạo ra từ dữ liệu bằng hàm một chiều; lưu hash thay vì giá trị gốc để lỡ lộ database cũng không dùng được.",
+   "example": "It's long, and we only store a hash of it in the database.",
+   "exampleVi": "Token khá dài, và trong database mình chỉ lưu bản hash của nó.",
+   "collocations": [
+    "store a hash",
+    "password hash",
+    "hash function"
+   ]
+  },
+  {
+   "w": "sessions",
+   "pos": "noun",
+   "ipa": "/ˈseʃənz/",
+   "vi": "phiên đăng nhập, session",
+   "explain": "Mỗi lần đăng nhập trên một thiết bị tạo ra một session; 'end/revoke sessions' là đăng xuất người dùng khỏi các thiết bị đó.",
+   "example": "And after the password changes, end all the user's other sessions.",
+   "exampleVi": "Còn sau khi đổi mật khẩu thì kết thúc hết các phiên đăng nhập khác của user.",
+   "collocations": [
+    "end all sessions",
     "session timeout",
-    "an active session"
+    "active session"
+   ]
+  },
+  {
+   "w": "recommend",
+   "pos": "verb",
+   "ipa": "/ˌrekəˈmend/",
+   "vi": "khuyên dùng, đề xuất",
+   "explain": "'recommend + danh từ/V-ing' hoặc 'recommend that…'; không nói 'recommend me to do'.",
+   "example": "So what would you recommend instead?",
+   "exampleVi": "Vậy bạn khuyên dùng cách nào?",
+   "collocations": [
+    "highly recommend",
+    "recommend using…",
+    "what do you recommend?"
+   ]
+  },
+  {
+   "w": "share your screen",
+   "pos": "collocation",
+   "ipa": "/ˌʃer jər ˈskriːn/",
+   "vi": "chia sẻ màn hình, share màn hình",
+   "explain": "Câu rất hay dùng trong cuộc họp online khi muốn xem màn hình của người khác.",
+   "example": "Sure, share your screen.",
+   "exampleVi": "Được chứ, bạn share màn hình đi.",
+   "collocations": [
+    "share my screen",
+    "screen sharing",
+    "can you see my screen?"
+   ]
+  },
+  {
+   "w": "I hadn't thought of that",
+   "pos": "response",
+   "ipa": "/aɪ ˌhædənt ˈθɔːt əv ðæt/",
+   "vi": "mình chưa nghĩ tới chuyện đó",
+   "explain": "Câu đáp lịch sự khi người khác chỉ ra một điểm mình bỏ sót; 'think of' = nghĩ ra, nghĩ tới.",
+   "example": "Oh, I hadn't thought of that.",
+   "exampleVi": "Ồ, mình chưa nghĩ tới chuyện đó.",
+   "collocations": [
+    "Good point",
+    "I never thought of that",
+    "think of a solution"
+   ]
+  },
+  {
+   "w": "either way",
+   "pos": "expression",
+   "ipa": "/ˈiːðər ˌweɪ/",
+   "vi": "trường hợp nào cũng vậy, đằng nào cũng thế",
+   "explain": "Dùng khi kết quả hoặc hành động giống nhau dù xảy ra khả năng nào trong hai.",
+   "example": "So we show the same message either way?",
+   "exampleVi": "Vậy trường hợp nào mình cũng hiện cùng một thông báo à?",
+   "collocations": [
+    "either way works",
+    "either way is fine",
+    "one way or another"
    ]
   },
   {
    "w": "kicked out",
-   "pos": "phrasal verb (passive)",
-   "ipa": "/kɪkt ˈaʊt/",
-   "vi": "bị đá ra, bị buộc thoát",
-   "explain": "Bị buộc phải rời khỏi một nơi hoặc một hệ thống, ở đây là bị đăng xuất.",
-   "example": "I got kicked out of the VPN twice during the meeting.",
-   "exampleVi": "Tôi bị văng khỏi VPN hai lần trong lúc họp.",
+   "pos": "phrasal verb",
+   "ipa": "/ˌkɪkt ˈaʊt/",
+   "vi": "bị đá ra, bị buộc thoát (khỏi phiên đăng nhập)",
+   "explain": "'be kicked out' khẩu ngữ là bị đuổi ra khỏi một nơi/hệ thống; trang trọng hơn là 'logged out' hoặc 'removed'.",
+   "example": "If someone stole the old password, they're kicked out too.",
+   "exampleVi": "Nếu ai đó đã lấy cắp mật khẩu cũ thì họ cũng bị đá ra luôn.",
    "collocations": [
     "get kicked out",
-    "be kicked out of the system",
-    "kicked out of a session"
+    "kick someone out",
+    "logged out"
    ]
   },
   {
-   "w": "SIM swap",
-   "pos": "noun phrase",
-   "ipa": "/ˈsɪm swɑːp/",
-   "vi": "tráo SIM (chiếm số điện thoại)",
-   "explain": "Kiểu lừa đảo khi kẻ gian thuyết phục nhà mạng chuyển số điện thoại của nạn nhân sang SIM của chúng.",
-   "example": "After the SIM swap, the attacker received all of her bank codes.",
-   "exampleVi": "Sau vụ tráo SIM, kẻ tấn công nhận được tất cả mã ngân hàng của cô ấy.",
+   "w": "better than nothing",
+   "pos": "expression",
+   "ipa": "/ˌbetər ðən ˈnʌθɪŋ/",
+   "vi": "có còn hơn không",
+   "explain": "Dùng khi thừa nhận một giải pháp chưa tốt nhưng vẫn có ích hơn là không có gì.",
+   "example": "SMS is better than nothing, but it's the weakest option.",
+   "exampleVi": "SMS thì có còn hơn không, nhưng đó là lựa chọn yếu nhất.",
    "collocations": [
-    "a SIM swap attack",
-    "protect against SIM swap",
-    "victim of a SIM swap"
+    "it's better than nothing",
+    "still better than nothing",
+    "better late than never"
    ]
   },
   {
-   "w": "authenticator app",
-   "pos": "noun phrase",
-   "ipa": "/ɔːˈθentɪkeɪtər æp/",
-   "vi": "ứng dụng xác thực",
-   "explain": "Ứng dụng trên điện thoại tạo mã đăng nhập thay đổi liên tục, dùng cho xác thực hai lớp.",
-   "example": "Open your authenticator app and type the six-digit code.",
-   "exampleVi": "Mở ứng dụng xác thực và nhập mã sáu chữ số.",
+   "w": "take over",
+   "pos": "phrasal verb",
+   "ipa": "/ˌteɪk ˈoʊvər/",
+   "vi": "chiếm quyền, chiếm (tài khoản, số điện thoại)",
+   "explain": "Trong bảo mật là chiếm quyền kiểm soát (account takeover); nghĩa thường gặp khác là tiếp quản công việc của ai đó.",
+   "example": "Attackers can take over a phone number with a SIM swap.",
+   "exampleVi": "Kẻ tấn công có thể chiếm số điện thoại bằng chiêu SIM swap.",
    "collocations": [
-    "set up an authenticator app",
-    "scan with an authenticator app",
-    "a code from the authenticator app"
+    "take over an account",
+    "account takeover",
+    "take over the project"
    ]
   },
   {
-   "w": "backup codes",
-   "pos": "noun phrase",
-   "ipa": "/ˈbækʌp koʊdz/",
-   "vi": "mã dự phòng",
-   "explain": "Các mã dùng một lần để đăng nhập khi bạn không có điện thoại hoặc thiết bị xác thực.",
-   "example": "Keep your backup codes somewhere safe, not on your desktop.",
-   "exampleVi": "Hãy cất mã dự phòng ở chỗ an toàn, đừng để trên màn hình desktop.",
+   "w": "get flooded with",
+   "pos": "collocation",
+   "ipa": "/ˌɡet ˈflʌdɪd wɪð/",
+   "vi": "bị ngập trong, bị dồn dập (yêu cầu, ticket)",
+   "explain": "Nghĩa bóng: nhận quá nhiều thứ cùng lúc, như email, ticket, cuộc gọi.",
+   "example": "Support will get flooded with tickets.",
+   "exampleVi": "Bên support sẽ ngập trong ticket mất.",
    "collocations": [
-    "download backup codes",
-    "use a backup code",
-    "generate new backup codes"
+    "flooded with emails",
+    "flooded with requests",
+    "a flood of tickets"
    ]
   },
   {
    "w": "rate limit",
-   "pos": "verb / noun",
+   "pos": "collocation",
    "ipa": "/ˈreɪt ˌlɪmɪt/",
-   "vi": "giới hạn tần suất (request)",
-   "explain": "Giới hạn số lần một người hoặc một IP được gọi chức năng trong một khoảng thời gian.",
-   "example": "We rate limit the public API to one hundred requests per minute.",
-   "exampleVi": "Chúng tôi giới hạn API công khai ở mức một trăm request mỗi phút.",
+   "vi": "rate limit, giới hạn tần suất (số lần gửi request/thử)",
+   "explain": "Dùng cả như động từ lẫn danh từ: giới hạn số lần thử trong một khoảng thời gian để chặn dò mật khẩu.",
+   "example": "Yes, rate limit by account and by IP address.",
+   "exampleVi": "Có, rate limit theo tài khoản và theo địa chỉ IP.",
    "collocations": [
-    "rate limit requests",
+    "rate limit the API",
     "hit the rate limit",
-    "rate limit by IP"
+    "rate limiting"
    ]
   }
  ],

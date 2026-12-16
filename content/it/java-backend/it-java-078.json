@@ -150,140 +150,210 @@
    "w": "recap",
    "pos": "noun",
    "ipa": "/ˈriːkæp/",
-   "vi": "tóm tắt lại",
-   "explain": "Bản tóm tắt ngắn những gì đã xảy ra hoặc đã bàn.",
-   "example": "Let me give a quick recap of yesterday's decisions for those who missed the call.",
-   "exampleVi": "Để mình tóm tắt nhanh các quyết định hôm qua cho những ai lỡ cuộc họp.",
+   "vi": "phần tóm tắt lại",
+   "explain": "Tóm tắt nhanh những gì đã xảy ra cho người mới vào; cũng là động từ 'recap'.",
+   "example": "Quick recap for Thomas.",
+   "exampleVi": "Tóm tắt nhanh cho Thomas.",
    "collocations": [
     "a quick recap",
-    "give a recap",
-    "recap of the incident"
+    "recap the meeting",
+    "to recap"
    ]
   },
   {
-   "w": "bulkhead",
-   "pos": "noun",
-   "ipa": "/ˈbʌlkhed/",
-   "vi": "vách ngăn cách ly tài nguyên",
-   "explain": "Mẫu thiết kế chia tài nguyên thành từng khoang riêng, để một phần quá tải không kéo sập cả hệ thống.",
-   "example": "A bulkhead around the search feature keeps it from starving checkout.",
-   "exampleVi": "Một bulkhead quanh tính năng tìm kiếm giúp nó không tranh hết tài nguyên của checkout.",
+   "w": "propose",
+   "pos": "verb",
+   "ipa": "/prəˈpoʊz/",
+   "vi": "đề xuất",
+   "explain": "Trang trọng hơn 'suggest'; danh từ 'proposal'.",
+   "example": "What are you proposing, Rachel?",
+   "exampleVi": "Rachel, bạn đề xuất gì?",
    "collocations": [
-    "bulkhead pattern",
-    "add a bulkhead",
-    "semaphore bulkhead"
+    "propose a solution",
+    "what do you propose?",
+    "a proposal"
    ]
   },
   {
    "w": "isolation",
    "pos": "noun",
-   "ipa": "/ˌaɪsəˈleɪʃən/",
+   "ipa": "/ˌaɪsəˈleɪʃn/",
    "vi": "sự cách ly",
-   "explain": "Việc tách các phần của hệ thống để lỗi hay tải ở phần này không ảnh hưởng phần khác.",
-   "example": "Running each tenant in its own pool gives us better isolation.",
-   "exampleVi": "Chạy mỗi tenant trong một pool riêng giúp cách ly tốt hơn.",
+   "explain": "Tách tài nguyên để lỗi ở một phần không lan sang phần khác; cũng dùng trong transaction isolation.",
+   "example": "A separate pool gives you real isolation from the request threads.",
+   "exampleVi": "Một pool riêng mới thật sự cách ly với các request thread.",
    "collocations": [
-    "fault isolation",
     "real isolation",
-    "isolation between tenants"
+    "fault isolation",
+    "isolation level"
    ]
   },
   {
-   "w": "pile up",
-   "pos": "phrasal verb",
-   "ipa": "/paɪl ʌp/",
-   "vi": "dồn ứ, chồng chất",
-   "explain": "Tích tụ ngày càng nhiều vì không được xử lý kịp.",
-   "example": "When the consumer stalls, messages pile up in the queue.",
-   "exampleVi": "Khi consumer bị treo, message dồn ứ trong queue.",
-   "collocations": [
-    "requests pile up",
-    "work piles up",
-    "let things pile up"
-   ]
-  },
-  {
-   "w": "move the bottleneck",
-   "pos": "verb phrase",
-   "ipa": "/muːv ðə ˈbɑːtəlnek/",
-   "vi": "dời điểm nghẽn sang chỗ khác",
-   "explain": "Giải quyết giới hạn ở một chỗ nhưng tạo ra giới hạn mới ở chỗ khác.",
-   "example": "Adding more app servers will only move the bottleneck to the database.",
-   "exampleVi": "Thêm app server chỉ dời điểm nghẽn sang database mà thôi.",
+   "w": "bottleneck",
+   "pos": "noun",
+   "ipa": "/ˈbɑːtlnek/",
+   "vi": "nút thắt, chỗ nghẽn",
+   "explain": "Điểm giới hạn hiệu năng của cả hệ thống; nghĩa gốc là cổ chai.",
+   "example": "Virtual threads move the bottleneck; they don't remove it.",
+   "exampleVi": "Virtual thread dời chỗ nghẽn đi, chứ không xóa được nó.",
    "collocations": [
     "move the bottleneck",
     "find the bottleneck",
-    "the real bottleneck"
+    "performance bottleneck"
    ]
   },
   {
    "w": "tolerate",
    "pos": "verb",
    "ipa": "/ˈtɑːləreɪt/",
-   "vi": "chấp nhận được, chịu được",
-   "explain": "Có thể hoạt động bình thường dù có một mức trễ hay lỗi nhất định.",
-   "example": "The dashboard can tolerate data that's a minute old.",
-   "exampleVi": "Dashboard có thể chấp nhận dữ liệu cũ một phút.",
+   "vi": "chịu được, chấp nhận được",
+   "explain": "Chấp nhận một mức không hoàn hảo (độ trễ, lỗi); danh từ 'tolerance'.",
+   "example": "Export queries are read-only and can tolerate a few seconds of lag, so I'd give them their own small pool, five connections, against the read replica.",
+   "exampleVi": "Query export chỉ đọc và chấp nhận được độ trễ vài giây, nên mình sẽ cho chúng một pool riêng nhỏ, năm connection, trỏ vào read replica.",
    "collocations": [
     "tolerate lag",
-    "tolerate failures",
-    "can't tolerate"
+    "fault tolerance",
+    "tolerate failures"
+   ]
+  },
+  {
+   "w": "replay",
+   "pos": "verb",
+   "ipa": "/ˌriːˈpleɪ/",
+   "vi": "replay, phát lại (traffic thật lên môi trường test)",
+   "explain": "Chạy lại các request đã ghi nhận để tái hiện tải thật; cũng là danh từ.",
+   "example": "Tuan, can you replay last month's export traffic against staging with that setup?",
+   "exampleVi": "Tuan, bạn replay lại traffic export của tháng trước lên staging với cấu hình đó được không?",
+   "collocations": [
+    "replay traffic",
+    "replay events",
+    "replay results"
+   ]
+  },
+  {
+   "w": "async",
+   "pos": "adjective",
+   "ipa": "/ˈeɪsɪŋk/",
+   "vi": "async, bất đồng bộ",
+   "explain": "Viết tắt của 'asynchronous': việc chạy nền, xong thì báo lại, người dùng không phải chờ.",
+   "example": "Longer term, exports should become async jobs that email a download link when they're ready.",
+   "exampleVi": "Về lâu dài, export nên thành job bất đồng bộ, xong thì gửi email kèm link tải.",
+   "collocations": [
+    "async job",
+    "async processing",
+    "synchronous call"
+   ]
+  },
+  {
+   "w": "ate all the shared resources",
+   "pos": "collocation",
+   "ipa": "/eɪt ɔːl ðə ʃerd ˈriːsɔːrsɪz/",
+   "vi": "ngốn hết tài nguyên dùng chung",
+   "explain": "'eat (up)' nghĩa bóng là tiêu tốn nhiều: eat memory, eat CPU.",
+   "example": "One feature just ate all the shared resources.",
+   "exampleVi": "Chỉ là một tính năng đã ngốn hết tài nguyên dùng chung.",
+   "collocations": [
+    "eat up memory",
+    "eat all the threads",
+    "hog resources"
+   ]
+  },
+  {
+   "w": "straight away",
+   "pos": "phrase",
+   "ipa": "/streɪt əˈweɪ/",
+   "vi": "ngay lập tức",
+   "explain": "Đồng nghĩa 'right away', 'immediately'; hay gặp trong tiếng Anh-Anh.",
+   "example": "The twenty-first caller gets a 503 straight away, with a retry-after header.",
+   "exampleVi": "Người gọi thứ hai mươi mốt sẽ nhận ngay 503, kèm header Retry-After.",
+   "collocations": [
+    "straight away",
+    "right away",
+    "immediately"
+   ]
+  },
+  {
+   "w": "Hang on.",
+   "pos": "expression",
+   "ipa": "/hæŋ ˈɑːn/",
+   "vi": "Khoan đã.",
+   "explain": "Ngắt lời nhẹ để đặt câu hỏi hay phản biện; thân mật.",
+   "example": "Hang on.",
+   "exampleVi": "Khoan đã.",
+   "collocations": [
+    "hang on",
+    "wait a sec",
+    "hold on"
+   ]
+  },
+  {
+   "w": "pile up",
+   "pos": "phrasal verb",
+   "ipa": "/paɪl ˈʌp/",
+   "vi": "dồn ứ, chồng chất",
+   "explain": "Request hay việc tích tụ vì không được xử lý kịp.",
+   "example": "More export requests would just pile up on the Hikari pool.",
+   "exampleVi": "Request export chỉ dồn ứ nhiều hơn ở Hikari pool thôi.",
+   "collocations": [
+    "requests pile up",
+    "pile up in the queue",
+    "a pile-up"
    ]
   },
   {
    "w": "line up",
    "pos": "phrasal verb",
-   "ipa": "/laɪn ʌp/",
-   "vi": "khớp với nhau",
-   "explain": "Các con số hay cấu hình phải tương thích, không mâu thuẫn nhau.",
-   "example": "The pod count and the pool size have to line up with the database limit.",
-   "exampleVi": "Số pod và kích thước pool phải khớp với giới hạn của database.",
+   "ipa": "/laɪn ˈʌp/",
+   "vi": "khớp với nhau, ăn khớp",
+   "explain": "Các con số, giới hạn hay kế hoạch phải tương thích nhau; nghĩa khác là xếp hàng.",
+   "example": "Those limits have to line up.",
+   "exampleVi": "Các giới hạn đó phải khớp với nhau chứ.",
    "collocations": [
     "the numbers line up",
     "line up with",
-    "make the limits line up"
+    "match up"
    ]
   },
   {
-   "w": "checked out",
-   "pos": "adjective phrase",
-   "ipa": "/tʃekt aʊt/",
-   "vi": "đang được mượn ra (connection)",
-   "explain": "Connection đã được lấy ra khỏi pool và chưa được trả lại.",
-   "example": "The metrics show how many connections are checked out at any moment.",
-   "exampleVi": "Metric cho thấy có bao nhiêu connection đang được mượn ra tại mỗi thời điểm.",
+   "w": "Not necessarily.",
+   "pos": "response",
+   "ipa": "/nɑːt ˌnesəˈserəli/",
+   "vi": "Chưa chắc.",
+   "explain": "Phản biện nhẹ nhàng: điều người kia nói không phải lúc nào cũng đúng.",
+   "example": "Not necessarily.",
+   "exampleVi": "Chưa chắc.",
    "collocations": [
-    "connections checked out",
-    "check out a connection",
-    "return it to the pool"
+    "not necessarily",
+    "not always",
+    "it depends"
    ]
   },
   {
    "w": "commit to",
    "pos": "phrasal verb",
    "ipa": "/kəˈmɪt tuː/",
-   "vi": "cam kết, chốt theo",
-   "explain": "Quyết định chắc chắn làm theo một phương án.",
-   "example": "Let's run a spike before we commit to a new message broker.",
-   "exampleVi": "Mình làm thử nghiệm nhanh trước khi chốt dùng message broker mới.",
+   "vi": "chốt theo, cam kết với (phương án)",
+   "explain": "Quyết định chắc chắn đi theo một hướng; khác 'git commit'.",
+   "example": "I'd like to see its CPU during a month-end run before we commit to that.",
+   "exampleVi": "Mình muốn xem CPU của nó trong một đợt cuối tháng trước khi chốt phương án đó.",
    "collocations": [
     "commit to a plan",
     "commit to a date",
-    "before we commit to"
+    "fully committed"
    ]
   },
   {
-   "w": "replay",
-   "pos": "verb",
-   "ipa": "/riːˈpleɪ/",
-   "vi": "phát lại (traffic)",
-   "explain": "Gửi lại lượng request thật đã ghi nhận trước đó vào một môi trường thử nghiệm.",
-   "example": "We replay production traffic in staging before every major upgrade.",
-   "exampleVi": "Tụi mình phát lại traffic production trên staging trước mỗi lần nâng cấp lớn.",
+   "w": "it can wait until",
+   "pos": "sentence pattern",
+   "ipa": "/ɪt kən weɪt ənˈtɪl/",
+   "vi": "có thể để tới (lúc sau)",
+   "explain": "Nói một việc không gấp, có thể hoãn lại.",
+   "example": "Agreed, that's the real fix, and it can wait until next quarter.",
+   "exampleVi": "Đồng ý, đó mới là cách sửa thật sự, và có thể để quý sau.",
    "collocations": [
-    "replay traffic",
-    "replay the logs",
-    "replay events"
+    "it can wait",
+    "it can't wait",
+    "push it to next quarter"
    ]
   }
  ],
