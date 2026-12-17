@@ -35,7 +35,9 @@ setLogContext(() => (P.id ? ` · ${P.id}${P.line >= 0 ? ' câu ' + (P.line + 1) 
 /* ---------- position memory ---------- */
 export function savePos() {
   if (!P.id || P.restoring) return;
-  store.set('pos', { id: P.id, line: Math.max(0, P.line), t: +audio.currentTime.toFixed(2) });
+  const line = Math.max(0, P.line);
+  // the sentence text lets a later version of the lesson (lines added or removed) resume at the same sentence
+  store.set('pos', { id: P.id, line, t: +audio.currentTime.toFixed(2), en: P.data?.lines[line]?.en });
 }
 document.addEventListener('visibilitychange', () => {
   savePos();
@@ -73,8 +75,13 @@ export async function loadLesson(id, opts = {}) {
   if (opts.queue) setQueue(opts.queue);
   if (!P.queue.includes(id)) setQueue(defaultQueue(id));
   const lines = P.data.lines;
-  const startLine = Math.min(Math.max(0, opts.line || 0), lines.length - 1);
-  const startT = opts.t != null ? opts.t : (startLine > 0 ? lines[startLine].t0 : 0);
+  let startLine = Math.min(Math.max(0, opts.line || 0), lines.length - 1);
+  if (opts.en && lines[startLine].en !== opts.en) {        // lesson changed since the position was saved
+    const j = lines.findIndex((l) => l.en === opts.en);
+    if (j >= 0) startLine = j;
+  }
+  const moved = startLine !== Math.min(Math.max(0, opts.line || 0), lines.length - 1);
+  const startT = opts.t != null && !moved ? opts.t : (startLine > 0 ? lines[startLine].t0 : 0);
   P.line = startLine;
   P.restoring = startT > 0;
   cancelResume();
@@ -100,7 +107,7 @@ export async function loadLesson(id, opts = {}) {
 // copy now (keeps the transcript matching, and stops the browser from re-buffering the old file).
 // If it is playing, the new copy is used the next time the lesson loads.
 offline.beforeReplace = async (id) => {
-  if (P.id === id && audio.paused) await loadLesson(id, { line: Math.max(0, P.line) });
+  if (P.id === id && audio.paused) await loadLesson(id, { line: Math.max(0, P.line), en: P.data?.lines[Math.max(0, P.line)]?.en });
 };
 offline.inUse = () => (audio.currentSrc || null);
 

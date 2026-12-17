@@ -18,7 +18,7 @@ tools/
   build.py                         kiểm schema → TTS (chỉ câu mới) → ghép audio (chỉ bài đổi) → xuất public/
   verify_audio.py                  kiểm audio ↔ chữ bằng Whisper
   lint.py                          kiểm biên tập, trùng lặp toàn kho, phát âm Kokoro
-  e2e_test.mjs                     102 test trình duyệt
+  e2e_test.mjs                     108 test trình duyệt
   pipeline/                        hướng dẫn viết bài + lexicon phát âm Kokoro
 public/                            app tĩnh — deploy nguyên thư mục này
   index.html, app.css, sw.js
@@ -40,7 +40,7 @@ public/                            app tĩnh — deploy nguyên thư mục này
 - Giọng đọc lưu trong file bài (`speakers.X.voice`), nên thêm bài không làm đổi audio bài khác.
 - Bài đã tải giữ bản chụp transcript khớp với audio của nó. Bản mới chỉ thay thế khi đã tải xong.
 - Cache `audio-v1` (bài đã tải) và `data-v1` không bao giờ bị service worker tự xóa.
-- Nội dung tự soạn: giấy phép **CC BY 4.0** (`license.text`). Audio có giấy phép riêng (`license.audio`): 60 bài General đầu tiên (id `1-01` … `4-15`) dùng edge-tts nên **không** thuộc CC BY 4.0. Các bài khác (Kokoro) không ghi `license.audio` bằng tay: `build.py` tự suy ra từ engine TTS (Kokoro-82M, Apache-2.0). `sources` (tài liệu tham khảo bên thứ ba) ghi giấy phép riêng của từng nguồn, không gộp vào CC BY 4.0.
+- Nội dung tự soạn: giấy phép **CC BY 4.0** (`license.text`). Audio có giấy phép riêng (`license.audio`), `build.py` tự suy ra từ engine TTS. Từ 2026-12-17 toàn bộ 443 bài (và clip phát âm từ vựng) dùng edge-tts, nên audio **không** thuộc CC BY 4.0 và quyền phát hành lại chưa rõ ràng. `sources` (tài liệu tham khảo bên thứ ba) ghi giấy phép riêng của từng nguồn, không gộp vào CC BY 4.0.
 
 ## Build
 ```
@@ -54,7 +54,7 @@ python -m venv .venv
 node tools\e2e_test.mjs e2e-out               # test trình duyệt (Edge/Chrome)
 ```
 
-### TTS Kokoro (bài IT)
+### TTS Kokoro (từ 2026-12-17 không bài nào dùng; mọi bài dùng edge-tts)
 Kokoro cần Python 3.12 (gói `kokoro` chưa hỗ trợ 3.13) nên chạy trong venv riêng `.venv-tts`, gọi qua `tools/tts_kokoro_worker.py`:
 ```
 uv venv .venv-tts --python 3.12

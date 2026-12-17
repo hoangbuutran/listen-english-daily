@@ -35,11 +35,12 @@ Audience: Vietnamese learners who **listen while walking or exercising**. The di
 - IPA: General American, between slashes, Cambridge style **with** length marks, e.g. `/ˈriːfæktər/`, `/ˈɑːrɡjuːmənt/`, `/ɡoʊ/`, `/ɜːr/` (not ɝ). Rhotic, no /əʊ/ or /ɒ/. Primary stress `ˈ`, secondary `ˌ`.
 - Choose what learners will meet and reuse: useful everyday/work words and natural spoken phrases, collocations, phrasal verbs; for IT keep technical terms exact and add the workplace phrases used in reviews, debugging and meetings.
 
-## Speakers and voices (Kokoro)
+## Speakers and voices (Edge TTS)
 - `speakers`: `{"A": {"name", "gender", "role", "voice"}, ...}`.
 - Voices:
-  - female: `kokoro:af_heart`, `kokoro:af_bella`, `kokoro:bf_emma` (British);
-  - male: `kokoro:am_michael`, `kokoro:am_fenrir`, `kokoro:am_puck`, `kokoro:bm_george` (British).
+  - female: `edge:en-US-AvaNeural`, `edge:en-US-JennyNeural`, `edge:en-GB-HollieNeural` (British);
+  - male: `edge:en-US-AndrewNeural`, `edge:en-US-GuyNeural`, `edge:en-US-BrianNeural`, `edge:en-GB-OliverNeural` (British).
+  - Since 2026-12-17 every lesson uses Edge TTS (the owner found Kokoro hard to hear clearly). Kokoro voices still pass lint but are not used.
 - Rules:
   - The voice must match the gender.
   - Two speakers in one lesson never share a voice.

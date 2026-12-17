@@ -21,13 +21,13 @@
    "name": "David",
    "gender": "male",
    "role": "Senior backend developer",
-   "voice": "kokoro:am_fenrir"
+   "voice": "edge:en-US-GuyNeural"
   },
   "B": {
    "name": "Linh",
    "gender": "female",
    "role": "Backend developer",
-   "voice": "kokoro:af_bella"
+   "voice": "edge:en-US-JennyNeural"
   }
  },
  "lines": [
@@ -49,13 +49,11 @@
   {
    "s": "B",
    "en": "I did, but we use Lombok everywhere, and our MapStruct mappers were written for normal classes.",
-   "say": "I did, but we use Lombok everywhere, and our Map Struck mappers were written for normal classes.",
    "vi": "Em có nghĩ, nhưng mình dùng Lombok khắp nơi, và mấy mapper MapStruct được viết cho class thường."
   },
   {
    "s": "A",
    "en": "MapStruct works fine with record classes these days. It just calls the canonical constructor instead of setters.",
-   "say": "Map Struck works fine with record classes these days. It just calls the canonical constructor instead of setters.",
    "vi": "Giờ MapStruct chạy ổn với record rồi. Nó chỉ gọi canonical constructor thay vì setter thôi."
   },
   {

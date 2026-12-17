@@ -57,6 +57,7 @@ const LEVEL_VI = { beginner: 'Cơ bản', elementary: 'Sơ cấp', intermediate:
 export function renderHome() {
   const area = currentArea(), group = currentGroup();
   ui.area = area.id; ui.group = group.id;
+  store.set('area', ui.area); store.set('group', ui.group);  // reopen on the tab/group last browsed
   $('#areaTabs').classList.toggle('hidden', visibleAreas().length < 2);
   $('#areaTabs').innerHTML = visibleAreas().map((a) =>
     `<button data-a="${a.id}" class="${a.id === area.id ? 'on' : ''}">${esc(a.title)}</button>`).join('');
@@ -89,8 +90,15 @@ export function renderHome() {
 }
 
 /* ---------- player view ---------- */
+/* The lesson list's scroll position, per tab/group: kept when opening a lesson and when the app is closed. */
+const scrollKey = () => `${ui.area}/${ui.group}`;
+function saveHomeScroll() { if (!$('#home').classList.contains('hidden')) store.set('homeScroll', { k: scrollKey(), y: Math.round(window.scrollY) }); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveHomeScroll(); });
+window.addEventListener('pagehide', saveHomeScroll);
+
 export function showPlayer() {
   if (!player.id) return;
+  saveHomeScroll(); store.set('screen', 'play');
   $('#home').classList.add('hidden'); $('#player').classList.remove('hidden');
   if (location.hash !== '#play') history.pushState(null, '', '#play');
   window.scrollTo(0, 0);
@@ -98,7 +106,10 @@ export function showPlayer() {
 }
 export function showHome() {
   $('#player').classList.add('hidden'); $('#home').classList.remove('hidden');
+  store.set('screen', 'home');
   renderHome();
+  const s = store.get('homeScroll', null);
+  window.scrollTo(0, s && s.k === scrollKey() ? s.y : 0);
 }
 window.addEventListener('popstate', () => {
   if (settingsOpen()) $('#settings').classList.add('hidden');

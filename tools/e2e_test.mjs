@@ -219,6 +219,23 @@ await ev(`document.querySelector('#btnPlay').click()`);
 check('Mở lại app: bấm phát tiếp từ câu đó', await waitFor(`!audio.paused && player.line >= 6`));
 await ev(`P.pause()`);
 
+/* 9b. reopen on the screen, tab/group and scroll position that were open */
+await ev(`A.showPlayer()`); await nav();
+check('Mở lại app khi đang ở transcript: mở lại đúng màn transcript', await ev(`!document.querySelector('#player').classList.contains('hidden') && document.querySelector('#home').classList.contains('hidden')`));
+await ev(`document.querySelector('#back').click()`); await sleep(300);
+check('Từ transcript bấm quay lại: về danh sách', await ev(`!document.querySelector('#home').classList.contains('hidden')`));
+await ev(`document.querySelector('#levelTabs button[data-g="intermediate"]').click()`); await sleep(200);
+await ev(`window.scrollTo(0, 600)`); await sleep(200);
+const yBefore = await ev(`Math.round(scrollY)`);
+await nav(); await sleep(300);
+check('Mở lại app khi đang xem danh sách: đúng tab/nhóm đã xem (không phát)', await ev(`A.ui.group === 'intermediate' && !document.querySelector('#home').classList.contains('hidden') && document.querySelector('#levelTabs .on')?.dataset.g === 'intermediate'`), await ev(`A.ui.group`));
+check('Mở lại app: giữ vị trí cuộn danh sách', yBefore > 100 && Math.abs(await ev(`Math.round(scrollY)`) - yBefore) < 5, `${yBefore} → ${await ev('Math.round(scrollY)')}`);
+await ev(`A.showPlayer()`); await ev(`window.scrollTo(0, 0); document.querySelector('#back').click()`); await sleep(300);
+check('Mở bài rồi quay lại: danh sách giữ vị trí cuộn', Math.abs(await ev(`Math.round(scrollY)`) - yBefore) < 5, await ev('Math.round(scrollY)'));
+// a lesson whose sentences moved (lines added/removed in an update) resumes at the same sentence text
+await ev(`A.store.set('pos', { id: '3-05', line: 2, t: 0, en: player.data.lines[6].en })`); await nav();
+check('Bài đổi số câu: mở lại đúng câu theo nội dung', await ev(`player.id === '3-05' && player.line === 6`), await ev(`player.line`));
+
 /* 10. download level 1, size shown */
 await ev(`A.ui.group='beginner'; A.renderHome(); document.querySelector('#dlLevel').click()`);
 check('Tải level 1', await waitFor(`lessonsIn('beginner').every(l => __app.offline.records.has(l.id))`, 30000));
@@ -456,7 +473,7 @@ for (const [w, h] of [[320, 640], [390, 844]]) {
 }
 await viewport(390, 844);
 
-section('B10. Vùng IT (pilot Kokoro)');
+section('B10. Vùng IT');
 await nav();
 const tabs = JSON.parse(await ev(`JSON.stringify([...document.querySelectorAll('#areaTabs button')].map(b => b.dataset.a))`));
 const tabsVisible = await ev(`!document.querySelector('#areaTabs').classList.contains('hidden')`);
@@ -478,11 +495,11 @@ const itId = itCat[0].id;
 await ev(`document.querySelector('#levelTabs button[data-g="${itCat[0].group}"]').click(); true`); await sleep(150);
 await ev(`document.querySelector('#lessonList li[data-id="${itId}"]').click(); true`);
 const itPlays = await waitFor(`player.id === '${itId}' && !audio.paused && audio.currentTime > 0.5`, 10000);
-check(`Phát bài IT ${itId} (audio Kokoro)`, itPlays, await ev(`audio.currentSrc.split('/').pop()`));
+check(`Phát bài IT ${itId}`, itPlays, await ev(`audio.currentSrc.split('/').pop()`));
 const whoOk = await ev(`[...document.querySelectorAll('#transcript .who')].filter(e => e.textContent.trim()).length === player.data.lines.length`);
 check('Transcript bài IT hiện tên người nói ở mỗi câu', whoOk);
 const lic = await ev(`player.data.license && player.data.license.audio || ''`);
-check('Giấy phép audio bài IT ghi Kokoro, tách khỏi giấy phép text', /Kokoro-82M/.test(lic) && (await ev(`player.data.license.text`)) === 'CC BY 4.0', lic.slice(0, 60));
+check('Giấy phép audio bài IT ghi đúng engine (edge-tts), tách khỏi giấy phép text', /edge-tts/.test(lic) && (await ev(`player.data.license.text`)) === 'CC BY 4.0', lic.slice(0, 60));
 await ev(`document.querySelector('#btnNextLine').click(); true`); await sleep(400);
 check('Chuyển câu trong bài IT', await ev(`player.line === 1`));
 await shot('07-player-it');

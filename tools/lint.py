@@ -9,7 +9,7 @@ ERROR = must fix before build (exit code 1). WARN = review by a human.
 Writes build_cache/reports/lint-latest.json and lint-latest.md.
 
 The strict editorial rules (12-20 lines, 8-16 vocab with explain/example/collocations, sources)
-apply to the IT area. The 60 legacy general lessons only get the generic checks.
+apply to every lesson except the 60 legacy general lessons (ids "N-NN"), which only get the generic checks.
 """
 import argparse
 import json
@@ -27,6 +27,8 @@ IPA_OK = re.compile(r"^/[^/\s][^/]*/$")
 WORD_POS = {"noun", "verb", "adjective", "adverb", "preposition", "conjunction", "pronoun",
             "determiner", "interjection", "noun (plural)", "verb (past)", "modal verb"}
 FEMALE_PREFIX, MALE_PREFIX = ("af_", "bf_"), ("am_", "bm_")
+EDGE_GENDER = {**dict.fromkeys(["Ava", "Jenny", "Aria", "Emma", "Michelle", "Ana", "Hollie", "Sonia", "Libby"], "female"),
+               **dict.fromkeys(["Andrew", "Guy", "Brian", "Christopher", "Eric", "Roger", "Steffan", "Oliver", "Ryan"], "male")}
 # Rough upper bound for words per line, by level (learners listen while exercising).
 MAX_WORDS = {"beginner": 12, "elementary": 16, "intermediate": 22, "upper-intermediate": 28, "advanced": 34}
 
@@ -59,9 +61,9 @@ def lint(lessons, g2p=True, corpus=None, phonemes=False):
             if len(k.split()) >= 5:
                 all_lines[k].append((les["id"], n))
     for les in lessons:
-        # strict editorial rules: IT lessons and every new (Kokoro-voiced) lesson; legacy edge-tts lessons are exempt
+        # strict editorial rules: every lesson except the 60 original General ones (ids "N-NN")
         lid = les["id"]
-        strict = les["area"] == "it" or all(v["voice"].startswith("kokoro:") for v in les["speakers"].values())
+        strict = les["area"] == "it" or not re.fullmatch(r"\d-\d{2}", lid)
         lines, spk, vocab = les["lines"], les["speakers"], les.get("vocab", [])
         dialogue = " ".join(l["en"] for l in lines)
         dl = dialogue.lower()
@@ -113,8 +115,10 @@ def lint(lessons, g2p=True, corpus=None, phonemes=False):
                     err(lid, f"speaker {k} ({v.get('name')}) is female but voice {name} is not")
                 if v.get("gender") == "male" and not name.startswith(MALE_PREFIX):
                     err(lid, f"speaker {k} ({v.get('name')}) is male but voice {name} is not")
-            elif strict:
-                err(lid, f"speaker {k}: IT lessons must use Kokoro voices, got {v['voice']}")
+            elif engine == "edge" and v.get("gender") in ("female", "male"):
+                g = EDGE_GENDER.get(name.split("-")[2].removesuffix("Neural").removesuffix("Multilingual"))
+                if g and g != v["gender"]:
+                    err(lid, f"speaker {k} ({v.get('name')}) is {v['gender']} but voice {name} is {g}")
 
         # vocab
         # Vocabulary rules (rebuilt 2026-12): 8-16 items mixing single words and phrases,

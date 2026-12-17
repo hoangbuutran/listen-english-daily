@@ -1,12 +1,12 @@
 // Pronunciation clips for vocabulary items: vocab/<key>.mp3, one per distinct word/phrase, made by
-// tools/build.py with Kokoro. key = first 12 hex chars of sha1("v1|" + text), computed the same way
+// tools/build.py with Edge TTS. key = first 12 hex chars of sha1("v2|" + text), computed the same way
 // on both sides, so lesson data does not need to list the files.
 // Independent of the lesson player: it never pauses, resumes or changes the lesson audio, and only
 // one clip plays at a time (a new tap stops the previous clip).
 import { log } from './log.js';
 import { toast } from './util.js';
 
-const FMT = 'v1';
+const FMT = 'v2';
 export const clip = new Audio();
 clip.preload = 'auto';
 let current = null;                 // button of the clip that is playing

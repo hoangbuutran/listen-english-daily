@@ -25,19 +25,19 @@ Có **443 bài, khoảng 11,8 giờ audio, 8.112 câu, audio tổng 255 MB**.
 
 | Khu vực / nhóm | Số bài | Số câu mỗi bài | Giọng |
 |---|---|---|---|
-| General: Beginner | 68 (15 bài cũ `1-01…1-15` + 53 `gen-*`) | 14–19 | bài cũ: Edge; bài mới: Kokoro |
+| General: Beginner | 68 (15 bài cũ `1-01…1-15` + 53 `gen-*`) | 14–19 | Edge |
 | General: Elementary | 80 (15 cũ `2-xx` + 65) | 14–20 | như trên |
 | General: Intermediate | 62 (15 cũ `3-xx` + 47) | 15–20 | như trên |
 | General: Upper-intermediate | 40 (15 cũ `4-xx` + 25) | 16–20 | như trên |
-| IT: 8 chủ đề (software-development, daily-communication, devops-cloud, job-interview, database-backend, cybersecurity, product-business, ai-technology) | 63 | 13–20 | Kokoro |
-| IT: java-backend (`it-java-001…130`) | 130 | 16–22 | Kokoro |
+| IT: 8 chủ đề (software-development, daily-communication, devops-cloud, job-interview, database-backend, cybersecurity, product-business, ai-technology) | 63 | 13–20 | Edge |
+| IT: java-backend (`it-java-001…130`) | 130 | 16–22 | Edge |
 
 - **Từ vựng (làm lại toàn bộ 443 bài, 2026-12-16/17):** mỗi bài 13–16 mục, gồm 5–8 từ đơn và 6–10 cụm từ. Đủ trường w, pos, ipa, vi, explain, example, exampleVi, collocations. `example` trích nguyên văn từ hội thoại của chính bài. Quy tắc nằm trong `tools/pipeline/WRITING_GUIDE.md` và được `tools/lint.py` kiểm.
-- **Nút loa phát âm từ vựng (2026-12-17):** mỗi mục từ vựng có nút loa bên phải. Clip Kokoro af_heart, tốc độ 0.9, lưu ở `public/vocab/<sha1("v1|"+w)[:12]>.mp3` (4.837 clip, khoảng 35 MB), do `tools/build.py` tạo (`--no-vocab-audio` để bỏ qua). Service worker lưu vào cache `vocab-v1`; tải bài thì tải luôn clip từ vựng. Từ Kokoro không biết thì thêm cách đọc vào `VOCAB_SAY` trong build.py (không sửa lexicon.json để khỏi đổi audio hội thoại). Sửa cách đọc thì phải xoá mp3 của mục đó, vì tên file chỉ tính từ chữ.
+- **Nút loa phát âm từ vựng (2026-12-17):** mỗi mục từ vựng có nút loa bên phải. Clip Edge en-US-JennyNeural, tốc độ -10%, lưu ở `public/vocab/<sha1("v2|"+w)[:12]>.mp3` (khoảng 4.837 clip), do `tools/build.py` tạo (`--no-vocab-audio` để bỏ qua; cache TTS ở `build_cache/vocab/`). Service worker lưu vào cache `vocab-v1`; tải bài thì tải luôn clip từ vựng. Đổi giọng hay tốc độ thì tăng `VOCAB_FMT` (build.py) cùng `FMT` (vocab-audio.js) để đổi tên file.
 - **Đợt 4 (2026-12-16):** nâng cấp 96 bài cũ (giữ id), thêm 123 bài (gen-101…170, it-java-101…130, 23 bài IT chủ đề).
 - **Đợt 5 (2026-12-16):** thêm 20 bài General gen-171…190 (5 bài mỗi level), không sửa bài cũ. Kế hoạch và review ở `build_cache/audit/`, `build_cache/reviews/` (chỉ local).
-- **Giọng Edge (`edge:en-US-*`):** chỉ dùng cho 60 bài General cũ, id dạng `N-NN`.
-- **Giọng Kokoro:** dùng cho mọi bài còn lại. Nữ: af_heart, af_bella, bf_emma. Nam: am_michael, am_fenrir, am_puck, bm_george.
+- **Giọng (từ 2026-12-17): toàn bộ 443 bài dùng Edge TTS.** Chủ dự án nghe thấy Kokoro "rè, khó nghe rõ từ" nên chọn Edge, chấp nhận giấy phép audio Edge chưa rõ ràng. 383 bài Kokoro được đổi sang Edge, giữ giới tính và giọng Anh/Mỹ: af_heart→Ava, af_bella→Jenny, am_michael→Andrew, am_fenrir→Guy, am_puck→Brian, bf_emma→en-GB-Hollie, bm_george→en-GB-Oliver. 60 bài cũ giữ nguyên giọng Edge.
+- **Kokoro:** không còn bài nào dùng. Code (`tts_kokoro_worker.py`, lexicon, g2p trong lint) vẫn giữ, phòng khi cần quay lại. Trường `say` viết cho Kokoro (đánh vần từ viết tắt…) vẫn được Edge đọc.
 
 ## 3. Cấu trúc và cách làm việc
 
@@ -48,7 +48,7 @@ Có **443 bài, khoảng 11,8 giờ audio, 8.112 câu, audio tổng 255 MB**.
   - tùy chọn `--exclude-group`.
 - `tools/lint.py`: kiểm biên tập, trùng lặp và độ giống trong toàn kho, phát âm Kokoro (g2p). Lệnh `lint.py --ids … --no-g2p` chạy nhanh hơn.
 - `tools/verify_audio.py`: kiểm audio ↔ chữ bằng Whisper. Report ghi vào `build_cache/reports/verify-latest.json`, mỗi lần chạy ghi đè lên bản trước.
-- `tools/e2e_test.mjs`: 102 test chạy Edge headless qua CDP. Cách chạy: `node tools/e2e_test.mjs <outdir>`.
+- `tools/e2e_test.mjs`: 108 test chạy Edge headless qua CDP. Cách chạy: `node tools/e2e_test.mjs <outdir>`.
 - **Viết bài mới:** theo `tools/pipeline/WRITING_GUIDE.md` (General và IT) và `tools/pipeline/JAVA_GUIDE.md`.
 - **Phát âm Kokoro:** sửa trong `tools/pipeline/lexicon.json` (phonemes misaki). Khi chỉ một câu cần đọc khác, thêm trường `say` cho câu đó.
 - **Môi trường:**
@@ -67,34 +67,44 @@ Có **443 bài, khoảng 11,8 giờ audio, 8.112 câu, audio tổng 255 MB**.
 3. **Không thêm backend, API hay server.** Không đổi UI hoặc logic nếu task không yêu cầu.
 4. **Không ghi PASS cho kiểm thử chưa thực hiện.** Ghi đúng mức: "ASR, không phải tai người", "giả lập, không phải điện thoại thật".
 5. **Không làm mất dữ liệu học và không phá offline.** Cache `audio-v1` và `data-v1` không bao giờ bị service worker tự xóa.
-6. **Không đổi giấy phép hiện có.** Text tự soạn: CC BY 4.0. Audio Edge của 60 bài cũ không thuộc CC BY. Audio Kokoro ghi "synthesized with Kokoro-82M (Apache-2.0 weights)".
+6. **Không đổi giấy phép hiện có.** Text tự soạn: CC BY 4.0. Audio toàn bộ là edge-tts: không thuộc CC BY, quyền phát hành chưa rõ (chủ dự án đã chấp nhận ngày 2026-12-17). `license.audio` do build.py suy ra từ engine.
 7. **Commit:** dùng email noreply của chủ repo, không dùng email cá nhân. Chỉ push hoặc deploy khi chủ dự án yêu cầu.
 8. **Định dạng file:** file bài General cũ dùng CRLF, indent 1 space, `ensure_ascii=False`. Ghi lại đúng định dạng đó để diff gọn.
 9. **Giao tiếp:** chủ dự án viết tiếng Việt và thích trả lời ngắn gọn.
 
 ## 5. Lỗi và hạn chế còn tồn (chưa sửa)
 
-**Nội dung:**
-- **Lệch giọng và chính tả:** vài bài Kokoro dùng giọng Anh-Anh (bf_emma, bm_george) nhưng chữ và IPA theo kiểu Mỹ. Một số bài đợt 2 ghi IPA chưa thống nhất giữa /ɔː/ và /ɑː/.
-- **Lint còn 8 cảnh báo:** chủ yếu là mục từ vựng ở dạng gốc trong khi bài dùng dạng chia hoặc tách (ví dụ "try on" so với "try it on"). Đây là cố ý, không phải lỗi.
+**Đã sửa ngày 2026-12-17:**
+- it-daily-0009: câu 13 và 15 chuyển về Tuấn, người đang chia sẻ màn hình. gen-118 câu 3 đổi thành "I'm moving house".
+- gen-127 câu 4 thêm `say`, Whisper nghe đúng. it-java-117 bỏ `say` "Map Struck"; "MapStruct" đọc theo lexicon.
+- IPA "really" đổi /ˈrɪəli/ thành /ˈrɪli/ ở 6 bài. IPA từ vựng giờ thống nhất kiểu Mỹ.
+- Lint còn 0 cảnh báo.
+- Nhớ vị trí:
+  - mở lại app về đúng màn đang xem (danh sách hoặc transcript);
+  - nhớ tab và nhóm đã xem dù không phát bài;
+  - nhớ vị trí cuộn danh sách, kể cả khi mở bài rồi quay lại;
+  - câu đang nghe lưu kèm nội dung câu (`pos.en`), nên khi bài đổi số câu, app vẫn mở lại đúng câu.
 
-**Audio:**
-- **Whisper (ASR):** mọi bài đều đạt, độ khớp trung bình 0,98–0,99. Các câu dưới 0,85 chủ yếu do ASR viết số khác hoặc tách tên lớp Java.
-- **Chưa ai nghe bằng tai.** Câu nên nghe trước: gen-127 câu 4 "Sure. It's Khoa." (Whisper nghe "Juridz Kwa"), it-java-107 câu 16 "Fair. You're on call", các câu bắt đầu bằng "Hmm" (gen-126, 133, 163), gen-120 "Oh, tea!". Kokoro đọc "MapStruct" thành "Map Struck".
+**Còn tồn:**
+- **Lệch giọng và chính tả:** vài câu do giọng Anh-Anh (bf_emma, bm_george) đọc nhưng viết kiểu Mỹ (neighbor, color, favor, behavior). Không sửa vì đổi chữ sẽ phải tạo lại audio. App thống nhất dùng IPA kiểu Mỹ.
+- **Chưa ai nghe bằng tai.** Nên nghe trước:
+  - it-java-107 câu 16 "Fair. You're on call";
+  - các câu bắt đầu bằng "Hmm" (78 câu; Whisper hay nghe thành "And"/"Um");
+  - gen-120 "Oh, tea!";
+  - clip từ vựng nullable, upsert, itinerary.
 - **Whisper đợt 2, phần 1 (62 bài):** chỉ còn điểm trung bình từng bài (thấp nhất 0,938), mất chi tiết từng câu.
-- **Giấy phép audio Edge:** quyền dùng giọng Microsoft Edge cho 60 bài cũ chưa rõ ràng. Muốn sạch giấy phép thì phải tạo lại 60 bài đó bằng Kokoro; cần chủ dự án duyệt vì sẽ đổi audio cũ.
-
-**App:**
-- **Nhớ vị trí chưa đủ:**
-  - Mở lại app luôn về màn danh sách bài, không về màn transcript.
-  - Tab hay nhóm chỉ xem lướt mà không phát bài thì không được nhớ.
-  - Vị trí cuộn không được lưu.
-  - 60 bài cũ và 56 bài nâng cấp đợt 4 đổi số câu, nên vị trí "nghe tới câu" đã lưu trước đó có thể lệch vài câu.
+- **Toàn bộ audio là Edge** (2026-12-17): giấy phép audio chưa rõ ràng, có rủi ro nếu phát hành rộng. Chưa nghe bằng tai, mới kiểm bằng Whisper.
+- **Vị trí đã lưu trước 2026-12-17:** chưa có `pos.en`, nên 60 bài cũ và 56 bài nâng cấp đợt 4 (đã đổi số câu) vẫn có thể lệch vài câu một lần.
 - **App không có:** ôn từ vựng ngắt quãng (flashcard), luyện nói, chấm điểm.
 - **Chưa thử trên điện thoại thật.** Nút tai nghe và màn hình khóa thật cũng chưa thử, mới chỉ gọi handler trực tiếp.
 
 ## 6. Kết quả kiểm thử gần nhất (2026-12-16)
 
+- **Sửa tồn đọng (2026-12-17):**
+  - lint 443 bài, 0 lỗi, 0 cảnh báo;
+  - build: 4 bài tạo lại audio (gen-118, gen-127, it-daily-0009, it-java-117; 6 câu), còn lại reused;
+  - Whisper 4 bài đó, trung bình 0,988 (ASR, không phải tai người);
+  - e2e 108/108 (giả lập).
 - **Đợt 5:** lint 443 bài, 0 lỗi, 8 cảnh báo cũ; build `423 reused, 20 built`, 383 câu Kokoro mới, catalog `2026-12-16.c261d42b`; Whisper 20 bài, 383 câu, trung bình 0,995 (`build_cache/reports/verify-batch5.json`); e2e 84/84.
 - **Lint:** 423 bài, 0 lỗi, 8 cảnh báo.
 - **Build:** `244 reused, 179 built` (khoảng 2.700 câu tạo mới, 5.030 câu dùng lại). Catalog `2026-12-16.d5edf2b2`, 13 pack, app shell `0a2499ba07`.

@@ -37,12 +37,17 @@ async function boot() {
   const pos = store.get('pos', null);
   if (pos && pos.id && (content.byId.has(pos.id) || offline.records.has(pos.id))) {
     try {
-      await loadLesson(pos.id, { line: pos.line || 0, t: (pos.line || 0) > 0 ? undefined : (pos.t > 1 ? pos.t : 0) });
+      await loadLesson(pos.id, { line: pos.line || 0, en: pos.en, t: (pos.line || 0) > 0 ? undefined : (pos.t > 1 ? pos.t : 0) });
+      // open the tab/group last browsed; fall back to the playing lesson's group for older saves
       const m = content.byId.get(pos.id);
-      if (m) { ui.area = m.area; ui.group = m.group; }
+      if (m && store.get('group', null) == null) { ui.area = m.area; ui.group = m.group; }
     } catch (e) { log('không khôi phục được vị trí', e.message); }
   }
-  if (location.hash === '#play' && player.id) showPlayer(); else { history.replaceState(null, '', location.pathname); showHome(); }
+  // reopen the screen that was on top when the app was closed (lesson list or transcript)
+  const onPlayer = player.id && (location.hash === '#play' || store.get('screen', 'home') === 'play');
+  history.replaceState(null, '', location.pathname);
+  showHome();
+  if (onPlayer) showPlayer();
   log('mở app', `${player.id ? `tiếp tục ${player.id} câu ${player.line + 1}` : ''} · nội dung ${content.catalog.version}${off.migrated ? ` · migrate ${off.migrated} bài offline` : ''}`);
   refreshViews();
   autoUpdate().then((r) => { if (r && r.done) toast(`Đã cập nhật ${r.done} bài đã tải`); }).catch(() => {});

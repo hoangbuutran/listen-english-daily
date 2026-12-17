@@ -19,13 +19,13 @@
    "name": "Khoa",
    "gender": "male",
    "role": "Caller who wants to join a course",
-   "voice": "kokoro:am_puck"
+   "voice": "edge:en-US-BrianNeural"
   },
   "B": {
    "name": "Rachel",
    "gender": "female",
    "role": "Receptionist at a language school",
-   "voice": "kokoro:af_heart"
+   "voice": "edge:en-US-AvaNeural"
   }
  },
  "lines": [
@@ -47,6 +47,7 @@
   {
    "s": "A",
    "en": "Sure. It's Khoa.",
+   "say": "Sure, it's Khoa.",
    "vi": "Vâng. Tôi tên Khoa."
   },
   {
