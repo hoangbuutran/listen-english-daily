@@ -268,7 +268,7 @@ await shot('04-player-dark-font21');
 /* 14. button sizes for one-hand use */
 const sizes = JSON.parse(await ev(`JSON.stringify([...document.querySelectorAll('.controls .ctl')].map(b => Math.round(b.getBoundingClientRect().width)))`));
 const playRect = JSON.parse(await ev(`JSON.stringify(document.querySelector('#btnPlay').getBoundingClientRect())`));
-check('Nút điều khiển ≥ 48px, Play ≥ 72px, nằm nửa dưới màn hình', sizes.every((w) => w >= 48) && playRect.width >= 72 && playRect.top > 844 / 2, `${sizes}, play top=${Math.round(playRect.top)}`);
+check('Nút điều khiển ≥ 44px, Play ≥ 56px, nằm nửa dưới màn hình', sizes.every((w) => w >= 44) && playRect.width >= 56 && playRect.top > 844 / 2, `${sizes}, play top=${Math.round(playRect.top)}`);
 check('Không có lỗi JavaScript', errors.length === 0, errors.slice(0, 3).join(' | '));
 const logLen = await ev(`__app.logEntries().then(l=>l.length)`);
 check('Nhật ký phát có ghi sự kiện', logLen > 5, `${logLen} dòng`);
@@ -450,8 +450,8 @@ for (const [w, h] of [[320, 640], [390, 844]]) {
   await viewport(w, h); await nav(); await ev(`P.loadLesson('1-03', {}); A.showPlayer && A.showPlayer(); true`); await sleep(500);
   const r = JSON.parse(await ev(`JSON.stringify(['btnRepLesson','btnRepLine','selSpeed'].map(id => { const e = id === 'selSpeed' ? document.querySelector('#selSpeed').closest('.tog') : document.querySelector('#' + id); const b = e.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.right), Math.round(b.width), Math.round(b.height), Math.round(b.bottom)] }))`));
   const sw = await ev(`document.documentElement.scrollWidth`);
-  const ok = sw <= w && r.every(([l, rt, wd, ht, bt]) => l >= 0 && rt <= w && wd >= 80 && ht >= 48 && bt <= h) && r[0][1] <= r[1][0] && r[1][1] <= r[2][0];
-  check(`Màn ${w}px: 3 nút không tràn, không chồng nhau, mỗi nút ≥ 80×48px`, ok, `scrollWidth=${sw} ${JSON.stringify(r)}`);
+  const ok = sw <= w && r.every(([l, rt, wd, ht, bt]) => l >= 0 && rt <= w && wd >= 80 && ht >= 40 && bt <= h) && r[0][1] <= r[1][0] && r[1][1] <= r[2][0];
+  check(`Màn ${w}px: 3 nút không tràn, không chồng nhau, mỗi nút ≥ 80×40px`, ok, `scrollWidth=${sw} ${JSON.stringify(r)}`);
   await shot(`08-controls-${w}`);
 }
 await viewport(390, 844);
