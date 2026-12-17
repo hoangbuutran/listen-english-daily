@@ -47,7 +47,7 @@ Có **443 bài, khoảng 11,8 giờ audio, 8.112 câu, audio tổng 255 MB**.
   - tùy chọn `--exclude-group`.
 - `tools/lint.py`: kiểm biên tập, trùng lặp và độ giống trong toàn kho, phát âm Kokoro (g2p). Lệnh `lint.py --ids … --no-g2p` chạy nhanh hơn.
 - `tools/verify_audio.py`: kiểm audio ↔ chữ bằng Whisper. Report ghi vào `build_cache/reports/verify-latest.json`, mỗi lần chạy ghi đè lên bản trước.
-- `tools/e2e_test.mjs`: 84 test chạy Edge headless qua CDP. Cách chạy: `node tools/e2e_test.mjs <outdir>`.
+- `tools/e2e_test.mjs`: 92 test chạy Edge headless qua CDP. Cách chạy: `node tools/e2e_test.mjs <outdir>`.
 - **Viết bài mới:** theo `tools/pipeline/WRITING_GUIDE.md` (General và IT) và `tools/pipeline/JAVA_GUIDE.md`.
 - **Phát âm Kokoro:** sửa trong `tools/pipeline/lexicon.json` (phonemes misaki). Khi chỉ một câu cần đọc khác, thêm trường `say` cho câu đó.
 - **Môi trường:**

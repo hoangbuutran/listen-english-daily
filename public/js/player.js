@@ -41,6 +41,7 @@ document.addEventListener('visibilitychange', () => {
   savePos();
   log(document.hidden ? 'màn hình tắt / chuyển app' : 'mở lại app', audio.paused ? 'đang dừng' : 'đang phát');
   if (!document.hidden) startRaf();
+  if (!document.hidden && P.interrupted && audio.paused) { log('tự phát tiếp sau khi bị ngắt', 'mở lại app'); play('mở lại app', false); }
 });
 window.addEventListener('pagehide', savePos);
 
@@ -76,6 +77,8 @@ export async function loadLesson(id, opts = {}) {
   const startT = opts.t != null ? opts.t : (startLine > 0 ? lines[startLine].t0 : 0);
   P.line = startLine;
   P.restoring = startT > 0;
+  cancelResume();
+  if (!audio.paused) expectPause = true;                  // changing src pauses the element: not an interruption
   audio.src = r.audio;
   audio.playbackRate = P.speed; audio.defaultPlaybackRate = P.speed;
   if (P.restoring) {
@@ -181,8 +184,50 @@ audio.addEventListener('ended', () => {
   store.set('pos', { id: P.id, line: 0, t: 0 });
   P.events.emit('line');
 });
-audio.addEventListener('play', () => { P.events.emit('state'); log('phát'); startRaf(); updatePosition(); });
-audio.addEventListener('pause', () => { P.events.emit('state'); savePos(); if (!audio.ended) log('dừng'); });
+audio.addEventListener('play', () => { cancelResume(); P.events.emit('state'); log('phát'); startRaf(); updatePosition(); });
+audio.addEventListener('pause', () => {
+  P.events.emit('state'); savePos();
+  const intended = userPause || expectPause || audio.ended;
+  userPause = false; expectPause = false;
+  if (audio.ended) return;
+  if (intended) { log('dừng'); return; }
+  onInterrupted();
+});
+
+/* ---------- interruptions (notification sound, call, another app's audio) ----------
+   The OS takes audio focus and the browser pauses the element by itself; the browser does not always
+   resume it afterwards. A pause we did not ask for is treated as an interruption and playback is
+   retried for a while. Exception: a pause right after an audio device change (headphones unplugged,
+   Bluetooth disconnected) stays paused, so the lesson does not suddenly play on the loudspeaker. */
+let userPause = false, expectPause = false, lastDeviceChange = 0, resumeTimer = 0, resumeTry = 0;
+const RESUME_DELAYS = [1500, 3000, 5000, 8000, 12000, 20000, 30000];   // ≈ 80 s in total
+try { navigator.mediaDevices?.addEventListener('devicechange', () => { lastDeviceChange = Date.now(); }); } catch {}
+function onInterrupted() {
+  if (Date.now() - lastDeviceChange < 2500) { log('dừng do đổi thiết bị âm thanh (tai nghe?), không tự phát lại'); return; }
+  log('bị ngắt (thông báo / cuộc gọi?), sẽ tự phát tiếp');
+  P.interrupted = true; resumeTry = 0; scheduleResume();
+}
+function scheduleResume() {
+  clearTimeout(resumeTimer);
+  if (!P.interrupted || resumeTry >= RESUME_DELAYS.length) {
+    if (P.interrupted) log('không phát tiếp được sau khi bị ngắt, chờ người dùng');
+    P.interrupted = false; return;
+  }
+  resumeTimer = setTimeout(() => {
+    if (!P.interrupted || !audio.paused) return;
+    resumeTry++;
+    log('tự phát tiếp sau khi bị ngắt', `lần ${resumeTry}`);
+    play('tự phát tiếp', false);
+    scheduleResume();
+  }, RESUME_DELAYS[resumeTry]);
+}
+function cancelResume() { clearTimeout(resumeTimer); P.interrupted = false; }
+/** Pause asked for by the user (button, headset, lock screen): never auto-resumed. */
+export function pause(reason = 'người dùng') {
+  cancelResume();
+  if (audio.paused) return;
+  userPause = true; audio.pause();
+}
 audio.addEventListener('ratechange', updatePosition);
 audio.addEventListener('loadedmetadata', updatePosition);
 audio.addEventListener('seeked', updatePosition);
@@ -195,7 +240,7 @@ audio.addEventListener('error', () => {
 
 export function togglePlay() {
   if (!P.id) return;
-  if (audio.paused) play('nút phát'); else audio.pause();
+  if (audio.paused) { cancelResume(); play('nút phát'); } else pause('nút dừng');
 }
 export function seekTo(t) {
   P.restoring = false;
@@ -224,8 +269,8 @@ function setMediaSession() {
 }
 export const mediaHandlers = {
   play: () => { log('lệnh ngoài: play'); play('media key'); },
-  pause: () => { log('lệnh ngoài: pause'); audio.pause(); },
-  stop: () => { log('lệnh ngoài: stop'); audio.pause(); },
+  pause: () => { log('lệnh ngoài: pause'); pause('media key'); },
+  stop: () => { log('lệnh ngoài: stop'); pause('media key'); },
   previoustrack: () => { log('lệnh ngoài: previous'); stepLesson(-1, 'previous (tai nghe/màn khóa)'); },
   nexttrack: () => { log('lệnh ngoài: next'); stepLesson(1, 'next (tai nghe/màn khóa)'); },
   seekbackward: () => { log('lệnh ngoài: tua lùi'); stepLine(-1); },

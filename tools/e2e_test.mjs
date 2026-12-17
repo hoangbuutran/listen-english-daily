@@ -134,7 +134,7 @@ await nav();
 const migratedId = await ev(`legacyIn('beginner').map(l => l.id).find(id => __app.offline.records.has(id)) || [...__app.offline.records.keys()][0] || ''`);
 if (migratedId) await ev(`P.loadLesson('${migratedId}', {autoplay:true})`);
 check('Migrate: tắt server, bài offline sau nâng cấp (từ v2 nếu còn bài không đổi) vẫn phát', !!migratedId && await waitFor(`!audio.paused && audio.currentTime > 2`, 8000), `${migratedId || 'không có bài offline'} src=${await ev('audio.src.split("/").pop()')}`);
-await ev(`audio.pause()`);
+await ev(`P.pause()`);
 await startServer();
 
 // clean slate for part A (same starting state as the v2 regression suite)
@@ -217,7 +217,7 @@ const tOk = await ev(`Math.abs(audio.currentTime - player.data.lines[6].t0) < 0.
 check('Mở lại app: đúng bài + đúng câu', before === after && tOk, `${before} → ${after}, t=${await ev('audio.currentTime.toFixed(2)')}`);
 await ev(`document.querySelector('#btnPlay').click()`);
 check('Mở lại app: bấm phát tiếp từ câu đó', await waitFor(`!audio.paused && player.line >= 6`));
-await ev(`audio.pause()`);
+await ev(`P.pause()`);
 
 /* 10. download level 1, size shown */
 await ev(`A.ui.group='beginner'; A.renderHome(); document.querySelector('#dlLevel').click()`);
@@ -239,7 +239,7 @@ await ev(`P.loadLesson('1-08', {autoplay:true})`);
 check('Offline: phát bài đã tải', await waitFor(`!audio.paused && audio.currentTime > 3`, 8000), `t=${await ev('audio.currentTime.toFixed(2)')}`);
 await ev(`audio.currentTime = audio.duration - 4`); await sleep(1500);
 check('Offline: tua tới cuối bài vẫn phát', await ev(`!audio.paused && audio.currentTime > audio.duration - 3.5`));
-await ev(`audio.pause(); A.ui.group='upper-intermediate'; A.renderHome(); document.querySelector('#lessonList li:nth-child(10)').click()`);
+await ev(`P.pause(); A.ui.group='upper-intermediate'; A.renderHome(); document.querySelector('#lessonList li:nth-child(10)').click()`);
 await sleep(2500);
 check('Offline: bài chưa tải không phát, báo lỗi', await ev(`player.id !== '4-10' && audio.paused && /Không tải được/.test(document.querySelector('#toast').textContent)`),
   await ev(`document.querySelector('#toast').textContent`));
@@ -307,7 +307,7 @@ check('Có bản mới: app nhận biết bài 1-02 cần cập nhật', await e
 await ev(`P.loadLesson('1-02', {autoplay:true})`);
 check('Bản mới chưa tải được → vẫn phát bản đã tải cũ (audio + chữ khớp nhau)',
   await waitFor(`!audio.paused && audio.currentTime > 1 && audio.src.endsWith('${oldAudio.split('/').pop()}')`, 8000), await ev('audio.src.split("/").pop()'));
-await ev(`audio.pause()`);
+await ev(`P.pause()`);
 srv.hide.clear();
 const upd = await ev(`import('./js/offline.js').then(o => o.download(o.pendingUpdates())).then(r => r.done)`);
 const recNow = await ev(`JSON.stringify({audio: __app.offline.records.get('1-02').audio, hash: __app.offline.records.get('1-02').hash, vi: __app.offline.records.get('1-02').data.lines[0].vi})`);
@@ -378,7 +378,7 @@ await ev(`P.mediaHandlers.previoustrack()`);
 check('Handler next / previous (chuyển bài)', nextOk && await waitFor(`player.id === '2-03'`, 5000));
 await ev(`P.playLine(3)`); await sleep(300); await ev(`P.mediaHandlers.seekforward()`); await sleep(300);
 check('Handler tua tới = câu sau', await ev(`player.line === 4`));
-await ev(`audio.pause()`);
+await ev(`P.pause()`);
 
 section('B7. Lặp câu ở 1.5x không lọt sang câu sau');
 await ev(`P.setSpeed(1.5); P.setRepeat('line'); P.playLine(2)`);
@@ -386,7 +386,7 @@ const ln2 = await ev(`[player.data.lines[2].t1, player.data.lines[3].t0]`);
 let maxT = 0;
 for (let i = 0; i < 40; i++) { maxT = Math.max(maxT, await ev(`audio.currentTime`)); await sleep(100); }
 check('Không phát quá đầu câu kế tiếp', maxT < ln2[1], `max t=${maxT.toFixed(2)}, câu sau bắt đầu ${ln2[1]}`);
-await ev(`audio.pause(); P.setSpeed(1); P.setRepeat('all')`);
+await ev(`P.pause(); P.setSpeed(1); P.setRepeat('all')`);
 
 section('B8. Bố cục 320px và 768px');
 for (const [w, h] of [[320, 640], [768, 1024]]) {
@@ -443,7 +443,7 @@ await ev(`P.loadLesson('1-03', {autoplay:true})`); await waitFor(`!audio.paused 
 await ev(`(() => { const s = document.querySelector('#selSpeed'); s.value = '0.75'; s.dispatchEvent(new Event('change')); return true })()`);
 await sleep(300);
 check('Đổi tốc độ khi đang phát: áp dụng ngay, không dừng, không đổi câu lặp', (await ev(`audio.playbackRate`)) === 0.75 && !(await ev(`audio.paused`)) && (await ev(`player.repeat`)) === 'line');
-await ev(`audio.pause(); P.setSpeed(1); P.setRepeat('all'); true`);
+await ev(`P.pause(); P.setSpeed(1); P.setRepeat('all'); true`);
 check('Về mặc định: cả hai nút TẮT', (await tog('btnRepLine')) === 'false|TẮT|false' && (await tog('btnRepLesson')) === 'false|TẮT|false');
 // layout on small phones
 for (const [w, h] of [[320, 640], [390, 844]]) {
@@ -486,8 +486,31 @@ check('Giấy phép audio bài IT ghi Kokoro, tách khỏi giấy phép text', /
 await ev(`document.querySelector('#btnNextLine').click(); true`); await sleep(400);
 check('Chuyển câu trong bài IT', await ev(`player.line === 1`));
 await shot('07-player-it');
-await ev(`audio.pause(); true`);
+await ev(`P.pause(); true`);
 await ev(`document.querySelector('#areaTabs button[data-a="general"]') ? (A.showHome && A.showHome(), true) : true`);
+section('B12. Bị ngắt khi đang phát (thông báo / cuộc gọi — giả lập bằng pause không do người dùng)');
+await nav();
+await ev(`P.loadLesson('1-05', {autoplay:true})`); await waitFor(`!audio.paused && audio.currentTime > 0.3`);
+await ev(`audio.pause(); true`);   // what the browser does when the OS takes audio focus
+check('Hệ thống tự dừng: app nhận là bị ngắt', await ev(`player.interrupted === true && audio.paused`));
+check('Bị ngắt: tự phát tiếp, đúng bài', await waitFor(`!audio.paused && player.id === '1-05'`, 4000) && await waitFor(`player.interrupted === false`, 1000));
+check('Nhật ký ghi lần bị ngắt và lần tự phát tiếp', await ev(`logHas(/bị ngắt/)`) && await ev(`logHas(/tự phát tiếp sau khi bị ngắt/)`));
+await ev(`document.querySelector('#btnPlay').click(); true`); await sleep(3500);
+check('Người dùng bấm dừng: đứng yên, không tự phát lại', await ev(`audio.paused && !player.interrupted`));
+await ev(`P.togglePlay()`); await waitFor(`!audio.paused`);
+await ev(`A.player && __app.P.mediaHandlers.pause(); true`); await sleep(3500);
+check('Dừng từ tai nghe / màn hình khóa: đứng yên', await ev(`audio.paused && !player.interrupted`));
+await ev(`P.togglePlay()`); await waitFor(`!audio.paused`);
+await ev(`navigator.mediaDevices.dispatchEvent(new Event('devicechange')); audio.pause(); true`); await sleep(3500);
+check('Rút tai nghe (đổi thiết bị âm thanh) rồi bị dừng: không tự phát ra loa', await ev(`audio.paused && !player.interrupted`));
+await ev(`P.togglePlay()`); await waitFor(`!audio.paused`);
+await ev(`audio.pause(); true`); await sleep(300); await ev(`P.pause(); true`); await sleep(3500);
+check('Đang chờ phát tiếp mà người dùng bấm dừng: hủy tự phát', await ev(`audio.paused && !player.interrupted`));
+await ev(`P.loadLesson('1-06', {autoplay:true})`); await waitFor(`!audio.paused && player.id === '1-06'`);
+await ev(`P.stepLesson(1)`); await sleep(2500);
+check('Chuyển bài khi đang phát: không bị coi là bị ngắt', await ev(`!audio.paused && player.id === '1-07' && !player.interrupted`));
+await ev(`P.pause(); true`);
+
 check('Không có lỗi JavaScript (toàn bộ)', errors.length === 0, errors.slice(0, 3).join(' | '));
 
 /* ---------------- report ---------------- */
