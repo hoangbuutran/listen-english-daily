@@ -129,6 +129,14 @@ body.hide-en li.open .en { filter: none; }
 .vocab li { padding: 9px 0; border-top: 1px solid var(--line); font-size: calc(var(--fs) * .92); overflow-wrap: anywhere; }
 .vocab b { color: var(--accent); }
 .vocab .ipa { color: var(--muted); font-size: 13px; margin-left: 6px; }
+/* pronunciation button next to each word/phrase */
+.vocab #vocab li { display: flex; align-items: stretch; gap: 10px; }
+.vocab .vt { flex: 1 1 auto; min-width: 0; }
+.vocab .say { flex: 0 0 56px; align-self: stretch; min-height: 56px; border: 0; background: var(--accent-soft); color: var(--accent);
+  border-radius: 14px; padding: 0; font-size: 22px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.vocab .say.playing { background: var(--accent); color: var(--on-accent); animation: say-pulse 1s ease-in-out infinite; }
+.vocab .say:active { transform: scale(.92); }
+@keyframes say-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent); } }
 
 /* bottom player: compact, still thumb-sized (controls 44px, play 60px, toggles 42px) */
 .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--card);

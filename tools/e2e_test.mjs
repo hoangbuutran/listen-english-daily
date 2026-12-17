@@ -511,6 +511,51 @@ await ev(`P.stepLesson(1)`); await sleep(2500);
 check('Chuyển bài khi đang phát: không bị coi là bị ngắt', await ev(`!audio.paused && player.id === '1-07' && !player.interrupted`));
 await ev(`P.pause(); true`);
 
+section('B13. Nút loa phát âm từ vựng');
+await nav();
+await ev(`window.V = null; import('./js/vocab-audio.js').then(m => { window.V = m; return true })`);
+await ev(`P.loadLesson('2-01', {}); A.showPlayer && A.showPlayer(); document.querySelector('#vocabBox').open = true; true`); await sleep(500);
+check('Mỗi mục từ vựng có nút loa', await ev(`document.querySelectorAll('#vocab .say').length === player.data.vocab.length && player.data.vocab.length > 0`),
+  await ev(`document.querySelectorAll('#vocab .say').length + '/' + player.data.vocab.length`));
+const wi = await ev(`player.data.vocab.findIndex(v => !/ /.test(v.w))`), pi = await ev(`player.data.vocab.findIndex(v => / /.test(v.w))`);
+const sayBtn = (i) => `document.querySelectorAll('#vocab .say')[${i}]`;
+await ev(`${sayBtn(wi)}.click(); true`);
+check('Bấm loa từ đơn: phát đúng file, nút hiện đang phát', await waitFor(`!V.clip.paused && ${sayBtn(wi)}.classList.contains('playing')`, 4000)
+  && await ev(`V.vocabUrl(player.data.vocab[${wi}].w).then(u => V.clip.src.endsWith('/' + u))`), await ev(`player.data.vocab[${wi}].w`));
+check('Phát xong: nút về trạng thái thường', await waitFor(`V.clip.ended && !${sayBtn(wi)}.classList.contains('playing')`, 6000));
+await ev(`${sayBtn(wi)}.click(); true`);
+check('Bấm lại: phát lại từ đầu', await waitFor(`!V.clip.paused && V.clip.currentTime < 1.5`, 4000));
+await ev(`${sayBtn(pi)}.click(); true`);
+check('Bấm loa cụm từ: phát cụm từ, mục cũ tắt trạng thái', await waitFor(`!V.clip.paused && ${sayBtn(pi)}.classList.contains('playing')`, 4000)
+  && !(await ev(`${sayBtn(wi)}.classList.contains('playing')`)), await ev(`player.data.vocab[${pi}].w`));
+await ev(`[0,1,2,3].forEach(i => document.querySelectorAll('#vocab .say')[i].click()); true`);
+await waitFor(`!V.clip.paused`, 4000);
+check('Bấm nhanh nhiều mục: chỉ mục cuối phát, không chồng tiếng',
+  await ev(`(async () => [...document.querySelectorAll('#vocab .say')].filter(b => b.classList.contains('playing')).length === 1
+    && document.querySelectorAll('#vocab .say')[3].classList.contains('playing')
+    && V.clip.src.endsWith('/' + await V.vocabUrl(player.data.vocab[3].w)))()`));
+await waitFor(`V.clip.ended`, 6000);
+// main player untouched
+await ev(`P.setRepeat('line'); P.setSpeed(0.75); P.playLine(1); true`); await waitFor(`!audio.paused`);
+await ev(`${sayBtn(wi)}.click(); true`); await sleep(1200);
+check('Đang phát bài: bấm loa không dừng bài, không đổi Lặp câu / tốc độ',
+  await ev(`!audio.paused && player.id === '2-01' && player.repeat === 'line' && audio.playbackRate === 0.75`));
+await ev(`P.pause(); true`); await ev(`${sayBtn(pi)}.click(); true`); await sleep(2500);
+check('Dừng bài rồi nghe từ vựng: bài vẫn dừng, không tự phát lại', await ev(`audio.paused && !player.interrupted`));
+await ev(`P.setRepeat('all'); P.setSpeed(1); true`);
+await ev(`V.sayWord('zz not a vocabulary item', ${sayBtn(0)}); true`); await sleep(1500);
+check('Mục chưa có âm thanh: báo lỗi nhẹ, nút không bị kẹt', await ev(`!${sayBtn(0)}.classList.contains('playing')`) && await ev(`!document.querySelector('#toast').classList.contains('hidden')`),
+  await ev(`document.querySelector('#toast').textContent`));
+// offline: downloading a lesson also stores its pronunciation clips
+await ev(`import('./js/offline.js').then(o => o.download([__app.content.byId.get('2-02')]))`);
+check('Tải bài: lưu luôn âm thanh từ vựng để nghe offline', await ev(`(async () => {
+  const c = await caches.open('vocab-v1'), d = __app.offline.records.get('2-02').data;
+  for (const v of d.vocab) if (!(await c.match(new URL(await V.vocabUrl(v.w), location.href).href))) return false;
+  return d.vocab.length > 0 })()`));
+await ev(`(() => { document.querySelector('#toast').classList.add('hidden'); const b = document.querySelector('#vocab .say'); b.scrollIntoView({ block: 'center' }); b.classList.add('playing'); return true })()`);
+await sleep(300);
+await shot('09-vocab-say');
+
 check('Không có lỗi JavaScript (toàn bộ)', errors.length === 0, errors.slice(0, 3).join(' | '));
 
 /* ---------------- report ---------------- */

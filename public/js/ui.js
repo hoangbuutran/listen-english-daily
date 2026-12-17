@@ -6,6 +6,7 @@ import { player, loadLesson, playLine, stepLine, stepLesson, togglePlay, seekTo,
 import { offline, isOffline, hasUpdate, download, cancelDownload, remove, pendingUpdates, downloadedBytes, storageInfo } from './offline.js';
 import { log, logEntries, onLog, clearLog } from './log.js';
 import { exportBackup, importBackup } from './backup.js';
+import { sayWord, stopWord } from './vocab-audio.js';
 
 // Two independent on/off toggles. The player still has one repeat mode, derived from them:
 // sentence on -> 'line' (wins while on), else lesson on -> 'one', else 'all' (continue to the next lesson).
@@ -123,8 +124,10 @@ function renderTranscript() {
     li.querySelector('.spk').onclick = (e) => { e.stopPropagation(); playLine(+li.dataset.i); };
     li.querySelector('.txt').onclick = () => li.classList.toggle('open');
   });
-  $('#vocab').innerHTML = (d.vocab || []).map((v) =>
-    `<li><b>${esc(v.w)}</b><span class="ipa">${esc(v.ipa || '')}</span>${v.pos ? `<span class="pos">${esc(v.pos)}</span>` : ''}<div>${esc(v.vi)}</div>${v.example ? `<div class="ex">${esc(v.example)}</div>` : ''}</li>`).join('');
+  stopWord();
+  $('#vocab').innerHTML = (d.vocab || []).map((v, i) =>
+    `<li><div class="vt"><b>${esc(v.w)}</b><span class="ipa">${esc(v.ipa || '')}</span>${v.pos ? `<span class="pos">${esc(v.pos)}</span>` : ''}<div>${esc(v.vi)}</div>${v.example ? `<div class="ex">${esc(v.example)}</div>` : ''}</div><button class="say" data-i="${i}" aria-label="Nghe phát âm: ${esc(v.w)}" aria-pressed="false">🔊</button></li>`).join('');
+  $('#vocab').onclick = (e) => { const b = e.target.closest('.say'); if (b) sayWord(d.vocab[+b.dataset.i].w, b); };
   $('#vocabBox').classList.toggle('hidden', !(d.vocab || []).length);
 }
 

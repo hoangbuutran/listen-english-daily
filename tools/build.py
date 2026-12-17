@@ -51,6 +51,15 @@ LEXICON_FILE = ROOT / "tools" / "pipeline" / "lexicon.json"
 SYNTH_TIMES = CACHE / "tts" / "synth_times.json"   # cache file name -> seconds it took to synthesize
 REPORTS = CACHE / "reports"
 
+# Pronunciation clips for vocabulary items (one short mp3 per distinct word/phrase, shared by all lessons).
+# The app finds a clip by hashing the text itself (see vocabKey in public/js/vocab-audio.js), so the
+# lesson data and lesson hashes do not change. Changing voice/speed/format => bump VOCAB_FMT.
+VOCAB_FMT = "v1"
+VOCAB_VOICE = "kokoro:af_heart"
+VOCAB_SPEED = 0.9
+VOCAB_BITRATE = "48k"
+OUT_VOCAB = PUB / "vocab"
+
 # Audio licence is derived from the TTS engine, never copied from the text licence.
 AUDIO_LICENSE = {
     "edge": "Generated with edge-tts (Microsoft Edge Read Aloud service). Not covered by CC BY 4.0; redistribution terms unclear.",
@@ -292,6 +301,91 @@ def assemble(lesson):
     return mp3, timings, round(len(pcm) / 2 / SR, 2)
 
 
+# ---------------------------------------------------------------- vocabulary pronunciation clips
+
+def vocab_text(w: str) -> str:
+    return " ".join(w.split())
+
+
+def vocab_key(w: str) -> str:
+    """Must match vocabKey() in public/js/vocab-audio.js: sha1("v1|" + text), first 12 hex chars."""
+    return sha(f"{VOCAB_FMT}|{vocab_text(w)}", 12)
+
+
+# Vocabulary-only pronunciations (misaki phonemes) for words Kokoro does not know on their own.
+# Kept out of lexicon.json on purpose: changing the lexicon would change dialogue audio keys.
+VOCAB_SAY = {
+    "nullable": "nˈʌləbᵊl", "post-mortem": "pˌOstmˈɔɹtəm", "keyset": "kˈisˌɛt", "overwrote": "ˌOvəɹ ɹˈOt",
+    "subquery": "sˈʌbkwˌɪɹi", "savepoint": "sˈAvpˌYnt", "frontend": "fɹˈʌntˌɛnd", "runbook": "ɹˈʌnbˌʊk",
+    "deserialize": "dˌisˈɪɹiəlˌIz", "deployable": "dəplˈYəbᵊl", "tuples": "tˈupᵊlz", "upsert": "ˈʌpsˌɜɹt",
+}
+_vocab_say_rx = re.compile(r"(?<![\w\[/])(" + "|".join(re.escape(w) for w in sorted(VOCAB_SAY, key=len, reverse=True)) + r")(?![\w\]])", re.I)
+
+
+def vocab_line(text: str) -> dict:
+    say = _vocab_say_rx.sub(lambda m: f"[{m.group(1)}](/{VOCAB_SAY[m.group(1).lower()]}/)", text)
+    return {"en": text, "say": say} if say != text else {"en": text}
+
+
+def vocab_wav(text: str) -> Path:
+    line = vocab_line(text)
+    _, spoken, _ = line_spec(VOCAB_VOICE, line)
+    return CACHE / "tts" / "kokoro" / f"{sha(VOCAB_VOICE.split(':', 1)[1] + f'|{VOCAB_SPEED}|{spoken}', 16)}.wav"
+
+
+def build_vocab_audio(lessons, workers=2, limit=None):
+    """Synthesize missing clips (Kokoro, cached per text) and write public/vocab/<key>.mp3.
+    Returns (clips, written, synthesized, failures, bytes). TTS failures only skip that clip."""
+    texts = {}
+    for les in lessons:
+        for v in les.get("vocab", []):
+            t = vocab_text(v["w"])
+            texts.setdefault(vocab_key(t), t)
+    items = sorted(texts.items())
+    if limit:
+        items = items[:limit]
+    OUT_VOCAB.mkdir(parents=True, exist_ok=True)
+    todo = [(k, t) for k, t in items if not (OUT_VOCAB / f"{k}.mp3").exists()]
+    jobs, seen = [], set()
+    for k, t in todo:
+        p = vocab_wav(t)
+        if (p.exists() and p.stat().st_size > 0) or str(p) in seen:
+            continue
+        seen.add(str(p))
+        jobs.append({"voice": VOCAB_VOICE.split(":", 1)[1], "text": synth_text(VOCAB_VOICE, vocab_line(t)), "out": str(p),
+                     "speed": VOCAB_SPEED, "_ref": t})
+    failures, synthesized = [], 0
+    if jobs:
+        print(f"Vocab audio: synthesizing {len(jobs)} clips with {workers} worker(s) ...")
+        chunks = [jobs[i::workers] for i in range(workers)] if workers > 1 else [jobs]
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(len(chunks)) as ex:
+            for chunk, results in zip(chunks, ex.map(run_kokoro, chunks)):
+                for job, r in zip(chunk, results):
+                    if r["ok"]:
+                        synthesized += 1
+                    else:
+                        failures.append(f"{job['_ref']}: {r['error']}")
+    written = 0
+    for k, t in todo:
+        wav = vocab_wav(t)
+        if not wav.exists():
+            continue
+        pcm = silence(0.12) + decode_pcm(wav) + silence(0.25)
+        mp3 = subprocess.run([ffmpeg(), "-v", "error", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-i", "-",
+                              "-codec:a", "libmp3lame", "-b:a", VOCAB_BITRATE, "-f", "mp3", "-"],
+                             input=pcm, check=True, capture_output=True).stdout
+        (OUT_VOCAB / f"{k}.mp3").write_bytes(mp3)
+        written += 1
+    if not limit:   # drop clips no lesson uses any more
+        keep = {f"{k}.mp3" for k, _ in items}
+        for f in OUT_VOCAB.glob("*.mp3"):
+            if f.name not in keep:
+                f.unlink()
+    present = [OUT_VOCAB / f"{k}.mp3" for k, _ in items if (OUT_VOCAB / f"{k}.mp3").exists()]
+    return len(present), written, synthesized, failures, sum(f.stat().st_size for f in present)
+
+
 # ---------------------------------------------------------------- export
 
 def write_if_changed(path: Path, data: bytes):
@@ -384,6 +478,9 @@ async def main():
     ap.add_argument("--check", action="store_true", help="validate content only")
     ap.add_argument("--exclude-group", action="append", default=[], metavar="GROUP",
                     help="leave a group out of this build (e.g. lessons still being written)")
+    ap.add_argument("--no-vocab-audio", action="store_true", help="skip vocabulary pronunciation clips")
+    ap.add_argument("--vocab-limit", type=int, default=None, help="only the first N clips (trial run)")
+    ap.add_argument("--tts-workers", type=int, default=2, help="parallel Kokoro workers for vocabulary clips")
     args = ap.parse_args()
 
     areas, lessons, errors = load_content()
@@ -443,6 +540,11 @@ async def main():
     MANIFEST.parent.mkdir(exist_ok=True)
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
 
+    vocab_info = None
+    if not args.no_vocab_audio:
+        vocab_info = build_vocab_audio(lessons, workers=max(1, args.tts_workers), limit=args.vocab_limit)
+        report["vocabAudio"] = {"clips": vocab_info[0], "written": vocab_info[1], "synthesized": vocab_info[2],
+                                "failures": vocab_info[3], "bytes": vocab_info[4]}
     catalog, removed = export(areas, lessons, manifest)
     app_version = write_build_info()
     total = sum(l["size"] for l in catalog["lessons"])
@@ -472,6 +574,11 @@ async def main():
           f"({', '.join(f'{a}: {v}' for a, v in by_area.items())})")
     print(f"Catalog {catalog['version']}: {len(catalog['lessons'])} lessons, {len(catalog['packs'])} packs, "
           f"audio {total / 1e6:.1f} MB; removed {removed} stale files; app shell {app_version}")
+    if vocab_info:
+        print(f"Vocab audio: {vocab_info[0]} clips ({vocab_info[1]} new, {vocab_info[2]} synthesized), "
+              f"{vocab_info[4] / 1e6:.1f} MB; {len(vocab_info[3])} failed")
+        for f in vocab_info[3][:20]:
+            print("  - vocab TTS:", f)
     print(f"Report: {report_path.relative_to(ROOT)}")
 
 

@@ -18,7 +18,7 @@ tools/
   build.py                         kiểm schema → TTS (chỉ câu mới) → ghép audio (chỉ bài đổi) → xuất public/
   verify_audio.py                  kiểm audio ↔ chữ bằng Whisper
   lint.py                          kiểm biên tập, trùng lặp toàn kho, phát âm Kokoro
-  e2e_test.mjs                     92 test trình duyệt
+  e2e_test.mjs                     102 test trình duyệt
   pipeline/                        hướng dẫn viết bài + lexicon phát âm Kokoro
 public/                            app tĩnh — deploy nguyên thư mục này
   index.html, app.css, sw.js

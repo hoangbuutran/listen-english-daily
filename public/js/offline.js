@@ -7,6 +7,7 @@ import { db } from './db.js';
 import { content, getPack, lessonMeta } from './content.js';
 import { log } from './log.js';
 import { absUrl, emitter } from './util.js';
+import { cacheVocab } from './vocab-audio.js';
 
 export const AUDIO_CACHE = 'audio-v1';      // name kept from v2 so existing downloads survive
 const LEGACY_RE = /\/audio\/([a-z0-9-]+)\.mp3\?v=([0-9a-f]{8})$/;
@@ -181,6 +182,7 @@ export async function download(metas, { onProgress } = {}) {
         if (ctrl.signal.aborted) break;
         await putRecord({ id: m.id, hash: m.hash, audio: m.audio, size: blob.size, data: pack.lessons[m.id], meta: snap(m), at: Date.now(), from: 'download' });
         stored++;
+        await cacheVocab(pack.lessons[m.id]?.vocab, ctrl.signal);   // small pronunciation clips, for offline use
         if (old && old.audio !== m.audio) {
           await offline.beforeReplace(m.id).catch(() => {});   // player moves off the old file first
           if (absUrl(old.audio) !== offline.inUse()) await cache.delete(absUrl(old.audio));

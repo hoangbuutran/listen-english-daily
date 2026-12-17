@@ -7,6 +7,7 @@ importScripts('build-info.js');
 const SHELL_CACHE = 'shell-' + self.BUILD.version;
 const DATA_CACHE = 'data-v1';     // catalog + hashed packs
 const AUDIO_CACHE = 'audio-v1';   // downloaded lessons (name kept from v2: never renamed, never auto-deleted)
+const VOCAB_CACHE = 'vocab-v1';   // vocabulary pronunciation clips (hashed names, never auto-deleted)
 const NET_TIMEOUT = 3500;         // ms before falling back to cache on a weak connection
 
 self.addEventListener('install', (e) => {
@@ -37,6 +38,7 @@ self.addEventListener('fetch', (e) => {
   if (url.searchParams.has('dl')) return;           // explicit downloads: straight to the network, abortable
   const p = url.pathname;
   if (p.includes('/audio/')) e.respondWith(audioResponse(req));
+  else if (p.includes('/vocab/')) e.respondWith(audioResponse(req, VOCAB_CACHE));
   else if (p.includes('/data/packs/')) e.respondWith(cacheFirst(req, DATA_CACHE));
   else if (p.endsWith('/data/catalog.json')) e.respondWith(networkFirst(req, DATA_CACHE));
   else e.respondWith(networkFirst(req, SHELL_CACHE));
@@ -83,8 +85,8 @@ async function notifyCached(url) {
 
 // Audio: cache first. On a miss download the whole file once, store it, then serve.
 // Media elements send Range requests (Safari requires 206 replies), so slice ourselves.
-async function audioResponse(req) {
-  const cache = await caches.open(AUDIO_CACHE);
+async function audioResponse(req, cacheName = AUDIO_CACHE) {
+  const cache = await caches.open(cacheName);
   const key = req.url;
   let res = await cache.match(key);
   if (!res) {
@@ -92,7 +94,7 @@ async function audioResponse(req) {
       const full = await fetch(key, { cache: 'no-store' });
       if (!full.ok) return full;
       await cache.put(key, full.clone());
-      notifyCached(key);
+      if (cacheName === AUDIO_CACHE) notifyCached(key);
       res = full;
     } catch {
       return new Response('Offline', { status: 503 });
