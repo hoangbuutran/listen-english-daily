@@ -104,7 +104,7 @@ Có **443 bài, khoảng 11,8 giờ audio, 8.112 câu, audio tổng 255 MB**.
   - build `0 reused, 443 built` (toàn bộ ghép lại; 3.786 câu Kokoro mới, phần còn lại dùng cache câu), catalog `2026-12-18.221fe03e`, app shell `b191021d1f`, audio 242,1 MB; clip từ vựng 4.837 (v1, lấy từ cache), 0 lỗi;
   - lint 443 bài, 0 lỗi, 0 cảnh báo;
   - e2e 109/109 (giả lập);
-  - Whisper 12 bài mẫu (211 câu), trung bình 0,990; 3 câu dưới 0,85 do cách viết (jump-start, grpcurl) và "Hmm". Report `build_cache/reports/verify-kokoro-sample.json`. ASR, không phải tai người; 431 bài còn lại chưa chạy Whisper.
+  - Whisper đủ 443 bài (ASR, không phải tai người): 12 bài mẫu 211 câu, trung bình 0,990 (`verify-kokoro-sample.json`); 431 bài còn lại 7.901 câu, trung bình 0,989, thấp nhất it-java-007 0,933 (`verify-kokoro-all.json`). 78 câu dưới 0,85, gần hết do Whisper viết số/chữ khác (555-1234, 12th, LongAdder), tên riêng (Khoa, Trang, Linh) và tiếng đệm ("Hmm" nghe thành Who/Whom, "Ha" thành How). Nên nghe bằng tai: gen-064 câu 11 và 16, gen-120 câu 12, it-java-107 câu 16, 2-06 câu 8 (leave/live), gen-130 câu 12, gen-181 câu 9.
 - **Sửa tồn đọng (2026-12-17):**
   - lint 443 bài, 0 lỗi, 0 cảnh báo;
   - build: 4 bài tạo lại audio (gen-118, gen-127, it-daily-0009, it-java-117; 6 câu), còn lại reused;
