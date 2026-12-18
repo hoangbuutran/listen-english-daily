@@ -27,6 +27,8 @@ IPA_OK = re.compile(r"^/[^/\s][^/]*/$")
 WORD_POS = {"noun", "verb", "adjective", "adverb", "preposition", "conjunction", "pronoun",
             "determiner", "interjection", "noun (plural)", "verb (past)", "modal verb"}
 FEMALE_PREFIX, MALE_PREFIX = ("af_", "bf_"), ("am_", "bm_")
+# Kokoro voices the owner listened to and approved (2026-12-17); the others sound raspy.
+KOKORO_OK = {"af_heart", "af_sarah", "bf_emma", "bf_isabella", "am_adam", "am_fenrir", "am_liam", "am_puck", "bm_fable"}
 EDGE_GENDER = {**dict.fromkeys(["Ava", "Jenny", "Aria", "Emma", "Michelle", "Ana", "Hollie", "Sonia", "Libby"], "female"),
                **dict.fromkeys(["Andrew", "Guy", "Brian", "Christopher", "Eric", "Roger", "Steffan", "Oliver", "Ryan"], "male")}
 # Rough upper bound for words per line, by level (learners listen while exercising).
@@ -111,6 +113,8 @@ def lint(lessons, g2p=True, corpus=None, phonemes=False):
         for k, v in spk.items():
             engine, name = v["voice"].split(":", 1)
             if engine == "kokoro":
+                if name not in KOKORO_OK:
+                    err(lid, f"speaker {k}: voice {name} is not approved (use one of {sorted(KOKORO_OK)})")
                 if v.get("gender") == "female" and not name.startswith(FEMALE_PREFIX):
                     err(lid, f"speaker {k} ({v.get('name')}) is female but voice {name} is not")
                 if v.get("gender") == "male" and not name.startswith(MALE_PREFIX):

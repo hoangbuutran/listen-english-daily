@@ -54,9 +54,9 @@ REPORTS = CACHE / "reports"
 # Pronunciation clips for vocabulary items (one short mp3 per distinct word/phrase, shared by all lessons).
 # The app finds a clip by hashing the text itself (see vocabKey in public/js/vocab-audio.js), so the
 # lesson data and lesson hashes do not change. Changing voice/speed/format => bump VOCAB_FMT.
-VOCAB_FMT = "v2"                     # v2: Edge voice (v1 clips were Kokoro); must match FMT in vocab-audio.js
-VOCAB_VOICE = "edge:en-US-JennyNeural"
-VOCAB_RATE = "-10%"
+VOCAB_FMT = "v1"                     # must match FMT in vocab-audio.js (v2 was the Edge experiment)
+VOCAB_VOICE = "kokoro:af_heart"
+VOCAB_SPEED = 0.9
 VOCAB_BITRATE = "48k"
 OUT_VOCAB = PUB / "vocab"
 
@@ -316,32 +316,29 @@ def vocab_key(w: str) -> str:
     return sha(f"{VOCAB_FMT}|{vocab_text(w)}", 12)
 
 
-def vocab_src(text: str) -> Path:
-    """Raw TTS output for one vocabulary text (cached; the published clip adds lead/tail silence)."""
-    return CACHE / "vocab" / f"{sha(f'{VOCAB_VOICE}|{VOCAB_RATE}|{text}', 16)}.mp3"
+# Vocabulary-only pronunciations (misaki phonemes) for words Kokoro does not know on their own.
+# Kept out of lexicon.json on purpose: changing the lexicon would change dialogue audio keys.
+VOCAB_SAY = {
+    "nullable": "nˈʌləbᵊl", "post-mortem": "pˌOstmˈɔɹtəm", "keyset": "kˈisˌɛt", "overwrote": "ˌOvəɹ ɹˈOt",
+    "subquery": "sˈʌbkwˌɪɹi", "savepoint": "sˈAvpˌYnt", "frontend": "fɹˈʌntˌɛnd", "runbook": "ɹˈʌnbˌʊk",
+    "deserialize": "dˌisˈɪɹiəlˌIz", "deployable": "dəplˈYəbᵊl", "tuples": "tˈupᵊlz", "upsert": "ˈʌpsˌɜɹt",
+}
+_vocab_say_rx = re.compile(r"(?<![\w\[/])(" + "|".join(re.escape(w) for w in sorted(VOCAB_SAY, key=len, reverse=True)) + r")(?![\w\]])", re.I)
 
 
-async def _vocab_tts(text: str, sem) -> str | None:
-    """Synthesize one clip with Edge TTS. Returns an error message, or None on success."""
-    import edge_tts
-    p = vocab_src(text)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_suffix(".tmp")
-    err = None
-    async with sem:
-        for attempt in range(4):
-            try:
-                await edge_tts.Communicate(text, VOCAB_VOICE.split(":", 1)[1], rate=VOCAB_RATE).save(str(tmp))
-                tmp.replace(p)
-                return None
-            except Exception as e:  # network hiccup -> retry
-                err = str(e)
-                await asyncio.sleep(2 + attempt * 2)
-    return err or "unknown error"
+def vocab_line(text: str) -> dict:
+    say = _vocab_say_rx.sub(lambda m: f"[{m.group(1)}](/{VOCAB_SAY[m.group(1).lower()]}/)", text)
+    return {"en": text, "say": say} if say != text else {"en": text}
 
 
-async def build_vocab_audio(lessons, workers=6, limit=None):
-    """Synthesize missing clips (Edge TTS, cached per text) and write public/vocab/<key>.mp3.
+def vocab_wav(text: str) -> Path:
+    line = vocab_line(text)
+    _, spoken, _ = line_spec(VOCAB_VOICE, line)
+    return CACHE / "tts" / "kokoro" / f"{sha(VOCAB_VOICE.split(':', 1)[1] + f'|{VOCAB_SPEED}|{spoken}', 16)}.wav"
+
+
+def build_vocab_audio(lessons, workers=2, limit=None):
+    """Synthesize missing clips (Kokoro, cached per text) and write public/vocab/<key>.mp3.
     Returns (clips, written, synthesized, failures, bytes). TTS failures only skip that clip."""
     texts = {}
     for les in lessons:
@@ -353,23 +350,32 @@ async def build_vocab_audio(lessons, workers=6, limit=None):
         items = items[:limit]
     OUT_VOCAB.mkdir(parents=True, exist_ok=True)
     todo = [(k, t) for k, t in items if not (OUT_VOCAB / f"{k}.mp3").exists()]
-    need = sorted({t for _, t in todo if not (vocab_src(t).exists() and vocab_src(t).stat().st_size > 0)})
+    jobs, seen = [], set()
+    for k, t in todo:
+        p = vocab_wav(t)
+        if (p.exists() and p.stat().st_size > 0) or str(p) in seen:
+            continue
+        seen.add(str(p))
+        jobs.append({"voice": VOCAB_VOICE.split(":", 1)[1], "text": synth_text(VOCAB_VOICE, vocab_line(t)), "out": str(p),
+                     "speed": VOCAB_SPEED, "_ref": t})
     failures, synthesized = [], 0
-    if need:
-        print(f"Vocab audio: synthesizing {len(need)} clips (Edge, {workers} at a time) ...")
-        sem = asyncio.Semaphore(workers)
-        errs = await asyncio.gather(*(_vocab_tts(t, sem) for t in need))
-        for t, e in zip(need, errs):
-            if e:
-                failures.append(f"{t}: {e}")
-            else:
-                synthesized += 1
+    if jobs:
+        print(f"Vocab audio: synthesizing {len(jobs)} clips with {workers} worker(s) ...")
+        chunks = [jobs[i::workers] for i in range(workers)] if workers > 1 else [jobs]
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(len(chunks)) as ex:
+            for chunk, results in zip(chunks, ex.map(run_kokoro, chunks)):
+                for job, r in zip(chunk, results):
+                    if r["ok"]:
+                        synthesized += 1
+                    else:
+                        failures.append(f"{job['_ref']}: {r['error']}")
     written = 0
     for k, t in todo:
-        src = vocab_src(t)
-        if not src.exists():
+        wav = vocab_wav(t)
+        if not wav.exists():
             continue
-        pcm = silence(0.12) + decode_pcm(src) + silence(0.25)
+        pcm = silence(0.12) + decode_pcm(wav) + silence(0.25)
         mp3 = subprocess.run([ffmpeg(), "-v", "error", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-i", "-",
                               "-codec:a", "libmp3lame", "-b:a", VOCAB_BITRATE, "-f", "mp3", "-"],
                              input=pcm, check=True, capture_output=True).stdout
@@ -540,7 +546,7 @@ async def main():
 
     vocab_info = None
     if not args.no_vocab_audio:
-        vocab_info = await build_vocab_audio(lessons, workers=6, limit=args.vocab_limit)
+        vocab_info = build_vocab_audio(lessons, workers=max(1, args.tts_workers), limit=args.vocab_limit)
         report["vocabAudio"] = {"clips": vocab_info[0], "written": vocab_info[1], "synthesized": vocab_info[2],
                                 "failures": vocab_info[3], "bytes": vocab_info[4]}
     catalog, removed = export(areas, lessons, manifest)

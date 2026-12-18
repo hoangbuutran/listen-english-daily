@@ -499,11 +499,14 @@ check(`Phát bài IT ${itId}`, itPlays, await ev(`audio.currentSrc.split('/').po
 const whoOk = await ev(`[...document.querySelectorAll('#transcript .who')].filter(e => e.textContent.trim()).length === player.data.lines.length`);
 check('Transcript bài IT hiện tên người nói ở mỗi câu', whoOk);
 const lic = await ev(`player.data.license && player.data.license.audio || ''`);
-check('Giấy phép audio bài IT ghi đúng engine (edge-tts), tách khỏi giấy phép text', /edge-tts/.test(lic) && (await ev(`player.data.license.text`)) === 'CC BY 4.0', lic.slice(0, 60));
+check('Giấy phép audio bài IT ghi Kokoro, tách khỏi giấy phép text', /Kokoro-82M/.test(lic) && (await ev(`player.data.license.text`)) === 'CC BY 4.0', lic.slice(0, 60));
 await ev(`document.querySelector('#btnNextLine').click(); true`); await sleep(400);
 check('Chuyển câu trong bài IT', await ev(`player.line === 1`));
 await shot('07-player-it');
 await ev(`P.pause(); true`);
+// the 60 original General lessons were re-voiced with Kokoro: no edge-tts audio is left
+await ev(`P.loadLesson('1-01')`);
+check('Bài cũ 1-01: audio Kokoro, không còn giấy phép edge-tts', await ev(`/Kokoro-82M/.test(player.data.license.audio) && !/edge/i.test(player.data.license.audio)`), await ev(`player.data.license.audio.slice(0, 60)`));
 await ev(`document.querySelector('#areaTabs button[data-a="general"]') ? (A.showHome && A.showHome(), true) : true`);
 section('B12. Bị ngắt khi đang phát (thông báo / cuộc gọi — giả lập bằng pause không do người dùng)');
 await nav();

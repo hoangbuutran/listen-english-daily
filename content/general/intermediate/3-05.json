@@ -11,11 +11,11 @@
  "speakers": {
   "A": {
    "gender": "female",
-   "voice": "edge:en-US-EmmaNeural"
+   "voice": "kokoro:af_heart"
   },
   "B": {
    "gender": "male",
-   "voice": "edge:en-US-EricNeural"
+   "voice": "kokoro:am_liam"
   }
  },
  "lines": [
@@ -27,6 +27,7 @@
   {
    "s": "B",
    "en": "Sure, here you are. I'm flying to Chicago on the 4:30 flight.",
+   "say": "Sure, here you are. I'm flying to Chicago on the four thirty flight.",
    "vi": "Vâng, của chị đây. Tôi bay đến Chicago chuyến 4 giờ 30."
   },
   {
@@ -42,6 +43,7 @@
   {
    "s": "A",
    "en": "I apologize for the inconvenience. I can put you on the next flight, which leaves at 7:15 tomorrow.",
+   "say": "I apologize for the inconvenience. I can put you on the next flight, which leaves at seven fifteen tomorrow.",
    "vi": "Tôi xin lỗi vì sự bất tiện này. Tôi có thể xếp anh vào chuyến sau, cất cánh lúc 7 giờ 15 sáng mai."
   },
   {
@@ -72,6 +74,7 @@
   {
    "s": "A",
    "en": "Good news. There's a seat on a 5:45 flight with another airline. We'll cover the extra cost.",
+   "say": "Good news. There's a seat on a five forty-five flight with another airline. We'll cover the extra cost.",
    "vi": "Tin tốt đây. Có một chỗ trên chuyến 5 giờ 45 của hãng khác. Chúng tôi sẽ chi trả phần chi phí phát sinh."
   },
   {
@@ -82,6 +85,7 @@
   {
    "s": "A",
    "en": "No, we'll take care of your luggage. Here's your new boarding pass. Gate 12, and boarding starts at 5:15.",
+   "say": "No, we'll take care of your luggage. Here's your new boarding pass. Gate 12, and boarding starts at five fifteen.",
    "vi": "Không, chúng tôi sẽ lo hành lý của anh. Đây là thẻ lên máy bay mới. Cổng 12, giờ lên máy bay là 5 giờ 15."
   },
   {
@@ -328,8 +332,7 @@
  ],
  "sources": [],
  "license": {
-  "text": "CC BY 4.0",
-  "audio": "Generated with edge-tts (Microsoft Edge Read Aloud service). Not covered by CC BY 4.0; redistribution terms unclear."
+  "text": "CC BY 4.0"
  },
  "author": "Claude (AI) for this project",
  "createdAt": "2026-12-14",
