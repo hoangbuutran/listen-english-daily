@@ -158,14 +158,15 @@ check('Phát bài khi chạm', await waitFor(`!audio.paused && audio.currentTime
 check('Câu đang đọc được tô sáng', await waitFor(`document.querySelector('#transcript li.now') !== null`));
 check('Giữ cao độ khi đổi tốc độ (preservesPitch)', await ev(`audio.preservesPitch !== false`));
 const speedOpts = JSON.parse(await ev(`JSON.stringify([...document.querySelectorAll('#selSpeed option')].map(o => o.textContent))`));
-check('Ô tốc độ có đúng 0.5x, 0.75x, 1.0x, 1.1x, 1.25x, 1.5x', speedOpts.join(',') === '0.5x,0.75x,1.0x,1.1x,1.25x,1.5x', speedOpts.join(','));
+const wantSpeeds = Array.from({ length: 21 }, (_, i) => { const s = Math.round((0.5 + i * 0.05) * 100) / 100; return (Number.isInteger(s) ? s.toFixed(1) : String(s)) + 'x'; });
+check('Ô tốc độ có 21 mức 0.5x…1.5x, bước 0.05 (có 0.9x, 0.95x, 1.05x)', speedOpts.join(',') === wantSpeeds.join(','), speedOpts.join(','));
 const speeds = [];
-for (const v of [0.5, 0.75, 1, 1.1, 1.25, 1.5]) {
+for (const v of [0.5, 0.95, 1, 1.05, 1.25, 1.5]) {
   await ev(`(() => { const s = document.querySelector('#selSpeed'); s.value = '${v}'; s.dispatchEvent(new Event('change')); return true })()`);
   speeds.push(await ev(`audio.playbackRate + '/' + document.querySelector('#selSpeed').selectedOptions[0].textContent`));
 }
 check('Chọn tốc độ áp dụng ngay (playbackRate đổi theo, ô hiện đúng giá trị)',
-  speeds.join(',') === '0.5/0.5x,0.75/0.75x,1/1.0x,1.1/1.1x,1.25/1.25x,1.5/1.5x' && await ev(`!audio.paused`), speeds.join(','));
+  speeds.join(',') === '0.5/0.5x,0.95/0.95x,1/1.0x,1.05/1.05x,1.25/1.25x,1.5/1.5x' && await ev(`!audio.paused`), speeds.join(','));
 await ev(`P.setSpeed(1)`);
 
 /* 3. next / previous sentence */
@@ -202,6 +203,7 @@ await ev(`audio.currentTime = audio.duration - 0.6`);
 check(`Hết level 1 (${lastBeg}) → sang bài đầu level 2 (${firstElem})`, await waitFor(`player.id === '${firstElem}' && !audio.paused`, 6000));
 
 /* 8. off: stops at the end */
+await waitFor(`audio.readyState >= 1 && isFinite(audio.duration)`);
 await ev(`P.setRepeat('off'); audio.currentTime = audio.duration - 0.6`);
 await sleep(2000);
 check('Không lặp: dừng khi hết bài', await ev(`audio.paused && player.id === '${firstElem}'`));
@@ -238,7 +240,7 @@ check('Bài đổi số câu: mở lại đúng câu theo nội dung', await ev(
 
 /* 10. download level 1, size shown */
 await ev(`A.ui.group='beginner'; A.renderHome(); document.querySelector('#dlLevel').click()`);
-check('Tải level 1', await waitFor(`lessonsIn('beginner').every(l => __app.offline.records.has(l.id))`, 30000));
+check('Tải level 1', await waitFor(`lessonsIn('beginner').every(l => __app.offline.records.has(l.id))`, 90000)); // ~1,000 vocab clips come with the level
 await waitFor(`/offline ${nBeg}\\/${nBeg} /.test(document.querySelector('#levelInfo').textContent)`, 10000);
 const info = await ev(`document.querySelector('#levelInfo').textContent`);
 check('Hiển thị dung lượng đã tải của level', new RegExp(`offline ${nBeg}/${nBeg} \\(\\d+\\.\\d MB\\)`).test(info), info);

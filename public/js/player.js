@@ -10,7 +10,8 @@ import { resolveLesson, offline } from './offline.js';
 import { emitter } from './util.js';
 
 export const REPEAT_MODES = ['all', 'one', 'line', 'off'];
-export const SPEEDS = [0.5, 0.6, 0.7, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5];
+/** 0.5x to 1.5x in 0.05 steps, so a learner can slow down a little (1 → 0.95) or a lot. */
+export const SPEEDS = Array.from({ length: 21 }, (_, i) => Math.round((0.5 + i * 0.05) * 100) / 100);
 const LINE_END_SLACK = 0.15;      // seconds after t1 before 'repeat sentence' jumps back
 
 const audio = new Audio();

@@ -14,7 +14,7 @@ Cập nhật: 2026-12-18 · commit trước đợt 4: `f82392d` · nhánh `main`
 **Chức năng:**
 - Có 2 khu vực: General English và IT English. Mỗi khu vực chia theo level hoặc chủ đề.
 - Transcript tiếng Anh, bản dịch tiếng Việt và từ vựng có IPA.
-- Phát: tô sáng câu đang đọc, chạm để nhảy câu. Nút Lặp bài, Lặp câu và ô Tốc độ (0.5x–1.5x).
+- Phát: tô sáng câu đang đọc, chạm để nhảy câu. Nút Lặp bài, Lặp câu và ô Tốc độ (0.5x–1.5x, bước 0.05).
 - Offline: tải theo level hoặc tải tất cả, cập nhật bài an toàn.
 - Nhớ vị trí nghe (bài + câu + giây) và mở lại đúng tab/nhóm của bài đó.
 - Sao lưu và khôi phục, dark mode, cỡ chữ, Media Session cho màn hình khóa.

@@ -38,7 +38,7 @@ Lệnh: `node tools/e2e_test.mjs <thư-mục-kết-quả>`. Test tự bật/tắ
 
 ## Nút điều khiển: Lặp bài / Lặp câu / Tốc độ (B11)
 
-Hai nút bật/tắt riêng và một ô chọn tốc độ (0.5x, 0.75x, 1.0x, 1.1x, 1.25x, 1.5x). Khi cả hai nút cùng bật, lặp câu được ưu tiên. Cả hai tắt thì app tự chuyển sang bài kế tiếp, như mặc định cũ. Chế độ cũ "dừng khi hết bài" không còn nút; nếu máy đang lưu chế độ đó, app chuyển nó thành phát liên tục.
+Hai nút bật/tắt riêng và một ô chọn tốc độ (0.5x đến 1.5x, mỗi mức cách nhau 0.05: 0.9x, 0.95x, 1.0x, 1.05x…). Khi cả hai nút cùng bật, lặp câu được ưu tiên. Cả hai tắt thì app tự chuyển sang bài kế tiếp, như mặc định cũ. Chế độ cũ "dừng khi hết bài" không còn nút; nếu máy đang lưu chế độ đó, app chuyển nó thành phát liên tục.
 
 | Test | Kết quả |
 |---|---|

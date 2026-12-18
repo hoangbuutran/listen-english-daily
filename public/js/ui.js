@@ -2,7 +2,7 @@
 import { $, $$, esc, fmt, mb, toast } from './util.js';
 import { store } from './store.js';
 import { content } from './content.js';
-import { player, loadLesson, playLine, stepLine, stepLesson, togglePlay, seekTo, setRepeat, setSpeed, lineIndexAt } from './player.js';
+import { player, loadLesson, playLine, stepLine, stepLesson, togglePlay, seekTo, setRepeat, setSpeed, lineIndexAt, SPEEDS } from './player.js';
 import { offline, isOffline, hasUpdate, download, cancelDownload, remove, pendingUpdates, downloadedBytes, storageInfo } from './offline.js';
 import { log, logEntries, onLog, clearLog } from './log.js';
 import { exportBackup, importBackup } from './backup.js';
@@ -10,7 +10,7 @@ import { sayWord, stopWord } from './vocab-audio.js';
 
 // Two independent on/off toggles. The player still has one repeat mode, derived from them:
 // sentence on -> 'line' (wins while on), else lesson on -> 'one', else 'all' (continue to the next lesson).
-const SPEED_CHOICES = [0.5, 0.75, 1, 1.1, 1.25, 1.5];
+const SPEED_CHOICES = SPEEDS;
 // player.repeat is the source of truth; 'repeat.lesson' only remembers the lesson toggle while 'line' is on.
 const rep = { line: player.repeat === 'line', lesson: player.repeat === 'one' || (player.repeat === 'line' && store.get('repeat.lesson', false)) };
 const repeatMode = () => (rep.line ? 'line' : rep.lesson ? 'one' : 'all');
